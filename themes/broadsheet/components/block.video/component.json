@@ -15,7 +15,9 @@
 		"block",
 		"column",
 		"mp4",
-		"webm"
+		"webm",
+		"transcript",
+		"screening"
 	],
 	"icon": "square-play",
 	"insertAs": "element",
@@ -25,7 +27,7 @@
 			"label": "Video title",
 			"default": "Night crossing on the Eastside ferry",
 			"maxLength": 200,
-			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it.",
+			"description": "Name the video for screen readers. The caption is a separate line under the frame.",
 			"sampleDefault": true
 		},
 		"url": {
@@ -45,6 +47,22 @@
 				"decorative": true
 			},
 			"description": "An optional picture shown before the video plays: behind the Play button of a YouTube or Vimeo video, and in a video file’s frame until it starts. The video’s title names it for screen readers, so the poster needs no description of its own."
+		},
+		"posterFit": {
+			"type": "enum",
+			"label": "Hosted video poster",
+			"default": "crop",
+			"options": [
+				{
+					"value": "crop",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "whole",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Applies to YouTube and Vimeo posters. The browser handles video files."
 		},
 		"playback": {
 			"type": "enum",
@@ -68,10 +86,38 @@
 			"default": "Filmed on the last night crossing of the Eastside ferry, for the lead essay of Issue 13.",
 			"maxLength": 300,
 			"sampleDefault": true
+		},
+		"credit": {
+			"type": "string",
+			"label": "Film credit",
+			"default": "",
+			"maxLength": 160,
+			"description": "The director, production company or rights holder."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Include the spoken words and descriptions of important sounds or images."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with transcript open",
+			"default": false
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"title",
+		"credit",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -103,6 +149,32 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Film credit",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

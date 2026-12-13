@@ -90,5 +90,240 @@
 				}
 			}
 		}
+	},
+	"read-aloud": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"showDownload": true,
+			"downloadLabel": "Save the reading"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"adjust-speed": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"artist": "",
+			"title": "",
+			"speedLabel": "Playing speed"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-labels": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"speedLabel": "Sppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+			"transcriptLabel": "Trrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"ready-to-read": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Set back from the river, the house was easy to miss."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		}
+	},
+	"blank": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": []
+		}
+	},
+	"no-file": {
+		"props": {
+			"audio": {
+				"url": ""
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"title": "A conversation at the crossing",
+			"artist": "With John and Edith Hayes",
+			"showDownload": true
+		}
+	},
+	"missing-file": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/broken.wav"
+			},
+			"showDownload": true,
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Over the summer the tidal pool fills with visitors."
+						}
+					]
+				}
+			]
+		}
+	},
+	"narrow-player": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "في الطريق إلى النهر مررنا ببيت صغير."
+						}
+					]
+				}
+			],
+			"title": "العودة إلى النهر",
+			"artist": "بصوت الكاتبة",
+			"transcriptLabel": "النص",
+			"speedLabel": "سرعة التشغيل"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "Introduce the staff in columns, as a ruled directory or in a run of sentences. Add portraits, profile links and a separate desk address or office hours.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -64,6 +64,41 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"showPortraits": {
+			"type": "boolean",
+			"label": "Show portraits",
+			"default": true,
+			"description": "Switch to type alone without clearing the pictures."
+		},
+		"joinPortraits": {
+			"type": "boolean",
+			"label": "Join the portraits",
+			"default": true,
+			"description": "In Sentences, run pictures edge to edge for a complete set of portraits. With this off, each keeps its own frame beside its text.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showPortraits",
+						"equals": false
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					}
+				}
+			]
+		},
 		"people": {
 			"type": "list",
 			"label": "People",
@@ -103,6 +138,21 @@
 						"target": ""
 					},
 					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+				},
+				"contact": {
+					"type": "string",
+					"label": "Contact or hours",
+					"default": "",
+					"description": "A desk address, office hours or a short invitation to write."
+				},
+				"contactLink": {
+					"type": "link",
+					"label": "Contact link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. Link the contact line to an address or booking page."
 				}
 			},
 			"default": [
@@ -116,6 +166,11 @@
 					"role": "Editor",
 					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -132,6 +187,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -144,6 +204,11 @@
 					"role": "Managing editor",
 					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -160,6 +225,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -174,6 +244,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -186,6 +261,11 @@
 					"role": "Publisher",
 					"bio": "Looks after the money, the bookshop orders and the family press upstate that prints us.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -203,7 +283,8 @@
 		"people.name",
 		"people.role",
 		"people.bio",
-		"people.portrait"
+		"people.portrait",
+		"people.contact"
 	],
 	"outline": {
 		"root": {
@@ -304,6 +385,20 @@
 											"text": {
 												"$item": "bio"
 											}
+										},
+										{
+											"kind": "link",
+											"id": "contact",
+											"label": {
+												"$item": "contact"
+											},
+											"link": {
+												"$item": "contactLink"
+											},
+											"when": {
+												"$item": "contact"
+											},
+											"appearance": "link"
 										}
 									]
 								}
@@ -335,12 +430,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
-			"styleControls": [
-				"columns",
-				"gridAutoFlow",
-				"gridAutoRows"
-			],
+			"label": "Staff list",
 			"variables": {
 				"portraitScale": {
 					"css": "--team-portrait-scale",
@@ -418,7 +508,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Person",
 			"styleControls": [
 				"background",
 				"border",
@@ -438,8 +528,7 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"aspectRatio",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -480,6 +569,42 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Portrait frame",
+			"styleControls": [
+				"radius",
+				"aspectRatio"
+			],
+			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Bio",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"contact": {
+			"nodeId": "contact",
+			"label": "Contact or hours",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
 		}
 	},
 	"variantAxes": {
@@ -515,5 +640,27 @@
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"portrait"
+	],
+	"shownWhen": {
+		"people.role": [
+			{
+				"variant": {
+					"layout": [
+						"default",
+						"directory"
+					]
+				}
+			},
+			{
+				"variant": {
+					"layout": [
+						"sentences"
+					]
+				}
+			}
+		]
 	}
 }

@@ -29,11 +29,17 @@
 		placeholder = 'A title or a writer',
 		buttonLabel = '',
 		clearLabel = '',
+		suggestionLabel = 'Try',
+		suggestions = [],
+		showSections = true,
+		showExcerpts = true,
+		resultLimit = 20,
 		emptyMessage = '',
 		noResultsMessage = '',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
+		so_oi = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -46,7 +52,7 @@
 	const words = (value) => String(value ?? '').trim();
 	// An example short enough to sit in the box is its placeholder; a longer one would be cut off on a phone, so it is
 	// said in full under the box instead, and the box reads it with its name.
-	const LONG_EXAMPLE = 24;
+	const LONG_EXAMPLE = 20;
 	const example = $derived(words(placeholder).length <= LONG_EXAMPLE ? words(placeholder) : '');
 	const hint = $derived(words(placeholder).length > LONG_EXAMPLE ? words(placeholder) : '');
 	// What the search says on its own, in the language of the page, and the pieces of it in English on a page in another.
@@ -96,7 +102,7 @@
 		status = 'searching';
 		const mineAsking = (asking = new AbortController());
 		try {
-			const answer = await searchSite(words, { signal: mineAsking.signal, language: language() });
+			const answer = await searchSite(words, { signal: mineAsking.signal, language: language(), limit: resultLimit });
 			if (mine !== run) return;
 			found = { words, ...answer };
 			status = 'done';
@@ -105,6 +111,13 @@
 		} finally {
 			if (asking === mineAsking) asking = null;
 		}
+	}
+
+	// Choosing a suggestion runs the same search as typing it. Return focus to the box before the list goes.
+	function choose(value) {
+		query = words(value);
+		input?.focus();
+		search(query);
 	}
 
 	function submit(event) {
@@ -171,6 +184,8 @@
 
 	// What the status line says while there is no outcome to give: nothing typed, a search on its way, or one that failed.
 	const message = $derived(status === 'empty' ? words(emptyMessage) || text().searchEmpty : status === 'searching' ? text().searchSearching : status === 'failed' ? text().searchFailed : '');
+	const suggest = $derived(suggestions.some((item) => has(item.term)) &&
+		(status === 'idle' || status === 'empty' || (status === 'done' && found?.total === 0)));
 	const shown = $derived(found ? found.results.length : 0);
 	// How many pages matched, in pieces: the words searched for are set apart, keeping their own direction.
 	const outcome = $derived(
@@ -202,15 +217,8 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-	<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 	{#if has(heading)}
-		{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
-		{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
-		{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
-		{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
-		{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
-		{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
-		{/if}
+		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
 	<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
@@ -225,50 +233,67 @@
 		data-search-ignore
 		onsubmit={submit}
 	>
-		<label class={['site-search__label', so_o?.label]} for={uid + '-q'}>{words(label) || text().searchLabel}</label>
+		<label data-so-text={so_text?.('label')} class={['site-search__label', so_o?.label]} for={uid + '-q'}>{words(label) || text().searchLabel}</label>
 		<!-- A long example, said in full between the label and the box, so it is read before the box is reached. -->
-		{#if hint}<p class="site-search__hint" id={uid + '-hint'}>{hint}</p>{/if}
+		{#if hint}<p class="site-search__hint" data-so-text={so_text?.('placeholder')} id={uid + '-hint'}>{hint}</p>{/if}
 		<!-- The box, the clear button and the submit button are one shape. -->
 		<div class={['site-search__row', so_o?.field]}>
 			<!-- The query keeps a fingertip's room at its end for Clear, there or not, so the words never move under it. -->
 			<div class="site-search__query">
-			<input
-				bind:this={input}
-				id={uid + '-q'}
-				class={['site-search__input', so_o?.query]}
-				type="search"
-				name="q"
-				autocomplete="off"
-				enterkeyhint="search"
-				spellcheck="false"
-				placeholder={example || undefined}
-				aria-describedby={[hint && uid + '-hint', uid + '-status'].filter(Boolean).join(' ')}
-				bind:value={query}
-				onkeydown={keydown}
-			/>
-			<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
-			{#if query}
-				<button class="site-search__clear" type="button" aria-label={words(clearLabel) || text().searchClear} onclick={clear}>
-					<svg class="site-search__cross" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
-				</button>
-			{/if}
+				<input
+					bind:this={input}
+					id={uid + '-q'}
+					class={['site-search__input', so_o?.query]}
+					type="search"
+					name="q"
+					autocomplete="off"
+					enterkeyhint="search"
+					spellcheck="false"
+					placeholder={example || undefined}
+					aria-describedby={[hint && uid + '-hint', uid + '-status'].filter(Boolean).join(' ')}
+					bind:value={query}
+					onkeydown={keydown}
+					oninput={(event) => { if (!event.isComposing && !event.currentTarget.value) reset(); }}
+				/>
+				<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
+				{#if query}
+					<button class="site-search__clear" type="button" aria-label={words(clearLabel) || text().searchClear} onclick={clear}>
+						<svg class="site-search__cross" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+					</button>
+				{/if}
 			</div>
-			<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit">{words(buttonLabel) || text().searchButton}</button>
+			<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit" data-so-text={so_text?.('buttonLabel')}>{words(buttonLabel) || text().searchButton}</button>
 		</div>
+		{#if suggest}
+			<div class={['site-search__suggestions', so_o?.suggestions]}>
+				{#if has(suggestionLabel)}
+					<span data-so-text={so_text?.('suggestionLabel')} class="site-search__try">{suggestionLabel}</span>
+				{/if}
+				{#each suggestions as item (item.id)}
+					{#if has(item.term)}
+						<button
+							type="button"
+							class={['site-search__term', so_o?.term, so_oi?.[item.id]?.term]}
+							onclick={() => choose(item.term)}
+						><bdi data-so-text={so_text?.('suggestions.term', item.id)}>{item.term}</bdi></button>
+					{/if}
+				{/each}
+			</div>
+		{/if}
 	</form>
 	<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
-	<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{words(noResultsMessage) || text().searchAdvice}{/if}{/if}</p>
+	<p class="site-search__status" id={uid + '-status'} role="status" aria-atomic="true" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{words(noResultsMessage) || text().searchAdvice}{/if}{/if}</p>
 	{#if status === 'done' && found && shown}
-		<ol class={['site-search__results', found.results.some((result) => sectionOf(result)) && 'site-search__results--sectioned', so_o?.results]} aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
+		<ol class={['site-search__results', showSections && found.results.some((result) => sectionOf(result)) && 'site-search__results--sectioned', so_o?.results]} aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 			{#each found.results as result (result.route)}
-				{@const section = sectionOf(result)}
+				{@const section = showSections && sectionOf(result)}
 				<li class="site-search__result">
-					{#if section}<p class="site-search__section" dir="auto">{section}</p>{/if}
+					{#if section}<p class="site-search__section"><bdi>{section}</bdi></p>{/if}
 					<!-- A result found by a search service can open its page at the words found, which takes a fresh load. A page with no title is named by its address. -->
 					<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 						<span lang={result.lang} dir={result.dir}>{#if result.title.some((part) => String(part.text ?? '').trim())}{#each result.title as part}{#if part.mark}<mark class="site-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}{:else}{result.route}{/if}</span>
 					</a>
-					{#if result.excerpt.length}
+					{#if showExcerpts && result.excerpt.length}
 						<p class="site-search__excerpt" lang={result.lang} dir={result.dir}>
 							{#each result.excerpt as part}{#if part.mark}<mark class="site-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}
 						</p>
@@ -425,7 +450,7 @@
 		position: relative;
 		display: flex;
 		flex: 1000 1 calc(12ch + var(--so-space-sm) + var(--search-clear));
-		min-inline-size: calc(12ch + var(--so-space-sm) + var(--search-clear));
+		min-inline-size: min(100%, 12ch + var(--so-space-sm) + var(--search-clear));
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -502,6 +527,8 @@
 	/* The theme's button set square and flush in the box's end, on any host; alone on a second line it takes the width. */
 	:where(.site-search__row) .site-search__button {
 		flex: 1 0 auto;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		min-height: 44px;
 		margin: 0;
 		border-radius: 0;
@@ -563,8 +590,11 @@
 	}
 	.site-search__link {
 		justify-self: start;
-		min-block-size: 24px;
-		max-width: 28em;
+		display: flex;
+		align-items: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		max-width: min(100%, 28em);
 		color: inherit;
 		text-decoration: none;
 		font-family: var(--so-text-h3-family);
@@ -574,22 +604,13 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	/* A title is a heading: it answers the pointer in the masthead red alone (the kicker's red on the dark ground), never
 	   an underline (REVIEW.md D9). */
 	@media (hover: hover) {
 		.site-search__link:where(:hover) {
 			color: var(--search-kicker);
-		}
-	}
-	/* Wherever a finger can tap, a title is a fingertip in both directions however short, still on the start edge. */
-	@media (any-pointer: coarse) {
-		.site-search__link {
-			display: flex;
-			align-items: center;
-			min-block-size: 44px;
-			min-inline-size: 44px;
 		}
 	}
 	/* The passage is a sentence the reader reads: the body size in the full ink (REVIEW.md D8), on the reading measure
@@ -645,6 +666,47 @@
 		}
 		:where(.site-search__results--sectioned .site-search__result) > :where(.site-search__link, .site-search__excerpt) {
 			grid-column: 2;
+		}
+	}
+
+	.site-search__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
+	.site-search__suggestions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-md);
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	.site-search__try {
+		color: var(--search-quiet);
+	}
+	.site-search__term {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		max-inline-size: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		text-decoration: underline;
+		text-underline-offset: 0.21em;
+		overflow-wrap: anywhere;
+		cursor: pointer;
+	}
+	@media (hover: hover) {
+		.site-search__term:where(:hover) {
+			text-decoration-thickness: 2px;
+			color: var(--search-kicker);
 		}
 	}
 </style>

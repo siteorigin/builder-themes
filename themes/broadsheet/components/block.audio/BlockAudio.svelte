@@ -16,7 +16,7 @@
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
-	import { visitorLanguage } from '../runtime/visitor-text.js';
+	import { visitorLanguage, visitorText } from '../runtime/visitor-text.js';
 
 	let {
 		title = 'The Last Ferry, read aloud',
@@ -24,6 +24,9 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		openTranscript = false,
+		showSpeed = false,
+		speedLabel = 'Playback speed',
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
@@ -37,11 +40,6 @@
 
 	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
-	/** A link that saves a library recording under its own file name, when the placement offers one. */
-	/** The player's name for screen readers: the title, else the line under it, else a plain description. */
-	const name = $derived(
-		(typeof title === 'string' ? title.trim() : '') || (typeof artist === 'string' ? artist.trim() : '') || 'Audio recording'
-	);
 	// A recording that fails to load is left out the same way, for that source alone: a new source gets a new try.
 	let failed = $state('');
 	const playable = $derived(Boolean(src) && failed !== src);
@@ -50,7 +48,7 @@
 	let summary = $state();
 	let pendingLine = $state();
 	async function fail(player) {
-		const held = player.contains(document.activeElement);
+		const held = player.parentElement?.contains(document.activeElement);
 		failed = src;
 		announced = pending;
 		// The player goes with its focus, so focus moves on to the transcript, or else to the line that says why.
@@ -65,13 +63,18 @@
 	}
 	$effect.pre(() => {
 		// A new source gets a new try, and the line no longer speaks of the last one.
-		if (src && failed && failed !== src) announced = '';
+		if (failed && failed !== src) {
+			failed = '';
+			announced = '';
+		}
 	});
 	// With nothing to play, a line in the player's place says so in the page's language, and points to the transcript when
 	// there is one.
 	const language = visitorLanguage();
 	const PENDING = {
 		en: ['The recording isn’t available yet.', 'Read the transcript below.'],
+		ar: ['التسجيل غير متاح بعد.', 'اقرأ النص أدناه.'],
+		he: ['ההקלטה עדיין אינה זמינה.', 'אפשר לקרוא את התמליל למטה.'],
 		es: ['La grabación aún no está disponible.', 'Lee la transcripción a continuación.'],
 		fr: ['L’enregistrement n’est pas encore disponible.', 'Lisez la transcription ci-dessous.'],
 		de: ['Die Aufnahme ist noch nicht verfügbar.', 'Lesen Sie das Transkript unten.'],
@@ -95,6 +98,11 @@
 		const [none, read] = pendingText(language?.());
 		return has(transcript) ? none + ' ' + read : none;
 	});
+
+	const uid = $props.id();
+	const text = visitorText();
+	let speed = $state(1);
+	const name = $derived(has(title) ? title : has(artist) ? artist : text().audioLabel);
 	// The theme's own controls take over from the browser's once the page's script runs (REVIEW.md D54); the audio
 	// element stays the one that plays.
 	let ready = $state(false);
@@ -114,24 +122,34 @@
 	}
 	const known = $derived(Number.isFinite(length) && length > 0);
 	const played = $derived(known ? Math.min(100, (time / length) * 100) : 0);
-	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const download = $derived(showDownload && playable && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 </script>
 
-<div class={['audio-block', `audio-block--tone-${variant_tone}`, !playable && pending && 'audio-block--pending', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div hidden={!src && !has(title) && !has(artist) && !has(transcript)} class={['audio-block', `audio-block--tone-${variant_tone}`, !playable && pending && 'audio-block--pending', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['audio-block__listen', so_o?.player]}>
 		{#if playable}
-			<audio class="audio-block__player" controls={!ready} preload="metadata" {src} aria-label={name} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer} bind:paused bind:currentTime={time} bind:duration={length}></audio>
+			<audio id={uid} class="audio-block__player" controls={!ready} preload="metadata" {src} aria-label={name} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer} bind:playbackRate={speed} bind:paused bind:currentTime={time} bind:duration={length}></audio>
 			{#if ready}
 				<div class="audio-block__controls">
-					<button type="button" class="audio-block__play" aria-label={name} aria-pressed={!paused} onclick={() => (paused = !paused)}>
+					<button type="button" class="audio-block__play" aria-label={name} aria-pressed={!paused} aria-controls={uid} onclick={() => (paused = !paused)}>
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							{#if paused}<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />{:else}<path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor" />{/if}
 						</svg>
 					</button>
 					<span class="audio-block__time" aria-hidden="true">{clock(time)}</span>
-					<input class="audio-block__seek" type="range" min="0" max={known ? length : 0} step="any" bind:value={time} disabled={!known} aria-label={name} aria-valuetext={`${clock(time)} / ${clock(length)}`} style:--audio-played={`${played}%`} />
+					<input class="audio-block__seek" type="range" min="0" max={known ? length : 0} step="any" bind:value={time} disabled={!known} aria-controls={uid} aria-label={name} aria-valuetext={`${clock(time)} / ${clock(length)}`} style:--audio-played={`${played}%`} />
 					<span class="audio-block__time" aria-hidden="true">{clock(length)}</span>
 				</div>
+				{#if showSpeed}
+					<label class="audio-block__rate">
+						<span data-so-text={so_text?.('speedLabel')}>{has(speedLabel) ? speedLabel : 'Playback speed'}</span>
+						<select class="audio-block__speed" bind:value={speed} aria-controls={uid} dir="ltr">
+							{#each [0.75, 1, 1.25, 1.5, 2] as rate (rate)}
+								<option value={rate}>{rate}×</option>
+							{/each}
+						</select>
+					</label>
+				{/if}
 			{/if}
 		{/if}
 	</div>
@@ -146,7 +164,7 @@
 		<p class="audio-block__pending" tabindex="-1" bind:this={pendingLine}>{pending}</p>
 	{/if}
 	{#if has(transcript)}
-		<details class="audio-block__transcript">
+		<details open={openTranscript} class="audio-block__transcript">
 			<summary data-so-text={so_text?.('transcriptLabel')} class={['audio-block__summary', so_o?.transcriptLabel]} bind:this={summary}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
 			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio-block__transcript-text', so_o?.transcript]} />
 		</details>
@@ -159,7 +177,7 @@
 
 <style>
 	/* The parts down the column, each as wide as its own cap allows; a taller minimum height centres them. */
-	.audio-block {
+	.audio-block:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
@@ -191,6 +209,7 @@
 	/* At the top, under a hairline in a quieter share of the ink, as a paper's sidebar opens: the player. With
 	   nothing to play, the recording's title opens it and the line that says so follows. */
 	.audio-block__listen {
+		container: listening / inline-size;
 		width: 100%;
 		padding-block-start: var(--so-space-xs);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
@@ -201,6 +220,8 @@
 	}
 	/* Under the player, the recording's title and its credit and running time, set together as its caption. */
 	.audio-block__caption {
+		max-inline-size: 100%;
+		min-inline-size: 0;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-2xs);
@@ -325,11 +346,11 @@
 	}
 	.audio-block__seek::-webkit-slider-runnable-track {
 		height: 2px;
-		background: linear-gradient(to right, currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
+		background: linear-gradient(var(--audio-direction, to right), currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
 	}
 	.audio-block__seek::-moz-range-track {
 		height: 2px;
-		background: linear-gradient(to right, currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
+		background: linear-gradient(var(--audio-direction, to right), currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
 	}
 	.audio-block__seek::-webkit-slider-thumb {
 		appearance: none;
@@ -420,7 +441,7 @@
 	:where(.audio-block) > :global(.audio-block__download) {
 		display: inline-flex;
 		align-items: center;
-		min-block-size: 24px;
+		min-block-size: 44px;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -429,9 +450,65 @@
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 	}
-	@media (any-pointer: coarse) {
-		:where(.audio-block) > :global(.audio-block__download) {
-			min-block-size: 44px;
+
+	.audio-block__time {
+		direction: ltr;
+		unicode-bidi: isolate;
+		overflow-wrap: anywhere;
+	}
+	.audio-block__seek:where(:dir(rtl)) {
+		--audio-direction: to left;
+	}
+	/* Keep both clocks and the full drag target when space runs short. */
+	@container listening (width < 22rem) {
+		.audio-block__controls {
+			grid-template-columns: 44px repeat(2, minmax(0, 1fr));
+			column-gap: min(var(--so-space-sm), 4cqi);
+		}
+		.audio-block__play {
+			grid-row: 1 / 3;
+		}
+		.audio-block__seek {
+			grid-column: 2 / -1;
+			grid-row: 1;
+		}
+		.audio-block__time:where(:last-child) {
+			justify-self: end;
+		}
+	}
+	.audio-block__rate {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs) var(--so-space-sm);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	.audio-block__speed {
+		min-block-size: 44px;
+		max-inline-size: 100%;
+		border: 1px solid currentColor;
+		border-radius: 0;
+		padding-inline: var(--so-space-xs);
+		font: inherit;
+		font-variant-numeric: tabular-nums;
+		color: inherit;
+		background: transparent;
+		cursor: pointer;
+	}
+	.audio-block__speed :global(option) {
+		background-color: Canvas;
+		color: CanvasText;
+	}
+	@media print {
+		.audio-block__controls,
+		.audio-block__rate {
+			display: none;
 		}
 	}
 </style>

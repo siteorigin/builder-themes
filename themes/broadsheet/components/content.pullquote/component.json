@@ -2,7 +2,7 @@
 	"componentId": "content.pullquote",
 	"contractVersion": 1,
 	"name": "Pull quote",
-	"description": "A line lifted from the article and set between its paragraphs in italic, a step up from the text, with a hanging quotation mark and its source in small capitals. It stays in the article's column; only the mark hangs into the margin.",
+	"description": "Set a line from the article in italic with a hanging quotation mark. Credit the speaker or link the source below it in sentence case. The words stay on the article’s reading edge.",
 	"category": "content",
 	"tags": [
 		"quote",
@@ -19,15 +19,44 @@
 			"label": "Quote",
 			"default": "The bank does not care who paid for it. It only knows whether somebody came back after the last flood.",
 			"multiline": true,
-			"description": "A sentence or two from the article itself, word for word. The quotation marks are added for you.",
-			"sampleDefault": true
+			"description": "Lift a line from the article, word for word. By default the section adds quotation marks where needed.",
+			"sampleDefault": true,
+			"maxLength": 1000
 		},
 		"source": {
 			"type": "string",
 			"label": "Source",
 			"default": "Ruth Ainsley, What the river keeps",
 			"description": "Who said or wrote it, and where. Leave it empty when the quote is the article's own.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 260
+		},
+		"sourceLink": {
+			"type": "link",
+			"label": "Source link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"marks": {
+			"type": "enum",
+			"label": "Quotation marks",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Add if missing"
+				},
+				{
+					"value": "always",
+					"label": "Always add"
+				},
+				{
+					"value": "none",
+					"label": "Leave as typed"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -42,7 +71,7 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-figure",
+					"id": "figure",
 					"tag": "figure",
 					"when": {
 						"$prop": "quote"
@@ -64,13 +93,16 @@
 							]
 						},
 						{
-							"kind": "text",
+							"kind": "link",
 							"id": "source",
-							"tag": "figcaption",
-							"when": {
+							"link": {
+								"$prop": "sourceLink"
+							},
+							"label": {
 								"$prop": "source"
 							},
-							"text": {
+							"appearance": "link",
+							"when": {
 								"$prop": "source"
 							}
 						}
@@ -103,7 +135,15 @@
 			"label": "Source",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Excerpt width",
+			"styleControls": [
+				"maxWidth"
 			]
 		}
 	},
@@ -125,5 +165,12 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [],
+	"shownWhen": {
+		"source": {
+			"has": [
+				"quote"
+			]
+		}
+	}
 }

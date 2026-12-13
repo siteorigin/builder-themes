@@ -228,5 +228,514 @@
 		"variants": {
 			"layout": "stacked"
 		}
+	},
+	"dated": {
+		"props": {
+			"byline": "By Ruth Ainsley",
+			"dateline": "North Bank, 3 December 2026",
+			"bylineLink": {
+				"type": "url",
+				"target": "https://example.com/ruth"
+			},
+			"eyebrow": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "aligned",
+			"initial": "ink"
+		}
+	},
+	"signed": {
+		"props": {
+			"byline": "By Ruth Ainsley",
+			"dateline": "North Bank, 3 December 2026",
+			"bylineLink": {
+				"type": "url",
+				"target": "https://example.com/ruth"
+			},
+			"signature": "Ruth Ainsley, editor"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked",
+			"initial": "default"
+		}
+	},
+	"dark-initial": {
+		"props": {
+			"byline": "By Ruth Ainsley",
+			"dateline": "North Bank, 3 December 2026",
+			"bylineLink": {
+				"type": "url",
+				"target": "https://example.com/ruth"
+			},
+			"signature": "The editors"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"initial": "large"
+		}
+	},
+	"continuation": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"signature": "The editors"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"initial": "default"
+		}
+	},
+	"just-the-name": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"byline": "By Ruth Ainsley"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked",
+			"initial": "small"
+		}
+	},
+	"just-the-date": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"dateline": "Winter 2026"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"initial": "plain"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"body": []
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"initial": "default"
+		}
+	},
+	"alone": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"signature": "The editors"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"initial": "plain"
+		}
+	},
+	"letter": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"signature": "Mira, at the library",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Dear editors,"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"initial": "default"
+		}
+	},
+	"rich-first": {
+		"props": {
+			"byline": "By Ruth Ainsley",
+			"dateline": "North Bank, 3 December 2026",
+			"bylineLink": {
+				"type": "url",
+				"target": "https://example.com/ruth"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The reading room",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/rooms"
+							}
+						},
+						{
+							"text": " closes two hours later this winter, after the last bus across the bridge."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Bring with you"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A notebook"
+							}
+						],
+						[
+							{
+								"text": "Your library card",
+								"bold": true
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "The lamps are on until the last reader leaves."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "aligned",
+			"initial": "default"
+		}
+	},
+	"long-byline": {
+		"props": {
+			"headingLevel": "h1",
+			"byline": "By the students and staff of the Department of Architecture and the History of Towns",
+			"dateline": "On the night train from Paris to Vienna, 2 September 2026",
+			"signature": "The four editors of the review, on behalf of the entire department"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"initial": "small"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"eyebrow": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+			"heading": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+						}
+					]
+				}
+			],
+			"byline": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+			"bylineLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"dateline": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+			"signature": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"initial": "ink"
+		}
+	},
+	"one-line": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "No."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "It is not the last time we’ll print the bridge."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked",
+			"initial": "large"
+		}
+	},
+	"narrow-measure": {
+		"props": {
+			"byline": "By Ruth Ainsley",
+			"dateline": "North Bank, 3 December 2026",
+			"bylineLink": {
+				"type": "url",
+				"target": "https://example.com/ruth"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"initial": "large"
+		},
+		"overrides": {
+			"measure": {
+				"base": {
+					"maxWidth": "32rem"
+				}
+			}
+		}
+	},
+	"large-type": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "“What will you do when the river is gone?”"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She opened the gauge to show me."
+						}
+					]
+				}
+			],
+			"signature": "Ruth Ainsley"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"initial": "large"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"textStyle": {
+						"token": "text.h3"
+					},
+					"maxWidth": "18rem"
+				}
+			}
+		}
+	},
+	"arabic": {
+		"props": {
+			"heading": "رسائل من المدينة",
+			"eyebrow": "أرشيف",
+			"byline": "بقلم هدى سالم",
+			"dateline": "العدد الثاني",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ننتظر آخر قطار في محطة المدينة القديمة."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تغلق المكتبة أبوابها عند العاشرة مساءً."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "رسومات للمدينة قبل إعادة بناء الجسر."
+						}
+					]
+				}
+			],
+			"signature": "هيئة التحرير"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"initial": "large"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "夜の街を歩く",
+			"eyebrow": "特集",
+			"byline": "青木 文",
+			"dateline": "冬号",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "平日は午後十時まで開いています。"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "終電のあともホームは明るい。"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "古い橋を渡ってみた。"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked",
+			"initial": "ink"
+		},
+		"lang": "ja"
+	},
+	"mixed-script": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "الجسر في المدينة القديمة."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "An essay in two languages."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "aligned",
+			"initial": "large"
+		}
+	},
+	"article-initial": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "“We left at midnight,” she says. By morning there was hardly a clear patch of sky, and on the water the first boat was turning for home."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "aligned",
+			"initial": "ink"
+		}
+	},
+	"cyrillic": {
+		"props": {
+			"heading": "Три моста",
+			"eyebrow": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Все мосты в городе видны с набережной. В полночь здесь совсем безлюдно."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"initial": "ink"
+		},
+		"lang": "ru"
+	},
+	"single-word": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Unfinished."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked",
+			"initial": "default"
+		}
 	}
 }

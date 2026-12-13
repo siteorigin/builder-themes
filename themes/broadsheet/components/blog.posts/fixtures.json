@@ -12,7 +12,213 @@
 			"showExcerpt": true,
 			"showDate": false,
 			"showAuthor": true,
-			"showCategories": true
+			"showCategories": true,
+			"items": [
+				{
+					"id": "article-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "article-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "article-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-7"
+					},
+					"title": "The last bus",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "article-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-8"
+					},
+					"title": "Counting the bridges",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-9"
+					},
+					"title": "Before the tide turns",
+					"date": "2023-02-12",
+					"dateLabel": "12 February 2023",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "article-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-10"
+					},
+					"title": "Out on the water",
+					"date": "2023-02-12",
+					"dateLabel": "12 February 2023",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-11"
+					},
+					"title": "The Sunday papers",
+					"date": "2023-02-12",
+					"dateLabel": "12 February 2023",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				}
+			]
 		},
 		"variants": {
 			"layout": "grid"
@@ -22,7 +228,60 @@
 		"props": {
 			"eyebrow": "From the archive, essays and dispatches",
 			"heading": "Everything we have published about rivers, bridges, ferries and the people who keep a city's water moving",
-			"lead": "Seven years of essays about the working waterfront, from the volunteers who rebuild the riverbanks by hand to the last ferry crew on the estuary. Each piece is as long as it needs to be, and most of them run to 6,000 words or more. Read them in order, or start with the one that names your own street."
+			"lead": "Seven years of essays about the working waterfront, from the volunteers who rebuild the riverbanks by hand to the last ferry crew on the estuary. Each piece is as long as it needs to be, and most of them run to 6,000 words or more. Read them in order, or start with the one that names your own street.",
+			"items": [
+				{
+					"id": "article-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				}
+			]
 		}
 	},
 	"options": {
@@ -35,7 +294,111 @@
 			"showAuthor": false,
 			"showCategories": false,
 			"showReadMore": true,
-			"readMoreLabel": "Continue reading"
+			"readMoreLabel": "Continue reading",
+			"items": [
+				{
+					"id": "article-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "article-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "article-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				}
+			]
 		}
 	},
 	"four-columns": {
@@ -43,7 +406,145 @@
 			"count": 8,
 			"columns": "4",
 			"imageShape": "3/4",
-			"showReadMore": true
+			"showReadMore": true,
+			"items": [
+				{
+					"id": "article-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "article-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "article-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-7"
+					},
+					"title": "The last bus",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				}
+			]
 		}
 	},
 	"filtered": {
@@ -53,7 +554,26 @@
 			"collection": "posts",
 			"category": "dispatches",
 			"tag": "",
-			"count": 1
+			"count": 1,
+			"items": [
+				{
+					"id": "article-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				}
+			]
 		}
 	},
 	"empty": {
@@ -69,7 +589,145 @@
 			"heading": "The archive",
 			"lead": "",
 			"count": 8,
-			"showExcerpt": false
+			"showExcerpt": false,
+			"items": [
+				{
+					"id": "article-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "article-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "article-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-7"
+					},
+					"title": "The last bus",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				}
+			]
 		},
 		"variants": {
 			"layout": "text"
@@ -80,7 +738,77 @@
 			"eyebrow": "Issue 14",
 			"heading": "Inside the winter issue",
 			"lead": "",
-			"count": 4
+			"count": 4,
+			"items": [
+				{
+					"id": "article-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "article-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				}
+			]
 		},
 		"variants": {
 			"layout": "featured"
@@ -92,7 +820,77 @@
 			"heading": "Past letters from the garden",
 			"lead": "A weekly letter on gardening and the weather, sent every Sunday morning.",
 			"count": 4,
-			"showCategories": false
+			"showCategories": false,
+			"items": [
+				{
+					"id": "article-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "article-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "article-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "article-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				}
+			]
 		},
 		"variants": {
 			"layout": "standard",
@@ -712,6 +1510,2132 @@
 					"maxWidth": "16rem"
 				}
 			}
+		}
+	},
+	"newest": {
+		"props": {
+			"count": 1,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				}
+			],
+			"linkLabel": "All the essays",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/essays"
+			},
+			"showReadMore": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"sole-volume": {
+		"props": {
+			"count": 1,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Essays"
+				}
+			],
+			"imageShape": "natural",
+			"filterBy": "year",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "masonry"
+		}
+	},
+	"pair": {
+		"props": {
+			"count": 2,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				}
+			],
+			"columns": "4"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"one-and-one": {
+		"props": {
+			"count": 2,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				}
+			],
+			"showReadMore": true,
+			"imageShape": "natural",
+			"linkLabel": "All the essays",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/essays"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured"
+		}
+	},
+	"departments": {
+		"props": {
+			"count": 7,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				}
+			],
+			"heading": "Journal",
+			"headingLevel": "h1",
+			"filterBy": "category",
+			"linkLabel": "All the essays",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/essays"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured"
+		}
+	},
+	"by-year": {
+		"props": {
+			"count": 10,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-7"
+					},
+					"title": "The last bus",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-8"
+					},
+					"title": "Counting the bridges",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-9"
+					},
+					"title": "Before the tide turns",
+					"date": "2023-02-12",
+					"dateLabel": "12 February 2023",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				}
+			],
+			"filterBy": "year",
+			"imageShape": "1/1",
+			"showReadMore": true,
+			"linkLabel": "All the essays",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/essays"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "standard"
+		}
+	},
+	"no-labels": {
+		"props": {
+			"count": 8,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-7"
+					},
+					"title": "The last bus",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				}
+			],
+			"showCategories": false,
+			"showAuthor": false,
+			"showDate": false,
+			"showExcerpt": false,
+			"showReadMore": true,
+			"readMoreLabel": "",
+			"filterBy": "category"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "text"
+		}
+	},
+	"three-by-two": {
+		"props": {
+			"count": 5,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				}
+			],
+			"imageShape": "3/2",
+			"showReadMore": true,
+			"filterBy": "category"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-left"
+		}
+	},
+	"natural": {
+		"props": {
+			"count": 4,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				}
+			],
+			"imageShape": "natural",
+			"showReadMore": true,
+			"filterBy": "year"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "image-right"
+		}
+	},
+	"max-list": {
+		"props": {
+			"count": 24,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-7"
+					},
+					"title": "The last bus",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-8"
+					},
+					"title": "Counting the bridges",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-9"
+					},
+					"title": "Before the tide turns",
+					"date": "2023-02-12",
+					"dateLabel": "12 February 2023",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-10"
+					},
+					"title": "Out on the water",
+					"date": "2023-02-12",
+					"dateLabel": "12 February 2023",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-11"
+					},
+					"title": "The Sunday papers",
+					"date": "2023-02-12",
+					"dateLabel": "12 February 2023",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-12"
+					},
+					"title": "Around the ferry, part two",
+					"date": "2022-02-12",
+					"dateLabel": "12 February 2022",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-13"
+					},
+					"title": "After the last train, part two",
+					"date": "2022-02-12",
+					"dateLabel": "12 February 2022",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-14"
+					},
+					"title": "All night at the mill, part two",
+					"date": "2022-02-12",
+					"dateLabel": "12 February 2022",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-15"
+					},
+					"title": "The reading room, part two",
+					"date": "2021-02-12",
+					"dateLabel": "12 February 2021",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-16"
+					},
+					"title": "A letter home, part two",
+					"date": "2021-02-12",
+					"dateLabel": "12 February 2021",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-17"
+					},
+					"title": "Notes from a night watch, part two",
+					"date": "2021-02-12",
+					"dateLabel": "12 February 2021",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-18"
+					},
+					"title": "Where the grain goes, part two",
+					"date": "2020-02-12",
+					"dateLabel": "12 February 2020",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-19"
+					},
+					"title": "The last bus, part two",
+					"date": "2020-02-12",
+					"dateLabel": "12 February 2020",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-20"
+					},
+					"title": "Counting the bridges, part two",
+					"date": "2020-02-12",
+					"dateLabel": "12 February 2020",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-21"
+					},
+					"title": "Before the tide turns, part two",
+					"date": "2019-02-12",
+					"dateLabel": "12 February 2019",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-22"
+					},
+					"title": "Out on the water, part two",
+					"date": "2019-02-12",
+					"dateLabel": "12 February 2019",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-24",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-23"
+					},
+					"title": "The Sunday papers, part two",
+					"date": "2019-02-12",
+					"dateLabel": "12 February 2019",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				}
+			],
+			"columns": "4",
+			"filterBy": "year",
+			"linkLabel": "All the essays",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/essays"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"columns-filter": {
+		"props": {
+			"count": 7,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				}
+			],
+			"columns": "3",
+			"filterBy": "category",
+			"showReadMore": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "masonry"
+		}
+	},
+	"alternating-filter": {
+		"props": {
+			"count": 9,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-3"
+					},
+					"title": "The reading room",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-4"
+					},
+					"title": "A letter home",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"category": "Letters"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-5"
+					},
+					"title": "Notes from a night watch",
+					"date": "2025-02-12",
+					"dateLabel": "12 February 2025",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-6"
+					},
+					"title": "Where the grain goes",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-7"
+					},
+					"title": "The last bus",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-8"
+					},
+					"title": "Counting the bridges",
+					"date": "2024-02-12",
+					"dateLabel": "12 February 2024",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Notes"
+				}
+			],
+			"filterBy": "category",
+			"showReadMore": true,
+			"imageShape": "4/3"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "alternating"
+		}
+	},
+	"no-title-or-link": {
+		"props": {
+			"count": 4,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "",
+					"dateLabel": "",
+					"byline": "",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": ""
+				}
+			],
+			"filterBy": "category",
+			"linkLabel": "The whole index",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "standard"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"count": 4,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Sttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+					"date": "2026-02-12",
+					"dateLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"byline": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"excerpt": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				}
+			],
+			"filterBy": "category",
+			"readMoreLabel": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"showReadMore": true,
+			"linkLabel": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		}
+	},
+	"unbroken-date": {
+		"props": {
+			"count": 3,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Sttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+					"date": "2026-02-12",
+					"dateLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"byline": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"excerpt": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				}
+			],
+			"showReadMore": true,
+			"heading": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+			"lead": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "standard"
+		}
+	},
+	"short-headlines": {
+		"props": {
+			"count": 3,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "I",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "I",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "I",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				}
+			],
+			"showDate": false,
+			"showReadMore": true,
+			"showExcerpt": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "text"
+		}
+	},
+	"hidden-entries": {
+		"props": {
+			"count": 2,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "text"
+		}
+	},
+	"sectionless": {
+		"props": {
+			"count": 3,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "Around the ferry",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "After the last train",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Daniel Reyes",
+					"excerpt": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "Notes"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "All night at the mill",
+					"date": "2026-02-12",
+					"dateLabel": "12 February 2026",
+					"byline": "Priya Natarajan",
+					"excerpt": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Reviews"
+				}
+			],
+			"headingLevel": "h3",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "text"
+		}
+	},
+	"arabic": {
+		"props": {
+			"count": 3,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "نهاية الخط",
+					"date": "2026-02-12",
+					"dateLabel": "١٢ نيسان ٢٠٢٦",
+					"byline": "ليلى علي",
+					"excerpt": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "رسائل"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "على ضفة النهر",
+					"date": "2026-02-12",
+					"dateLabel": "٥ نيسان ٢٠٢٦",
+					"byline": "ليلى علي",
+					"excerpt": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "مساء"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "قاعات القراءة",
+					"date": "2026-02-12",
+					"dateLabel": "١ آذار ٢٠٢٦",
+					"byline": "ليلى علي",
+					"excerpt": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "مساء"
+				}
+			],
+			"filterBy": "category",
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"showReadMore": true,
+			"readMoreLabel": "تابع القراءة",
+			"linkLabel": "جميع المقالات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "alternating"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"count": 3,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-0"
+					},
+					"title": "市立図書館",
+					"date": "2026-02-12",
+					"dateLabel": "2026年4月12日",
+					"byline": "佐藤美香",
+					"excerpt": "平日は午後十時まで開いています。",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"category": "手紙"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-1"
+					},
+					"title": "最終電車",
+					"date": "2026-02-12",
+					"dateLabel": "2026年4月5日",
+					"byline": "佐藤美香",
+					"excerpt": "終電のあともホームは明るい。",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"category": "夜"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/story-2"
+					},
+					"title": "橋の上から",
+					"date": "2026-02-12",
+					"dateLabel": "2026年3月1日",
+					"byline": "佐藤美香",
+					"excerpt": "古い橋を渡ってみた。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "手紙"
+				}
+			],
+			"filterBy": "category",
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "grid"
+		},
+		"lang": "ja"
+	},
+	"empty-page": {
+		"props": {
+			"count": 1,
+			"items": [],
+			"collection": "no-entries",
+			"heading": "Reading notes",
+			"headingLevel": "h1",
+			"emptyMessage": "The first reading note will be published on 3 March."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "standard"
 		}
 	}
 }

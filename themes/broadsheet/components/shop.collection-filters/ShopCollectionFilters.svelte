@@ -22,7 +22,10 @@
 
 	let {
 		showSort = true,
+		compactSort = false,
 		showFilters = true,
+		showCounts = true,
+		showPriceRange = true,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -41,7 +44,7 @@
 		['title-up', 'browseAscending'],
 		['title-down', 'browseDescending']
 	];
-	const groups = $derived((grid?.filters ?? []).filter((f) => f.type === 'PRICE_RANGE' || f.values.length));
+	const groups = $derived((grid?.filters ?? []).filter((f) => f.type === 'PRICE_RANGE' ? showPriceRange : f.values.length));
 	const chosen = $derived(grid?.view.filters ?? []);
 
 	/** A chosen filter's price range, or null when it is another kind. */
@@ -70,7 +73,6 @@
 	}
 	/** What was typed, in Western digits with a point before the cents (so 12,50 and ١٢٫٥٠ read as 12.50). */
 	const plain = (s) => s.trim().replace(/\p{Nd}/gu, digit).replace(/^(\d+)[,\u066B](\d{1,2})$/, '$1.$2');
-	/** A price range from what was typed, as Shopify takes it, or null when it is not one. */
 	/** One end of the range: a number, undefined when left empty, or NaN when it is not a price. */
 	const read = (s) => (/^\d{1,9}(?:\.\d{1,2})?$/.test(plain(s)) ? Number(plain(s)) : plain(s) === '' ? undefined : NaN);
 	function priceFilter(min, max) {
@@ -233,7 +235,8 @@
 
 <div
 	bind:this={root}
-	class={['collection-filters', so_o?.root, className]}
+	hidden={grid?.canSort && !showSort && (!showFilters || (!groups.length && !chosen.length))}
+	class={['collection-filters', compactSort && 'collection-filters--compact', so_o?.root, className]}
 	id={so_id}
 	role={grid?.canSort ? 'group' : undefined}
 	aria-label={grid?.canSort ? fill(text().browseLabel, { collection: grid.title }).trim() : undefined}
@@ -290,7 +293,7 @@
 								{@const on = chosen.includes(value.input)}
 								<label class={['collection-filters__option', so_o?.option]}>
 									<input type="checkbox" checked={on} disabled={!on && value.count === 0} onchange={(event) => (hold(event), grid.toggle(value.input))} />
-									<span>{value.label}</span><span class="collection-filters__count">({value.count})</span>
+									<span>{value.label}</span>{#if showCounts}<span class="collection-filters__count">({value.count})</span>{/if}
 								</label>
 							{/each}
 						</div>
@@ -305,7 +308,7 @@
 </div>
 
 <style>
-	.collection-filters {
+	.collection-filters:where(:not([hidden])) {
 		container: collection-filters / inline-size;
 		display: flex;
 		flex-direction: column;
@@ -352,6 +355,17 @@
 	}
 	.collection-filters__picker {
 		display: none;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-xs);
+		inline-size: 100%;
+	}
+	.collection-filters__picker:where(.collection-filters--compact *) {
+		display: flex;
+		max-inline-size: var(--so-container-reading);
+	}
+	.collection-filters__sort:where(.collection-filters--compact *) {
+		display: none;
 	}
 	@container collection-filters (max-width: 53.98rem) {
 		.collection-filters__sort {
@@ -359,10 +373,6 @@
 		}
 		.collection-filters__picker {
 			display: flex;
-			flex-direction: column;
-			align-items: stretch;
-			gap: var(--so-space-xs);
-			inline-size: 100%;
 		}
 	}
 	/* The dropdown keeps the native control; its chevron is drawn a small space in from its end, with room kept for it. */
@@ -492,7 +502,9 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-xs);
-		min-block-size: 32px;
+		min-block-size: 44px;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		box-sizing: border-box;
 		padding-inline: var(--so-space-sm);
 		border: 1px solid color-mix(in srgb, currentColor 64%, transparent);
@@ -520,9 +532,9 @@
 	/* The real check box lies over the whole toggle, unseen, so the toggle is the target. */
 	:where(.collection-filters__option) > input {
 		position: absolute;
-		inset: 0;
-		inline-size: 100%;
-		block-size: 100%;
+		inset: -1px;
+		inline-size: calc(100% + 2px);
+		block-size: calc(100% + 2px);
 		margin: 0;
 		opacity: 0;
 		cursor: inherit;
@@ -608,6 +620,7 @@
 	:where(.collection-filters__bound) > input {
 		box-sizing: border-box;
 		inline-size: 6.5rem;
+		max-inline-size: 100%;
 		min-block-size: 44px;
 		padding: var(--so-space-xs) var(--so-space-sm);
 		border: 1px solid color-mix(in srgb, currentColor 64%, transparent);
@@ -637,6 +650,7 @@
 		flex-direction: column;
 		gap: var(--so-space-2xs);
 		max-inline-size: 6.5rem;
+		max-inline-size: 100%;
 	}
 	.collection-filters__wrong:where(.collection-filters__field *) {
 		flex-basis: auto;
@@ -654,9 +668,12 @@
 		box-shadow: inset 0 0 0 1px currentColor;
 	}
 
-	@media (any-pointer: coarse) {
-		.collection-filters__option {
-			min-block-size: 44px;
-		}
+	.collection-filters__select :global(option) {
+		background: Canvas;
+		color: CanvasText;
+	}
+	.collection-filters__group,
+	.collection-filters__field {
+		max-inline-size: 100%;
 	}
 </style>

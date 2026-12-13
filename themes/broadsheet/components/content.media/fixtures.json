@@ -244,5 +244,1184 @@
 				}
 			}
 		}
+	},
+	"six-points": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four volumes of The Review"
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"one-point-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [
+				{
+					"text": "All night at the mill",
+					"id": "item-1"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"empty-points": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "",
+					"id": "item-1"
+				},
+				{
+					"text": "",
+					"id": "item-2"
+				},
+				{
+					"text": "  ",
+					"id": "item-3"
+				},
+				{
+					"text": "",
+					"id": "item-4"
+				},
+				{
+					"text": "",
+					"id": "item-5"
+				}
+			],
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four volumes of The Review"
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"some-points": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "",
+					"id": "item-1"
+				},
+				{
+					"text": "All night at the mill",
+					"id": "item-2"
+				},
+				{
+					"text": "",
+					"id": "item-3"
+				},
+				{
+					"text": "A letter home",
+					"id": "item-4"
+				},
+				{
+					"text": "",
+					"id": "item-5"
+				}
+			],
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four volumes of The Review"
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "media-end"
+		}
+	},
+	"actions-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"just-a-link": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "Read more",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four volumes of The Review"
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "media-end"
+		}
+	},
+	"unlinked-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Buy a copy",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "Read the essay",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"labels-empty": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four volumes of The Review"
+			},
+			"actionLabel": "",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"no-copy": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four volumes of The Review"
+			},
+			"actionLabel": "",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "media-end"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+					"id": "item-1"
+				}
+			],
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four volumes of The Review"
+			},
+			"actionLabel": "Storyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Storyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			},
+			"caption": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"all-type": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four volumes of The Review"
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-end"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "اشتراك",
+			"heading": "أربعة أعداد في السنة",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ست مقالات جديدة كل موسم في كتاب من القطع الصغير، نرسله إليك بالبريد."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "عدد جديد كل فصل",
+					"id": "item-1"
+				},
+				{
+					"text": "نسخة رقمية يوم الصدور",
+					"id": "item-2"
+				},
+				{
+					"text": "رسائل إلى المحرر",
+					"id": "item-3"
+				},
+				{
+					"text": "دعوات للقراءة",
+					"id": "item-4"
+				}
+			],
+			"image": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"actionLabel": "اشترك",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"linkLabel": "اقرأ المزيد",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/article"
+			},
+			"caption": "رسومات علي أحمد للجسور التسعة."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "media-end",
+			"shape": "original"
+		},
+		"lang": "ar"
+	},
+	"rtl-without-image": {
+		"props": {
+			"eyebrow": "اشتراك",
+			"heading": "أربعة أعداد في السنة",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ست مقالات جديدة كل موسم في كتاب من القطع الصغير، نرسله إليك بالبريد."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "عدد جديد كل فصل",
+					"id": "item-1"
+				},
+				{
+					"text": "نسخة رقمية يوم الصدور",
+					"id": "item-2"
+				},
+				{
+					"text": "رسائل إلى المحرر",
+					"id": "item-3"
+				},
+				{
+					"text": "دعوات للقراءة",
+					"id": "item-4"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "اشترك",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"linkLabel": "اقرأ المزيد",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/article"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "夜の街を歩く",
+			"eyebrow": "特集",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "冬号より"
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "平日は午後十時まで開いています。",
+					"id": "item-1"
+				},
+				{
+					"text": "終電のあともホームは明るい。",
+					"id": "item-2"
+				},
+				{
+					"text": "古い橋を渡ってみた。",
+					"id": "item-3"
+				}
+			],
+			"image": {
+				"assetId": "@media:hook-keys",
+				"alt": "A ring of keys"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"lang": "ja"
+	},
+	"square": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "Crossings. The winter issue of The Review, with an illustration of a bridge on the red cover."
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			},
+			"caption": "The winter issue, no. 14. Cover by Alba Torres."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"shape": "square"
+		}
+	},
+	"cover": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "Crossings. The winter issue of The Review, with an illustration of a bridge on the red cover."
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			},
+			"caption": "The winter issue, no. 14. Cover by Alba Torres."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"shape": "original"
+		}
+	},
+	"portrait": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "Crossings. The winter issue of The Review, with an illustration of a bridge on the red cover."
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			},
+			"caption": "The winter issue, no. 14. Cover by Alba Torres."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "media-end",
+			"shape": "portrait"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"objectPosition": "50% 20%",
+					"scale": 1.08
+				}
+			},
+			"crop": {
+				"base": {
+					"aspectRatio": "3 / 4"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "19rem"
+				}
+			}
+		}
+	},
+	"wide": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			},
+			"caption": "Drawings of nine crossings by Alba Torres."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"shape": "wide"
+		}
+	},
+	"landscape": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "Crossings. The winter issue of The Review, with an illustration of a bridge on the red cover."
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			},
+			"caption": "The winter issue, no. 14. Cover by Alba Torres."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"shape": "default"
+		}
+	},
+	"cover-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "Crossings. The winter issue of The Review, with an illustration of a bridge on the red cover."
+			},
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"caption": "Crossings (winter 2026)."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"shape": "original"
+		}
+	},
+	"credit-without-picture": {
+		"props": {
+			"eyebrow": "The quarterly",
+			"heading": "Four issues a year, through your door",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Six new essays every season, bound in paperback and sent to you by post."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"text": "A new issue every season",
+					"id": "item-1"
+				},
+				{
+					"text": "A digital copy on the day we go to press",
+					"id": "item-2"
+				},
+				{
+					"text": "All back issues, online",
+					"id": "item-3"
+				},
+				{
+					"text": "Invitations to readings",
+					"id": "item-4"
+				},
+				{
+					"text": "Letters to the editor",
+					"id": "item-5"
+				},
+				{
+					"text": "Delivery by post",
+					"id": "item-6"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Get the next issue",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"linkLabel": "Inside the winter issue",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/winter"
+			},
+			"caption": "The winter issue, no. 14. Cover by Alba Torres."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"shape": "original"
+		}
 	}
 }

@@ -1,9 +1,5 @@
 <script>
-	/**
-	 * Section, plain: an empty band with one content area for an author's own headings, text, pictures and components.
-	 * Its options (tone, spacing, width, height and where the content sits) are modifier classes on the section for
-	 * the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
-	 */
+	// The publication's open page grid. The slot can hold plain text, media and whole components.
 	let {
 		variant_tone = 'default',
 		variant_spacing = 'default',
@@ -39,7 +35,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-	<div class={['section__container', styled(so_o?.container) && 'section__container--styled', so_o?.container]}>
+	<div class={['section__container', so_o?.container]} data-styled={styled(so_o?.container) || undefined}>
 		{@render slot_content?.()}
 	</div>
 </section>
@@ -125,6 +121,13 @@
 	.section__container:where(.section--width-reading > *):where(:has(> :global(.so-form:only-child))) {
 		margin-inline: auto;
 	}
+	/* A letter with a print can use this band's own margins. In a full-width slot or a nested column it has none. */
+	:where(.section--width-default > .section__container) > :global(.so-form:where(:only-child)) {
+		--signup-gutter: var(--so-container-gutter);
+	}
+	:where(.section--width-default:not(.section--spacing-none) > .section__container) > :global(.so-form:where(:only-child)) {
+		--signup-foot: var(--so-space-xl);
+	}
 	.section__container:where(.section--width-full > *) {
 		max-width: 100%;
 	}
@@ -140,15 +143,15 @@
 	}
 	/* Paragraphs that follow each other read as one passage, a little closer than the line's worth that sets off headings,
 	   actions and other blocks. Where the author has set the container's own layout or gap, theirs stands. */
-	:where(.section__container:not(.section__container--styled)) > :global(p + p) {
+	:where(.section__container:not([data-styled])) > :global(p + p) {
 		margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
 	}
 	/* A heading between passages belongs to the one after it: more room above it than the line's worth, and close over
 	   the text it opens. A heading that opens the band, and a gap the author has set, stay as they are. */
-	:where(.section__container:not(.section__container--styled)) > :global(:where(p, .so-rich) + :is(h2, h3, h4, h5, h6)) {
+	:where(.section__container:not([data-styled])) > :global(:where(p, .so-rich) + :is(h2, h3, h4, h5, h6)) {
 		margin-block-start: calc(var(--so-space-xl) - var(--so-space-lg));
 	}
-	:where(.section__container:not(.section__container--styled)) > :global(:where(p, .so-rich) + :where(h2, h3, h4, h5, h6) + :is(p, .so-rich)) {
+	:where(.section__container:not([data-styled])) > :global(:where(p, .so-rich) + :where(h2, h3, h4, h5, h6) + :is(p, .so-rich)) {
 		margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
 	}
 

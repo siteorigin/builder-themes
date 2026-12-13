@@ -197,7 +197,7 @@
 	}
 	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open) {
-		min-height: 24px;
+		min-height: 44px;
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
 		line-height: var(--so-text-button-line-height);
@@ -235,16 +235,23 @@
 			text-underline-offset: 0.2em;
 		}
 	}
-	@media (any-pointer: coarse) {
-		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
-		:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open) {
-			min-height: 44px;
-		}
-	}
 
 	/* Nothing to show: nothing at all to visitors, where the editor keeps the frame and its note for the author.
 	   Important, since a placement's own layout would otherwise bring the frame back. */
 	.embed-block:where(.embed-block--empty:not(.embed-block--editing)) {
 		display: none !important;
+	}
+	/* Long provider names and translated labels still fit in a narrow column. */
+	:where(.embed-block) :global(.so-embed__label),
+	:where(.embed-block) :global(.so-embed__note),
+	:where(.embed-block) :global(.so-embed__title),
+	:where(.embed-block) :global(.so-embed__open) {
+		box-sizing: border-box;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	:where(.embed-block) :global(.so-embed__open:where(:focus-visible)) {
+		outline-offset: -2px;
 	}
 </style>

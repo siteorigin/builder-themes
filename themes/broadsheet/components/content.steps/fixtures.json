@@ -13,40 +13,82 @@
 			},
 			"steps": [
 				{
-					"id": "item-1",
 					"icon": "circle-check",
+					"label": "",
 					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": true
 				},
 				{
-					"id": "item-2",
 					"icon": "circle-check",
+					"label": "",
 					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"description": "A sentence or two about the second step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": true
 				},
 				{
-					"id": "item-3",
 					"icon": "circle-check",
+					"label": "",
 					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"description": "A sentence or two about the third step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": true
 				},
 				{
-					"id": "item-4",
 					"icon": "circle-check",
+					"label": "",
 					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"description": "A sentence or two about the fourth step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": true
 				},
 				{
-					"id": "item-5",
 					"icon": "circle-check",
+					"label": "",
 					"title": "Fifth step",
-					"description": "A sentence or two about the fifth step."
+					"description": "A sentence or two about the fifth step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5",
+					"showIcon": true
 				},
 				{
-					"id": "item-6",
 					"icon": "circle-check",
+					"label": "",
 					"title": "Sixth step",
-					"description": "A sentence or two about the sixth step."
+					"description": "A sentence or two about the sixth step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-6",
+					"showIcon": true
 				}
 			]
 		}
@@ -55,10 +97,17 @@
 		"props": {
 			"steps": [
 				{
-					"id": "item-1",
 					"icon": "circle-check",
+					"label": "",
 					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"description": "A sentence or two about the first step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": true
 				}
 			]
 		}
@@ -75,22 +124,43 @@
 			"lead": "Three things to do in the week before you see us.",
 			"steps": [
 				{
-					"id": "item-1",
 					"icon": "calendar",
+					"label": "",
 					"title": "Confirm the time",
-					"description": "Reply to the reminder we send five days ahead, or call the front desk."
+					"description": "Reply to the reminder we send five days ahead, or call the front desk.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": true
 				},
 				{
-					"id": "item-2",
 					"icon": "file-text",
+					"label": "",
 					"title": "Fill in the form",
-					"description": "The health history takes about ten minutes and saves the same time on the day."
+					"description": "The health history takes about ten minutes and saves the same time on the day.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": true
 				},
 				{
-					"id": "item-3",
 					"icon": "pill",
+					"label": "",
 					"title": "List your medicines",
-					"description": "Bring the names and doses of everything you take, including vitamins."
+					"description": "Bring the names and doses of everything you take, including vitamins.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": true
 				}
 			]
 		}
@@ -99,28 +169,56 @@
 		"props": {
 			"steps": [
 				{
-					"id": "item-1",
-					"icon": "",
+					"icon": "circle-check",
+					"label": "",
 					"title": "Send a pitch",
-					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no."
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
 				},
 				{
-					"id": "item-2",
-					"icon": "",
+					"icon": "circle-check",
+					"label": "",
 					"title": "  ",
-					"description": "An editor calls to settle the length, the deadline and the fee before you write a word."
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
 				},
 				{
-					"id": "item-3",
-					"icon": "",
+					"icon": "circle-check",
+					"label": "",
 					"title": "Write and revise",
-					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes."
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": false
 				},
 				{
-					"id": "item-4",
-					"icon": "",
+					"icon": "circle-check",
+					"label": "",
 					"title": "Go to print",
-					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies."
+					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": false
 				}
 			]
 		}
@@ -184,6 +282,811 @@
 			"stepText": {
 				"base": {
 					"maxWidth": "20rem"
+				}
+			}
+		}
+	},
+	"dates": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "By 15 March",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "1–5 April",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "Through May",
+					"title": "Write and revise",
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "1 July",
+					"title": "Go to print",
+					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": false
+				}
+			],
+			"heading": "Deadlines for the summer issue",
+			"lead": "From our first reading to the day we post your copies."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "pairs"
+		}
+	},
+	"maximum": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-0"
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-3",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-4"
+					},
+					"id": "item-5",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-6",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-6"
+					},
+					"id": "item-7",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-8",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Counting the bridges",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"linkLabel": "Read “Counting the bridges”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-8"
+					},
+					"id": "item-9",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Before the tide turns",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-10",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Out on the water",
+					"description": "An invitation to see what happens after the gates close.",
+					"linkLabel": "Read “Out on the water”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-10"
+					},
+					"id": "item-11",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "The Sunday papers",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-12",
+					"showIcon": false
+				}
+			],
+			"stepLabel": "Visit",
+			"startAt": 9,
+			"heading": "Around the city",
+			"lead": "Twelve stops on the second leg of the walk."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "pairs"
+		}
+	},
+	"one-column": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Send your pitch",
+			"actionLink": {
+				"type": "email",
+				"target": "editor@example.com"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		}
+	},
+	"only-intro": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "split"
+		}
+	},
+	"just-numbers": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Write and revise",
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": false
+				}
+			],
+			"stepLabel": "",
+			"startAt": 5,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"linked": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "Send a pitch",
+					"link": {
+						"type": "email",
+						"target": "pitch@example.com"
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "See our rates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rates"
+					},
+					"id": "item-3",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Write and revise",
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Go to print",
+					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5",
+					"showIcon": false
+				}
+			],
+			"actionLabel": "Read the guidelines",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guidelines"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "",
+					"description": "",
+					"linkLabel": "Draft",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "Missing link",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Write and revise",
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": false
+				}
+			],
+			"actionLabel": "Not connected",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "pairs"
+		}
+	},
+	"label-only": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "February",
+					"title": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": false
+				}
+			],
+			"stepLabel": "Stage"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"steps": [
+				{
+					"icon": "calendar",
+					"label": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+					"title": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+					"description": "Mnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+					"linkLabel": "Storyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-0"
+					},
+					"id": "item-1",
+					"showIcon": true
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Write and revise",
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Go to print",
+					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5",
+					"showIcon": false
+				}
+			],
+			"actionLabel": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"arabic": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "نهاية الخط",
+					"description": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "على ضفة النهر",
+					"description": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "قاعات القراءة",
+					"description": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-3",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "جسر المدينة",
+					"description": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-4",
+					"showIcon": false
+				}
+			],
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"stepLabel": "المحطة"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "市立図書館",
+					"description": "平日は午後十時まで開いています。",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "最終電車",
+					"description": "終電のあともホームは明るい。",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "橋の上から",
+					"description": "古い橋を渡ってみた。",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": false
+				}
+			],
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より",
+			"stepLabel": "第"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		},
+		"lang": "ja"
+	},
+	"heading-6": {
+		"props": {
+			"steps": [
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
+				},
+				{
+					"icon": "circle-check",
+					"label": "",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
+				}
+			],
+			"headingLevel": "h6",
+			"eyebrow": "Guide for writers"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"narrow-container": {
+		"props": {},
+		"variants": {
+			"tone": "muted",
+			"layout": "split"
+		},
+		"overrides": {
+			"measure": {
+				"base": {
+					"maxWidth": "32rem"
 				}
 			}
 		}

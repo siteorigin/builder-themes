@@ -32,7 +32,23 @@
 	},
 	"empty": {
 		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"eyebrow": "",
+			"heading": "",
 			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "brief"
 		}
 	},
 	"actions-start": {
@@ -143,5 +159,308 @@
 				}
 			}
 		}
+	},
+	"deadline": {
+		"props": {
+			"heading": "A reading at the library",
+			"lead": "Friday, 23 April at seven. Meet in the upstairs reading room.",
+			"note": "Free entry. Booking closes on Thursday at noon.",
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Read the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "brief"
+		}
+	},
+	"two-links": {
+		"props": {
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Read the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"heading": "A reading at the library",
+			"lead": "Friday, 23 April at seven. Meet in the upstairs reading room.",
+			"note": "Free entry. Booking closes on Thursday at noon."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "start"
+		}
+	},
+	"terms": {
+		"props": {
+			"note": "Your subscription starts with the next printed issue."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"standalone-title": {
+		"props": {
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "start"
+		}
+	},
+	"only-note": {
+		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "Tickets go on sale on Friday."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		}
+	},
+	"no-lead": {
+		"props": {
+			"lead": "",
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Read the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "brief"
+		}
+	},
+	"kicker": {
+		"props": {
+			"heading": "",
+			"eyebrow": "Spring readings",
+			"lead": "Meet the editors at the library on Friday evening.",
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Read the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		}
+	},
+	"only-link": {
+		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "start"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"lead": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Write to us",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		}
+	},
+	"missing-button": {
+		"props": {
+			"heading": "A reading at the library",
+			"lead": "Friday, 23 April at seven. Meet in the upstairs reading room.",
+			"note": "Free entry. Booking closes on Thursday at noon.",
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Read the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "brief"
+		}
+	},
+	"measure": {
+		"props": {
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Read the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"heading": "A reading at the library",
+			"lead": "Friday, 23 April at seven. Meet in the upstairs reading room.",
+			"note": "Free entry. Booking closes on Thursday at noon."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		},
+		"overrides": {
+			"measure": {
+				"base": {
+					"maxWidth": "30rem"
+				}
+			}
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+			"lead": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"note": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"primaryLabel": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "brief"
+		}
+	},
+	"short-labels": {
+		"props": {
+			"heading": "A reading at the library",
+			"lead": "Friday, 23 April at seven. Meet in the upstairs reading room.",
+			"note": "Free entry. Booking closes on Thursday at noon.",
+			"primaryLabel": "Go",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Ask",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"primaryLabel": "اشترك الآن",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"secondaryLabel": "الأعداد السابقة",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"note": "يمكنك إلغاء الاشتراك في أي وقت."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "brief"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より",
+			"primaryLabel": "申し込む",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"note": "毎週金曜日にお届けします。"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		},
+		"lang": "ja"
 	}
 }

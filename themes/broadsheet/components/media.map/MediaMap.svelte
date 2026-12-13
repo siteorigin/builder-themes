@@ -10,6 +10,8 @@
 	 * Settings that name no place show no map: published, or in Preview, the figure then goes and the heading group keeps
 	 * one column; Edit keeps the frame's note to the author.
 	 */
+	import SoRichText from '../runtime/RichText.svelte';
+	import { readMap } from '../runtime/map.js';
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
@@ -17,6 +19,7 @@
 		eyebrow = '',
 		heading = 'Two rooms above a hardware store',
 		headingLevel = 'h2',
+		details = [],
 		lead = 'Readers are welcome on Thursday afternoons from two until six. Ring the bell marked Review and come up the back stairs.',
 		provider = 'openstreetmap',
 		address = '',
@@ -33,11 +36,13 @@
 		class: className = ''
 	} = $props();
 
-	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead) || has(details));
+	const hasFrame = $derived(so_editing || !!readMap({ provider, address, latitude, longitude }));
 </script>
 
 <section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_editing && 'map-section--editing', so_o?.root, className]}
+	hidden={!hasHead && !hasFrame}
+	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['map-section__inner', so_o?.container]}>
@@ -48,11 +53,16 @@
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(details)}<SoRichText data-so-text={so_text?.('details')} value={details} class={['map-section__details', so_o?.details]} />{/if}
 			</div>
 		{/if}
-		<figure class={['map-section__figure', so_o?.figure]}>
-			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
-		</figure>
+		{#if hasFrame}
+			<figure class={['map-section__figure', so_o?.figure]}>
+				<div class={['map-section__map', so_o?.frame]}>
+					<MapFrame {provider} {address} {latitude} {longitude} {title} />
+				</div>
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -317,19 +327,49 @@
 
 	/* From desktop, align the introduction with the top of the figure. */
 	@media (min-width: 1024px) {
-		.map-section__inner:where(:has(> .map-section__head)) {
+		.map-section__inner:where(:has(> .map-section__head):has(> .map-section__figure)) {
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--map-section-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 	}
 
-	/* Published, or in Preview, with no place to show: the figure goes and the heading group keeps one column. */
-	.map-section__figure:where(:not(.map-section--editing *)):where(:not(:has(:global(.so-map:not([data-so-editor-only]))))) {
-		display: none;
+	.map-section__map {
+		width: 100%;
+		min-width: 0;
+		--map-limit: 40;
 	}
-	@media (min-width: 1024px) {
-		.map-section__inner:where(:not(.map-section--editing *)):where(:not(:has(:global(.so-map:not([data-so-editor-only]))))) {
-			grid-template-columns: minmax(0, 1fr);
-		}
+	:where(.map-section__figure) :global(.so-map__frame::before) {
+		max-block-size: calc(var(--map-limit) * 1rem);
+	}
+	:where(.map-section__head) :global(.map-section__details) {
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+	:where(.map-section__head) :global(.map-section__details:where(:not(:first-child))) {
+		margin-block-start: var(--so-space-md);
+	}
+	.map-section__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
+	.map-section__eyebrow:where(:only-child) {
+		margin-block-end: 0;
+	}
+	/* Long provider names and translated labels still fit in a narrow column. */
+	:where(.map-section__figure) :global(.so-map__label),
+	:where(.map-section__figure) :global(.so-map__note),
+	:where(.map-section__figure) :global(.so-map__title),
+	:where(.map-section__figure) :global(.so-map__directions) {
+		box-sizing: border-box;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	:where(.map-section__figure) :global(.so-map__directions:where(:focus-visible)) {
+		outline-offset: -2px;
 	}
 </style>

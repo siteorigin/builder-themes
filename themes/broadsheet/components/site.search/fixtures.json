@@ -95,5 +95,227 @@
 				}
 			}
 		}
+	},
+	"suggestions": {
+		"props": {
+			"suggestions": [
+				{
+					"term": "River",
+					"id": "query-1"
+				},
+				{
+					"term": "Nine Bridges",
+					"id": "query-2"
+				},
+				{
+					"term": "Reading Rooms",
+					"id": "query-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"titles-only": {
+		"props": {
+			"suggestions": [
+				{
+					"term": "River",
+					"id": "query-1"
+				},
+				{
+					"term": "Nine Bridges",
+					"id": "query-2"
+				},
+				{
+					"term": "Reading Rooms",
+					"id": "query-3"
+				}
+			],
+			"showExcerpts": false,
+			"showSections": false,
+			"resultLimit": 5
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"unsectioned": {
+		"props": {
+			"suggestions": [
+				{
+					"term": "Ferry",
+					"id": "query-1"
+				}
+			],
+			"showSections": false,
+			"suggestionLabel": "",
+			"resultLimit": 1
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"section-and-title": {
+		"props": {
+			"suggestions": [
+				{
+					"term": "Issue",
+					"id": "query-1"
+				},
+				{
+					"term": "Interview",
+					"id": "query-2"
+				}
+			],
+			"showExcerpts": false,
+			"resultLimit": 50
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"maximum": {
+		"props": {
+			"suggestions": [
+				{
+					"term": "Around the ferry",
+					"id": "query-1"
+				},
+				{
+					"term": "After the last train",
+					"id": "query-2"
+				},
+				{
+					"term": "All night at the mill",
+					"id": "query-3"
+				},
+				{
+					"term": "The reading room",
+					"id": "query-4"
+				},
+				{
+					"term": "A letter home",
+					"id": "query-5"
+				},
+				{
+					"term": "Notes from a night watch",
+					"id": "query-6"
+				},
+				{
+					"term": "Where the grain goes",
+					"id": "query-7"
+				},
+				{
+					"term": "The last bus",
+					"id": "query-8"
+				}
+			],
+			"suggestionLabel": "Suggested subjects"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"empty-choices": {
+		"props": {
+			"suggestions": [
+				{
+					"term": "",
+					"id": "query-1"
+				},
+				{
+					"term": "  ",
+					"id": "query-2"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"label": "",
+			"placeholder": "",
+			"buttonLabel": "   "
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"suggestions": [
+				{
+					"term": "Sdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+					"id": "query-1"
+				},
+				{
+					"term": "May",
+					"id": "query-2"
+				},
+				{
+					"term": "June",
+					"id": "query-3"
+				}
+			],
+			"suggestionLabel": "Suuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+			"buttonLabel": "Wuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+			"placeholder": "Teeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+			"label": "Xpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"suggestions": [
+				{
+					"term": "العاصمة",
+					"id": "query-1"
+				},
+				{
+					"term": "المكتبة",
+					"id": "query-2"
+				},
+				{
+					"term": "الطريق",
+					"id": "query-3"
+				}
+			],
+			"suggestionLabel": "جرّب",
+			"placeholder": "ماذا تبحث عنه؟",
+			"buttonLabel": "ابحث"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より",
+			"suggestions": [
+				{
+					"term": "アーカイブ",
+					"id": "query-1"
+				},
+				{
+					"term": "図書館",
+					"id": "query-2"
+				}
+			],
+			"suggestionLabel": "例",
+			"placeholder": "タイトルまたは作家名",
+			"buttonLabel": "検索"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"lang": "ja"
 	}
 }

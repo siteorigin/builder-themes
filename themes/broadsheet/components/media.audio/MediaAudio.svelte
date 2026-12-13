@@ -12,8 +12,9 @@
 	 * address plays from where it is; with nothing to play, no player shows. The transcript is a native disclosure, and
 	 * only a library recording can be downloaded.
 	 */
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { visitorLanguage, visitorText } from '../runtime/visitor-text.js';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -27,16 +28,21 @@
 		title = 'What the river keeps',
 		artist = 'Ruth Ainsley, opening transcript',
 		audio = null,
+		chapters = [],
 		transcript = [
 			{ type: 'p', spans: [{ text: 'The river at Brockweir is lowest in October, and that is when the bank party goes down to it. There are eleven of them this year, and a dog.' }] },
 			{ type: 'p', spans: [{ text: 'They work from the footbridge downstream, a few yards a morning, laying willow along the bank where the spring floods took the soil away.' }] }
 		],
 		transcriptLabel = 'Transcript',
+		openTranscript = false,
+		showSpeed = false,
+		speedLabel = 'Playback speed',
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
+		so_oi = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -46,14 +52,73 @@
 	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
 	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
-	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
-	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
-	const hasRecording = $derived(has(title) || has(artist) || !!src);
-	const hasBody = $derived(hasRecording || has(transcript) || !!download);
-	// The player is named by the recording's title, else the section's headline; the site's visitor text has no string
-	// for a recording, so with neither the name is plain English.
-	const playerName = $derived(has(title) ? title : has(heading) ? heading : 'Audio recording');
+	// A recording that fails to load is left out the same way, for that source alone: a new source gets a new try.
+	let failed = $state('');
+	const playable = $derived(Boolean(src) && failed !== src);
+	// What the status line says: empty until a recording fails while the page is open, then why it is gone.
+	let announced = $state('');
+	let summary = $state();
+	let pendingLine = $state();
+	async function fail(player) {
+		const held = player.parentElement?.contains(document.activeElement);
+		failed = src;
+		announced = pending;
+		// The player goes with its focus, so focus moves on to the transcript, or else to the line that says why.
+		if (held) {
+			await tick();
+			(summary ?? pendingLine)?.focus();
+		}
+	}
+	function checkPlayer(player) {
+		// An error that came before the page's script started is on the element already: handled the same way.
+		if (player.error) fail(player);
+	}
+	$effect.pre(() => {
+		// A new source gets a new try, and the line no longer speaks of the last one.
+		if (failed && failed !== src) {
+			failed = '';
+			announced = '';
+		}
+	});
+	// With nothing to play, a line in the player's place says so in the page's language, and points to the transcript when
+	// there is one.
+	const language = visitorLanguage();
+	const PENDING = {
+		en: ['The recording isn’t available yet.', 'Read the transcript below.'],
+		ar: ['التسجيل غير متاح بعد.', 'اقرأ النص أدناه.'],
+		he: ['ההקלטה עדיין אינה זמינה.', 'אפשר לקרוא את התמליל למטה.'],
+		es: ['La grabación aún no está disponible.', 'Lee la transcripción a continuación.'],
+		fr: ['L’enregistrement n’est pas encore disponible.', 'Lisez la transcription ci-dessous.'],
+		de: ['Die Aufnahme ist noch nicht verfügbar.', 'Lesen Sie das Transkript unten.'],
+		pt: ['A gravação ainda não está disponível.', 'Leia a transcrição abaixo.'],
+		it: ['La registrazione non è ancora disponibile.', 'Leggi la trascrizione qui sotto.'],
+		nl: ['De opname is nog niet beschikbaar.', 'Lees de transcriptie hieronder.'],
+		ja: ['録音はまだ公開されていません。', '下の書き起こしをお読みください。'],
+		zh: ['录音尚未提供。', '请阅读下方的文字稿。'],
+		'zh-hant': ['錄音尚未提供。', '請閱讀下方的逐字稿。'],
+		ko: ['녹음은 아직 제공되지 않습니다.', '아래 녹취록을 읽어 주세요.']
+	};
+	function pendingText(code) {
+		code = String(code ?? 'en').toLowerCase();
+		if (Object.hasOwn(PENDING, code)) return PENDING[code];
+		if (/^zh-(hant|tw|hk|mo)/.test(code)) return PENDING['zh-hant'];
+		const base = code.split('-')[0];
+		return Object.hasOwn(PENDING, base) ? PENDING[base] : PENDING.en;
+	}
+	const pending = $derived.by(() => {
+		if (playable) return '';
+		const [none, read] = pendingText(language?.());
+		return has(transcript) ? none + ' ' + read : none;
+	});
 
+	const uid = $props.id();
+	const text = visitorText();
+	let speed = $state(1);
+	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
+	const download = $derived(showDownload && playable && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const hasRecording = $derived(has(title) || has(artist) || !!src || programme.length > 0);
+	const hasBody = $derived(hasRecording || has(transcript) || !!download);
+	const playerName = $derived(has(title) ? title : has(heading) ? heading : has(artist) ? artist : text().audioLabel);
 	// The theme's own controls take over from the browser's once the page's script runs (REVIEW.md D54); until then, or
 	// without it, the browser's player plays the recording. The audio element stays the one that plays.
 	let ready = $state(false);
@@ -73,9 +138,31 @@
 	}
 	const known = $derived(Number.isFinite(length) && length > 0);
 	const played = $derived(known ? Math.min(100, (time / length) * 100) : 0);
+
+	// A mistyped or out-of-range cue is still a line in the programme. Only real times become controls.
+	function seconds(value) {
+		const stamp = value?.trim();
+		if (!/^(?:\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(stamp)) return null;
+		return stamp.split(':').reduce((total, unit) => total * 60 + Number(unit), 0);
+	}
+	const programme = $derived((chapters ?? []).filter((cue) => has(cue.label)).map((cue) => ({
+		...cue, at: seconds(cue.start)
+	})));
+	const current = $derived.by(() => {
+		let active;
+		for (const cue of programme) {
+			if (cue.at !== null && cue.at <= time && cue.at < length && (!active || cue.at > active.at)) active = cue;
+		}
+		return active;
+	});
+	function playFrom(at) {
+		time = at;
+		paused = false;
+	}
 </script>
 
 <section
+	hidden={!hasHead && !hasBody}
 	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
@@ -99,28 +186,61 @@
 								{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
 							</figcaption>
 						{/if}
-						{#if src}
-							<audio class="audio__player" controls={!ready} preload="metadata" {src} aria-label={playerName} bind:paused bind:currentTime={time} bind:duration={length}></audio>
+						{#if playable}
+							<audio id={uid} class="audio__player" controls={!ready} preload="metadata" {src} aria-label={playerName} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer} bind:playbackRate={speed} bind:paused bind:currentTime={time} bind:duration={length}></audio>
 							{#if ready}
 								<div class="audio__controls">
-									<button type="button" class="audio__play" aria-label={playerName} aria-pressed={!paused} onclick={() => (paused = !paused)}>
+									<button type="button" class="audio__play" aria-label={playerName} aria-pressed={!paused} aria-controls={uid} onclick={() => (paused = !paused)}>
 										<svg viewBox="0 0 24 24" aria-hidden="true">
 											{#if paused}<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />{:else}<path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor" />{/if}
 										</svg>
 									</button>
 									<span class="audio__time" aria-hidden="true">{clock(time)}</span>
-									<input class="audio__seek" type="range" min="0" max={known ? length : 0} step="any" bind:value={time} disabled={!known} aria-label={playerName} aria-valuetext={`${clock(time)} / ${clock(length)}`} style:--audio-played={`${played}%`} />
+									<input class="audio__seek" type="range" min="0" max={known ? length : 0} step="any" bind:value={time} disabled={!known} aria-controls={uid} aria-label={playerName} aria-valuetext={`${clock(time)} / ${clock(length)}`} style:--audio-played={`${played}%`} />
 									<span class="audio__time" aria-hidden="true">{clock(length)}</span>
 								</div>
+								{#if showSpeed}
+									<label class="audio__rate">
+										<span data-so-text={so_text?.('speedLabel')}>{has(speedLabel) ? speedLabel : 'Playback speed'}</span>
+										<select class="audio__speed" bind:value={speed} aria-controls={uid} dir="ltr">
+											{#each [0.75, 1, 1.25, 1.5, 2] as rate (rate)}
+												<option value={rate}>{rate}×</option>
+											{/each}
+										</select>
+									</label>
+								{/if}
 							{/if}
+						{:else}
+							<p class="audio__pending" tabindex="-1" bind:this={pendingLine}>{pending}</p>
+						{/if}
+						{#if programme.length}
+							<ol class={['audio__programme', so_o?.programme]} role="list">
+								{#each chapters as cue (cue.id)}
+									{@const at = seconds(cue.start)}
+									{#if has(cue.label)}
+										<li class={['audio__line', so_o?.chapter, so_oi?.[cue.id]?.chapter]}>
+											{#snippet entry()}
+												{#if has(cue.start)}<bdi dir="ltr" data-so-text={so_text?.('chapters.start', cue.id)} class="audio__clock">{cue.start}</bdi>{/if}
+												<span data-so-text={so_text?.('chapters.label', cue.id)}>{cue.label}</span>
+											{/snippet}
+											{#if ready && playable && known && at !== null && at < length}
+												<button type="button" class="audio__chapter" aria-controls={uid} aria-current={cue.id === current?.id ? 'time' : undefined} onclick={() => playFrom(at)}>{@render entry()}</button>
+											{:else}
+												<div class="audio__chapter">{@render entry()}</div>
+											{/if}
+										</li>
+									{/if}
+								{/each}
+							</ol>
 						{/if}
 					</figure>
+					<p class="so-visually-hidden" role="status">{announced}</p>
 				{/if}
 				{#if has(transcript) || download}
 					<div class={['audio__extras', so_o?.extras]}>
 						{#if has(transcript)}
-							<details class="audio__transcript">
-								<summary class={['audio__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
+							<details open={openTranscript} class="audio__transcript">
+								<summary bind:this={summary} class={['audio__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
 								<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
 							</details>
 						{/if}
@@ -208,6 +328,7 @@
 
 	/* The recording: its title in the serif and its byline in small caps, then the player across the column. */
 	.audio__recording {
+		container: listening / inline-size;
 		min-width: 0;
 		margin: 0;
 	}
@@ -330,11 +451,11 @@
 	}
 	.audio__seek::-webkit-slider-runnable-track {
 		height: 2px;
-		background: linear-gradient(to right, currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
+		background: linear-gradient(var(--audio-direction, to right), currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
 	}
 	.audio__seek::-moz-range-track {
 		height: 2px;
-		background: linear-gradient(to right, currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
+		background: linear-gradient(var(--audio-direction, to right), currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
 	}
 	.audio__seek::-webkit-slider-thumb {
 		appearance: none;
@@ -435,6 +556,153 @@
 		}
 		.audio__extras {
 			max-width: var(--so-container-reading);
+		}
+	}
+
+	.audio__programme {
+		padding: 0;
+		margin: var(--so-space-md) 0 0;
+		list-style: none;
+	}
+	.audio__line {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	}
+	.audio__chapter {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-sm);
+		inline-size: 100%;
+		min-block-size: 44px;
+		border: 0;
+		padding: var(--so-space-xs) 0;
+		background: none;
+		color: inherit;
+		text-align: start;
+		overflow-wrap: anywhere;
+		font: inherit;
+		letter-spacing: inherit;
+	}
+	:where(.audio__chapter) > span {
+		flex: 1 1 min(12ch, 100%);
+	}
+	.audio__chapter:where(button) {
+		cursor: pointer;
+	}
+	.audio__chapter:where([aria-current]) {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+		box-shadow: inset 0 2px 0;
+	}
+	@media (hover: hover) {
+		.audio__chapter:where(button:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.18em;
+		}
+	}
+	.audio__clock {
+		min-inline-size: min(6ch, 100%);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-variant-numeric: tabular-nums;
+	}
+	.audio__pending {
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-style: italic;
+	}
+	.audio__summary {
+		max-inline-size: 100%;
+		list-style: none;
+		cursor: pointer;
+	}
+	.audio__summary::-webkit-details-marker {
+		display: none;
+	}
+	:where(.audio__transcript[open]) :global(.audio__toggle-icon) {
+		transform: rotate(45deg);
+	}
+	.audio__lead:where(:first-child),
+	.audio__artist:where(:first-child) {
+		margin-block-start: 0;
+	}
+	.audio__eyebrow:where(:only-child) {
+		margin-block-end: 0;
+	}
+
+	.audio__time {
+		direction: ltr;
+		unicode-bidi: isolate;
+		overflow-wrap: anywhere;
+	}
+	.audio__seek:where(:dir(rtl)) {
+		--audio-direction: to left;
+	}
+	/* Keep both clocks and the full drag target when space runs short. */
+	@container listening (width < 22rem) {
+		.audio__controls {
+			grid-template-columns: 44px repeat(2, minmax(0, 1fr));
+			column-gap: min(var(--so-space-sm), 4cqi);
+		}
+		.audio__play {
+			grid-row: 1 / 3;
+		}
+		.audio__seek {
+			grid-column: 2 / -1;
+			grid-row: 1;
+		}
+		.audio__time:where(:last-child) {
+			justify-self: end;
+		}
+	}
+	.audio__rate {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs) var(--so-space-sm);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	.audio__speed {
+		min-block-size: 44px;
+		max-inline-size: 100%;
+		border: 1px solid currentColor;
+		border-radius: 0;
+		padding-inline: var(--so-space-xs);
+		font: inherit;
+		font-variant-numeric: tabular-nums;
+		color: inherit;
+		background: transparent;
+		cursor: pointer;
+	}
+	.audio__speed :global(option) {
+		background-color: Canvas;
+		color: CanvasText;
+	}
+	@media print {
+		.audio__controls,
+		.audio__rate {
+			display: none;
 		}
 	}
 </style>

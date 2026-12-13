@@ -4,7 +4,7 @@
 	 * standfirst and actions as one group (the Copy part), centred on the height of a large square picture beside them.
 	 * The owner drags the split between the two on the canvas (the container's copyShare, in twelfths of the site grid).
 	 * "Image first" puts the picture in the opening columns instead, by grid placement, so the picture always follows the
-	 * copy in reading order. A published hero with no picture closes to one column of copy, its headline across the page at the
+	 * copy in reading order. A wide illustration takes a row of its own under the copy. A published hero with no picture closes to one column of copy, its headline across the page at the
 	 * display size; the editor keeps the empty slot so a picture can be added.
 	 */
 	import { has } from '../runtime/util.js';
@@ -21,7 +21,9 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'Volunteers laying willow along a riverbank at low water' },
+		image = { src: null, alt: '' },
+		fit,
+		caption = '',
 		printed = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -35,10 +37,24 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	// Show a wide plate at its original ratio. The two-column front keeps its square crop.
+	const pictureFit = $derived(fit ?? (variant_layout === 'wide' ? 'original' : 'crop'));
+	const hasCopy = $derived(has(heading) || has(eyebrow) || has(lead) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
 </script>
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_editing && 'hero--editing', so_o?.root, className]}
+	class={[
+		'hero',
+		'so-section',
+		`hero--tone-${variant_tone}`,
+		`hero--layout-${variant_layout}`,
+		`hero--fit-${pictureFit}`,
+		so_editing && 'hero--editing',
+		!so_editing && !hasCopy && 'hero--picture-only',
+		so_o?.root,
+		className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
@@ -64,9 +80,18 @@
 				</div>
 			{/if}
 		</div>
-		<div class={['hero__figure', printed && has(image) && 'hero__print', so_o?.figure]}>
-			<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-		</div>
+		<figure class={['hero__figure', so_o?.figure]}>
+			<div class={['hero__plate', printed && has(image) && 'hero__print']}>
+				<SoImage
+					{image}
+					eager={so_eager}
+					sizes={variant_layout === 'wide' || !hasCopy ? '100vw' : '(min-width: 1024px) 50vw, 100vw'}
+					frame={so_px?.media}
+					class={['hero__media', so_o?.media]}
+				/>
+			</div>
+			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+		</figure>
 	</div>
 </section>
 
@@ -75,7 +100,7 @@
 	   the page has one section gap (REVIEW.md D1, D11). */
 	/* A taller minimum height (the Section's handle) centres the opening in it. */
 	.hero {
-		container-type: inline-size;
+		container: split-front / inline-size;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -93,6 +118,7 @@
 	/* One column on a phone and tablet, in source order: the copy, then the picture. The split is how many of twelve
 	 * columns the copy takes beside the picture from desktop up: equal halves unless the owner drags it. */
 	.hero__container {
+		container: front-columns / inline-size;
 		--hero-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -167,7 +193,7 @@
 	.hero__figure {
 		grid-area: media;
 		min-width: 0;
-		margin-block-start: var(--so-space-2xl);
+		margin: var(--so-space-2xl) 0 0;
 	}
 	/* The picture: 4:5 on a phone, no rounded corners, a faint paper tint showing until it loads. */
 	:where(.hero__container) :global(.hero__media) {
@@ -183,7 +209,7 @@
 
 	/* On a phone, and beside the picture from desktop, the headline takes the h1 style, so a long one doesn't run to six
 	 * or more lines. */
-	@media (max-width: 599.98px), (min-width: 1024px) {
+	@container split-front (width < 34rem) or (width >= 58rem) {
 		.hero__heading {
 			font-family: var(--so-text-h1-family);
 			font-size: var(--so-text-h1-size);
@@ -194,7 +220,7 @@
 		}
 	}
 
-	@media (min-width: 600px) {
+	@container split-front (min-width: 34rem) {
 		.hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -213,7 +239,7 @@
 	 * taller one's height (REVIEW.md D27). The copy's share of twelve is scaled to the site's column count and rounded
 	 * once, so both edges meet the grid's lines; six by default, two equal halves. "Image first" gives the copy the same
 	 * count of columns, at the end. */
-	@media (min-width: 1024px) {
+	@container split-front (min-width: 58rem) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
@@ -221,7 +247,7 @@
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			grid-template-areas: none;
 			/* On a dense grid the gutters alone can be wider than the row. */
-			column-gap: min(var(--so-grid-gutter), min(100cqi, var(--so-container-content)) / var(--hero-columns));
+			column-gap: min(var(--so-grid-gutter), 100% / var(--hero-columns));
 		}
 		:where(.hero--layout-media-start) .hero__container {
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
@@ -248,6 +274,52 @@
 		}
 	}
 
+	:where(.hero--layout-wide, .hero--picture-only) :global(.hero__media) {
+		aspect-ratio: 3 / 2;
+	}
+	/* A wide illustration runs under the opening. A single picture can stand on its own as a plate. */
+	@container split-front (min-width: 58rem) {
+		.hero__content:where(.hero--layout-wide *) {
+			grid-column: 1 / -1;
+		}
+		.hero__figure:where(.hero--layout-wide *) {
+			grid-area: 2 / 1 / auto / -1;
+			margin-block-start: var(--so-space-2xl);
+		}
+		.hero__heading:where(.hero--layout-wide *) {
+			font-family: var(--so-text-display-family);
+			font-weight: var(--so-text-display-weight);
+			text-transform: var(--so-text-display-transform, none);
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		:where(.hero--layout-wide, .hero--picture-only) :global(.hero__media) {
+			aspect-ratio: 2 / 1;
+		}
+	}
+	:where(.hero--fit-whole) :global(.hero__media) {
+		object-fit: contain;
+	}
+	:where(.hero--fit-original) :global(.hero__media:where(:not(.so-img--placeholder))) {
+		aspect-ratio: auto;
+		object-fit: contain;
+	}
+	.hero__caption {
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	.hero__caption:where(.hero--tone-inverse *) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
 	/* Printed: the picture takes the site's own two inks, its darks the dark ground and its lights the ink on it. The
 	 * print stands where the picture does, and the picture fills it. */
 	.hero__print {
@@ -264,23 +336,24 @@
 		pointer-events: none;
 	}
 	:where(.hero__print) :global(.hero__media) {
+		background-color: var(--so-color-inverse);
 		filter: grayscale(1) contrast(1.5);
 		mix-blend-mode: multiply;
 	}
 
 	/* Published, or in Preview, with no picture: the empty slot goes and the copy keeps one column, its headline at the
 	 * display size from tablet up. */
-	.hero__figure:where(.hero:not(.hero--editing) *):where(:has(> :global(.so-img--placeholder))) {
+	.hero__figure:where(.hero:not(.hero--editing) *):where(:has(:global(.so-img--placeholder))) {
 		display: none;
 	}
-	@media (min-width: 1024px) {
-		:where(.hero:not(.hero--editing)) .hero__container:where(:has(.hero__figure > :global(.so-img--placeholder))) {
+	@container split-front (min-width: 58rem) {
+		:where(.hero:not(.hero--editing)) .hero__container:where(:has(.hero__plate > :global(.so-img--placeholder))) {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.hero__content:where(.hero:not(.hero--editing) .hero__container:has(.hero__figure > :global(.so-img--placeholder)) *) {
+		.hero__content:where(.hero:not(.hero--editing) .hero__container:has(.hero__plate > :global(.so-img--placeholder)) *) {
 			grid-column: 1 / -1;
 		}
-		.hero__heading:where(.hero:not(.hero--editing) .hero__container:has(.hero__figure > :global(.so-img--placeholder)) *) {
+		.hero__heading:where(.hero:not(.hero--editing) .hero__container:has(.hero__plate > :global(.so-img--placeholder)) *) {
 			font-family: var(--so-text-display-family);
 			font-size: var(--so-text-display-size);
 			line-height: var(--so-text-display-line-height);
@@ -288,5 +361,36 @@
 			letter-spacing: var(--so-text-display-tracking);
 			text-transform: var(--so-text-display-transform, none);
 		}
+	}
+
+	/* The editor keeps a button with no destination selectable. A live page drops it and its gap. */
+	.hero__actions:where(:empty) {
+		display: none;
+	}
+	:where(.hero__content) > .hero__lead:where(:first-child),
+	:where(.hero__content) > .hero__actions:where(:first-child) {
+		margin-block-start: 0;
+	}
+
+	/* The inspector can make the column much narrower than the section on a large screen.
+	   Reunite the two sides before a headline or action is forced into a sliver. */
+	@container front-columns (width < 46rem) {
+		.hero__content {
+			grid-area: 1 / 1 / auto / -1;
+		}
+		.hero__figure {
+			grid-area: 2 / 1 / auto / -1;
+			margin-block-start: var(--so-space-2xl);
+		}
+	}
+	.hero__content:where(.hero--picture-only *) {
+		display: none;
+	}
+	.hero__figure:where(.hero--picture-only *) {
+		grid-area: 1 / 1 / auto / -1;
+		margin-block: 0;
+	}
+	.hero:where(.hero--picture-only):where(:has(:global(.so-img--placeholder))) {
+		display: none;
 	}
 </style>

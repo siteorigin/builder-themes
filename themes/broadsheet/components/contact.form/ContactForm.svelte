@@ -632,7 +632,7 @@
 			<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 		{/if}
 	</div>
-	{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+	{#if has(privacyNotice)}<SoRichText id={uid + '-privacy'} data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 	{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 	<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 	<div class="so-form__actions">
@@ -650,7 +650,6 @@
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 				{#if has(heading)}
 					<div class={['so-form__title', postcard && so_o?.postcardTitle]}>
 						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
@@ -675,7 +674,7 @@
 			data-netlify={provider === 'netlify' ? 'true' : undefined}
 			netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
-			aria-describedby={setup ? uid + '-setup' : ready && waiting ? uid + '-script' : undefined}
+			aria-describedby={[setup && uid + '-setup', ready && waiting && uid + '-script', has(privacyNotice) && uid + '-privacy'].filter(Boolean).join(' ') || undefined}
 			aria-busy={status === 'sending'}
 			novalidate={live || undefined}
 			data-keep-draft
@@ -729,6 +728,7 @@
 	 * colours a field is drawn in are set here once for every ground.
 	 */
 	.so-form {
+		container: contact / inline-size;
 		align-content: center;
 		--so-form-ink: var(--so-color-text);
 		--so-form-quiet: var(--so-color-muted);
@@ -1197,6 +1197,8 @@
 	}
 	.so-form__send-label {
 		grid-area: 1 / 1;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 	}
 	.so-form__send-label:where(.so-form__send-label--off) {
 		visibility: hidden;
@@ -1243,7 +1245,7 @@
 	}
 
 	/* From desktop, with words to stand over it: the kicker, heading and standfirst in a start rail, the form beside it. */
-	@media (min-width: 1024px) {
+	@container contact (min-width: 58rem) {
 		.so-form__inner:where(:has(> .so-form__intro)) {
 			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--form-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
@@ -1265,7 +1267,7 @@
 	}
 	.so-form__form:where(.so-form--postcard *) {
 		--so-form-field: var(--so-color-surface);
-		--form-stamp: calc(5.5rem * var(--postcard-stamp-scale) / 100);
+		--form-stamp: min(50cqi, 5.5rem * var(--postcard-stamp-scale) / 100);
 		position: relative;
 		max-width: none;
 		margin-block-start: 0;
@@ -1279,9 +1281,9 @@
 	/* On a phone the card is held: it comes to the screen's edges, with a stamp that can be read on it and a button as wide. */
 	@media (max-width: 599.98px) {
 		.so-form__form:where(.so-form--postcard *) {
-			--form-stamp: calc(7rem * var(--postcard-stamp-scale) / 100);
+			--form-stamp: min(50cqi, 7rem * var(--postcard-stamp-scale) / 100);
 			margin-inline: calc(-1 * var(--so-container-gutter) + var(--so-space-xs));
-			padding: calc(var(--so-container-gutter) - var(--so-space-xs));
+			padding: max(0px, var(--so-container-gutter) - var(--so-space-xs));
 		}
 	}
 	.so-form__stamp {
@@ -1311,7 +1313,7 @@
 		position: absolute;
 		inset-block-end: -0.75rem;
 		inset-inline-end: 38%;
-		inline-size: 7rem;
+		inline-size: min(7rem, var(--form-stamp) * 1.15);
 		color: var(--so-form-ink);
 		opacity: 0.72;
 	}
@@ -1338,13 +1340,15 @@
 		line-height: var(--form-ruling);
 	}
 	/* A sender's line: its name at the start, then the rule to write on. */
-	.so-form__field:where(.so-form__field--line) {
-		grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
-		column-gap: var(--so-space-sm);
-		align-items: end;
-	}
-	.so-form__field:where(.so-form__field--line) > :where(:nth-child(n + 3)) {
-		grid-column: 2;
+	@container (min-width: 16rem) {
+		.so-form__field:where(.so-form__field--line:not(:has([type='file']))) {
+			grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+			align-items: end;
+		}
+		.so-form__field:where(.so-form__field--line:not(:has([type='file']))) > :where(:nth-child(n + 3)) {
+			grid-column: 2;
+		}
 	}
 	.so-form__label:where(.so-form__field--line > *) {
 		padding-block-end: var(--so-space-2xs);
@@ -1364,10 +1368,33 @@
 	}
 	/* The sender's side: its lines, the reason it cannot send yet and the button, as far apart as the form's fields. */
 	.so-form__sender {
+		container-type: inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: inherit;
 		min-width: 0;
+	}
+	/* When text is enlarged or the message side has generous padding, put the greeting under
+	   the stamp. In the narrowest columns there is only one side and one set of insets. */
+	@container contact (min-width: 19rem) {
+		.so-form__field:where(.so-form__field--message) {
+			container-type: inline-size;
+		}
+	}
+	@container contact (max-width: 18.99rem) {
+		.so-form__stamp {
+			inset-inline-end: min(8cqi, var(--so-space-lg));
+			inset-block-start: min(8cqi, var(--so-space-lg));
+		}
+		.so-form__field:where(.so-form__field--message) {
+			display: contents;
+		}
+	}
+	@container (max-width: 18.99rem) {
+		.so-form__label:where(.so-form__field--message > *) {
+			padding-block-start: calc(var(--form-stamp) * 1.25 + var(--so-space-xl));
+			padding-inline-end: 0;
+		}
 	}
 	/* With other fields before the message, or no message, they start below the stamp. */
 	.so-form__form:where(.so-form--postcard-below *) {
@@ -1375,9 +1402,10 @@
 	}
 	.so-form__label:where(.so-form--postcard-below .so-form__field--message > *) {
 		min-block-size: 0;
+		padding-block-start: 0;
 		padding-inline-end: 0;
 	}
-	@media (min-width: 1024px) {
+	@container contact (min-width: 58rem) {
 		.so-form__inner:where(.so-form--postcard *):where(:has(> .so-form__intro)) {
 			grid-template-columns: minmax(0, 1fr);
 			row-gap: var(--so-space-xl);
@@ -1462,6 +1490,7 @@
 		}
 		.so-form__label:where(.so-form__field--message > *) {
 			min-block-size: 0;
+			padding-block-start: 0;
 			padding-inline-end: 0;
 		}
 		.so-form__control:where(.so-form__field--message > textarea) {
@@ -1493,7 +1522,7 @@
 		font-family: var(--so-text-h2-family);
 		font-size: var(--form-sentence-size);
 		line-height: 1.7;
-		font-weight: 400;
+		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.so-form__control:where(.so-form__field--blank > *, .so-form__field--long > *) {
@@ -1505,7 +1534,7 @@
 		font-size: var(--form-sentence-size);
 		line-height: 1.3;
 		font-style: italic;
-		font-weight: 400;
+		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.so-form__control:where(.so-form__field--blank > *) {
@@ -1522,7 +1551,7 @@
 		.so-form__control:where(.so-form__field--blank > *) {
 			field-sizing: content;
 			width: auto;
-			min-width: min(5em, 100%);
+			min-width: min(5em, 100% - 0.3em);
 		}
 	}
 	.so-form__control:where(.so-form__field--blank > select) {
@@ -1566,13 +1595,16 @@
 	.so-form__field:where(.so-form--sentence *):where(:has(.so-form__option)) {
 		margin-block: var(--so-space-lg);
 	}
-	@media (min-width: 768px) {
+	@container contact (min-width: 44rem) {
 		.so-form__form:where(.so-form--sentence *) {
 			--form-sentence-size: calc(var(--so-text-h2-size) * var(--form-sentence-scale) / 100);
 		}
 		.so-form__control:where(.so-form__field--blank > *) {
-			min-width: min(6em, 100%);
+			min-width: min(6em, 100% - 0.3em);
 		}
+	}
+	:where(.so-form--sentence .so-form__form) :global(.so-form__privacy) {
+		margin-block-start: var(--so-space-lg);
 	}
 	.so-form__setup:where(.so-form--sentence *) {
 		margin-block-end: var(--so-space-md);

@@ -9,9 +9,11 @@
 	 * The player shows a YouTube or Vimeo video's poster whole, undimmed, with a small square Play mark on it and the
 	 * host's name small in its corner (REVIEW.md D53), and loads the host's player only when a visitor presses it; a video file plays in the browser's own player, with controls or
 	 * as a muted loop (`playback`), which waits to be played for a visitor who asks for reduced motion. Published, or in
-	 * Preview, with no video the figure goes and the heading group keeps one column; Edit keeps the player's note.
+	 * Preview, with no video only the heading group and any transcript remain; Edit keeps the player's note.
 	 */
+	import SoRichText from '../runtime/RichText.svelte';
 	import { has } from '../runtime/util.js';
+	import { parseVideoUrl } from '../runtime/video.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 
 	let {
@@ -22,7 +24,13 @@
 		title = 'Laying willow at Brockweir, a six-minute film by Ruth Ainsley',
 		url = '',
 		poster = { src: null, alt: '' },
+		showTitle = true,
 		playback = 'controls',
+		posterFit = 'crop',
+		credit = '',
+		transcript = [],
+		transcriptLabel = 'Transcript',
+		openTranscript = false,
 		variant_tone = 'default',
 		so_text,
 		so_editing,
@@ -34,10 +42,13 @@
 	} = $props();
 
 	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasFrame = $derived(so_editing || !!parseVideoUrl(url));
+	const hasCaption = $derived((showTitle && has(title)) || has(credit) || has(transcript));
 </script>
 
 <section
-	class={['video', 'so-section', `video--tone-${variant_tone}`, so_editing && 'video--editing', so_o?.root, className]}
+	hidden={!hasHead && !hasFrame && !has(transcript)}
+	class={['video', 'so-section', `video--tone-${variant_tone}`, posterFit === 'whole' && 'video--whole', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['video__inner', so_o?.container]}>
@@ -50,10 +61,25 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<figure class={['video__figure', so_o?.figure]}>
-			<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
-			{#if has(title)}<figcaption data-so-text={so_text?.('title')} class={['video__caption', so_o?.caption]}>{title}</figcaption>{/if}
-		</figure>
+		{#if hasFrame || has(transcript)}
+			<figure class={['video__figure', so_o?.figure]}>
+				{#if hasFrame}
+					<VideoPlayer {url} title={has(title) ? title : heading} {poster} {playback} class={['video__player', so_o?.player]} />
+				{/if}
+				{#if hasCaption}
+					<figcaption>
+						{#if showTitle && has(title)}<p data-so-text={so_text?.('title')} class={['video__caption', so_o?.caption]}>{title}</p>{/if}
+						{#if has(credit)}<p data-so-text={so_text?.('credit')} class={['video__credit', so_o?.credit]}>{credit}</p>{/if}
+						{#if has(transcript)}
+							<details open={openTranscript} class="video__transcript">
+								<summary data-so-text={so_text?.('transcriptLabel')} class={['video__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+								<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['video__text', so_o?.transcript]} />
+							</details>
+						{/if}
+					</figcaption>
+				{/if}
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -277,19 +303,103 @@
 	/* From desktop, align the introduction with the top of the figure, so a
 	   long headline keeps a few lines. */
 	@media (min-width: 1024px) {
-		.video__inner:where(:has(> .video__head)) {
+		.video__inner:where(:has(> .video__head):has(> .video__figure)) {
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--video-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 	}
 
-	/* Published, or in Preview, with no video to play: the figure goes and the heading group keeps one column. */
-	.video__figure:where(:not(.video--editing *)):where(:not(:has(:global(.so-video:not([data-so-editor-only]))))) {
+	.video__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
+	.video__eyebrow:where(:only-child) {
+		margin-block-end: 0;
+	}
+
+	:where(.video__figure) :global(.so-video) {
+		container: picture / inline-size;
+	}
+	:where(.video--whole) :global(img.so-video__poster) {
+		object-fit: contain !important;
+		background-color: var(--so-color-inverse);
+	}
+	/* A light Play square can sit on a pale poster and a dark one on a night shot. */
+	:where(.video__figure) :global(:where(.so-video--poster) .so-video__icon),
+	:where(.video__figure) :global(:where(.so-video--poster) .so-video__note) {
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--video-mark-on) 76%, transparent);
+	}
+	/* The short provider line must have room to wrap without sitting on Play. */
+	@container picture (width < 18rem) {
+		:where(.video__figure) :global(:where(.so-video__play) .so-video__note) {
+			position: static;
+			max-width: 100%;
+			align-self: end;
+			margin-block-start: auto;
+		}
+		:where(.video__figure) :global(.so-video__icon) {
+			flex: none;
+			margin-block-start: auto !important;
+		}
+	}
+	.video__credit {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-style: italic;
+		text-wrap: pretty;
+	}
+	.video__credit:where(:first-child) {
+		margin-block-start: var(--so-space-sm);
+	}
+	.video__transcript {
+		margin-block-start: var(--so-space-sm);
+	}
+	.video__summary {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		inline-size: fit-content;
+		max-inline-size: 100%;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		cursor: pointer;
+		list-style: none;
+	}
+	.video__summary::-webkit-details-marker {
 		display: none;
 	}
-	@media (min-width: 1024px) {
-		.video__inner:where(:not(.video--editing *)):where(:not(:has(:global(.so-video:not([data-so-editor-only]))))) {
-			grid-template-columns: minmax(0, 1fr);
+	.video__summary::before {
+		content: '+';
+		flex: none;
+		inline-size: 1ch;
+		font-size: var(--so-text-body-size);
+	}
+	.video__summary:where(details[open] > *)::before {
+		content: '\2212';
+	}
+	@media (hover: hover) {
+		.video__summary:where(:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.16em;
 		}
+	}
+	:where(.video__transcript) :global(.video__text) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		max-inline-size: var(--so-container-reading);
+		padding-block: var(--so-space-xs) var(--so-space-md);
 	}
 </style>

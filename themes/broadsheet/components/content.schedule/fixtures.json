@@ -1,0 +1,2126 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"programme-with-booking": {
+		"props": {
+			"eyebrow": "Winter at the lab",
+			"lead": "Doors open at half past five. Each speaker leaves the last twenty minutes for questions.",
+			"actionLabel": "Request a seat",
+			"actionLink": {
+				"type": "email",
+				"target": "lab@example.com"
+			}
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "muted"
+		}
+	},
+	"programme-dark": {
+		"props": {
+			"items": [
+				{
+					"id": "doors",
+					"title": "Doors open",
+					"date": "",
+					"day": "Saturday",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The foyer",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "lead",
+					"title": "A better first paragraph",
+					"date": "",
+					"day": "Saturday",
+					"time": "09:30–10:15",
+					"speaker": "Mira Chen",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "Send a paragraph",
+					"link": {
+						"type": "email",
+						"target": "desk@example.com"
+					}
+				},
+				{
+					"id": "picture",
+					"title": "Printing with two inks",
+					"date": "",
+					"day": "Saturday",
+					"time": "10:30–12:00",
+					"speaker": "Ada West",
+					"place": "The print shop",
+					"details": "",
+					"linkText": "Book a press",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press"
+					}
+				},
+				{
+					"id": "tea",
+					"title": "Tea and questions",
+					"date": "",
+					"day": "Saturday",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The courtyard",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "A day at the press"
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "inverse"
+		}
+	},
+	"index": {
+		"props": {
+			"items": [
+				{
+					"id": "doors",
+					"title": "Doors open",
+					"date": "",
+					"day": "Saturday",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The foyer",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "lead",
+					"title": "A better first paragraph",
+					"date": "",
+					"day": "Saturday",
+					"time": "09:30–10:15",
+					"speaker": "Mira Chen",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "Send a paragraph",
+					"link": {
+						"type": "email",
+						"target": "desk@example.com"
+					}
+				},
+				{
+					"id": "picture",
+					"title": "Printing with two inks",
+					"date": "",
+					"day": "Saturday",
+					"time": "10:30–12:00",
+					"speaker": "Ada West",
+					"place": "The print shop",
+					"details": "",
+					"linkText": "Book a press",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press"
+					}
+				},
+				{
+					"id": "tea",
+					"title": "Tea and questions",
+					"date": "",
+					"day": "Saturday",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The courtyard",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Saturday workshops"
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "default"
+		}
+	},
+	"index-dates": {
+		"props": {
+			"items": [
+				{
+					"id": "bus",
+					"title": "Who rides the night bus?",
+					"date": "2027-01-21",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Ruth Kimani",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Aboard the N9, two researchers asked each rider one question. Ruth brings the answers and a map of the stops where the bus fills up.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "rent",
+					"title": "Can you check a rent figure?",
+					"date": "2027-02-18",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Sam Adeyemi",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Bring a laptop and trace a rent back to the listings. We’ll work out what to do when two ads describe the same apartment.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "terminal",
+					"title": "A home within walking distance",
+					"date": "2027-03-18",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Lena Ortiz",
+					"place": "Third floor, 40 Quay Street",
+					"details": "What changes when we measure the walk to the terminal by the streets people use? We redraw a half-mile circle, block by block.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "muted"
+		}
+	},
+	"index-dark": {
+		"props": {
+			"heading": "A morning at the press",
+			"items": [
+				{
+					"id": "doors",
+					"title": "Doors open",
+					"date": "",
+					"day": "Saturday",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The foyer",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "lead",
+					"title": "A better first paragraph",
+					"date": "",
+					"day": "Saturday",
+					"time": "09:30–10:15",
+					"speaker": "Mira Chen",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "Send a paragraph",
+					"link": {
+						"type": "email",
+						"target": "desk@example.com"
+					}
+				},
+				{
+					"id": "picture",
+					"title": "Printing with two inks",
+					"date": "",
+					"day": "Saturday",
+					"time": "10:30–12:00",
+					"speaker": "Ada West",
+					"place": "The print shop",
+					"details": "",
+					"linkText": "Book a press",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press"
+					}
+				},
+				{
+					"id": "tea",
+					"title": "Tea and questions",
+					"date": "",
+					"day": "Saturday",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The courtyard",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "inverse"
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "Next talk",
+			"items": [
+				{
+					"id": "bus",
+					"title": "Who rides the night bus?",
+					"date": "2027-01-21",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Ruth Kimani",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Aboard the N9, two researchers asked each rider one question. Ruth brings the answers and a map of the stops where the bus fills up.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"one-no-intro": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "lead",
+					"title": "A better first paragraph",
+					"date": "",
+					"day": "Saturday",
+					"time": "09:30–10:15",
+					"speaker": "Mira Chen",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "Send a paragraph",
+					"link": {
+						"type": "email",
+						"target": "desk@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"one-date": {
+		"props": {
+			"headingLevel": "h6",
+			"items": [
+				{
+					"id": "date",
+					"title": "Applications close",
+					"date": "2028-02-29",
+					"day": "",
+					"time": "",
+					"speaker": "",
+					"place": "",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"hours": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "Breakfast",
+					"date": "",
+					"day": "",
+					"time": "08:30",
+					"speaker": "",
+					"place": "",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "First reading",
+					"date": "",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "Last reading",
+					"date": "",
+					"day": "",
+					"time": "17:00",
+					"speaker": "",
+					"place": "",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "default"
+		}
+	},
+	"undated": {
+		"props": {
+			"heading": "Reading circle",
+			"items": [
+				{
+					"id": "one",
+					"title": "The waterfront",
+					"date": "",
+					"day": "",
+					"time": "",
+					"speaker": "",
+					"place": "",
+					"details": "Bring a book about the harbour.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "The water table",
+					"date": "",
+					"day": "",
+					"time": "",
+					"speaker": "Sam Adeyemi",
+					"place": "Online",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"recurring": {
+		"props": {
+			"heading": "Our regular meetings",
+			"items": [
+				{
+					"id": "bus",
+					"title": "Who rides the night bus?",
+					"date": "2027-01-21",
+					"day": "First Thursday of each month",
+					"time": "18:00–19:00",
+					"speaker": "Ruth Kimani",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Aboard the N9, two researchers asked each rider one question. Ruth brings the answers and a map of the stops where the bus fills up.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "night",
+					"title": "Evening reading",
+					"date": "",
+					"day": "Every Wednesday",
+					"time": "18:30",
+					"speaker": "",
+					"place": "",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "default"
+		}
+	},
+	"short-date": {
+		"props": {
+			"dateStyle": "short",
+			"items": [
+				{
+					"id": "bus",
+					"title": "Who rides the night bus?",
+					"date": "2027-01-21",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Ruth Kimani",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Aboard the N9, two researchers asked each rider one question. Ruth brings the answers and a map of the stops where the bus fills up.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "rent",
+					"title": "Can you check a rent figure?",
+					"date": "2027-02-18",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Sam Adeyemi",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Bring a laptop and trace a rent back to the listings. We’ll work out what to do when two ads describe the same apartment.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"full-date-index": {
+		"props": {
+			"dateStyle": "full",
+			"items": [
+				{
+					"id": "rent",
+					"title": "Can you check a rent figure?",
+					"date": "2027-02-18",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Sam Adeyemi",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Bring a laptop and trace a rent back to the listings. We’ll work out what to do when two ads describe the same apartment.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "terminal",
+					"title": "A home within walking distance",
+					"date": "2027-03-18",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Lena Ortiz",
+					"place": "Third floor, 40 Quay Street",
+					"details": "What changes when we measure the walk to the terminal by the streets people use? We redraw a half-mile circle, block by block.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "default"
+		}
+	},
+	"missing-destinations": {
+		"props": {
+			"items": [
+				{
+					"id": "lead",
+					"title": "A better first paragraph",
+					"date": "",
+					"day": "Saturday",
+					"time": "09:30–10:15",
+					"speaker": "Mira Chen",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "Send a paragraph",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture",
+					"title": "Printing with two inks",
+					"date": "",
+					"day": "Saturday",
+					"time": "10:30–12:00",
+					"speaker": "Ada West",
+					"place": "The print shop",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press"
+					}
+				}
+			],
+			"actionLabel": "Book a place",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"empty-list": {
+		"props": {
+			"items": [],
+			"lead": "We’ll publish the next three dates in September."
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "What we learnt in a year on the ferries, and what might change before next spring",
+			"lead": "We want to hear from the early shift, the night shift and the people who plan the route. Tell us which sailing you take and how long you wait at the terminal.",
+			"items": [
+				{
+					"id": "long",
+					"title": "How a timetable for the whole city can still miss the last boat home",
+					"date": "2028-02-29",
+					"day": "",
+					"time": "16:30–17:30 Central European Time",
+					"speaker": "The transport committee, with Lena Ortiz, Ruth Kimani and an interpreter",
+					"place": "Community meeting room, third floor of the old municipal archives, opposite the post office",
+					"details": "A walk through a century of services along the harbour. Pick up a map at the east door. The session will run from 16:30–17:30 with questions in the last fifteen minutes.",
+					"linkText": "Request a seat and a large-print copy of the harbour map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "rent",
+					"title": "Can you check a rent figure?",
+					"date": "2027-02-18",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Sam Adeyemi",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Bring a laptop and trace a rent back to the listings. We’ll work out what to do when two ads describe the same apartment.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "terminal",
+					"title": "A home within walking distance",
+					"date": "2027-03-18",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Lena Ortiz",
+					"place": "Third floor, 40 Quay Street",
+					"details": "What changes when we measure the walk to the terminal by the streets people use? We redraw a half-mile circle, block by block.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "inverse"
+		}
+	},
+	"long-index": {
+		"props": {
+			"items": [
+				{
+					"id": "long",
+					"title": "How a timetable for the whole city can still miss the last boat home",
+					"date": "2028-02-29",
+					"day": "",
+					"time": "16:30–17:30 Central European Time",
+					"speaker": "The transport committee, with Lena Ortiz, Ruth Kimani and an interpreter",
+					"place": "Community meeting room, third floor of the old municipal archives, opposite the post office",
+					"details": "A walk through a century of services along the harbour. Pick up a map at the east door. The session will run from 16:30–17:30 with questions in the last fifteen minutes.",
+					"linkText": "Request a seat and a large-print copy of the harbour map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "muted"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"id": "long",
+					"title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+					"date": "2028-02-29",
+					"day": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"time": "18:00XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"speaker": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"place": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+					"details": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"linkText": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "لقاءات مفتوحة",
+			"lead": "أحاديث في المكتبة من ١٦:٣٠–١٧:٣٠",
+			"items": [
+				{
+					"id": "one",
+					"title": "من يستقل الحافلة بعد منتصف الليل؟",
+					"date": "2027-03-16",
+					"day": "",
+					"time": "١٦:٣٠–١٧:٣٠",
+					"speaker": "مريم حسن",
+					"place": "المكتبة العامة",
+					"details": "حوار مع فريق النقل حول رحلات العودة من العمل.",
+					"linkText": "احجز مقعدًا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				},
+				{
+					"id": "two",
+					"title": "ساعة للقراءة",
+					"date": "2027-04-12",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "سارة علي",
+					"place": "قاعة القراءة",
+					"details": "ندوة مفتوحة للجميع من 18:00–19:00 كل أسبوع.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		},
+		"lang": "ar"
+	},
+	"rtl-index": {
+		"props": {
+			"heading": "لقاءات مفتوحة",
+			"lead": "أحاديث في المكتبة من ١٦:٣٠–١٧:٣٠",
+			"items": [
+				{
+					"id": "one",
+					"title": "من يستقل الحافلة بعد منتصف الليل؟",
+					"date": "2027-03-16",
+					"day": "",
+					"time": "١٦:٣٠–١٧:٣٠",
+					"speaker": "مريم حسن",
+					"place": "المكتبة العامة",
+					"details": "حوار مع فريق النقل حول رحلات العودة من العمل.",
+					"linkText": "احجز مقعدًا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				},
+				{
+					"id": "two",
+					"title": "ساعة للقراءة",
+					"date": "2027-04-12",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "سارة علي",
+					"place": "قاعة القراءة",
+					"details": "ندوة مفتوحة للجميع من 18:00–19:00 كل أسبوع.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "公開講座",
+			"items": [
+				{
+					"id": "one",
+					"title": "夜のバスに乗るのは誰か",
+					"date": "2027-11-05",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "山田明",
+					"place": "図書館三階",
+					"details": "仕事帰りの乗客に話を聞きました。",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		},
+		"lang": "ja"
+	},
+	"access-note": {
+		"props": {
+			"items": [
+				{
+					"id": "bus",
+					"title": "Who rides the night bus?",
+					"date": "2027-01-21",
+					"day": "",
+					"time": "18:00–19:00",
+					"speaker": "Ruth Kimani",
+					"place": "Third floor, 40 Quay Street",
+					"details": "Aboard the N9, two researchers asked each rider one question. Ruth brings the answers and a map of the stops where the bus fills up.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Step-free access is through the courtyard on Quay Street. The lift is next to the letterpress.",
+			"actionLabel": "Get directions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			}
+		},
+		"variants": {
+			"layout": "programme",
+			"tone": "default"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Ten days at the press",
+			"items": [
+				{
+					"id": "event-1",
+					"title": "Finding a story",
+					"date": "2027-04-20",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-2",
+					"title": "The first paragraph",
+					"date": "2027-04-20",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-3",
+					"title": "Portraits in two inks",
+					"date": "2027-04-20",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-4",
+					"title": "Reading a map",
+					"date": "2027-04-20",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-5",
+					"title": "A short history of wood type",
+					"date": "2027-04-20",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-6",
+					"title": "An hour in the bindery",
+					"date": "2027-04-20",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-7",
+					"title": "Writing a caption",
+					"date": "2027-04-20",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-8",
+					"title": "The evening reading",
+					"date": "2027-04-20",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-9",
+					"title": "Finding a story",
+					"date": "2027-04-21",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-10",
+					"title": "The first paragraph",
+					"date": "2027-04-21",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-11",
+					"title": "Portraits in two inks",
+					"date": "2027-04-21",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-12",
+					"title": "Reading a map",
+					"date": "2027-04-21",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-13",
+					"title": "A short history of wood type",
+					"date": "2027-04-21",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-14",
+					"title": "An hour in the bindery",
+					"date": "2027-04-21",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-15",
+					"title": "Writing a caption",
+					"date": "2027-04-21",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-16",
+					"title": "The evening reading",
+					"date": "2027-04-21",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-17",
+					"title": "Finding a story",
+					"date": "2027-04-22",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-18",
+					"title": "The first paragraph",
+					"date": "2027-04-22",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-19",
+					"title": "Portraits in two inks",
+					"date": "2027-04-22",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-20",
+					"title": "Reading a map",
+					"date": "2027-04-22",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-21",
+					"title": "A short history of wood type",
+					"date": "2027-04-22",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-22",
+					"title": "An hour in the bindery",
+					"date": "2027-04-22",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-23",
+					"title": "Writing a caption",
+					"date": "2027-04-22",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-24",
+					"title": "The evening reading",
+					"date": "2027-04-22",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-25",
+					"title": "Finding a story",
+					"date": "2027-04-23",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-26",
+					"title": "The first paragraph",
+					"date": "2027-04-23",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-27",
+					"title": "Portraits in two inks",
+					"date": "2027-04-23",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-28",
+					"title": "Reading a map",
+					"date": "2027-04-23",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-29",
+					"title": "A short history of wood type",
+					"date": "2027-04-23",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-30",
+					"title": "An hour in the bindery",
+					"date": "2027-04-23",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-31",
+					"title": "Writing a caption",
+					"date": "2027-04-23",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-32",
+					"title": "The evening reading",
+					"date": "2027-04-23",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-33",
+					"title": "Finding a story",
+					"date": "2027-04-24",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-34",
+					"title": "The first paragraph",
+					"date": "2027-04-24",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-35",
+					"title": "Portraits in two inks",
+					"date": "2027-04-24",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-36",
+					"title": "Reading a map",
+					"date": "2027-04-24",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-37",
+					"title": "A short history of wood type",
+					"date": "2027-04-24",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-38",
+					"title": "An hour in the bindery",
+					"date": "2027-04-24",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-39",
+					"title": "Writing a caption",
+					"date": "2027-04-24",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-40",
+					"title": "The evening reading",
+					"date": "2027-04-24",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-41",
+					"title": "Finding a story",
+					"date": "2027-04-25",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-42",
+					"title": "The first paragraph",
+					"date": "2027-04-25",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-43",
+					"title": "Portraits in two inks",
+					"date": "2027-04-25",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-44",
+					"title": "Reading a map",
+					"date": "2027-04-25",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-45",
+					"title": "A short history of wood type",
+					"date": "2027-04-25",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-46",
+					"title": "An hour in the bindery",
+					"date": "2027-04-25",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-47",
+					"title": "Writing a caption",
+					"date": "2027-04-25",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-48",
+					"title": "The evening reading",
+					"date": "2027-04-25",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-49",
+					"title": "Finding a story",
+					"date": "2027-04-26",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-50",
+					"title": "The first paragraph",
+					"date": "2027-04-26",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-51",
+					"title": "Portraits in two inks",
+					"date": "2027-04-26",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-52",
+					"title": "Reading a map",
+					"date": "2027-04-26",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-53",
+					"title": "A short history of wood type",
+					"date": "2027-04-26",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-54",
+					"title": "An hour in the bindery",
+					"date": "2027-04-26",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-55",
+					"title": "Writing a caption",
+					"date": "2027-04-26",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-56",
+					"title": "The evening reading",
+					"date": "2027-04-26",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-57",
+					"title": "Finding a story",
+					"date": "2027-04-27",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-58",
+					"title": "The first paragraph",
+					"date": "2027-04-27",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-59",
+					"title": "Portraits in two inks",
+					"date": "2027-04-27",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-60",
+					"title": "Reading a map",
+					"date": "2027-04-27",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-61",
+					"title": "A short history of wood type",
+					"date": "2027-04-27",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-62",
+					"title": "An hour in the bindery",
+					"date": "2027-04-27",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-63",
+					"title": "Writing a caption",
+					"date": "2027-04-27",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-64",
+					"title": "The evening reading",
+					"date": "2027-04-27",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-65",
+					"title": "Finding a story",
+					"date": "2027-04-28",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-66",
+					"title": "The first paragraph",
+					"date": "2027-04-28",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-67",
+					"title": "Portraits in two inks",
+					"date": "2027-04-28",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-68",
+					"title": "Reading a map",
+					"date": "2027-04-28",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-69",
+					"title": "A short history of wood type",
+					"date": "2027-04-28",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-70",
+					"title": "An hour in the bindery",
+					"date": "2027-04-28",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-71",
+					"title": "Writing a caption",
+					"date": "2027-04-28",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-72",
+					"title": "The evening reading",
+					"date": "2027-04-28",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-73",
+					"title": "Finding a story",
+					"date": "2027-04-29",
+					"day": "",
+					"time": "09:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-74",
+					"title": "The first paragraph",
+					"date": "2027-04-29",
+					"day": "",
+					"time": "10:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-75",
+					"title": "Portraits in two inks",
+					"date": "2027-04-29",
+					"day": "",
+					"time": "11:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-76",
+					"title": "Reading a map",
+					"date": "2027-04-29",
+					"day": "",
+					"time": "12:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-77",
+					"title": "A short history of wood type",
+					"date": "2027-04-29",
+					"day": "",
+					"time": "13:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-78",
+					"title": "An hour in the bindery",
+					"date": "2027-04-29",
+					"day": "",
+					"time": "14:00",
+					"speaker": "",
+					"place": "The library",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-79",
+					"title": "Writing a caption",
+					"date": "2027-04-29",
+					"day": "",
+					"time": "15:00",
+					"speaker": "",
+					"place": "The press",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-80",
+					"title": "The evening reading",
+					"date": "2027-04-29",
+					"day": "",
+					"time": "16:00",
+					"speaker": "",
+					"place": "The reading room",
+					"details": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "default"
+		}
+	},
+	"narrow-dates": {
+		"props": {
+			"dateStyle": "short"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:dateShare": 2
+				}
+			}
+		}
+	},
+	"wide-dates": {
+		"props": {
+			"note": "The reading room opens at 17:30. The last bus leaves at 20:15."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:dateShare": 4
+				}
+			}
+		}
+	}
+}

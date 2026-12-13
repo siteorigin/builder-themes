@@ -2,7 +2,7 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"description": "A statement headline, italic introduction and optional dateline. Centre it over the page, align it to the start, or set the actions beside the introduction in a banner.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -58,7 +58,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Use Heading 1 once, for the page title. The level sets the page outline.",
 			"group": "Text"
 		},
 		"headingEntrance": {
@@ -75,7 +75,7 @@
 					"label": "Words"
 				}
 			],
-			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"description": "Reveal one word at a time when the heading comes into view. The whole heading appears at once with reduced motion.",
 			"group": "Text"
 		},
 		"lead": {
@@ -90,7 +90,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button to visitors."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -105,7 +106,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button to visitors."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -409,6 +411,24 @@
 					"label": "Headline across the page"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"actions",
+					"secondaryAction"
+				]
+			]
 		}
 	}
 }

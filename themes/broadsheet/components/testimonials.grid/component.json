@@ -2,7 +2,7 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Testimonials",
-	"description": "Quotes from clients with attribution, where the quote came from, and an optional portrait. One quote can be featured.",
+	"description": "Lay out readers’ letters or short reviews in columns or on a single reading measure. Sign with a town, a portrait or initials, link to the original and add a reply.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -85,14 +85,23 @@
 				},
 				"role": {
 					"type": "string",
-					"label": "Role",
+					"label": "Town or role",
 					"default": ""
 				},
 				"source": {
 					"type": "string",
 					"label": "Source",
 					"default": "",
-					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy."
+					"description": "Name the piece the reader is answering or the place the quote first appeared."
+				},
+				"sourceLink": {
+					"type": "link",
+					"label": "Source link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. The source prints as plain text without a link."
 				},
 				"portrait": {
 					"type": "image",
@@ -102,11 +111,31 @@
 						"alt": ""
 					}
 				},
+				"initials": {
+					"type": "string",
+					"label": "Initials",
+					"default": "",
+					"maxLength": 4,
+					"description": "Shown in place of a portrait."
+				},
+				"reply": {
+					"type": "string",
+					"label": "Reply",
+					"default": "",
+					"multiline": true,
+					"description": "A response from the editor or author, set after the signature."
+				},
+				"replyBy": {
+					"type": "string",
+					"label": "Reply by",
+					"default": "",
+					"description": "Printed above the reply, for example “The editors” or the name of the author."
+				},
 				"featured": {
 					"type": "boolean",
 					"label": "Set large",
 					"default": false,
-					"description": "Set this quote in larger type. Use it on the first quote, whose column widens to hold it, and on one quote only."
+					"description": "For emphasis, set a letter in larger type. The first column widens when the opening letter is set large."
 				}
 			},
 			"default": [
@@ -120,7 +149,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-2",
@@ -132,7 +168,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				},
 				{
 					"id": "item-3",
@@ -144,7 +187,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"initials": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"replyBy": "",
+					"reply": ""
 				}
 			],
 			"max": 12,
@@ -160,7 +210,10 @@
 		"items.name",
 		"items.role",
 		"items.source",
-		"items.portrait"
+		"items.portrait",
+		"items.initials",
+		"items.replyBy",
+		"items.reply"
 	],
 	"outline": {
 		"root": {
@@ -238,7 +291,7 @@
 												{
 													"kind": "text",
 													"id": "featuredCard-name",
-													"tag": "cite",
+													"tag": "span",
 													"text": {
 														"$item": "name"
 													}
@@ -252,11 +305,49 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "link",
 													"id": "featuredCard-source",
-													"tag": "span",
-													"text": {
+													"label": {
 														"$item": "source"
+													},
+													"link": {
+														"$item": "sourceLink"
+													},
+													"when": {
+														"$item": "source"
+													},
+													"appearance": "link"
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"tag": "div",
+											"id": "featuredCard-answer",
+											"when": {
+												"$item": "reply"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "featuredCard-replyBy",
+													"tag": "p",
+													"text": {
+														"$item": "replyBy"
+													},
+													"when": {
+														"$item": "replyBy"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "featuredCard-reply",
+													"tag": "p",
+													"text": {
+														"$item": "reply"
+													},
+													"when": {
+														"$item": "reply"
 													}
 												}
 											]
@@ -294,7 +385,7 @@
 												{
 													"kind": "text",
 													"id": "card-name",
-													"tag": "cite",
+													"tag": "span",
 													"text": {
 														"$item": "name"
 													}
@@ -308,11 +399,49 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "link",
 													"id": "card-source",
-													"tag": "span",
-													"text": {
+													"label": {
 														"$item": "source"
+													},
+													"link": {
+														"$item": "sourceLink"
+													},
+													"when": {
+														"$item": "source"
+													},
+													"appearance": "link"
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"tag": "div",
+											"id": "card-answer",
+											"when": {
+												"$item": "reply"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "card-replyBy",
+													"tag": "p",
+													"text": {
+														"$item": "replyBy"
+													},
+													"when": {
+														"$item": "replyBy"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "card-reply",
+													"tag": "p",
+													"text": {
+														"$item": "reply"
+													},
+													"when": {
+														"$item": "reply"
 													}
 												}
 											]
@@ -349,14 +478,12 @@
 			"nodeId": "grid",
 			"label": "Grid",
 			"styleControls": [
-				"gridTemplate",
-				"gridAutoFlow",
 				"rowGap"
 			]
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Letter",
 			"styleControls": [
 				"background",
 				"border",
@@ -384,7 +511,7 @@
 		},
 		"featuredCard": {
 			"nodeId": "featuredCard",
-			"label": "Large testimonial",
+			"label": "Large letter",
 			"styleControls": [
 				"background",
 				"border",
@@ -438,11 +565,78 @@
 		"portrait": {
 			"nodeId": "portrait",
 			"label": "Portrait",
-			"list": "items",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Portrait frame",
 			"styleControls": [
 				"width",
-				"aspectRatio"
-			]
+				"aspectRatio",
+				"radius"
+			],
+			"list": "items"
+		},
+		"initials": {
+			"nodeId": "initials",
+			"label": "Initials",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Town or role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"replyBy": {
+			"nodeId": "replyBy",
+			"label": "Reply by",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"reply": {
+			"nodeId": "reply",
+			"label": "Reply",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -474,6 +668,21 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"clippedPictures": [
+		"portrait"
+	],
+	"shownWhen": {
+		"items.initials": {
+			"lacks": [
+				"items.portrait"
+			]
+		},
+		"items.replyBy": {
+			"has": [
+				"items.reply"
+			]
 		}
 	}
 }

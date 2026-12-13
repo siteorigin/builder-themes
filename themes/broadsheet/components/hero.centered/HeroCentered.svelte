@@ -26,6 +26,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -35,7 +36,9 @@
 	} = $props();
 
 	/** Banner with words for both of its columns: the standfirst, and something after the rule. */
-	const columned = $derived(variant_layout === 'banner' && has(lead) && (has(primaryLabel) || has(secondaryLabel) || has(note)));
+	const hasAction = $derived((has(primaryLabel) && (so_editing || has(primaryLink))) || (has(secondaryLabel) && (so_editing || has(secondaryLink))));
+	const empty = $derived(!has(eyebrow) && !has(heading) && !has(lead) && !hasAction && !has(note));
+	const columned = $derived(variant_layout === 'banner' && has(lead) && (hasAction || has(note)));
 </script>
 
 {#snippet standfirst()}
@@ -57,7 +60,18 @@
 {/snippet}
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, variant_layout === 'default' && 'hero--centred', columned && 'hero--columned', so_px?.root && 'so-px', so_o?.root, className]}
+	class={[
+		'hero',
+		'so-section',
+		`hero--tone-${variant_tone}`,
+		`hero--layout-${variant_layout}`,
+		variant_layout === 'default' && 'hero--centred',
+		columned && 'hero--columned',
+		empty && !so_editing && !so_o?.root && 'hero--empty',
+		so_px?.root && 'so-px',
+		so_o?.root,
+		className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
@@ -86,6 +100,7 @@
 	/* The page's lead, with a section's room above and below: the next section follows at the ordinary section gap, so
 	   the page has one section gap (REVIEW.md D1, D11). */
 	.hero {
+		container: statement / inline-size;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -207,11 +222,11 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	.hero__note:where(.hero__lead + *, .hero__aside > :first-child) {
+	.hero__note:where(.hero__lead + *, .hero__aside > :first-child, .hero__actions:empty + *) {
 		margin-block-start: var(--so-space-sm);
 	}
 	/* After the actions the note is practical small print, not a dateline: sentence case on the reading measure. */
-	.hero__note:where(.hero__actions + *) {
+	.hero__note:where(.hero__actions:not(:empty) + *) {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -276,7 +291,7 @@
 	.hero__aside {
 		display: contents;
 	}
-	@media (min-width: 1024px) {
+	@container statement (min-width: 58rem) {
 		.hero__container:where(.hero--layout-banner *) {
 			container-type: inline-size;
 		}
@@ -286,8 +301,8 @@
 		}
 		.hero__container:where(.hero--columned *) {
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--hero-banner-split) / 12)) minmax(0, 1fr);
-			column-gap: var(--so-grid-gutter);
+			grid-template-columns: minmax(0, calc((100% - min(15%, var(--so-grid-gutter))) * var(--hero-banner-split) / 12)) minmax(0, 1fr);
+			column-gap: min(15%, var(--so-grid-gutter));
 			align-items: start;
 		}
 		.hero__eyebrow:where(.hero--columned *) {
@@ -313,7 +328,7 @@
 			min-width: 0;
 		}
 		/* Alone, the note closes level with the standfirst's end, and the actions open level with its start. */
-		.hero__aside:where(:not(:has(> .hero__actions))) {
+		.hero__aside:where(:not(:has(> .hero__actions:not(:empty)))) {
 			grid-template-rows: 1fr auto;
 		}
 		.hero__aside:where(:not(:has(> .hero__note))) {
@@ -329,5 +344,17 @@
 		.hero__note:where(.hero--columned *) {
 			grid-row: 2;
 		}
+	}
+
+	/* The editor keeps a button with no destination selectable. A live page drops it and its gap. */
+	.hero:where(.hero--empty) {
+		display: none;
+	}
+	.hero__actions:where(:empty) {
+		display: none;
+	}
+	:where(.hero__container) > .hero__lead:where(:first-child),
+	:where(.hero__container) > .hero__actions:where(:first-child) {
+		margin-block-start: 0;
 	}
 </style>

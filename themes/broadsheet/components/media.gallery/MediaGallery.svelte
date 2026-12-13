@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Broadsheet's gallery, shown as a gallery shows works: every picture whole, never cropped, centred on a mat of the
-	 * same shape for every picture, with its caption in the label face under the mat (REVIEW.md D51). The first picture
+	 * same shape for every picture, with its caption in the label face under the mat (REVIEW.md D51). By default the first picture
 	 * takes the row on a wider mat; the rest stand two across on a tablet and three from desktop, so the rows stay level
 	 * and the captions line up whatever shapes the pictures are. A grid whose columns the author set keeps every picture
 	 * to one cell of it. The kicker, headline and italic standfirst stand over the pictures on their start edge. A picture
@@ -32,6 +32,8 @@
 			{ id: 'plate-6', image: { assetId: null, alt: '' }, caption: 'First light on the eleventh night, and the first crossing on the new deck.', action: 'image', link: { type: 'none', target: '' } }
 		],
 		imageEntrance = 'none',
+		matShape = 'landscape',
+		variant_layout = 'lead',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -44,12 +46,16 @@
 
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
-	// How wide each picture is drawn: inside its mat, the first across the row, the rest a third of it from desktop and
-	// half on a tablet.
+	const leading = $derived(variant_layout === 'lead');
+	const remaining = $derived((images?.length ?? 0) - (leading ? 1 : 0));
+	// Keep a pair on the same row. Give one picture the whole measure.
+	const single = $derived(variant_layout === 'single' || remaining <= 1);
+	const pairs = $derived(variant_layout === 'pairs' || remaining === 2);
 	function sizesFor(index) {
 		// A grid the author styled may have columns of any width, so the browser is told the most.
 		if (styled(so_o?.grid)) return '100vw';
-		if (index === 0) return '(min-width: 1280px) 1120px, (min-width: 600px) 90vw, 85vw';
+		if (single || (leading && index === 0)) return '(min-width: 1280px) 1120px, (min-width: 600px) 90vw, 85vw';
+		if (pairs) return '(min-width: 1280px) 560px, (min-width: 600px) 46vw, 85vw';
 		return '(min-width: 1280px) 340px, (min-width: 1024px) 28vw, (min-width: 600px) 42vw, 85vw';
 	}
 	/**
@@ -59,14 +65,14 @@
 	function destination(item) {
 		if (item.action !== 'link' || has(item.caption)) return '';
 		const href = typeof item.link?.href === 'string' ? item.link.href.trim() : '';
-		if (!/^(https?:|mailto:|tel:|\/)/i.test(href)) return '';
+		if (!/^(https?:|mailto:|tel:|#|\/)/i.test(href)) return '';
 		return href.replace(/^(https?:\/\/(www\.)?|mailto:|tel:)/i, '').replace(/\/$/, '') || href;
 	}
 	// A picture whose link resolves carries a mark after its caption: across for a page of this site, up and out for an
 	// address elsewhere.
 	function linkMark(item) {
 		if (item.action !== 'link' || !has(item.link)) return '';
-		return /^\/(?!\/)/.test(String(item.link.href).trim()) ? 'gallery__figure--link' : 'gallery__figure--outbound';
+		return /^(?:#|\/(?!\/))/.test(String(item.link.href).trim()) ? 'gallery__figure--link' : 'gallery__figure--outbound';
 	}
 	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
 
@@ -75,7 +81,8 @@
 </script>
 
 <section
-	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
+	hidden={!hasHead && !has(images)}
+	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, `gallery--mat-${matShape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['gallery__inner', so_o?.container]}>
@@ -89,9 +96,10 @@
 			</div>
 		{/if}
 		{#if has(images)}
-			<ul class={['gallery__grid', so_o?.grid]}>
+			<ul role="list" class={['gallery__grid', single && 'gallery__grid--single', pairs && 'gallery__grid--pairs', so_o?.grid]}>
 				{#each images as item, index (item.id)}
-					<li class="gallery__item">
+					{@const where = destination(item)}
+					<li class={['gallery__item', index === 0 && leading && 'gallery__item--lead']}>
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', linkMark(item), so_o?.item, so_oi?.[item.id]?.item]}>
 								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
@@ -104,8 +112,18 @@
 										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
 									/>
 								</div>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-								{#if destination(item)}<span class={['gallery__caption', so_o?.caption]}>{destination(item)}</span>{/if}
+								{#if has(item.caption) || where || has(item.credit)}
+									<figcaption class={['gallery__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>
+										{#if has(item.caption)}
+											<span data-so-text={so_text?.('images.caption', item.id)}>{item.caption}</span>
+										{:else if where}
+											<bdi>{where}</bdi>
+										{/if}
+										{#if has(item.credit)}
+											{#if has(item.caption) || where}{' · '}{/if}<span data-so-text={so_text?.('images.credit', item.id)} class={['gallery__credit', so_o?.credit, so_oi?.[item.id]?.credit]}>{item.credit}</span>
+										{/if}
+									</figcaption>
+								{/if}
 							</figure>
 						</SoAction>
 					</li>
@@ -117,6 +135,7 @@
 
 <style>
 	.gallery {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -132,6 +151,7 @@
 	}
 
 	.gallery__inner {
+		container: gallery / inline-size;
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -204,11 +224,26 @@
 	   and centred inside it (REVIEW.md D51). */
 	.gallery__mat {
 		display: grid;
+		--gallery-inset: 100;
 		place-items: center;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		overflow: clip;
 		aspect-ratio: 4 / 3;
-		padding: var(--so-space-lg);
+		padding: min(10%, calc(var(--so-space-lg) * var(--gallery-inset) / 100));
 		border-radius: var(--so-radius-md);
 		background-color: color-mix(in srgb, currentColor 6%, transparent);
+	}
+	:where(.gallery--mat-square) .gallery__mat {
+		--gallery-shape: 1;
+		aspect-ratio: var(--gallery-shape);
+	}
+	:where(.gallery--mat-portrait) .gallery__mat {
+		--gallery-shape: 4 / 5;
+		aspect-ratio: var(--gallery-shape);
+	}
+	:where(.gallery--mat-wide) .gallery__mat {
+		--gallery-shape: 16 / 9;
+		aspect-ratio: var(--gallery-shape);
 	}
 	:where(.gallery__mat) :global(.gallery__image) {
 		grid-area: 1 / 1;
@@ -234,6 +269,9 @@
 	}
 	:where(.gallery--tone-inverse) .gallery__caption {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	.gallery__credit {
+		font-style: italic;
 	}
 	/* A picture that links says so after its caption: across for a page of this site, up and out for elsewhere. */
 	.gallery__caption:where(.gallery__figure--link *)::after {
@@ -265,29 +303,31 @@
 	 * the first picture keeps to one cell on the same mat as the rest. Any other style of the grid, such as its gap,
 	 * leaves it set.
 	 */
-	.gallery__item:where(:first-child) {
+	.gallery__item:where(.gallery__item--lead) {
 		--_so-grid-cap: 1;
 		grid-column: 1 / calc(-1 * var(--_so-grid-cap));
 	}
 
-	@media (min-width: 600px) {
-		.gallery__grid {
+	@container gallery (min-width: 34rem) {
+		.gallery__grid:where(:not(.gallery__grid--single)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		/* Across the row, the first picture's mat is wider, so a picture of any shape stands large without filling the
 		   screen. */
-		.gallery__item:where(:first-child) {
+		.gallery__item:where(.gallery__item--lead) {
 			--gallery-lead-shape: calc(var(--_so-grid-cap) * 16 / 9);
 			--gallery-lead-room: calc(var(--_so-grid-cap) * var(--so-space-xl));
 		}
-		.gallery__mat:where(.gallery__item:first-child *) {
-			aspect-ratio: var(--gallery-lead-shape, 4 / 3);
-			padding: var(--gallery-lead-room, var(--so-space-lg));
+		.gallery__mat:where(.gallery__item--lead *) {
+			aspect-ratio: var(--gallery-lead-shape, var(--gallery-shape, 4 / 3));
+			padding: min(10%, calc(var(--gallery-lead-room, var(--so-space-lg)) * var(--gallery-inset) / 100));
 		}
 	}
-	@media (min-width: 1024px) {
-		.gallery__grid {
+	@container gallery (min-width: 58rem) {
+		.gallery__grid:where(:not(.gallery__grid--pairs, .gallery__grid--single)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.gallery__grid {
 			row-gap: var(--so-space-2xl);
 			column-gap: var(--so-space-xl);
 		}

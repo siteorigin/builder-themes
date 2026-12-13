@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, in a choice of proportions (1:1, 2:1, 1:2, 3:2 or 2:3), optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Secondary can stay in view while a longer Primary scrolls. Phones show Primary above Secondary.",
+	"description": "Two columns for an article and its notes, or a story beside a sign-up. Drag the split to set their proportions, add a rule or keep Secondary in view. Choose which column comes first on a wide screen. Phones always show Primary first.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -39,7 +39,7 @@
 					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
-					"description": "How many of twelve parts of the width Primary takes beside Secondary, once they sit side by side; Secondary takes the rest.",
+					"description": "Primary’s share of twelve columns, excluding the space between them. The share stays with Primary when you switch sides.",
 					"min": 3,
 					"max": 9,
 					"step": 1,
@@ -113,11 +113,11 @@
 	"slots": {
 		"primary": {
 			"label": "Primary",
-			"description": "The first column: on the left, and on top on phones."
+			"description": "The main column. First in reading order and at the top on phones."
 		},
 		"secondary": {
 			"label": "Secondary",
-			"description": "The second column: on the right, and underneath on phones."
+			"description": "Alongside Primary on wide screens and below it on phones."
 		}
 	},
 	"variantAxes": {
@@ -134,6 +134,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"side": {
+			"label": "Primary column",
+			"prop": "variant_side",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "First on wide screens"
+				},
+				"end": {
+					"label": "Second on wide screens"
 				}
 			}
 		},

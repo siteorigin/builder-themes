@@ -161,5 +161,543 @@
 				}
 			}
 		}
+	},
+	"read-aloud": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"showDownload": true,
+			"downloadLabel": "Save the reading"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"adjust-speed": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"artist": "",
+			"title": "",
+			"speedLabel": "Playing speed"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-labels": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"speedLabel": "Sppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+			"transcriptLabel": "Trrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"ready-to-read": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Set back from the river, the house was easy to miss."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		}
+	},
+	"blank": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-file": {
+		"props": {
+			"audio": {
+				"url": ""
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"title": "A conversation at the crossing",
+			"artist": "With John and Edith Hayes",
+			"showDownload": true
+		}
+	},
+	"missing-file": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/broken.wav"
+			},
+			"showDownload": true,
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Over the summer the tidal pool fills with visitors."
+						}
+					]
+				}
+			]
+		}
+	},
+	"narrow-player": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "في الطريق إلى النهر مررنا ببيت صغير."
+						}
+					]
+				}
+			],
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"title": "العودة إلى النهر",
+			"artist": "بصوت الكاتبة",
+			"transcriptLabel": "النص",
+			"speedLabel": "سرعة التشغيل",
+			"chapters": [
+				{
+					"label": "على الضفة",
+					"start": "0:00",
+					"id": "cue-1"
+				},
+				{
+					"label": "العبور",
+					"start": "0:06",
+					"id": "cue-2"
+				}
+			]
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"chapter-list": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"chapters": [
+				{
+					"label": "On the steps",
+					"start": "0:00",
+					"id": "cue-1"
+				},
+				{
+					"label": "A foot on board",
+					"start": "0:03",
+					"id": "cue-2"
+				},
+				{
+					"label": "From the east bank",
+					"start": "0:08",
+					"id": "cue-3"
+				}
+			]
+		}
+	},
+	"no-times": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"chapters": [
+				{
+					"label": "An introduction",
+					"start": "",
+					"id": "cue-1"
+				},
+				{
+					"label": "From the towpath",
+					"start": "soon",
+					"id": "cue-2"
+				},
+				{
+					"label": "",
+					"start": "0:03",
+					"id": "cue-3"
+				},
+				{
+					"label": "Over the bridge",
+					"start": "1:10:08",
+					"id": "cue-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one-chapter": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"chapters": [
+				{
+					"label": "On the steps",
+					"start": "0:00",
+					"id": "cue-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"full-programme": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/reading.wav"
+			},
+			"showSpeed": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We left the jetty at first light."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bank was already crowded."
+						}
+					]
+				}
+			],
+			"chapters": [
+				{
+					"label": "Around the ferry",
+					"start": "00:00",
+					"id": "cue-1"
+				},
+				{
+					"label": "After the last train",
+					"start": "00:30",
+					"id": "cue-2"
+				},
+				{
+					"label": "Annnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+					"start": "01:00",
+					"id": "cue-3"
+				},
+				{
+					"label": "The reading room",
+					"start": "01:30",
+					"id": "cue-4"
+				},
+				{
+					"label": "A letter home",
+					"start": "02:00",
+					"id": "cue-5"
+				},
+				{
+					"label": "Notes from a night watch",
+					"start": "02:30",
+					"id": "cue-6"
+				},
+				{
+					"label": "Where the grain goes",
+					"start": "03:00",
+					"id": "cue-7"
+				},
+				{
+					"label": "The last bus",
+					"start": "03:30",
+					"id": "cue-8"
+				},
+				{
+					"label": "Counting the bridges",
+					"start": "04:00",
+					"id": "cue-9"
+				},
+				{
+					"label": "Before the tide turns",
+					"start": "04:30",
+					"id": "cue-10"
+				},
+				{
+					"label": "Out on the water",
+					"start": "05:00",
+					"id": "cue-11"
+				},
+				{
+					"label": "The Sunday papers",
+					"start": "05:30",
+					"id": "cue-12"
+				},
+				{
+					"label": "Around the ferry",
+					"start": "06:00",
+					"id": "cue-13"
+				},
+				{
+					"label": "After the last train",
+					"start": "06:30",
+					"id": "cue-14"
+				},
+				{
+					"label": "All night at the mill",
+					"start": "07:00",
+					"id": "cue-15"
+				},
+				{
+					"label": "The reading room",
+					"start": "07:30",
+					"id": "cue-16"
+				},
+				{
+					"label": "A letter home",
+					"start": "08:00",
+					"id": "cue-17"
+				},
+				{
+					"label": "Notes from a night watch",
+					"start": "08:30",
+					"id": "cue-18"
+				},
+				{
+					"label": "Where the grain goes",
+					"start": "09:00",
+					"id": "cue-19"
+				},
+				{
+					"label": "The last bus",
+					"start": "09:30",
+					"id": "cue-20"
+				},
+				{
+					"label": "Counting the bridges",
+					"start": "10:00",
+					"id": "cue-21"
+				},
+				{
+					"label": "Before the tide turns",
+					"start": "10:30",
+					"id": "cue-22"
+				},
+				{
+					"label": "Out on the water",
+					"start": "11:00",
+					"id": "cue-23"
+				},
+				{
+					"label": "The Sunday papers",
+					"start": "11:30",
+					"id": "cue-24"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
 	}
 }

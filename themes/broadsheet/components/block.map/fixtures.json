@@ -51,5 +51,123 @@
 				}
 			}
 		}
+	},
+	"only-address": {
+		"props": {
+			"provider": "google",
+			"address": "14 Wren Street, Harbor City",
+			"title": ""
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"only-coordinates": {
+		"props": {
+			"address": "",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"compact-plan": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "The reading room"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"var:heightLimit": 14
+				}
+			}
+		}
+	},
+	"tall-plan": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "The reading room"
+		},
+		"variants": {
+			"tone": "card"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"var:heightLimit": 52
+				}
+			}
+		}
+	},
+	"incomplete": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"long-address": {
+		"props": {
+			"address": "Ryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "Wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"tight-frame": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "The reading room"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			}
+		}
+	},
+	"blank": {
+		"props": {
+			"title": "",
+			"caption": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"arabic": {
+		"props": {
+			"address": "١٤ شارع المكتبة، الطابق الثالث",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "مكتب التحرير",
+			"caption": "الطابق الثاني فوق المكتبة."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

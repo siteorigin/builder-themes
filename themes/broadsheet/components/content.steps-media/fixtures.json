@@ -14,6 +14,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -23,6 +28,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -32,6 +42,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -41,6 +56,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -50,6 +70,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -59,6 +84,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -68,6 +98,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -77,6 +112,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -92,6 +132,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -113,6 +158,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -122,6 +172,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -131,6 +186,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -150,6 +210,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -159,6 +224,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -168,6 +238,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -189,6 +264,11 @@
 					"image": {
 						"assetId": "@media:issue-14",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -198,6 +278,11 @@
 					"image": {
 						"assetId": "@media:issue-13",
 						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -207,6 +292,11 @@
 					"image": {
 						"assetId": "@media:issue-12",
 						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -216,6 +306,11 @@
 					"image": {
 						"assetId": "@media:year-in-print",
 						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -238,6 +333,11 @@
 					"image": {
 						"assetId": "@media:issue-14",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -247,6 +347,11 @@
 					"image": {
 						"assetId": "@media:issue-13",
 						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -256,6 +361,11 @@
 					"image": {
 						"assetId": "@media:issue-12",
 						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -265,6 +375,11 @@
 					"image": {
 						"assetId": "@media:year-in-print",
 						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -287,6 +402,11 @@
 					"image": {
 						"assetId": "@media:issue-14",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -296,6 +416,11 @@
 					"image": {
 						"assetId": "@media:issue-13",
 						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -305,6 +430,11 @@
 					"image": {
 						"assetId": "@media:issue-12",
 						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -314,6 +444,11 @@
 					"image": {
 						"assetId": "@media:year-in-print",
 						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -339,6 +474,11 @@
 					"image": {
 						"assetId": "@media:issue-14",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -348,6 +488,11 @@
 					"image": {
 						"assetId": "@media:issue-13",
 						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -357,6 +502,11 @@
 					"image": {
 						"assetId": "@media:issue-12",
 						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -366,6 +516,11 @@
 					"image": {
 						"assetId": "@media:year-in-print",
 						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -391,6 +546,11 @@
 					"image": {
 						"assetId": "@media:issue-14",
 						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -400,6 +560,11 @@
 					"image": {
 						"assetId": "@media:issue-13",
 						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -409,6 +574,11 @@
 					"image": {
 						"assetId": "@media:issue-12",
 						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -418,6 +588,11 @@
 					"image": {
 						"assetId": "@media:year-in-print",
 						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -433,6 +608,2151 @@
 					}
 				}
 			}
+		}
+	},
+	"eight": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"pictures": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"gaps": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-5",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "media-first"
+		}
+	},
+	"words-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"titles": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"one-no-image": {
+		"props": {
+			"steps": [
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"all-blank": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"image-only": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "media-first"
+		}
+	},
+	"no-titles": {
+		"props": {
+			"steps": [
+				{
+					"title": "",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"one-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"steps": [
+				{
+					"title": "نهاية الخط",
+					"description": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "على ضفة النهر",
+					"description": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "قراءة المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				},
+				{
+					"title": "قاعات القراءة",
+					"description": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "جسر المدينة",
+					"description": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 2,
+			"fit": "whole"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-first"
+		},
+		"lang": "ar"
+	},
+	"rtl-plain": {
+		"props": {
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"steps": [
+				{
+					"title": "نهاية الخط",
+					"description": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "على ضفة النهر",
+					"description": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "قاعات القراءة",
+					"description": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "جسر المدينة",
+					"description": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より",
+			"steps": [
+				{
+					"title": "市立図書館",
+					"description": "平日は午後十時まで開いています。",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "最終電車",
+					"description": "終電のあともホームは明るい。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "橋の上から",
+					"description": "古い橋を渡ってみた。",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"lang": "ja"
+	},
+	"unbroken": {
+		"props": {
+			"steps": [
+				{
+					"title": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+					"description": "Mnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-1",
+					"linkLabel": "Storyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-first"
+		}
+	},
+	"inline": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-0"
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-2"
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-4"
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-6"
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 2,
+			"fit": "whole"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "inline"
+		}
+	},
+	"closed": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-0"
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-2"
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-4"
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-6"
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 0,
+			"fit": "crop"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"side-open": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-0"
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-2"
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-4"
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-6"
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 4,
+			"fit": "original"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "media-first"
+		}
+	},
+	"last": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-0"
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-2"
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-4"
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-6"
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 8,
+			"fit": "original"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"cover": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-0"
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-2"
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-4"
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-6"
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 0,
+			"fit": "whole",
+			"cover": {
+				"assetId": "@media:issue-14",
+				"alt": "Issue 14, Crossings, with a bridge drawn in white on a red cover."
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-first"
+		}
+	},
+	"cover-step": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-0"
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-2"
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-4"
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-6"
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 3,
+			"fit": "original",
+			"cover": {
+				"assetId": "@media:issue-14",
+				"alt": "Issue 14, Crossings, with a bridge drawn in white on a red cover."
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"cover-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-0"
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/item-2"
+					}
+				}
+			],
+			"firstStep": 1,
+			"fit": "whole",
+			"cover": {
+				"assetId": "@media:issue-14",
+				"alt": "Issue 14, Crossings, with a bridge drawn in white on a red cover."
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"per-step": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"aspectRatio": "4 / 5"
+				}
+			},
+			"picture": {
+				"base": {
+					"scale": 1.12,
+					"objectPosition": "60% 0%"
+				}
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "Read “After the last train”",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"linked": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-1",
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-2",
+					"linkLabel": "Read “After the last train”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"only-cover": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [],
+			"cover": {
+				"assetId": "@media:essay-reading",
+				"alt": "A row of books on a shelf"
+			}
+		}
+	},
+	"early": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 0,
+			"cover": {
+				"assetId": "@media:issue-14",
+				"alt": "Issue 14, Crossings, with a bridge drawn in white on a red cover."
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"mixed-winter": {
+		"props": {
+			"steps": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-2",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "All night at the mill",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-3",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"id": "item-4",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"id": "item-5",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"id": "item-6",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"id": "item-7",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The last bus",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"id": "item-8",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
 		}
 	}
 }

@@ -874,5 +874,891 @@
 				}
 			}
 		}
+	},
+	"small-wordmark": {
+		"props": {
+			"showSearch": true,
+			"startLabel": "Issue 14",
+			"startLink": {
+				"type": "url",
+				"target": "https://example.com/issues/14"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"endLabel": "Sign in",
+			"endLink": {
+				"type": "url",
+				"target": "https://example.com/sign-in"
+			},
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"showSiteName": false,
+			"logoSize": "small",
+			"logo": {
+				"assetId": "@media:night-bus",
+				"alt": "The night bus"
+			},
+			"surface": "surface"
+		}
+	},
+	"large-logo": {
+		"props": {
+			"showSearch": true,
+			"startLabel": "Issue 14",
+			"startLink": {
+				"type": "url",
+				"target": "https://example.com/issues/14"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"endLabel": "Sign in",
+			"endLink": {
+				"type": "url",
+				"target": "https://example.com/sign-in"
+			},
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"logoSize": "large",
+			"logo": {
+				"assetId": "@media:night-bus",
+				"alt": ""
+			}
+		}
+	},
+	"lost-logo": {
+		"props": {
+			"showSearch": true,
+			"startLabel": "Issue 14",
+			"startLink": {
+				"type": "url",
+				"target": "https://example.com/issues/14"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"endLabel": "Sign in",
+			"endLink": {
+				"type": "url",
+				"target": "https://example.com/sign-in"
+			},
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"showSiteName": false,
+			"logo": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"fallback-home": {
+		"props": {
+			"siteName": "",
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"showSiteName": false,
+			"logo": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"without-destinations": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "none",
+				"target": ""
+			},
+			"startLabel": "Newsletters",
+			"startLink": {
+				"type": "none",
+				"target": ""
+			},
+			"endLabel": "Log in",
+			"endLink": {
+				"type": "none",
+				"target": ""
+			},
+			"notice": "The spring reading list is here.",
+			"noticeLabel": "Read it",
+			"noticeLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"long-word": {
+		"props": {
+			"siteName": "Stadtentwicklungsgeschichten",
+			"ctaLabel": "Jahresabonnement",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"lang": "de"
+	},
+	"right-to-left": {
+		"props": {
+			"siteName": "مجلة المدينة",
+			"surface": "inverse",
+			"links": [
+				{
+					"id": "n0",
+					"label": "الرئيسية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"sub": false
+				},
+				{
+					"id": "n1",
+					"label": "المقالات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"sub": false
+				},
+				{
+					"id": "n2",
+					"label": "مقالات طويلة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "قراءات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "رسائل القراء",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"sub": false
+				},
+				{
+					"id": "n5",
+					"label": "الأرشيف",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"sub": false
+				},
+				{
+					"id": "n6",
+					"label": "فريق التحرير",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					},
+					"sub": false
+				}
+			],
+			"ctaLabel": "اشترك",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"startLabel": "العدد ١٤",
+			"startLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"notice": "صدر عدد الشتاء من المجلة.",
+			"noticeLabel": "اقرأ العدد",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"lang": "ar"
+	},
+	"rightmost-menu": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Home",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"sub": false
+				},
+				{
+					"id": "l1",
+					"label": "Reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"sub": false
+				},
+				{
+					"id": "l2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"sub": false
+				},
+				{
+					"id": "l3",
+					"label": "Columns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"sub": false
+				},
+				{
+					"id": "l4",
+					"label": "The city",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"sub": false
+				},
+				{
+					"id": "l5",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"sub": false
+				},
+				{
+					"id": "l6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					},
+					"sub": false
+				},
+				{
+					"id": "l7",
+					"label": "The review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/7"
+					},
+					"sub": false
+				},
+				{
+					"id": "l8",
+					"label": "On the night shift",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/8"
+					},
+					"sub": true
+				},
+				{
+					"id": "l9",
+					"label": "The beginnings of the department of metropolitan architecture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/9"
+					},
+					"sub": true
+				},
+				{
+					"id": "l10",
+					"label": "Send a letter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/10"
+					},
+					"sub": true
+				}
+			]
+		}
+	},
+	"full-menu": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"sub": false
+				},
+				{
+					"id": "l1",
+					"label": "Books",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"sub": true
+				},
+				{
+					"id": "l2",
+					"label": "History",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"sub": true
+				},
+				{
+					"id": "l3",
+					"label": "Music",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"sub": true
+				},
+				{
+					"id": "l4",
+					"label": "Night work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"sub": true
+				},
+				{
+					"id": "l5",
+					"label": "Design",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"sub": true
+				},
+				{
+					"id": "l6",
+					"label": "Policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					},
+					"sub": true
+				},
+				{
+					"id": "l7",
+					"label": "Architecture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/7"
+					},
+					"sub": true
+				},
+				{
+					"id": "l8",
+					"label": "Reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/8"
+					},
+					"sub": false
+				},
+				{
+					"id": "l9",
+					"label": "Books",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/9"
+					},
+					"sub": true
+				},
+				{
+					"id": "l10",
+					"label": "History",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/10"
+					},
+					"sub": true
+				},
+				{
+					"id": "l11",
+					"label": "Music",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/11"
+					},
+					"sub": true
+				},
+				{
+					"id": "l12",
+					"label": "Night work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/12"
+					},
+					"sub": true
+				},
+				{
+					"id": "l13",
+					"label": "Design",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/13"
+					},
+					"sub": true
+				},
+				{
+					"id": "l14",
+					"label": "Policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/14"
+					},
+					"sub": true
+				},
+				{
+					"id": "l15",
+					"label": "Architecture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/15"
+					},
+					"sub": true
+				},
+				{
+					"id": "l16",
+					"label": "Columns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/16"
+					},
+					"sub": false
+				},
+				{
+					"id": "l17",
+					"label": "Books",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/17"
+					},
+					"sub": true
+				},
+				{
+					"id": "l18",
+					"label": "History",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/18"
+					},
+					"sub": true
+				},
+				{
+					"id": "l19",
+					"label": "Music",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/19"
+					},
+					"sub": true
+				},
+				{
+					"id": "l20",
+					"label": "Night work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/20"
+					},
+					"sub": true
+				},
+				{
+					"id": "l21",
+					"label": "Design",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/21"
+					},
+					"sub": true
+				},
+				{
+					"id": "l22",
+					"label": "Policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/22"
+					},
+					"sub": true
+				},
+				{
+					"id": "l23",
+					"label": "Architecture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/23"
+					},
+					"sub": true
+				},
+				{
+					"id": "l24",
+					"label": "The city",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/24"
+					},
+					"sub": false
+				},
+				{
+					"id": "l25",
+					"label": "Books",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/25"
+					},
+					"sub": true
+				},
+				{
+					"id": "l26",
+					"label": "History",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/26"
+					},
+					"sub": true
+				},
+				{
+					"id": "l27",
+					"label": "Music",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/27"
+					},
+					"sub": true
+				},
+				{
+					"id": "l28",
+					"label": "Night work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/28"
+					},
+					"sub": true
+				},
+				{
+					"id": "l29",
+					"label": "Design",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/29"
+					},
+					"sub": true
+				},
+				{
+					"id": "l30",
+					"label": "Policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/30"
+					},
+					"sub": true
+				},
+				{
+					"id": "l31",
+					"label": "Architecture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/31"
+					},
+					"sub": true
+				},
+				{
+					"id": "l32",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/32"
+					},
+					"sub": false
+				},
+				{
+					"id": "l33",
+					"label": "Books",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/33"
+					},
+					"sub": true
+				},
+				{
+					"id": "l34",
+					"label": "History",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/34"
+					},
+					"sub": true
+				},
+				{
+					"id": "l35",
+					"label": "Music",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/35"
+					},
+					"sub": true
+				},
+				{
+					"id": "l36",
+					"label": "Night work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/36"
+					},
+					"sub": true
+				},
+				{
+					"id": "l37",
+					"label": "Design",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/37"
+					},
+					"sub": true
+				},
+				{
+					"id": "l38",
+					"label": "Policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/38"
+					},
+					"sub": true
+				},
+				{
+					"id": "l39",
+					"label": "Architecture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/39"
+					},
+					"sub": true
+				}
+			]
+		}
 	}
 }

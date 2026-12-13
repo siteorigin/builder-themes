@@ -34,9 +34,11 @@
 		pageSize = 12,
 		sort = 'featured',
 		showCollections = false,
+		shelfCount = 12,
 		moreLabel = '',
 		showVendor = false,
 		showBadge = true,
+		pictureFit = 'crop',
 		quickAdd = false,
 		quickAddLabel = '',
 		emptyMessage = '',
@@ -47,6 +49,7 @@
 		variant_layout = 'default',
 		slot_filters = undefined,
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -61,7 +64,7 @@
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const filtered = $derived(!!slot_filters && grid.canSort);
 	/** The store's collections, as the shelves over the products: read only when they are shown. */
-	const shelves = collectionList(() => ({ collections: [], count: showCollections ? 12 : 0 }));
+	const shelves = collectionList(() => ({ collections: [], count: showCollections ? shelfCount : 0 }));
 	const shelved = $derived(showCollections && shelves.status === 'ready' && (shelves.value?.length ?? 0) > 0);
 	const controlled = $derived(shelved || filtered);
 
@@ -104,7 +107,7 @@
 </script>
 
 <section
-	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
+	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, pictureFit === 'whole' && 'product-grid--whole', so_editing && 'product-grid--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="product-grid__body">
@@ -118,16 +121,16 @@
 		{/if}
 		<div class={['product-grid__main', controlled && 'product-grid__main--controlled', so_o?.main]}>
 			{#if shelved}
-				<nav class={['product-grid__shelves', so_o?.shelves]} aria-label={has(heading) ? `${heading}: shelves` : 'Shelves'}>
+				<nav class={['product-grid__shelves', so_o?.shelves]} aria-label={has(heading) ? `${heading} · ${text().storeCollections}` : text().storeCollections}>
 					<ul class={['product-grid__shelf-list', so_o?.shelfList]}>
-						{#each shelves.value as item (item.id)}
-							{@const current = item.title === grid.title}
+						{#each shelves.value.slice(0, shelfCount) as item (item.id)}
+							{@const current = source !== 'manual' && grid.title && item.title === grid.title}
 							<li><a class={['so-plain-link', 'product-grid__shelf', current && 'product-grid__shelf--current']} href={collectionHref(item.handle)} aria-current={current ? 'page' : undefined}>{item.title}</a></li>
 						{/each}
 					</ul>
 				</nav>
 			{/if}
-			{#if filtered}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
+			{#if filtered}<div class="product-grid__filters">{@render slot_filters?.()}</div>{/if}
 			<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} retryLabel={has(retryLabel) ? retryLabel : ''} />
 			{#if grid.products.length}
 				<ul bind:this={shelf} class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
@@ -238,6 +241,10 @@
 	   masthead red, underlined as the masthead's section row marks its page, and marked as the current page, as a
 	   section's index names its parts (REVIEW.md D59). Each is a fingertip tall, its words centred in it, and at least
 	   as wide, so a short name such as All is still a target. */
+	.product-grid__shelves,
+	.product-grid__shelf-list {
+		max-inline-size: 100%;
+	}
 	.product-grid__shelf-list {
 		display: flex;
 		flex-wrap: wrap;
@@ -247,6 +254,8 @@
 		list-style: none;
 	}
 	.product-grid__shelf {
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		display: inline-flex;
 		align-items: center;
 		min-block-size: 44px;
@@ -385,11 +394,136 @@
 	:where(.product-grid--tone-inverse) :global(.shop-card__add:where(:disabled)) {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 40%, var(--so-color-inverse));
 	}
-	@media (any-pointer: coarse) {
-		:where(.product-grid) :global(.shop-card__link) {
-			display: inline-block;
-			padding-block: var(--so-space-md);
-			margin-block: calc(var(--so-space-md) * -1);
+
+	/* One destination for the cover and title. The cart control keeps its own hit area and focus ring. */
+	:where(.product-grid) :global(.shop-card) {
+		position: relative;
+		isolation: isolate;
+		max-inline-size: 100%;
+	}
+	:where(.product-grid) :global(.shop-card__link) {
+		display: inline-block;
+		min-inline-size: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
+		max-inline-size: 100%;
+	}
+	:where(.product-grid:not(.product-grid--editing)) :global(.shop-card__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	:where(.product-grid) :global(.shop-card__add) {
+		position: relative;
+		z-index: 2;
+		max-inline-size: 100%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	:where(.product-grid) :global(.shop-card:where(:has(.shop-card__link:focus-visible))) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	:where(.product-grid) :global(.shop-card__link:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.product-grid--whole) :global(.shop-card__image) {
+		object-fit: contain !important;
+	}
+	/* The store sends a placeholder div when it has no image. Let that card start with its text. */
+	:where(.product-grid) :global(.shop-card__image:where(div)) {
+		display: none !important;
+	}
+	:where(.product-grid) :global(.shop-card:where(:not(:has(img)))) {
+		display: flex !important;
+	}
+	/* Without an image a badge has no plate to sit on. Keep it over the title, in the flow. */
+	:where(.product-grid) :global(.shop-card__frame:where(:not(:has(img, .shop-card__badge)))) {
+		display: none;
+	}
+	:where(.product-grid) :global(.shop-card__badge) {
+		max-inline-size: calc(100% - 2 * var(--so-space-xs));
+		overflow-wrap: anywhere;
+	}
+	:where(.product-grid) :global(:where(.shop-card__frame:not(:has(img))) .shop-card__badge) {
+		position: static !important;
+		display: inline-block;
+		max-inline-size: 100%;
+	}
+	:where(.product-grid) :global(.shop-card__vendor),
+	:where(.product-grid) :global(.shop-card__title),
+	:where(.product-grid) :global(.shop-price) {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	/* Catalogue entries sit under a fine rule, with the price and order control together at the end. */
+	.product-grid__grid:where(.product-grid--layout-list *) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-lg);
+	}
+	:where(.product-grid--layout-list .product-grid__grid) > li {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+		padding-block-start: var(--so-space-lg);
+		container: listing / inline-size;
+	}
+	:where(.product-grid--layout-list) :global(.shop-card:where(:has(img))) {
+		display: grid !important;
+		grid-template-columns: min(28%, 9rem) minmax(0, 1fr);
+		align-items: start;
+	}
+	:where(.product-grid--layout-list) :global(.shop-card__badge) {
+		position: static !important;
+		display: inline-block;
+		max-inline-size: 100%;
+		padding-inline: 0 !important;
+	}
+	:where(.product-grid--layout-list) :global(.shop-card) {
+		--so-text-card-title-size: var(--so-text-h3-size);
+	}
+	@container listing (min-width: 34rem) {
+		:where(.product-grid--layout-list) :global(.shop-card__body) {
+			display: grid !important;
+			grid-template-columns: minmax(0, 1fr) fit-content(40%);
+			gap: var(--so-space-xs) var(--so-space-lg);
+			align-items: baseline;
 		}
+		:where(.product-grid--layout-list) :global(.shop-card__title) {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		:where(.product-grid--layout-list) :global(.shop-card__vendor) {
+			grid-column: 1;
+			grid-row: 2;
+		}
+		:where(.product-grid--layout-list) :global(.shop-price) {
+			grid-column: 2;
+			grid-row: 1;
+			justify-self: end;
+			margin-block: 0;
+		}
+		:where(.product-grid--layout-list) :global(.shop-card__add) {
+			grid-column: 2;
+			grid-row: 2;
+			justify-self: end;
+		}
+		:where(.product-grid--layout-list) :global(.shop-card__status) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Narrow columns and larger reading sizes need room for a whole price and order button. */
+	.product-grid__grid {
+		container: books / inline-size;
+	}
+	@container books (width < 18rem) {
+		:where(.product-grid__grid) > li {
+			grid-column: 1 / -1;
+		}
+	}
+	.product-grid__lead:where(:first-child) {
+		margin-block-start: 0;
 	}
 </style>

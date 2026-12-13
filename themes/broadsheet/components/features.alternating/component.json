@@ -1,8 +1,8 @@
 {
 	"componentId": "features.alternating",
 	"contractVersion": 1,
-	"name": "Alternating features",
-	"description": "Rows of words beside a large picture under one centred heading: each row a small category, a title, text and an optional link, its picture on the side you choose. A row with no picture sets its title beside its text.",
+	"name": "Alternating dispatches",
+	"description": "A sequence of stories, each with a category, byline, picture and credit. Pictures can change sides automatically. With no picture a title faces its text.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -72,10 +72,26 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"firstSide": {
+			"type": "enum",
+			"label": "First picture",
+			"default": "end",
+			"options": [
+				{
+					"value": "end",
+					"label": "After the text"
+				},
+				{
+					"value": "start",
+					"label": "Before the text"
+				}
+			],
+			"description": "Where the first picture sits when alternating. Rows without pictures do not count."
+		},
 		"items": {
 			"type": "list",
-			"label": "Rows",
-			"itemLabel": "Row",
+			"label": "Dispatches",
+			"itemLabel": "Dispatch",
 			"fields": {
 				"eyebrow": {
 					"type": "string",
@@ -85,16 +101,20 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
-					"required": true,
+					"default": "From the harbour wall",
 					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
+					"default": "A week with the crew that resets the granite blocks after each winter storm.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"byline": {
+					"type": "string",
+					"label": "Byline",
+					"default": ""
 				},
 				"image": {
 					"type": "image",
@@ -104,11 +124,21 @@
 						"alt": ""
 					}
 				},
+				"caption": {
+					"type": "string",
+					"label": "Picture caption",
+					"default": "",
+					"multiline": true
+				},
 				"side": {
 					"type": "enum",
 					"label": "Picture side",
-					"default": "end",
+					"default": "auto",
 					"options": [
+						{
+							"value": "auto",
+							"label": "Alternate"
+						},
 						{
 							"value": "end",
 							"label": "After the text"
@@ -118,7 +148,7 @@
 							"label": "Before the text"
 						}
 					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+					"description": "Leave on Alternate to switch sides with each picture. The picture follows the text on a phone."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -144,12 +174,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"byline": "",
+					"caption": ""
 				},
 				{
 					"id": "item-2",
@@ -160,12 +192,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "start",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"byline": "",
+					"caption": ""
 				},
 				{
 					"id": "item-3",
@@ -176,17 +210,19 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"byline": "",
+					"caption": ""
 				}
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 1,
+			"min": 0,
 			"sampleDefault": true
 		}
 	},
@@ -197,7 +233,9 @@
 		"items.eyebrow",
 		"items.title",
 		"items.text",
+		"items.byline",
 		"items.image",
+		"items.caption",
 		"items.linkLabel"
 	],
 	"outline": {
@@ -252,7 +290,7 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-eyebrow",
+											"id": "rowCategory",
 											"tag": "p",
 											"text": {
 												"$item": "eyebrow"
@@ -276,8 +314,19 @@
 											}
 										},
 										{
+											"id": "rowByline",
+											"kind": "text",
+											"tag": "p",
+											"text": {
+												"$item": "byline"
+											},
+											"when": {
+												"$item": "byline"
+											}
+										},
+										{
 											"kind": "link",
-											"id": "md-link",
+											"id": "rowLink",
 											"link": {
 												"$item": "link"
 											},
@@ -287,6 +336,17 @@
 											"appearance": "text",
 											"when": {
 												"$item": "linkLabel"
+											}
+										},
+										{
+											"id": "rowCaption",
+											"kind": "text",
+											"tag": "p",
+											"text": {
+												"$item": "caption"
+											},
+											"when": {
+												"$item": "image"
 											}
 										}
 									]
@@ -328,7 +388,7 @@
 					"css": "--alternating-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns each row's words take beside its picture, from tablet up; the picture takes the rest.",
+					"description": "Width of each story beside its picture on larger screens, in twelfths of the row.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -372,11 +432,13 @@
 		},
 		"rowImage": {
 			"nodeId": "rowImage",
-			"label": "Row image",
+			"label": "Picture",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio",
-				"radius"
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -412,6 +474,52 @@
 			"styleControls": [
 				"rowGap"
 			]
+		},
+		"rowCategory": {
+			"nodeId": "rowCategory",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rowByline": {
+			"nodeId": "rowByline",
+			"label": "Byline",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rowLink": {
+			"nodeId": "rowLink",
+			"label": "Story link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rowCaption": {
+			"nodeId": "rowCaption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"rowFrame": {
+			"nodeId": "rowFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -444,6 +552,254 @@
 				},
 				"wide": {
 					"label": "Wide"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"original": {
+					"label": "Original proportions"
+				}
+			}
+		}
+	},
+	"clippedPictures": [
+		"rowImage"
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"rows",
+					"row",
+					"copy",
+					"rowLink"
+				]
+			]
+		},
+		"items.caption": {
+			"has": [
+				"items.image"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"alternating",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"alternating__eyebrow"
+				],
+				"part": "eyebrow",
+				"text": {
+					"prop": "eyebrow"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.eyebrow",
+						"color": {
+							"token": "color.brand"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.accent"
+						}
+					}
+				}
+			},
+			{
+				"tag": "h2",
+				"classes": [
+					"alternating__heading"
+				],
+				"part": "heading",
+				"text": {
+					"prop": "heading",
+					"tagProp": "headingLevel"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.h2"
+					}
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"alternating__lead"
+				],
+				"part": "lead",
+				"text": {
+					"prop": "lead"
+				},
+				"rules": {
+					"base": {
+						"fontSize": "var(--so-text-lead-size)"
+					}
+				}
+			},
+			{
+				"tag": "ul",
+				"classes": [
+					"alternating__rows"
+				],
+				"part": "rows",
+				"children": [
+					{
+						"tag": "li",
+						"classes": [
+							"alternating__row"
+						],
+						"part": "row",
+						"each": "items",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"alternating__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"alternating__row-eyebrow"
+										],
+										"part": "rowCategory",
+										"text": {
+											"field": "eyebrow"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": "color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse))"
+											}
+										}
+									},
+									{
+										"tag": "h3",
+										"classes": [
+											"alternating__title"
+										],
+										"part": "rowTitle",
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"alternating__story"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"alternating__text"
+												],
+												"part": "rowText",
+												"text": {
+													"field": "text"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"alternating__byline"
+												],
+												"part": "rowByline",
+												"text": {
+													"field": "byline"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "figure",
+								"classes": [
+									"alternating__figure"
+								],
+								"children": [
+									{
+										"tag": "figcaption",
+										"classes": [
+											"alternating__caption"
+										],
+										"part": "rowCaption",
+										"text": {
+											"field": "caption"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
 				}
 			}
 		}

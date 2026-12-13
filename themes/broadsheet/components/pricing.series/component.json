@@ -1,0 +1,393 @@
+{
+	"componentId": "pricing.series",
+	"contractVersion": 1,
+	"name": "Sponsorship rates",
+	"description": "Set out what each sponsorship buys. Repeat the day or issue once for every placement, or set the quantity in a compact list. Add terms and a booking link to each offer.",
+	"category": "conversion",
+	"tags": [
+		"rates",
+		"price list",
+		"sponsor",
+		"sponsorship",
+		"advertising",
+		"media kit",
+		"fees",
+		"newsletter",
+		"booking",
+		"series",
+		"bundles",
+		"packages"
+	],
+	"icon": "calendar-days",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What a Friday costs",
+			"maxLength": 192,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"multiline": true,
+			"maxLength": 500,
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Offers",
+			"itemLabel": "Offer",
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true,
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Offer",
+					"default": "One issue",
+					"maxLength": 160,
+					"sampleDefault": true
+				},
+				"unit": {
+					"type": "string",
+					"label": "Day or unit",
+					"default": "",
+					"maxLength": 96,
+					"description": "The word to set once per placement, such as “Friday” or “Issue”."
+				},
+				"count": {
+					"type": "number",
+					"label": "Number of placements",
+					"default": 1,
+					"min": 1,
+					"max": 12,
+					"description": "Repeat the word above this many times, up to twelve. A compact list shows the number instead."
+				},
+				"qualifier": {
+					"type": "string",
+					"label": "Next to the dates",
+					"default": "",
+					"maxLength": 150,
+					"description": "Optional detail after the last date, such as “or a fifth if the month has one”."
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"maxLength": 80,
+					"description": "The total for this offer, including the currency."
+				},
+				"description": {
+					"type": "string",
+					"label": "Terms",
+					"default": "",
+					"multiline": true,
+					"maxLength": 540
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Booking label",
+					"default": "",
+					"maxLength": 96
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Booking link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"name": "One letter",
+					"unit": "Friday",
+					"count": 1,
+					"qualifier": "",
+					"price": "$250",
+					"description": "Your name at the top and a paragraph of up to 80 words near the end, with one link.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "A month of letters",
+					"unit": "Friday",
+					"count": 4,
+					"qualifier": "and a fifth, if there is one",
+					"price": "$900",
+					"description": "One each Friday, four or five in a row, with a different paragraph each week if you like. Book at least four weeks ahead.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				},
+				{
+					"name": "The archive page",
+					"unit": "All month",
+					"count": 1,
+					"qualifier": "",
+					"price": "$150",
+					"description": "A line with your name and link at the top of the archive, for one calendar month.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-3"
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Closing note",
+			"default": "Prices are in US dollars. Write to reserve a date before sending your copy.",
+			"maxLength": 600,
+			"multiline": true,
+			"sampleDefault": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Offers",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"scale": {
+					"css": "--series-scale",
+					"kind": "number",
+					"label": "Dates and prices",
+					"description": "Size of the display type as a percentage of its usual size. Long lines wrap.",
+					"min": 70,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"offer": {
+			"nodeId": "offer",
+			"label": "Offer",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Offer name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"dates": {
+			"nodeId": "dates",
+			"label": "Dates",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"extra": {
+			"nodeId": "extra",
+			"label": "Detail after dates",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Terms",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Booking link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Closing note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "display",
+			"options": {
+				"display": {
+					"label": "Repeated dates"
+				},
+				"compact": {
+					"label": "Compact list"
+				}
+			}
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"items.name",
+		"items.unit",
+		"items.qualifier",
+		"items.price",
+		"items.description",
+		"items.actionLabel",
+		"note"
+	],
+	"shownWhen": {
+		"items.qualifier": {
+			"has": [
+				"items.unit"
+			]
+		},
+		"items.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"offer",
+					"action"
+				]
+			]
+		}
+	}
+}

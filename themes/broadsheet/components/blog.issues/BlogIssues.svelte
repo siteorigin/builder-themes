@@ -9,17 +9,22 @@
 	 * contents beside it, centred on it; in Columns over the issue; on a phone over the issue at a reading size
 	 * (REVIEW.md D60).
 	 */
-	import { has } from '../runtime/util.js';
+	import { onMount } from 'svelte';
+	import { fill, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
+	import { has, richParagraphs } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'Every issue, back to the first',
+		heading = 'Recent issues',
 		headingLevel = 'h2',
 		lead = 'Four issues a year since the autumn of 2023, each one built around a single subject. Subscribers read every back issue in full.',
+		searchable = false,
+		searchLabel = 'Find an issue, piece or writer',
 		items = [],
+		so_eager = false,
 		variant_tone = 'default',
 		variant_layout = 'rows',
 		so_text,
@@ -39,8 +44,40 @@
 	// The issues a visitor sees: those with something to show. In Edit every issue stays, to be filled in.
 	const visible = (item) => has(item?.number) || has(item?.date) || has(item?.title) || has(item?.contents) || has(item?.cover);
 	const listed = $derived(so_editing ? (items ?? []) : (items ?? []).filter(visible));
-	/** One issue shown by its cover, or by its contents, is the current number, not an archive: it takes the page. */
+	// A current issue has the page to itself. Filtering an archive keeps its original layout.
 	const lone = $derived(variant_layout === 'rows' && listed.length === 1 && (has(listed[0].cover) || has(listed[0].contents)));
+
+	const uid = $props.id();
+	const text = visitorText();
+	const language = visitorTextLang();
+	const canSearch = $derived(searchable && listed.length > 1);
+	let ready = $state(false);
+	let query = $state('');
+	let search = $state();
+	onMount(() => { ready = true; });
+
+	// Search the readable words in paragraphs and lists. A search for "cafe" also finds "café".
+	const normal = (value) => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC').replace(/\s+/gu, ' ');
+	const index = $derived(canSearch ? listed.map((item) => ({
+		id: item.id,
+		number: normal(item.number),
+		text: normal([item.number, item.date, item.title, ...richParagraphs(item.contents ?? [])].join(' '))
+	})) : []);
+	const terms = $derived(canSearch && !so_editing ? normal(query).split(' ').filter(Boolean) : []);
+	// A number on its own (or with #) names an issue. Years still search the dateline.
+	const numberQuery = $derived(terms.length === 1 && /^#?\p{Nd}{1,3}$/u.test(terms[0]) ? terms[0].replace(/^#/, '') : '');
+	const matches = $derived(new Set(index.filter((row) =>
+		numberQuery ? row.number === numberQuery : terms.every((term) => row.text.includes(term))
+	).map((row) => row.id)));
+	const total = $derived(terms.length ? matches.size : listed.length);
+	const across = $derived(total === 2 || total === 4 ? 2 : 3);
+	const count = $derived(matches.size === 1 ? 'filterOne' : 'filterMany');
+	const miss = (item) => terms.length > 0 && !matches.has(item.id);
+
+	function clear() {
+		query = '';
+		search?.focus();
+	}
 </script>
 
 <!-- An archive with no intro and no issue to show leaves no empty band in the page; in Edit it stays, to be filled. -->
@@ -62,48 +99,68 @@
 		</div>
 	{/if}
 	{#if listed.length}
-		<ol class={['issues__list', so_o?.list]}>
+		{#if ready && canSearch}
+			<div class={['issues__finder', so_o?.finder]} role="search" aria-label={has(heading) ? heading : text().searchLandmark}>
+				<label class="issues__label" for={uid + '-find'}>
+					{#if has(searchLabel)}<span data-so-text={so_text?.('searchLabel')}>{searchLabel}</span>{:else}<span lang={language('searchLabel')}>{text().searchLabel}</span>{/if}
+				</label>
+				<input
+					id={uid + '-find'} class={['issues__search', so_o?.search]} type="search" dir="auto" autocomplete="off"
+					aria-controls={uid + '-list'} bind:this={search} bind:value={query} disabled={so_editing}
+				/>
+				<div class="issues__results">
+					<p role="status" aria-atomic="true" dir="auto" lang={language(count)} class={['issues__feedback', so_o?.feedback]}>
+						{fill(text()[count], { count: matches.size })}
+					</p>
+					{#if query && !so_editing}
+						<button class="issues__clear" type="button" dir="auto" lang={language('searchClear')} onclick={clear}>{text().searchClear}</button>
+					{/if}
+				</div>
+				{#if !matches.size}<p class="issues__advice" dir="auto" lang={language('searchAdvice')}>{text().searchAdvice}</p>{/if}
+			</div>
+		{/if}
+		<ol role="list" id={uid + '-list'} data-across={across} class={['issues__list', so_o?.list]}>
 			{#each items ?? [] as item (item.id)}
 				{#if so_editing || visible(item)}
-					<li class={['issues__issue', has(item.cover) && 'issues__issue--covered', so_o?.issue, so_oi?.[item.id]?.issue]}>
-						{#snippet words()}
-							{#if has(item.number) || has(item.date)}
-								<p class="issues__rail">
-									{#if has(item.number)}<span data-so-text={so_text?.('items.number', item.id)} class={['issues__number', so_o?.issueNumber, so_oi?.[item.id]?.issueNumber]}>{item.number}</span>{/if}
-									{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['issues__date', so_o?.issueDate, so_oi?.[item.id]?.issueDate]}>{item.date}</span>{/if}
-								</p>
-							{/if}
-							{#if has(item.title) || has(item.contents)}
-								<div class="issues__body">
-									{#if has(item.title)}
-										<svelte:element this={itemHeading} class={['issues__title', so_o?.issueTitle, so_oi?.[item.id]?.issueTitle]}>
-											{#if has(item.link)}
-												<SoLink link={item.link} appearance="plain" class="issues__title-link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span><svg class="issues__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></SoLink>
-											{:else}
-												<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
-											{/if}
-										</svelte:element>
-									{/if}
-									{#if has(item.contents)}
-										<SoRichText data-so-text={so_text?.('items.contents', item.id)} value={item.contents} class={['issues__contents', so_o?.issueContents, so_oi?.[item.id]?.issueContents]} />
-									{/if}
-								</div>
-							{/if}
-						{/snippet}
-						<!-- The current number on its own: the cover at the start, everything said about it beside it. -->
-						{#if lone && has(item.cover)}
-							<div class={['issues__spread', so_o?.currentIssue]}>
-								<div class={['issues__plate', so_o?.currentCover]}>
-									<SoImage image={item.cover} sizes="(min-width: 768px) 40vw, 100vw" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
-								</div>
-								<div class={['issues__story', so_o?.currentStory]}>{@render words()}</div>
-							</div>
-						{:else}
+					{@const spread = lone && has(item.cover)}
+					{@const compactNumber = has(item.number) && /^\p{Nd}{1,2}$/u.test(String(item.number).trim())}
+					<li
+						class={['issues__issue', has(item.cover) && 'issues__issue--covered', compactNumber && 'issues__issue--short', so_o?.issue, so_oi?.[item.id]?.issue]}
+						data-miss={miss(item) || undefined}
+					>
+						<div class={['issues__spread', !spread && 'issues__flow', spread && so_o?.currentIssue]}>
 							{#if has(item.cover)}
-								<SoImage image={item.cover} sizes="(min-width: 768px) 16rem, 14rem" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
+								<div class={['issues__plate', !spread && 'issues__flow', spread && so_o?.currentCover]}>
+									<SoImage image={item.cover} eager={so_eager} sizes={spread ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 16rem, 14rem'} class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
+								</div>
 							{/if}
-							{@render words()}
-						{/if}
+							<div class={['issues__story', !spread && 'issues__flow', spread && so_o?.currentStory]}>
+								{#if has(item.number) || has(item.date)}
+									<p class="issues__rail">
+										{#if has(item.number)}<span data-so-text={so_text?.('items.number', item.id)} class={['issues__number', so_o?.issueNumber, so_oi?.[item.id]?.issueNumber]}>{item.number}</span>{/if}
+										{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['issues__date', so_o?.issueDate, so_oi?.[item.id]?.issueDate]}>{item.date}</span>{/if}
+									</p>
+								{/if}
+								{#if has(item.title) || has(item.contents)}
+									<div class="issues__body">
+										{#if has(item.title)}
+											<svelte:element this={itemHeading} class={['issues__title', so_o?.issueTitle, so_oi?.[item.id]?.issueTitle]}>
+												{#if has(item.link)}
+													<SoLink link={item.link} appearance="plain" class="issues__title-link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span><span class="issues__tail" aria-hidden="true"><svg class="issues__arrow" viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span></SoLink>
+												{:else}
+													<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+												{/if}
+											</svelte:element>
+										{/if}
+										{#if has(item.contents)}
+											<div class={['issues__contents', so_o?.issueContents, so_oi?.[item.id]?.issueContents]}>
+												<SoRichText data-so-text={so_text?.('items.contents', item.id)} value={item.contents} />
+											</div>
+										{/if}
+									</div>
+								{/if}
+							</div>
+						</div>
 					</li>
 				{/if}
 			{/each}
@@ -115,6 +172,7 @@
 <style>
 	.issues {
 		align-content: center;
+		overflow-wrap: anywhere;
 		container: issues / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
@@ -131,11 +189,13 @@
 
 	/* The kicker, heading and an italic standfirst on one start edge (spaced by REVIEW.md D19), then the archive
 	   `space.xl` below: closer than the issues' `space.2xl` to each other, so the heading reads as theirs (D1). */
-	.issues__intro {
+	.issues__intro:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-xl);
 	}
-	.issues__eyebrow {
+	.issues__eyebrow:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-lg);
+	}
+	.issues__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -204,12 +264,13 @@
 		max-inline-size: 14rem;
 		block-size: auto;
 		aspect-ratio: 4 / 5;
-		object-fit: cover;
+		object-fit: contain;
 		margin-block-end: var(--so-space-lg);
 	}
 
 	/* The number in the figure face with the date in small capitals on its baseline, then the title and contents. */
 	.issues__rail {
+		min-inline-size: 0;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -217,6 +278,7 @@
 		margin-block-end: var(--so-space-xs);
 	}
 	.issues__number {
+		max-inline-size: 100%;
 		font-family: var(--so-text-stat-family);
 		font-size: var(--so-text-stat-size);
 		line-height: var(--so-text-stat-line-height);
@@ -252,16 +314,26 @@
 		text-wrap: balance;
 	}
 	:where(.issues__title) :global(.issues__title-link) {
+		position: relative;
 		display: inline-block;
-		min-block-size: 24px;
+		padding-inline-end: calc(var(--so-space-xs) + 0.85em);
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+		max-inline-size: 100%;
+		align-content: center;
 	}
 	/* A linked title ends in a thin arrow in its own ink, pointing the way the line reads. */
-	.issues__arrow {
+	.issues__tail {
 		display: inline-block;
+		position: relative;
+	}
+	.issues__arrow {
+		position: absolute;
+		inset-inline-start: var(--so-space-xs);
+		inset-block-end: 0;
+		max-inline-size: none;
 		inline-size: 0.75em;
 		block-size: 0.75em;
-		margin-inline-start: var(--so-space-xs);
-		vertical-align: baseline;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.5;
@@ -269,25 +341,12 @@
 	.issues__arrow:where(:dir(rtl)) {
 		scale: -1 1;
 	}
-	/* Wherever a finger can tap, a linked title is a fingertip in both directions however short it is. */
-	@media (any-pointer: coarse) {
-		:where(.issues__title) :global(.issues__title-link) {
-			min-block-size: 44px;
-			min-inline-size: 44px;
-			align-content: center;
-		}
-		/* In Columns, a linked title with contents under it sits at the foot of its target, next to the pieces it heads,
-		   and the rail above it closes up, since the target already adds room over the words. */
-		:where(.issues--layout-columns .issues__body:has(:global(.issues__contents)) .issues__title) :global(.issues__title-link) {
-			align-content: end;
-		}
-		.issues__rail:where(.issues--layout-columns .issues__issue:has(:global(.issues__contents)):has(:global(.issues__title-link)) *) {
-			margin-block-end: var(--so-space-2xs);
-		}
-		/* With no contents under it, the title's words sit at the top of the target, on the line under the number. */
-		:where(.issues--layout-columns .issues__body:not(:has(.issues__contents)) .issues__title) :global(.issues__title-link) {
-			align-content: start;
-		}
+	/* The title sits next to its contents inside a full-sized link target. */
+	:where(.issues--layout-columns .issues__body:has(:global(.issues__contents)) .issues__title) :global(.issues__title-link) {
+		align-content: end;
+	}
+	.issues__rail:where(.issues--layout-columns .issues__issue:has(:global(.issues__contents)):has(:global(.issues__title-link)) *) {
+		margin-block-end: var(--so-space-2xs);
 	}
 
 	/* The contents: one piece a line in the reading face, no bullets, the writer's name in italic as the author sets it. */
@@ -325,13 +384,13 @@
 
 	/* Stacked in Columns, an issue with contents and another after it keeps a small step of its own below its last piece,
 	   on top of the list's gap. */
-	@container issues (max-width: 679.98px) {
+	@container issues (width < 42rem) {
 		.issues__issue:where(.issues--layout-columns *):where(:has(:global(.issues__contents))):where(:not(:last-child)) {
 			padding-block-end: var(--so-space-xs);
 		}
 	}
 
-	@container issues (min-width: 680px) {
+	@container issues (min-width: 42rem) {
 		/* Rows: the number and date stacked in a start column, the title and contents beside them. */
 		.issues__issue:where(.issues--layout-rows *) {
 			display: grid;
@@ -388,56 +447,36 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: calc(var(--so-grid-gutter) / 2);
 		}
-		.issues__issue:where(.issues--layout-columns *):where(:nth-child(even)) {
+		.issues__issue:where(.issues--layout-columns *):where(:nth-child(even of :not([data-miss]))) {
 			margin-inline-start: calc(var(--so-grid-gutter) / -7);
 			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
 			border-inline-start: var(--issues-rule);
 		}
-		/* An issue left alone at the start of the last row takes the whole row, its contents still on their measure. */
-		.issues__issue:where(.issues--layout-columns *):where(:nth-child(odd):last-child) {
+		.issues__issue:where(.issues--layout-columns *):where(:nth-child(odd of :not([data-miss])):nth-last-child(1 of :not([data-miss]))) {
 			grid-column: 1 / -1;
 		}
 	}
-	@container issues (min-width: 900px) {
-		.issues__list:where(.issues--layout-columns *) {
+	@container issues (min-width: 56rem) {
+		/* Two or four results fill pairs. For every other count the last issue
+		   can take a whole line when it is the only one left. */
+		.issues__list:where(.issues--layout-columns [data-across='3']) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		/* Three to a row: the rule opens the second and third. */
-		.issues__issue:where(.issues--layout-columns *):where(:nth-child(even)) {
+		.issues__issue:where(.issues--layout-columns [data-across='3'] > *) {
+			grid-column: auto;
 			margin-inline-start: 0;
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}
-		.issues__issue:where(.issues--layout-columns *):where(:not(:nth-child(3n + 1))) {
+		.issues__issue:where(.issues--layout-columns [data-across='3'] > :not(:nth-child(3n + 1 of :not([data-miss])))) {
 			margin-inline-start: calc(var(--so-grid-gutter) / -7);
 			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
 			border-inline-start: var(--issues-rule);
 		}
-		.issues__issue:where(.issues--layout-columns *):where(:nth-child(odd):last-child) {
-			grid-column: auto;
-		}
-		.issues__issue:where(.issues--layout-columns *):where(:nth-child(3n + 1):last-child) {
+		.issues__issue:where(.issues--layout-columns [data-across='3'] > :nth-child(3n + 1 of :not([data-miss])):nth-last-child(1 of :not([data-miss]))) {
 			grid-column: 1 / -1;
 		}
-		/* Two issues stand as a pair and four two by two, rather than leaving a column empty or one alone, the rule opening
-		   the second of each pair. */
-		.issues__list:where(.issues--layout-columns *):where(:has(> .issues__issue:is(:nth-child(2), :nth-child(4)):last-child)) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.issues__issue:where(.issues--layout-columns .issues__list:has(> .issues__issue:is(:nth-child(2), :nth-child(4)):last-child) > *) {
-			grid-column: auto;
-			margin-inline-start: 0;
-			padding-inline-start: 0;
-			border-inline-start: 0;
-		}
-		.issues__issue:where(.issues--layout-columns .issues__list:has(> .issues__issue:is(:nth-child(2), :nth-child(4)):last-child) > :nth-child(even)) {
-			margin-inline-start: calc(var(--so-grid-gutter) / -7);
-			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
-			border-inline-start: var(--issues-rule);
-		}
-		/* Rows on a wide page read as a contents page: one title column for every issue, as wide as the longest title up
-		 * to 21rem, and the pieces on their measure beside it. Each issue and its body take the list's columns
-		 * (subgrid), so the contents share one start edge down the page, an issue with no title included. */
+
 		.issues__list:where(.issues--layout-rows *) {
 			grid-template-columns: 11rem fit-content(21rem) minmax(0, var(--so-container-reading));
 			column-gap: var(--so-space-lg);
@@ -507,7 +546,7 @@
 	.issues__story {
 		min-width: 0;
 	}
-	@container issues (min-width: 680px) {
+	@container issues (min-width: 42rem) {
 		.issues__issue:where(.issues--lone .issues__issue--covered) {
 			display: block;
 		}
@@ -542,13 +581,17 @@
 			padding-block-start: 0;
 		}
 	}
+	/* A regular issue places its words and image directly on the archive grid. */
+	.issues__flow {
+		display: contents;
+	}
 	/* Without a cover its number stands in the cover's place, as large as the Large numerals layout sets one. */
 	.issues__rail:where(.issues--lone .issues__issue:not(.issues__issue--covered) *) {
 		row-gap: var(--so-space-sm);
 	}
 	.issues__number:where(.issues--lone .issues__issue:not(.issues__issue--covered) *) {
 		font-family: var(--so-text-display-family);
-		font-size: calc(var(--so-text-display-size) * 2.4);
+		font-size: min(55cqi, calc(var(--so-text-display-size) * 2.4));
 		margin-inline-start: -0.05em;
 		line-height: 0.8;
 		font-weight: var(--so-text-display-weight);
@@ -558,15 +601,15 @@
 
 	/* Large numerals: the columns with each issue's number as its picture, set more than twice the size of the page's
 	   headline, the season under it and the title and pieces below, so a page of issues is read by its numbers. */
-	.issues__rail:where(.issues--numerals *) {
+	.issues__rail:where(.issues--numerals .issues__issue:not(.issues__issue--covered) *) {
 		flex-direction: column;
 		align-items: start;
 		row-gap: var(--so-space-sm);
 		margin-block-end: var(--so-space-lg);
 	}
-	.issues__number:where(.issues--numerals *) {
+	.issues__number:where(.issues--numerals .issues__issue:not(.issues__issue--covered) *) {
 		font-family: var(--so-text-display-family);
-		font-size: calc(var(--so-text-display-size) * 2.4);
+		font-size: min(55cqi, calc(var(--so-text-display-size) * 2.4));
 		/* The numeral's own side room comes off its start, so its stem stands on the column's edge. */
 		margin-inline-start: -0.05em;
 		line-height: 0.72;
@@ -581,36 +624,143 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
-	.issues__intro:where(.issues--numerals *) {
+	.issues__intro:where(.issues--numerals *):where(:not(:last-child)) {
 		margin-block-end: var(--so-space-2xl);
 	}
 	/* On a phone the season and the title stand beside their numeral and the pieces run the full width under all three, so
 	   an issue is taken in at once and the next one's number is already in sight. */
-	@container issues (max-width: 679.98px) {
-		.issues__issue:where(.issues--numerals *):where(:has(.issues__number):not(.issues__issue--covered)) {
+	@container issues (18rem <= width < 42rem) {
+		.issues__issue:where(.issues--numerals *):where(.issues__issue--short:not(.issues__issue--covered)) {
 			display: grid;
 			grid-template-columns: auto minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-md);
 		}
-		.issues__rail:where(.issues--numerals .issues__issue:has(.issues__number):not(.issues__issue--covered) > *),
-		.issues__body:where(.issues--numerals .issues__issue:has(.issues__number):not(.issues__issue--covered) > *) {
+		.issues__rail:where(.issues--numerals .issues__issue--short:not(.issues__issue--covered) *),
+		.issues__body:where(.issues--numerals .issues__issue--short:not(.issues__issue--covered) *) {
 			display: contents;
 		}
-		.issues__number:where(.issues--numerals .issues__issue:not(.issues__issue--covered) *) {
+		.issues__number:where(.issues--numerals .issues__issue--short:not(.issues__issue--covered) *) {
 			grid-row: 1 / span 2;
-			font-size: calc(var(--so-text-display-size) * 2);
+			align-self: start;
+			max-inline-size: none;
+			white-space: nowrap;
+			font-size: min(28cqi, calc(var(--so-text-display-size) * 2));
 		}
-		.issues__date:where(.issues--numerals .issues__issue:not(.issues__issue--covered) *) {
+		.issues__date:where(.issues--numerals .issues__issue--short:not(.issues__issue--covered) *) {
 			grid-column: 2;
 		}
-		.issues__title:where(.issues--numerals .issues__issue:has(.issues__number):not(.issues__issue--covered) *) {
+		.issues__title:where(.issues--numerals .issues__issue--short:not(.issues__issue--covered) *) {
 			grid-column: 2;
 			align-self: end;
 		}
-		:where(.issues--numerals .issues__issue:has(.issues__number):not(.issues__issue--covered) .issues__body) :global(.issues__contents) {
+		:where(.issues--numerals .issues__issue--short:not(.issues__issue--covered) .issues__body) :global(.issues__contents) {
 			grid-column: 1 / -1;
 			margin-block-start: var(--so-space-md);
+		}
+	}
+	/* Longer volume names need a headline’s measure. With only a cover
+	   or a single column of words there is no space held for a missing rail. */
+	.issues__number:where(.issues__issue:not(.issues__issue--short) *) {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		margin-inline-start: 0;
+	}
+	.issues__lead:where(:first-child),
+	:where(.issues__body) :global(.issues__contents:where(:first-child)) {
+		margin-block-start: 0;
+	}
+	.issues__body:where(.issues--layout-rows .issues__issue:not(.issues__issue--covered) :only-child) {
+		grid-column: 1 / -1;
+		display: block;
+		max-width: var(--so-container-reading);
+	}
+	.issues__spread:where(:has(> .issues__story:empty)) {
+		grid-template-columns: minmax(0, 24rem);
+	}
+
+	.issues__finder {
+		max-width: var(--so-container-reading);
+		margin-inline: 0;
+		margin-block-end: var(--so-space-lg);
+	}
+	.issues__label {
+		display: block;
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.issues__search {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		min-height: 44px;
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px solid currentColor;
+		border-radius: var(--so-radius-sm);
+		background-color: transparent;
+		color: inherit;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+	/* Use one labelled, keyboard-reachable clear control at every size. */
+	.issues__search::-webkit-search-cancel-button {
+		display: none;
+	}
+	.issues__results {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		column-gap: var(--so-space-sm);
+		min-height: 44px;
+	}
+	.issues__feedback, .issues__clear, .issues__advice {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	.issues__clear {
+		background: none;
+		border: 0;
+		color: inherit;
+		padding: 0;
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	@media screen {
+		.issues__issue:where([data-miss]) {
+			display: none;
+		}
+	}
+	@media print {
+		.issues__finder {
+			display: none;
+		}
+		.issues__list:where(.issues--layout-columns *) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.issues__issue:where(.issues--layout-columns *) {
+			grid-column: 1 / -1;
+			margin-inline-start: 0;
+			padding-inline-start: 0;
+			border-inline-start: 0;
+			break-inside: avoid;
 		}
 	}
 </style>

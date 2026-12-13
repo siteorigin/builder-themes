@@ -759,18 +759,8 @@
 			},
 			"plan": {
 				"base": {
-					"paddingBlockStart": {
-						"token": "space.2xl"
-					},
-					"paddingBlockEnd": {
-						"token": "space.xl"
-					},
-					"paddingInlineStart": {
-						"token": "space.2xl"
-					},
-					"paddingInlineEnd": {
-						"token": "space.xl"
-					}
+					"var:innerHeight": 2,
+					"var:innerSides": 2
 				}
 			}
 		}
@@ -793,18 +783,8 @@
 		"overrides": {
 			"plan": {
 				"base": {
-					"paddingBlockStart": {
-						"token": "space.md"
-					},
-					"paddingBlockEnd": {
-						"token": "space.md"
-					},
-					"paddingInlineStart": {
-						"token": "space.md"
-					},
-					"paddingInlineEnd": {
-						"token": "space.md"
-					}
+					"var:innerHeight": 1,
+					"var:innerSides": 1
 				}
 			}
 		}
@@ -1019,6 +999,2274 @@
 					"var:lineScale": 70
 				}
 			}
+		}
+	},
+	"four-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"four-frames": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "boxes"
+		}
+	},
+	"five-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Student",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Student",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"maximum": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Student",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Student",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "International",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about International",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "boxes"
+		}
+	},
+	"maximum-columns": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Student",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Student",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "International",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about International",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"mixed-blanks": {
+		"props": {
+			"plans": [
+				{
+					"name": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-1"
+				},
+				{
+					"id": "plan-2",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"name": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-3"
+				},
+				{
+					"id": "plan-4",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"name": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-6"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"no-offers": {
+		"props": {
+			"plans": [
+				{
+					"name": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-1"
+				},
+				{
+					"name": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Not connected",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-2"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "boxes"
+		}
+	},
+	"no-price": {
+		"props": {
+			"plans": [
+				{
+					"name": "Library",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "We quote for the whole branch. Send us the number of readers you need to cover.",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Request a quote",
+					"actionLink": {
+						"type": "email",
+						"target": "desk@example.com"
+					},
+					"id": "plan-1"
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "boxes"
+		}
+	},
+	"double-badge": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "New",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"expanded-badge": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "The weekend reading group and its guests",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "Bring as many as six friends to the advance reading and take home a signed copy for each of them.",
+					"badge": "The best value for a household of four or more",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join the weekend group and register your guests",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Library",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "boxes"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+					"pricePrefix": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"price": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+					"period": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"priceNote": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"description": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"badge": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				}
+			],
+			"eyebrow": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"heading": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"lead": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "boxes"
+		}
+	},
+	"arabic": {
+		"props": {
+			"plans": [
+				{
+					"name": "الطبعة الورقية",
+					"pricePrefix": "",
+					"price": "١٢٠ د.إ.",
+					"period": "كل شهر",
+					"priceNote": "",
+					"description": "أربع نسخ في السنة تصل إلى منزلك.",
+					"badge": "اختيار القراء",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يشمل الأرشيف الرقمي."
+								}
+							]
+						}
+					],
+					"actionLabel": "اشترك الآن",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "plan-1"
+				},
+				{
+					"name": "النسخة الرقمية",
+					"pricePrefix": "",
+					"price": "١٢٠ د.إ.",
+					"period": "كل شهر",
+					"priceNote": "",
+					"description": "أربع نسخ في السنة تصل إلى منزلك.",
+					"badge": "",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يشمل الأرشيف الرقمي."
+								}
+							]
+						}
+					],
+					"actionLabel": "اشترك الآن",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "plan-2"
+				}
+			],
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "boxes"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"plans": [
+				{
+					"name": "紙の雑誌",
+					"pricePrefix": "",
+					"price": "¥1,000",
+					"period": "月額",
+					"priceNote": "",
+					"description": "毎年、四冊の本をご自宅にお届けします。",
+					"badge": "おすすめ",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "すべてのバックナンバーが読めます。"
+								}
+							]
+						}
+					],
+					"actionLabel": "購読する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "plan-1"
+				}
+			],
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		},
+		"lang": "ja"
+	},
+	"note-only": {
+		"props": {
+			"plans": [],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"max-lines": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Student",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Student",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "International",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the magazine for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about International",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "lines"
+		}
+	},
+	"long-lines": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+					"pricePrefix": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"price": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+					"period": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"priceNote": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"description": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"badge": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Student",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Student",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "lines"
+		}
+	},
+	"quote-lines": {
+		"props": {
+			"plans": [
+				{
+					"name": "Group rates",
+					"pricePrefix": "From",
+					"price": "",
+					"period": "per member",
+					"priceNote": "",
+					"description": "Ask for a quote for more than six people.",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Write to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "plan-1"
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "lines"
+		}
+	},
+	"no-period": {
+		"props": {
+			"plans": [
+				{
+					"name": "Print supplement",
+					"pricePrefix": "",
+					"price": "€25",
+					"period": "",
+					"priceNote": "Including tax",
+					"description": "",
+					"badge": "New",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "boxes"
 		}
 	}
 }

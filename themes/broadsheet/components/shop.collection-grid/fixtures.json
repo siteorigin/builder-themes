@@ -68,5 +68,56 @@
 				}
 			}
 		}
+	},
+	"initials": {
+		"props": {
+			"count": 12
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		}
+	},
+	"no-numbers": {
+		"props": {
+			"count": 4,
+			"showNumbers": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "index"
+		}
+	},
+	"one-collection": {
+		"props": {
+			"count": 1,
+			"pictureFit": "whole"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		}
+	},
+	"whole-covers": {
+		"props": {
+			"count": 6,
+			"pictureFit": "whole",
+			"showNumbers": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "four-columns"
+		}
+	},
+	"arabic": {
+		"props": {
+			"heading": "الأقسام",
+			"lead": "الأعداد السابقة والهدايا."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		},
+		"lang": "ar"
 	}
 }

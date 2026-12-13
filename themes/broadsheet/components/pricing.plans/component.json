@@ -17,13 +17,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Four issues a year, and the whole archive while you wait",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 192
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,7 +64,8 @@
 			"label": "Supporting text",
 			"default": "Every subscription includes all fourteen issues online. Prices are in US dollars, with postage in the US included.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 500
 		},
 		"plans": {
 			"type": "list",
@@ -72,44 +75,51 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
-					"sampleDefault": true
+					"default": "Reader",
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"pricePrefix": {
 					"type": "string",
 					"label": "Before the price",
 					"default": "",
-					"description": "A word before the amount, such as From, for a price that starts there."
+					"description": "A word before the amount, such as From, for a price that starts there.",
+					"maxLength": 64
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$0",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 50
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "",
-					"description": "What the price covers, such as per month or one visit."
+					"description": "What the price covers, such as per month or one visit.",
+					"maxLength": 92
 				},
 				"priceNote": {
 					"type": "string",
 					"label": "Price note",
 					"default": "",
-					"description": "A short qualifier after the period, such as plus GST or billed yearly."
+					"description": "A short qualifier after the period, such as plus GST or billed yearly.",
+					"maxLength": 250
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 420
 				},
 				"badge": {
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short recommendation above the terms. Give it to one plan to mark its button as the main action.",
+					"maxLength": 56
 				},
 				"features": {
 					"type": "richtext",
@@ -120,7 +130,7 @@
 							"items": [
 								[
 									{
-										"text": "A feature"
+										"text": "Online access to every issue"
 									}
 								]
 							]
@@ -133,7 +143,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -179,7 +190,7 @@
 					"actionLabel": "Subscribe for $6 a month",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "subscriptions@example.com"
 					}
 				},
 				{
@@ -216,7 +227,7 @@
 					"actionLabel": "Subscribe for $80 a year",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "subscriptions@example.com"
 					}
 				},
 				{
@@ -253,13 +264,20 @@
 					"actionLabel": "Give a year",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "subscriptions@example.com"
 					}
 				}
 			],
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "richtext",
+			"label": "Terms below the plans",
+			"codeForm": "blocks",
+			"default": [],
+			"description": "Common terms, a delivery note or a link to conditions that apply to every plan."
 		}
 	},
 	"copyFields": [
@@ -273,7 +291,8 @@
 		"plans.priceNote",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -327,7 +346,7 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-name",
+											"id": "planName",
 											"tag": "h3",
 											"text": {
 												"$item": "name"
@@ -336,18 +355,10 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-badge",
-											"tag": "span",
-											"text": {
-												"$item": "badge"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
+											"id": "badge",
 											"tag": "p",
 											"text": {
-												"$item": "description"
+												"$item": "badge"
 											}
 										},
 										{
@@ -357,10 +368,13 @@
 											"children": [
 												{
 													"kind": "text",
-													"id": "md-prefix",
+													"id": "prefix",
 													"tag": "span",
 													"text": {
 														"$item": "pricePrefix"
+													},
+													"when": {
+														"$item": "price"
 													}
 												},
 												{
@@ -373,15 +387,18 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-period",
+													"id": "period",
 													"tag": "span",
 													"text": {
 														"$item": "period"
+													},
+													"when": {
+														"$item": "price"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "md-price-note",
+													"id": "priceNote",
 													"tag": "span",
 													"text": {
 														"$item": "priceNote"
@@ -390,15 +407,23 @@
 											]
 										},
 										{
+											"kind": "text",
+											"id": "description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
 											"kind": "rich",
-											"id": "md-features",
+											"id": "benefits",
 											"text": {
 												"$item": "features"
 											}
 										},
 										{
 											"kind": "link",
-											"id": "md-action",
+											"id": "action",
 											"link": {
 												"$item": "actionLink"
 											},
@@ -415,6 +440,13 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "rich",
+					"id": "note",
+					"text": {
+						"$prop": "note"
+					}
 				}
 			]
 		}
@@ -440,12 +472,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
-			"styleControls": [
-				"columns",
-				"gridAutoFlow",
-				"gridAutoRows"
-			],
+			"label": "Plan spacing",
 			"variables": {
 				"boxGapScale": {
 					"css": "--pricing-box-gap-scale",
@@ -499,22 +526,68 @@
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Plan",
 			"styleControls": [
 				"background",
 				"border",
 				"radius",
-				"shadow",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"paddingBlock",
-				"paddingInline"
+				"shadow"
 			],
-			"list": "plans"
+			"list": "plans",
+			"variables": {
+				"innerHeight": {
+					"css": "--pricing-extra-block",
+					"kind": "number",
+					"label": "Extra space above and below",
+					"description": "Additional inset in rem. The recommendation stays on the frame in Boxes.",
+					"min": 0,
+					"max": 3,
+					"step": 0.25,
+					"default": 0,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 1,
+							"label": "Roomy"
+						},
+						{
+							"value": 2,
+							"label": "Generous"
+						}
+					]
+				},
+				"innerSides": {
+					"css": "--pricing-extra-sides",
+					"kind": "number",
+					"label": "Extra space at the sides",
+					"description": "Additional inset in rem. Narrows automatically to leave room inside small columns.",
+					"min": 0,
+					"max": 2,
+					"step": 0.25,
+					"default": 0,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 0.5,
+							"label": "Small"
+						},
+						{
+							"value": 1,
+							"label": "Medium"
+						},
+						{
+							"value": 2,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"price": {
 			"nodeId": "price",
@@ -565,6 +638,78 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Recommendation",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Summary",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"benefits": {
+			"nodeId": "benefits",
+			"label": "Benefits",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Common terms",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"prefix": {
+			"nodeId": "prefix",
+			"label": "Price prefix",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Billing period",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
 		}
 	},
 	"variantAxes": {
@@ -599,6 +744,29 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"plans.period": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
 		}
 	}
 }

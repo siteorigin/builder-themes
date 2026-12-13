@@ -50,21 +50,39 @@
 			"label": "Latitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps.",
+			"rules": [
+				{
+					"effect": "required",
+					"when": {
+						"prop": "provider",
+						"equals": "openstreetmap"
+					}
+				}
+			]
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude.",
+			"rules": [
+				{
+					"effect": "required",
+					"when": {
+						"prop": "provider",
+						"equals": "openstreetmap"
+					}
+				}
+			]
 		},
 		"title": {
 			"type": "string",
 			"label": "Map title",
 			"default": "Our office on Wren Street",
 			"maxLength": 200,
-			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
+			"description": "A short name above Show map, also announced to screen readers. Without one, the address stands in.",
 			"sampleDefault": true
 		},
 		"caption": {
@@ -76,7 +94,8 @@
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"title"
 	],
 	"parts": {
 		"root": {
@@ -98,7 +117,37 @@
 			"label": "Frame",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"heightLimit": {
+					"css": "--map-limit",
+					"kind": "number",
+					"label": "Map height limit",
+					"description": "Maximum height in rem on wide screens. A small map or long label keeps the space it needs.",
+					"min": 14,
+					"max": 52,
+					"step": 2,
+					"default": 24,
+					"presets": [
+						{
+							"value": 14,
+							"label": "Compact"
+						},
+						{
+							"value": 24,
+							"label": "Column"
+						},
+						{
+							"value": 40,
+							"label": "Feature"
+						},
+						{
+							"value": 52,
+							"label": "Tall"
+						}
+					]
+				}
+			}
 		},
 		"caption": {
 			"nodeId": "caption",

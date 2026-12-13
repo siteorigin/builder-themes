@@ -4,7 +4,7 @@
 			"quote": "I have taken the Review since its first issue and never once written in, but Samuel Petrakis's essay on the Eastside ferry made me.\n\nFor thirty years the night crossings carried nurses, bakers and anyone who had missed the last bus, and I was one of the nurses. Nobody on the council ever rode one after dark, and the essay is the first thing I have read that knows it.",
 			"name": "Margaret Oyelaran-Whitfield",
 			"role": "Retired night sister at Harbor City General, writing from the east side of the river",
-			"sourceLabel": "Printed in the letters pages of Issue 14",
+			"source": "Printed in the letters pages of Issue 14",
 			"sourceLink": {
 				"type": "url",
 				"target": "https://example.com/issues/14/letters"
@@ -32,7 +32,7 @@
 	},
 	"featured": {
 		"props": {
-			"sourceLabel": "From the letters pages, Issue 14",
+			"source": "From the letters pages, Issue 14",
 			"sourceLink": {
 				"type": "url",
 				"target": "https://example.com/issues/14/letters"
@@ -64,7 +64,7 @@
 					"maxWidth": "20rem"
 				}
 			},
-			"portrait": {
+			"frame": {
 				"base": {
 					"aspectRatio": "1 / 1"
 				}
@@ -87,11 +87,308 @@
 					"maxWidth": "24rem"
 				}
 			},
-			"portrait": {
+			"frame": {
 				"base": {
 					"aspectRatio": "1 / 1"
 				}
 			}
 		}
+	},
+	"portrait-and-initials": {
+		"props": {
+			"quote": "I kept my father’s receipt for the ferry. He would have been pleased to see his crossing in your account book.",
+			"name": "Ada Walker",
+			"role": "East Bank",
+			"initials": "AW",
+			"portrait": {
+				"assetId": "@media:hook-pencil",
+				"alt": "A pencil above a wavy line"
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"size": "default"
+		}
+	},
+	"initials-wide": {
+		"props": {
+			"quote": "The footbridge opens at a quarter to six. Those fifteen minutes make the difference between catching the early train and waving it goodbye.",
+			"name": "Rae Harper",
+			"role": "West Hill",
+			"initials": "RNWH",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "featured"
+		}
+	},
+	"name-only": {
+		"props": {
+			"quote": "",
+			"name": "Nora Whitcombe",
+			"role": "",
+			"initials": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default"
+		}
+	},
+	"quote-only": {
+		"props": {
+			"quote": "I kept my father’s receipt for the ferry. He would have been pleased to see his crossing in your account book.",
+			"name": "",
+			"role": "",
+			"initials": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"size": "default"
+		}
+	},
+	"source-note": {
+		"props": {
+			"quote": "The footbridge opens at a quarter to six. Those fifteen minutes make the difference between catching the early train and waving it goodbye.",
+			"name": "Rae Harper",
+			"role": "West Hill",
+			"initials": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "From the winter issue",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default"
+		}
+	},
+	"source-link": {
+		"props": {
+			"quote": "You left the boathouse out of the map. It survived the flood of 1978, and it’s still there.",
+			"name": "Kim Okafor",
+			"role": "Mill Road",
+			"initials": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "Read the letter",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/original"
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "default"
+		}
+	},
+	"source-no-label": {
+		"props": {
+			"quote": "My copy has already crossed three bridges and the kitchen table. My daughter has it now.",
+			"name": "Nora Whitcombe",
+			"role": "Harbor City",
+			"initials": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/mail"
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default"
+		}
+	},
+	"empty-card": {
+		"props": {
+			"quote": "",
+			"name": "",
+			"role": "",
+			"initials": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"quote": "Aletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletterletter",
+			"name": "ContributorQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+			"role": "Boroughrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+			"initials": "MVC",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "OnHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/letter"
+			},
+			"disclosure": "DisclosureQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+		},
+		"variants": {
+			"tone": "muted",
+			"size": "default"
+		}
+	},
+	"large-portrait": {
+		"props": {
+			"quote": "The second photograph looks upstream. You can see the tide mark below the lower step.",
+			"name": "Omar Aziz",
+			"role": "East Bank",
+			"initials": "",
+			"portrait": {
+				"assetId": "@media:hook-flask",
+				"alt": "The flask marked N9"
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"width": "10rem",
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"quote": "أخذت المجلة معي في رحلة بالقطار وقرأت المقال مرتين في الطريق.",
+			"name": "مريم حسن",
+			"role": "المدينة القديمة",
+			"initials": "مح",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "عن الجسور القديمة",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/bridge"
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "default"
+		},
+		"lang": "ar"
+	},
+	"rtl-plate": {
+		"props": {
+			"quote": "ما زالت المكتبة تفتح أبوابها في السادسة كل صباح.",
+			"name": "ليلى علي",
+			"role": "الضفة الشرقية",
+			"initials": "",
+			"portrait": {
+				"assetId": "@media:hook-hard-hat",
+				"alt": "A hard hat on a hook"
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": "نشرنا هذه الرسالة بإذن من الكاتبة."
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"quote": "記事に登場した小さな図書館を覚えています。学校の帰りによく立ち寄りました。",
+			"name": "森山葵",
+			"role": "北区",
+			"initials": "森山",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"size": "default"
+		},
+		"lang": "ja"
 	}
 }

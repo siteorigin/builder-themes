@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "Make a table of contents or site directory. Link the pages in reading order. Each entry follows the linked page’s title, description and picture unless you supply your own. Add department labels and print references, or let readers filter the list by department.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -15,19 +15,26 @@
 		"pages",
 		"work",
 		"teasers",
-		"listing"
+		"listing",
+		"contents page",
+		"folio",
+		"page numbers",
+		"filter",
+		"site index"
 	],
 	"icon": "layout-list",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "In this issue"
+			"default": "In this issue",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,7 +72,66 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
+		},
+		"showFilters": {
+			"type": "boolean",
+			"label": "Reader filters",
+			"default": true,
+			"description": "Offer a filter when the list has two or more departments.",
+			"group": "Reading"
+		},
+		"showGroups": {
+			"type": "boolean",
+			"label": "Department labels",
+			"default": true,
+			"group": "Reading"
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Descriptions",
+			"default": true,
+			"group": "Reading"
+		},
+		"showImages": {
+			"type": "boolean",
+			"label": "Pictures",
+			"default": true,
+			"group": "Reading"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Reading",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImages",
+						"equals": true
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -83,13 +149,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": ""
+					"default": "",
+					"maxLength": 240
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 590
 				},
 				"image": {
 					"type": "image",
@@ -101,8 +169,16 @@
 				},
 				"group": {
 					"type": "string",
-					"label": "Category",
-					"default": ""
+					"label": "Department",
+					"default": "",
+					"maxLength": 90
+				},
+				"folio": {
+					"type": "string",
+					"label": "Print reference",
+					"default": "",
+					"maxLength": 72,
+					"description": "A page range or other locator, such as “pp. 14–22”."
 				}
 			},
 			"default": [],
@@ -184,6 +260,17 @@
 											},
 											"children": [
 												{
+													"kind": "text",
+													"id": "group",
+													"tag": "p",
+													"text": {
+														"$item": "group"
+													},
+													"when": {
+														"$prop": "showGroups"
+													}
+												},
+												{
 													"kind": "link",
 													"id": "cardTitle",
 													"link": {
@@ -192,7 +279,8 @@
 													"label": {
 														"$item": "title"
 													},
-													"appearance": "plain"
+													"appearance": "plain",
+													"itemHeading": true
 												},
 												{
 													"kind": "text",
@@ -200,6 +288,17 @@
 													"tag": "p",
 													"text": {
 														"$item": "description"
+													},
+													"when": {
+														"$prop": "showDescriptions"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "folio",
+													"tag": "p",
+													"text": {
+														"$item": "folio"
 													}
 												}
 											]
@@ -234,11 +333,8 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Entries",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
-				"gridAutoRows",
 				"gap"
 			],
 			"variables": {
@@ -246,7 +342,7 @@
 					"css": "--page-list-thumb-scale",
 					"kind": "number",
 					"label": "Thumbnail size",
-					"description": "How large the small pictures at the end of each row are, as a percentage of their usual size. In Three columns; in Two columns a picture takes its column.",
+					"description": "Size of the small pictures at the end of each contents row, as a percentage of the original size.",
 					"min": 75,
 					"max": 125,
 					"step": 5,
@@ -285,7 +381,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -306,7 +403,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -314,7 +412,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -345,7 +444,26 @@
 			"label": "Card words",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "items"
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Department",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"folio": {
+			"nodeId": "folio",
+			"label": "Print reference",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -371,12 +489,32 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "Contents list"
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"three-columns": {
+					"label": "Three columns"
 				}
 			}
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"shownWhen": {
+		"items.group": {
+			"has": [
+				"items.pageLink",
+				"items.title"
+			]
+		},
+		"items.folio": {
+			"has": [
+				"items.pageLink",
+				"items.title"
+			]
 		}
 	}
 }

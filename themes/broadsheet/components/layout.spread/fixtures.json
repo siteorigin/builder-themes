@@ -1,0 +1,1796 @@
+{
+	"friday": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"three-desks": {
+		"props": {
+			"heading": "Inside the winter issue",
+			"dateline": "No. 14"
+		},
+		"slots": {
+			"first": [
+				{
+					"component": "block.feature",
+					"props": {
+						"title": "Under the swing bridge",
+						"description": "A fortnight on the river with the night crew.",
+						"image": {
+							"assetId": "@media:essay-nine",
+							"alt": "The nine bridges"
+						},
+						"caption": "Drawing by Omar Aziz."
+					}
+				}
+			],
+			"second": [
+				{
+					"component": "block.callout",
+					"props": {}
+				}
+			],
+			"third": [
+				{
+					"component": "block.stat",
+					"props": {}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"equal": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns",
+			"divider": "line"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:firstShare": 4
+				}
+			}
+		}
+	},
+	"narrow-first": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:firstShare": 3
+				}
+			}
+		}
+	},
+	"wide-first": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:firstShare": 5
+				}
+			}
+		}
+	},
+	"half-page": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns",
+			"divider": "line"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:firstShare": 6
+				}
+			}
+		}
+	},
+	"across": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "across",
+			"divider": "line"
+		}
+	},
+	"across-no-rule": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "across",
+			"divider": "none"
+		}
+	},
+	"no-rules": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns",
+			"divider": "none"
+		}
+	},
+	"no-columns": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [],
+			"second": [],
+			"third": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"first": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [],
+			"third": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"second": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"first-second": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"third": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [],
+			"second": [],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"first-third": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"second-third": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"dateline": ""
+		},
+		"slots": {
+			"first": [],
+			"second": [],
+			"third": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"no-head": {
+		"props": {
+			"heading": "",
+			"dateline": ""
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"date-only": {
+		"props": {
+			"heading": "",
+			"dateline": "Winter 2026"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"stack": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				},
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				},
+				{
+					"component": "block.callout",
+					"props": {
+						"heading": "A note on the map",
+						"text": "The ferry office has moved to the east bank."
+					}
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"nested": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"component": "layout.spread",
+					"props": {
+						"heading": "The reading room",
+						"headingLevel": "h3"
+					},
+					"slots": {
+						"first": [
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "Open until ten every weeknight."
+							}
+						],
+						"second": [
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "The side door stays open another quarter of an hour."
+							}
+						]
+					},
+					"overrides": {
+						"root": {
+							"base": {
+								"paddingBlock": "0",
+								"paddingInline": "0"
+							}
+						}
+					}
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"downloads": {
+		"props": {
+			"heading": "The archive",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"component": "block.download",
+					"props": {}
+				}
+			],
+			"third": [
+				{
+					"component": "block.testimonial",
+					"props": {
+						"initials": "NW"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"table": {
+		"props": {
+			"heading": "All six crossings",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"component": "block.table",
+					"props": {}
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "across",
+			"divider": "line"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Where the last boat stops and the people who meet the first train in the morning",
+			"dateline": "An unbroken datelineHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The first────────────────────────────────────────",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up.\nAcrossDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"custom-colours": {
+		"props": {
+			"heading": "Three notebooks",
+			"dateline": "Friday, 4 December"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"color": {
+						"token": "color.brand"
+					}
+				}
+			},
+			"second": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					},
+					"background": {
+						"token": "color.inverse"
+					},
+					"color": {
+						"token": "color.on-inverse"
+					}
+				}
+			}
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "From the desks",
+			"dateline": "Friday, 4 December",
+			"headingLevel": "h1"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The last boat home",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The ferry stops at ten but the crew stays on until midnight. On Friday we went back to watch them tie up."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "In the stacks",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At Wren Street the night staff know their readers by the sound of their steps on the stairs."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Between editions",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The printer has put her hand to a second job. The first sheets of our winter map came off the press on Monday."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "هذا الأسبوع",
+			"dateline": "الجمعة ٤ ديسمبر"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "قراءة مسائية",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "تفتح المكتبة أبوابها حتى العاشرة مساءً من الاثنين إلى الخميس."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "أخبار النهر",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "عادت العبّارة القديمة إلى العمل بعد أسبوعين من الإصلاح."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "العدد القادم",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "سيصدر في بداية الربيع مع خريطة للمدينة."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns",
+			"divider": "line"
+		},
+		"lang": "ar",
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:firstShare": 6
+				}
+			}
+		}
+	},
+	"rtl-across": {
+		"props": {
+			"heading": "هذا الأسبوع",
+			"dateline": "الجمعة ٤ ديسمبر"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "قراءة مسائية",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "تفتح المكتبة أبوابها حتى العاشرة مساءً من الاثنين إلى الخميس."
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "أخبار النهر",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "عادت العبّارة القديمة إلى العمل بعد أسبوعين من الإصلاح."
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "العدد القادم",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "سيصدر في بداية الربيع مع خريطة للمدينة."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "across",
+			"divider": "line"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "編集部から",
+			"dateline": "冬の号"
+		},
+		"slots": {
+			"first": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "渡し船",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "港から対岸まで、最後の便に乗ってみました。"
+				}
+			],
+			"second": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "図書館",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "夕方の読書室を訪ねてきました。"
+				}
+			],
+			"third": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "次号",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "来月号は春の川を特集します。"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns",
+			"divider": "line"
+		},
+		"lang": "ja"
+	}
+}

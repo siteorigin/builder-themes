@@ -18,6 +18,10 @@
 		headingLevel = 'h2',
 		lead = '',
 		items,
+		scaleMax = 0,
+		valuePosition = 'auto',
+		customHighlight = false,
+		highlightColor,
 		chiefLabel = '',
 		note = 'Each $80 print subscription, by what it pays for.',
 		variant_tone = 'default',
@@ -33,22 +37,28 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** An amount as a number: what cannot be drawn (a blank, a word, less than nothing) has no bar. */
-	const amount = (item) => Math.max(0, Number(item?.value) || 0);
-	const most = $derived(Math.max(0, ...(items ?? []).map(amount)));
-	/** How long a bar is, from 0 to 1 of the longest. */
+	const amount = (item) => Number.isFinite(Number(item?.value)) ? Math.max(0, Number(item.value)) : 0;
+	const most = $derived(Math.max(0, Number.isFinite(scaleMax) ? scaleMax : 0, ...(items ?? []).map(amount)));
+	/** How long a bar is, from 0 to 1 of the shared scale. */
 	const share = (item) => (most > 0 ? (amount(item) / most).toFixed(4) : '0');
 	/** The amount as the author writes it ("$1,860"), else the number itself. */
-	const written = (item) => (has(item?.display) ? item.display : String(item?.value ?? ''));
+	const written = (item) => (has(item?.display) ? String(item.display).trim() : String(item?.value ?? ''));
+	// Leave a full square for wide characters, so a currency unit like ドル stays with its digits.
+	const units = (item) => Array.from(written(item)).reduce((n, glyph) => n + (/[MW\u2e80-\u9fff\uac00-\ud7ff\uff01-\uff60]/u.test(glyph) ? 2 : 1), 0);
+	// Move the whole set of values together so a longer label cannot change the scale of just one bar.
+	const above = $derived(valuePosition === 'above' || (items ?? []).some((item) => units(item) > 7));
+	// Isolate currency signs and percentages with their digits on a right-to-left page.
+	const direction = (item) => /\p{L}/u.test(written(item)) ? 'auto' : 'ltr';
 	/** The amount the Lead amount layout prints large: the first one marked, else the first. */
 	const chief = $derived(variant_layout === 'lead' ? ((items ?? []).find((item) => item.highlight) ?? items?.[0]) : undefined);
 </script>
 
 <section class={['bars', 'so-section', `bars--tone-${variant_tone}`, `bars--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['bars__inner', so_o?.container]}>
-		{#if chief}
+		{#if variant_layout === 'lead' && has(items) && chief}
 			<!-- The list says the same amount with its name, so without words of its own it is read out once, there. -->
-			<p class={['bars__chief', so_o?.chief]} style:--bars-chars={Math.max(3, written(chief).length)} aria-hidden={has(chiefLabel) ? undefined : 'true'}>{written(chief)}
-				{#if has(chiefLabel)}<span data-so-text={so_text?.('chiefLabel')} class="bars__chief-name">{chiefLabel}</span>{:else if has(chief.label)}<span class="bars__chief-name">{chief.label}</span>{/if}</p>
+			<p class={['bars__chief', units(chief) > 10 && 'bars__chief--long', so_o?.chief]} style:--bars-chars={Math.max(3, units(chief))} aria-hidden={has(chiefLabel) ? undefined : 'true'}><bdi dir={direction(chief)}>{written(chief)}</bdi>
+				{#if has(chiefLabel)}<span data-so-text={so_text?.('chiefLabel')} class={['bars__chief-name', so_o?.chiefName]}>{chiefLabel}</span>{:else if has(chief.label)}<span class={['bars__chief-name', so_o?.chiefName]}>{chief.label}</span>{/if}</p>
 		{/if}
 		{#if hasIntro || has(items) || has(note)}
 			<div class={['bars__chart', so_o?.chart]}>
@@ -62,13 +72,16 @@
 					</div>
 				{/if}
 				{#if has(items)}
-					<dl class={['bars__list', so_o?.list]}>
+					<dl
+						class={['bars__list', above && 'bars__list--above', customHighlight && 'bars__list--custom', so_o?.list]}
+						style:--bars-highlight={customHighlight ? highlightColor : undefined}
+					>
 						{#each items as item (item.id)}
 							<div class={['bars__row', item.highlight && 'bars__row--marked']}>
 								<dt data-so-text={so_text?.('items.label', item.id)} class={['bars__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 								<dd class="bars__measure" style:--bars-share={share(item)}>
 									<span class={['bars__bar', so_o?.bar, so_oi?.[item.id]?.bar]} aria-hidden="true"></span>
-									<span data-so-text={so_text?.('items.display', item.id)} class={['bars__amount', so_o?.amount, so_oi?.[item.id]?.amount]}>{written(item)}</span>
+									<span dir={direction(item)} data-so-text={so_text?.('items.display', item.id)} class={['bars__amount', so_o?.amount, so_oi?.[item.id]?.amount]}>{written(item)}</span>
 								</dd>
 							</div>
 						{/each}
@@ -84,6 +97,7 @@
 	/* Measured by its own width, so a narrow column of a page sets the figure as a phone does. */
 	.bars {
 		container: bars / inline-size;
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
@@ -105,6 +119,7 @@
 	}
 	.bars__chart {
 		min-width: 0;
+		container: measures / inline-size;
 	}
 	.bars__intro {
 		margin-block-end: var(--so-space-lg);
@@ -133,6 +148,15 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
+	/* With a kicker the heading needs the full size of a section heading (REVIEW.md D25). */
+	:where(.bars__eyebrow) + .bars__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
 	.bars__lead {
 		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-xs);
@@ -147,8 +171,8 @@
 	.bars__chief {
 		font-family: var(--so-text-display-family);
 		/* As large as its own length lets it be on one line. */
-		font-size: min(calc(var(--so-text-display-size) * 1.9), calc(100cqi / (var(--bars-chars, 6) * 0.6)));
-		white-space: nowrap;
+		font-size: clamp(var(--so-text-h2-size), calc(100cqi / (var(--bars-chars, 6) * 0.6)), calc(var(--so-text-display-size) * 1.9));
+		text-wrap: balance;
 		line-height: 0.86;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -218,6 +242,14 @@
 	.bars__bar:where(.bars--tone-inverse .bars__row--marked *) {
 		background-color: var(--so-color-accent);
 	}
+	:where(.bars__row--marked) .bars__label {
+		font-weight: var(--so-text-label-weight, var(--so-text-h3-weight));
+	}
+	/* An author can pick even the ground itself. Keep the extent of the bar visible in the ground’s own ink. */
+	:where(.bars__list--custom .bars__row--marked) .bars__bar {
+		background-color: var(--bars-highlight, currentColor);
+		box-shadow: inset 0 0 0 1px currentColor;
+	}
 	.bars__amount {
 		min-width: 0;
 		font-family: var(--so-text-h3-family);
@@ -244,7 +276,7 @@
 	}
 
 	/* With room for a rail the names stand beside their bars, on one edge, and the note under the bars. */
-	@container bars (min-width: 680px) {
+	@container measures (min-width: 34rem) {
 		.bars__row {
 			grid-template-columns: 12rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
@@ -261,8 +293,26 @@
 		}
 	}
 
+	:where(.bars__list--above) .bars__measure {
+		flex-direction: column-reverse;
+		align-items: start;
+		row-gap: var(--so-space-2xs);
+	}
+	:where(.bars__list--above) .bars__bar {
+		inline-size: calc(100% * var(--bars-share, 0));
+	}
+	@container measures (max-width: 16rem) {
+		.bars__measure {
+			flex-direction: column-reverse;
+			align-items: start;
+			row-gap: var(--so-space-2xs);
+		}
+		.bars__bar {
+			inline-size: calc(100% * var(--bars-share, 0));
+		}
+	}
 	/* Lead amount, with room: the amount takes the start column at poster size, the whole figure beside it. */
-	@container bars (min-width: 960px) {
+	@container bars (min-width: 60rem) {
 		.bars__inner:where(.bars--layout-lead *):where(:has(> .bars__chief)) {
 			display: grid;
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--bars-figure-split) / 12)) minmax(0, 1fr);
@@ -273,7 +323,7 @@
 			grid-column: 1;
 			grid-row: 1;
 			margin-block-end: 0;
-			font-size: min(calc(var(--so-text-display-size) * 2.4), calc(47cqi * var(--bars-figure-split) / 6 / (var(--bars-chars, 6) * 0.58)));
+			font-size: clamp(var(--so-text-h2-size), calc(47cqi * var(--bars-figure-split) / 6 / (var(--bars-chars, 6) * 0.58)), calc(var(--so-text-display-size) * 2.4));
 			line-height: 0.8;
 		}
 		.bars__chart:where(.bars--layout-lead *) {
@@ -282,11 +332,15 @@
 		}
 	}
 
+	.bars__chief:where(.bars__chief--long) {
+		line-height: var(--so-text-h2-line-height);
+	}
 	/* Printed and in forced colors a bar keeps its block. */
 	@media (forced-colors: active) {
 		.bars__bar {
 			forced-color-adjust: none;
 			background-color: CanvasText;
+			box-shadow: none;
 		}
 	}
 	@media print {

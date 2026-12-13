@@ -1,0 +1,561 @@
+{
+	"componentId": "content.stockists",
+	"contractVersion": 1,
+	"name": "Stockist directory",
+	"description": "List bookshops, reading rooms or other outlets, with addresses, links and what each carries. Readers can narrow the list by area or search it on the page.",
+	"category": "content",
+	"tags": [
+		"stockists",
+		"bookshops",
+		"stores",
+		"stock",
+		"places",
+		"retailers",
+		"outlets",
+		"addresses",
+		"locations",
+		"directory",
+		"search",
+		"filter"
+	],
+	"icon": "map-pin",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Find a copy",
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Use Heading 1 once, for the page title. The level sets the page outline.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "These shops carry the quarterly. Two reading rooms keep a copy for anyone to read.",
+			"sampleDefault": true,
+			"group": "Text",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Locations",
+			"itemLabel": "Location",
+			"titleField": "name",
+			"max": 80,
+			"sampleDefault": true,
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Bookshop",
+					"sampleDefault": true,
+					"required": true,
+					"maxLength": 200
+				},
+				"area": {
+					"type": "string",
+					"label": "Area",
+					"default": "",
+					"maxLength": 100,
+					"description": "A neighbourhood, city or region. Use the same spelling to group places in the filter."
+				},
+				"address": {
+					"type": "string",
+					"label": "Address",
+					"default": "",
+					"multiline": true,
+					"description": "Include the postcode to make it searchable. Each line is kept."
+				},
+				"stock": {
+					"type": "string",
+					"label": "What’s available",
+					"default": "",
+					"multiline": true,
+					"description": "A short note on stock, opening days or access."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "The name can lead to the shop, a map or a contact address."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "Old Town",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "East Bank",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"area": "East Bank",
+					"address": "11 Lower Quay",
+					"stock": "Current issue and gift cards",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"area": "North Hill",
+					"address": "38 Academy Road",
+					"stock": "A reading copy in the periodicals room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"area": "North Hill",
+					"address": "16 Station Parade",
+					"stock": "Current issue",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"filters": {
+			"type": "enum",
+			"label": "Look up locations",
+			"default": "both",
+			"options": [
+				{
+					"value": "both",
+					"label": "Search and area"
+				},
+				{
+					"value": "area",
+					"label": "Area only"
+				},
+				{
+					"value": "search",
+					"label": "Search only"
+				},
+				{
+					"value": "none",
+					"label": "List only"
+				}
+			],
+			"group": "Find a shop",
+			"description": "Offer search and a list of areas when there are enough locations to choose between. Search covers all fields. Put an exact phrase in quotation marks.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					},
+					"value": "area"
+				}
+			]
+		},
+		"searchLabel": {
+			"type": "string",
+			"label": "Search label",
+			"default": "Shop, street or postcode",
+			"group": "Find a shop",
+			"maxLength": 90,
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "filters",
+						"equals": "none"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "filters",
+						"equals": "area"
+					}
+				}
+			]
+		},
+		"areaLabel": {
+			"type": "string",
+			"label": "Area label",
+			"default": "Neighbourhood",
+			"group": "Find a shop",
+			"maxLength": 90,
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "filters",
+						"equals": "none"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "filters",
+						"equals": "search"
+					}
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below the list",
+			"default": "For a particular issue, please check with the shop before you travel.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"items.name",
+		"items.area",
+		"items.address",
+		"items.stock",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-locations",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "entry",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "area",
+											"tag": "p",
+											"text": {
+												"$item": "area"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-name",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"itemHeading": true
+												}
+											],
+											"link": {
+												"$item": "link"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "address",
+											"tag": "p",
+											"text": {
+												"$item": "address"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "stock",
+											"tag": "p",
+											"text": {
+												"$item": "stock"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"textAlign"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"filter": {
+			"nodeId": "filter",
+			"label": "Search and area",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Directory",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"nameShare": {
+					"css": "--stockists-name",
+					"kind": "number",
+					"label": "Name column",
+					"description": "Width of the shop name and area in a wide directory, in twelfths of the line.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Third"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Location",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"area": {
+			"nodeId": "area",
+			"label": "Area",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Address",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"stock": {
+			"nodeId": "stock",
+			"label": "Availability",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"textAlign"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "directory",
+			"options": {
+				"directory": {
+					"label": "Directory"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	}
+}

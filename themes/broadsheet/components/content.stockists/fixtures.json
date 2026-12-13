@@ -1,0 +1,2433 @@
+{
+	"bookshops": {
+		"props": {}
+	},
+	"columns": {
+		"props": {},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "Where to find us",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "East Bank",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"one-linked": {
+		"props": {
+			"heading": "Our first bookshop",
+			"lead": "Pick up a copy from Marginalia Books.",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"full-list": {
+		"props": {
+			"heading": "The full directory",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"name": "Books No. 1",
+					"area": "Old Town",
+					"address": "11 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/1"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "Library No. 2",
+					"area": "Docks",
+					"address": "12 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Booksellers No. 3",
+					"area": "North Hill",
+					"address": "13 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Reading Room No. 4",
+					"area": "University",
+					"address": "14 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/4"
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "Press No. 5",
+					"area": "Valley",
+					"address": "15 Archive Street",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5"
+				},
+				{
+					"name": "Books No. 6",
+					"area": "New Town",
+					"address": "16 Pier Lane",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-6"
+				},
+				{
+					"name": "Library No. 7",
+					"area": "Market",
+					"address": "17 Forest Road",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/7"
+					},
+					"id": "item-7"
+				},
+				{
+					"name": "Booksellers No. 8",
+					"area": "East Bank",
+					"address": "18 Market Square",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-8"
+				},
+				{
+					"name": "Reading Room No. 9",
+					"area": "Old Town",
+					"address": "19 Archive Street",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-9"
+				},
+				{
+					"name": "Press No. 10",
+					"area": "Docks",
+					"address": "20 Pier Lane",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/10"
+					},
+					"id": "item-10"
+				},
+				{
+					"name": "Books No. 11",
+					"area": "North Hill",
+					"address": "21 Forest Road",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-11"
+				},
+				{
+					"name": "Library No. 12",
+					"area": "University",
+					"address": "22 Market Square",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-12"
+				},
+				{
+					"name": "Booksellers No. 13",
+					"area": "Valley",
+					"address": "23 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/13"
+					},
+					"id": "item-13"
+				},
+				{
+					"name": "Reading Room No. 14",
+					"area": "New Town",
+					"address": "24 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-14"
+				},
+				{
+					"name": "Press No. 15",
+					"area": "Market",
+					"address": "25 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-15"
+				},
+				{
+					"name": "Books No. 16",
+					"area": "East Bank",
+					"address": "26 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/16"
+					},
+					"id": "item-16"
+				},
+				{
+					"name": "Library No. 17",
+					"area": "Old Town",
+					"address": "27 Archive Street",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-17"
+				},
+				{
+					"name": "Booksellers No. 18",
+					"area": "Docks",
+					"address": "28 Pier Lane",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-18"
+				},
+				{
+					"name": "Reading Room No. 19",
+					"area": "North Hill",
+					"address": "29 Forest Road",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/19"
+					},
+					"id": "item-19"
+				},
+				{
+					"name": "Press No. 20",
+					"area": "University",
+					"address": "30 Market Square",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-20"
+				},
+				{
+					"name": "Books No. 21",
+					"area": "Valley",
+					"address": "31 Archive Street",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-21"
+				},
+				{
+					"name": "Library No. 22",
+					"area": "New Town",
+					"address": "32 Pier Lane",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/22"
+					},
+					"id": "item-22"
+				},
+				{
+					"name": "Booksellers No. 23",
+					"area": "Market",
+					"address": "33 Forest Road",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-23"
+				},
+				{
+					"name": "Reading Room No. 24",
+					"area": "East Bank",
+					"address": "34 Market Square",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-24"
+				},
+				{
+					"name": "Press No. 25",
+					"area": "Old Town",
+					"address": "35 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/25"
+					},
+					"id": "item-25"
+				},
+				{
+					"name": "Books No. 26",
+					"area": "Docks",
+					"address": "36 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-26"
+				},
+				{
+					"name": "Library No. 27",
+					"area": "North Hill",
+					"address": "37 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-27"
+				},
+				{
+					"name": "Booksellers No. 28",
+					"area": "University",
+					"address": "38 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/28"
+					},
+					"id": "item-28"
+				},
+				{
+					"name": "Reading Room No. 29",
+					"area": "Valley",
+					"address": "39 Archive Street",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-29"
+				},
+				{
+					"name": "Press No. 30",
+					"area": "New Town",
+					"address": "40 Pier Lane",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-30"
+				},
+				{
+					"name": "Books No. 31",
+					"area": "Market",
+					"address": "41 Forest Road",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/31"
+					},
+					"id": "item-31"
+				},
+				{
+					"name": "Library No. 32",
+					"area": "East Bank",
+					"address": "42 Market Square",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-32"
+				},
+				{
+					"name": "Booksellers No. 33",
+					"area": "Old Town",
+					"address": "43 Archive Street",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-33"
+				},
+				{
+					"name": "Reading Room No. 34",
+					"area": "Docks",
+					"address": "44 Pier Lane",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/34"
+					},
+					"id": "item-34"
+				},
+				{
+					"name": "Press No. 35",
+					"area": "North Hill",
+					"address": "45 Forest Road",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-35"
+				},
+				{
+					"name": "Books No. 36",
+					"area": "University",
+					"address": "46 Market Square",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-36"
+				},
+				{
+					"name": "Library No. 37",
+					"area": "Valley",
+					"address": "47 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/37"
+					},
+					"id": "item-37"
+				},
+				{
+					"name": "Booksellers No. 38",
+					"area": "New Town",
+					"address": "48 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-38"
+				},
+				{
+					"name": "Reading Room No. 39",
+					"area": "Market",
+					"address": "49 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-39"
+				},
+				{
+					"name": "Press No. 40",
+					"area": "East Bank",
+					"address": "50 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/40"
+					},
+					"id": "item-40"
+				},
+				{
+					"name": "Books No. 41",
+					"area": "Old Town",
+					"address": "51 Archive Street",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-41"
+				},
+				{
+					"name": "Library No. 42",
+					"area": "Docks",
+					"address": "52 Pier Lane",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-42"
+				},
+				{
+					"name": "Booksellers No. 43",
+					"area": "North Hill",
+					"address": "53 Forest Road",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/43"
+					},
+					"id": "item-43"
+				},
+				{
+					"name": "Reading Room No. 44",
+					"area": "University",
+					"address": "54 Market Square",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-44"
+				},
+				{
+					"name": "Press No. 45",
+					"area": "Valley",
+					"address": "55 Archive Street",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-45"
+				},
+				{
+					"name": "Books No. 46",
+					"area": "New Town",
+					"address": "56 Pier Lane",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/46"
+					},
+					"id": "item-46"
+				},
+				{
+					"name": "Library No. 47",
+					"area": "Market",
+					"address": "57 Forest Road",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-47"
+				},
+				{
+					"name": "Booksellers No. 48",
+					"area": "East Bank",
+					"address": "58 Market Square",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-48"
+				},
+				{
+					"name": "Reading Room No. 49",
+					"area": "Old Town",
+					"address": "59 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/49"
+					},
+					"id": "item-49"
+				},
+				{
+					"name": "Press No. 50",
+					"area": "Docks",
+					"address": "60 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-50"
+				},
+				{
+					"name": "Books No. 51",
+					"area": "North Hill",
+					"address": "61 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-51"
+				},
+				{
+					"name": "Library No. 52",
+					"area": "University",
+					"address": "62 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/52"
+					},
+					"id": "item-52"
+				},
+				{
+					"name": "Booksellers No. 53",
+					"area": "Valley",
+					"address": "63 Archive Street",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-53"
+				},
+				{
+					"name": "Reading Room No. 54",
+					"area": "New Town",
+					"address": "64 Pier Lane",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-54"
+				},
+				{
+					"name": "Press No. 55",
+					"area": "Market",
+					"address": "65 Forest Road",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/55"
+					},
+					"id": "item-55"
+				},
+				{
+					"name": "Books No. 56",
+					"area": "East Bank",
+					"address": "66 Market Square",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-56"
+				},
+				{
+					"name": "Library No. 57",
+					"area": "Old Town",
+					"address": "67 Archive Street",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-57"
+				},
+				{
+					"name": "Booksellers No. 58",
+					"area": "Docks",
+					"address": "68 Pier Lane",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/58"
+					},
+					"id": "item-58"
+				},
+				{
+					"name": "Reading Room No. 59",
+					"area": "North Hill",
+					"address": "69 Forest Road",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-59"
+				},
+				{
+					"name": "Press No. 60",
+					"area": "University",
+					"address": "70 Market Square",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-60"
+				},
+				{
+					"name": "Books No. 61",
+					"area": "Valley",
+					"address": "71 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/61"
+					},
+					"id": "item-61"
+				},
+				{
+					"name": "Library No. 62",
+					"area": "New Town",
+					"address": "72 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-62"
+				},
+				{
+					"name": "Booksellers No. 63",
+					"area": "Market",
+					"address": "73 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-63"
+				},
+				{
+					"name": "Reading Room No. 64",
+					"area": "East Bank",
+					"address": "74 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/64"
+					},
+					"id": "item-64"
+				},
+				{
+					"name": "Press No. 65",
+					"area": "Old Town",
+					"address": "75 Archive Street",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-65"
+				},
+				{
+					"name": "Books No. 66",
+					"area": "Docks",
+					"address": "76 Pier Lane",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-66"
+				},
+				{
+					"name": "Library No. 67",
+					"area": "North Hill",
+					"address": "77 Forest Road",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/67"
+					},
+					"id": "item-67"
+				},
+				{
+					"name": "Booksellers No. 68",
+					"area": "University",
+					"address": "78 Market Square",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-68"
+				},
+				{
+					"name": "Reading Room No. 69",
+					"area": "Valley",
+					"address": "79 Archive Street",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-69"
+				},
+				{
+					"name": "Press No. 70",
+					"area": "New Town",
+					"address": "80 Pier Lane",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/70"
+					},
+					"id": "item-70"
+				},
+				{
+					"name": "Books No. 71",
+					"area": "Market",
+					"address": "81 Forest Road",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-71"
+				},
+				{
+					"name": "Library No. 72",
+					"area": "East Bank",
+					"address": "82 Market Square",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-72"
+				},
+				{
+					"name": "Booksellers No. 73",
+					"area": "Old Town",
+					"address": "83 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/73"
+					},
+					"id": "item-73"
+				},
+				{
+					"name": "Reading Room No. 74",
+					"area": "Docks",
+					"address": "84 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-74"
+				},
+				{
+					"name": "Press No. 75",
+					"area": "North Hill",
+					"address": "85 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-75"
+				},
+				{
+					"name": "Books No. 76",
+					"area": "University",
+					"address": "86 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/76"
+					},
+					"id": "item-76"
+				},
+				{
+					"name": "Library No. 77",
+					"area": "Valley",
+					"address": "87 Archive Street",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-77"
+				},
+				{
+					"name": "Booksellers No. 78",
+					"area": "New Town",
+					"address": "88 Pier Lane",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-78"
+				},
+				{
+					"name": "Reading Room No. 79",
+					"area": "Market",
+					"address": "89 Forest Road",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/79"
+					},
+					"id": "item-79"
+				},
+				{
+					"name": "Press No. 80",
+					"area": "East Bank",
+					"address": "90 Market Square",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-80"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"full-columns": {
+		"props": {
+			"heading": "All our stockists",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"name": "Books No. 1",
+					"area": "Old Town",
+					"address": "11 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/1"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "Library No. 2",
+					"area": "Docks",
+					"address": "12 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Booksellers No. 3",
+					"area": "North Hill",
+					"address": "13 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Reading Room No. 4",
+					"area": "University",
+					"address": "14 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/4"
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "Press No. 5",
+					"area": "Valley",
+					"address": "15 Archive Street",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5"
+				},
+				{
+					"name": "Books No. 6",
+					"area": "New Town",
+					"address": "16 Pier Lane",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-6"
+				},
+				{
+					"name": "Library No. 7",
+					"area": "Market",
+					"address": "17 Forest Road",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/7"
+					},
+					"id": "item-7"
+				},
+				{
+					"name": "Booksellers No. 8",
+					"area": "East Bank",
+					"address": "18 Market Square",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-8"
+				},
+				{
+					"name": "Reading Room No. 9",
+					"area": "Old Town",
+					"address": "19 Archive Street",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-9"
+				},
+				{
+					"name": "Press No. 10",
+					"area": "Docks",
+					"address": "20 Pier Lane",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/10"
+					},
+					"id": "item-10"
+				},
+				{
+					"name": "Books No. 11",
+					"area": "North Hill",
+					"address": "21 Forest Road",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-11"
+				},
+				{
+					"name": "Library No. 12",
+					"area": "University",
+					"address": "22 Market Square",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-12"
+				},
+				{
+					"name": "Booksellers No. 13",
+					"area": "Valley",
+					"address": "23 Archive Street",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/13"
+					},
+					"id": "item-13"
+				},
+				{
+					"name": "Reading Room No. 14",
+					"area": "New Town",
+					"address": "24 Pier Lane",
+					"stock": "Back issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-14"
+				},
+				{
+					"name": "Press No. 15",
+					"area": "Market",
+					"address": "25 Forest Road",
+					"stock": "Reading copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-15"
+				},
+				{
+					"name": "Books No. 16",
+					"area": "East Bank",
+					"address": "26 Market Square",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store/16"
+					},
+					"id": "item-16"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"area-only": {
+		"props": {
+			"filters": "area",
+			"heading": "Reading rooms and bookshops",
+			"lead": "",
+			"items": [
+				{
+					"name": "Café du Nord",
+					"area": "East Bank",
+					"address": "2 Oriole Street\nNE4 7PJ",
+					"stock": "Coffee and the latest issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cafe"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "Books & Letters",
+					"area": " East Bank ",
+					"address": "9 Bell Crescent\nNE2 3RT",
+					"stock": "Back issues on the mezzanine",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Bibliothèque de la Gare",
+					"area": "West End",
+					"address": "27–29 Orchard Lane",
+					"stock": "A copy to read at the desk",
+					"link": {
+						"type": "email",
+						"target": "reading@example.com"
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Sunday Books",
+					"area": "west end",
+					"address": "4 Bell Street",
+					"stock": "Sunday market only",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "Postage desk",
+					"area": "",
+					"address": "By post",
+					"stock": "Overseas orders",
+					"link": {
+						"type": "email",
+						"target": "orders@example.com"
+					},
+					"id": "item-5"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "directory"
+		}
+	},
+	"search-only": {
+		"props": {
+			"filters": "search",
+			"heading": "Reading rooms and bookshops",
+			"lead": "",
+			"items": [
+				{
+					"name": "Café du Nord",
+					"area": "East Bank",
+					"address": "2 Oriole Street\nNE4 7PJ",
+					"stock": "Coffee and the latest issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cafe"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "Books & Letters",
+					"area": " East Bank ",
+					"address": "9 Bell Crescent\nNE2 3RT",
+					"stock": "Back issues on the mezzanine",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Bibliothèque de la Gare",
+					"area": "West End",
+					"address": "27–29 Orchard Lane",
+					"stock": "A copy to read at the desk",
+					"link": {
+						"type": "email",
+						"target": "reading@example.com"
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Sunday Books",
+					"area": "west end",
+					"address": "4 Bell Street",
+					"stock": "Sunday market only",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "Postage desk",
+					"area": "",
+					"address": "By post",
+					"stock": "Overseas orders",
+					"link": {
+						"type": "email",
+						"target": "orders@example.com"
+					},
+					"id": "item-5"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory"
+		}
+	},
+	"filters": {
+		"props": {
+			"filters": "both",
+			"heading": "Reading rooms and bookshops",
+			"lead": "",
+			"items": [
+				{
+					"name": "Café du Nord",
+					"area": "East Bank",
+					"address": "2 Oriole Street\nNE4 7PJ",
+					"stock": "Coffee and the latest issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cafe"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "Books & Letters",
+					"area": " East Bank ",
+					"address": "9 Bell Crescent\nNE2 3RT",
+					"stock": "Back issues on the mezzanine",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Bibliothèque de la Gare",
+					"area": "West End",
+					"address": "27–29 Orchard Lane",
+					"stock": "A copy to read at the desk",
+					"link": {
+						"type": "email",
+						"target": "reading@example.com"
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Sunday Books",
+					"area": "west end",
+					"address": "4 Bell Street",
+					"stock": "Sunday market only",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "Postage desk",
+					"area": "",
+					"address": "By post",
+					"stock": "Overseas orders",
+					"link": {
+						"type": "email",
+						"target": "orders@example.com"
+					},
+					"id": "item-5"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"columns-search": {
+		"props": {
+			"filters": "both",
+			"heading": "Reading rooms and bookshops",
+			"lead": "",
+			"items": [
+				{
+					"name": "Café du Nord",
+					"area": "East Bank",
+					"address": "2 Oriole Street\nNE4 7PJ",
+					"stock": "Coffee and the latest issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cafe"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "Books & Letters",
+					"area": " East Bank ",
+					"address": "9 Bell Crescent\nNE2 3RT",
+					"stock": "Back issues on the mezzanine",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Bibliothèque de la Gare",
+					"area": "West End",
+					"address": "27–29 Orchard Lane",
+					"stock": "A copy to read at the desk",
+					"link": {
+						"type": "email",
+						"target": "reading@example.com"
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Sunday Books",
+					"area": "west end",
+					"address": "4 Bell Street",
+					"stock": "Sunday market only",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "Postage desk",
+					"area": "",
+					"address": "By post",
+					"stock": "Overseas orders",
+					"link": {
+						"type": "email",
+						"target": "orders@example.com"
+					},
+					"id": "item-5"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"no-controls": {
+		"props": {
+			"filters": "none",
+			"heading": "Our first three shops",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "Old Town",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "East Bank",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"no-areas": {
+		"props": {
+			"lead": "",
+			"heading": "The first three",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"one-area": {
+		"props": {
+			"filters": "area",
+			"heading": "The old town",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "Old Town",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"names-only": {
+		"props": {
+			"heading": "In independent shops",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"name": "Marginalia Books",
+					"area": "",
+					"address": "",
+					"stock": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/1"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "The Lamplight Reading Room",
+					"area": "",
+					"address": "",
+					"stock": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/2"
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Halfpenny Lane Bookshop",
+					"area": "",
+					"address": "",
+					"stock": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/3"
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Ferryman & Daughters",
+					"area": "",
+					"address": "",
+					"stock": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/4"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"linked": {
+		"props": {
+			"filters": "none",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "Old Town",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "East Bank",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"area": "East Bank",
+					"address": "11 Lower Quay",
+					"stock": "Current issue and gift cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"area": "North Hill",
+					"address": "38 Academy Road",
+					"stock": "A reading copy in the periodicals room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/5"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"area": "North Hill",
+					"address": "16 Station Parade",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/6"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory"
+		}
+	},
+	"long-lines": {
+		"props": {
+			"lead": "",
+			"heading": "A guide to the bookshops and newsagents where the new edition is on sale",
+			"items": [
+				{
+					"name": "The Community Bookshop for New Voices in Translation",
+					"area": "North end of the university quarter",
+					"address": "Basement of the old fire station, through the courtyard at 201 Long Harbour Road\nUp the steps by the side door",
+					"stock": "Issue 13 and the winter issue. Ask at the register for the illustrated guide to the district and the subscription form.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "Old Port Books",
+					"area": "Lower dock",
+					"address": "6 East Quay",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/port"
+					},
+					"id": "item-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "BooksKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+			"lead": "StockWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"areaLabel": "Regioncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+			"searchLabel": "Addressxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"note": "Notesxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"items": [
+				{
+					"name": "InternationalBooksellersUnionXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"area": "Watersidebbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+					"address": "TheOldBooksellersMarketQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+					"stock": "Shippingkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bookshops"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "S",
+					"area": "W",
+					"address": "Lower gate",
+					"stock": "Late hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gate"
+					},
+					"id": "item-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory"
+		}
+	},
+	"unbroken-columns": {
+		"props": {
+			"heading": "Stockists",
+			"lead": "",
+			"note": "",
+			"filters": "both",
+			"items": [
+				{
+					"name": "InternationalBooksellersUnionXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"area": "Watersidebbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+					"address": "TheOldBooksellersMarketQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+					"stock": "Shippingkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bookshops"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "S",
+					"area": "W",
+					"address": "Lower gate",
+					"stock": "Late hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gate"
+					},
+					"id": "item-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"empty-list": {
+		"props": {
+			"heading": "New locations coming in March",
+			"lead": "",
+			"note": "",
+			"items": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"name": "",
+					"area": "",
+					"address": "",
+					"stock": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"partial": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"name": "",
+					"area": "Centre",
+					"address": "1 Belmont Street",
+					"stock": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "",
+					"area": "City",
+					"address": "",
+					"stock": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Missing Books",
+					"area": "North",
+					"address": "",
+					"stock": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Plain Shop",
+					"area": "",
+					"address": "",
+					"stock": "Reading copies",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "West Stop",
+					"area": "",
+					"address": "11 High Street",
+					"stock": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "أين تجد المجلة",
+			"lead": "المكتبات التي تعرض العدد الحالي",
+			"note": "",
+			"areaLabel": "الحي",
+			"searchLabel": "اسم المكتبة أو الشارع",
+			"items": [
+				{
+					"name": "مكتبة السوق",
+					"area": "المدينة القديمة",
+					"address": "١٢ شارع النهر",
+					"stock": "العدد الحالي والأعداد السابقة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "نادي القراء",
+					"area": "الميناء",
+					"address": "٩ رصيف الشرق",
+					"stock": "متاح للقراءة في قاعة المطالعة",
+					"link": {
+						"type": "email",
+						"target": "club@example.com"
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "دار الكتب",
+					"area": "المدينة القديمة",
+					"address": "17 Bell Street",
+					"stock": "العدد الحالي فقط",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory"
+		},
+		"lang": "ar"
+	},
+	"rtl-columns": {
+		"props": {
+			"heading": "العناوين",
+			"lead": "",
+			"note": "",
+			"areaLabel": "الحي",
+			"filters": "both",
+			"searchLabel": "اسم المكتبة أو الشارع",
+			"items": [
+				{
+					"name": "مكتبة السوق",
+					"area": "المدينة القديمة",
+					"address": "١٢ شارع النهر",
+					"stock": "العدد الحالي والأعداد السابقة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "نادي القراء",
+					"area": "الميناء",
+					"address": "٩ رصيف الشرق",
+					"stock": "متاح للقراءة في قاعة المطالعة",
+					"link": {
+						"type": "email",
+						"target": "club@example.com"
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "دار الكتب",
+					"area": "المدينة القديمة",
+					"address": "17 Bell Street",
+					"stock": "العدد الحالي فقط",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "雑誌の取扱店",
+			"lead": "",
+			"note": "",
+			"areaLabel": "町名",
+			"searchLabel": "書店または住所",
+			"items": [
+				{
+					"name": "東町の書店",
+					"area": "東町",
+					"address": "東町一丁目二番三号",
+					"stock": "最新号とバックナンバーがあります。",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/store"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "市立図書館",
+					"area": "西町",
+					"address": "西町二丁目三番一号",
+					"stock": "閲覧室に最新号があります。",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "directory"
+		},
+		"lang": "ja"
+	},
+	"defaults-translated": {
+		"props": {
+			"heading": "Libraries nearby",
+			"lead": "",
+			"note": "",
+			"searchLabel": "",
+			"areaLabel": "",
+			"items": [
+				{
+					"name": "Café du Nord",
+					"area": "East Bank",
+					"address": "2 Oriole Street\nNE4 7PJ",
+					"stock": "Coffee and the latest issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cafe"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "Books & Letters",
+					"area": " East Bank ",
+					"address": "9 Bell Crescent\nNE2 3RT",
+					"stock": "Back issues on the mezzanine",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "Bibliothèque de la Gare",
+					"area": "West End",
+					"address": "27–29 Orchard Lane",
+					"stock": "A copy to read at the desk",
+					"link": {
+						"type": "email",
+						"target": "reading@example.com"
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "Sunday Books",
+					"area": "west end",
+					"address": "4 Bell Street",
+					"stock": "Sunday market only",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "Postage desk",
+					"area": "",
+					"address": "By post",
+					"stock": "Overseas orders",
+					"link": {
+						"type": "email",
+						"target": "orders@example.com"
+					},
+					"id": "item-5"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"page-title": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Stockists"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"name-narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "Old Town",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "East Bank",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"area": "East Bank",
+					"address": "11 Lower Quay",
+					"stock": "Current issue and gift cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"area": "North Hill",
+					"address": "38 Academy Road",
+					"stock": "A reading copy in the periodicals room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/5"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"area": "North Hill",
+					"address": "16 Station Parade",
+					"stock": "Current issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/6"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:nameShare": 3
+				}
+			}
+		}
+	},
+	"name-wide": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "Old Town",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "East Bank",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"area": "East Bank",
+					"address": "11 Lower Quay",
+					"stock": "Current issue and gift cards",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"area": "North Hill",
+					"address": "38 Academy Road",
+					"stock": "A reading copy in the periodicals room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"area": "North Hill",
+					"address": "16 Station Parade",
+					"stock": "Current issue",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:nameShare": 6
+				}
+			}
+		}
+	},
+	"headless": {
+		"props": {
+			"lead": "",
+			"heading": "",
+			"note": "",
+			"filters": "none",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "Old Town",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "East Bank",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"area": "East Bank",
+					"address": "11 Lower Quay",
+					"stock": "Current issue and gift cards",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"area": "North Hill",
+					"address": "38 Academy Road",
+					"stock": "A reading copy in the periodicals room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"area": "North Hill",
+					"address": "16 Station Parade",
+					"stock": "Current issue",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"column-insert": {
+		"props": {
+			"heading": "The smaller directory",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"area": "Old Town",
+					"address": "17 Bell Street",
+					"stock": "The full run, from Issue 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"area": "Old Town",
+					"address": "4 Market Square",
+					"stock": "A reading copy at the desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"area": "East Bank",
+					"address": "2 Halfpenny Lane",
+					"stock": "The latest two issues",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"area": "East Bank",
+					"address": "11 Lower Quay",
+					"stock": "Current issue and gift cards",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"area": "North Hill",
+					"address": "38 Academy Road",
+					"stock": "A reading copy in the periodicals room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"area": "North Hill",
+					"address": "16 Station Parade",
+					"stock": "Current issue",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"maxWidth": "32rem"
+				}
+			}
+		}
+	}
+}

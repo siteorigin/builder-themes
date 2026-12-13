@@ -2,7 +2,7 @@
 	"componentId": "media.audio",
 	"contractVersion": 1,
 	"name": "Audio player",
-	"description": "One recording in the browser’s own audio player under an optional heading, with its title, an artist or subtitle, an optional transcript visitors can open and an optional download link. Choose an MP3, M4A, Ogg, Opus or WAV recording from Assets, or paste the address of one. Use for a podcast episode, a song preview, a sermon or a pronunciation sample.",
+	"description": "A reading, interview or episode with a transcript, chapter times and playback speed. Choose a recording from Assets or paste its HTTPS address. Offer downloads for library files.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -20,7 +20,10 @@
 		"interview",
 		"pronunciation",
 		"voiceover",
-		"media"
+		"media",
+		"playback speed",
+		"chapters",
+		"oral history"
 	],
 	"icon": "audio-lines",
 	"properties": {
@@ -98,6 +101,51 @@
 			},
 			"description": "A recording from Assets (MP3, M4A, Ogg, Opus or WAV), or the https:// address of one on the web. The player loads only its length until a visitor presses Play."
 		},
+		"showSpeed": {
+			"type": "boolean",
+			"label": "Offer playback speeds",
+			"default": false,
+			"description": "Let visitors choose from three-quarter speed up to twice as fast."
+		},
+		"speedLabel": {
+			"type": "string",
+			"label": "Speed label",
+			"default": "Playback speed",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSpeed",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 60
+		},
+		"chapters": {
+			"type": "list",
+			"label": "Chapters",
+			"description": "List chapter titles and start times in order. Times within the recording become buttons. Leave a time blank for a plain entry.",
+			"itemLabel": "Chapter",
+			"titleField": "label",
+			"max": 24,
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Title",
+					"default": "",
+					"maxLength": 160
+				},
+				"start": {
+					"type": "string",
+					"label": "Start time",
+					"default": "",
+					"maxLength": 9,
+					"description": "Use minutes and seconds (3:45) or hours, minutes and seconds (1:03:45)."
+				}
+			},
+			"default": []
+		},
 		"transcript": {
 			"type": "richtext",
 			"label": "Transcript",
@@ -129,6 +177,11 @@
 			"default": "Transcript",
 			"maxLength": 60
 		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with transcript open",
+			"default": false
+		},
 		"showDownload": {
 			"type": "boolean",
 			"label": "Offer a download",
@@ -139,15 +192,26 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"title",
 		"artist",
-		"transcript"
+		"transcript",
+		"chapters.label"
 	],
 	"parts": {
 		"root": {
@@ -252,6 +316,23 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"programme": {
+			"nodeId": "programme",
+			"label": "Chapter list",
+			"styleControls": [
+				"maxWidth",
+				"spacing"
+			]
+		},
+		"chapter": {
+			"nodeId": "chapter",
+			"label": "Chapter",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "chapters"
 		},
 		"extras": {
 			"nodeId": "extras",

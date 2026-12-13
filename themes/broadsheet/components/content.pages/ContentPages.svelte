@@ -5,22 +5,14 @@
 	 * headline face as the link, with a small arrow after it, and its description in italic body text. The Builder
 	 * fills each entry from its page unless the entry has its own.
 	 *
-	 * By default (Three columns) it is a contents page: each entry is one row of the list on three shared columns from
-	 * 600 px, its section at the start, its title and standfirst on the reading measure beside it, and its picture, if it
-	 * has one, small at the row's end; space parts the rows, and the section names keep the heading's start edge at every
-	 * width. On a phone the section stands over its title. With Two columns the entries run in two columns from tablet, each parted from the one before it by a column rule in the
-	 * gutter, as tall as its own words, unless it opens a row among the entries shown (read from the list as laid out
-	 * once the page's script runs, so the rules stay right whatever a filter hides or the author's columns, flow or
-	 * gap); a picture heads an entry at 3:2, and in an entry roomy enough its section takes a short start rail.
-	 *
-	 * An entry shows once it links somewhere and has a title. Once the entries name two sections or more, a row of filter
-	 * buttons above them shows one section at a time: the entries of the others stay in the page with `so-state-off`,
-	 * which the theme hides while scripts run, and the buttons wait for the page's script, quiet labels until then. The
-	 * resting filter buttons take an edge strong enough to read on any ground.
+	 * A contents row can have a department at its start and a small picture at its end. The other
+	 * layouts use two or three columns, with a picture at the head of an entry. The visible entries
+	 * set the column rules. The optional department filter remembers the reader’s place on return.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
 	import { rememberSearch } from '../runtime/search-history.js';
-	import { fill, visitorText } from '../runtime/visitor-text.js';
+	import { onMount } from 'svelte';
+	import { fill, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -30,7 +22,14 @@
 		heading = 'In this issue',
 		headingLevel = 'h2',
 		lead = '',
+		showFilters = true,
+		showGroups = true,
+		showDescriptions = true,
+		showImages = true,
+		imageShape = 'landscape',
 		items = [],
+		so_eager = false,
+		so_editing = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -43,20 +42,25 @@
 	} = $props();
 
 	const text = visitorText();
-	/** The contents list, the default: one row per entry, its picture small at the row's end and read after its words. */
-	const contents = $derived(variant_layout !== 'two-columns');
-	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
+	const language = visitorTextLang();
+	const uid = $props.id();
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	const cards = $derived((items ?? []).filter((item) => has(item.pageLink) && has(item.title)));
 
-	// The category filter, shown once the cards name two categories or more.
+	let ready = $state(false);
 	let chosen = $state(null);
+	onMount(() => { ready = true; });
 	const categories = $derived(filterCategories(cards, 'group'));
-	const filtering = $derived(categories.length > 1);
-	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
-	/** Where each shown entry falls among the shown ones, so a column rule is drawn only after the first in its row. */
-	const place = $derived(new Map(cards.filter((item) => active === null || filterKey(item.group) === active).map((item, i) => [item.id, i])));
-	/** Whether any entry names its section: only then do roomy entries keep a start rail for it. */
-	const sectioned = $derived(cards.some((item) => has(item.group)));
-	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
+	const filtering = $derived(ready && showFilters && categories.length > 1);
+	const active = $derived(filtering && !so_editing && categories.some((c) => c.key === chosen) ? chosen : null);
+	const shown = $derived(active === null ? cards : cards.filter((item) => filterKey(item.group) === active));
+	const place = $derived(new Map(shown.map((item, i) => [item.id, i])));
+	const countKey = $derived(shown.length === 1 ? 'filterOne' : 'filterMany');
+	const sectioned = $derived(showGroups && shown.some((item) => has(item.group)));
+	// A single result is a full-width entry. Four form two pairs.
+	const rows = $derived(variant_layout === 'default' || shown.length <= 1);
+	const columns = $derived(variant_layout === 'three-columns' && shown.length >= 3 && shown.length !== 4 ? 3 : 2);
+
 	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
 	function remember(bar) {
 		return rememberSearch(bar, {
@@ -66,44 +70,6 @@
 			}
 		});
 	}
-	let ready = $state(false);
-	$effect(() => {
-		ready = true;
-	});
-
-	/*
-	 * The entries that open a row, and the list's column gap, as laid out: null until measured, when the section's own
-	 * two or three columns decide. Measured again when the list changes size, the filter changes or the entries do.
-	 */
-	let list = $state();
-	let openers = $state(null);
-	let gutter = $state(null);
-	$effect(() => {
-		void active;
-		void cards;
-		const grid = list;
-		if (!grid || typeof ResizeObserver !== 'function') return;
-		const measure = () => {
-			const rtl = getComputedStyle(grid).direction === 'rtl';
-			const rows = new Map();
-			for (const card of grid.children) {
-				if (card.offsetParent === null) continue;
-				const box = card.getBoundingClientRect();
-				const top = Math.round(box.top);
-				const start = rtl ? -box.right : box.left;
-				const first = rows.get(top);
-				if (!first || start < first.start) rows.set(top, { start, id: card.dataset.entry });
-			}
-			openers = new Set([...rows.values()].map((row) => row.id));
-			const gap = parseFloat(getComputedStyle(grid).columnGap);
-			gutter = Number.isFinite(gap) ? `${gap}px` : null;
-		};
-		const observer = new ResizeObserver(measure);
-		observer.observe(grid);
-		for (const card of grid.children) observer.observe(card);
-		measure();
-		return () => observer.disconnect();
-	});
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -111,8 +77,9 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if so_editing || cards.length || (has(heading) && headingLevel === 'h1')}
 <section
-	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]}
+	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, rows ? 'page-list--rows' : 'page-list--columns', `page-list--shape-${imageShape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['page-list__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -122,47 +89,58 @@
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
 	{#if filtering}
 		<div class={['page-list__filter', 'so-filter', so_o?.filter]} role="group" aria-label={text().filterLabel} {@attach remember}>
-			<button type="button" class="so-filter__pill page-list__pill" aria-pressed={ready ? active === null : undefined} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
+			<button type="button" class="so-filter__pill page-list__pill" aria-pressed={active === null} aria-controls={uid} lang={language('filterAll')} disabled={so_editing} onclick={() => (chosen = null)}>{text().filterAll}</button>
 			{#each categories as category (category.key)}
-				<button type="button" class="so-filter__pill page-list__pill" aria-pressed={ready ? active === category.key : undefined} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
+				<button type="button" class="so-filter__pill page-list__pill" aria-pressed={active === category.key} aria-controls={uid} disabled={so_editing} onclick={() => (chosen = category.key)}>{category.label}</button>
 			{/each}
-			<p class="so-visually-hidden" role="status">{fill(shown === 1 ? text().filterOne : text().filterMany, { count: shown })}</p>
+			<p class="so-visually-hidden" role="status" aria-atomic="true" lang={language(countKey)}>{fill(text()[countKey], { count: shown.length })}</p>
 		</div>
 	{/if}
-	{#if cards.length > 0}
-		<ul bind:this={list} class={['page-list__cards', sectioned && 'page-list__cards--sectioned', openers && 'page-list__cards--measured', so_o?.grid]} style:--page-list-gutter={gutter}>
+	{#if cards.length}
+		<ul id={uid} role="list" data-columns={columns} class={['page-list__cards', sectioned && 'page-list__cards--sectioned', so_o?.grid]}>
 			{#each items as item (item.id)}
 				{#if has(item.pageLink) && has(item.title)}
-					{@const at = place.get(item.id) ?? 0}
-					<li
-						data-entry={item.id}
-						class={[
-							'page-list__card',
-							at % 2 === 0 && 'page-list__card--opens-two',
-							openers?.has(item.id) && 'page-list__card--opens',
-							active !== null && filterKey(item.group) !== active && 'so-state-off'
-						]}
-					><div class={['page-list__entry', so_o?.card]}>
-						{#if has(item.image) && !contents}
-							<SoImage image={item.image} sizes="auto, (min-width: 768px) 50vw, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{/if}
-						{#if has(item.group)}<p class="page-list__section">{item.group}</p>{/if}
-						<div class={['page-list__copy', so_o?.cardCopy]}>
-							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}<SoIcon name="arrow-right" class="page-list__arrow" /></SoLink>
-							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+					{@const at = place.get(item.id)}
+					{@const pictured = showImages && has(item.image)}
+					<li class={['page-list__card', at === undefined && 'so-state-off']}>
+						<div class={['page-list__entry', pictured && 'page-list__entry--pictured', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if pictured}
+								<div class="page-list__media">
+									<SoImage
+										image={item.image}
+										eager={so_eager && at === 0}
+										sizes={rows ? '(min-width: 600px) 10rem, 6rem' : '(min-width: 768px) 50vw, 100vw'}
+										class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
+									/>
+								</div>
+							{/if}
+							{#if showGroups && has(item.group)}
+								<p data-so-text={so_text?.('items.group', item.id)} class={['page-list__section', so_o?.group, so_oi?.[item.id]?.group]}>{item.group}</p>
+							{/if}
+							<div class={['page-list__copy', so_o?.cardCopy, so_oi?.[item.id]?.cardCopy]}>
+								<svelte:element this={itemHeading} class={['page-list__headline', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>
+									<SoLink link={item.pageLink} appearance="plain" class="page-list__title">{item.title}<span class="page-list__tail" aria-hidden="true"><SoIcon name="arrow-right" class="page-list__arrow" /></span></SoLink>
+								</svelte:element>
+								{#if showDescriptions && has(item.description)}
+									<p class={['page-list__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+								{/if}
+								{#if has(item.folio)}
+									<p data-so-text={so_text?.('items.folio', item.id)} class={['page-list__folio', so_o?.folio, so_oi?.[item.id]?.folio]}>{item.folio}</p>
+								{/if}
+							</div>
 						</div>
-						{#if has(item.image) && contents}
-							<SoImage image={item.image} sizes="auto, (min-width: 600px) 8rem, 5rem" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{/if}
-					</div></li>
+					</li>
 				{/if}
 			{/each}
 		</ul>
 	{/if}
 </section>
+{/if}
 
 <style>
 	.page-list {
+		container: pages / inline-size;
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
@@ -203,6 +181,14 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	.page-list__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.page-list__lead {
 		max-inline-size: var(--so-container-reading);
@@ -216,6 +202,9 @@
 		font-style: italic;
 		text-wrap: pretty;
 	}
+	.page-list__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
 	.page-list__filter {
 		display: flex;
 		flex-wrap: wrap;
@@ -225,10 +214,7 @@
 		margin-block-start: var(--so-space-xl);
 	}
 
-	/*
-	 * The entries: one column on a phone, parted by space. From tablet every entry draws a column rule in
-	 * the gutter before it; the first column's falls outside the list, which clips it (leaving room for a focus ring).
-	 */
+	/* The entries run down the page until there is room for columns. */
 	.page-list__cards {
 		--page-list-thumb-scale: 100; /* How large the contents list's small pictures are, as a percentage of their size at each width. */
 		--page-list-gap: var(--so-grid-gutter);
@@ -265,18 +251,46 @@
 	/* The title and its standfirst: one block, so a tall section beside it never moves the standfirst, spaced by the
 	 * entry's own gap, so the Card part's gap reaches them too. */
 	.page-list__copy {
+		max-inline-size: 100%;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: inherit;
 		min-width: 0;
 	}
-	:where(.page-list__card) :global(.page-list__image) {
+	.page-list__media {
 		width: 100%;
 		margin-block-end: calc(var(--so-space-sm) - var(--so-space-xs));
+		overflow: clip;
+		border-radius: var(--so-radius-md);
+	}
+	:where(.page-list__media) :global(.page-list__image) {
+		display: block;
+		width: 100%;
+		height: auto;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
+	}
+	:where(.page-list--shape-portrait .page-list__media) :global(.page-list__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.page-list--shape-square .page-list__media) :global(.page-list__image) {
+		aspect-ratio: 1;
+	}
+	:where(.page-list--shape-original .page-list__media) :global(.page-list__image) {
+		aspect-ratio: auto;
+	}
+	.page-list__folio {
+		max-inline-size: 100%;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 	/* The section, in small capitals: the kicker of the entry. It repeats down the list, so it takes the muted ink a
 	   repeated label takes, as a post card's department does, and the titles lead (REVIEW.md D32). */
@@ -294,9 +308,10 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	/* The title is the link: the headline face, turning red under the pointer. At least 24 px tall, 44 px on touch. */
-	:where(.page-list__card) :global(.page-list__title) {
-		display: block;
-		min-block-size: 24px;
+	.page-list__headline {
+		min-inline-size: min(44px, 100%);
+		max-inline-size: 100%;
+		margin-block: min(0px, calc((1lh - 44px) / 2));
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -308,12 +323,23 @@
 	}
 	/* A small arrow after the title says it leads somewhere: quiet at rest, in the link's own colour under the pointer,
 	 * pointing the way the page reads. */
-	:where(.page-list__card) :global(.page-list__arrow) {
+	:where(.page-list__headline) :global(.page-list__title) {
+		display: block;
+		min-block-size: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		padding-inline-end: calc(0.85em + var(--so-space-xs));
+	}
+	.page-list__tail {
+		position: relative;
 		display: inline-block;
+	}
+	:where(.page-list__tail) :global(.page-list__arrow) {
+		position: absolute;
+		inset-inline-start: var(--so-space-xs);
+		inset-block-end: 0;
+		max-inline-size: none;
 		inline-size: 0.75em;
 		block-size: 0.75em;
-		margin-inline-start: var(--so-space-xs);
-		vertical-align: -0.05em;
 		color: var(--so-color-muted);
 	}
 	:where(.page-list--tone-inverse .page-list__card) :global(.page-list__arrow) {
@@ -334,15 +360,6 @@
 		}
 	}
 	/* On a touch screen the link reaches 44 px by padding that its negative margins take back. */
-	@media (any-pointer: coarse) {
-		:where(.page-list__card) :global(.page-list__title) {
-			min-block-size: 44px;
-			padding-block: max(0px, calc((44px - 1lh) / 2));
-			margin-block: min(0px, calc((1lh - 44px) / 2));
-		}
-	}
-	/* The description is a sentence the reader reads: body text in italic, in the section's full ink, taking its column
-	   (REVIEW.md D4, D8). */
 	.page-list__text {
 		margin: 0;
 		font-family: var(--so-text-body-family);
@@ -355,173 +372,165 @@
 		text-wrap: pretty;
 	}
 
-	/*
-	 * The contents list (Three columns, the default): every entry is one row of the list, on three shared columns from
-	 * 600 px: its section in small capitals at the start, its linked title and standfirst on the reading measure beside
-	 * it, and its picture, if it has one, small at the row's end. Space parts the rows. On a phone the section stands
-	 * directly over its title and the picture stays small at the end.
-	 */
-	.page-list__cards:where(.page-list--layout-default *) {
+	/* On the narrowest lines a thumbnail stacks. Without a picture the words have the full measure. */
+	.page-list__cards:where(.page-list--rows *) {
 		--page-list-thumb: calc(5rem * var(--page-list-thumb-scale) / 100);
-		row-gap: var(--so-space-2xl);
 	}
-	.page-list__entry:where(.page-list--layout-default *) {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) var(--page-list-thumb);
-		column-gap: var(--so-space-lg);
-		align-items: start;
+	.page-list__media:where(.page-list--rows *) {
+		inline-size: min(100%, var(--page-list-thumb));
 	}
-	.page-list__section:where(.page-list--layout-default *) {
-		grid-row: 1;
-		grid-column: 1;
+	.page-list__copy:where(.page-list--rows *) {
+		width: min(100%, var(--so-container-reading));
 	}
-	.page-list__copy:where(.page-list--layout-default *) {
-		grid-column: 1;
+	@container page-entry (min-width: 18rem) {
+		.page-list__entry:where(.page-list--rows .page-list__entry--pictured) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) min(30%, var(--page-list-thumb));
+			column-gap: var(--so-space-lg);
+		}
+		.page-list__section:where(.page-list--rows *) {
+			grid-row: 1;
+			grid-column: 1;
+		}
+		.page-list__copy:where(.page-list--rows *) {
+			grid-column: 1;
+		}
+		.page-list__media:where(.page-list--rows *) {
+			grid-row: 1;
+			grid-column: 2;
+			margin: 0;
+		}
+		.page-list__media:where(.page-list--rows .page-list__entry:has(.page-list__section) *) {
+			grid-row: 1 / span 2;
+		}
 	}
-	:where(.page-list--layout-default .page-list__entry) :global(.page-list__image) {
-		grid-row: 1;
-		grid-column: 2;
-		margin: 0;
-	}
-	:where(.page-list--layout-default .page-list__entry:has(> .page-list__section)) :global(.page-list__image) {
-		grid-row: 1 / span 2;
-	}
-	@media (min-width: 600px) {
-		.page-list__cards:where(.page-list--layout-default *) {
+	/* An entry with a category and no picture has two tracks. A row with a picture has one more. */
+	@container pages (min-width: 38rem) {
+		.page-list__cards:where(.page-list--rows *) {
 			--page-list-thumb: calc(8rem * var(--page-list-thumb-scale) / 100);
 		}
-		.page-list__entry:where(.page-list--layout-default *) {
-			grid-template-columns: minmax(0, var(--so-container-reading)) var(--page-list-thumb);
-			column-gap: var(--so-space-xl);
+	}
+	@container page-entry (min-width: 38rem) {
+		.page-list__entry:where(.page-list--rows *) {
+			display: grid;
+			grid-template-columns: minmax(0, var(--so-container-reading));
+			column-gap: var(--so-space-lg);
 		}
-		.page-list__entry:where(.page-list--layout-default .page-list__cards--sectioned *) {
+		.page-list__entry:where(.page-list--rows .page-list__entry--pictured) {
+			grid-template-columns: minmax(0, var(--so-container-reading)) var(--page-list-thumb);
+		}
+		.page-list__entry:where(.page-list--rows .page-list__cards--sectioned *) {
+			grid-template-columns: min(10rem, 22%) minmax(0, var(--so-container-reading));
+		}
+		.page-list__entry:where(.page-list--rows .page-list__cards--sectioned .page-list__entry--pictured) {
 			grid-template-columns: min(10rem, 22%) minmax(0, var(--so-container-reading)) var(--page-list-thumb);
 		}
-		.page-list__section:where(.page-list--layout-default *) {
-			align-self: first baseline;
-			overflow-wrap: break-word;
-			hyphens: auto;
-		}
-		.page-list__copy:where(.page-list--layout-default *) {
+		.page-list__section:where(.page-list--rows *),
+		.page-list__copy:where(.page-list--rows *) {
 			grid-row: 1;
 			align-self: first baseline;
 		}
-		.page-list__copy:where(.page-list--layout-default .page-list__cards--sectioned *) {
+		.page-list__copy:where(.page-list--rows .page-list__cards--sectioned *) {
 			grid-column: 2;
 		}
-		:where(.page-list--layout-default .page-list__entry) :global(.page-list__image) {
+		.page-list__media:where(.page-list--rows *) {
 			grid-row: 1;
 			grid-column: -2;
 		}
-		:where(.page-list--layout-default .page-list__entry:has(> .page-list__section)) :global(.page-list__image) {
-			grid-row: 1;
-		}
 	}
-
-	/*
-	 * From desktop the section names take the rail the issues list gives its dates, on the heading's own start edge, so
-	 * the heading, the filter and the list share one edge (REVIEW.md D23); the titles and standfirsts stand on the
-	 * reading measure beside them, and the pictures after those.
-	 */
-	@media (min-width: 1024px) {
-		.page-list__entry:where(.page-list--layout-default .page-list__cards--sectioned *) {
+	@container page-entry (min-width: 69rem) {
+		.page-list__entry:where(.page-list--rows .page-list__cards--sectioned *) {
 			grid-template-columns: 11rem minmax(0, var(--so-container-reading)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
-		.page-list__copy:where(.page-list--layout-default .page-list__cards--sectioned *) {
-			grid-column: 2;
-		}
-		:where(.page-list--layout-default .page-list__cards--sectioned .page-list__entry) :global(.page-list__image) {
-			grid-column: 3;
-			justify-self: start;
-			inline-size: var(--page-list-thumb);
-		}
 	}
 
-	/*
-	 * Two columns: from tablet the entries run in two columns, each parted from the one before it by a column rule in
-	 * the gutter, unless it opens a row among the entries shown.
-	 */
-	@media (min-width: 768px) {
-		.page-list__cards:where(.page-list--layout-two-columns *) {
+	/* In the column layouts the rule inherits the actual gap and is centred in it beside a picture.
+	   Each row counts only its visible entries, including after the reader chooses a department. */
+	@container pages (min-width: 42rem) {
+		.page-list__cards:where(.page-list--columns *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			align-items: start;
 			column-gap: var(--page-list-gap);
-			row-gap: var(--so-space-2xl);
 		}
-		/* A picture fills its column, so the rules beside one stand in the gutter's middle. */
-		.page-list__cards:where(.page-list--layout-two-columns *):where(:has(:global(.page-list__image))) {
+		.page-list__cards:where(.page-list--columns *):where(:has(.page-list__card:not(.so-state-off) .page-list__media)) {
 			--page-list-lean: 0px;
 		}
-		.page-list__card:where(.page-list--layout-two-columns *) {
+		.page-list__card:where(.page-list--columns *) {
 			position: relative;
+			column-gap: inherit;
 		}
-		.page-list__card:where(.page-list--layout-two-columns *)::before {
+		.page-list__card:where(.page-list--columns *)::before {
 			content: '';
+			display: grid;
+			grid-template-columns: 0 0;
+			column-gap: inherit;
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--page-list-gutter, var(--page-list-gap)) / -2 - var(--page-list-lean));
+			inset-inline-end: 100%;
 			border-inline-start: var(--page-list-rule);
+			translate: calc(50% + 0.5px - var(--page-list-lean)) 0;
 		}
-		.page-list__card:where(.page-list--layout-two-columns .page-list__card--opens-two)::before {
-			content: none;
+		.page-list__card:where(.page-list--columns *:dir(rtl))::before {
+			translate: calc(-50% - 0.5px + var(--page-list-lean)) 0;
 		}
-		/* Measured: the entries that open a row as laid out draw none, and every other entry does. */
-		.page-list__card:where(.page-list--layout-two-columns .page-list__cards--measured *)::before {
-			content: '';
-		}
-		.page-list__card:where(.page-list--layout-two-columns .page-list__cards--measured .page-list__card--opens)::before {
+		.page-list__card:where(.page-list--columns *):where(:nth-child(odd of :not(.so-state-off)))::before {
 			content: none;
 		}
 	}
-
-	/*
-	 * Two columns, a roomy entry: its section takes a short start rail, level with the title's first line, and the title
-	 * and its standfirst share the column beside it, so a row's titles read across on one line. A picture heads it.
-	 */
-	@container page-entry (min-width: 22rem) {
-		.page-list__entry:where(.page-list--layout-two-columns .page-list__cards--sectioned *) {
+	@container pages (min-width: 56rem) {
+		.page-list__cards:where(.page-list--columns [data-columns='3']) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.page-list__card:where(.page-list--columns [data-columns='3'] > *)::before {
+			content: '';
+		}
+		.page-list__card:where(.page-list--columns [data-columns='3'] > :nth-child(3n+1 of :not(.so-state-off)))::before {
+			content: none;
+		}
+	}
+	@container page-entry (min-width: 24rem) {
+		.page-list__entry:where(.page-list--columns .page-list__cards--sectioned *) {
 			display: grid;
 			grid-template-columns: min(7rem, 25%) minmax(0, 1fr);
 			column-gap: var(--so-space-sm);
 			align-items: first baseline;
 		}
-		:where(.page-list--layout-two-columns .page-list__entry) :global(.page-list__image) {
+		.page-list__media:where(.page-list--columns *) {
 			grid-column: 1 / -1;
 		}
-		.page-list__section:where(.page-list--layout-two-columns *) {
+		.page-list__section:where(.page-list--columns *) {
 			grid-column: 1;
-			overflow-wrap: break-word;
-			hyphens: auto;
 		}
-		.page-list__copy:where(.page-list--layout-two-columns *) {
+		.page-list__copy:where(.page-list--columns *) {
 			grid-column: 2;
 		}
 	}
 
-	/* The resting filter buttons: an edge of the ground's own ink, strong enough to read as a control on any ground. */
+	.page-list__pill {
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+		max-inline-size: 100%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
 	.page-list__pill:where(:enabled:not([aria-pressed='true'])) {
 		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
-	/* Until the page's script enables them, the buttons are quiet labels of the same size: no edge, no chosen one. */
-	.page-list__pill:where(:disabled) {
-		border-color: transparent;
-		color: var(--so-color-muted);
-	}
-	:where(.page-list--tone-inverse) .page-list__pill:where(:disabled) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
-	/* On a touch screen, and below desktop whatever the pointer, every filter button is a fingertip square at least; on a
-	 * phone their sides draw in so short section names share a row, and a long one still wraps. */
-	@media (any-pointer: coarse), (max-width: 1023.98px) {
-		.page-list__pill {
-			min-block-size: 44px;
-			min-inline-size: 44px;
-		}
-	}
-	@media (max-width: 599.98px) {
+	@container pages (width < 32rem) {
 		.page-list__pill {
 			padding-inline: var(--so-space-xs);
+		}
+	}
+	@media print {
+		.page-list__filter,
+		.page-list__card::before {
+			display: none;
+		}
+		.page-list__cards {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.page-list__card {
+			break-inside: avoid;
 		}
 	}
 </style>

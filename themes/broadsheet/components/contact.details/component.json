@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "Route readers to the right desk. Give each one a name, an address or phone number, a link and a short note about hours or replies.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -19,14 +19,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Write to the editors",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +69,58 @@
 			"default": "We read every letter and print a few in each issue, edited for length. Tips get a reply within a week.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 500
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"group": "Addresses",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "lines"
+					}
+				}
+			]
+		},
+		"columns": {
+			"type": "number",
+			"label": "Most columns",
+			"default": 4,
+			"min": 2,
+			"max": 4,
+			"step": 1,
+			"group": "Addresses",
+			"description": "Desks share the space on wide screens. Fewer fit where space is tight.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "desks"
+					}
+				}
+			]
+		},
+		"highlightFirst": {
+			"type": "boolean",
+			"label": "Highlight the first link",
+			"default": true,
+			"group": "Addresses",
+			"description": "Use the accent ink if the first address is a link.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lines"
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -82,13 +135,17 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Email"
+					"default": "Email",
+					"maxLength": 120
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
 					"default": "hello@example.com",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"multiline": true,
+					"description": "Readers see this wording. Set the link separately if the address should open a call, message or map.",
+					"maxLength": 320
 				},
 				"link": {
 					"type": "link",
@@ -97,6 +154,14 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"note": {
+					"type": "string",
+					"label": "Desk note",
+					"default": "",
+					"description": "Optional hours, response time or directions.",
+					"maxLength": 280,
+					"multiline": true
 				}
 			},
 			"default": [
@@ -108,7 +173,8 @@
 					"link": {
 						"type": "email",
 						"target": "letters@example.com"
-					}
+					},
+					"note": ""
 				},
 				{
 					"id": "item-2",
@@ -118,7 +184,8 @@
 					"link": {
 						"type": "email",
 						"target": "tips@example.com"
-					}
+					},
+					"note": ""
 				},
 				{
 					"id": "item-3",
@@ -128,7 +195,8 @@
 					"link": {
 						"type": "email",
 						"target": "ads@example.com"
-					}
+					},
+					"note": ""
 				},
 				{
 					"id": "item-4",
@@ -138,7 +206,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
-					}
+					},
+					"note": ""
 				}
 			],
 			"max": 8,
@@ -149,7 +218,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 100
 		},
 		"actionLink": {
 			"type": "link",
@@ -167,7 +237,8 @@
 		"lead",
 		"actionLabel",
 		"items.label",
-		"items.value"
+		"items.value",
+		"items.note"
 	],
 	"outline": {
 		"root": {
@@ -265,6 +336,14 @@
 											"unless": {
 												"$item": "link"
 											}
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$item": "note"
+											}
 										}
 									]
 								}
@@ -289,7 +368,6 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
 				"rowGap"
 			],
 			"variables": {
@@ -332,10 +410,7 @@
 			"nodeId": "list",
 			"label": "Contact list",
 			"styleControls": [
-				"rowGap",
-				"columns",
-				"gridAutoFlow",
-				"gridAutoRows"
+				"rowGap"
 			],
 			"variables": {
 				"labelShare": {
@@ -434,6 +509,23 @@
 			"styleControls": [
 				"rowGap"
 			]
+		},
+		"measure": {
+			"nodeId": "measure",
+			"label": "Overall width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Desk note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -482,6 +574,19 @@
 					"label": "Large addresses"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"intro",
+					"action"
+				]
+			]
 		}
 	}
 }

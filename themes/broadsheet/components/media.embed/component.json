@@ -32,13 +32,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "The winter reading at Mercer Street Books",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 240
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -77,7 +79,15 @@
 			"label": "Supporting text",
 			"default": "Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their winter-issue essays in the back room of Mercer Street Books on 18 December at seven, with questions afterwards. Admission is free.",
 			"sampleDefault": true,
-			"multiline": true
+			"multiline": true,
+			"maxLength": 660
+		},
+		"details": {
+			"type": "richtext",
+			"label": "Booking or access help",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "How to book or use the service without the embedded page. This stays visible even with no frame."
 		},
 		"url": {
 			"type": "string",
@@ -92,7 +102,7 @@
 			"default": "Booking for the winter reading at Mercer Street Books",
 			"sampleDefault": true,
 			"maxLength": 200,
-			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it."
+			"description": "Name the content for screen readers and for visitors deciding whether to load it."
 		},
 		"size": {
 			"type": "enum",
@@ -125,19 +135,30 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
-			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+			"description": "Wait for visitors to choose Show before loading the frame. The direct link is available either way."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"details",
+		"title"
 	],
 	"parts": {
 		"root": {
@@ -213,6 +234,15 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Booking or access help",
+			"styleControls": [
+				"maxWidth",
+				"textStyle",
+				"color"
 			]
 		},
 		"figure": {

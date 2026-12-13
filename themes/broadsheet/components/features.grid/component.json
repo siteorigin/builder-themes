@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable items set as numbered columns of type, each with a title, description, an optional picture (a full-colour logo, app icon or thumbnail) and an optional link. Use for services, features, benefits or products.",
+	"description": "Numbered columns for services, benefits or short pieces. Use a picture at the top or a small mark beside the number. The introduction can stay in view beside the list.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -56,7 +56,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "size",
+						"equals": "page"
+					},
+					"value": "h1"
+				}
+			]
 		},
 		"lead": {
 			"type": "string",
@@ -70,12 +79,6 @@
 			"label": "Cards",
 			"itemLabel": "Card",
 			"fields": {
-				"icon": {
-					"type": "icon",
-					"label": "Icon",
-					"default": "sparkles",
-					"description": "Kept for themes that draw an icon. This theme numbers each item instead, and the number is its one mark."
-				},
 				"image": {
 					"type": "image",
 					"label": "Picture",
@@ -83,7 +86,31 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail. A picture of a photo’s shape runs across the column; a logo, icon or wordmark shows beside the item’s number."
+					"description": "A picture or wordmark. You can choose how each one appears."
+				},
+				"picture": {
+					"type": "enum",
+					"label": "Picture treatment",
+					"default": "auto",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Automatic"
+						},
+						{
+							"value": "photo",
+							"label": "Crop to frame"
+						},
+						{
+							"value": "whole",
+							"label": "Show whole picture"
+						},
+						{
+							"value": "mark",
+							"label": "Small mark"
+						}
+					],
+					"description": "Automatic fills the column with landscape photos and sets other shapes beside the number."
 				},
 				"title": {
 					"type": "string",
@@ -115,7 +142,6 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -126,11 +152,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"picture": "auto"
 				},
 				{
 					"id": "item-2",
-					"icon": "library",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -141,11 +167,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"picture": "auto"
 				},
 				{
 					"id": "item-3",
-					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -156,11 +182,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"picture": "auto"
 				},
 				{
 					"id": "item-4",
-					"icon": "mic",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -171,11 +197,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"picture": "auto"
 				},
 				{
 					"id": "item-5",
-					"icon": "headphones",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -186,11 +212,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"picture": "auto"
 				},
 				{
 					"id": "item-6",
-					"icon": "gift",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -201,7 +227,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"picture": "auto"
 				}
 			],
 			"max": 12,
@@ -268,7 +295,7 @@
 						{
 							"kind": "element",
 							"id": "grid",
-							"tag": "ul",
+							"tag": "ol",
 							"children": [
 								{
 									"kind": "repeat",
@@ -384,11 +411,38 @@
 			"nodeId": "grid",
 			"label": "Card grid",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"first": {
+					"css": "--features-first",
+					"kind": "number",
+					"label": "First number",
+					"description": "Continue the count from another section.",
+					"min": 1,
+					"max": 99,
+					"step": 1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Start at one"
+						},
+						{
+							"value": 4,
+							"label": "After three"
+						},
+						{
+							"value": 7,
+							"label": "After six"
+						},
+						{
+							"value": 13,
+							"label": "After twelve"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -438,13 +492,15 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card image",
-			"list": "items",
+			"label": "Picture",
 			"styleControls": [
-				"aspectRatio",
 				"objectPosition",
-				"radius"
-			]
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -463,6 +519,24 @@
 			"styleControls": [
 				"height"
 			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Link",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -501,6 +575,19 @@
 					"fullListingOnly": true
 				}
 			}
+		},
+		"size": {
+			"label": "Heading size",
+			"prop": "variant_size",
+			"default": "section",
+			"options": {
+				"section": {
+					"label": "Section"
+				},
+				"page": {
+					"label": "Page title"
+				}
+			}
 		}
 	},
 	"handles": [
@@ -516,5 +603,198 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"clippedPictures": [
+		"cardImage"
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"card",
+					"cardLink"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"features",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"features__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"features__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"features__eyebrow"
+								],
+								"part": "eyebrow",
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"features__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									},
+									"size-page": {
+										"textStyle": "text.h1"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"features__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								}
+							}
+						],
+						"rules": {
+							"layout-sticky-split@desktop": {
+								"position": "sticky",
+								"top": "calc(var(--so-header-offset, 4.5rem) + var(--so-space-md))"
+							}
+						}
+					},
+					{
+						"tag": "ol",
+						"classes": [
+							"features__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"features__card"
+								],
+								"part": "card",
+								"each": "items",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"features__copy"
+										],
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"features__title"
+												],
+												"part": "cardTitle",
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"features__text"
+												],
+												"part": "cardText",
+												"text": {
+													"field": "description"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												}
+											}
+										]
+									}
+								],
+								"rules": {
+									"base": {
+										"position": "relative"
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	}
 }

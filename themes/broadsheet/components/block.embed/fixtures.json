@@ -46,5 +46,112 @@
 				}
 			}
 		}
+	},
+	"live-frame": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"clickToLoad": false,
+			"size": "4:3"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"short-frame": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"size": "fixed",
+			"height": 100,
+			"clickToLoad": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"tall-frame": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"size": "fixed",
+			"height": 1600,
+			"clickToLoad": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide-screen": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"size": "16:9"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"small-square": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"size": "1:1"
+		},
+		"variants": {
+			"tone": "card"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"long-host": {
+		"props": {
+			"url": "https://booking-and-enquiries-for-the-library-reading-room.example.com/autumn",
+			"title": "Brrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"tight-frame": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			}
+		}
+	},
+	"blank": {
+		"props": {
+			"title": "",
+			"caption": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"arabic": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "حجز مقعد في أمسية القراءة",
+			"caption": "الطابق الثاني فوق المكتبة."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

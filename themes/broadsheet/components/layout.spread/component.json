@@ -1,0 +1,233 @@
+{
+	"componentId": "layout.spread",
+	"contractVersion": 1,
+	"name": "Editorial spread",
+	"description": "Combine three independent columns of blocks under one heading and dateline. Adjust the lead’s width or let it run across the other two. Empty columns close up on the finished page.",
+	"category": "layout",
+	"tags": [
+		"spread",
+		"three columns",
+		"editorial",
+		"layout",
+		"newspaper",
+		"slots",
+		"dispatches"
+	],
+	"icon": "columns-3",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "From the desks",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Use Heading 1 once, for the page title. The level sets the page outline."
+		},
+		"dateline": {
+			"type": "string",
+			"label": "Dateline",
+			"default": "",
+			"description": "An issue, date or place. Set alongside the heading when there is room."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"dateline": {
+			"nodeId": "dateline",
+			"label": "Dateline",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"firstShare": {
+					"css": "--spread-share",
+					"kind": "number",
+					"label": "First column width",
+					"description": "In Columns, the first desk’s share of twelve when all three fit side by side. The others share the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Equal thirds"
+						},
+						{
+							"value": 5,
+							"label": "Wide"
+						},
+						{
+							"value": 6,
+							"label": "Half the spread"
+						}
+					]
+				}
+			}
+		},
+		"first": {
+			"nodeId": "first",
+			"label": "First column",
+			"styleControls": [
+				"rowGap",
+				"background",
+				"color",
+				"paddingInline",
+				"paddingBlock"
+			]
+		},
+		"second": {
+			"nodeId": "second",
+			"label": "Second column",
+			"styleControls": [
+				"rowGap",
+				"background",
+				"color",
+				"paddingInline",
+				"paddingBlock"
+			]
+		},
+		"third": {
+			"nodeId": "third",
+			"label": "Third column",
+			"styleControls": [
+				"rowGap",
+				"background",
+				"color",
+				"paddingInline",
+				"paddingBlock"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "columns",
+			"options": {
+				"columns": {
+					"label": "Columns"
+				},
+				"across": {
+					"label": "Across"
+				}
+			}
+		},
+		"divider": {
+			"label": "Column rules",
+			"prop": "variant_divider",
+			"default": "line",
+			"options": {
+				"line": {
+					"label": "With rules"
+				},
+				"none": {
+					"label": "No rules"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"copyFields": [
+		"heading",
+		"dateline"
+	],
+	"slots": {
+		"first": {
+			"label": "First",
+			"description": "The lead piece. First in reading order at every width."
+		},
+		"second": {
+			"label": "Second",
+			"description": "The middle desk, or the first under a full-width lead."
+		},
+		"third": {
+			"label": "Third",
+			"description": "The last desk. Add one short item or a stack of blocks."
+		}
+	}
+}

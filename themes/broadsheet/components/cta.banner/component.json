@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "Close a page with a headline, short invitation, button and text link. Add the deadline, terms or reply time in small print under the links.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -21,14 +21,16 @@
 			"label": "Eyebrow",
 			"default": "",
 			"group": "Text",
-			"description": "A notice opens with one line, its headline; leave this empty unless the notice has no headline."
+			"description": "A notice opens with one line, its headline; leave this empty unless the notice has no headline.",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Four issues a year, and the whole archive while you wait",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,14 +71,16 @@
 			"default": "Posted to your door each quarter. Cancel any time.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 480
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "Subscribe for $80 a year",
 			"group": "Actions",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"primaryLink": {
 			"type": "link",
@@ -92,7 +96,8 @@
 			"label": "Text link label",
 			"default": "",
 			"description": "A quieter second action, shown as a text link with an arrow.",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 100
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -102,6 +107,15 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Small print",
+			"default": "",
+			"maxLength": 280,
+			"multiline": true,
+			"description": "A booking deadline, a renewal date or what happens when a reader writes.",
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -109,7 +123,8 @@
 		"heading",
 		"lead",
 		"primaryLabel",
-		"secondaryLabel"
+		"secondaryLabel",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -160,7 +175,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -177,6 +192,14 @@
 							"appearance": "text",
 							"when": {
 								"$prop": "secondaryLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
 							}
 						}
 					]
@@ -196,7 +219,7 @@
 		},
 		"panel": {
 			"nodeId": "panel",
-			"label": "Panel",
+			"label": "Notice",
 			"styleControls": [
 				"background",
 				"backgroundImage",
@@ -205,7 +228,6 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline",
-				"maxWidth",
 				"rowGap",
 				"minHeight"
 			],
@@ -307,6 +329,22 @@
 			"styleControls": [
 				"gap"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Small print",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"measure": {
+			"nodeId": "measure",
+			"label": "Overall width",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -330,13 +368,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft background"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
 				}
 			}
 		},
@@ -350,8 +388,54 @@
 				},
 				"start": {
 					"label": "Start-aligned"
+				},
+				"brief": {
+					"label": "Brief notice"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"measure",
+					"panel",
+					"aside",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"measure",
+					"panel",
+					"aside",
+					"actions",
+					"link"
+				]
+			]
+		},
+		"lead": [
+			{
+				"variant": {
+					"layout": [
+						"brief"
+					]
+				}
+			},
+			{
+				"variant": {
+					"layout": [
+						"default",
+						"start"
+					]
+				}
+			}
+		]
 	}
 }

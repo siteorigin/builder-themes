@@ -1,8 +1,8 @@
 {
 	"componentId": "features.bento",
 	"contractVersion": 1,
-	"name": "Feature bento",
-	"description": "A lead story above two columns of briefs, with optional pictures and links.",
+	"name": "Lead story and briefs",
+	"description": "A front-page headline, standfirst, byline and picture, with shorter pieces in two columns below. Leave the section heading empty to open on the headline.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -70,77 +70,105 @@
 			"multiline": true,
 			"group": "Text"
 		},
-		"featured": {
-			"type": "object",
-			"label": "Featured card",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "The featured item",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
+		"featuredTitle": {
+			"type": "string",
+			"label": "Headline",
+			"default": "The long way back to the library",
+			"sampleDefault": true,
+			"group": "Lead story"
+		},
+		"featuredDescription": {
+			"type": "string",
+			"label": "Standfirst",
+			"default": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Lead story"
+		},
+		"featuredByline": {
+			"type": "string",
+			"label": "Byline",
+			"default": "",
+			"group": "Lead story"
+		},
+		"featuredImage": {
+			"type": "image",
+			"label": "Picture",
 			"default": {
-				"title": "The long way back to the library",
-				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
-				"image": {
-					"assetId": null,
-					"alt": "Shelves of a small branch library, half restocked"
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+				"assetId": null,
+				"alt": "Shelves of a small branch library, half restocked"
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"group": "Lead story"
+		},
+		"featuredCaption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"group": "Lead story",
+			"description": "A caption or credit under the lead picture."
+		},
+		"featuredFit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "crop",
+			"options": [
+				{
+					"value": "crop",
+					"label": "Crop to frame"
+				},
+				{
+					"value": "whole",
+					"label": "Show whole picture"
+				}
+			],
+			"group": "Lead story",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "whole"
+				}
+			]
+		},
+		"featuredLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Lead story"
+		},
+		"featuredLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Lead story"
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Briefs",
+			"itemLabel": "Brief",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "Brief title",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this is and who it is for, in a sentence or two.",
+					"default": "A sentence or two introducing the story.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"byline": {
+					"type": "string",
+					"label": "Byline",
+					"default": ""
 				},
 				"image": {
 					"type": "image",
@@ -177,7 +205,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-2",
@@ -191,7 +220,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-3",
@@ -205,7 +235,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-4",
@@ -219,12 +250,13 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"byline": ""
 				}
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
+			"min": 0,
 			"sampleDefault": true
 		}
 	},
@@ -232,8 +264,15 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"featuredTitle",
+		"featuredDescription",
+		"featuredByline",
+		"featuredImage",
+		"featuredCaption",
+		"featuredLabel",
 		"items.title",
 		"items.description",
+		"items.byline",
 		"items.image",
 		"items.linkLabel"
 	],
@@ -294,8 +333,7 @@
 												"$prop": "headingLevel"
 											},
 											"text": {
-												"$prop": "featured",
-												"field": "title"
+												"$prop": "featuredTitle"
 											},
 											"unless": {
 												"$prop": "heading"
@@ -306,8 +344,7 @@
 											"id": "md-featured-title",
 											"tag": "h3",
 											"text": {
-												"$prop": "featured",
-												"field": "title"
+												"$prop": "featuredTitle"
 											},
 											"itemHeading": true,
 											"when": {
@@ -319,28 +356,46 @@
 											"id": "featuredLead",
 											"tag": "p",
 											"text": {
-												"$prop": "featured",
-												"field": "description"
+												"$prop": "featuredDescription"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "featuredByline",
+											"tag": "p",
+											"text": {
+												"$prop": "featuredByline"
+											},
+											"when": {
+												"$prop": "featuredByline"
 											}
 										},
 										{
 											"kind": "link",
 											"id": "md-featured-link",
 											"link": {
-												"$prop": "featured",
-												"field": "link"
+												"$prop": "featuredLink"
 											},
 											"label": {
-												"$prop": "featured",
-												"field": "linkLabel"
+												"$prop": "featuredLabel"
 											},
 											"appearance": "text",
 											"when": {
-												"$prop": "featured",
-												"field": "linkLabel"
+												"$prop": "featuredLabel"
 											}
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "featuredCaption",
+									"tag": "p",
+									"text": {
+										"$prop": "featuredCaption"
+									},
+									"when": {
+										"$prop": "featuredImage"
+									}
 								}
 							]
 						},
@@ -369,6 +424,17 @@
 											"tag": "p",
 											"text": {
 												"$item": "description"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "cardByline",
+											"tag": "p",
+											"text": {
+												"$item": "byline"
+											},
+											"when": {
+												"$item": "byline"
 											}
 										},
 										{
@@ -415,16 +481,14 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Stories",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
 				"rowGap"
 			]
 		},
 		"featured": {
 			"nodeId": "featured",
-			"label": "Featured card",
+			"label": "Lead story",
 			"styleControls": [
 				"background",
 				"border",
@@ -442,7 +506,7 @@
 					"css": "--bento-featured-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve parts of the width the featured card's words take beside its picture, from desktop up; the picture takes the rest.",
+					"description": "Width of the headline and standfirst beside the picture, in twelfths of the row on large screens.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -470,20 +534,14 @@
 		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
-			"label": "Featured picture",
+			"label": "Lead picture and caption",
 			"styleControls": [
-				"objectPosition",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"aspectRatio",
 				"marginBlockStart"
 			]
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Brief",
 			"styleControls": [
 				"rowSpan",
 				"background",
@@ -501,7 +559,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Brief title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -510,9 +568,8 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Brief picture",
 			"styleControls": [
-				"aspectRatio",
 				"objectPosition",
 				"scale",
 				"transition",
@@ -540,14 +597,106 @@
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
-			"label": "Featured card text"
+			"label": "Story text"
 		},
 		"featuredLead": {
 			"nodeId": "featuredLead",
-			"label": "Featured card introduction",
+			"label": "Standfirst",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
+		},
+		"featuredFrame": {
+			"nodeId": "featuredFrame",
+			"label": "Lead frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"maxWidth"
+			]
+		},
+		"leadPicture": {
+			"nodeId": "leadPicture",
+			"label": "Lead picture",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"cardFrame": {
+			"nodeId": "cardFrame",
+			"label": "Brief frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Headline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredByline": {
+			"nodeId": "featuredByline",
+			"label": "Byline",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredCaption": {
+			"nodeId": "featuredCaption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredLink": {
+			"nodeId": "featuredLink",
+			"label": "Story link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Brief text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardByline": {
+			"nodeId": "cardByline",
+			"label": "Brief byline",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Brief link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -573,10 +722,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Featured card first"
+					"label": "Headline first"
 				},
 				"featured-end": {
-					"label": "Featured card on the end side"
+					"label": "Picture first"
+				},
+				"stacked": {
+					"label": "Full-width picture"
 				}
 			}
 		}
@@ -584,7 +736,7 @@
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Featured card text and picture",
+			"label": "Story text and picture",
 			"part": "featured",
 			"variable": "copyShare",
 			"between": [
@@ -594,5 +746,37 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"clippedPictures": [
+		"leadPicture",
+		"cardImage"
+	],
+	"shownWhen": {
+		"featuredLabel": {
+			"parts": [
+				[
+					"root",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredLink"
+				]
+			]
+		},
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"grid",
+					"card",
+					"cardLink"
+				]
+			]
+		},
+		"featuredCaption": {
+			"has": [
+				"featuredImage"
+			]
+		}
+	}
 }

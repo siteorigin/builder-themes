@@ -181,5 +181,250 @@
 				}
 			}
 		}
+	},
+	"banner-with-note": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"note": "10 April, the river mouth"
+		},
+		"variants": {
+			"layout": "banner",
+			"tone": "inverse"
+		}
+	},
+	"banner-with-actions": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"note": ""
+		},
+		"variants": {
+			"layout": "banner",
+			"tone": "brand"
+		}
+	},
+	"banner-alone": {
+		"props": {
+			"heading": "A whole year at the river mouth",
+			"lead": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "banner"
+		}
+	},
+	"one-line": {
+		"props": {
+			"heading": "Crossings",
+			"lead": "",
+			"note": "No. 14, Winter"
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"start-with-note": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"eyebrow": "The river issue",
+			"note": "Ruth Ainsley, 2 June"
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
+		}
+	},
+	"long-dateline": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"note": "Reporting by Ruth Ainsley, field drawings by Isobel Shaw, with research from the Lower Valley team. Updated 19 December."
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "inverse"
+		}
+	},
+	"banner-unlinked": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"note": "",
+			"primaryLabel": "Read more",
+			"secondaryLabel": "Order the issue"
+		},
+		"variants": {
+			"layout": "banner"
+		}
+	},
+	"banner-japanese": {
+		"props": {
+			"heading": "一本の川に架かる九つの橋",
+			"lead": "町に暮らす人たちと一緒に、朝から晩まで川沿いを歩きました。",
+			"note": "第三号"
+		},
+		"lang": "ja",
+		"variants": {
+			"layout": "banner"
+		}
+	},
+	"no-link": {
+		"props": {
+			"primaryLabel": "Read on",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Subscribe",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"second-button": {
+		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"secondaryLabel": "Read the issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-buttons": {
+		"props": {
+			"heading": "The river we crossed to school each morning is gone. Who will tell the children where it ran?",
+			"lead": "Long before it was a road, this was a stream with three bridges, a mill and a name. We asked the people who remember it to draw the course it followed through the neighbourhood, from the old station to the sea.",
+			"primaryLabel": "Read the full account from our archive",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/field-notes"
+			},
+			"secondaryLabel": "Meet the writers and photographers",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/people"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "العدد الرابع عشر",
+			"heading": "تسعة جسور فوق نهر واحد",
+			"lead": "من ضفة إلى أخرى نسير مع سكان المدينة لنتعرّف إلى الجسور التي تربط بين أحيائها.",
+			"primaryLabel": "اقرأ المقال",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "العدد السابق",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/previous"
+			},
+			"note": "العدد ١٤"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "banner"
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "一本の川に架かる九つの橋",
+			"lead": "町に暮らす人たちと一緒に、朝から晩まで川沿いを歩きました。",
+			"headingEntrance": "words",
+			"note": "河口からの便り"
+		},
+		"lang": "ja"
+	},
+	"unbroken": {
+		"props": {
+			"heading": "RiversideCommunityRestorationProgramme",
+			"lead": "councilforthepreservationofhistoricbridges.example.org",
+			"primaryLabel": "RiversideCommunityRestorationProgramme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		}
+	},
+	"words": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"headingEntrance": "words",
+			"headingLevel": "h2"
+		}
+	},
+	"actions-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"note": ""
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			}
+		}
+	},
+	"no-copy": {
+		"props": {
+			"lead": "",
+			"heading": "",
+			"note": "",
+			"primaryLabel": "No destination"
+		}
 	}
 }
