@@ -1,0 +1,643 @@
+{
+	"componentId": "content.checklist",
+	"contractVersion": 1,
+	"name": "Visit checklist",
+	"description": "Give customers a list to tick off in the browser or print before a visit. Checked items stay on the page and nothing is submitted. A numbered list works as a reference sheet.",
+	"category": "content",
+	"tags": [
+		"checklist",
+		"job sheet",
+		"tasks",
+		"preparation",
+		"visit",
+		"before you arrive",
+		"handover",
+		"steps",
+		"print",
+		"check boxes"
+	],
+	"icon": "list-checks",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 82
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Before we arrive",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A little space and a few details help us get straight to work.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Tasks",
+			"itemLabel": "Task",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Task",
+					"default": "New task",
+					"maxLength": 150,
+					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"maxLength": 440,
+					"multiline": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "task-1",
+					"title": "Clear a path",
+					"detail": "Leave room to reach the part that needs attention.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-2",
+					"title": "Arrange access",
+					"detail": "Check that someone can meet us and show us the problem.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-3",
+					"title": "Note what changed",
+					"detail": "Write down when it started and anything you have already tried.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true,
+			"max": 24,
+			"titleField": "title",
+			"min": 0
+		},
+		"showProgress": {
+			"type": "boolean",
+			"label": "Show progress and reset",
+			"default": true,
+			"group": "Progress",
+			"rules": [
+				{
+					"when": {
+						"axis": "mode",
+						"equals": "tick"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"counterLabel": {
+			"type": "string",
+			"label": "Progress label",
+			"default": "Completed",
+			"group": "Progress",
+			"maxLength": 64,
+			"rules": [
+				{
+					"when": {
+						"axis": "mode",
+						"equals": "tick"
+					},
+					"effect": "show"
+				},
+				{
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"doneLabel": {
+			"type": "string",
+			"label": "All complete",
+			"default": "All ready",
+			"group": "Progress",
+			"maxLength": 64,
+			"rules": [
+				{
+					"when": {
+						"axis": "mode",
+						"equals": "tick"
+					},
+					"effect": "show"
+				},
+				{
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Reset button",
+			"default": "Start again",
+			"group": "Progress",
+			"maxLength": 64,
+			"rules": [
+				{
+					"when": {
+						"axis": "mode",
+						"equals": "tick"
+					},
+					"effect": "show"
+				},
+				{
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below the list",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 86,
+			"description": "Add the link as well to show the button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.detail",
+		"items.linkLabel",
+		"note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "tasks",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "span",
+											"text": {
+												"$item": "title"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "detail",
+											"tag": "span",
+											"text": {
+												"$item": "detail"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"label": {
+												"$item": "linkLabel"
+											},
+											"link": {
+												"$item": "link"
+											},
+											"when": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--checklist-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "Twelfths of the row for the introduction when it sits beside the list.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Short introduction"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 5,
+							"label": "More detail"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "Task sheet",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"radius"
+			]
+		},
+		"progress": {
+			"nodeId": "progress",
+			"label": "Progress line",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Task row",
+			"styleControls": [
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Task name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Task details",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Task link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and tasks",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"sheet"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "List beside introduction"
+				},
+				"stack": {
+					"label": "List under introduction"
+				}
+			}
+		},
+		"mode": {
+			"label": "Tasks",
+			"prop": "variant_mode",
+			"default": "tick",
+			"options": {
+				"tick": {
+					"label": "Check off"
+				},
+				"number": {
+					"label": "Numbered reference"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"resetLabel": {
+			"variant": {
+				"mode": [
+					"tick"
+				]
+			}
+		},
+		"counterLabel": {
+			"variant": {
+				"mode": [
+					"tick"
+				]
+			}
+		},
+		"doneLabel": {
+			"variant": {
+				"mode": [
+					"tick"
+				]
+			}
+		}
+	}
+}

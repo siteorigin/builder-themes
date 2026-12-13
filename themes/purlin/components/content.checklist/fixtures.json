@@ -1,0 +1,817 @@
+{
+	"office": {
+		"props": {
+			"eyebrow": "Office visits",
+			"items": [
+				{
+					"id": "entry",
+					"title": "Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "entry-2",
+					"title": "Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "entry-3",
+					"title": "Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				}
+			],
+			"note": "These checks stay on this page. To change your time, call the desk.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "Check your time",
+			"lead": "",
+			"items": [
+				{
+					"id": "slot",
+					"title": "Confirm the time of the visit",
+					"detail": "",
+					"linkLabel": "Call the office",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"showProgress": false
+		},
+		"variants": {
+			"layout": "stack"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"partial": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"title": "",
+					"detail": "Look up the door code.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": " ",
+					"detail": "",
+					"linkLabel": "Alone",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "c",
+					"title": "Ask the site manager",
+					"detail": "",
+					"linkLabel": "Call them",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"title": "",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Write to us"
+		}
+	},
+	"no-reset": {
+		"props": {
+			"counterLabel": "",
+			"resetLabel": "  ",
+			"doneLabel": "",
+			"items": [
+				{
+					"id": "entry",
+					"title": "Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "entry-2",
+					"title": "Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "entry-3",
+					"title": "Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "قبل الزيارة",
+			"lead": "ساعدنا في تجهيز مكان العمل.",
+			"counterLabel": "المهام المكتملة",
+			"doneLabel": "اكتملت جميع المهام",
+			"resetLabel": "ابدأ من جديد",
+			"items": [
+				{
+					"id": "parking",
+					"title": "حدّد مكان الوقوف",
+					"detail": "",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "door",
+					"title": "اتفق على موعد",
+					"detail": "تأكد من وجود شخص لفتح الباب.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "notes",
+					"title": "سجّل الملاحظات",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "task-1",
+					"title": "Room 1 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-2",
+					"title": "Room 2 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-3",
+					"title": "Room 3 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-4",
+					"title": "Room 4 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-5",
+					"title": "Room 5 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-6",
+					"title": "Room 6 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-7",
+					"title": "Room 7 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-8",
+					"title": "Room 8 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-9",
+					"title": "Room 9 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-10",
+					"title": "Room 10 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-11",
+					"title": "Room 11 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-12",
+					"title": "Room 12 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-13",
+					"title": "Room 13 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-14",
+					"title": "Room 14 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-15",
+					"title": "Room 15 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-16",
+					"title": "Room 16 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-17",
+					"title": "Room 17 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-18",
+					"title": "Room 18 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-19",
+					"title": "Room 19 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-20",
+					"title": "Room 20 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-21",
+					"title": "Room 21 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-22",
+					"title": "Room 22 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-23",
+					"title": "Room 23 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-24",
+					"title": "Room 24 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				}
+			]
+		},
+		"variants": {
+			"mode": "number",
+			"layout": "stack"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Preparing the ground floor for the first visit from the building team",
+			"counterLabel": "Preparation completed across all floors and all the outbuildings",
+			"resetLabel": "Clear all the marks and start this checklist again",
+			"doneLabel": "Everything is ready for the team to visit",
+			"items": [
+				{
+					"id": "a",
+					"title": "CheckParkingAndLoadingRestrictionsWithTheOfficeBeforeWeArrive",
+					"detail": "The permit office can tell you which entrance to use, where vans may park and which lifts to take to the office floor.",
+					"linkLabel": "Read the guide to visitor parking at the building",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/parking"
+					}
+				},
+				{
+					"id": "entry",
+					"title": "Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "entry-2",
+					"title": "Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "entry-3",
+					"title": "Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"short-heading": {
+		"props": {
+			"heading": "Access",
+			"lead": "",
+			"items": [
+				{
+					"id": "entry",
+					"title": "Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "entry-2",
+					"title": "Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "entry-3",
+					"title": "Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				}
+			]
+		},
+		"variants": {
+			"mode": "number",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"check-all": {
+		"props": {
+			"items": [
+				{
+					"id": "task-1",
+					"title": "Room 1 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-2",
+					"title": "Room 2 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-3",
+					"title": "Room 3 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-4",
+					"title": "Room 4 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-5",
+					"title": "Room 5 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-6",
+					"title": "Room 6 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-7",
+					"title": "Room 7 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-8",
+					"title": "Room 8 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-9",
+					"title": "Room 9 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-10",
+					"title": "Room 10 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-11",
+					"title": "Room 11 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-12",
+					"title": "Room 12 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-13",
+					"title": "Room 13 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-14",
+					"title": "Room 14 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-15",
+					"title": "Room 15 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-16",
+					"title": "Room 16 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-17",
+					"title": "Room 17 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-18",
+					"title": "Room 18 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-19",
+					"title": "Room 19 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-20",
+					"title": "Room 20 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-21",
+					"title": "Room 21 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				},
+				{
+					"id": "task-22",
+					"title": "Room 22 · Let us know where to park",
+					"detail": "Share any limits on loading outside the building.",
+					"linkLabel": "Call the desk",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "task-23",
+					"title": "Room 23 · Meet us at reception",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "task-24",
+					"title": "Room 24 · Find the maintenance book",
+					"detail": "If your building has one, we can add our notes to it.",
+					"linkLabel": "See an example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maintenance-book"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}
