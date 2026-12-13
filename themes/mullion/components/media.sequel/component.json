@@ -157,7 +157,8 @@
 				}
 			},
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"maxWidth"
 			]
 		},
 		"moment": {

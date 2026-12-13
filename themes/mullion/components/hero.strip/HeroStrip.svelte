@@ -62,8 +62,16 @@
 	{/if}
 	{#if has(heading) || has(lead)}
 		<div class={['strip__words', so_o?.content]}>
-			{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['strip__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['strip__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if has(heading)}
+				<div class={['strip__title', so_o?.headingColumn]}>
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['strip__heading', so_o?.heading]}>{heading}</svelte:element>
+				</div>
+			{/if}
+			{#if has(lead)}
+				<div class={['strip__text', so_o?.leadColumn]}>
+					<p data-so-text={so_text?.('lead')} class={['strip__lead', so_o?.lead]}>{lead}</p>
+				</div>
+			{/if}
 		</div>
 	{/if}
 </section>
@@ -86,12 +94,16 @@
 	.strip__picture {
 		--strip-step: 0.21;
 		position: relative;
+		min-height: 0;
 		aspect-ratio: 1 / 1;
 		object-fit: cover;
 		object-position: 50% 30%;
 		overflow: clip;
 	}
+	/* Laid over its frame, so the frame takes whatever shape it is given. */
 	:where(.strip__picture) :global(.strip__image) {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -165,6 +177,10 @@
 		column-gap: var(--so-grid-gutter);
 		row-gap: var(--so-space-sm);
 	}
+	.strip__title,
+	.strip__text {
+		min-width: 0;
+	}
 	.strip__heading {
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
@@ -184,20 +200,25 @@
 	@media (min-width: 768px) {
 		.strip__picture {
 			aspect-ratio: auto;
+		}
+		/* The height it has with no shape of its own chosen. */
+		.strip__picture::before {
+			content: '';
+			display: block;
 			height: clamp(22rem, 45vw, 70vh);
 		}
 		.strip__words {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		.strip__heading {
+		.strip__title {
 			grid-column: span var(--strip-heading-split);
 		}
 		/* The words take the columns the title leaves; alone, either starts the row and has all of it. */
-		.strip__lead {
+		.strip__text {
 			grid-column: calc(var(--strip-heading-split) + 1) / -1;
 		}
-		.strip__heading:where(:only-child),
-		.strip__lead:where(:only-child) {
+		.strip__title:where(:only-child),
+		.strip__text:where(:only-child) {
 			grid-column: 1 / -1;
 		}
 	}

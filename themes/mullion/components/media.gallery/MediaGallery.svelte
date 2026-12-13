@@ -155,7 +155,7 @@
 			</div>
 		{/if}
 		{#if has(shown)}
-			<ul class={['gallery__grid', so_o?.grid]}>
+			<ul class={['gallery__grid', variant_layout === 'contact' ? 'gallery__sheet' : 'gallery__columns', so_o?.grid, variant_layout === 'contact' && so_o?.sheetGrid]}>
 				{#each images ?? [] as item (item.id)}
 					{#if shown.includes(item)}
 						{@const row = sequence ? rows.get(item.id) : undefined}
@@ -266,11 +266,14 @@
 		--gallery-sheet-across-phone: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-grid-gutter);
 		row-gap: var(--so-space-2xl);
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	/* The site grid's gutter between the columns, except on a contact sheet, whose frames stand close. */
+	.gallery__columns {
+		column-gap: var(--so-grid-gutter);
 	}
 	.gallery__item {
 		min-width: 0;
@@ -522,6 +525,8 @@
 	}
 	.gallery__grid:where(.gallery--layout-contact *) {
 		grid-template-columns: repeat(var(--gallery-sheet-across-phone), minmax(0, 1fr));
+	}
+	.gallery__sheet {
 		gap: 2px;
 	}
 	/* One picked out of the sheet, as a photographer rings the frame to print: three frames wide and three high, the
@@ -533,10 +538,11 @@
 		grid-column: span min(3, var(--gallery-sheet-across-phone));
 		grid-row: span 3;
 	}
-	:where(.gallery__item--picked) :is(.gallery__figure, :global(.so-action)) {
+	/* Every frame fills its cell, so the rows stay even round the large one whatever the gaps. */
+	:where(.gallery__sheet:has(> .gallery__item--picked)) :is(.gallery__figure, :global(.so-action)) {
 		height: 100%;
 	}
-	:where(.gallery__item--picked .gallery__figure) :global(.gallery__image) {
+	:where(.gallery__sheet:has(> .gallery__item--picked) .gallery__figure) :global(.gallery__image) {
 		height: 100%;
 		object-fit: cover;
 	}
@@ -550,6 +556,8 @@
 	@media (min-width: 768px) {
 		.gallery__grid:where(.gallery--layout-contact *) {
 			grid-template-columns: repeat(var(--gallery-sheet-across), minmax(0, 1fr));
+		}
+		.gallery__sheet {
 			gap: 4px;
 		}
 		.gallery__item--picked {

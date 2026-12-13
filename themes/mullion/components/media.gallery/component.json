@@ -404,6 +404,13 @@
 				}
 			}
 		},
+		"sheetGrid": {
+			"nodeId": "sheetGrid",
+			"label": "Contact sheet",
+			"styleControls": [
+				"columnGap"
+			]
+		},
 		"tile": {
 			"nodeId": "tile",
 			"label": "Picture and its space",

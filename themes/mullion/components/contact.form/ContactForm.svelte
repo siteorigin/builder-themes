@@ -480,7 +480,7 @@
 	{/if}
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if pictured && !pegged}
-			<figure class={['so-form__picture', so_o?.picture]}>
+			<figure class={['so-form__picture', so_o?.picture, variant_layout === 'picture' && so_o?.pictureRail]}>
 				<div class={['so-form__plate', so_o?.plate]}>
 					<SoImage {image} sizes={`${cropped(image, 4 / 5, '(min-width: 1024px) 50vw')}, ${cropped(image, 5 / 4, '100vw')}`} class="so-form__image" />
 				</div>

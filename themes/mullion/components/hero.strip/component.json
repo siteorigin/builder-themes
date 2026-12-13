@@ -223,8 +223,30 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading side"
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead side"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"copyFields": [
 		"heading",
 		"lead",

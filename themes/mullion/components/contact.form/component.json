@@ -636,6 +636,10 @@
 			"nodeId": "formRail",
 			"label": "Form side"
 		},
+		"pictureRail": {
+			"nodeId": "pictureRail",
+			"label": "Picture side"
+		},
 		"ground": {
 			"nodeId": "ground",
 			"label": "Ground",
@@ -663,7 +667,7 @@
 			"part": "container",
 			"variable": "pictureShare",
 			"between": [
-				"picture",
+				"pictureRail",
 				"body"
 			],
 			"of": 12,
