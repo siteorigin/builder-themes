@@ -6,14 +6,18 @@
 	 * heading.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'The studio in numbers',
-		heading = 'A few numbers worth showing',
+		eyebrow = 'Open studio',
+		heading = 'A morning at the press',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'Sample figures: replace each one with a number you can stand behind, and say where it comes from.',
+		noteLink = null,
+		emphasis = 'none',
+		so_editing = false,
+		note = 'The session includes paper, ink and a set of prints to take home.',
 		variant_tone = 'default',
 		variant_opening = 'stepped',
 		variant_layout = 'default',
@@ -26,13 +30,17 @@
 		class: className = ''
 	} = $props();
 
+	const rows = $derived((items ?? []).filter((item) => has(item.value) || has(item.label)));
+	// Only complete pairs make a description list. With standalone statements keep the same order in ordinary groups.
+	const paired = $derived(rows.every((item) => has(item.value) && has(item.label)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** The longest run of characters the figure cannot break inside: what its size has to fit in the column. */
 	const longestRun = (value) => Math.max(4, ...String(value ?? '').split(/\s+/).map((part) => [...part].length));
 </script>
 
 <section
-	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--opening-${variant_opening}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
+	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--emphasis-${emphasis}`, `stats--opening-${variant_opening}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!hasIntro && !rows.length && !has(note) && so_editing !== true}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['stats__inner', so_o?.container]}>
@@ -45,28 +53,34 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items) || has(note)}
+		{#if rows.length || has(note)}
 			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
-					<dl class={['stats__grid', so_o?.grid]}>
+				{#if rows.length}
+					<svelte:element this={paired ? 'dl' : 'div'} data-count={rows.length} class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}
 							<!-- A figure with no value and no label has nothing to show; one with only a value or only a label keeps just that. -->
 							{#if has(item.value) || has(item.label)}
 								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-									{#if has(item.label)}<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>{/if}
+									{#if has(item.label)}<svelte:element this={paired ? 'dt' : 'p'} data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</svelte:element>{/if}
 									{#if has(item.value)}
-										<dd class="stats__value-row">
+										<svelte:element this={paired ? 'dd' : 'p'} class="stats__value-row">
 											<span data-so-text={so_text?.('items.value', item.id)} style:--stats-run={longestRun(item.value)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-											{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-										</dd>
+											{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
+										</svelte:element>
 									{/if}
-									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
+									{#if has(item.context)}<svelte:element this={paired ? 'dd' : 'p'} data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</svelte:element>{/if}
 								</div>
 							{/if}
 						{/each}
-					</dl>
+					</svelte:element>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
+				{#if has(note)}
+					<p class={['stats__note', so_o?.note]}>
+						<SoLink link={noteLink} appearance="plain" class="stats__source">
+							<span data-so-text={so_text?.('note')} class="stats__note-text">{note}</span>
+						</SoLink>
+					</p>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -108,7 +122,6 @@
 	.stats__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -126,7 +139,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.stats__lead {
 		margin-block-start: var(--so-space-xs);
@@ -141,9 +154,11 @@
 	}
 	:where(.stats--tone-inverse) .stats__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
+	.stats:where([hidden]) {
+		display: none;
+	}
 	.stats__body {
 		display: flex;
 		flex-direction: column;
@@ -155,6 +170,7 @@
 	   apart by space alone, no box around any. Each is three rows of the grid (value, label, context), so the labels line
 	   up across a row of figures however their values wrap. */
 	.stats__grid {
+		--stats-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
@@ -174,7 +190,7 @@
 	}
 	/* The label is a small line under the figure; it stays first in the source, as the term it describes. */
 	.stats__label {
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -207,12 +223,12 @@
 		min-width: 0;
 		max-width: 100%;
 		font-family: var(--so-text-stat-family);
-		font-size: min(var(--so-text-stat-size), 25cqi, 100cqi / (var(--stats-run, 4) * 0.62));
+		font-size: clamp(var(--so-text-body-size), min(25cqi, 100cqi / (var(--stats-run, 4) * 0.62)), var(--so-text-stat-size) * var(--stats-scale) / 100);
 		line-height: var(--so-text-stat-line-height);
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 		font-variant-numeric: tabular-nums;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		hyphens: manual;
 	}
 	.stats__unit {
@@ -224,7 +240,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		/* A short unit keeps to one line; a long one wraps inside the column rather than running off a narrow page. */
 		max-inline-size: 100%;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.stats__context {
 		margin-block-start: var(--so-space-xs);
@@ -245,7 +261,6 @@
 	}
 	:where(.stats--tone-inverse) .stats__context {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* The note is a footnote under the figures. */
@@ -253,14 +268,13 @@
 		max-width: 52em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
-		line-height: 1.6;
+		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		color: var(--so-color-muted);
 	}
 	:where(.stats--tone-inverse) .stats__note {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	@media (min-width: 768px) {
@@ -348,6 +362,66 @@
 		}
 		.stats__heading:where(.stats--opening-inset .stats__intro:where(.stats:not(.stats--layout-split) *) > *) {
 			grid-column: var(--stats-step) / -1;
+		}
+	}
+
+	:where(.stats__note) :global(.stats__source:where(a)) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		color: inherit;
+	}
+	:where(:global(a.stats__source)) .stats__note-text {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		overflow-wrap: anywhere;
+	}
+	.stats:where(.stats--tone-inverse) {
+		--stats-ink: var(--so-color-accent);
+	}
+	:where(.stats--emphasis-all, .stats--emphasis-first .stats__figure:first-child) .stats__value-row {
+		color: var(--stats-ink, var(--so-color-brand));
+	}
+	@media (min-width: 768px) {
+		.stats__grid:where([data-count='1']) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.stats__grid:where([data-count='2']) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.stats--layout-default) .stats__grid:where([data-count='3'], [data-count='5'], [data-count='6']) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	/* Set a single figure or a longer index like a ledger. A long value stays in its own column. */
+	:where(.stats--layout-index) .stats__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@media (min-width: 768px) {
+		:where(.stats--layout-index .stats__grid, .stats:not(.stats--layout-split) .stats__grid[data-count='1']) .stats__figure {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			grid-row: auto;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.stats--layout-index .stats__grid, .stats:not(.stats--layout-split) .stats__grid[data-count='1']) .stats__value-row {
+			grid-row: 1 / -1;
+			grid-column: 1;
+		}
+		:where(.stats--layout-index .stats__grid, .stats:not(.stats--layout-split) .stats__grid[data-count='1']) .stats__label {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			letter-spacing: var(--so-text-h3-tracking);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+		}
+		:where(.stats--layout-index) .stats__figure:where(:not(:last-child)) {
+			border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 		}
 	}
 </style>
