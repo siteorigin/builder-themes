@@ -2,7 +2,7 @@
 	"componentId": "listing.unit",
 	"contractVersion": 1,
 	"name": "Home in a development",
-	"description": "A complete floorplan with a detail enlarged alongside it. The build status, price and enquiry follow, then the renderings, description and facts.",
+	"description": "A complete floorplan with a detail enlarged alongside it or all the details below. Add the build status, price and enquiry, then renderings, a description and the facts.",
 	"category": "content",
 	"tags": [
 		"property",
@@ -100,6 +100,18 @@
 			"max": 24,
 			"description": "The complete drawing, in its original proportions. The description appears with the home’s particulars."
 		},
+		"planLabel": {
+			"type": "string",
+			"label": "Label for unnamed plans",
+			"default": "Plan",
+			"maxLength": 40,
+			"description": "Followed by the original plan number, including any empty rows."
+		},
+		"openPlans": {
+			"type": "boolean",
+			"label": "Open plans in a viewer",
+			"default": true
+		},
 		"details": {
 			"type": "list",
 			"label": "Enlarged details",
@@ -167,10 +179,24 @@
 			"label": "Plan note",
 			"default": "Plans are illustrative, not to scale, and may change."
 		},
+		"showDownloads": {
+			"type": "boolean",
+			"label": "Offer plan downloads",
+			"default": true
+		},
 		"downloadLabel": {
 			"type": "string",
 			"label": "Download label",
-			"default": "Download plan"
+			"default": "Download plan",
+			"rules": [
+				{
+					"when": {
+						"prop": "showDownloads",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"status": {
 			"type": "string",
@@ -219,8 +245,9 @@
 		},
 		"actionLabel": {
 			"type": "string",
-			"label": "Button label",
-			"default": ""
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
 		},
 		"actionLink": {
 			"type": "link",
@@ -231,10 +258,27 @@
 			},
 			"group": "Actions"
 		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Second button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 80
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Second button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
 		"note": {
 			"type": "string",
-			"label": "Note below the button",
-			"default": ""
+			"label": "Note below the buttons",
+			"default": "",
+			"group": "Actions"
 		},
 		"images": {
 			"type": "list",
@@ -259,6 +303,19 @@
 			"max": 24,
 			"titleField": "caption",
 			"description": "Label each illustration in its caption. The picture and caption open the original together."
+		},
+		"openPhotos": {
+			"type": "boolean",
+			"label": "Open photographs in a viewer",
+			"default": true,
+			"group": "Photographs"
+		},
+		"fitPhotos": {
+			"type": "boolean",
+			"label": "Show whole photographs",
+			"default": false,
+			"description": "Keep the full picture in view, including the edges of tall photographs.",
+			"group": "Photographs"
 		},
 		"body": {
 			"type": "richtext",
@@ -337,6 +394,7 @@
 		"price",
 		"priceNote",
 		"actionLabel",
+		"secondaryLabel",
 		"note",
 		"images.image",
 		"images.caption",
@@ -527,6 +585,20 @@
 							}
 						},
 						{
+							"kind": "link",
+							"id": "secondaryAction",
+							"link": {
+								"$prop": "secondaryLink"
+							},
+							"label": {
+								"$prop": "secondaryLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "secondaryLabel"
+							}
+						},
+						{
 							"kind": "text",
 							"id": "note",
 							"tag": "p",
@@ -700,7 +772,33 @@
 			"label": "Page width",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"detailHeight": {
+					"css": "--unit-detail-height",
+					"kind": "number",
+					"label": "Maximum detail height",
+					"description": "In rem. The whole drawing and its highlights keep their proportions.",
+					"min": 12,
+					"max": 36,
+					"step": 1,
+					"default": 21,
+					"presets": [
+						{
+							"label": "Small",
+							"value": 15
+						},
+						{
+							"label": "Standard",
+							"value": 21
+						},
+						{
+							"label": "Large",
+							"value": 30
+						}
+					]
+				}
+			}
 		},
 		"title": {
 			"nodeId": "title",
@@ -731,7 +829,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "details"
 		},
 		"explanation": {
 			"nodeId": "explanation",
@@ -740,7 +839,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "details"
 		},
 		"decision": {
 			"nodeId": "decision",
@@ -794,7 +894,20 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Second button",
 			"styleControls": [
 				"textStyle",
 				"background",
@@ -854,7 +967,11 @@
 			"nodeId": "picture",
 			"label": "Rendering",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "images"
 		},
@@ -891,7 +1008,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "plans"
 		},
 		"facts": {
 			"nodeId": "facts",
@@ -932,7 +1050,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"itemText": {
 			"nodeId": "itemText",
@@ -940,7 +1059,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -956,5 +1076,105 @@
 			"of": 12,
 			"sizing": "space"
 		}
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "detail",
+			"options": {
+				"detail": {
+					"label": "Detail beside the plan"
+				},
+				"sheet": {
+					"label": "All details below the plan"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"facts.label": {
+			"has": [
+				"facts.value"
+			]
+		},
+		"facts.value": {
+			"has": [
+				"facts.label"
+			]
+		},
+		"priceNote": {
+			"has": [
+				"price"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"note": [
+			{
+				"has": [
+					"actionLink",
+					"actionLabel"
+				]
+			},
+			{
+				"has": [
+					"secondaryLink",
+					"secondaryLabel"
+				]
+			}
+		],
+		"images.caption": {
+			"has": [
+				"images.image"
+			]
+		},
+		"items.description": {
+			"has": [
+				"items.title"
+			]
+		},
+		"plans.caption": {
+			"has": [
+				"plans.image"
+			]
+		},
+		"plans.label": {
+			"has": [
+				"plans.image"
+			]
+		},
+		"details.text": {
+			"has": [
+				"details.title"
+			]
+		}
+	},
+	"clippedPictures": [
+		"picture"
 	]
 }
