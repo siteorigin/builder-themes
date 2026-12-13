@@ -11,6 +11,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { connect } from './connect';
 import {
   ADDRESS_LINES,
   ADDRESS_ONE_LINE,
@@ -82,14 +83,15 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           }
         ),
         // 3. What people bring, as a short list: each area in a sentence, with who it suits on its own page.
-        b.place(
-          'features.grid',
-          {
+        connect(
+          b,
+          b.place('features.grid', {
             eyebrow: 'Areas of support',
             heading: 'What people come to counselling for',
-            lead: 'These are some of the things people bring. You do not have to fit one of them, or know exactly what it is you are dealing with.',
+            lead: 'These are some of the things people bring. You can come without knowing what to call it.',
             items: AREAS.map((a) => ({
               icon: a.icon,
+              image: sampleImage(a.picture),
               title: a.title,
               description: a.excerpt,
               suits: '',
@@ -99,8 +101,18 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               linkLabel: a.linkLabel,
               link: { type: 'entry', target: areaEntryId(a) }
             }))
-          },
-          { variant: { layout: 'list', tone: 'muted' } }
+          }, { variant: { layout: 'list', tone: 'muted' } }),
+          'items',
+          {
+            query: { collectionId: 'support', sort: [{ field: 'entryOrder' }] },
+            fields: {
+              image: 'featuredImage',
+              title: 'title',
+              description: 'excerpt',
+              linkLabel: 'field.linkText',
+              link: 'entryLink'
+            }
+          }
         ),
         // 4. The first session, as the things nobody has to do.
         b.place(

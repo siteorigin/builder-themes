@@ -83,6 +83,7 @@ export const FAQ_ITEMS: Array<{ question: string; answer: string[] }> = [
 
 /** The fields the service layouts read (collections/README.md): every area fills the same ones. */
 export const AREA_FIELDS = {
+  linkText: { type: 'string', label: 'Link on Home', default: 'Read more' },
   suits: { type: 'string', label: 'Who it suits', default: '', multiline: true },
   format: { type: 'string', label: 'Format', default: '' },
   duration: { type: 'string', label: 'How long', default: '' },
@@ -197,10 +198,10 @@ export const areaEntry = (a: Area, index: number) => ({
   entryId: areaEntryId(a),
   title: a.title,
   slug: a.slug,
-  publishedAt: `2026-11-0${index + 1}`,
+  publishedAt: `2026-11-${String(20 - index).padStart(2, '0')}`,
   draft: false,
   excerpt: a.excerpt,
   featuredImage: sampleRef(a.picture),
-  values: { suits: a.suits, ...SHARED, bookingLink: pageLink('contact') },
+  values: { linkText: a.linkLabel, suits: a.suits, ...SHARED, bookingLink: pageLink('contact') },
   body: [...a.body, ...CLOSING].join('\n\n')
 });

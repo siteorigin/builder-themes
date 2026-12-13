@@ -127,14 +127,12 @@ const TREATMENT_LIST = [
     group: 'prevention',
     icon: 'calendar-check',
     excerpt: 'A look at your teeth, gums and mouth, a conversation about anything that has changed and a plan for when to come back.',
-    card: 'A look at your teeth, gums and mouth, and a plan for when to come back.',
-    suits: 'Adults and children. The right first appointment for anyone new.',
+    suits: 'Start here for a first appointment, for adults or children.',
     choice: 'Nothing is treated until you have the options and an estimate in writing.',
-    duration: 'About 20 minutes, or 40 for a first visit',
-    short: '20 min, 40 the first time',
+    duration: 'About 20 minutes, or 40 for a first adult visit',
     format: 'One visit, at the practice',
     who: [ID.helen, ID.samuel],
-    fees: feesListed(`${FEE.newPatient} first visit`, `Then ${FEE.checkup} for a routine check-up, or ${FEE.child} for a child’s check-up.`),
+    fees: feesListed(`${FEE.newPatient} first adult visit`, `A routine adult check-up is ${FEE.checkup}. A child’s check-up is ${FEE.child}, including the first visit.`),
     body: [
       'A check-up is the regular look at your teeth, gums and mouth that helps keep small things small.',
       '### What happens',
@@ -153,11 +151,9 @@ const TREATMENT_LIST = [
     group: 'prevention',
     icon: 'sparkles',
     excerpt: 'A longer appointment with the hygienist to clean your teeth and talk through what works for your own mouth at home.',
-    card: 'A professional clean with the hygienist, and advice that fits your own mouth and routine.',
     suits: 'Adults who would like a professional clean and some practical advice',
     choice: 'The hygienist tells you what they are doing as they go.',
     duration: 'About 30 minutes',
-    short: 'About 30 min',
     format: 'One visit, at the practice',
     who: [ID.chloe],
     fees: feesListed(FEE.hygiene, 'For a 30-minute appointment with the hygienist.'),
@@ -179,11 +175,9 @@ const TREATMENT_LIST = [
     group: 'prevention',
     icon: 'users',
     excerpt: 'Short, unhurried visits that let a child meet the team and get used to the room before anything needs doing.',
-    card: 'Short, unhurried visits that let a child meet the team and get used to the room before anything needs doing.',
     suits: 'Children of any age, with a parent or carer',
     choice: 'Nothing is done that your child is not comfortable with, and you stay with them throughout.',
     duration: 'About 20 minutes',
-    short: 'About 20 min',
     format: 'One short visit, at the practice',
     who: [ID.samuel],
     fees: feesListed(FEE.child, 'For a check-up for anyone under 18.'),
@@ -205,11 +199,9 @@ const TREATMENT_LIST = [
     group: 'repairs',
     icon: 'clipboard-list',
     excerpt: 'Repairing a tooth that has a cavity or a chip, so that it works and looks like the tooth beside it.',
-    card: 'Repairing a tooth that has a cavity or a chip, so that it works like the tooth beside it.',
     suits: 'Anyone whose dentist has found a cavity or a chipped tooth',
     choice: 'Your dentist explains the materials, and you decide together.',
     duration: '30 to 60 minutes',
-    short: '30 to 60 min',
     format: 'Usually one visit',
     who: [ID.helen, ID.samuel],
     fees: feesListed(`From ${FEE.fillingFrom}`, 'Priced by the size and place of the filling, with an estimate before it starts.'),
@@ -231,11 +223,9 @@ const TREATMENT_LIST = [
     group: 'repairs',
     icon: 'clipboard-check',
     excerpt: 'Treatment for the inside of a tooth when the nerve is infected or injured, usually over one or two visits.',
-    card: 'Treatment for the inside of a tooth when the nerve is infected or injured, usually over one or two visits.',
     suits: 'Anyone whose dentist has recommended root canal treatment',
     choice: 'The visit is longer than most, so ask for a break whenever you would like one.',
     duration: '60 to 90 minutes a visit',
-    short: '60 to 90 min a visit',
     format: 'One or two visits',
     who: [ID.helen],
     fees: ESTIMATE,
@@ -257,13 +247,11 @@ const TREATMENT_LIST = [
     group: 'replacing',
     icon: 'badge-check',
     excerpt: 'Ways to protect a weakened tooth or replace missing ones. Your dentist goes through the options with you first.',
-    card: 'Ways to protect a weakened tooth or replace missing ones. Your dentist goes through the options with you first.',
     suits: 'Anyone with a weakened, damaged or missing tooth',
     choice: 'Each stage is explained beforehand, and nothing is started until you have decided.',
-    duration: 'Planned over two or more visits',
-    // Not a length, so it is not set beside the clock: the visits are the format.
-    short: '',
-    format: 'Two or more visits: planning, then fitting',
+    // Planning and fitting describe the visits. There is no fixed length for the clock to show.
+    duration: '',
+    format: 'Two or more visits for planning and fitting',
     who: [ID.helen],
     fees: ESTIMATE,
     body: [
@@ -334,6 +322,7 @@ const TREATMENTS: KitCollection = {
       }
     },
     fields: {
+      linkText: { type: 'string', label: 'Treatment link on Home', default: 'Read about this treatment' },
       suits: { type: 'string', label: 'Who it suits', default: '' },
       choice: { type: 'string', label: 'What is left to the patient', description: 'A line under the raised hand on the treatment’s page.', default: '' },
       duration: { type: 'string', label: 'How long it takes', default: '' },
@@ -361,6 +350,7 @@ const TREATMENTS: KitCollection = {
       excerpt: t.excerpt,
       featuredImage: sampleRef(t.image),
       values: {
+        linkText: 'Read about this treatment',
         suits: t.suits,
         choice: t.choice,
         duration: t.duration,
@@ -430,7 +420,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           facts: rows('fact', [
             { icon: 'map-pin', label: '2 Parkside Terrace' },
             { icon: 'accessibility', label: 'Step-free entrance' },
-            { icon: 'clock', label: 'About 40 minutes for a first visit' }
+            { icon: 'clock', label: 'First visit · 40 minutes for adults, 20 for children' }
           ])
         }),
         // 2. The people who will see you, straight after the opening.
@@ -458,10 +448,10 @@ export const DENTAL_KIT: SiteKit = siteKit(
           'people',
           teamSource('team', 'field.order')
         ),
-        // 3. Treatment navigation: the six treatments, each to its own page.
-        b.place(
-          'features.grid',
-          {
+        // 3. The same order, costs and appointment lengths as on the treatment pages.
+        connect(
+          b,
+          b.place('features.grid', {
             eyebrow: 'Treatments',
             heading: 'Find the care you are looking for',
             lead: 'Compare appointment lengths and fees. Each treatment page explains what happens and who will see you.',
@@ -469,17 +459,31 @@ export const DENTAL_KIT: SiteKit = siteKit(
               id: `care-${t.slug}`,
               icon: t.icon,
               title: t.title,
-              description: t.card,
-              // The one row a new patient starts from says so, in the field a visitor reads to choose.
-              suits: t.id === ID.checkup ? 'Start here if you are new: the first appointment for adults and children.' : '',
-              duration: t.short,
+              image: sampleImage(t.image),
+              description: t.excerpt,
+              suits: t.suits,
+              duration: t.duration,
               format: t.format,
               fee: t.fees.fee,
               linkLabel: 'Read about this treatment',
               link: entryLink(t.id)
             }))
-          },
-          { variant: { layout: 'list' } }
+          }, { variant: { layout: 'list' } }),
+          'items',
+          {
+            query: { collectionId: 'treatments', sort: [{ field: 'field.order' }] },
+            fields: {
+              title: 'title',
+              image: 'featuredImage',
+              description: 'excerpt',
+              suits: 'field.suits',
+              duration: 'field.duration',
+              format: 'field.format',
+              fee: 'field.fee',
+              linkLabel: 'field.linkText',
+              link: 'entryLink'
+            }
+          }
         ),
         // 4. The first visit, to read aloud to a child and to read for yourself.
         b.place(
@@ -556,12 +560,12 @@ export const DENTAL_KIT: SiteKit = siteKit(
           heading: 'New here? Hands up.',
           lead: 'Bring your questions. We’ll take it slowly, whether you’re coming on your own or bringing a child.',
           large: '40 minutes',
-          largeText: 'for your first visit',
+          largeText: 'for an adult’s first visit',
           small: '20 minutes',
-          smallText: 'for a child’s',
+          smallText: 'for a child’s first visit',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          note: `${FEE.newPatient} new patient examination`
+          note: `${FEE.newPatient} for an adult · ${FEE.child} for a child`
         }),
         b.place('content.visit', {
           heading: 'A first visit, in four steps',
