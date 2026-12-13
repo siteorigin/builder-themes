@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "Large figures, each hanging from its own rule with a small label above, an optional unit and an optional line on when or how, under an optional heading and with a note on where the figures come from. For a house, a route, a development or a service in numbers the owner can stand behind.",
+	"description": "Figures above short notes, each under its own rule. Pair each value with a label and optionally link to a source or the floor plans.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -129,9 +129,26 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "Figures are supplied by the owners and are illustrative.",
+			"default": "Example figures for the main house and gatehouse.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Source"
+		},
+		"sourceLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"maxLength": 90,
+			"group": "Source"
+		},
+		"sourceLink": {
+			"type": "link",
+			"label": "Source link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Source"
 		}
 	},
 	"copyFields": [
@@ -139,6 +156,7 @@
 		"heading",
 		"lead",
 		"note",
+		"sourceLabel",
 		"items.value",
 		"items.unit",
 		"items.label",
@@ -253,6 +271,20 @@
 					"text": {
 						"$prop": "note"
 					}
+				},
+				{
+					"kind": "link",
+					"id": "source",
+					"link": {
+						"$prop": "sourceLink"
+					},
+					"label": {
+						"$prop": "sourceLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "sourceLabel"
+					}
 				}
 			]
 		}
@@ -267,11 +299,17 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
+		"wrap": {
+			"nodeId": "wrap",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Introduction and figures",
+			"styleControls": [
 				"rowGap"
 			],
 			"variables": {
@@ -279,7 +317,7 @@
 					"css": "--stats-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the figures in the split layout, from desktop up; the figures take the rest.",
+					"description": "Columns of twelve for the heading beside the figures, when there is room for both.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -342,8 +380,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"columnGap",
-				"rowGap"
+				"columnGap"
 			]
 		},
 		"figure": {
@@ -389,6 +426,31 @@
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -412,7 +474,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -435,6 +497,19 @@
 				},
 				"split": {
 					"label": "Heading beside figures"
+				}
+			}
+		},
+		"size": {
+			"label": "Figures",
+			"prop": "variant_size",
+			"default": "display",
+			"options": {
+				"display": {
+					"label": "Large"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}
@@ -490,5 +565,39 @@
 				"note": "Details may change as the scheme is built."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.value": {
+			"has": [
+				"items.label"
+			]
+		},
+		"items.unit": {
+			"has": [
+				"items.label",
+				"items.value"
+			]
+		},
+		"items.label": {
+			"has": [
+				"items.value"
+			]
+		},
+		"items.context": {
+			"has": [
+				"items.label",
+				"items.value"
+			]
+		},
+		"sourceLabel": {
+			"has": [
+				"sourceLink"
+			]
+		},
+		"note": {
+			"has": [
+				"items"
+			]
+		}
+	}
 }
