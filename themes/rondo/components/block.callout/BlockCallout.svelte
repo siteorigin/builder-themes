@@ -31,7 +31,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['callout', variant_tone !== 'default' && `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
 	<div class={['callout__gutter', so_o?.icon]}>
 		{#if has(icon)}
@@ -63,8 +63,9 @@
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
-		color: var(--so-color-text);
+		/* A ruled block has no ground of its own. Keep the section's text and link colours. */
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.callout:where(.callout--tone-muted, .callout--tone-inverse) {
 		padding: var(--so-space-lg);
@@ -72,6 +73,7 @@
 	}
 	.callout:where(.callout--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.callout:where(.callout--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -100,7 +102,7 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--so-space-2xs);
-		color: var(--so-color-brand);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.callout--tone-inverse) .callout__gutter {
 		color: var(--so-color-accent);
@@ -139,11 +141,11 @@
 	}
 	.callout__text {
 		max-width: 30em;
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		text-wrap: pretty;
 	}
 	:where(.callout--tone-inverse) .callout__text {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
 	}
 	:where(.callout__content) :global(.callout__action) {
 		margin-block-start: var(--so-space-md);

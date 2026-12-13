@@ -222,7 +222,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Tinted"
+					"label": "Ruled"
 				},
 				"muted": {
 					"label": "Soft background"

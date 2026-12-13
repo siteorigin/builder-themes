@@ -29,7 +29,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['download', `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['download', variant_tone !== 'default' && `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['download__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
@@ -75,8 +75,9 @@
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
-		color: var(--so-color-text);
+		/* A ruled block has no ground of its own. Keep the section's text and link colours. */
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.download:where(.download--tone-muted, .download--tone-inverse) {
 		padding: var(--so-space-lg);
@@ -84,6 +85,7 @@
 	}
 	.download:where(.download--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.download:where(.download--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -179,7 +181,7 @@
 		text-transform: var(--so-text-body-transform, none);
 	}
 	.download__size {
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -191,7 +193,7 @@
 	.download__description {
 		max-width: 30em;
 		margin-block-start: var(--so-space-2xs);
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -201,7 +203,7 @@
 	}
 	:where(.download--tone-inverse) .download__size,
 	:where(.download--tone-inverse) .download__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
 	}
 
 	/* One line of the name tall, so the arrow sits level with its first line; turned to point down. */
@@ -217,10 +219,10 @@
 		width: 20px;
 		height: 20px;
 		rotate: 90deg;
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 	}
 	:where(.download--tone-inverse .download__glyph-line) :global(.download__glyph) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
 	}
 
 	/* A row with a file is a link: pointing at it or focusing it lights its name and arrow. */
@@ -233,7 +235,7 @@
 	@media (hover: hover) {
 		:where(:global(a.download__row:hover)) .download__title,
 		:where(.download__item :global(a.download__row:hover)) :global(.download__glyph) {
-			color: var(--so-color-brand);
+			color: var(--so-surface-ink, var(--so-color-brand));
 		}
 		:where(.download--tone-inverse :global(a.download__row:hover)) .download__title,
 		:where(.download--tone-inverse :global(a.download__row:hover)) :global(.download__glyph) {
@@ -242,7 +244,7 @@
 	}
 	:where(:global(a.download__row:focus-within)) .download__title,
 	:where(.download__item :global(a.download__row:focus-within)) :global(.download__glyph) {
-		color: var(--so-color-brand);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.download--tone-inverse :global(a.download__row:focus-within)) .download__title,
 	:where(.download--tone-inverse :global(a.download__row:focus-within)) :global(.download__glyph) {

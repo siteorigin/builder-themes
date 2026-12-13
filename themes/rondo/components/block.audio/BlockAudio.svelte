@@ -41,7 +41,7 @@
 	const empty = $derived(!src && !has(title) && !has(artist) && !has(transcript));
 </script>
 
-<figure class={['so-audio-block', `so-audio-block--tone-${variant_tone}`, empty && 'so-audio-block--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure class={['so-audio-block', variant_tone !== 'default' && `so-audio-block--tone-${variant_tone}`, empty && 'so-audio-block--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(title) || has(artist)}
 		<figcaption class="so-audio-block__caption">
 			{#if has(title)}<p data-so-text={so_text?.('title')} class={['so-audio-block__title', so_o?.title]}>{title}</p>{/if}

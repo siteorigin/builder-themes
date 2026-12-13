@@ -22,7 +22,7 @@
 	} = $props();
 </script>
 
-<div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['stat', variant_tone !== 'default' && `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<dl class={['stat__figure', so_o?.figure]}>
 		{#if has(label)}<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>{/if}
 		<dd class="stat__reading">
@@ -45,13 +45,15 @@
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
-		color: var(--so-color-text);
+		/* A ruled block has no ground of its own. Keep the section's text and link colours. */
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.stat:where(.stat--tone-muted) {
 		padding: var(--so-space-lg);
 		border-block-start: 0;
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.stat:where(.stat--tone-inverse) {
 		padding: var(--so-space-lg);
@@ -83,7 +85,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.stat__unit {
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -93,7 +95,6 @@
 	}
 	.stat__label {
 		max-width: 28em;
-		color: var(--so-color-text);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -105,7 +106,7 @@
 	.stat__footnote {
 		max-width: 34em;
 		margin-block-start: auto;
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -118,6 +119,6 @@
 	}
 	:where(.stat--tone-inverse) .stat__unit,
 	:where(.stat--tone-inverse) .stat__footnote {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
 	}
 </style>

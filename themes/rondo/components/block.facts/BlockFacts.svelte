@@ -25,7 +25,7 @@
 	} = $props();
 </script>
 
-<div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['facts', variant_tone !== 'default' && `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
@@ -61,8 +61,9 @@
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
-		color: var(--so-color-text);
+		/* A ruled block has no ground of its own. Keep the section's text and link colours. */
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.facts:where(.facts--tone-muted, .facts--tone-inverse) {
 		padding: var(--so-space-lg);
@@ -70,6 +71,7 @@
 	}
 	.facts:where(.facts--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.facts:where(.facts--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -167,7 +169,7 @@
 
 	.facts__label {
 		min-width: 0;
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -220,7 +222,7 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.facts__empty {
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -230,6 +232,6 @@
 	}
 	:where(.facts--tone-inverse) .facts__label,
 	:where(.facts--tone-inverse) .facts__empty {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
 	}
 </style>

@@ -33,7 +33,7 @@
 </script>
 
 <figure
-	class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, so_o?.root, className]}
+	class={['testimonial', `testimonial--size-${variant_size}`, variant_tone !== 'default' && `testimonial--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<blockquote class="testimonial__body">
@@ -85,8 +85,9 @@
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
-		color: var(--so-color-text);
+		/* A ruled block has no ground of its own. Keep the section's text and link colours. */
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.testimonial:where(.testimonial--size-featured) {
 		gap: var(--so-space-xl);
@@ -104,6 +105,7 @@
 	}
 	.testimonial:where(.testimonial--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.testimonial:where(.testimonial--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -120,7 +122,7 @@
 		width: 24px;
 		height: 24px;
 		rotate: 180deg;
-		color: var(--so-color-brand);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.testimonial--tone-inverse .testimonial__body) :global(.testimonial__mark) {
 		color: var(--so-color-accent);
@@ -213,7 +215,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 	.testimonial__role {
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -233,7 +235,7 @@
 	}
 	.testimonial__disclosure {
 		max-width: 40em;
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -243,6 +245,6 @@
 	}
 	:where(.testimonial--tone-inverse) .testimonial__role,
 	:where(.testimonial--tone-inverse) .testimonial__disclosure {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
 	}
 </style>

@@ -34,7 +34,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['feature', `feature--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['feature', variant_tone !== 'default' && `feature--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(image)}
 		<div class="feature__media">
 			<SoImage {image} eager={so_eager} sizes="auto, 100vw" fallbackAlt="" class={['feature__image', so_o?.image]} />
@@ -72,8 +72,9 @@
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
-		color: var(--so-color-text);
+		/* A ruled block has no ground of its own. Keep the section's text and link colours. */
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.feature:where(.feature--tone-muted, .feature--tone-inverse) {
 		padding: var(--so-space-lg);
@@ -81,6 +82,7 @@
 	}
 	.feature:where(.feature--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.feature:where(.feature--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -157,11 +159,11 @@
 
 	.feature__description {
 		max-width: 34em;
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		text-wrap: pretty;
 	}
 	:where(.feature--tone-inverse) .feature__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
 	}
 
 	/* Pinned to the foot, so the links in a row of cards line up; a 44px target that takes no more room than its line. */

@@ -36,7 +36,7 @@
 	const empty = $derived(!parseVideoUrl(url) && !has(transcript));
 </script>
 
-<figure class={['so-video-block', `so-video-block--tone-${variant_tone}`, empty && `so-video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure class={['so-video-block', variant_tone !== 'default' && `so-video-block--tone-${variant_tone}`, empty && `so-video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['so-video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 	{#if has(transcript)}

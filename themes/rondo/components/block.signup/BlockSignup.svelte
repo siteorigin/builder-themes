@@ -718,7 +718,7 @@
 		border: 0;
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
+		background: var(--so-color-background);
 		color: var(--so-form-ink);
 	}
 	.so-form:where(.so-form--tone-muted) {
@@ -1453,8 +1453,8 @@
 		line-height: var(--so-text-small-line-height);
 	}
 
-	/* On paper the form has no box, so its content runs to the block's edges at every width. */
+	/* The ruled sheet keeps its own paper and inset even on a dark or coloured section. */
 	:where(.so-form--tone-default) .so-form__inner {
-		padding-inline: 0;
+		padding-inline: min(5%, var(--so-space-lg));
 	}
 </style>

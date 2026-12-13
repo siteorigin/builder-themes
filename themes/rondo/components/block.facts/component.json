@@ -338,7 +338,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Ruled"
 				},
 				"muted": {
 					"label": "Soft background"

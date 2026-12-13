@@ -1377,5 +1377,88 @@
         }
       ]
     }
+  },
+  "ink-on-dark": {
+    "variants": { "tone": "inverse", "width": "reading" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": { "linkLabel": "What the workshop covers", "link": { "type": "url", "target": "https://example.com/workshop" } }
+        },
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "Studio hours",
+            "items": [
+              { "label": "Monday to Thursday", "value": "9am – 6pm", "link": { "type": "none", "target": "" } },
+              { "label": "Friday", "value": "9am – 1pm", "link": { "type": "none", "target": "" } },
+              { "label": "Saturday and Sunday", "value": "Closed", "link": { "type": "none", "target": "" } },
+              { "label": "Email", "value": "hello@example.com", "link": { "type": "email", "target": "hello@example.com" } },
+              { "label": "Phone", "value": "+1 555 0177", "link": { "type": "tel", "target": "+15550177" } }
+            ]
+          }
+        },
+        {
+          "component": "block.download",
+          "props": {
+            "files": [
+              {
+                "title": "Fees and stages, 2026",
+                "format": "PDF",
+                "size": "180 KB",
+                "description": "What each stage costs, what it includes and when it is invoiced.",
+                "file": { "type": "url", "target": "https://example.com/fees-2026.pdf" }
+              },
+              {
+                "title": "Project brief template",
+                "format": "DOCX",
+                "size": "64 KB",
+                "description": "Fill it in before the call, or bring it with you.",
+                "file": { "type": "url", "target": "https://example.com/brief.docx" }
+              },
+              {
+                "title": "A sample brand guidelines",
+                "format": "PDF",
+                "size": "2.4 MB",
+                "description": "",
+                "file": { "type": "url", "target": "https://example.com/guidelines.pdf" }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "ink-on-colour": {
+    "variants": { "tone": "brand", "width": "reading" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.stat",
+          "props": {
+            "value": "3",
+            "unit": "weeks",
+            "label": "Sample figure: logo and type, brief to files",
+            "footnote": "Illustrative only. State the time you quote clients."
+          }
+        },
+        {
+          "component": "block.callout",
+          "props": { "actionLabel": "Start a project", "actionLink": { "type": "url", "target": "https://example.com/contact" } }
+        },
+        {
+          "component": "block.testimonial",
+          "props": {
+            "quote": "Illustrative quote: the weekly note told us what was done, what was next and what we needed to decide.",
+            "name": "Sample Client",
+            "role": "Website project",
+            "initials": "SC",
+            "disclosure": "Illustrative: if a client received a discount for feedback, say so here."
+          }
+        },
+        { "component": "block.signup", "variants": { "layout": "compact" } }
+      ]
+    }
   }
 }
