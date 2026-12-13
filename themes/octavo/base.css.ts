@@ -1,6 +1,6 @@
 /* Octavo's base stylesheet: Foundation's primitives, restyled square and quiet for reading (shared/core-contract.ts). */
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
-const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat'];
+const TEXT_STYLES = ['display', 'book', 'button', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat'];
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
 const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '])`;
 
@@ -130,14 +130,18 @@ p { text-wrap: pretty; }
    only, so printing shows each panel; an id no element has (#so-print) outweighs a placement's own styles. */
 @media not print { .so-js .so-state-off:not(#so-print) { display: none !important; } }
 .so-js .so-choice-off:not(#so-print) { display: none !important; }
-/* Arabic, Hebrew and other right-to-left scripts join their letters: tracking pulls them apart and capitals mean
-   nothing, so every text style drops both. Chinese, Japanese and Korean take no Latin tracking either, and their
-   eyebrows step up a size, since those glyphs are small at 12px. Set on the text tokens, so every component follows. */
+/* Leave joined letters intact. Titles, button labels and the book face follow the language
+   of the page, including where the letter spacing is set on a local text style. */
 :root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
   ${TEXT_STYLES.map((t) => `--so-text-${t}-tracking: 0;`).join(' ')}
 }
 :root:dir(rtl) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
-:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 0.8125rem; }
+/* Keep the author's kicker size. Give taller glyphs room above and below a wrapped heading. */
+:root:is(:lang(ar), :lang(fa), :lang(ur), :lang(zh), :lang(ja), :lang(ko)) {
+  --so-text-display-line-height: 1.2; --so-text-book-line-height: 1.2;
+  --so-text-h1-line-height: 1.2; --so-text-h2-line-height: 1.24; --so-text-h3-line-height: 1.3;
+  --so-text-eyebrow-line-height: 1.45; --so-text-button-line-height: 1.4;
+}
 /* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
@@ -165,11 +169,18 @@ address, cite { font-style: normal; }
 :where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 0px) + 1rem); }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
-:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; border-radius: 1px; }
-::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
+:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+/* Reverse the same two inks as the primary action so selected links remain readable. */
+::selection { background-color: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand)); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
-.so-skip-link { position: absolute; inset-inline-start: 12px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 10px 16px; border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
+.so-skip-link {
+  position: absolute; inset-inline-start: var(--so-space-sm); inset-block-start: var(--so-space-sm); z-index: 100;
+  transform: translateY(calc(-100% - 2 * var(--so-space-sm)));
+  max-inline-size: calc(100% - 2 * var(--so-space-sm)); min-block-size: 2.75rem;
+  padding: var(--so-space-xs) var(--so-space-md); border-radius: var(--so-radius-sm);
+  background: var(--so-color-text); color: var(--so-color-background); text-decoration: none;
+}
 .so-skip-link:focus { transform: none; }
 
 .so-rich > * + * { margin-top: 1.05em; }
@@ -395,6 +406,7 @@ ${ALL_PANELS(':root:not(.so-js)')}
   /* Colours print as designed. Without their backgrounds, light text on a dark band (the footer, a dark section,
      a button) would print pale grey on white. */
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .so-rich :is(p, li, blockquote) { orphans: 3; widows: 3; }
   /* Every disclosure prints its content without being opened, so the questions a visitor opened are still the
      ones open after printing, or after cancelling the print dialog. */
   details::details-content { content-visibility: visible; display: block; }
@@ -1047,6 +1059,8 @@ ${BOARD} .so-archive__title { font-family: var(--so-text-h3-family); font-size: 
    are marked by shape instead (#1911): only the chosen tab keeps its bar, and the choice that is on gains one inside
    its foot, clear of the focus ring outside it. */
 @media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  ::selection { background-color: Highlight; color: HighlightText; }
   .so-tablist > .so-plain-link[role='tab']:not([aria-selected='true'])::after { display: none; }
   .so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after,
   .so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-block-end-color: CanvasText; }
