@@ -2,7 +2,7 @@
 	/**
 	 * Broadsheet's plain newspaper table: the kicker and heading on one start edge, the caption over the table in the
 	 * label face, column names in small capitals over a full-ink line, then the rows parted by hairlines, every figure in
-	 * tabular Libre Franklin so a column of them lines up (REVIEW.md D38). A row with only its first cell filled is a
+	 * tabular Libre Franklin so a column of them lines up (REVIEW.md D38). A row with only its first cell filled can also serve as a
 	 * group's label: it takes extra space above it and the small capitals. A last row set in bold is the table's total: a
 	 * full-ink line over it parts it from the group above. After a space the supporting text closes the table as its
 	 * source line, in small italic print.
@@ -11,9 +11,10 @@
 	 * every cell below it; with row headings on, the first column names its row the same way and stays pinned at the
 	 * region's start while the values scroll past. A column aligned to the end lines its figures up on their last digit,
 	 * and a table wider than the screen scrolls sideways inside its own focusable region, named by the caption, else
-	 * the heading. While columns still run past the region's end, an arrow at its top end edge says so. Printed, every column is on the sheet.
+	 * the heading. An arrow at the end of the caption indicates columns beyond the visible area.
 	 */
 	import { has } from '../runtime/util.js';
+	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoTable from '../runtime/Table.svelte';
 
@@ -28,6 +29,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_stress = 'none',
+		variant_density = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -41,35 +43,44 @@
 	/** How many columns the table has, so a narrow table keeps a narrow measure instead of spreading across the page. */
 	const columns = $derived(Array.isArray(table?.columns) ? table.columns.length : 0);
 
-	/** Whether columns still run past the region's end: where a browser can't tie the cue to the region's scroll, this
-	 * shows it instead. */
-	let frame = $state();
-	let more = $state(false);
-	/** Whether the region scrolls at all: the pinned row headings' divider only draws while it does. */
-	let overflows = $state(false);
-	$effect(() => {
-		const region = frame?.querySelector('.so-table__scroll');
-		if (!region) return;
+	// Numeric cells stay together unless a single value would crowd out a mobile table’s pinned column.
+	const wideValues = $derived(table?.columns?.slice(1).some(({ id, label }) => {
+		const long = (v) => /\S{14}/u.test(v);
+		return long(label) || table.rows?.some(({ cells }) => {
+			const value = cells?.[id];
+			return long(Array.isArray(value) ? value.map((span) => span.text).join('') : value);
+		});
+	}));
+	const margin = $derived(variant_layout === 'margin' && (has(eyebrow) || headingText || has(lead)));
+
+	const uid = $props.id();
+	const moreId = `${uid}-more`;
+	const words = visitorText();
+	const textLang = visitorTextLang();
+	// The Table runtime shades each edge that still has columns past it. Give the same information in words
+	// when the region takes focus. Scroll offsets count down from zero on right-to-left pages.
+	let scrolls = $state(false);
+	let atEnd = $state(false);
+	function watchScroll(region) {
 		const check = () => {
-			const max = region.scrollWidth - region.clientWidth;
-			overflows = max > 1;
-			more = overflows && Math.abs(region.scrollLeft) < max - 1;
+			const left = region.scrollWidth - region.clientWidth;
+			scrolls = left > 1;
+			atEnd = left - Math.abs(region.scrollLeft) <= 1;
 		};
-		check();
 		const observer = new ResizeObserver(check);
 		observer.observe(region);
 		if (region.firstElementChild) observer.observe(region.firstElementChild);
 		region.addEventListener('scroll', check, { passive: true });
+		check();
 		return () => {
 			observer.disconnect();
 			region.removeEventListener('scroll', check);
 		};
-	});
-
+	}
 </script>
 
 <section
-	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, `data-table--layout-${variant_layout}`, `data-table--stress-${variant_stress}`, so_o?.root, className]}
+	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, `data-table--layout-${variant_layout}`, `data-table--stress-${variant_stress}`, `data-table--density-${variant_density}`, margin && 'data-table--rail', wideValues && 'data-table--wide-values', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--data-table-columns={columns === 4 ? 5 : columns || undefined}
 >
@@ -83,9 +94,10 @@
 			</div>
 		{/if}
 		<div class="data-table__body">
-			<div class={['data-table__frame', more && 'data-table__frame--more', !overflows && 'data-table__frame--fits']} bind:this={frame}>
-				<span class="data-table__more" role="img" aria-label="More columns"><SoIcon name="arrow-right" class="data-table__more-icon" /></span>
-				<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} class="data-table__region" />
+			<div class={['data-table__frame', scrolls && !atEnd && 'data-table__frame--more', !scrolls && 'data-table__frame--fits', scrolls && !has(caption) && 'data-table__frame--bare']}>
+				{#if scrolls}<span id={moreId} class="so-visually-hidden" lang={textLang('tableScroll')}>{words().tableScroll}</span>{/if}
+				<span class="data-table__more" aria-hidden="true"><SoIcon name="arrow-right" class="data-table__more-icon" /></span>
+				<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.groupHead} cellClass={so_o?.cell} class="data-table__region" aria-describedby={scrolls ? moreId : undefined} {@attach watchScroll} />
 			</div>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__source', so_o?.lead]}>{lead}</p>{/if}
 		</div>
@@ -98,6 +110,8 @@
 		align-content: center;
 		min-width: 0;
 		max-width: 100%;
+		container: data-table / inline-size;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -126,6 +140,10 @@
 		}
 	}
 
+	.data-table:where(.data-table--density-compact) {
+		--so-table-cell-padding-block: var(--so-space-xs);
+		--so-table-cell-padding-inline: var(--so-space-sm);
+	}
 	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
 	   heading reads as theirs (REVIEW.md D1). */
 	.data-table__inner {
@@ -206,7 +224,7 @@
 	/* Every cell in tabular Libre Franklin, a row's name as plain as its figures, under a hairline. The rows below that
 	 * differ (the first, a group's label, the total, the last) swap the line and the face through the cell's own custom
 	 * properties. */
-	/* design-lint-allow selector-weight: the runtime Table rules off every cell at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime Table rules off every cell at its own class and scope (two classes, and it loads after the section's styles); allow the component’s defaults to take precedence while leaving placement overrides intact */
 	:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell) {
 		border-block-start: var(--data-table-line, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		border-block-end: var(--data-table-end-line, 0);
@@ -219,12 +237,12 @@
 		font-variant-numeric: lining-nums tabular-nums;
 	}
 	/* The last column ends where the lines do. */
-	/* design-lint-allow selector-weight: the runtime Table pads its cells at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime Table pads its cells at its own class and scope (two classes, and it loads after the section's styles); allow the component’s defaults to take precedence while leaving placement overrides intact */
 	:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:where(:last-child:not(:first-child))) {
 		padding-inline-end: 0;
 	}
 	/* The column names in small capitals over a full-ink line. */
-	/* design-lint-allow selector-weight: the runtime Table sets its column names' size, weight and heavy rule at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime Table sets its column names' size, weight and heavy rule at its own class and scope (two classes, and it loads after the section's styles); allow the component’s defaults to take precedence while leaving placement overrides intact */
 	:where(.data-table__body) :global(.so-table__column-head.so-table__column-head.so-table__column-head) {
 		padding-block-end: var(--so-space-sm);
 		border-block-start: 0;
@@ -248,7 +266,7 @@
 	}
 	/* A group's label: a row with only its first cell filled takes extra space above it and the small capitals, with no
 	 * line between it and its first row. */
-	:where(.data-table__body) :global(:where(tbody > tr:has(> :nth-child(2)):not(:has(> :not(:first-child):not(:empty)))) > .so-table__cell) {
+	:where(.data-table__body) :global(:where(tbody > tr:is(.so-table__group-row, :has(> :nth-child(2)):not(:has(> :not(:first-child):not(:empty))))) > .so-table__cell) {
 		--so-table-cell-padding-block: var(--so-space-xl) var(--so-space-2xs);
 		--data-table-cell-weight: var(--so-text-eyebrow-weight);
 		--data-table-cell-family: var(--so-text-eyebrow-family);
@@ -287,16 +305,22 @@
 	:where(.data-table--stress-last.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
 		color: var(--so-color-accent);
 	}
-	/* A figure and its unit are one word: a column of them, set to the end, never breaks one, at any width or size. A table
-	 * they make too wide scrolls in its own region. */
-	/* design-lint-allow selector-weight: the runtime Table lets any cell break anywhere at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	/* Keep a figure and its unit whole while there is room for them beside a pinned row heading. */
+	/* design-lint-allow selector-weight: the runtime Table lets any cell break anywhere at its own class and scope (two classes, and it loads after the section's styles); allow the component’s defaults to take precedence while leaving placement overrides intact */
 	:where(.data-table__body) :global(:where(tbody > tr) > .so-table__cell.so-table__cell.so-table__cell--end) {
 		white-space: nowrap;
 		overflow-wrap: normal;
 	}
+	/* A native group heading spans all the columns. Its own start padding must be one length. */
+	:where(.data-table__body) :global(.so-table__group-head) {
+		--so-table-cell-padding-block: var(--so-space-md);
+	}
+	:where(.data-table__body) :global(:where(.so-table__group-row + tr) > .so-table__cell) {
+		--data-table-line: 0;
+	}
 	/* First row stressed: the row the table is about, its name and its figures in the headline face; the rest stay small.
 	 * A group's label is not such a row and keeps its small capitals. */
-	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:nth-child(1 of :has(> :not(:first-child):not(:empty)))) > .so-table__cell) {
 		--so-table-cell-padding-block: var(--so-space-md);
 		--data-table-cell-family: var(--so-text-h3-family);
 		--data-table-cell-size: var(--so-text-story-size, var(--so-text-h3-size));
@@ -306,16 +330,11 @@
 		vertical-align: baseline;
 		color: var(--so-color-brand);
 	}
-	/* The runtime's least width is in the cell's own em: in the large face it would force every column wide. */
-	/* design-lint-allow selector-weight: the runtime Table gives every column a least width at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
-	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell.so-table__cell.so-table__cell:not(:first-child)) {
+	/* The large figures set the columns. Keep the headings above them wide enough for short words. */
+	/* design-lint-allow selector-weight: reset the runtime’s 8em minimum on columns of figures. */
+	:where(.data-table--stress-first .data-table__body) :global(:where(tr) > .so-table__cell.so-table__cell.so-table__cell:where(:not(:first-child))) {
 		min-width: 0;
 		overflow-wrap: normal;
-	}
-	/* The large row sets the columns, so the small rows under it ask for no least width of their own. */
-	/* design-lint-allow selector-weight: as above, for the rows under the large one */
-	:where(.data-table--stress-first .data-table__body) :global(:where(tr) > .so-table__cell.so-table__cell.so-table__cell:not(:first-child)) {
-		min-width: 0;
 	}
 	/* Beside its notes on a small desktop the table has the least room for its columns, so they stand closer. */
 	@media (min-width: 1024px) and (max-width: 1279.98px) {
@@ -331,84 +350,89 @@
 	}
 	/* On the narrowest phones the large row steps down, so four short figures stay on the screen. */
 	@media (max-width: 379.98px) {
-		:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+		:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:nth-child(1 of :has(> :not(:first-child):not(:empty)))) > .so-table__cell) {
 			--data-table-cell-size: var(--so-text-body-size);
 		}
 	}
-	:where(.data-table--stress-first.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+	:where(.data-table--stress-first.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr:nth-child(1 of :has(> :not(:first-child):not(:empty)))) > .so-table__cell) {
 		color: var(--so-color-accent);
 	}
 	/* The first row stands under the column names' own line. */
 	:where(.data-table__body) :global(:where(tbody > tr:first-child) > .so-table__cell) {
 		--data-table-line: 0;
 	}
-	/* The row headings take the width their names need (a group's label kept on one line), rather than the runtime's
-	 * fixed share; they stay pinned while a genuinely wide table's values scroll beneath them. */
+	/* A long name can wrap inside the pinned column. Leave room beside it for the values, even at large type. */
 	@media (min-width: 768px) {
-		/* design-lint-allow selector-weight: the runtime Table sizes its pinned row headings at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
-		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:first-child) {
+		/* design-lint-allow selector-weight: the Table runtime sets its pinned cells’ widths at its own class and scope. Only their measure changes. */
+		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:where(:first-child:not(.so-table__group-head))) {
 			width: auto;
-		}
-		:where(.data-table__body) :global(:where(tbody > tr:has(> :nth-child(2)):not(:has(> :not(:first-child):not(:empty)))) > .so-table__cell:where(:first-child)) {
-			white-space: nowrap;
-		}
-	}
-	/* On a desktop the table has its measure's room, so the row headings drop the pinned edge, which only matters while
-	 * the values scroll beneath them. */
-	@media (min-width: 1024px) {
-		/* design-lint-allow selector-weight: the runtime Table sizes and edges its pinned row headings at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
-		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:first-child) {
-			width: auto;
-			max-width: none;
-			border-inline-end: 0;
+			max-width: 40cqi;
+			overflow-wrap: anywhere;
 		}
 	}
 
-	/* On a phone a column is as narrow as its words allow (a short column name wraps between its words), the figures
-	 * sit closer still, and the row headings take about three tenths of the width (more only for a word that needs it), so a compact
-	 * table of four fits. */
+	/* On a phone a short heading can wrap between words. Leave up to two fifths for the names. */
 	@media (max-width: 767.98px) {
-		/* design-lint-allow selector-weight: the runtime Table gives every column a least width at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
-		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:not(:first-child)) {
+		/* design-lint-allow selector-weight: the runtime Table gives every column a least width at its own class and scope (two classes, and it loads after the section's styles); allow the component’s defaults to take precedence while leaving placement overrides intact */
+		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:where(:not(:first-child))) {
 			min-width: 0;
 			overflow-wrap: normal;
 		}
 		/* design-lint-allow selector-weight: as above, for the pinned row headings' fixed share */
-		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:first-child) {
-			width: 30cqi;
-			min-width: 30cqi;
-			max-width: none;
-			overflow-wrap: normal;
+		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:where(:first-child:not(.so-table__group-head))) {
+			width: min(8.5rem, 40cqi);
+			min-width: min(8.5em, 40cqi);
+			max-width: 40cqi;
+			overflow-wrap: anywhere;
 		}
 		:where(.data-table__body) :global(.so-table__cell--end) {
 			--so-table-cell-padding-inline: var(--so-space-2xs);
 		}
 	}
+	/* The region can be much narrower than the window in a sidebar or at high text zoom. */
+	@container (max-width: 17rem) {
+		/* design-lint-allow selector-weight: only the table’s own least width and line wrapping in a very narrow column. */
+		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:where(:not(:first-child))) {
+			white-space: normal;
+			min-width: min(5em, 55cqi);
+			max-width: 58cqi;
+			overflow-wrap: anywhere;
+		}
+	}
+	/* A value wider than the space beside the pinned labels still has to be readable. Long identifiers and
+	   extended amounts can break here. Short figures and the words in ordinary column headings stay whole. */
+	/* design-lint-allow selector-weight: the Table runtime sets overflow-wrap and the minimum cell width. This only narrows oversized data. */
+	:where(.data-table--wide-values .data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:where(:not(:first-child))) {
+		white-space: normal;
+		min-width: min(9em, 55cqi);
+		max-width: 58cqi;
+		overflow-wrap: anywhere;
+	}
 	/* The pinned row headings' divider draws only while the values actually scroll beneath them, at every width. */
-	/* design-lint-allow selector-weight: the runtime Table edges its pinned row headings at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
-	:where(.data-table__frame--fits) :global(.so-table__cell.so-table__cell.so-table__cell:first-child) {
+	/* design-lint-allow selector-weight: the runtime Table edges its pinned row headings at its own class and scope (two classes, and it loads after the section's styles); allow the component’s defaults to take precedence while leaving placement overrides intact */
+	:where(.data-table__frame--fits) :global(.so-table__cell.so-table__cell.so-table__cell:where(:first-child:not(.so-table__group-head))) {
 		border-inline-end: 0;
 	}
 	/* The caption stays on screen at the region's start while a wide table scrolls beneath it. */
 	:where(.data-table__body) :global(.so-table__caption) {
 		position: sticky;
 		inset-inline-start: 0;
-		max-inline-size: calc(100vw - 2 * var(--so-container-gutter));
-	}
-	:where(.data-table__body) :global(:where(.so-table__scroll--pinned) .so-table__caption) {
 		max-inline-size: 100cqi;
 	}
-	/* While columns still run past the region's end, an arrow at the table's top end edge, on the caption's line,
-	 * says so. The stylesheet ties it to the region's own sideways scroll, so it needs no script: it goes as the table
-	 * reaches its end, and a table that fits (whose region cannot scroll) has none. Where a browser can't tie a style
-	 * to scrolling, the script's class shows it instead. Hidden, it is out of the accessibility tree too. */
+	:where(.data-table__body) :global(.so-table__cell-link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		max-inline-size: 100%;
+	}
+	/* The arrow sits beside the caption, or above the headings on a table with no caption. */
 	.data-table__frame {
 		position: relative;
 		min-width: 0;
-		timeline-scope: --data-table-scroll;
+		container-type: inline-size;
 	}
-	:where(.data-table__frame) :global(.data-table__region) {
-		scroll-timeline: --data-table-scroll inline;
+	.data-table__frame:where(.data-table__frame--bare) {
+		padding-block-start: calc(1.25rem + var(--so-space-2xs));
 	}
 	.data-table__more {
 		position: absolute;
@@ -439,22 +463,20 @@
 	:where(.data-table__body) :global(:where(.data-table__frame) .so-table__caption) {
 		padding-inline-end: var(--so-space-xl);
 	}
-	@supports (animation-timeline: scroll()) {
-		.data-table__more {
-			animation: data-table-more linear both;
-			animation-timeline: --data-table-scroll;
-			animation-range: max(50%, calc(100% - 2rem)) 100%;
-		}
-	}
-	@keyframes data-table-more {
-		from {
-			visibility: visible;
-		}
-		to {
-			visibility: hidden;
-		}
-	}
 	@media print {
+		/* Keep even the last amount and a pinned row heading within the printed sheet. */
+		/* design-lint-allow selector-weight: match the runtime cells and undo screen-only sizing for print. */
+		:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell) {
+			inline-size: auto;
+			min-inline-size: 0;
+			max-inline-size: none;
+			overflow-wrap: anywhere;
+			white-space: normal;
+			padding-inline: min(0.5em, 12cqi / var(--so-table-columns, 3));
+		}
+		.data-table__frame {
+			padding-block-start: 0;
+		}
 		.data-table__more {
 			display: none;
 		}
@@ -481,29 +503,32 @@
 	/* Notes in the margin, from desktop: the heading and the source stand in a narrow start column, the table takes the
 	 * rest of the page beside them, so a run of tables keeps one pair of edges and its sources are read beside the
 	 * figures they vouch for. */
-	@media (min-width: 1024px) {
-		.data-table__inner:where(.data-table--layout-margin *) {
+	@container data-table (min-width: 56rem) {
+		.data-table__inner:where(.data-table--rail *) {
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-md);
 			align-items: start;
 		}
-		.data-table__intro:where(.data-table--layout-margin *) {
+		.data-table__intro:where(.data-table--rail *) {
 			grid-area: 1 / 1;
 			justify-items: start;
 			text-align: start;
 		}
-		.data-table__body:where(.data-table--layout-margin *) {
+		.data-table__body:where(.data-table--rail *) {
 			display: contents;
 		}
-		.data-table__frame:where(.data-table--layout-margin *) {
+		.data-table__frame:where(.data-table--rail *) {
 			grid-area: 1 / 2 / span 2;
 			min-width: 0;
 		}
-		.data-table__source:where(.data-table--layout-margin *) {
+		.data-table__source:where(.data-table--rail *) {
 			grid-area: 2 / 1;
 			margin-block-start: 0;
+		}
+		.data-table__source:where(.data-table--rail .data-table__inner:not(:has(.data-table__intro)) *) {
+			grid-row: 1;
 		}
 	}
 </style>
