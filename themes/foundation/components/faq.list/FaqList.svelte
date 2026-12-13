@@ -63,7 +63,7 @@
 								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
 								<span class="faq__mark" aria-hidden="true"></span>
 							</summary>
-							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]} data-measure-role="section-copy">
 								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
 							</div>
 						</details>

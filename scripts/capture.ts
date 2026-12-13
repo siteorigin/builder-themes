@@ -1,7 +1,7 @@
 /**
  * Design-review captures: render a component's cases, or a starter site's pages, through the pinned Builder's real
  * generator and photograph them at phone, tablet and desktop widths. Writes PNGs and a measurements.json (horizontal
- * overflow, undersized touch targets, page height) to `.tmp/captures/<theme>/<subject>/`, or the folder `--out` names.
+ * overflow, undersized touch targets, page height, line length by paragraph) to `.tmp/captures/<theme>/<subject>/`, or the folder `--out` names.
  *
  *   npm run capture -- --component hero.split                     Foundation: default + each variant option + fixtures
  *   npm run capture -- --component hero.split --theme foundation-alt   the switching fixture instead
@@ -21,7 +21,11 @@
  * measurements.json is `{ sourceTheme, siteTheme, subject, shell, variation, widths, caseNames, notServed, cases }`: `variation`
  * is the look the pages were drawn in (the kit's own choice included), `notServed` the files the pages asked for that
  * the capture could not serve, and `cases` one entry per `<case>--<width>`, with any picture that failed to load in
- * `brokenImages`. Widths under 600 px are photographed with touch emulated (a coarse pointer, no hover), as a phone is.
+ * `brokenImages` and every paragraph of three lines or more in `paragraphs`: its `role` and how it was known
+ * (`roleFrom`, DESIGN.md §3.1), its content `width` in px, the characters on each line (`lineChars`), the median of every
+ * line but the last (`medianFullLine`) and the `longestLine` (shared/text-measurement.ts). The measure is reviewed at
+ * 1280 and 390 px: add 390 with `--widths 360,390,768,1280`. Widths under 600 px are photographed with touch emulated (a
+ * coarse pointer, no hover), as a phone is.
  *
  * Fixtures can show the theme's sample pictures as `@media:<id>` (`@media:hero`, `@media:studio`, ...: the theme's
  * media/index.ts). Fixtures for a component live beside it, in
@@ -39,6 +43,7 @@ import type { StarterId } from '@catalogue/starters';
 import { THEMES } from '../themes/index';
 import { sampleFiles } from '../shared/media';
 import { packOf } from '../shared/release';
+import { TEXT_MEASUREMENT } from '../shared/text-measurement';
 import { componentProject, defaultOut, explicitOut, renderCases, starterProject } from './capture-project';
 
 const ORIGIN = 'http://capture.local';
@@ -88,7 +93,9 @@ const MEASURE = `(() => {
       ...(el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.closest('p, .so-rich') ? { prose: true } : {})
     }));
   const brokenImages = [...document.images].filter((img) => img.currentSrc && img.complete && !img.naturalWidth).map((img) => img.currentSrc.replace(location.origin, '')).slice(0, 10);
-  return { overflow, offenders, small, height: document.documentElement.scrollHeight, ...(brokenImages.length ? { brokenImages } : {}) };
+  // Every paragraph of three lines or more: its role, the characters on each line, the median full line and the longest.
+  const paragraphs = (${TEXT_MEASUREMENT}).paragraphs();
+  return { overflow, offenders, small, height: document.documentElement.scrollHeight, paragraphs, ...(brokenImages.length ? { brokenImages } : {}) };
 })()`;
 
 // Every theme's release, built once: a component of one theme may be captured on another's site.

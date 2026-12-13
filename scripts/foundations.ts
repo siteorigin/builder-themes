@@ -3,7 +3,9 @@
  * the pinned Builder gets, and photographed at phone and desktop widths. Writes `sheet.html` (open it beside the PNGs:
  * its fonts are the release's, served only while this script runs, so the file falls back to system faces) and
  * `sheet--<width>.png` to `.tmp/foundations/<theme>/`, with `focus--<tone>.png` (each ground with its primary action
- * focused at the last width) and `contrast.json` (every pair measured) beside them.
+ * focused at the last width), `contrast.json` (every pair measured) and `type.json` (the body face's average character
+ * width, measured from the theme's `text.body` style at a 1280 px viewport, and the prose and lead measures it gives) beside
+ * them. The sheet prints the same numbers.
  *
  *   npm run foundations -- --theme <id>              at 360 and 1280 px
  *   npm run foundations -- --theme <id> --widths 360,768,1280
@@ -15,7 +17,8 @@ import { createStarterState } from '@catalogue/starters';
 import { evaluatePairs } from '@shared/contrast';
 import { STYLES_DIR, generateProject } from '@generator/index';
 import { THEMES } from '../themes/index';
-import { SHEET_GROUNDS, foundationsSheet } from '../shared/foundations-sheet';
+import { SHEET_GROUNDS, foundationsSheet, textStyle, type FaceMetrics } from '../shared/foundations-sheet';
+import { FACE_SAMPLE, LEAD_TARGET_CHARS, MEDIAN_LINE_FILL, PROSE_TARGET_CHARS, TEXT_MEASUREMENT, measureEm } from '../shared/text-measurement';
 import { packOf } from '../shared/release';
 
 const ORIGIN = 'http://foundations.local';
@@ -35,8 +38,14 @@ registerPacks(THEMES.map((t) => (t.id === pack.id ? pack : packOf(t, root).pack)
 // A blank site on the theme: its generated stylesheets are the tokens, the base stylesheet and the site's own rules.
 const generated = generateProject(createStarterState('blank', theme.name, false, theme.id));
 const siteCss = ['tokens.css', 'theme.css', 'site.css'].map((f) => generated.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
-const sheet = foundationsSheet(theme);
-const html = `<!doctype html><html lang="en" class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(theme.name)}: foundations</title><style>${siteCss}\n${sheet.css}</style></head><body>${sheet.body}</body></html>`;
+const sheetHtml = (face?: FaceMetrics) => {
+  const sheet = foundationsSheet(theme, face);
+  return `<!doctype html><html lang="en" class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(theme.name)}: foundations</title><style>${siteCss}\n${sheet.css}</style></head><body>${sheet.body}</body></html>`;
+};
+// The sheet is drawn once to measure the body face in the browser, then again with what was measured.
+let html = sheetHtml();
+// The viewport the body face is read at: a fluid body size or an optical-size axis reads differently at other widths.
+const FACE_VIEWPORT = 1280;
 
 // Drawn into a folder of its own, which replaces the last sheet only once every file is written.
 const final = join(root, '.tmp', 'foundations', theme.id);
@@ -46,7 +55,6 @@ const old = `${final}.old`;
 if (!existsSync(final) && existsSync(old)) renameSync(old, final);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'sheet.html'), html);
 const contrast = evaluatePairs(theme.tokens, theme.contrastPairs ?? []).map((r) => (r.status === 'unknown' ? { id: r.pair.id, use: r.pair.use, status: r.status } : { id: r.pair.id, use: r.pair.use, status: r.status, ratio: Number(r.ratio.toFixed(2)), min: r.min, fg: r.fg, bg: r.bg }));
 writeFileSync(join(out, 'contrast.json'), JSON.stringify(contrast, null, '\t') + '\n');
 
@@ -63,6 +71,20 @@ try {
     if (font) return route.fulfill({ contentType: 'font/woff2', body: font });
     return route.abort();
   });
+  await page.setViewportSize({ width: FACE_VIEWPORT, height: 900 });
+  await page.goto(`${ORIGIN}/sheet.html`, { waitUntil: 'load' });
+  await page.evaluate('document.fonts.ready.then(() => undefined)');
+  const read = (await page.evaluate(`(${TEXT_MEASUREMENT}).faceWidth(${JSON.stringify(textStyle('text.body'))}, ${JSON.stringify(FACE_SAMPLE)})`)) as Omit<FaceMetrics, 'viewport'>;
+  const face: FaceMetrics = { ...read, viewport: FACE_VIEWPORT };
+  html = sheetHtml(face);
+  writeFileSync(join(out, 'sheet.html'), html);
+  const type = {
+    body: { emPerChar: Number(face.emPerChar.toFixed(4)), fontSize: face.fontSize, family: face.family, viewport: face.viewport, sample: FACE_SAMPLE },
+    fill: MEDIAN_LINE_FILL,
+    prose: { characters: PROSE_TARGET_CHARS, em: measureEm(PROSE_TARGET_CHARS, face.emPerChar) },
+    lead: { characters: LEAD_TARGET_CHARS, em: measureEm(LEAD_TARGET_CHARS, face.emPerChar) }
+  };
+  writeFileSync(join(out, 'type.json'), JSON.stringify(type, null, '\t') + '\n');
   const overflow: Record<string, number> = {};
   for (const w of widths) {
     await page.setViewportSize({ width: w, height: 900 });
@@ -84,6 +106,7 @@ try {
   rmSync(old, { recursive: true, force: true });
   const failing = contrast.filter((c) => c.status === 'fail');
   console.log(`Foundations sheet for ${theme.name} in .tmp/foundations/${theme.id}/ (${widths.map((w) => `sheet--${w}.png`).join(', ')}).`);
+  console.log(`Body face: ${face.emPerChar.toFixed(3)} em a character; prose ${type.prose.em}em, lead ${type.lead.em}em.`);
   if (failing.length) console.log(`Failing contrast pairs: ${failing.map((c) => c.id).join(', ')}.`);
   for (const [w, px] of Object.entries(overflow)) if (px) console.log(`Overflows horizontally by ${px}px at ${w}px.`);
 } finally {
