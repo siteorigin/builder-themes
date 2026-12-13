@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-filters",
 	"contractVersion": 1,
 	"name": "Collection filters",
-	"description": "Sorting and Shopify’s own filters, with their counts, for the Product grid section it is in.",
+	"description": "Let visitors sort the collection or narrow it by availability, price and the filters set up in Shopify. Place inside a collection’s Product grid.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -92,6 +92,21 @@
 				"paddingInline",
 				"minHeight"
 			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "across",
+			"options": {
+				"across": {
+					"label": "Across"
+				},
+				"column": {
+					"label": "One column"
+				}
+			}
 		}
 	}
 }
