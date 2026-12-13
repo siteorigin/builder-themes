@@ -23,13 +23,17 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100,
+			"group": "Introduction"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "A table with named columns",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180,
+			"group": "Introduction"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -61,20 +65,25 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520,
+			"group": "Introduction"
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
 			"default": "What the table lists",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 240,
+			"group": "Table"
 		},
 		"table": {
 			"type": "table",
@@ -159,12 +168,69 @@
 					}
 				]
 			},
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Table"
 		},
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": false,
+			"group": "Table"
+		},
+		"tableStyle": {
+			"type": "enum",
+			"label": "Dividers",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Ruled rows"
+				},
+				{
+					"value": "striped",
+					"label": "Striped rows"
+				},
+				{
+					"value": "grid",
+					"label": "Rows and columns"
+				}
+			],
+			"group": "Display"
+		},
+		"density": {
+			"type": "enum",
+			"label": "Cell spacing",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Standard"
+				},
+				{
+					"value": "compact",
+					"label": "Compact"
+				},
+				{
+					"value": "relaxed",
+					"label": "Roomy"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					},
+					"value": "compact"
+				}
+			]
+		},
+		"highlightLast": {
+			"type": "boolean",
+			"label": "Emphasise the final row",
+			"default": false,
+			"group": "Display"
 		}
 	},
 	"parts": {
@@ -184,14 +250,43 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--table-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many columns the introduction takes when it sits beside the table.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide table"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wider text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
-			"label": "Intro",
+			"label": "Introduction",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -206,7 +301,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Lead",
+			"label": "Supporting text",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -236,6 +331,24 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Table",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {
@@ -254,6 +367,43 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Full width"
+				},
+				"reading": {
+					"label": "Reading width"
+				},
+				"centered": {
+					"label": "Centred introduction"
+				},
+				"split": {
+					"label": "Text beside table"
+				}
+			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and table",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	]
 }

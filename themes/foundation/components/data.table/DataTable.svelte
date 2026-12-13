@@ -10,6 +10,7 @@
 	 * scrolls sideways inside its own focusable region, so the page itself never does. That region is named by the
 	 * caption, else the heading. Printed, every column is on the sheet.
 	 */
+	import { has } from '../runtime/util.js';
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
@@ -17,11 +18,16 @@
 		heading = 'Workshop timetable',
 		headingLevel = 'h2',
 		lead = '',
-		caption = 'Weekly workshops',
+		caption = 'Class times, in local time',
 		table,
 		rowHeaders = false,
+		density = 'default',
+		tableStyle = 'default',
+		highlightLast = false,
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,29 +35,46 @@
 		class: className = ''
 	} = $props();
 
-	const text = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
-	const headingText = $derived(text(heading).trim());
+	const hasRows = $derived(table?.columns?.length && table?.rows?.length);
 </script>
 
-<section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section
+	class={[
+		'so-table', 'so-section',
+		`so-table--tone-${variant_tone}`,
+		`so-table--layout-${variant_layout}`,
+		`so-table--style-${tableStyle}`,
+		`so-table--density-${density}`,
+		highlightLast && 'so-table--total',
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
 	<div class={['so-table__inner', so_o?.container]}>
-		{#if eyebrow || headingText || lead}
+		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['so-table__intro', so_o?.intro]}>
-				{#if eyebrow}<p data-so-text={so_text?.('eyebrow')} class="so-table__eyebrow">{eyebrow}</p>{/if}
-				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
-				{#if headingText}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h2>
-					{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-table__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-table__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+		{#if hasRows || so_editing}
+			<div class={['so-table__body', so_o?.body]}>
+				<SoTable
+					{table} {caption} {rowHeaders}
+					label={String(heading ?? '').trim()}
+					columnHeadClass={so_o?.columnHead}
+					rowHeadClass={so_o?.rowHead}
+					groupHeadClass={so_o?.groupHead}
+					cellClass={so_o?.cell}
+				/>
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -87,26 +110,57 @@
 		--so-table-pin-fill: var(--so-color-inverse);
 		--so-table-pin-text: var(--so-color-on-inverse);
 	}
+	.so-table:where(:not(:has(.so-table__intro, .so-table__body))) {
+		display: none;
+	}
 	.so-table__inner {
-		display: flex;
-		flex-direction: column;
+		--table-split: 4;
+		container: timetable / inline-size;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
+		width: 100%;
 		max-width: var(--so-container-content);
-		min-width: 0;
 		margin-inline: auto;
 	}
+	:where(.so-table--layout-reading) .so-table__inner {
+		max-width: var(--so-container-reading);
+	}
+	:where(.so-table--layout-centered) .so-table__intro {
+		align-items: center;
+		text-align: center;
+		margin-inline: auto;
+	}
+	.so-table__body {
+		min-width: 0;
+	}
+	/* Only the table scrolls. The introduction moves above it when its
+	   share or the space left to read the table would be too small. */
+	@media screen and (min-width: 1024px) {
+		:where(.so-table--layout-split) .so-table__inner:where(:has(> .so-table__intro + .so-table__body)) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--table-split) / 12) minmax(0, 1fr);
+			align-items: start;
+		}
+	}
+	@container timetable (width < 56rem) {
+		.so-table__intro,
+		.so-table__body {
+			grid-column: 1 / -1;
+		}
+	}
+
 	.so-table__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-md);
-		max-width: 760px;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
 	}
 	.so-table__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		line-height: var(--so-text-eyebrow-line-height);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
@@ -116,18 +170,59 @@
 	.so-table__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
-		line-height: var(--so-text-h2-line-height);
 		text-transform: var(--so-text-h2-transform, none);
 	}
+	.so-table__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
+	}
 	.so-table__lead {
+		max-width: 32em;
+		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--so-color-muted);
 	}
 	:where(.so-table--tone-inverse) .so-table__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
+	}
+
+	/* Keep the same spacing in the scrolling and pinned columns, including
+	   the runtime's smaller inset on phones and its larger one for group titles. */
+	:where(.so-table--density-compact) .so-table__body {
+		--so-table-cell-padding-block: var(--so-space-xs);
+		--so-table-cell-padding-inline: var(--so-space-sm);
+	}
+	:where(.so-table--density-relaxed) .so-table__body {
+		--so-table-cell-padding-block: var(--so-space-lg);
+		--so-table-cell-padding-inline: var(--so-space-lg);
+	}
+
+	.so-table__body :global(:is(th, td)) {
+		overflow-wrap: anywhere;
+	}
+	:where(.so-table--style-grid) .so-table__body :global(:where(th + th, td + td, th + td)) {
+		border-inline-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	}
+	/* Tint the entire row, leaving the pinned cell's opaque backing in place.
+	   Restart the rhythm at each group, skipping its heading. */
+	:where(.so-table--style-striped) .so-table__body :global(:where(tbody tr:nth-child(even of :has(td, th[scope="row"])) > *)) {
+		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 5%, transparent);
+	}
+	:where(.so-table--total) .so-table__body :global(:where(tbody:last-child tr:last-child > :is(td, th[scope="row"]))) {
+		font-weight: var(--so-text-button-weight);
+		border-block-start: 2px solid currentColor;
+	}
+
+	/* Keep all twelve columns on a narrow print page, including their insets. */
+	@media print {
+		.so-table__body :global(:is(th, td)) {
+			padding-inline: min(0.5em, 0.75vw);
+		}
 	}
 </style>

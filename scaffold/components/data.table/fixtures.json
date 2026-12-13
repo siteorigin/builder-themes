@@ -594,5 +594,17 @@
 				"rows": []
 			}
 		}
+	},
+	"split": {
+		"props": { "tableStyle": "grid" },
+		"variants": { "layout": "split" }
+	},
+	"reading": {
+		"props": { "highlightLast": true, "density": "compact" },
+		"variants": { "layout": "reading" }
+	},
+	"centered": {
+		"props": { "tableStyle": "striped", "density": "relaxed" },
+		"variants": { "layout": "centered" }
 	}
 }

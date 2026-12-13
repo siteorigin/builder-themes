@@ -1,0 +1,901 @@
+{
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "caption": "",
+      "lead": "",
+      "table": { "columns": [ { "id": "c0", "label": "Day" } ], "rows": [] }
+    }
+  },
+  "no-rows": {
+    "props": { "table": { "columns": [ { "id": "c0", "label": "Day" }, { "id": "c1", "label": "Studio" } ], "rows": [] } }
+  },
+  "one-row": {
+    "props": {
+      "heading": "The frame",
+      "caption": "Wood and finish",
+      "table": {
+        "columns": [ { "id": "c0", "label": "Material" }, { "id": "c1", "label": "Finish" } ],
+        "rows": [ { "id": "r0", "cells": { "c0": [ { "text": "White oak" } ], "c1": [ { "text": "Oiled" } ] } } ]
+      }
+    },
+    "variants": { "layout": "reading" }
+  },
+  "one-column": {
+    "props": {
+      "heading": "What to bring",
+      "caption": "Materials",
+      "table": {
+        "columns": [ { "id": "c0", "label": "From home" } ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "A pencil" } ] } },
+          { "id": "r1", "cells": { "c0": [ { "text": "A tape measure" } ] } },
+          { "id": "r2", "cells": { "c0": [ { "text": "Two sheets of paper" } ] } }
+        ]
+      },
+      "rowHeaders": true
+    },
+    "variants": { "layout": "reading" }
+  },
+  "max-rows": {
+    "props": {
+      "heading": "Drawer index",
+      "caption": "Sample archive",
+      "table": {
+        "columns": [ { "id": "c0", "label": "Drawer" }, { "id": "c1", "label": "Contents" } ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "1" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r1", "cells": { "c0": [ { "text": "2" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r2", "cells": { "c0": [ { "text": "3" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r3", "cells": { "c0": [ { "text": "4" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r4", "cells": { "c0": [ { "text": "5" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r5", "cells": { "c0": [ { "text": "6" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r6", "cells": { "c0": [ { "text": "7" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r7", "cells": { "c0": [ { "text": "8" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r8", "cells": { "c0": [ { "text": "9" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r9", "cells": { "c0": [ { "text": "10" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r10", "cells": { "c0": [ { "text": "11" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r11", "cells": { "c0": [ { "text": "12" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r12", "cells": { "c0": [ { "text": "13" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r13", "cells": { "c0": [ { "text": "14" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r14", "cells": { "c0": [ { "text": "15" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r15", "cells": { "c0": [ { "text": "16" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r16", "cells": { "c0": [ { "text": "17" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r17", "cells": { "c0": [ { "text": "18" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r18", "cells": { "c0": [ { "text": "19" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r19", "cells": { "c0": [ { "text": "20" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r20", "cells": { "c0": [ { "text": "21" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r21", "cells": { "c0": [ { "text": "22" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r22", "cells": { "c0": [ { "text": "23" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r23", "cells": { "c0": [ { "text": "24" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r24", "cells": { "c0": [ { "text": "25" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r25", "cells": { "c0": [ { "text": "26" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r26", "cells": { "c0": [ { "text": "27" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r27", "cells": { "c0": [ { "text": "28" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r28", "cells": { "c0": [ { "text": "29" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r29", "cells": { "c0": [ { "text": "30" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r30", "cells": { "c0": [ { "text": "31" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r31", "cells": { "c0": [ { "text": "32" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r32", "cells": { "c0": [ { "text": "33" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r33", "cells": { "c0": [ { "text": "34" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r34", "cells": { "c0": [ { "text": "35" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r35", "cells": { "c0": [ { "text": "36" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r36", "cells": { "c0": [ { "text": "37" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r37", "cells": { "c0": [ { "text": "38" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r38", "cells": { "c0": [ { "text": "39" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r39", "cells": { "c0": [ { "text": "40" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r40", "cells": { "c0": [ { "text": "41" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r41", "cells": { "c0": [ { "text": "42" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r42", "cells": { "c0": [ { "text": "43" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r43", "cells": { "c0": [ { "text": "44" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r44", "cells": { "c0": [ { "text": "45" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r45", "cells": { "c0": [ { "text": "46" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r46", "cells": { "c0": [ { "text": "47" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r47", "cells": { "c0": [ { "text": "48" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r48", "cells": { "c0": [ { "text": "49" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r49", "cells": { "c0": [ { "text": "50" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r50", "cells": { "c0": [ { "text": "51" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r51", "cells": { "c0": [ { "text": "52" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r52", "cells": { "c0": [ { "text": "53" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r53", "cells": { "c0": [ { "text": "54" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r54", "cells": { "c0": [ { "text": "55" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r55", "cells": { "c0": [ { "text": "56" } ], "c1": [ { "text": "Handle 4" } ] } },
+          { "id": "r56", "cells": { "c0": [ { "text": "57" } ], "c1": [ { "text": "Handle 1" } ] } },
+          { "id": "r57", "cells": { "c0": [ { "text": "58" } ], "c1": [ { "text": "Handle 2" } ] } },
+          { "id": "r58", "cells": { "c0": [ { "text": "59" } ], "c1": [ { "text": "Handle 3" } ] } },
+          { "id": "r59", "cells": { "c0": [ { "text": "60" } ], "c1": [ { "text": "Handle 4" } ] } }
+        ]
+      },
+      "density": "compact",
+      "rowHeaders": true,
+      "tableStyle": "striped"
+    }
+  },
+  "max-columns": {
+    "props": {
+      "heading": "Tool room",
+      "caption": "Open stations by hour",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Station" },
+          { "id": "c1", "label": "8:00", "align": "center" },
+          { "id": "c2", "label": "9:00", "align": "center" },
+          { "id": "c3", "label": "10:00", "align": "center" },
+          { "id": "c4", "label": "11:00", "align": "center" },
+          { "id": "c5", "label": "12:00", "align": "center" },
+          { "id": "c6", "label": "13:00", "align": "center" },
+          { "id": "c7", "label": "14:00", "align": "center" },
+          { "id": "c8", "label": "15:00", "align": "center" },
+          { "id": "c9", "label": "16:00", "align": "center" },
+          { "id": "c10", "label": "17:00", "align": "center" },
+          { "id": "c11", "label": "18:00", "align": "center" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Sink" } ],
+              "c1": [ { "text": "Open" } ],
+              "c2": [ { "text": "–" } ],
+              "c3": [ { "text": "–" } ],
+              "c4": [ { "text": "Open" } ],
+              "c5": [ { "text": "–" } ],
+              "c6": [ { "text": "–" } ],
+              "c7": [ { "text": "Open" } ],
+              "c8": [ { "text": "–" } ],
+              "c9": [ { "text": "–" } ],
+              "c10": [ { "text": "Open" } ],
+              "c11": [ { "text": "–" } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Drying rack" } ],
+              "c1": [ { "text": "–" } ],
+              "c2": [ { "text": "–" } ],
+              "c3": [ { "text": "Open" } ],
+              "c4": [ { "text": "–" } ],
+              "c5": [ { "text": "–" } ],
+              "c6": [ { "text": "Open" } ],
+              "c7": [ { "text": "–" } ],
+              "c8": [ { "text": "–" } ],
+              "c9": [ { "text": "Open" } ],
+              "c10": [ { "text": "–" } ],
+              "c11": [ { "text": "–" } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Cutting table" } ],
+              "c1": [ { "text": "–" } ],
+              "c2": [ { "text": "Open" } ],
+              "c3": [ { "text": "–" } ],
+              "c4": [ { "text": "–" } ],
+              "c5": [ { "text": "Open" } ],
+              "c6": [ { "text": "–" } ],
+              "c7": [ { "text": "–" } ],
+              "c8": [ { "text": "Open" } ],
+              "c9": [ { "text": "–" } ],
+              "c10": [ { "text": "–" } ],
+              "c11": [ { "text": "Open" } ]
+            }
+          },
+          {
+            "id": "r3",
+            "cells": {
+              "c0": [ { "text": "Bench" } ],
+              "c1": [ { "text": "Open" } ],
+              "c2": [ { "text": "–" } ],
+              "c3": [ { "text": "–" } ],
+              "c4": [ { "text": "Open" } ],
+              "c5": [ { "text": "–" } ],
+              "c6": [ { "text": "–" } ],
+              "c7": [ { "text": "Open" } ],
+              "c8": [ { "text": "–" } ],
+              "c9": [ { "text": "–" } ],
+              "c10": [ { "text": "Open" } ],
+              "c11": [ { "text": "–" } ]
+            }
+          },
+          {
+            "id": "r4",
+            "cells": {
+              "c0": [ { "text": "Press" } ],
+              "c1": [ { "text": "–" } ],
+              "c2": [ { "text": "–" } ],
+              "c3": [ { "text": "Open" } ],
+              "c4": [ { "text": "–" } ],
+              "c5": [ { "text": "–" } ],
+              "c6": [ { "text": "Open" } ],
+              "c7": [ { "text": "–" } ],
+              "c8": [ { "text": "–" } ],
+              "c9": [ { "text": "Open" } ],
+              "c10": [ { "text": "–" } ],
+              "c11": [ { "text": "–" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true,
+      "tableStyle": "grid"
+    }
+  },
+  "table-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "caption": "",
+      "lead": "",
+      "table": {
+        "columns": [
+          { "id": "col_day", "label": "Day" },
+          { "id": "col_workshop", "label": "Workshop" },
+          { "id": "col_time", "label": "Start time" }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": { "col_day": [ { "text": "Monday" } ], "col_workshop": [ { "text": "Planning a room" } ], "col_time": [ { "text": "10:00" } ] }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_day": [ { "text": "Wednesday" } ],
+              "col_workshop": [ { "text": "Choosing materials" } ],
+              "col_time": [ { "text": "18:30" } ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_day": [ { "text": "Saturday" } ],
+              "col_workshop": [ { "text": "Lighting a room" } ],
+              "col_time": [ { "text": "09:30" } ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "no-caption": {
+    "props": { "caption": "", "rowHeaders": true },
+    "variants": { "layout": "reading" }
+  },
+  "grouped": {
+    "props": {
+      "heading": "In the workshop",
+      "caption": "Start times and booking details",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Day" },
+          { "id": "c1", "label": "Subject" },
+          { "id": "c2", "label": "Starts", "align": "center" },
+          { "id": "c3", "label": "Booking", "align": "end" }
+        ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "Around the table" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Monday" } ],
+              "c1": [ { "text": "Plan to scale", "strong": true } ],
+              "c2": [ { "text": "10:30" } ],
+              "c3": [ { "text": "See dates", "link": { "type": "url", "target": "https://example.com/plan" } } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Wednesday" } ],
+              "c1": [ { "text": "Making room for more chairs" } ],
+              "c2": [ { "text": "16:30" } ],
+              "c3": [ { "text": "Ask us", "link": { "type": "email", "target": "studio@example.com" } } ]
+            }
+          },
+          { "id": "r3", "cells": { "c0": [ { "text": "Working with light" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r4",
+            "cells": {
+              "c0": [ { "text": "Thursday" } ],
+              "c1": [ { "text": "Bring a sketch", "em": true } ],
+              "c2": [ { "text": "14:00" } ],
+              "c3": [ { "text": "Drop in" } ]
+            }
+          },
+          {
+            "id": "r5",
+            "cells": {
+              "c0": [ { "text": "Saturday" } ],
+              "c1": [ { "text": "Reading a shadow" } ],
+              "c2": [ { "text": "19:30" } ],
+              "c3": [ { "text": "No places left" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true,
+      "tableStyle": "striped",
+      "density": "relaxed"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "grouped-rule": {
+    "props": {
+      "heading": "In the workshop",
+      "caption": "Start times and booking details",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Day" },
+          { "id": "c1", "label": "Subject" },
+          { "id": "c2", "label": "Starts", "align": "center" },
+          { "id": "c3", "label": "Booking", "align": "end" }
+        ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "Around the table" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Monday" } ],
+              "c1": [ { "text": "Plan to scale", "strong": true } ],
+              "c2": [ { "text": "10:30" } ],
+              "c3": [ { "text": "See dates", "link": { "type": "url", "target": "https://example.com/plan" } } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Wednesday" } ],
+              "c1": [ { "text": "Making room for more chairs" } ],
+              "c2": [ { "text": "16:30" } ],
+              "c3": [ { "text": "Ask us", "link": { "type": "email", "target": "studio@example.com" } } ]
+            }
+          },
+          { "id": "r3", "cells": { "c0": [ { "text": "Working with light" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r4",
+            "cells": {
+              "c0": [ { "text": "Thursday" } ],
+              "c1": [ { "text": "Bring a sketch", "em": true } ],
+              "c2": [ { "text": "14:00" } ],
+              "c3": [ { "text": "Drop in" } ]
+            }
+          },
+          {
+            "id": "r5",
+            "cells": {
+              "c0": [ { "text": "Saturday" } ],
+              "c1": [ { "text": "Reading a shadow" } ],
+              "c2": [ { "text": "19:30" } ],
+              "c3": [ { "text": "No places left" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": false,
+      "tableStyle": "grid"
+    },
+    "variants": { "layout": "centered" },
+    "overrides": { "groupHead": { "base": { "textStyle": { "token": "text.h3" } } } }
+  },
+  "grouped-pinned": {
+    "props": {
+      "heading": "In the workshop",
+      "caption": "Start times and booking details",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Day" },
+          { "id": "c1", "label": "Subject" },
+          { "id": "c2", "label": "Starts", "align": "center" },
+          { "id": "c3", "label": "Booking", "align": "end" }
+        ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "Around the table" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Monday" } ],
+              "c1": [ { "text": "Plan to scale", "strong": true } ],
+              "c2": [ { "text": "10:30" } ],
+              "c3": [ { "text": "See dates", "link": { "type": "url", "target": "https://example.com/plan" } } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Wednesday" } ],
+              "c1": [ { "text": "Making room for more chairs" } ],
+              "c2": [ { "text": "16:30" } ],
+              "c3": [ { "text": "Ask us", "link": { "type": "email", "target": "studio@example.com" } } ]
+            }
+          },
+          { "id": "r3", "cells": { "c0": [ { "text": "Working with light" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r4",
+            "cells": {
+              "c0": [ { "text": "Thursday" } ],
+              "c1": [ { "text": "Bring a sketch", "em": true } ],
+              "c2": [ { "text": "14:00" } ],
+              "c3": [ { "text": "Drop in" } ]
+            }
+          },
+          {
+            "id": "r5",
+            "cells": {
+              "c0": [ { "text": "Saturday" } ],
+              "c1": [ { "text": "Reading a shadow" } ],
+              "c2": [ { "text": "19:30" } ],
+              "c3": [ { "text": "No places left" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true
+    },
+    "variants": { "layout": "split" }
+  },
+  "striped": {
+    "props": {
+      "eyebrow": "Furniture",
+      "heading": "Will it fit?",
+      "caption": "Sizes at a glance",
+      "lead": "Measure the clear space between the legs of your table and from the floor to the rail. Allow for the skirting board.",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Chair" },
+          { "id": "c1", "label": "Seat width", "align": "end" },
+          { "id": "c2", "label": "Height", "align": "end" },
+          { "id": "c3", "label": "Depth", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Ladder back" } ],
+              "c1": [ { "text": "48 cm" } ],
+              "c2": [ { "text": "96 cm" } ],
+              "c3": [ { "text": "44 cm" } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Oak bench" } ],
+              "c1": [ { "text": "112 cm" } ],
+              "c2": [ { "text": "45 cm" } ],
+              "c3": [ { "text": "50 cm" } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Side chair" } ],
+              "c1": [ { "text": "46 cm" } ],
+              "c2": [ { "text": "88 cm" } ],
+              "c3": [ { "text": "48 cm" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": false,
+      "tableStyle": "striped"
+    },
+    "variants": { "layout": "centered", "tone": "muted" }
+  },
+  "specifications": {
+    "props": {
+      "eyebrow": "Furniture",
+      "heading": "Will it fit?",
+      "caption": "Sizes at a glance",
+      "lead": "Measure the clear space between the legs of your table and from the floor to the rail. Allow for the skirting board.",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Chair" },
+          { "id": "c1", "label": "Seat width", "align": "end" },
+          { "id": "c2", "label": "Height", "align": "end" },
+          { "id": "c3", "label": "Depth", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Ladder back" } ],
+              "c1": [ { "text": "48 cm" } ],
+              "c2": [ { "text": "96 cm" } ],
+              "c3": [ { "text": "44 cm" } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Oak bench" } ],
+              "c1": [ { "text": "112 cm" } ],
+              "c2": [ { "text": "45 cm" } ],
+              "c3": [ { "text": "50 cm" } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Side chair" } ],
+              "c1": [ { "text": "46 cm" } ],
+              "c2": [ { "text": "88 cm" } ],
+              "c3": [ { "text": "48 cm" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true
+    },
+    "variants": { "layout": "split" }
+  },
+  "intro-least": {
+    "props": {
+      "eyebrow": "Furniture",
+      "heading": "Will it fit?",
+      "caption": "Sizes at a glance",
+      "lead": "Measure the clear space between the legs of your table and from the floor to the rail. Allow for the skirting board.",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Chair" },
+          { "id": "c1", "label": "Seat width", "align": "end" },
+          { "id": "c2", "label": "Height", "align": "end" },
+          { "id": "c3", "label": "Depth", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Ladder back" } ],
+              "c1": [ { "text": "48 cm" } ],
+              "c2": [ { "text": "96 cm" } ],
+              "c3": [ { "text": "44 cm" } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Oak bench" } ],
+              "c1": [ { "text": "112 cm" } ],
+              "c2": [ { "text": "45 cm" } ],
+              "c3": [ { "text": "50 cm" } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Side chair" } ],
+              "c1": [ { "text": "46 cm" } ],
+              "c2": [ { "text": "88 cm" } ],
+              "c3": [ { "text": "48 cm" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "container": { "base": { "var:introShare": 3 } } }
+  },
+  "intro-most": {
+    "props": {
+      "eyebrow": "Furniture",
+      "heading": "Will it fit?",
+      "caption": "Sizes at a glance",
+      "lead": "Measure the clear space between the legs of your table and from the floor to the rail. Allow for the skirting board.",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Chair" },
+          { "id": "c1", "label": "Seat width", "align": "end" },
+          { "id": "c2", "label": "Height", "align": "end" },
+          { "id": "c3", "label": "Depth", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Ladder back" } ],
+              "c1": [ { "text": "48 cm" } ],
+              "c2": [ { "text": "96 cm" } ],
+              "c3": [ { "text": "44 cm" } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Oak bench" } ],
+              "c1": [ { "text": "112 cm" } ],
+              "c2": [ { "text": "45 cm" } ],
+              "c3": [ { "text": "50 cm" } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Side chair" } ],
+              "c1": [ { "text": "46 cm" } ],
+              "c2": [ { "text": "88 cm" } ],
+              "c3": [ { "text": "48 cm" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true,
+      "tableStyle": "grid"
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "container": { "base": { "var:introShare": 6 } } }
+  },
+  "total": {
+    "props": {
+      "eyebrow": "Example order",
+      "heading": "Tiles for a splashback",
+      "caption": "Materials only",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Item" },
+          { "id": "c1", "label": "Number", "align": "center" },
+          { "id": "c2", "label": "Unit price", "align": "end" },
+          { "id": "c3", "label": "Subtotal", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Porcelain tile" } ],
+              "c1": [ { "text": "8" } ],
+              "c2": [ { "text": "£26" } ],
+              "c3": [ { "text": "£208" } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": { "c0": [ { "text": "Bullnose tile" } ], "c1": [ { "text": "6" } ], "c2": [ { "text": "£18" } ], "c3": [ { "text": "£108" } ] }
+          },
+          {
+            "id": "r2",
+            "cells": { "c0": [ { "text": "Sample board" } ], "c1": [ { "text": "1" } ], "c2": [ { "text": "£20" } ], "c3": [ { "text": "£20" } ] }
+          },
+          { "id": "r3", "cells": { "c0": [ { "text": "Total" } ], "c1": [], "c2": [], "c3": [ { "text": "£336" } ] } }
+        ]
+      },
+      "highlightLast": true,
+      "rowHeaders": true
+    }
+  },
+  "total-grid": {
+    "props": {
+      "eyebrow": "Example order",
+      "heading": "Tiles for a splashback",
+      "caption": "Materials only",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Item" },
+          { "id": "c1", "label": "Number", "align": "center" },
+          { "id": "c2", "label": "Unit price", "align": "end" },
+          { "id": "c3", "label": "Subtotal", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Porcelain tile" } ],
+              "c1": [ { "text": "8" } ],
+              "c2": [ { "text": "£26" } ],
+              "c3": [ { "text": "£208" } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": { "c0": [ { "text": "Bullnose tile" } ], "c1": [ { "text": "6" } ], "c2": [ { "text": "£18" } ], "c3": [ { "text": "£108" } ] }
+          },
+          {
+            "id": "r2",
+            "cells": { "c0": [ { "text": "Sample board" } ], "c1": [ { "text": "1" } ], "c2": [ { "text": "£20" } ], "c3": [ { "text": "£20" } ] }
+          },
+          { "id": "r3", "cells": { "c0": [ { "text": "Total" } ], "c1": [], "c2": [], "c3": [ { "text": "£336" } ] } }
+        ]
+      },
+      "highlightLast": true,
+      "rowHeaders": true,
+      "tableStyle": "grid",
+      "density": "compact"
+    },
+    "variants": { "layout": "reading", "tone": "muted" }
+  },
+  "total-striped": {
+    "props": {
+      "eyebrow": "Example order",
+      "heading": "Tiles for a splashback",
+      "caption": "Materials only",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Item" },
+          { "id": "c1", "label": "Number", "align": "center" },
+          { "id": "c2", "label": "Unit price", "align": "end" },
+          { "id": "c3", "label": "Subtotal", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Porcelain tile" } ],
+              "c1": [ { "text": "8" } ],
+              "c2": [ { "text": "£26" } ],
+              "c3": [ { "text": "£208" } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": { "c0": [ { "text": "Bullnose tile" } ], "c1": [ { "text": "6" } ], "c2": [ { "text": "£18" } ], "c3": [ { "text": "£108" } ] }
+          },
+          {
+            "id": "r2",
+            "cells": { "c0": [ { "text": "Sample board" } ], "c1": [ { "text": "1" } ], "c2": [ { "text": "£20" } ], "c3": [ { "text": "£20" } ] }
+          },
+          { "id": "r3", "cells": { "c0": [ { "text": "Total" } ], "c1": [], "c2": [], "c3": [ { "text": "£336" } ] } }
+        ]
+      },
+      "highlightLast": true,
+      "rowHeaders": true,
+      "tableStyle": "striped"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Furniture",
+      "heading": "The measurements to take before you try to fit a larger dining table and an extra pair of chairs into your kitchen",
+      "caption": "Sizes for each model, measured at the broadest part of the seat and from the floor to the top rail of the backrest.",
+      "lead": "Measure the clear space between the legs of your table and from the floor to the rail. Allow for the skirting board.",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Material and finish" },
+          { "id": "c1", "label": "Where to use it in a kitchen, bathroom, entrance or dining room" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [ { "text": "Slatted oak with a water-based finish" } ],
+              "c1": [ { "text": "Against a dry wall, out of the direct sun and away from the kitchen sink." } ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Limestone from the North Quarry" } ],
+              "c1": [ { "text": "At the entrance to the house, under a canopy if the steps get wet when it rains." } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true
+    },
+    "variants": { "layout": "split" }
+  },
+  "unbroken": {
+    "props": {
+      "heading": "Benchxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "caption": "Order11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Code0000000000000000000000000000000000000000000000000000000000000000000000000000" },
+          { "id": "c1", "label": "Quantity" }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [
+                {
+                  "text": "BUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+                }
+              ],
+              "c1": [ { "text": "34" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true
+    }
+  },
+  "narrow": {
+    "props": {
+      "heading": "In the workshop",
+      "caption": "Start times and booking details",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Day" },
+          { "id": "c1", "label": "Subject" },
+          { "id": "c2", "label": "Starts", "align": "center" },
+          { "id": "c3", "label": "Booking", "align": "end" }
+        ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "Around the table" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Monday" } ],
+              "c1": [ { "text": "Plan to scale", "strong": true } ],
+              "c2": [ { "text": "10:30" } ],
+              "c3": [ { "text": "See dates", "link": { "type": "url", "target": "https://example.com/plan" } } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Wednesday" } ],
+              "c1": [ { "text": "Making room for more chairs" } ],
+              "c2": [ { "text": "16:30" } ],
+              "c3": [ { "text": "Ask us", "link": { "type": "email", "target": "studio@example.com" } } ]
+            }
+          },
+          { "id": "r3", "cells": { "c0": [ { "text": "Working with light" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r4",
+            "cells": {
+              "c0": [ { "text": "Thursday" } ],
+              "c1": [ { "text": "Bring a sketch", "em": true } ],
+              "c2": [ { "text": "14:00" } ],
+              "c3": [ { "text": "Drop in" } ]
+            }
+          },
+          {
+            "id": "r5",
+            "cells": {
+              "c0": [ { "text": "Saturday" } ],
+              "c1": [ { "text": "Reading a shadow" } ],
+              "c2": [ { "text": "19:30" } ],
+              "c3": [ { "text": "No places left" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "container": { "base": { "maxWidth": "20rem" } } }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "زيارة",
+      "heading": "ساعات العمل",
+      "caption": "أوقات زيارة الاستوديو",
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "اليوم" },
+          { "id": "c1", "label": "صباحًا", "align": "center" },
+          { "id": "c2", "label": "مساءً", "align": "end" }
+        ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "الاثنين" } ], "c1": [ { "text": "09:00" } ], "c2": [ { "text": "18:00" } ] } },
+          { "id": "r1", "cells": { "c0": [ { "text": "الثلاثاء" } ], "c1": [ { "text": "10:00" } ], "c2": [ { "text": "19:00" } ] } },
+          { "id": "r2", "cells": { "c0": [ { "text": "الأربعاء" } ], "c1": [ { "text": "09:00" } ], "c2": [ { "text": "16:00" } ] } }
+        ]
+      },
+      "rowHeaders": true,
+      "tableStyle": "striped"
+    },
+    "variants": { "layout": "split", "tone": "inverse" }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "heading": "土曜日の教室",
+      "caption": "開始時間と持ち物",
+      "table": {
+        "columns": [ { "id": "c0", "label": "時間" }, { "id": "c1", "label": "講座" }, { "id": "c2", "label": "必要なもの" } ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "10:00" } ], "c1": [ { "text": "部屋の広さを測る" } ], "c2": [ { "text": "巻尺と鉛筆" } ] } },
+          { "id": "r1", "cells": { "c0": [ { "text": "14:30" } ], "c1": [ { "text": "光と影の使い方" } ], "c2": [ { "text": "部屋の写真" } ] } }
+        ]
+      },
+      "rowHeaders": true
+    },
+    "variants": { "layout": "reading" }
+  }
+}

@@ -96,8 +96,8 @@
 	},
 	"data.table": {
 		"check": "static",
-		"shipped": "6a12c5abdfb6bea9b466735b981ab73cf9bdfdd087361581a2d80fd806596447",
-		"unmarked": "af5ddd523ac7c671e89684d471e3afae61de225943363aa5cec1acefd614e23c"
+		"shipped": "88ae1f563bccb878909e5341617988361787b651213df9efdfb6e4ea97cca7f3",
+		"unmarked": "e4c8318a811400624c93ebf3b2f3c91cb0e73c8f336cfa32ff45b0fe200665ee"
 	},
 	"faq.list": {
 		"check": "static",
