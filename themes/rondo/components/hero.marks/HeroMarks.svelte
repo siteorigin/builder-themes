@@ -223,6 +223,8 @@
 	}
 	:where(.marks:not(.marks--layout-standing)) .marks__strip {
 		--so-surface-ink: var(--so-color-on-brand);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
 	}
 	.marks__strip {
 		display: flex;

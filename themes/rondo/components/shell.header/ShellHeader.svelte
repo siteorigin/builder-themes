@@ -1161,6 +1161,8 @@
 		color: var(--so-color-text);
 		box-shadow: var(--so-shadow-md);
 		--so-surface-ink: var(--so-color-focus);
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		--header-marker: var(--so-color-brand);
 	}
 	:where(.so-header--surface-surface) .so-header__sub {
@@ -1172,6 +1174,8 @@
 	/* On the dark header a black shadow vanishes: the panel steps one tone lighter, with a ring and a top highlight. */
 	:where(.so-header--surface-inverse) .so-header__sub {
 		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		--header-marker: var(--so-color-accent);
 		border-color: transparent;
 		background: color-mix(in srgb, var(--so-color-inverse) 94%, var(--so-color-on-inverse));
@@ -1455,6 +1459,8 @@
 			position: static;
 			--header-marker: inherit;
 			--so-surface-ink: inherit;
+			--so-surface-ink-secondary: inherit;
+			--so-surface-ink-secondary-edge: inherit;
 			flex-basis: 100%;
 			min-width: 0;
 			max-width: none;
@@ -1590,6 +1596,8 @@
 		position: static;
 		--header-marker: inherit;
 		--so-surface-ink: inherit;
+		--so-surface-ink-secondary: inherit;
+		--so-surface-ink-secondary-edge: inherit;
 		flex-basis: 100%;
 		min-width: 0;
 		max-width: none;
