@@ -54,7 +54,9 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           lead: `For adults, one to one, in Redland or online. Sessions are ${SESSION_LENGTH}, ${FEE_ONLINE} online or ${FEE_IN_PERSON} in person.`,
           primaryLabel: 'Request a free first call',
           primaryLink: pageLink('contact'),
-          note: ''
+          note: '',
+          // The person a visitor would meet, beside her name.
+          image: sampleImage('therapist-practitioner', `${PRACTITIONER}, counsellor, in the consulting room`)
         }),
         // 2. The practitioner and the way of working, in her own words, beside the room.
         b.place(

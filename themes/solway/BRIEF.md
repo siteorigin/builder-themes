@@ -71,7 +71,8 @@ The structural moves, by family (each a way of arranging familiar structures, no
 Adopted:
 
 - Above the fold: who the service is for, where and one named action. → the title, the explanation and the button under
-  each opening's sentence, and the single header action. Portraits and rooms follow further down.
+  each opening's sentence, and the single header action. The therapist's opening also holds the portrait, and the dental
+  practice's the address, access and length of a first visit.
 - One primary action repeated, a tap-to-call secondary on mobile, a sticky header action rather than competing
   buttons. → the header has one action; `contact.details` carries the call link.
 - First-visit predictability as its own section (steps, what to bring, duration, parking). → `content.visit`, in

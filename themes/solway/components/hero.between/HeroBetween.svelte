@@ -3,9 +3,10 @@
 	 * The space between two people: two faces in profile look at each other from the page's two edges, one about to speak
 	 * and one listening, and the sentence stands in the quiet between them. Both are drawn in the theme's main colour, so
 	 * the opening needs no picture. On a phone they face each other above, and their shoulders run into a ground of it that
-	 * holds the words.
+	 * holds the words. With a portrait, the person a visitor would meet stands beside who they are.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
@@ -16,19 +17,23 @@
 		primaryLabel = '',
 		primaryLink = null,
 		note = '',
+		image = null,
 		variant_tone = 'opening',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_eager = false,
+		so_px = undefined,
 		class: className = ''
 	} = $props();
 
+	const pictured = $derived(has(image));
 	const acts = $derived(has(primaryLabel) && has(primaryLink));
 </script>
 
-<section class={['between', 'so-section', `between--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['between', 'so-section', `between--tone-${variant_tone}`, pictured && 'between--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="between__faces" aria-hidden="true">
 		<!-- Each is cropped at the crown and carried on past the page's edge, so a wider page never shows where it ends. -->
 		<svg class={['between__face', so_o?.faces]} viewBox="0 18 197 493" fill="currentColor">
@@ -42,6 +47,9 @@
 	</div>
 	<div class={['between__words', so_o?.words]}>
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['between__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+		{#if pictured}
+			<figure class={['between__portrait', so_o?.portrait]}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 15rem, 8rem" frame={so_px?.media} class={['between__media', so_o?.media]} /></figure>
+		{/if}
 		{#if has(title)}<p data-so-text={so_text?.('title')} class={['between__title', so_o?.title]}>{title}</p>{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['between__lead', so_o?.lead]}>{lead}</p>{/if}
 		{#if acts || has(note)}
@@ -97,6 +105,21 @@
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-wrap: balance;
+	}
+	.between__portrait {
+		grid-area: portrait;
+		overflow: hidden;
+		width: 100%;
+		max-width: 15rem;
+		aspect-ratio: 4 / 5;
+		margin: 0;
+		border-radius: var(--so-radius-lg);
+	}
+	:where(.between__portrait) :global(.between__media) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 	.between__title {
 		margin-block-start: var(--so-space-xs);
@@ -156,6 +179,49 @@
 			font-size: clamp(var(--so-text-h1-size), 6.1cqi, calc(var(--so-text-display-size) * 1.47));
 		}
 		.between__title {
+			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	/* The portrait at the start, who it is and the way to ask beside it. */
+	.between__words:where(.between--pictured *) {
+		grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+		grid-template-areas: 'heading heading' 'portrait title' 'portrait lead' 'actions actions';
+		gap: 0 var(--so-space-md);
+	}
+	.between__heading:where(.between--pictured *) {
+		grid-area: heading;
+		margin-block-end: var(--so-space-lg);
+	}
+	.between__title:where(.between--pictured *) {
+		grid-area: title;
+		align-self: end;
+		justify-self: start;
+		margin-block-start: 0;
+		text-align: start;
+	}
+	.between__lead:where(.between--pictured *) {
+		grid-area: lead;
+		justify-self: start;
+		margin-block-start: var(--so-space-2xs);
+		text-align: start;
+		text-wrap: pretty;
+	}
+	.between__actions:where(.between--pictured *) {
+		grid-area: actions;
+		margin-block-start: var(--so-space-lg);
+	}
+	@container (min-width: 1024px) {
+		.between__words:where(.between--pictured *) {
+			grid-template-columns: minmax(0, min(15rem, 42%)) minmax(0, 1fr);
+			grid-template-areas: 'heading heading' 'portrait title' 'portrait lead' 'portrait actions';
+			column-gap: var(--so-space-lg);
+		}
+		.between__actions:where(.between--pictured *) {
+			align-content: start;
+			justify-self: start;
+			justify-items: start;
+			text-align: start;
 			margin-block-start: var(--so-space-md);
 		}
 	}

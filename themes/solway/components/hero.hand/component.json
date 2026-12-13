@@ -102,6 +102,31 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Practical facts",
+			"itemLabel": "Fact",
+			"group": "Practical details",
+			"description": "A few words each on where, how long and how to get in, along the foot of the opening. Leave the list empty and the line goes.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "map-pin"
+				},
+				"label": {
+					"type": "string",
+					"label": "Text",
+					"default": "A practical fact",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [],
+			"max": 4,
+			"min": 0,
+			"titleField": "label"
 		}
 	},
 	"copyFields": [
@@ -168,6 +193,38 @@
 							"when": {
 								"$prop": "lead"
 							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "facts",
+					"tag": "ul",
+					"when": {
+						"$prop": "facts"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-facts",
+							"list": "facts",
+							"children": [
+								{
+									"kind": "element",
+									"id": "fact",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-fact-label",
+											"tag": "span",
+											"text": {
+												"$item": "label"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				},
@@ -293,6 +350,24 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Practical facts",
+			"styleControls": [
+				"gap",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			],
+			"list": "facts"
 		},
 		"actions": {
 			"nodeId": "actions",

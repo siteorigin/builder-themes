@@ -85,6 +85,16 @@
 			"type": "string",
 			"label": "Note under the button",
 			"default": ""
+		},
+		"image": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "The person a visitor would meet, upright. Left empty, the words stand alone between the faces."
 		}
 	},
 	"copyFields": [
@@ -236,6 +246,23 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"maxWidth"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Portrait",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
 			]
 		},
 		"title": {

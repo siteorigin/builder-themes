@@ -430,11 +430,16 @@ export const DENTAL_KIT: SiteKit = siteKit(
           before: 'Raise a hand,',
           after: 'and we stop.',
           title: 'Dentists in Linden Green',
-          lead: 'For adults and children. New patients start with a check-up, at a time we agree with you.',
+          lead: 'For adults and children. New patients start with a check-up.',
           primaryLabel: REQUEST,
           primaryLink: pageLink('location'),
           secondaryLabel: 'What a first visit involves',
-          secondaryLink: pageLink('new-patients')
+          secondaryLink: pageLink('new-patients'),
+          facts: rows('fact', [
+            { icon: 'map-pin', label: '2 Parkside Terrace' },
+            { icon: 'accessibility', label: 'Step-free entrance' },
+            { icon: 'clock', label: 'About 40 minutes for a first visit' }
+          ])
         }),
         // 2. The people who will see you, straight after the opening.
         b.place('team.grid', {

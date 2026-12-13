@@ -3,9 +3,11 @@
 	 * An opening that stops: a very large raised hand stands in the middle of the sentence that says what raising it does.
 	 * The first half of the sentence is at its one side and the second at the other, with who this is under the first and
 	 * the way to ask under the second. The hand is drawn in the theme's colours, so it needs no picture. On a phone the
-	 * sentence stands down one side and the hand rises beside it.
+	 * sentence stands down one side and the hand rises beside it. A few practical facts can stand along the foot, on the
+	 * page's own ground, which the sleeve runs into.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
@@ -18,8 +20,10 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		facts,
 		variant_tone = 'opening',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,11 +33,12 @@
 
 	const primary = $derived(has(primaryLabel) && has(primaryLink));
 	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const shown = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.label)));
 	// A longer sentence is set smaller, and on a phone the hand comes up under it.
 	const long = $derived(`${before ?? ''} ${after ?? ''}`.length > 36);
 </script>
 
-<section class={['hand', 'so-section', `hand--tone-${variant_tone}`, long && 'hand--long', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['hand', 'so-section', `hand--tone-${variant_tone}`, long && 'hand--long', shown.length > 0 && 'hand--facts', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['hand__inner', 'so-container', so_o?.container]}>
 		{#if has(before) || has(after)}
 			<svelte:element this={headingLevel} class={['hand__heading', so_o?.heading]}>
@@ -59,6 +64,18 @@
 			{#if has(title)}<p data-so-text={so_text?.('title')} class={['hand__title', so_o?.title]}>{title}</p>{/if}
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hand__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
+		{#if shown.length}
+			<ul role="list" class={['hand__facts', so_o?.facts]}>
+				{#each facts ?? [] as fact (fact.id)}
+					{#if shown.includes(fact)}
+						<li class={['hand__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+							{#if has(fact.icon)}<SoIcon name={fact.icon} class="hand__fact-icon" />{/if}
+							<span data-so-text={so_text?.('facts.label', fact.id)}><bdi>{fact.label}</bdi></span>
+						</li>
+					{/if}
+				{/each}
+			</ul>
+		{/if}
 		{#if primary || secondary}
 			<div class={['hand__actions', so_o?.actions]}>
 				{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
@@ -86,6 +103,9 @@
 		grid-template-columns: minmax(0, 1fr) auto;
 		grid-template-areas: 'words hand' 'who who' 'actions actions';
 		row-gap: var(--so-space-md);
+	}
+	.hand__inner:where(.hand--facts *) {
+		grid-template-areas: 'words hand' 'who who' 'facts facts' 'actions actions';
 	}
 	.hand__heading {
 		z-index: 1;
@@ -140,6 +160,27 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
+	.hand__facts {
+		z-index: 1;
+		grid-area: facts;
+		display: grid;
+		gap: var(--so-space-2xs) var(--so-space-xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--so-color-text);
+	}
+	.hand__fact {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+	}
+	:where(.hand__fact) :global(.hand__fact-icon) {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		color: var(--so-color-brand);
+	}
 	.hand__actions {
 		z-index: 1;
 		grid-area: actions;
@@ -156,6 +197,9 @@
 			inset: 0 calc(-1 * var(--so-container-gutter)) -100rem;
 			grid-area: 2 / 1 / 4 / -1;
 			background: var(--so-color-background);
+		}
+		.hand__inner:where(.hand--facts *)::after {
+			grid-row-end: 5;
 		}
 		.hand__who,
 		.hand__actions {
@@ -179,6 +223,12 @@
 		.hand__inner:where(.hand--long *)::after {
 			grid-area: 3 / 1 / 5 / -1;
 		}
+		.hand__inner:where(.hand--long.hand--facts *) {
+			grid-template-areas: 'words' 'hand' 'who' 'facts' 'actions';
+		}
+		.hand__inner:where(.hand--long.hand--facts *)::after {
+			grid-row-end: 6;
+		}
 		.hand__heading:where(.hand--long *) {
 			font-size: clamp(var(--so-text-h1-size), 10.5cqi, calc(var(--so-text-display-size) * 1.6));
 		}
@@ -195,6 +245,10 @@
 			grid-template-areas: 'before hand after' 'who hand actions';
 			grid-template-rows: 1fr auto;
 			column-gap: min(3cqi, 2.5rem);
+		}
+		.hand__inner:where(.hand--facts *) {
+			grid-template-areas: 'before hand after' 'who hand actions' 'facts facts facts';
+			grid-template-rows: 1fr auto auto;
 		}
 		/* The sentence's two halves are laid on the grid themselves, one at each side of the hand. */
 		.hand__heading {
@@ -224,6 +278,20 @@
 		.hand__actions {
 			align-content: start;
 			align-self: end;
+		}
+		/* With the facts under it, the hand is a little smaller, so both are in view when the page opens. */
+		.hand__drawing:where(.hand--facts *) {
+			width: calc(min(33cqi, 27rem) * var(--hand-scale));
+		}
+		/* The facts stand on the page's ground, which runs to both edges and the section's foot: only its top is cut. */
+		.hand__facts {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			padding-block-start: var(--so-space-md);
+			background: var(--so-color-background);
+			box-shadow: 0 0 0 100rem var(--so-color-background);
+			clip-path: inset(1px -100rem -100rem);
 		}
 	}
 </style>
