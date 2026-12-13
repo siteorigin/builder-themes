@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Call to action, plain: a closing panel with an eyebrow, a heading, a line of copy, one button and an optional text
-	 * link. Its tone colours the panel rather than the band; tone and layout (centred or start-aligned) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
-	 */
+	/** A plain invitation with an optional second action and layout hooks for the theme to design. */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -17,9 +12,12 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		secondaryStyle = 'text',
+		frame = 'panel',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -29,11 +27,13 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
 </script>
 
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, `cta--frame-${frame}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
@@ -50,11 +50,11 @@
 			{/if}
 			{#if hasActions}
 				<div class={['cta__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
+					{#if primary}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+					{#if secondary}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryStyle} class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}

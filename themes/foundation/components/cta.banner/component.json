@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing band with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "An invitation with one or two actions. Set it in a framed panel, stretch it to the page edges or use a short strip between sections.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -21,14 +21,16 @@
 			"label": "Eyebrow",
 			"default": "Consultations",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Bring us the room that isn’t working",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,13 +71,15 @@
 			"default": "For $350 we spend two hours with you at home and send you a written plan of what to change and what to budget.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "Book a consultation",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 92
 		},
 		"primaryLink": {
 			"type": "link",
@@ -89,20 +93,62 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Text link label",
+			"label": "Second label",
 			"default": "",
-			"description": "A quieter second action, shown as a text link with an arrow.",
-			"group": "Actions"
+			"description": "Offer a quieter next step, such as looking at the work before booking a visit.",
+			"group": "Actions",
+			"maxLength": 92
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Text link destination",
+			"label": "Second link",
 			"default": {
 				"type": "none",
 				"target": ""
 			},
 			"group": "Actions",
-			"description": "Choose where the text link goes. It needs both a label and a destination."
+			"description": "Choose where the second action goes. Both a label and a destination are needed."
+		},
+		"secondaryStyle": {
+			"type": "enum",
+			"label": "Second action",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			],
+			"group": "Actions"
+		},
+		"frame": {
+			"type": "enum",
+			"label": "Frame",
+			"default": "panel",
+			"options": [
+				{
+					"value": "panel",
+					"label": "Inset panel"
+				},
+				{
+					"value": "band",
+					"label": "Edge to edge"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "compact"
+					},
+					"value": "band"
+				}
+			],
+			"description": "Edge to edge carries the panel colour and any background picture to both sides of the page."
 		}
 	},
 	"copyFields": [
@@ -310,13 +356,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Brand"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
 				}
 			}
 		},
@@ -329,7 +375,13 @@
 					"label": "Centred"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Actions beside"
+				},
+				"stacked": {
+					"label": "Actions below"
+				},
+				"compact": {
+					"label": "Compact strip"
 				}
 			}
 		}
@@ -432,6 +484,9 @@
 										"rules": {
 											"base": {
 												"textStyle": "text.h1"
+											},
+											"layout-compact": {
+												"textStyle": "text.h3"
 											}
 										},
 										"text": {
@@ -453,6 +508,9 @@
 												"color": {
 													"token": "color.muted"
 												}
+											},
+											"layout-compact": {
+												"textStyle": "text.body"
 											}
 										},
 										"text": {

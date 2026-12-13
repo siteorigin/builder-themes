@@ -165,7 +165,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
     description:
       'A design portfolio that follows one house from first light to the last lamp. Compare the same corner by day and night, try a lighting study at home or book a seat at the studio table.',
     siteTypes: ['portfolio', 'business'],
-    tags: ['portfolio', 'design studio', 'interior design', 'architect', 'architecture', 'photography', 'creative agency', 'project gallery', 'case studies', 'consultation', 'workshops', 'events', 'lighting'],
+    tags: ['portfolio', 'design studio', 'interior design', 'architecture', 'photography', 'project gallery', 'case studies', 'consultation', 'workshops', 'lighting'],
     sampleSiteName: 'Hollis & Wren',
     siteDescription: '{siteName} designs rooms around the hours you spend in them. Tour a house through the day or join an evening at the studio in Millbrook.',
     // The blue outside the window as the lamps come on: between the kit's day and its night.
@@ -226,12 +226,23 @@ export const STUDIO_KIT: SiteKit = siteKit(
             b.image(`${hour.id}-picture`, sampleImage(hour.picture), { name: 'Picture', styles: hour.reach })
           ])
         ])),
-        b.el('invitation', 'section', { name: 'Invitation', styles: { base: { layout: 'stack', align: 'center', gap: tok('space.md'), paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.inverse'), color: tok('color.on-inverse'), textAlign: 'center' } } }, [
-          b.text('invitation-title', 'h2', 'Show us your room', { name: 'Heading', styles: { base: { textStyle: tok('text.h2'), color: tok('color.on-inverse') } } }),
-          b.text('invitation-text', 'p', 'Tell us where it is and when you use it. We reply within two working days.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '30em', paddingBlockEnd: tok('space.sm') } } }),
-          b.link('invitation-button', pageLink('contact'), 'Start a project', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } }),
-          b.link('see-study', pageLink('light-study'), 'See how we chose the light', 'link', { name: 'Light study', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', align: 'center' } } })
-        ])
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Show us your room',
+          lead: 'Tell us where it is and when you use it. We reply within two working days.',
+          primaryLabel: 'Start a project',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'See how we chose the light',
+          secondaryLink: pageLink('light-study'),
+          frame: 'band'
+        }, {
+          variant: { tone: 'inverse' },
+          overrides: {
+            panel: { base: { paddingBlock: tok('space.3xl') } },
+            heading: { base: { textStyle: tok('text.h2') } },
+            action: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } }
+          }
+        })
       ]),
       // The two pictures from Home meet on a movable line. A separate reading lamp puts the test within reach at home.
       kitPage({ key: 'light-study', title: 'Light study', route: '/light-study/', description: 'See the breakfast corner at Ashford by day and at night, then test a reading lamp at home with {siteName}.' }, (b) => [

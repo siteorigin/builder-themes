@@ -28,11 +28,10 @@ const FOLD = 'background-image: linear-gradient(to bottom right, var(--so-color-
 
 /** The way out of a page: the surround's color from edge to edge, with nothing boxed in. */
 const closing = (b: ContentBuilder, heading: string, lead: string, label: string) =>
-  b.place('cta.banner', { eyebrow: '', heading, lead, primaryLabel: label, primaryLink: pageLink('contact'), secondaryLabel: '' }, {
+  b.place('cta.banner', { eyebrow: '', heading, lead, frame: 'band', primaryLabel: label, primaryLink: pageLink('contact'), secondaryLabel: '' }, {
     variant: { layout: 'start', tone: 'muted' },
     overrides: {
-      root: { base: { background: tok('color.mat-soft') } },
-      panel: { base: { background: 'transparent', border: '0px solid transparent', radius: '0px', paddingBlock: '0px', paddingInline: '0px' } },
+      panel: { base: { background: tok('color.mat-soft') } },
       heading: { base: { textStyle: tok('text.display') } },
       lead: { base: { color: tok('color.text') } }
     }

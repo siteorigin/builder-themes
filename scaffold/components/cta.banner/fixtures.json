@@ -20,5 +20,18 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"short-strip": {
+		"props": { "primaryLabel": "Read more", "primaryLink": { "type": "url", "target": "https://example.com/about" } },
+		"variants": { "layout": "compact" }
+	},
+	"stacked": {
+		"props": {
+			"secondaryLabel": "Contact",
+			"secondaryLink": { "type": "url", "target": "https://example.com/contact" },
+			"secondaryStyle": "secondary",
+			"frame": "band"
+		},
+		"variants": { "layout": "stacked", "tone": "inverse" }
 	}
 }
