@@ -13,31 +13,33 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'hero-centered-architect',
     componentId: 'hero.centered',
     keywords: ['home', 'homepage', 'hero', 'landing', 'banner', 'headline', 'site', 'website', 'practice', 'firm'],
-    description: 'Home page opening for a small architecture practice: the headline centred over a short standfirst, with no kicker over it, since the masthead already names the practice',
+    description: 'Home page opening for a small architecture practice: one headline across the page on the brand color, its words and actions under it, with no kicker, since the masthead already names the practice',
+    variants: { tone: 'brand', layout: 'banner' },
     props: {
       heading: 'We repair the buildings a town would miss',
-      lead: 'Surveys, repairs and careful additions to chapels, mills and terraced houses, drawn by the people who will see them built.',
+      lead: 'Surveys, repairs and careful additions to chapels, mills and terraced houses.',
       primaryLabel: 'See the projects',
       primaryLink: '/projects/',
       secondaryLabel: 'Ask about a building',
       secondaryLink: '/contact/',
-      note: 'Grant applications and planning consent handled in house'
+      note: ''
     }
   },
   {
     id: 'hero-split-bakery',
     componentId: 'hero.split',
     keywords: ['hero', 'image', 'photo', 'bakery', 'shop', 'cafe', 'restaurant', 'landing'],
-    description: 'Opening section with a picture beside the headline, for a neighborhood bakery',
+    description: 'Home page opening for a neighborhood bakery: the headline on the dark ground beside one picture, printed in the site’s own two colors',
+    variants: { tone: 'inverse' },
     props: {
-      eyebrow: 'Bakery on Linden Street',
       heading: 'Bread baked overnight, sold until it runs out',
-      lead: 'Sourdough, rye and a few pastries, made in the room behind the counter from flour milled forty miles away.',
+      lead: 'Sourdough, rye and a few pastries, made in the room behind the counter.',
       primaryLabel: 'What we bake each day',
       primaryLink: '/bread/',
       secondaryLabel: 'Opening hours',
       secondaryLink: '/visit/',
-      image: NO_IMAGE
+      image: NO_IMAGE,
+      printed: true
     }
   },
   {
