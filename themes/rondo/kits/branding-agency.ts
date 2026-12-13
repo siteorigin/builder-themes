@@ -14,7 +14,11 @@
  *   /start/             Start a project (page): the brief form on the field, three questions that help write it, answers. Not in the
  *                       menus: the header's action and the footer's contact list lead to it.
  *
- * Menu order (pages, then collections marked inMenu): Home, Studio, Work, Services. Header action: "Start a project".
+ *   /proofs/            Printing tests, the handover and details from the live project list
+ *   /journal/           Notes from the studio, with a page per story
+ *   /search/, /privacy/ Search and enquiry privacy, linked from the footer
+ *
+ * Menu order: Home, Studio, Proof room, Work, Services, Journal. Header action: "Start a project".
  *
  * Everything here is demonstration material: the studio, its two people and its four clients are fictional, and the
  * case studies say what was made and decided, never what it earned. Outcomes are optional text, left empty on two of
@@ -73,9 +77,9 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
     id: 'branding-agency',
     name: 'Form & Signal',
     description:
-      'For a branding or identity design studio: it leads with clients’ marks climbing to a printed paper bag, then selected work, with a case-study page for each project, a services index, a studio page and a project brief form.',
+      'A brand studio with a staircase of marks, a proof room showing the work in use, case studies, services, studio notes and a brief form.',
     siteTypes: ['business', 'portfolio'],
-    tags: ['branding', 'brand identity', 'logo design', 'brand strategy', 'design studio', 'creative agency', 'case studies', 'portfolio'],
+    tags: ['branding', 'brand identity', 'logo design', 'brand strategy', 'design studio', 'creative agency', 'case studies', 'portfolio', 'packaging', 'journal'],
     siteDescription: '{siteName} is a brand strategy and identity studio. See the work, the thinking behind it, and how to start a project.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: brand strategy and identity for organisations with something to say.' }, (b) => [
@@ -93,7 +97,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Selected work',
             heading: 'A bakery, a clinic, a bicycle workshop',
-            lead: 'Demonstration projects for fictional clients, shown the way we show real ones: what was asked, what we decided, what was made.',
+            lead: 'Three fictional clients, each with a different test for a mark. Could you stamp it, follow it or paint it on a shutter?',
             collection: PROJECTS,
             count: 3,
             columns: '3',
@@ -113,8 +117,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             eyebrow: 'Our position',
             heading: 'A logo is the smallest part of the job.',
             body: [
-              'Anyone can draw a mark. The harder work comes first: deciding what an organisation should be known for, saying it in words its own people would use, and building a system the next person to open the files can follow.',
-              'So we start with questions, not sketches. Who is this for? What do you do that nobody else does? What is the current look getting in the way of? The drawing follows from the answers, and every choice can be traced back to one.'
+              'A baker has to stamp it on a bag. A signwriter has to fit it to a door. Both need to know what to keep, what can change and where to find the drawing.',
+              'Before we draw, we ask who needs to recognise you and where they first see your name. That is where we test the work.'
             ]
           },
           // The middle of the page in one dark field, its line at the page's largest size after the opening's.
@@ -126,7 +130,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           {
             eyebrow: 'What we do',
             heading: 'Three ways to work with us',
-            lead: 'Take one on its own, or all three in order. Each has a page that says what is in it and what you get at the end.',
+            lead: 'Come for a workshop, an identity or help putting one to work. You can start at any stage.',
             collection: SERVICES,
             count: 3,
             showExcerpt: true,
@@ -170,7 +174,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Studio',
           heading: 'We argue with the brief first.',
-          lead: 'A week on the right question beats a month on the wrong answer. Maya and Tomas will have both conversations with you.',
+          lead: 'Bring the brief and something you make. Maya and Tomas will spend the first meeting taking both apart.',
           image: sampleImage('fs-process')
         }, { variant: { tone: 'brand' } }),
         b.place('team.grid', {
@@ -185,7 +189,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             eyebrow: 'What you receive',
             heading: 'What leaves the studio with you',
             body: [
-              'A finished identity is a working kit, and this is what is usually in it.'
+              'The person making the next sign or sending the next letter should have everything they need.'
             ],
             points: [
               { text: 'A positioning page: who you are for, what you offer, how you sound' },
@@ -195,7 +199,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               { text: 'Guidelines short enough to be read, and files named for whoever inherits them' }
             ],
             image: sampleImage('fs-marrow-detail'),
-            actionLabel: '',
+            actionLabel: 'Inside the proof room',
+            actionLink: pageLink('proofs'),
             linkLabel: ''
           },
           { variant: { layout: 'default', tone: 'inverse' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } } } }
@@ -310,6 +315,57 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           ]
         })
       ]),
+      // A working proof, a handover sheet and a live index of details from the project files.
+      kitPage({
+        key: 'proofs', title: 'Proof room', route: '/proofs/',
+        description: 'How {siteName} tests an identity on a shutter, a sign or a bag, and what goes in the handover.'
+      }, (b) => {
+        const index = b.place('portfolio.index', {
+          eyebrow: 'Case studies', heading: 'Out in the street', items: [], initialItem: 2,
+          lead: 'The details behind our demonstration projects, from a doorway to a paper bag.'
+        }, { variant: { side: 'end', shape: 'square' } });
+        Object.assign(b.nodes[index], {
+          listSources: {
+            items: {
+              query: { collectionId: 'projects', limit: 12, sort: [{ field: 'publishedAt', direction: 'desc' }] },
+              fields: { title: 'title', discipline: 'categories', date: 'field.year', image: 'field.detail', link: 'entryLink' }
+            }
+          }
+        });
+        return [
+          b.place('media.compare', {
+            eyebrow: 'Proof room', heading: 'Will it work on a shutter?', headingLevel: 'h1',
+            lead: 'A wheel drawn flat is a circle. Spray it across a ribbed door and the spokes start to wobble. We took the first Lowtide drawing down to the workshop.',
+            firstImage: sampleImage('fs-lowtide-mark'), firstLabel: 'The drawing',
+            firstNote: 'The gaps hold the stencil together.',
+            secondImage: sampleImage('fs-lowtide-detail'), secondLabel: 'The shutter',
+            secondNote: 'The wheel has to read from the other side of the road.'
+          }, { variant: { layout: 'pair', shape: 'square' }, overrides: { heading: { base: { textStyle: tok('text.h1') } } } }),
+          b.place('portfolio.brief', {
+            eyebrow: 'Handover', heading: 'Leave the stencil with the shop.',
+            lead: 'A few winters from now someone will have to repaint that door.',
+            body: [
+              'We cut a spare, wrote the colour on the back and went through the job with the mechanic who opens up on Saturdays. The same drawing goes in the folder for the printer who makes the repair tags.',
+              'Before the last meeting we ask someone new to the project to find the right file. If we have to point, we change the name.'
+            ],
+            items: [
+              { label: 'At the workshop', value: 'Full-size stencil with a centre line' },
+              { label: 'For the printer', value: 'One-colour artwork at tag size' },
+              { label: 'On the shared drive', value: 'Master drawing, colour reference and a photograph of the first coat' },
+              { label: 'With the team', value: 'A session on fitting the stencil' }
+            ]
+          }, { variant: { tone: 'inverse', layout: 'margin' } }),
+          index,
+          b.place('blog.featured', {
+            eyebrow: 'From the journal', collection: '@collection:journal', readMoreLabel: 'Read the note',
+            showDate: true, showAuthor: true, showReadMore: true
+          }, { variant: { layout: 'image-left', panel: 'paper', tone: 'muted' } }),
+          b.place('cta.banner', {
+            eyebrow: 'Your project', heading: 'What will your mark go on?', lead: '',
+            primaryLabel: 'Send a brief', primaryLink: pageLink('start'), secondaryLabel: ''
+          }, { variant: { layout: 'strip' } })
+        ];
+      }),
       ...utilityPages(EMAIL.target,
         'We use your name, email, timing and outline to check availability and prepare for a first call. Please leave confidential client documents out of the form.')
     ],
