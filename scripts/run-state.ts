@@ -189,6 +189,7 @@ function show(args: string[]): void {
   lines.push(`Approvals: ${approvals.join(', ') || 'none'}.`);
   const open = state.receipts.filter((r) => !r.consumed);
   if (open.length) lines.push(`Answers not yet acted on: ${open.map((r) => `${r.gate} round ${r.round}: ${r.answer}${r.current ? '' : ' (stale)'}`).join('; ')}.`);
+  lines.push(`State: ${runPaths(root, state.theme).state}. Evidence: ${runPaths(root, state.theme).dir}.`);
   if (activeTheme(root) !== state.theme) lines.push(`Not active in this checkout: npm run run-state -- start ${state.theme} to resume.`);
   console.log(lines.join('\n'));
 }
@@ -360,6 +361,9 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     const r = s.receipts.find((x) => x.toolUseId === receipt.toolUseId && x.sessionId === receipt.sessionId);
     const same = s.packet && s.packet.digest === p.digest && s.packet.inputs === p.inputs && s.audit?.report === before.audit?.report;
     if (!r || r.consumed || s.step !== before.step || s.round !== before.round || !same) refuse('The state changed while checking; run next again.');
+    // Only the latest answer to this packet counts: one given after it supersedes it.
+    const latest = [...s.receipts].reverse().find((x) => x.gate === gate && x.round === s.round && x.inputs === p.inputs && x.packet === p.digest && !x.consumed);
+    if (latest !== r) refuse('A newer answer to this packet arrived while checking; run next again.');
     // The pool approved is the pool the packet showed: read once, and the inputs recomputed around it, under the lock.
     const pool = gate === 'A1' ? readFileSync(poolFile) : undefined;
     if (packetInputs(root, s, gate).digest !== p.inputs || (pool && !pool.equals(readFileSync(poolFile)))) {

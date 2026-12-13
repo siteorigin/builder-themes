@@ -223,12 +223,14 @@ export const ADOPTABLE: Partial<Record<Step, Gate[]>> = {
   review: ['A1', 'A2'],
 };
 
-/** Paths no step may change while a run is active: the state, the tooling that keeps it, the hooks and the runbook. */
+/**
+ * Paths no step may change while a run is active: the Git directory (which holds the run's state and marker), the packets
+ * shown to the author, the tooling that keeps the state, the hooks and the runbook.
+ */
 export function protectedPath(rel: string): boolean {
   return (
-    rel === '.tmp/new-theme/active' ||
-    rel.startsWith('.tmp/new-theme/.lock') ||
-    /^\.tmp\/new-theme\/[^/]+\/(state\.json|packets\/)/.test(rel) ||
+    /^\.git(\/|$)/.test(rel) ||
+    /^\.tmp\/new-theme\/[^/]+\/packets\//.test(rel) ||
     /^\.claude\/(settings(\.local)?\.json$|skills\/|agents\/|hooks\/)/.test(rel) ||
     rel.startsWith('.agents/') ||
     /^(scripts|shared)\/run-state[^/]*$/.test(rel)

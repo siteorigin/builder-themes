@@ -16,7 +16,7 @@
  * these guard against a run drifting off its step, not against one that sets out to forge an answer. The Bash checks
  * read the command, not what it does; `run-state next` and the packet check every commit of the step from Git.
  */
-import { existsSync, realpathSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, realpathSync, statSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import * as rs from '../shared/run-state.ts';
 import * as io from '../shared/run-state-io.ts';
@@ -71,6 +71,11 @@ export async function run(input: HookInput, root: string, theme: string): Promis
     if (['Edit', 'Write', 'MultiEdit', 'NotebookEdit'].includes(tool)) {
       const target = (ti.file_path ?? ti.notebook_path) as string | undefined;
       if (!target) return;
+      // The run's state lives in the Git directory, which for a linked worktree lies outside the checkout.
+      if (within(realPath(resolve(input.cwd ?? root, target)), realPath(io.stateDir(root)))) {
+        deny("the run's state changes only through npm run run-state");
+        return;
+      }
       const rel = repoRelative(root, input.cwd ?? root, target);
       if (rel === undefined) return;
       const r = may(rel);
@@ -179,21 +184,27 @@ export async function run(input: HookInput, root: string, theme: string): Promis
 }
 
 /** The path relative to the checkout, symlinks resolved, or nothing when it lies outside. */
-export function repoRelative(root: string, cwd: string, target: string): string | undefined {
-  const realRoot = realpathSync.native(root);
-  let abs = resolve(cwd, target);
+/** An absolute path with links resolved as far as it exists: where a write to it would land. */
+export function realPath(abs: string): string {
   const rest: string[] = [];
   for (;;) {
     try {
-      abs = join(realpathSync.native(abs), ...rest.reverse());
-      break;
+      return join(realpathSync.native(abs), ...rest.reverse());
     } catch {
       rest.push(basename(abs));
       const up = dirname(abs);
-      if (up === abs) return undefined;
+      if (up === abs) return join(abs, ...rest.reverse());
       abs = up;
     }
   }
+}
+
+/** Whether `path` is `folder` or lies inside it. */
+const within = (path: string, folder: string) => path === folder || path.startsWith(folder.endsWith(sep) ? folder : folder + sep);
+
+export function repoRelative(root: string, cwd: string, target: string): string | undefined {
+  const realRoot = realpathSync.native(root);
+  const abs = realPath(resolve(cwd, target));
   const rel = relative(realRoot, abs);
   if (!rel || rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel)) return undefined;
   return rel.split(sep).join('/');
@@ -370,13 +381,10 @@ function topLevel(dir: string): string | undefined {
   }
 }
 
-/** The files that hold the run itself, outside or inside Git: a command may not write them, or a folder above them. */
-function runFiles(theme: string): string[] {
+/** The files in the checkout that hold the run (its code, hooks and runbook, and the Git directory with its state). */
+function runFiles(): string[] {
   return [
-    '.tmp/new-theme/active',
-    '.tmp/new-theme/.lock',
-    `.tmp/new-theme/${theme}/state.json`,
-    `.tmp/new-theme/${theme}/packets`,
+    '.git',
     '.claude/settings.json',
     '.claude/settings.local.json',
     '.claude/skills',
@@ -395,13 +403,14 @@ function runFiles(theme: string): string[] {
 /**
  * Why a shell command would change what the step may not, or nothing. It reads the command, not what it does, so it
  * keeps to what it can tell from the words:
- * - the run's own files (`runFiles`): a command that writes one, removes or moves a folder above one, or copies into
- *   a folder above one a source that would land on one;
+ * - what holds the run (its state in the Git directory, its code, hooks and runbook): a command that writes one,
+ *   removes or moves one or a folder above one, or copies into a folder above one a source that would land on one, and
+ *   a git command that would revert one from elsewhere or discard its uncommitted changes;
  * - a file named as a write's direct target (a redirect, `touch`, `tee`, `sed -i`, `dd of=`, a copy's file
  *   destination, an inline script's quoted path), against the step's paths;
  * - what a commit would carry.
- * Copies and removals of whole folders inside the theme are left to the Git checks at `next` and the packet, which
- * refuse any uncommitted or off-step path however it got there.
+ * Copies and removals of whole folders inside the theme, and the evidence under `.tmp/new-theme/`, are left to the Git
+ * and packet checks at `next`, which refuse any uncommitted or off-step path and any evidence that moved.
  */
 export function bashProblem(
   command: string,
@@ -412,91 +421,81 @@ export function bashProblem(
 ): string | undefined {
   let dir = cwd;
   const realRoot = realpathSync.native(root);
-  const held = runFiles(state.theme);
-  const expand = (target: string) => resolve(dir, target.replace(/^~(?=\/|$)/, process.env.HOME ?? '~'));
-  /** The path relative to the checkout, '' for the checkout itself, or 'above' for a folder holding it. */
-  const where = (target: string): string | undefined => {
-    const abs = expand(target);
-    let real = abs;
-    try {
-      real = realpathSync.native(abs);
-    } catch {
-      // Not there yet: judged by where it would be.
-    }
-    if (real === realRoot) return '';
-    if (realRoot.startsWith(real.endsWith(sep) ? real : real + sep)) return 'above';
-    return repoRelative(root, dir, abs);
+  const held = [...runFiles().map((f) => join(realRoot, f)), realPath(io.stateDir(root))];
+  const expand = (target: string, base = dir) => resolve(base, target.replace(/^~(?=\/|$)/, process.env.HOME ?? '~'));
+  /** What holds the run at or under a path. */
+  const heldAt = (abs: string) => held.filter((h) => within(h, abs));
+  /** Whether a path is, or lies inside, what holds the run. */
+  const isHeld = (abs: string) => held.some((h) => within(abs, h)) || (() => {
+    const rel = relative(realRoot, abs).split(sep).join('/');
+    return !rel.startsWith('..') && (rs.protectedPath(rel) || rs.protectedPath(`${rel}/`));
+  })();
+  const show = (abs: string) => {
+    const rel = relative(realRoot, abs);
+    return rel && !rel.startsWith('..') && !isAbsolute(rel) ? rel.split(sep).join('/') : abs;
   };
-  const isDir = (target: string) => {
+  const isDir = (abs: string) => {
     try {
-      return statSync(expand(target)).isDirectory();
+      return statSync(abs).isDirectory();
     } catch {
       return false;
     }
   };
-  /** A path that is one of the run's files, or the folder of one (`packets`). */
-  const isHeld = (rel: string) => rs.protectedPath(rel) || rs.protectedPath(`${rel}/`);
-  /** The run's files a path holds or is: its own path when held, and those under it when it is a folder above them. */
-  const heldUnder = (rel: string) => (rel === '' ? held : held.filter((h) => h === rel || h.startsWith(`${rel}/`)));
-  const runReason = (target: string, what: string): string | undefined => {
-    const rel = where(target);
-    if (rel === undefined) return undefined;
-    if (rel === 'above' || rel === '') return `${what} ${target}, which holds the run`;
-    if (isHeld(rel) || heldUnder(rel).length) return `${what} ${rel}, which holds the run's own files`;
-    return undefined;
+  /** Whether a directory entry is there, a dangling link included. */
+  const entry = (abs: string) => {
+    try {
+      lstatSync(abs);
+      return true;
+    } catch {
+      return false;
+    }
   };
-  /** A direct write to one file: the run's files are refused, and a file is held to the step's paths. */
+  /** A direct write to one file: what holds the run is refused, and a file in the checkout is held to the step. */
   const writeTo = (target: string, what: string): string | undefined => {
     if (!target || target.startsWith('/dev/')) return undefined;
-    const rel = where(target);
+    const abs = realPath(expand(target));
+    if (isHeld(abs) || (isDir(abs) && heldAt(abs).length)) return `${what} ${show(abs)}, which holds the run`;
+    if (isDir(abs)) return undefined;
+    const rel = repoRelative(root, dir, target);
     if (rel === undefined) return undefined;
-    if (rel === 'above' || rel === '') return `${what} ${target}, which holds the run`;
-    if (isHeld(rel)) return `${what} ${rel}, which holds the run's own files`;
-    if (isDir(target)) return undefined;
     const r = may(rel);
     return r.ok ? undefined : `${what} ${r.reason}`;
   };
-  /** A removal or a move's source: the run's files, or a folder above them, are refused; a file is held to the step. */
+  /** A removal or a move's source: what holds the run, or a folder above it, is refused; a file is held to the step. */
   const remove = (target: string, what: string): string | undefined => {
     if (!target || target.startsWith('/dev/')) return undefined;
-    return runReason(target, what) ?? (isDir(target) ? undefined : writeTo(target, what));
+    const abs = realPath(expand(target));
+    if (isHeld(abs) || heldAt(abs).length) return `${what} ${show(abs)}, which holds the run`;
+    return isDir(abs) ? undefined : writeTo(target, what);
   };
   /**
-   * A copy or move into `dest`. Into a folder above the run's files, a source is refused when it would land on one:
-   * as itself (`cp src dest/`, the name a link or file carries) or, with a trailing slash, as what it holds
-   * (`rsync src/`, BSD `cp -R src/`, `cp -R src/.`); both readings count.
+   * A copy or move into `dest`. Into a folder above what holds the run, a source is refused when it would land on it: as
+   * itself (the name a file or link carries) or, with a trailing slash, as what it holds (`rsync src/`, BSD
+   * `cp -R src/`, `cp -R src/.`); both readings count. `rsync --delete` into such a folder is refused outright.
    */
   const copyInto = (name: string, sources: string[], dest: string, deletes: boolean): string | undefined => {
-    if (!isDir(dest)) {
+    if (name === 'mv') {
       for (const src of sources) {
-        const p = runReason(src, `${name} would move`);
-        if (name === 'mv' && p) return p;
-      }
-      return writeTo(dest, `${name} would change`);
-    }
-    const rel = where(dest);
-    if (rel === undefined) return undefined;
-    if (rel === 'above') return `${name} would write into ${dest}, which holds the run`;
-    if (isHeld(rel)) return `${name} would write into ${rel}, which holds the run's own files`;
-    const under = heldUnder(rel).map((h) => (rel === '' ? h : h.slice(rel.length + 1)));
-    if (!under.length) return undefined;
-    if (deletes) return `${name} --delete would remove what ${rel || 'the checkout'} holds, the run's own files among it`;
-    for (const src of sources) {
-      if (name === 'mv') {
-        const p = runReason(src, 'mv would move');
+        const p = remove(src, 'mv would move');
         if (p) return p;
       }
+    }
+    const destAbs = realPath(expand(dest));
+    if (!isDir(destAbs)) return writeTo(dest, `${name} would change`);
+    if (isHeld(destAbs)) return `${name} would write into ${show(destAbs)}, which holds the run`;
+    const under = heldAt(destAbs).map((h) => relative(destAbs, h).split(sep).join('/'));
+    if (!under.length) return undefined;
+    if (deletes) return `${name} --delete would remove what ${show(destAbs)} holds, the run's own files among it`;
+    for (const src of sources) {
       const bare = expand(src.replace(/\/(\.)?\/*$/, '')) || '/';
       const base = basename(bare);
       const contents = /\/\.?\/*$/.test(src);
       for (const h of under) {
         const [first, ...restParts] = h.split('/');
         const rest = restParts.join('/');
-        // As itself: the source arrives as `first`, and brings `rest` when it holds it.
-        const asItself = base === first && (!rest || existsSync(join(bare, rest)));
-        // As what it holds: its entries arrive in dest.
-        const asContents = contents && existsSync(join(bare, h));
-        if (asItself || asContents) return `${name} would replace ${rel ? `${rel}/` : ''}${h}, one of the run's own files`;
+        const asItself = base === first && (!rest || entry(join(bare, rest)));
+        const asContents = contents && entry(join(bare, h));
+        if (asItself || asContents) return `${name} would replace ${show(join(destAbs, h))}, which holds the run`;
       }
     }
     return undefined;
@@ -522,7 +521,7 @@ export function bashProblem(
     if (['rm', 'rmdir', 'unlink', 'chmod', 'chown', 'chgrp'].includes(name)) for (const a of paths) problems.push(remove(a, `${name} would change`));
     else if (WRITERS.has(name)) for (const a of paths) problems.push(writeTo(a, `${name} would change`));
     else if (MOVERS.has(name) && paths.length >= 2 && !(name === 'rsync' && args.some((a) => a === '--dry-run' || /^-[a-zA-Z]*n/.test(a)))) {
-      const deletes = name === 'rsync' && args.some((a) => a.startsWith('--del'));
+      const deletes = name === 'rsync' && args.some((a) => /^--del(ete(-\w+)?)?$/.test(a));
       problems.push(copyInto(name, paths.slice(0, -1), paths.at(-1)!, deletes));
     } else if (name === 'dd') for (const a of args.filter((x) => x.startsWith('of='))) problems.push(writeTo(a.slice(3), 'dd would change'));
     else if ((name === 'sed' || name === 'perl') && args.some((a) => /^-[a-zA-Z]*i/.test(a) || a.startsWith('--in-place'))) {
@@ -542,20 +541,17 @@ export function bashProblem(
       // Only this checkout's own repository: the Builder submodule or another clone keeps its own history.
       if (topLevel(gitDir) !== realRoot) continue;
       if (sub === 'add' || sub === 'rm' || sub === 'mv') staged = true;
-      if (['rm', 'mv', 'restore', 'checkout', 'reset', 'clean', 'stash'].includes(sub)) {
-        // Tracked files these change show up at the Git checks. The run's own files take effect at once, so a command
-        // naming them (or a folder above them), or one that sweeps the whole tree, is refused when it would change them.
+      if (['rm', 'mv', 'restore', 'checkout', 'reset', 'stash'].includes(sub)) {
+        // Tracked files these change show up at the Git checks. The run's own code takes effect at once, so a command
+        // naming it (or a folder above it), or one that sweeps the tree, is refused when it would change it.
         const dd = rest.indexOf('--');
         const words = rest.filter((x) => x !== '--' && !x.startsWith('-'));
         const named = words.some((w) => {
-          const rel = where(w.replace(/^:\(top\)/, ''));
-          return rel !== undefined && (rel === 'above' || rel === '' || isHeld(rel) || heldUnder(rel).length > 0);
+          const abs = realPath(expand(w.replace(/^:\(top\)/, ''), gitDir));
+          return isHeld(abs) || heldAt(abs).length > 0;
         });
         const flags = rest.filter((x) => x.startsWith('-') && x !== '--');
-        const sweeps =
-          (sub === 'reset' && flags.some((f) => ['--hard', '--merge', '--keep'].includes(f))) ||
-          (sub === 'stash' && !['list', 'show', 'branch'].includes(words[0] ?? '')) ||
-          (sub === 'clean' && flags.some((f) => /^-[a-zA-Z]*[xX]/.test(f)));
+        const sweeps = (sub === 'reset' && flags.some((f) => ['--hard', '--merge', '--keep'].includes(f))) || (sub === 'stash' && !['list', 'show', 'branch'].includes(words[0] ?? ''));
         // Where a revert takes them from: --source/-s for restore, the tree-ish for checkout and reset.
         let source: string | undefined;
         if (sub === 'restore') {
@@ -566,18 +562,17 @@ export function bashProblem(
           }
         } else if (sub === 'checkout' || sub === 'reset') {
           const before = (dd >= 0 ? rest.slice(0, dd) : rest).filter((x) => !x.startsWith('-'));
-          if (before.length && (dd >= 0 || before.length > 1) && !existsSync(expand(before[0]))) source = before[0];
+          if (before.length && (dd >= 0 || before.length > 1) && !existsSync(expand(before[0], gitDir))) source = before[0];
         }
         if (named || sweeps) {
-          const tracked = held.filter((h) => !h.startsWith('.tmp/'));
+          const tracked = runFiles().filter((f) => f !== '.git');
           const differ = [
             ...io.git(root, ['diff', '--no-relative', '--name-only', '-z', '--', ...tracked]).split('\0'),
             ...io.git(root, ['diff', '--no-relative', '--name-only', '-z', 'HEAD', '--', ...tracked]).split('\0'),
           ].filter(Boolean);
           const elsewhere = source !== undefined && source !== 'HEAD';
-          if (sub === 'clean' && sweeps) problems.push("git clean -x would remove ignored files, the run's own state among them");
-          else if (differ.length) problems.push(`git ${sub} would change ${differ[0]}, one of the run's own files, which has uncommitted changes`);
-          else if (named && (elsewhere || sub === 'rm' || sub === 'mv' || sub === 'clean')) problems.push(`git ${sub} would change the run's own files`);
+          if (differ.length) problems.push(`git ${sub} would change ${differ[0]}, which holds the run and has uncommitted changes`);
+          else if (named && (elsewhere || sub === 'rm' || sub === 'mv')) problems.push(`git ${sub} would change what holds the run`);
         }
       }
       if (sub === 'commit') {

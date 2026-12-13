@@ -10,7 +10,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import {
   STEPS,
   changedDecisions,
@@ -35,13 +35,34 @@ import {
 } from './run-state.ts';
 import { REVISION_FILE, isRecord, rendererDigest, themeTreeDigest, type ShowcaseStamp } from './run-state-tree.ts';
 
+/** Where a run keeps the evidence it writes and reads (pool, synthesis, previews, notes, packets): in the checkout. */
 export const RUN_DIR = '.tmp/new-theme';
+
+/** The worktree's own Git directory (`.git`, or where a linked worktree's `.git` file points). */
+export function gitDirOf(root: string): string {
+  const dotGit = join(root, '.git');
+  try {
+    if (statSync(dotGit).isDirectory()) return dotGit;
+    const pointer = /^gitdir:\s*(.+)$/m.exec(readFileSync(dotGit, 'utf8'));
+    if (pointer) return resolve(root, pointer[1].trim());
+  } catch {
+    // Not a checkout: fall through.
+  }
+  return dotGit;
+}
+
+/**
+ * Where a run keeps what holds it (the marker naming the active theme, each theme's state, the lock): inside the
+ * worktree's Git directory, out of reach of any command on the working tree (`rm -rf .tmp`, `git clean -x`,
+ * `git stash --all`, a copy or move), so the hooks can't be switched off by tidying up.
+ */
+export const stateDir = (root: string) => join(gitDirOf(root), 'new-theme');
 
 export function runPaths(root: string, theme: string) {
   const dir = join(root, RUN_DIR, theme);
   return {
     dir,
-    state: join(dir, 'state.json'),
+    state: join(stateDir(root), theme, 'state.json'),
     packets: join(dir, 'packets'),
     pool: join(dir, 'pool.json'),
     synthesis: join(dir, 'synthesis.json'),
@@ -50,7 +71,7 @@ export function runPaths(root: string, theme: string) {
   };
 }
 
-export const activeFile = (root: string) => join(root, RUN_DIR, 'active');
+export const activeFile = (root: string) => join(stateDir(root), 'active');
 
 /** The theme whose run this checkout holds, or nothing: the fast path every hook takes first. */
 export function activeTheme(root: string): string | undefined {
@@ -108,7 +129,7 @@ function abandoned(lock: string, owner: string | undefined): boolean {
  * back. A holder removes the lock only while it is still its own.
  */
 export function withLock<T>(root: string, fn: () => T): T {
-  const base = join(root, RUN_DIR);
+  const base = stateDir(root);
   const lock = join(base, '.lock');
   mkdirSync(base, { recursive: true });
   const deadline = Date.now() + 10_000;
@@ -145,8 +166,8 @@ export function withLock<T>(root: string, fn: () => T): T {
 
 /** Writes the state atomically. Call it inside `withLock`, after reading the state there. */
 export function saveState(root: string, state: RunState): void {
-  const { dir, state: file } = runPaths(root, state.theme);
-  mkdirSync(dir, { recursive: true });
+  const file = runPaths(root, state.theme).state;
+  mkdirSync(dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
   writeFileSync(tmp, JSON.stringify(state, null, 2) + '\n');
   renameSync(tmp, file);
@@ -212,8 +233,15 @@ export function dirtyPaths(root: string): string[] {
  */
 export function committedPathsSince(root: string, since: string): string[] {
   const names = (args: string[]) => git(root, args).split(/[\0\n]/).filter(Boolean);
-  // The remote base branches: a commit one of them has came from the base, not from the run.
-  const bases = names(['for-each-ref', '--format=%(refname)', 'refs/remotes']).filter((r) => /^refs\/remotes\/[^/]+\/(develop|main|master|HEAD)$/.test(r));
+  // The base branches on the run branch's own remote (origin unless it tracks another): a commit one of them has came
+  // from the base, not from the run. A fork's or a topic's ref doesn't count.
+  let remote = 'origin';
+  try {
+    remote = git(root, ['config', `branch.${branchOf(root)}.remote`]).trim() || 'origin';
+  } catch {
+    // No upstream configured.
+  }
+  const bases = names(['for-each-ref', '--format=%(refname)', `refs/remotes/${remote}`]).filter((r) => /^refs\/remotes\/[^/]+\/(develop|main|master|HEAD)$/.test(r));
   const paths = names(['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
   for (const merge of names(['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`])) {
     paths.push(...names(['diff-tree', '--cc', '--no-commit-id', '--name-only', '-z', '-r', merge]));
@@ -572,6 +600,9 @@ export function packetStale(root: string, state: RunState): string[] {
   if (!state.audit || state.audit.report !== p.audit || state.audit.inputs !== p.inputs || state.audit.verdict !== 'pass') {
     out.push('the process audit changed after the packet was built');
   }
+  // What the author reads is the packet recorded.
+  const file = join(runPaths(root, state.theme).packets, `${p.gate}-r${p.round}-${p.inputs.slice(0, 12)}.md`);
+  if (sha256(readIf(file) ?? '') !== p.digest) out.push(`${file} is not the packet recorded: build it again`);
   if (now.head !== p.head) out.push(`HEAD moved from ${p.head.slice(0, 7)} to ${now.head.slice(0, 7)} after the packet was built`);
   else if (now.digest !== p.inputs) out.push('the packet inputs changed after it was built');
   const dirty = dirtyPaths(root);

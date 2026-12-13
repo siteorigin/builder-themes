@@ -142,7 +142,7 @@ tool use"`, and the turn ends. Nothing is recorded, the gate stays open, and the
 **Adopted (#103).** The run state takes the drift level, with the typed-label rule changed as recommended: an answer
 that is exactly `Approve` approves, exactly `Stop here` stops, and anything else is Change notes. The four steps below
 are `scripts/run-state-hook.ts` (entered through `run-state-hook.mjs`), except that the receipt goes into the local run state
-(`.tmp/new-theme/<id>/state.json`), where `npm run run-state -- next` consumes it, rather than a committed
+(`<git-dir>/new-theme/<id>/state.json`), where `npm run run-state -- next` consumes it, rather than a committed
 `GATES.json`. Each receipt is keyed by session and `tool_use_id` and stored once. A run holds one outstanding gate
 call, and one lock covers every read and write. A committed ledger, and the signed level, remain open.
 

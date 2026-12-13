@@ -94,8 +94,9 @@ describe('what each step may change', () => {
   it('never lets a step touch another theme, the state, the hooks or the runbook', () => {
     expect(mayChange({ theme: 'quill', step: 'components' }, 'themes/broadsheet/tokens.ts').ok).toBe(false);
     for (const p of [
-      '.tmp/new-theme/quill/state.json',
-      '.tmp/new-theme/active',
+      '.git/new-theme/quill/state.json',
+      '.git/new-theme/active',
+      '.tmp/new-theme/quill/packets/A1-r0-abc.md',
       '.tmp/new-theme/quill/packets/A1-r0-abc.md',
       '.claude/settings.json',
       '.agents/skills/new-theme/SKILL.md',

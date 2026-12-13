@@ -44,8 +44,9 @@ One theme can have many reviewed surfaces without opening a PR for each.
 ## Run state
 
 The run's position is held in code, not by instruction (#103). `npm run run-state` keeps the step, round and
-approvals in `.tmp/new-theme/<id>/state.json`, and the project's hooks (`.claude/settings.json`) print it at the start
-of every turn. Start a new theme with `npm run run-state -- start <id>`. Adopt one begun before run state with
+approvals in the worktree's Git directory (`<git-dir>/new-theme/<id>/state.json`, where no command on the working tree
+reaches it; `run-state show` prints the path), and the project's hooks (`.claude/settings.json`) print it at the start
+of every turn. The evidence the run writes (pool, synthesis, previews, notes, packets) stays in `.tmp/new-theme/<id>/`. Start a new theme with `npm run run-state -- start <id>`. Adopt one begun before run state with
 `--at <stage> --approved A1=<sha>[,A2=<sha>]`, naming the revisions the author approved. It opens A1 once, for the
 reference pool, then continues at that stage. An existing state wins. One run per worktree.
 
@@ -63,8 +64,8 @@ reference pool, then continues at that stage. An existing state wins. One run pe
   for the design loop's score of the revision it reviewed, and `npm run run-state -- audit <id> <report.json>` for the
   gate's process audit.
 - **The author ends a run** by answering Stop here at a gate. `next` resumes at that gate and turns the hooks back on.
-  To release a checkout by hand, the author deletes `.tmp/new-theme/active`: the hooks go quiet and `run-state`
-  refuses to move the run until `start <id>` resumes it.
+  To release a checkout by hand, the author runs `rm "$(git rev-parse --git-dir)/new-theme/active"`: the hooks go quiet
+  and `run-state` refuses to move the run until `start <id>` resumes it.
 - **A visible change found at handover** goes back through B: `npm run run-state -- next <id> notes`.
 - **Needs Claude Code 2.1.335 or later** (the `Interrupt` event that clears a dismissed question; `"onFailure":
   "block"`, which refuses a tool call when the hook can't start, needs 2.1.295).

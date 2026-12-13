@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // The entry the hooks in .claude/settings.json run (#103). Plain JavaScript, so a session in a checkout that holds no
-// new-theme run pays one Node start and one file check, whatever Node it runs: the guards themselves
-// (scripts/run-state-hook.ts) load only when `.tmp/new-theme/active` exists.
+// new-theme run pays one Node start and a few file checks, whatever Node it runs: the guards themselves
+// (scripts/run-state-hook.ts) load only when the checkout's Git directory holds `new-theme/active`.
 //
 // The run is found by walking up, from the file a tool would change, the event's `cwd` and the launch directory in
-// turn, to the first folder holding `.tmp/new-theme/active`: a session working in a worktree, its Builder submodule or
-// a scratch folder still meets the run of the checkout it touches. While a run is active a guard that can't load or
-// fails refuses the tool call, and `"onFailure": "block"` in settings does the same if this process can't start at all.
+// turn, to the first checkout whose Git directory holds `new-theme/active` (a linked worktree's `.git` file names its
+// own): a session working in a worktree, its Builder submodule or a scratch folder still meets the run of the checkout
+// it touches. While a run is active a guard that can't load or fails refuses the tool call, and `"onFailure": "block"`
+// in settings does the same if this process can't start at all.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 let input = {};
@@ -19,15 +20,30 @@ try {
 }
 const event = input.hook_event_name ?? '';
 
-/** The first folder up from `from` that holds a run, with its marker: a theme ID, or why it can't be read. */
+/** A checkout's Git directory, or nothing when `dir` holds no `.git`. */
+function gitDir(dir) {
+  const dotGit = join(dir, '.git');
+  try {
+    if (statSync(dotGit).isDirectory()) return dotGit;
+    const pointer = /^gitdir:\s*(.+)$/m.exec(readFileSync(dotGit, 'utf8'));
+    return pointer ? resolve(dir, pointer[1].trim()) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The first checkout up from `from` that holds a run, with its marker: a theme ID, or why it can't be read. */
 function find(from) {
   let dir = resolve(from);
   for (;;) {
-    try {
-      return { root: dir, active: readFileSync(join(dir, '.tmp', 'new-theme', 'active'), 'utf8').trim() || '(empty marker)' };
-    } catch (e) {
-      // Only a marker that isn't there means no run here; one that can't be read is a run the guards can't see.
-      if (e?.code !== 'ENOENT' && e?.code !== 'ENOTDIR') return { root: dir, active: '(unreadable marker)' };
+    const git = gitDir(dir);
+    if (git) {
+      try {
+        return { root: dir, active: readFileSync(join(git, 'new-theme', 'active'), 'utf8').trim() || '(empty marker)' };
+      } catch (e) {
+        // Only a marker that isn't there means no run here; one that can't be read is a run the guards can't see.
+        if (e?.code !== 'ENOENT' && e?.code !== 'ENOTDIR') return { root: dir, active: '(unreadable marker)' };
+      }
     }
     const up = dirname(dir);
     if (up === dir) return undefined;

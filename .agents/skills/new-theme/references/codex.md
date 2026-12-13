@@ -92,7 +92,7 @@ the gate.
 > You are auditing how a SiteOrigin Builder theme run reached Gate <gate>, round <round>, for `<id>`. You are in a
 > read-only sandbox: read files and run read-only commands (`git log`, `git diff`, `cat`), but do not write any. Read
 > `.agents/skills/new-theme/SKILL.md` ("Run state", "Author decisions") and `references/owner-review.md`, then the
-> packet `<packet path>`, the run state `.tmp/new-theme/<id>/state.json`, `themes/<id>/BRIEF.md`, `themes/<id>/REVIEW.md`,
+> packet `<packet path>`, the run state (the path `npm run run-state -- show <id>` prints), `themes/<id>/BRIEF.md`, `themes/<id>/REVIEW.md`,
 > `.tmp/new-theme/<id>/pool.json`, `.tmp/new-theme/<id>/synthesis.json` and the commits since `<baseline>`
 > (`git log --stat <baseline>..HEAD`).
 >

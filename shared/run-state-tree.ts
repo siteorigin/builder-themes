@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 export const REVISION_FILE = 'showcase-revision.json';
 
@@ -89,15 +89,27 @@ export function rendererDigest(root: string, mix: string[] = []): string {
     hash.update(readFileSync(join(root, f)));
     hash.update('\0');
   }
-  for (const theme of [...mix].sort()) hash.update(`mix ${theme} ${existsSync(join(root, 'themes', theme)) ? themeTreeDigest(root, theme) : 'missing'}\0`);
+  for (const theme of mixed(mix)) hash.update(`mix ${theme} ${existsSync(join(root, 'themes', theme)) ? themeTreeDigest(root, theme) : 'missing'}\0`);
   return hash.digest('hex');
+}
+
+/** The themes a Mixed page draws from: those named, and Foundation for its fixture, which renders Foundation's own. */
+function mixed(mix: string[]): string[] {
+  return [...new Set([...mix, ...(mix.includes('foundation-alt') ? ['foundation'] : [])])].sort();
 }
 
 /** When a file the renderer reads (see `rendererDigest`) last changed, in milliseconds since the epoch. */
 export function rendererNewestChange(root: string, mix: string[] = []): number {
   let newest = 0;
   for (const f of rendererFiles(root)) newest = Math.max(newest, statSync(join(root, f)).mtimeMs);
-  for (const theme of mix) if (existsSync(join(root, 'themes', theme))) newest = Math.max(newest, newestChange(root, theme));
+  for (const theme of mixed(mix)) if (existsSync(join(root, 'themes', theme))) newest = Math.max(newest, newestChange(root, theme));
+  // The Builder's checked-out commit: its HEAD file moves when the submodule is updated.
+  try {
+    const head = execFileSync('git', ['rev-parse', '--git-path', 'HEAD'], { cwd: join(root, 'builder'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefined } }).trim();
+    newest = Math.max(newest, statSync(resolve(root, 'builder', head)).mtimeMs);
+  } catch {
+    // No Builder checkout.
+  }
   return newest;
 }
 

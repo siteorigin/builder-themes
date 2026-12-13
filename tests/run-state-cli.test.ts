@@ -76,7 +76,8 @@ function denied(out: Record<string, any> | undefined): boolean {
 }
 const edit = (file: string) => hook({ hook_event_name: 'PreToolUse', tool_name: 'Edit', tool_input: { file_path: join(dir, file) } });
 const bash = (command: string) => hook({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command } });
-const state = (): RunState => JSON.parse(readFileSync(join(dir, '.tmp/new-theme', T, 'state.json'), 'utf8'));
+const state = (): RunState => JSON.parse(readFileSync(join(dir, '.git/new-theme', T, 'state.json'), 'utf8'));
+const MARKER = '.git/new-theme/active';
 
 function ask(question: string, id: string, over: Record<string, unknown> = {}) {
   return hook({
@@ -186,15 +187,16 @@ describe('a new-theme run, held to its steps', () => {
   it('refuses edits, questions and writes outside the step', () => {
     expect(denied(edit(`themes/${T}/BRIEF.md`))).toBe(false);
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
-    expect(denied(edit('.tmp/new-theme/quill/state.json'))).toBe(true);
+    expect(denied(edit('.git/new-theme/quill/state.json'))).toBe(true);
+    expect(denied(hook({ hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: { file_path: join(dir, '.git/new-theme/quill/state.json') } }))).toBe(true);
     expect(denied(edit('.claude/settings.json'))).toBe(true);
     expect(denied(edit('.tmp/new-theme/quill/pool.json'))).toBe(false);
     expect(hook({ hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: { file_path: join(tmpdir(), 'elsewhere.txt') } })).toBeUndefined();
     expect(denied(ask('Body 18 or 20 px?', 'q0'))).toBe(true);
-    expect(denied(bash('echo {} > .tmp/new-theme/quill/state.json'))).toBe(true);
-    expect(denied(bash('rm -rf .tmp/new-theme/active'))).toBe(true);
+    expect(denied(bash('echo {} > .git/new-theme/quill/state.json'))).toBe(true);
+    expect(denied(bash('rm -rf .git/new-theme/active'))).toBe(true);
     expect(denied(bash('sed -i "" s/a/b/ scripts/run-state-hook.ts'))).toBe(true);
-    expect(denied(bash('cat .tmp/new-theme/quill/state.json'))).toBe(false);
+    expect(denied(bash('cat .git/new-theme/quill/state.json'))).toBe(false);
     expect(denied(bash('node scripts/run-state.ts show quill'))).toBe(false);
     expect(denied(bash('npm run run-state -- next quill'))).toBe(false);
   });
@@ -202,10 +204,10 @@ describe('a new-theme run, held to its steps', () => {
   it('reads where a shell command writes, not which words it mentions', () => {
     expect(denied(bash(`cat > themes/${T}/tokens.ts <<'EOF'\nexport const T = 1;\nEOF`))).toBe(true);
     expect(denied(bash(`cat > .tmp/new-theme/${T}/pool.json <<'EOF'\n{ "a": "> themes/${T}/tokens.ts" }\nEOF`))).toBe(false);
-    expect(denied(bash('cd .tmp/new-theme && rm active'))).toBe(true);
+    expect(denied(bash('cd .git/new-theme && rm active'))).toBe(true);
     expect(denied(bash(`echo x 1> themes/${T}/base.css.ts`))).toBe(true);
     expect(denied(bash(`echo x &> themes/${T}/base.css.ts`))).toBe(true);
-    expect(denied(bash(`python3 -c "from pathlib import Path; Path('.tmp/new-theme/${T}/state.json').write_text('{}')"`))).toBe(true);
+    expect(denied(bash(`python3 -c "from pathlib import Path; Path('.git/new-theme/${T}/state.json').write_text('{}')"`))).toBe(true);
     expect(denied(bash('rg -n rm .agents/skills'))).toBe(false);
     expect(denied(bash('cat .agents/skills/new-theme/SKILL.md > /tmp/skill.md'))).toBe(false);
     expect(denied(bash('npm run run-state -- show quill > /tmp/x 2>&1'))).toBe(false);
@@ -217,37 +219,43 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('ls >&-'))).toBe(false);
     expect(denied(bash(`git status # > themes/${T}/tokens.ts`))).toBe(false);
     expect(denied(bash(`dd if=/dev/zero of=themes/${T}/tokens.ts count=1`))).toBe(true);
-    // Removing or replacing a folder counts for everything in it, the marker included.
-    expect(denied(bash('rm -rf .tmp/new-theme'))).toBe(true);
-    expect(denied(bash('rm -rf .tmp'))).toBe(true);
+    // The run's state lives in the Git directory, so tidying the working tree can't switch the hooks off.
+    expect(denied(bash('rm -rf .tmp/new-theme'))).toBe(false);
+    expect(denied(bash('rm -rf .tmp/*'))).toBe(false);
+    expect(denied(bash('git stash push --all -m save'))).toBe(false);
+    expect(denied(bash('git clean -ndx'))).toBe(false);
+    expect(denied(bash('rm -rf .git'))).toBe(true);
     expect(denied(bash('rm -rf .'))).toBe(true);
-    expect(denied(bash('mv /tmp/active .tmp/new-theme/'))).toBe(true);
+    expect(denied(bash('mv /tmp/active .git/new-theme/'))).toBe(true);
     expect(denied(bash('rm -rf /tmp/run-state-scratch'))).toBe(false);
     expect(denied(bash('mkdir -p .tmp/scratch'))).toBe(false);
-    // rsync with a trailing slash copies what the folder holds.
-    write('.tmp/staged/active', 'other\n');
-    expect(denied(bash('rsync -a .tmp/staged/ .tmp/new-theme/'))).toBe(true);
-    expect(denied(bash('cp -R .tmp/staged/. .tmp/new-theme'))).toBe(true);
-    expect(denied(bash('rsync -an .tmp/staged/ .tmp/new-theme/'))).toBe(false);
-    expect(denied(bash('cp .tmp/staged/active .tmp/scratch/'))).toBe(false);
-    expect(denied(bash('git restore --staged .'))).toBe(false);
-    expect(denied(bash('cp -R .tmp/staged/ .tmp/new-theme/'))).toBe(true);
+    // Moving what holds the run away is refused wherever it goes.
+    expect(denied(bash('mv scripts/run-state-hook.ts /tmp/'))).toBe(true);
+    expect(denied(bash('mv scripts /tmp/'))).toBe(true);
+    // A copy into a folder above what holds the run is refused only when a source would land on it: as itself, or with
+    // a trailing slash as what it holds.
+    write('.tmp/staged/run-state.ts', 'export {};\n');
+    expect(denied(bash('rsync -a .tmp/staged/ scripts/'))).toBe(true);
+    expect(denied(bash('cp -R .tmp/staged/. scripts'))).toBe(true);
+    expect(denied(bash('cp -R .tmp/staged/ scripts/'))).toBe(true);
+    expect(denied(bash('rsync -an .tmp/staged/ scripts/'))).toBe(false);
+    expect(denied(bash('cp .tmp/staged/run-state.ts .tmp/scratch/'))).toBe(false);
     write('.tmp/scratch-only/note.txt', 'scratch\n');
-    expect(denied(bash('rsync -a --delete .tmp/scratch-only/ .tmp/new-theme/'))).toBe(true);
-    expect(denied(bash('rsync -a .tmp/scratch-only/ .tmp/new-theme/'))).toBe(false);
-    // A copy into a folder above the run's files is refused only when a source would land on one of them.
-    write(`.tmp/copy/${T}/pool.json`, '{}\n');
-    expect(denied(bash('cp -R .tmp/copy/quill .tmp/new-theme/'))).toBe(false);
-    write(`.tmp/copy/${T}/state.json`, '{}\n');
-    expect(denied(bash('cp -R .tmp/copy/quill .tmp/new-theme/'))).toBe(true);
-    expect(denied(bash('rsync -a --delete .tmp/scratch-only/ .tmp/new-theme/quill/packets/'))).toBe(true);
+    expect(denied(bash('rsync -a --delete .tmp/scratch-only/ scripts/'))).toBe(true);
+    expect(denied(bash('rsync -a --delay-updates .tmp/scratch-only/ scripts/'))).toBe(false);
+    expect(denied(bash('rsync -a .tmp/scratch-only/ scripts/'))).toBe(false);
+    expect(denied(bash('cp docs/THEMES.md ..'))).toBe(false);
+    expect(denied(bash('git restore --staged .'))).toBe(false);
+    // A link carries its own name: a dangling one, or one to a folder, still lands as itself.
+    mkdirSync(join(dir, '.tmp/backup'), { recursive: true });
+    symlinkSync(join(dir, '.tmp/nowhere'), join(dir, '.tmp/backup/run-state.ts'));
+    expect(denied(bash('rsync -a .tmp/backup/ scripts/'))).toBe(true);
+    symlinkSync(join(dir, '.tmp/copy'), join(dir, '.tmp/run-state.ts'));
+    expect(denied(bash('mv .tmp/run-state.ts scripts/'))).toBe(true);
+    rmSync(join(dir, '.tmp/run-state.ts'));
     // A folder copied into the theme is left to the Git checks at next and the packet, which refuse it.
     write(`.tmp/copy/${T}/tokens.ts`, 'export const T = 2;\n');
     expect(denied(bash('cp -R .tmp/copy/quill themes/'))).toBe(false);
-    // A link named like the marker replaces it whatever it points to.
-    symlinkSync(join(dir, '.tmp/copy'), join(dir, '.tmp/active'));
-    expect(denied(bash('mv .tmp/active .tmp/new-theme/'))).toBe(true);
-    rmSync(join(dir, '.tmp/active'));
     // A session working elsewhere still meets the run of the checkout it edits.
     expect(denied(hook({ hook_event_name: 'PreToolUse', tool_name: 'Edit', cwd: tmpdir(), tool_input: { file_path: join(dir, `themes/${T}/tokens.ts`) } }))).toBe(true);
   });
@@ -281,7 +289,7 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('git restore -s0123abc scripts/run-state-hook.ts'))).toBe(true);
     expect(denied(bash('cd scripts && git restore --source=0123abc -- run-state-hook.ts'))).toBe(true);
     expect(denied(bash('git restore scripts/run-state-hook.ts'))).toBe(false);
-    expect(denied(bash('git clean -fdx'))).toBe(true);
+    expect(denied(bash('git -C scripts restore --source=0123abc -- run-state-hook.ts'))).toBe(true);
     expect(denied(bash('git clean -fd docs'))).toBe(false);
     expect(denied(bash('git reset --hard'))).toBe(false);
     sh('git', ['reset', '-q']);
@@ -529,25 +537,25 @@ describe('a new-theme run, held to its steps', () => {
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('stopped');
     expect(edit(`themes/${T}/tokens.ts`)).toBeUndefined();
-    write('.tmp/new-theme/active', 'other\n');
+    write(MARKER, 'other\n');
     expect(cli('next', T).out).toMatch(/holds other's run/);
-    rmSync(join(dir, '.tmp/new-theme/active'));
+    rmSync(join(dir, MARKER));
     // Resuming puts the hooks back on.
     r = cli('next', T);
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('gate-A2');
-    expect(readFileSync(join(dir, '.tmp/new-theme/active'), 'utf8').trim()).toBe(T);
+    expect(readFileSync(join(dir, MARKER), 'utf8').trim()).toBe(T);
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
   });
 
   it('stalls a run whose hooks were switched off, and refuses when the marker names no run', () => {
-    rmSync(join(dir, '.tmp/new-theme/active'));
+    rmSync(join(dir, MARKER));
     expect(cli('packet', T).out).toMatch(/hooks are off/);
     expect(cli('next', T).out).toMatch(/hooks are off/);
-    write('.tmp/new-theme/active', 'ghost\n');
+    write(MARKER, 'ghost\n');
     // A guard that fails refuses, rather than letting the edit through.
     expect(() => denied(edit(`themes/${T}/tokens.ts`))).toThrow(/ghost, which has no run state/);
-    write('.tmp/new-theme/active', `${T}\n`);
+    write(MARKER, `${T}\n`);
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
   });
 
