@@ -456,8 +456,9 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['cta', 'action', 'call', 'banner', 'closing', 'join', 'volunteer', 'donate', 'subscribe', 'sign'],
     description: 'A closing call to action with one or two buttons',
     props: {
-      heading: 'Two hours a week keeps the Tuesday evening open',
-      lead: 'No experience needed. Come to a Tuesday, meet the team and decide afterward.',
+      heading: 'Help keep the library open on Tuesdays',
+      lead: 'Meet the evening team and try a two-hour shift before you decide.',
+      note: 'No experience needed. We’ll pair you with a regular volunteer.',
       primaryLabel: 'Sign up to volunteer',
       primaryLink: '/volunteer/',
       secondaryLabel: 'Give instead',

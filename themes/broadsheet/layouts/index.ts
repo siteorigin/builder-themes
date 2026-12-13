@@ -303,7 +303,13 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
       ],
       note: ''
     }, muted),
-    b.place('cta.banner', { eyebrow: '', heading: 'Ask about a date', lead: 'Write with the issue you have in mind and a line about what you would like to say.', primaryLabel: 'Write to us', primaryLink: { type: 'email', target: 'ads@example.com' } })
+    b.place('cta.banner', {
+      heading: 'Ask about a date',
+      lead: 'Tell us which issue you have in mind and give us a line about what you would like to say.',
+      primaryLabel: 'Write to the advertising desk',
+      primaryLink: { type: 'email', target: 'ads@example.com' },
+      note: 'We’ll send the available dates and a sample issue.'
+    }, { variant: { layout: 'brief' } })
   ]),
   pageLayout({ id: 'landing', name: 'Subscription offer', description: 'A page of its own for one offer, with no shared menu: the pitch, what comes with it, the rates, questions and one closing notice.', category: 'landing', tags: ['landing', 'subscribe', 'offer', 'campaign'], showHeader: false }, (b) => [
     // A page of its own, without the shared menu: its buttons go to its rates. The closing notice is the one section on

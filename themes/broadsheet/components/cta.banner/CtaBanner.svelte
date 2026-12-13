@@ -1,16 +1,6 @@
 <script>
-	/**
-	 * Broadsheet's notice: no panel and no rules, only type and space. Start-aligned, a large headline takes the wide
-	 * column, and the one-line microcopy (the supporting text) with the action and its text link take the
-	 * narrow one, parted by a generous gutter, the narrow column's last line level with the headline's. Centred, the same
-	 * notice stands in one column in the middle of the page, like a house notice between two stories. Generous space
-	 * above and below, more than a section's, so the notice reads as the page's last word. It opens with one line, the
-	 * headline, and no kicker over it (REVIEW.md D11); the microcopy takes the reading measure, never a narrower cap of
-	 * its own (D4).
-	 *
-	 * Owner's override (house taste over the brief's first draft): no column rule between the two columns; the gutter
-	 * alone parts them. The tone paints the section's ground: there is no inset panel on the brand colour.
-	 */
+	/** A closing notice on the page’s own ground (D11). In a brief notice, keep
+	 * the date or invitation with its headline, and the terms with the links. */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -23,6 +13,8 @@
 		primaryLink = { type: 'email', target: 'hello@example.com' },
 		secondaryLabel = '',
 		secondaryLink = null,
+		note = '',
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'start',
 		so_text,
@@ -34,39 +26,47 @@
 		class: className = ''
 	} = $props();
 
-	const hasHead = $derived(has(eyebrow) || has(heading));
-	const hasAside = $derived(has(lead) || has(primaryLabel) || has(secondaryLabel));
+	const brief = $derived(variant_layout === 'brief');
+	const head = $derived(has(eyebrow) || has(heading) || (brief && has(lead)));
+	// Keep the warning for a button with no destination in Edit, without an empty column on the site.
+	const actions = $derived((has(primaryLabel) && (so_editing || has(primaryLink))) ||
+		(has(secondaryLabel) && (so_editing || has(secondaryLink))));
+	const aside = $derived((!brief && has(lead)) || actions || has(note));
 </script>
 
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, head && aside && 'cta--paired', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
-		{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-		{#if hasHead}
-			<div class={['cta__head', so_o?.head]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['cta__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-			</div>
-		{/if}
-		{#if hasAside}
-			<div class={['cta__aside', so_o?.aside]}>
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
-					<div class={['cta__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
+	<div class={['cta__measure', so_o?.measure]}>
+		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+			{#if head}
+				<div class={['cta__head', so_o?.head]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['cta__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if brief && has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note)}
+				<div hidden={!aside} class={['cta__aside', so_o?.aside]}>
+					{#if !brief && has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if has(primaryLabel) || has(secondaryLabel)}
+						<div hidden={!actions} class={['cta__actions', so_o?.actions]}>
+							{#if has(primaryLabel)}
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+							{/if}
+							{#if has(secondaryLabel)}
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['cta__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 
@@ -76,6 +76,7 @@
 	 * larger than the gaps inside it (REVIEW.md D1, D3). */
 	.cta {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -89,7 +90,12 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The panel is only the measure: no ground, no edge and no corners of its own (an author may still give it some). */
+	.cta__measure {
+		container: notice / inline-size;
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
 	.cta__panel {
 		--cta-split: 7;
 		display: flex;
@@ -99,18 +105,16 @@
 		justify-content: center;
 		row-gap: var(--so-space-md);
 		width: 100%;
-		max-width: var(--so-container-content);
-		margin-inline: auto;
 	}
 	/* Centred from tablet width, on the masthead's axis; on a phone it shares the page's start edge. */
-	@media (min-width: 600px) {
+	@container notice (min-width: 35rem) {
 		:where(.cta--layout-default) .cta__panel {
 			align-items: center;
 			text-align: center;
 		}
 	}
 	.cta__head,
-	.cta__aside {
+	.cta__aside:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		align-items: inherit;
@@ -120,12 +124,14 @@
 	 * headline `space.md` over the standfirst and the standfirst `space.xl` over the button, so the standfirst reads
 	 * with the headline above it rather than with the button; with no standfirst the button keeps `space.xl` under the
 	 * headline. */
-	.cta__panel:where(:not(:has(.cta__lead))) {
+	.cta__panel:where(:not(:has(.cta__lead)), .cta--layout-brief *) {
 		row-gap: var(--so-space-xl);
 	}
 
-	.cta__eyebrow {
+	.cta__eyebrow:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-lg);
+	}
+	.cta__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -150,7 +156,7 @@
 		text-wrap: balance;
 	}
 	/* The centred notice closes a page rather than opening one: a section heading's size, under the lead story's. */
-	.cta__heading:where(.cta--layout-default *) {
+	.cta__heading:where(.cta--layout-default *, .cta--layout-brief *) {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -176,7 +182,7 @@
 	.cta__lead:where(.cta--layout-default *) {
 		text-align: start;
 	}
-	@media (min-width: 600px) {
+	@container notice (min-width: 35rem) {
 		.cta__lead:where(.cta--layout-default *) {
 			text-align: center;
 			text-wrap: balance;
@@ -184,7 +190,7 @@
 	}
 
 	/* Stacked full width on a phone, the text link under the button; a row from tablet up. */
-	.cta__actions {
+	.cta__actions:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
@@ -197,21 +203,15 @@
 	:where(.cta__actions) :global(.cta__action) {
 		width: 100%;
 	}
-	/* A text link stands alone here: at least 24 px tall, and 44 px on a touch screen, on any host. */
+	/* A free-standing text link keeps the full tap area on any host. */
 	:where(.cta__actions) :global(.cta__link) {
 		align-self: center;
-		min-block-size: 24px;
+		min-block-size: 44px;
 	}
-	:where(.cta--layout-start .cta__actions) :global(.cta__link) {
+	:where(.cta--layout-start .cta__actions, .cta--layout-brief .cta__actions) :global(.cta__link) {
 		align-self: start;
 	}
-	@media (pointer: coarse) {
-		:where(.cta__actions) :global(.cta__link) {
-			min-block-size: 44px;
-		}
-	}
-
-	@media (min-width: 600px) {
+	@container notice (min-width: 35rem) {
 		.cta__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -220,7 +220,7 @@
 			column-gap: var(--so-space-lg);
 			width: auto;
 		}
-		:where(.cta--layout-start) .cta__actions {
+		:where(.cta--layout-start, .cta--layout-brief) .cta__actions {
 			justify-content: start;
 		}
 		:where(.cta__actions) :global(.cta__action) {
@@ -231,34 +231,45 @@
 		}
 	}
 
-	/* Start-aligned from desktop: the headline in the wide column, the microcopy and action in the narrow one, both
-	 * starting on one line, so the headline is read first and the microcopy never stands above it. */
-	@media (min-width: 1024px) {
-		.cta__panel:where(.cta--layout-start *) {
+	.cta__lead:where(.cta__heading + *) {
+		margin-block-start: var(--so-space-md);
+	}
+	.cta__note {
+		max-inline-size: var(--so-container-reading);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		text-wrap: pretty;
+		color: var(--so-color-muted);
+	}
+	.cta__note:where(:not(:first-child, [hidden]:first-child + *)) {
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.cta--tone-inverse) .cta__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* The words take the full width if there is no invitation alongside. */
+	@container notice (min-width: 58rem) {
+		.cta__panel:where(.cta--paired:not(.cta--layout-default) *) {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--cta-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 			align-content: center;
 		}
-		.cta__head:where(.cta--layout-start *) {
-			grid-column: 1;
+		.cta__panel:where(.cta--paired.cta--layout-brief *) {
+			align-items: center;
+		}
+		.cta__head:where(.cta--layout-brief *),
+		.cta__aside:where(.cta--layout-brief *) {
 			align-items: start;
 		}
-		.cta__aside:where(.cta--layout-start *) {
-			grid-column: 2;
-			align-items: start;
-		}
-		/* Without a headline the narrow column would stand alone at the start: it takes the full measure instead. */
-		.cta__aside:where(.cta--layout-start *):where(:only-child) {
-			grid-column: 1 / -1;
-		}
-		.cta__heading:where(.cta--layout-start *) {
+		.cta__heading:where(.cta--layout-start.cta--paired *) {
 			max-width: 16em;
-		}
-		/* Balanced in its column, so the microcopy's last line is never one stray word. */
-		.cta__lead:where(.cta--layout-start *) {
-			text-wrap: balance;
 		}
 	}
 </style>

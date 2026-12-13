@@ -220,7 +220,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
         b.place('blog.posts', { collection: ESSAYS, category: 'reviews', tag: CURRENT_ISSUE, showCategories: false, heading: 'Reviews', lead: '', count: 2 }, { variant: { layout: 'standard' }, overrides: PLATES }),
         b.place('cta.banner', {
           heading: 'Every essay online, and the paperbacks if you want them',
-          lead: 'Online from $6 a month, with every essay the day it is published. In print for $80 a year: four sewn paperbacks, posted in the first week of each season. Cancel any time.',
+          lead: 'Read every essay online for $6 a month, or get the archive and four sewn paperbacks for $80 a year.',
+          note: 'US postage included. Cancel any time.',
           primaryLabel: SUBSCRIBE.label,
           primaryLink: SUBSCRIBE.link
         }, { variant: { layout: 'default', tone: 'muted' } })
@@ -254,7 +255,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'numerals' }, overrides: { root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.xl') } } } }),
         b.place('cta.banner', {
           heading: 'The next issue is posted in March',
-          lead: 'Subscribe in print by 20 February and the spring issue is posted to you; online, every back issue is yours while you wait.',
+          lead: 'Start a print subscription and read every back issue online while you wait.',
+          note: 'Order by 20 February to start with the spring issue.',
           primaryLabel: SUBSCRIBE.label,
           primaryLink: SUBSCRIBE.link
         }, { variant: { tone: 'muted' } })
