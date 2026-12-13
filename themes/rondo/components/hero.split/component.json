@@ -434,7 +434,7 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand color"
+					"label": "Brand"
 				}
 			}
 		},
@@ -568,5 +568,29 @@
 				]
 			}
 		]
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
 	}
 }

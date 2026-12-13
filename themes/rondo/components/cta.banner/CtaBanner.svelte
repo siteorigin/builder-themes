@@ -29,6 +29,7 @@
 		image = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -40,15 +41,20 @@
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
 	const layout = $derived(['picture', 'still'].includes(variant_layout) && !has(image) ? 'default' : variant_layout);
+	// SoLink keeps an unfinished button available in Edit. Elsewhere it leaves it out, and the step
+	// for it must go too. Keep both labels marked so the editor can still flag a missing destination.
+	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'text' : 'light');
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const showActions = $derived((so_editing === true && hasActions) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	const showContent = $derived(hasCopy || showActions);
 </script>
 
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={['cta', 'so-section', !showContent && 'cta--picture-only', `cta--tone-${variant_tone}`, `cta--layout-${layout}`, so_o?.root, className]}
+	hidden={so_editing !== true && !showContent && !so_px?.panel && !['picture', 'still'].includes(layout)} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
-		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel, layout === 'picture' && so_o?.field]}>
+		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel, layout === 'picture' && so_o?.field]} hidden={!showContent && !so_px?.panel}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 			{#if hasCopy}
 				<div class={['cta__copy', so_o?.content]}>
@@ -60,12 +66,12 @@
 				</div>
 			{/if}
 			{#if hasActions}
-				<div class={['cta__actions', so_o?.actions]}>
+				<div class={['cta__actions', so_o?.actions]} hidden={!showActions}>
 					{#if has(primaryLabel)}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="light" class={['cta__primary', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
 					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__secondary', so_o?.link]}>{secondaryLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={[secondaryAppearance === 'light' ? 'cta__primary' : 'cta__secondary', so_o?.link]}>{secondaryLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}
@@ -167,7 +173,7 @@
 	.cta__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -383,7 +389,7 @@
 	.cta__actions:where(.cta--layout-letter *) {
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	/* The address runs the page's width, shrinking before it would break. */
 	:where(.cta--layout-letter .cta__actions) :global(.cta__primary) {
@@ -558,5 +564,15 @@
 			padding-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) var(--so-space-2xl);
 			padding-block: var(--so-space-2xl);
 		}
+	}
+
+	:where(.cta--picture-only) .cta__figure {
+		grid-column: 1 / -1;
+	}
+
+	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
+	.cta:where([hidden]),
+	.cta :where([hidden]) {
+		display: none;
 	}
 </style>

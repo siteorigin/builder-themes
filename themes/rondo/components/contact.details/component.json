@@ -491,5 +491,29 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"action"
+				]
+			]
+		},
+		"items.label": [
+			{
+				"has": [
+					"items.value"
+				]
+			},
+			{
+				"lacks": [
+					"items.value"
+				]
+			}
+		]
 	}
 }

@@ -128,7 +128,7 @@
 				"assetId": null,
 				"alt": "Printed identity, packaging and a website for one project, laid out together"
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A wide project photograph, screenshot or spread. Check the picture focus on a phone, where a taller crop shows.",
 			"group": "Picture"
 		},
 		"frameTitle": {
@@ -137,7 +137,16 @@
 			"default": "Project title, year",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty and the frame has no title bar.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
@@ -146,6 +155,22 @@
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true
+		},
+		"captionBelow": {
+			"type": "boolean",
+			"group": "Picture",
+			"default": false,
+			"label": "Caption below the picture",
+			"description": "Give a short credit its own strip. Long captions always move below the picture.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "full"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -490,12 +515,21 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"objectFit"
 			]
 		},
 		"caption": {
 			"nodeId": "caption",
 			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Picture title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -576,5 +610,38 @@
 				"caption": "Packaging and stationery, photographed in the studio."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"frameTitle": {
+			"variant": {
+				"frame": [
+					"window"
+				]
+			}
+		}
+	}
 }

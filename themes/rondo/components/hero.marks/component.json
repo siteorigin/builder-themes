@@ -477,5 +477,15 @@
 				}
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"strip",
+					"action"
+				]
+			]
+		}
+	}
 }

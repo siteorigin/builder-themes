@@ -107,7 +107,23 @@
 			"label": "Image",
 			"default": null,
 			"group": "Media",
-			"description": "Shown by the two layouts with a picture: beside the field, or under it across the page."
+			"description": "Shown by the two layouts with a picture: beside the field, or under it across the page.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "still"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -624,5 +640,31 @@
 				"secondaryLabel": "See this week’s flavours"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panel",
+					"field",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panel",
+					"field",
+					"actions",
+					"link"
+				]
+			]
+		}
+	}
 }

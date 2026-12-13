@@ -31,6 +31,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
+		captionBelow = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -42,7 +43,13 @@
 	} = $props();
 
 	const hasTitle = $derived(has(eyebrow) || has(heading));
+	// SoLink keeps an unfinished button available in Edit. Elsewhere it leaves it out, and the step
+	// for it must go too. Keep both labels marked so the editor can still flag a missing destination.
+	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const showActions = $derived((so_editing === true && hasActions) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	const showCopy = $derived(has(lead) || showActions);
+	const showContent = $derived(has(eyebrow) || has(heading) || showCopy);
 	const hasCopy = $derived(has(lead) || hasActions);
 	// The picture, its field and its caption: drawn when there is a picture, and in the editor's Edit view so an empty one
 	// can be chosen. A published hero with no picture shows no empty frame and no caption about a picture that is not there.
@@ -63,14 +70,16 @@
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
 		!showFigure && 'hero--bare',
+		variant_frame === 'full' && has(caption) && (captionBelow || [...caption].length > 72) && 'hero--caption-below',
+		!hasTitle && 'hero--no-title',
 		so_o?.root,
 		className
 	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={so_editing !== true && !showContent && !showFigure} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasTitle || hasCopy}
-			<div class={['hero__intro', so_o?.content]}>
+			<div class={['hero__intro', so_o?.content]} hidden={!showContent}>
 				{#if hasTitle}
 					<div class={['hero__title', so_o?.title]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -90,15 +99,15 @@
 					<div class={['hero__inset', so_o?.inset]} aria-hidden="true"></div>
 				{/if}
 				{#if hasCopy}
-					<div class={['hero__copy', !has(lead) && 'hero__copy--actions', so_o?.copy]}>
+					<div class={['hero__copy', !has(lead) && 'hero__copy--actions', so_o?.copy]} hidden={!showCopy}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
-							<div class={['hero__actions', so_o?.actions]}>
+							<div class={['hero__actions', so_o?.actions]} hidden={!showActions}>
 								{#if has(primaryLabel)}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
 								{#if has(secondaryLabel)}
-									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}
@@ -111,7 +120,7 @@
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
 					<div class="hero__chrome">
-						{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
+						<span data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</span>
 					</div>
 				{/if}
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
@@ -196,7 +205,7 @@
 	.hero__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -421,10 +430,10 @@
 	   picture reaches the first screen. */
 	@media (min-width: 1024px) {
 		.hero {
-			padding-block-start: var(--so-space-3xl);
+			padding-block-start: var(--so-space-2xl);
 		}
 		.hero__inner {
-			row-gap: var(--so-space-xl);
+			row-gap: var(--so-space-lg);
 		}
 		.hero__intro,
 		.hero__figure {
@@ -438,7 +447,7 @@
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 			/* A display line's descenders reach the foot of its box, so the copy keeps a full step clear of them. */
-			row-gap: var(--so-space-xl);
+			row-gap: var(--so-space-lg);
 		}
 		.hero__title {
 			grid-column: 1 / -2;
@@ -497,7 +506,7 @@
 	.hero__intro:where(.hero--frame-full:not(.hero--bare) *) {
 		position: relative;
 		z-index: 1;
-		margin-block-start: calc(-3.5rem * var(--hero-picture-rise) / 100);
+		margin-block-start: calc(-1 * (var(--so-space-2xl) + var(--so-space-xs)) * var(--hero-picture-rise) / 100);
 	}
 	.hero__title:where(.hero--frame-full:not(.hero--bare) *) {
 		--hero-title-ground: var(--so-color-opening, var(--so-color-background));
@@ -585,5 +594,29 @@
 			aspect-ratio: auto;
 			height: 40rem;
 		}
+	}
+
+	/* A short credit can sit on a picture. A long one takes a strip to itself, even with
+	   the largest rise set. A lead without a title has no solid step behind it. */
+	:where(.hero--caption-below) .hero__caption {
+		position: static;
+		padding: var(--so-space-sm) max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2);
+	}
+	:where(.hero--caption-below) .hero__figure {
+		gap: 0;
+	}
+	:where(.hero--frame-full.hero--no-title, .hero--caption-below) .hero__intro {
+		--hero-rise: 0px;
+		margin-block-start: 0;
+	}
+	:where(.hero--frame-full.hero--no-title) .hero__copy {
+		padding-block-start: var(--so-space-lg);
+		padding-inline-start: 0;
+	}
+
+	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
+	.hero:where([hidden]),
+	.hero :where([hidden]) {
+		display: none;
 	}
 </style>

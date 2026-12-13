@@ -40,7 +40,12 @@
 		class: className = ''
 	} = $props();
 
+	// SoLink keeps an unfinished button available in Edit. Elsewhere it leaves it out, and the step
+	// for it must go too. Keep both labels marked so the editor can still flag a missing destination.
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const showActions = $derived((so_editing === true && hasActions) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	const showCopy = $derived(has(lead) || showActions);
+	const showContent = $derived(has(eyebrow) || has(heading) || showCopy);
 	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
 	// yet is left out of the published site, so it does not count.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
@@ -61,6 +66,8 @@
 	class={[
 		'hero',
 		'so-section',
+		!showContent && 'hero--picture-only',
+		!showCopy && 'hero--no-copy',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		!showFigure && 'hero--bare',
@@ -69,11 +76,11 @@
 		so_o?.root,
 		className
 	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={so_editing !== true && !showContent && !showFigure} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasContent}
-			<div class="hero__content">
+			<div class="hero__content" hidden={!showContent}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -85,10 +92,10 @@
 				{/if}
 				{#if has(lead) || hasActions}
 					<!-- The standfirst and buttons, which step down beside the picture. -->
-					<div class={['hero__copy', so_o?.content]}>
+					<div class={['hero__copy', so_o?.content]} hidden={!showCopy}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
-							<div class={['hero__actions', so_o?.actions]}>
+							<div class={['hero__actions', so_o?.actions]} hidden={!showActions}>
 								{#if has(primaryLabel)}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
@@ -119,6 +126,7 @@
 	   may give its openings colours of their own (color.opening and the rest); without them they are the page's. */
 	.hero {
 		--hero-step-scale: 100;
+		--hero-overlap: calc(var(--so-space-2xl) + var(--so-space-xl));
 		--hero-ground: var(--so-color-opening, var(--so-color-background));
 		--hero-ink: var(--so-color-on-opening, var(--so-color-text));
 		--hero-field: var(--so-color-opening-field, var(--so-color-field, var(--so-color-brand)));
@@ -185,7 +193,7 @@
 	.hero__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -324,10 +332,10 @@
 	   the field's foot. */
 	@media (max-width: 1023.98px) {
 		.hero__copy:where(:not(.hero--bare *, .hero--layout-cover *)) {
-			padding-block-end: calc(var(--so-space-xl) + 6rem);
+			padding-block-end: calc(var(--so-space-xl) + 2 * var(--so-space-2xl));
 		}
 		.hero__figure:where(:not(.hero--layout-cover *)) {
-			margin-block-start: -6rem;
+			margin-block-start: calc(-2 * var(--so-space-2xl));
 			padding-inline-start: var(--hero-step);
 		}
 		.hero__figure:where(:only-child) {
@@ -421,15 +429,15 @@
 		}
 		.hero__copy:where(.hero--tone-default:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
 			order: 2;
-			margin-block-start: -5rem;
-			padding-block: calc(5rem + var(--so-space-lg)) var(--so-space-xl);
+			margin-block-start: calc(-1 * var(--hero-overlap));
+			padding-block: calc(var(--hero-overlap) + var(--so-space-lg)) var(--so-space-xl);
 		}
 
 		/* With the picture first, a phone keeps the stair: the picture runs off the start edge, the field climbs past it at
 		   the far end, and its foot drops one more step back at the start. */
 		.hero:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare)) {
 			--hero-riser: 4.5rem;
-			--hero-rise: calc((100vw - var(--hero-riser)) * 0.75 - 5rem + var(--so-space-xl));
+			--hero-rise: calc((100vw - var(--hero-riser)) * 0.75 - var(--hero-overlap) + var(--so-space-xl));
 		}
 		.hero__figure:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *) {
 			width: calc(100% + 2 * var(--so-container-gutter) - var(--hero-riser));
@@ -845,5 +853,35 @@
 			flex-direction: column;
 			align-items: stretch;
 		}
+	}
+
+	/* Only the copy's field can sit behind a picture. Without that field, keep the title clear
+	   and leave the picture on its own step. */
+	@media (max-width: 1023.98px) {
+		:where(.hero--no-copy:not(.hero--layout-cover, .hero--layout-advert)) .hero__figure {
+			margin-block-start: var(--so-space-xl);
+		}
+	}
+	.hero__figure:where(.hero--picture-only *) {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		min-height: 0;
+		aspect-ratio: 16 / 9;
+	}
+	:where(.hero--picture-only .hero__figure) :global(.hero__media) {
+		inset: 0;
+		width: 100%;
+	}
+	.hero__figure:where(.hero--picture-only *)::before {
+		display: none;
+	}
+
+	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
+	.hero:where([hidden]),
+	.hero :where([hidden]) {
+		display: none;
 	}
 </style>

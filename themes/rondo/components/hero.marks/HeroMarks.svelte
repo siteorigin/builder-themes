@@ -37,8 +37,8 @@
 	const pictured = $derived(so_editing === true || has(image));
 	/** A long heading, or one with a long word, takes a smaller size so that it holds its column. */
 	const long = $derived(String(heading ?? '').length > 44 || /\S{12,}/.test(String(heading ?? '')));
-	const action = $derived(has(actionLabel) && has(actionLink));
-	const strip = $derived(has(note) || action);
+	const action = $derived(has(actionLabel));
+	const strip = $derived(has(note) || (action && (so_editing === true || has(actionLink))));
 	const words = $derived(has(heading) || shown.length > 0 || (strip && variant_layout === 'standing'));
 	const linkName = (mark) => has(mark.label) ? mark.label : mark.image?.decorative ? '' : mark.image?.alt;
 </script>
@@ -46,7 +46,7 @@
 {#snippet closing()}
 	<div class={['marks__strip', so_o?.strip]}>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['marks__note', so_o?.note]}>{note}</p>{/if}
-		{#if action}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="plain" class={['marks__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+		{#if action}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['marks__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 	</div>
 {/snippet}
 
@@ -255,6 +255,10 @@
 	}
 	:where(.marks__strip) :global(.marks__action) {
 		display: inline-flex;
+		padding: 0;
+		border: 0;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 		align-items: center;
 		min-block-size: 44px;
 		min-inline-size: 44px;
@@ -267,6 +271,9 @@
 		text-decoration: underline;
 		text-decoration-thickness: 0.08em;
 		text-underline-offset: 0.25em;
+	}
+	:where(.marks__strip) :global(.marks__action)::after {
+		display: none;
 	}
 	@media (hover: hover) {
 		:where(.marks__strip) :global(.marks__action:where(:hover)) {

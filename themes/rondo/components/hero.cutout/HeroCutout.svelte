@@ -33,7 +33,12 @@
 		class: className = ''
 	} = $props();
 
+	// SoLink keeps an unfinished button available in Edit. Elsewhere it leaves it out, and the step
+	// for it must go too. Keep both labels marked so the editor can still flag a missing destination.
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const showActions = $derived((so_editing === true && hasActions) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	const showCopy = $derived(has(lead) || showActions);
+	const showContent = $derived(has(eyebrow) || has(heading) || showCopy);
 	// The only action is the primary one, whichever field the owner filled.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	// Drawn when there is a picture, and in the editor's Edit view so an empty one can be selected.
@@ -49,11 +54,11 @@
 </script>
 
 <section
-	class={['cutout', 'so-section', `cutout--tone-${variant_tone}`, !showPicture && 'cutout--bare', 'cutout--spacing-none', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={['cutout', 'so-section', !showContent && 'cutout--picture-only', `cutout--tone-${variant_tone}`, !showPicture && 'cutout--bare', 'cutout--spacing-none', so_o?.root, className]}
+	hidden={so_editing !== true && !showContent && !showPicture} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cutout__inner', so_o?.container]}>
-		<div class={['cutout__content', so_o?.content]}>
+		<div class={['cutout__content', so_o?.content]} hidden={!showContent}>
 			{#if has(eyebrow) || has(heading)}
 				<div class="cutout__statement">
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['cutout__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -69,10 +74,10 @@
 				</div>
 			{/if}
 			{#if has(lead) || hasActions}
-				<div class={['cutout__copy', so_o?.copy]}>
+				<div class={['cutout__copy', so_o?.copy]} hidden={!showCopy}>
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cutout__lead', so_o?.lead]}>{lead}</p>{/if}
 					{#if hasActions}
-						<div class={['cutout__actions', so_o?.actions]}>
+						<div class={['cutout__actions', so_o?.actions]} hidden={!showActions}>
 							{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cutout__primary', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 							{#if has(secondaryLabel)}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['cutout__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>{/if}
 						</div>
@@ -293,5 +298,18 @@
 		.cutout__copy:where(.cutout--bare *) {
 			grid-column: 7 / -1;
 		}
+	}
+
+	@media (min-width: 768px) {
+		:where(.cutout--picture-only) .cutout__figure {
+			grid-row: 1 / -1;
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
+	.cutout:where([hidden]),
+	.cutout :where([hidden]) {
+		display: none;
 	}
 </style>

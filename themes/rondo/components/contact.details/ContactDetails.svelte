@@ -55,8 +55,8 @@
 
 <section class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--emphasis-${variant_emphasis}`, so_editing === true && 'contact--editing', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger} hidden={!hasIntro && !action && !methods && so_editing !== true}>
 	<div class={['contact__inner', so_o?.container]}>
-		{#if hasIntro || action}
-			<div class={['contact__content', so_o?.content]}>
+		{#if hasIntro || has(actionLabel)}
+			<div class={['contact__content', so_o?.content]} hidden={!hasIntro && !action}>
 				{#if hasIntro}
 					<div class={['contact__intro', so_o?.intro]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['contact__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -66,7 +66,7 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if action}
+				{#if has(actionLabel)}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>
 				{/if}
 			</div>
@@ -77,16 +77,16 @@
 					{#if present(item)}
 						{@const icon = icons && has(item.icon)}
 						{@const labelled = has(item.label) && has(item.value)}
+						{@const classes = ['contact__value', has(item.link) && 'so-stretched-link', so_o?.value, so_oi?.[item.id]?.value]}
 						<li class={['contact__method', !icon && 'contact__method--plain', !labelled && 'contact__method--single', String(item.value || item.label).length > 36 && 'contact__method--long', so_o?.method, so_oi?.[item.id]?.method]}>
 							{#if icon}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
 							<div class="contact__text">
 								{#if labelled}<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>{/if}
-								<SoLink
-									data-so-text={has(item.value) ? so_text?.('items.value', item.id) : so_text?.('items.label', item.id)}
-									link={item.link}
-									appearance="plain"
-									class={['contact__value', has(item.link) && 'so-stretched-link', so_o?.value, so_oi?.[item.id]?.value]}
-								>{@render value(has(item.value) ? item.value : item.label)}</SoLink>
+								{#if has(item.value)}
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={classes}>{@render value(item.value)}</SoLink>
+								{:else}
+									<SoLink data-so-text={so_text?.('items.label', item.id)} link={item.link} appearance="plain" class={classes}>{item.label}</SoLink>
+								{/if}
 							</div>
 						</li>
 					{/if}
@@ -365,5 +365,9 @@
 		min-width: 44px;
 		min-height: 44px;
 		align-content: center;
+	}
+	.contact:where([hidden]),
+	.contact__content:where([hidden]) {
+		display: none;
 	}
 </style>

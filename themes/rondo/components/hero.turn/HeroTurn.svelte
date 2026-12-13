@@ -32,7 +32,12 @@
 		class: className = ''
 	} = $props();
 
+	// SoLink keeps an unfinished button available in Edit. Elsewhere it leaves it out, and the step
+	// for it must go too. Keep both labels marked so the editor can still flag a missing destination.
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const showActions = $derived((so_editing === true && hasActions) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	const showCopy = $derived(has(lead) || showActions);
+	const showContent = $derived(has(eyebrow) || has(heading) || showCopy);
 	// The only action is the primary one, whichever field the owner filled.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	// Drawn when there is a picture, and in the editor's Edit view so an empty one can be selected.
@@ -43,11 +48,11 @@
 </script>
 
 <section
-	class={['turn', 'so-section', `turn--tone-${variant_tone}`, !showPicture && 'turn--bare', 'turn--spacing-none', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={['turn', 'so-section', !showContent && 'turn--picture-only', `turn--tone-${variant_tone}`, !showPicture && 'turn--bare', 'turn--spacing-none', so_o?.root, className]}
+	hidden={so_editing !== true && !showContent && !showPicture} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['turn__inner', so_o?.container]}>
-		<div class={['turn__content', so_o?.content]}>
+		<div class={['turn__content', so_o?.content]} hidden={!showContent}>
 			{#if has(eyebrow) || has(heading)}
 				<div class="turn__statement">
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['turn__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -62,10 +67,10 @@
 				</div>
 			{/if}
 			{#if has(lead) || hasActions}
-				<div class="turn__copy">
+				<div class="turn__copy" hidden={!showCopy}>
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['turn__lead', so_o?.lead]}>{lead}</p>{/if}
 					{#if hasActions}
-						<div class={['turn__actions', so_o?.actions]}>
+						<div class={['turn__actions', so_o?.actions]} hidden={!showActions}>
 							{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['turn__primary', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 							{#if has(secondaryLabel)}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['turn__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>{/if}
 						</div>
@@ -141,7 +146,7 @@
 		padding-block: var(--so-space-lg);
 	}
 	.turn__eyebrow {
-		margin-block-end: var(--so-space-sm);
+		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -280,5 +285,19 @@
 				transform: rotate(-48deg);
 			}
 		}
+	}
+
+	@media (min-width: 768px) {
+		:where(.turn--picture-only) .turn__figure {
+			grid-row: 1;
+			grid-column: 1 / -1;
+			margin-inline: calc(-1 * var(--turn-edge));
+		}
+	}
+
+	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
+	.turn:where([hidden]),
+	.turn :where([hidden]) {
+		display: none;
 	}
 </style>

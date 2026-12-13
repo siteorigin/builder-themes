@@ -400,9 +400,35 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand color"
+					"label": "Brand"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"secondaryAction"
+				]
+			]
 		}
 	}
 }

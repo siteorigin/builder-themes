@@ -214,5 +214,54 @@
       },
       "note": "2営業日以内にお返事します。"
     }
+  },
+  "one-link": {
+    "variants": { "tone": "muted", "layout": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "The shop behind the sign",
+      "lead": "",
+      "primaryLabel": "Talk",
+      "secondaryLabel": "Our projects",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "note": ""
+    }
+  },
+  "unlinked": {
+    "variants": { "tone": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "A studio for book covers",
+      "lead": "",
+      "primaryLabel": "Tell us about your project",
+      "secondaryLabel": "Meet the team",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" },
+      "note": ""
+    }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Tell us about your project",
+      "secondaryLabel": "Meet the team",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" },
+      "note": " "
+    }
+  },
+  "no-title": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "We make small editions of books for artists and writers.",
+      "primaryLabel": "View editions",
+      "secondaryLabel": "",
+      "note": "",
+      "primaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
   }
 }

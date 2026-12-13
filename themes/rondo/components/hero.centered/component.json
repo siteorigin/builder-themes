@@ -428,5 +428,31 @@
 				"note": "Open until 8 pm on weekdays and on Saturday mornings."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"panel",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"panel",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	}
 }
