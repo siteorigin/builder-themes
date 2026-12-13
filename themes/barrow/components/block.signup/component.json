@@ -498,6 +498,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"campaign": {
+					"label": "Campaign panel"
 				}
 			}
 		}

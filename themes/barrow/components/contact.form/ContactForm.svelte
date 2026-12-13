@@ -699,9 +699,13 @@
 	.so-form:where(.so-form--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
+	/* An orange campaign can carry the shop's ink but not a red error label. Keep the mark,
+	   heavier text and double field edge, and use the panel's checked text colour. */
 	.so-form:where(.so-form--tone-campaign) {
-		--so-form-muted: color-mix(in srgb, var(--so-color-text) 84%, transparent);
+		--so-form-muted: color-mix(in srgb, var(--so-color-text) 86%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 66%, transparent);
 		--so-form-raised: var(--so-color-surface);
+		--so-form-error: var(--so-color-text);
 		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	/* On a dark section the fields are a step above the ground rather than white holes in it, and the browser draws
@@ -1005,6 +1009,9 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-button-weight);
 		color: var(--so-form-error);
+	}
+	:where(.so-form__choices) > .so-form__error {
+		margin-block-start: var(--so-space-2xs);
 	}
 	/* A mark one line tall, level with the first line of a message that wraps. */
 	.so-form__mark {
@@ -1317,6 +1324,11 @@
 	}
 	.so-form__send-label:where(.so-form__send-label--off) {
 		visibility: hidden;
+	}
+
+	:where(.so-form--tone-campaign) .so-form__send:where(:disabled) {
+		--so-btn-fg: var(--so-form-ink);
+		color: var(--so-form-ink);
 	}
 
 	.so-form__status {

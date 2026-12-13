@@ -674,5 +674,15 @@
 				}
 			]
 		}
+	},
+	"on-campaign": {
+		"variants": {
+			"tone": "campaign"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "A note with each new roast",
+			"lead": "Brewing advice and a first look at new coffees."
+		}
 	}
 }

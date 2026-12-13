@@ -765,6 +765,7 @@
 		background: var(--so-color-surface-alt);
 	}
 	.so-header:where(.so-header--surface-campaign) {
+		--header-quiet: 86%;
 		border-color: transparent;
 		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
@@ -963,7 +964,7 @@
 		height: 44px;
 		margin-inline-start: auto;
 		border-radius: var(--so-radius-sm);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--header-quiet, 72%), transparent);
 	}
 	@media (hover: hover) {
 		.so-header__search:where(:hover) {
@@ -1173,7 +1174,7 @@
 		border: 0;
 		border-radius: var(--so-radius-sm);
 		background: transparent;
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--header-quiet, 72%), transparent);
 		cursor: pointer;
 	}
 	.so-header__sub-toggle--named {
@@ -1459,7 +1460,7 @@
 			padding-block: var(--so-space-xs);
 			padding-inline: var(--so-space-sm);
 			border-radius: var(--so-radius-sm);
-			color: color-mix(in srgb, currentColor 72%, transparent);
+			color: color-mix(in srgb, currentColor var(--header-quiet, 72%), transparent);
 			font-size: var(--so-text-body-size);
 			font-weight: var(--so-text-body-weight);
 		}
@@ -1565,7 +1566,7 @@
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-space-sm);
 		border-radius: var(--so-radius-sm);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor var(--header-quiet, 72%), transparent);
 		font-size: var(--so-text-body-size);
 		font-weight: var(--so-text-body-weight);
 	}
@@ -1638,7 +1639,7 @@
 			color: inherit;
 		}
 		:where(.so-header__brand:hover) > .so-header__name {
-			color: color-mix(in srgb, currentColor 72%, transparent);
+			color: color-mix(in srgb, currentColor var(--header-quiet, 72%), transparent);
 		}
 		:where(.so-header__notice-action:hover) .so-header__notice-words {
 			text-decoration: underline;
