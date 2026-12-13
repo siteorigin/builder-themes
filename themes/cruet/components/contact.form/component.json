@@ -671,7 +671,7 @@
 					"label": "Reservation slip"
 				},
 				"order": {
-					"label": "Order pad"
+					"label": "Order tag"
 				},
 				"brief": {
 					"label": "Event brief"

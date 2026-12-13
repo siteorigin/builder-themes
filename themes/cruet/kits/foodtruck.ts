@@ -64,6 +64,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'Our usual week. If a stop changes, it goes on the Find us page first.',
           image: sampleImage('hatch-flatbread', 'A charred flatbread filled with chicken, herbs and pickled onion held out from the truck’s hatch'),
+          vehicle: sampleImage('truck-side', 'The truck from the side: dark red, its hatch open under a cream awning'),
           linkLabel: 'See the menu',
           link: pageLink('menu'),
           items: HOME_STOPS,
@@ -101,7 +102,6 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
         intro(b, {
           lead: 'Ten things, the same at every stop, each cooked to order.',
-          image: sampleImage('street-dish', 'A charred flatbread wrap with pickled onions and crisp potatoes in a paper tray'),
           facts: [
             { label: 'This week', text: 'Where to find the truck', link: pageLink('find-us') },
             { label: 'Paying', text: 'Card or cash at the hatch', link: { type: 'none', target: '' } }
@@ -109,7 +109,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         }, { layout: 'poster' }),
         b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', showNav: false, items: MENU, note: MENU_NOTE }, { variant: { layout: 'board' } }),
         // A text link: the header's action already goes to the week, so the page keeps one filled action.
-        b.place('cta.banner', { eyebrow: '', heading: 'Where to find us', lead: 'The week’s stops are on one page.', primaryLabel: '', secondaryLabel: 'See the week’s stops', secondaryLink: pageLink('find-us') }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'Where to find us', lead: 'The week’s stops are on one page.', primaryLabel: '', secondaryLabel: 'See the week’s stops', secondaryLink: pageLink('find-us') }, { variant: { layout: 'band' } })
       ]),
       // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
       kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck stops each week.', inMenu: false }, (b) => [

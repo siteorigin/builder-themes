@@ -1212,6 +1212,32 @@
 	:where(.menu--layout-cabinet) .menu__index {
 		text-align: center;
 	}
+	/* On a phone the first shelf is what the screen is for: the title, its line and the ways to each shelf keep close. */
+	@media (max-width: 639.98px) {
+		.menu:where(.menu--layout-cabinet) {
+			--menu-lead-gap: var(--so-space-sm);
+			--card-words: 1.06;
+			padding-block-start: var(--so-space-md);
+		}
+		:where(.menu--layout-cabinet) .menu__heading {
+			font-size: calc(var(--so-text-display-size) * 1.4);
+		}
+		:where(.menu--layout-cabinet) .menu__lead {
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.menu--layout-cabinet) .menu__nav {
+			border-block: 0;
+		}
+		:where(.menu--layout-cabinet) .menu__entry {
+			margin-inline: var(--so-space-2xs);
+		}
+		.menu__jump:where(.menu--layout-cabinet *)::before {
+			content: none;
+		}
+		:where(.menu--layout-cabinet) .menu__category {
+			margin-block-end: var(--so-space-xs);
+		}
+	}
 	:where(.menu--layout-cabinet) .menu__entry {
 		margin-inline: calc(var(--menu-index-gap) / 2);
 	}
@@ -1526,6 +1552,16 @@
 		.menu__category:where(.menu--layout-board *),
 		.menu__item:where(.menu--layout-board *) {
 			padding-inline-start: var(--so-container-gutter);
+		}
+		/* Held in one hand in a queue: the words a size up, and in the board's own ink. */
+		.menu__name:where(.menu--layout-board *) {
+			font-size: calc(var(--so-text-menu-item-size, var(--so-text-h3-size)) * 1.06);
+		}
+		:where(.menu--layout-board) .menu__description,
+		:where(.menu--layout-board) .menu__badges {
+			font-size: var(--so-text-lead-size);
+			line-height: 1.3;
+			color: inherit;
 		}
 	}
 

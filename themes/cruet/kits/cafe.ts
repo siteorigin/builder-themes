@@ -19,7 +19,7 @@ const HOURS_NOTE = 'Times are local. The cabinet fills as we open; order a loaf 
 
 export const CAFE_MENU = [
   { category: 'Bakes', name: 'Butter croissant', price: '$4', description: 'Folded over two days. Baked from 6 am.', tags: '' },
-  { category: 'Bakes', name: 'Cardamom bun', price: '$4.50', description: 'Glazed and warm from the oven on Saturdays and Sundays.', tags: 'Seasonal' },
+  { category: 'Bakes', name: 'Cardamom bun', price: '$4.50', description: 'Glazed and warm at weekends.', tags: 'Seasonal' },
   { category: 'Bakes', name: 'Almond croissant', price: '$5', description: 'Filled with almond cream and baked twice.', tags: '' },
   { category: 'Bakes', name: 'Fruit tart', price: '$6', description: 'Seasonal fruit on almond cream, in a crisp case.', tags: '' },
   { category: 'Bakes', name: 'Sourdough loaf', price: '$9', description: 'Our long-fermented house loaf. Order two days ahead for a whole one.', tags: '' },
@@ -28,7 +28,7 @@ export const CAFE_MENU = [
   { category: 'Coffee and tea', name: 'Cardamom latte', price: '$5.50', description: 'Espresso, steamed milk and a pinch of ground cardamom.', tags: 'Seasonal' },
   { category: 'Coffee and tea', name: 'Loose-leaf tea', price: '$4', description: 'By the pot, with a second water.', tags: '' },
   { category: 'Savoury', name: 'Cheese and chive scone', price: '$4.50', description: 'Best eaten warm.', tags: 'Vegetarian' },
-  { category: 'Savoury', name: 'Toast with ricotta and honey', price: '$8', description: 'Thick slices of sourdough, whipped ricotta and local honey.', tags: 'Vegetarian' },
+  { category: 'Savoury', name: 'Toast with ricotta and honey', price: '$8', description: 'On thick sourdough, with whipped ricotta and local honey.', tags: 'Vegetarian' },
   { category: 'Savoury', name: 'Ham and gruyère toastie', price: '$10', description: 'On sourdough, with a small pickle.', tags: '' },
   { category: 'Cold', name: 'Fresh orange juice', price: '$5', description: 'Squeezed to order.', tags: '' },
   { category: 'Cold', name: 'Iced coffee', price: '$4.50', description: 'Poured over ice, with milk on the side if you like.', tags: '' },
@@ -114,7 +114,7 @@ export const CAFE_KIT: SiteKit = siteKit(
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu at {siteName}: coffee, bakes, savoury and cold drinks, with prices.' }, (b) => [
         // No introduction: the cabinet itself, its title over the first shelf. A card with a badge is in butter yellow.
         b.place('pricing.menu', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Baked from six. Coffee from opening.', items: CAFE_MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; order ahead if you need a loaf on a set day.' }, { variant: { tone: 'inverse', layout: 'cabinet' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Order a loaf or a cake', lead: 'Two days of notice for loaves and boxes, a week for a celebration cake.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: 'Read the seasonal notes', secondaryLink: collectionLink('notes') }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'Order a loaf or a cake', lead: 'Two days of notice for loaves and boxes, a week for a celebration cake.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: 'Read the seasonal notes', secondaryLink: collectionLink('notes') }, { variant: { tone: 'muted', layout: 'band' } })
       ]),
       kitPage({ key: 'our-story', title: 'Our story', route: '/our-story/', description: 'How {siteName} bakes and why.' }, (b) => [
         // A loaf told by the light: mixed in the afternoon, left alone in the dark, and out of the oven by morning.
@@ -184,9 +184,9 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Order enquiry',
-          lead: 'Start with the day you need it. We reply with what we can bake and the price; nothing is ordered until then. In a hurry? Ring +1 555 0177.',
+          lead: '',
           fields: [
-            field('Day you need it', 'date', 'date', { required: true, minDate: 'today', group: 'Your order' }),
+            field('Day you need it', 'date', 'date', { required: true, minDate: 'today' }),
             field('What you need', 'order', 'textarea', { required: true, placeholder: 'For example: one carrot cake for 10, and four sourdough loaves' }),
             field('Number of people', 'people', 'number', { minNumber: '1' }),
             field('Collection or delivery', 'fulfilment', 'select', { options: choices('Collect from the bakery', 'Ask about delivery'), placeholder: 'Choose one' }),
@@ -194,12 +194,13 @@ export const CAFE_KIT: SiteKit = siteKit(
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),
             field('Phone', 'phone', 'tel'),
-            field('Allergies or dietary needs', 'dietary', 'textarea', { group: 'Anything else', hint: 'We cannot promise a kitchen free of any allergen, but we will tell you what each bake contains.' })
+            field('Allergies or dietary needs', 'dietary', 'textarea', { hint: 'We cannot promise a kitchen free of any allergen, but we will tell you what each bake contains.' })
           ],
           endpoint: '',
           accessKey: '',
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We reply with what we can bake and the price; nothing is ordered until then. In a hurry? Ring ' }, { text: PHONE.phone, link: PHONE.phoneLink }, { text: '.' }] }],
           submitLabel: 'Send enquiry'
-        }, { variant: { tone: 'muted', layout: 'order' }, anchor: 'order' })
+        }, { variant: { tone: 'inverse', layout: 'order' }, anchor: 'order' })
       ])
     ],
     collections: [

@@ -143,7 +143,7 @@ owner has not supplied.
 - **faq**: question list on dotted hairlines in a heading rail, under one ink hairline (the double rule is for key
   heads only).
 - **contact**: a plain list of ways to reach us (address, phone, hours) and a grouped form that asks in each business's way: a ruled
-  reservation slip, a bakery's order pad, an event brief in parts or a poster with answers to tick as tiles. A private room's enquiry is its long table, a chair for each
+  reservation slip, the tag tied to a bakery's bag, its day written largest, an event brief in parts or a poster with answers to tick as tiles. A private room's enquiry is its long table, a chair for each
   guest, those nobody needs drawn empty once the number is written. The line that
   says a form is not connected yet is small print by its button. `media.map` is the address on a nameplate in the service
   colour until a visitor asks for the map, or one line of text (`row`) where the page has already said the address.
@@ -167,7 +167,7 @@ a market price, one signature dish with no picture, 7 opening days and 6 questio
 4 menu categories of 14 items, one location, 2 seasonal notes (a collection at `/notes/` with its own pages) and 5
 questions; Gather Catering, 4 event types (a structured collection listed at `/events/`), 3 sample menus, 3 service
 formats, a gallery told as one lunch, a running order of 4 and 6 questions; Rolling Ember, 10 menu items in 3 categories, 5 stops, 3 event
-services, 5 pictures and 5 questions. Rolling Ember's home opens on its week (`content.schedule`, `painted` layout: the title lettered on the truck, the week on paper),
+services, 5 pictures and 5 questions. Rolling Ember's home opens on its week (`content.schedule`, `painted` layout: the title lettered beside the truck itself, the week on paper under its wheels),
 and `content.schedule` says "Schedule to be announced", with a way to ask, when it has no stops; `visit.strip`'s
 `stop` layout stays for a single next stop.
 
@@ -175,10 +175,10 @@ The four openings differ in composition as well as colour, so no two read as one
 
 | Kit | Look | First screen | Below it |
 | --- | --- | --- | --- |
-| Juniper Table | Terracotta Kitchen | A menu laid open: the pasta large to the window's edge, beside it a keylined page with the heading centred and its price as large; tomato strip | The menu as a paper sheet beside the fish, the kitchen pass, private room, questions, the visit |
+| Juniper Table | Terracotta Kitchen | A forkful: the fork comes in from the window's edge with the pappardelle wound round it, the heading under its handle, the dish and its price below; tomato strip | The menu as a paper sheet beside the fish, the kitchen pass, private room, questions, the visit |
 | Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | Four upright products, a small menu, the story, the visit, orders, notes |
 | Gather Catering | Garden Party | Dark green; a tray being served, to the window's edge, beside the words and three menus to follow | A ruled comparison of events, three pictured ways to serve, a set menu in three columns on green, the area, questions |
-| Rolling Ember | Street Corner | Dark truck red; a painted sign over the week on paper, beside the hatch; a quiet dark strip | The flatbreads on near-black, private hire, the grill, a red call to action |
+| Rolling Ember | Street Corner | Dark truck red; a painted sign and the truck standing on the week, beside the hatch; a quiet dark strip | The flatbreads on near-black, private hire, the grill, a red call to action |
 
 Past Home, every kit carries its own composition:
 
@@ -237,7 +237,7 @@ one-way overlap contract still win where they conflict.
 - `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`, `excerpt`; closing
   links `linkLabel`/`link` and `secondaryLinkLabel`/`secondaryLink` (under the head in the excerpt); an `image` shown
   in the excerpt.
-- `hero.split`: a `links` list (practical links under the service note) and `masthead`, `serving`, `tablecloth` and `menu` layouts.
+- `hero.split`: a `links` list (practical links under the service note) and `masthead`, `serving`, `tablecloth`, `menu` and `forkful` layouts.
 - `intro.page`: `facts` (label, value, link) and an `image`; eight layouts and a `page` tone.
 - `content.media`: a `rail` layout. `cta.banner`: `ruled` and `band` layouts.
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and

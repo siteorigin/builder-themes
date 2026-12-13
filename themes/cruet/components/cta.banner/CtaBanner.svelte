@@ -269,6 +269,9 @@
 	}
 
 	@media (max-width: 767.98px) {
+		.cta__panel:where(.cta--layout-band *) {
+			padding-block: var(--so-space-xl);
+		}
 		:where(.cta__actions) :global(.cta__action) {
 			width: 100%;
 		}

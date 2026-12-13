@@ -23,6 +23,8 @@
 	 *
 	 * `painted` is the same opening with its title painted on the side of the truck, leaning uphill over a brush stroke,
 	 * and the week on a paper ground of its own under it, with room round every stop; the strip is dark and quiet.
+	 * With a vehicle, cut out, the sign is lettered in the truck's red on the service colour and the truck stands beside it
+	 * with its wheels on the week; in a narrow column the picture then follows the week.
 	 * With a picture the masthead sets the week beside it, the picture running from the header down to a service strip
 	 * that takes the supporting text and the actions.
 	 *
@@ -43,6 +45,7 @@
 		link = { type: 'none', target: '' },
 		items,
 		image = { assetId: null, alt: '' },
+		vehicle = { assetId: null, alt: '' },
 		emptyText = 'Schedule to be announced. The next stops are not set yet.',
 		emptyActionLabel = '',
 		emptyActionLink = null,
@@ -66,6 +69,8 @@
 	const painted = $derived(variant_layout === 'painted');
 	/** The picture belongs to the masthead: the week beside it, and the supporting text in a strip under both. */
 	const pictured = $derived(masthead && has(image));
+	/** The truck itself, standing on the week beside the painted title. */
+	const parked = $derived(painted && has(vehicle));
 	const linked = $derived(has(linkLabel) && has(link));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || linked);
 	/** A heading past about forty characters reads as a sentence, and is set a size down in the masthead layout. */
@@ -128,6 +133,7 @@
 					{/if}
 				</div>
 			{/if}
+			{#if parked}<SoImage image={vehicle} eager={so_eager} sizes="(min-width: 1024px) 28vw, 50vw" class="schedule__vehicle" />{/if}
 			{#if !pictured}{@render aside()}{/if}
 		</div>
 	{/if}
@@ -180,7 +186,7 @@
 {/snippet}
 
 <section
-	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, painted && 'schedule--layout-masthead', undated && 'schedule--undated', pictured && 'schedule--pictured', (masthead || variant_layout === 'poster' || variant_layout === 'stops') && 'schedule--spacing-none', longHeading && 'schedule--long-heading', briefHeading && 'schedule--brief-heading', so_o?.root, className]}
+	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, painted && 'schedule--layout-masthead', undated && 'schedule--undated', pictured && 'schedule--pictured', parked && 'schedule--parked', (masthead || variant_layout === 'poster' || variant_layout === 'stops') && 'schedule--spacing-none', longHeading && 'schedule--long-heading', briefHeading && 'schedule--brief-heading', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['schedule__inner', so_o?.container]}>
@@ -1193,6 +1199,75 @@
 			grid-column: 2;
 			font-size: calc(var(--so-text-body-size) * 0.94);
 			color: var(--schedule-label);
+		}
+	}
+
+	/* Parked: the truck's wheels stand on the week, and its title is lettered in its own red beside it. */
+	.schedule:where(.schedule--parked) {
+		--paint-ground: var(--so-color-service, var(--so-color-brand));
+		--paint-shadow: color-mix(in srgb, var(--so-color-on-service, var(--so-color-on-brand)) 22%, var(--paint-ground));
+		background-color: var(--paint-ground);
+		color: var(--so-color-on-service, var(--so-color-on-brand));
+	}
+	:where(.schedule--parked) .schedule__intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		column-gap: var(--so-space-sm);
+		align-items: end;
+		margin-block: var(--so-space-sm) 0;
+	}
+	:where(.schedule--parked) .schedule__title-side {
+		grid-area: 1 / 1;
+		display: block;
+		min-inline-size: 0;
+		padding-block-end: var(--so-space-sm);
+	}
+	:where(.schedule--parked) .schedule__heading {
+		color: inherit;
+		font-size: min(calc(var(--so-text-display-size) * 1.05), 11.5cqi);
+	}
+	:where(.schedule--parked.schedule--long-heading) .schedule__heading {
+		font-size: min(var(--so-text-h1-size), 7.5cqi);
+		line-height: 1.04;
+	}
+	:where(.schedule--parked) :global(.schedule__vehicle) {
+		grid-area: 1 / 2;
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+	}
+	:where(.schedule--parked) .schedule__aside {
+		grid-area: 2 / 1 / auto / -1;
+		margin-block: var(--so-space-sm);
+	}
+	:where(.schedule--parked .schedule__intro) .schedule__lead {
+		color: inherit;
+	}
+	@media (max-width: 1023.98px) {
+		:where(.schedule--parked.schedule--pictured) .schedule__inner {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.schedule--parked.schedule--pictured) .schedule__side {
+			display: block;
+		}
+		:where(.schedule--parked.schedule--pictured) .schedule__intro {
+			margin-block: var(--so-space-sm) 0;
+		}
+		:where(.schedule--parked.schedule--pictured) .schedule__heading {
+			font-size: min(calc(var(--so-text-display-size) * 1.05), 11.5cqi);
+		}
+		:where(.schedule--parked.schedule--pictured.schedule--long-heading) .schedule__heading {
+			font-size: min(var(--so-text-h1-size), 7.5cqi);
+		}
+		:where(.schedule--parked.schedule--pictured) .schedule__figure {
+			grid-area: auto;
+			margin-inline: calc(-1 * var(--so-container-gutter));
+			aspect-ratio: 4 / 3;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.schedule--parked.schedule--pictured) .schedule__intro {
+			margin-block: var(--so-space-sm) 0;
 		}
 	}
 

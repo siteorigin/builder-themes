@@ -1009,6 +1009,7 @@
 	}
 
 	:where(.so-form__form) :global(.so-form__privacy) {
+		grid-column: 1 / -1;
 		margin: 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -1256,10 +1257,29 @@
 	}
 
 	/*
-	 * The order pad: a sheet of paper with a keyline, the words at its head and every question on a line of its own, the
-	 * answer written over dots, as at a bakery's counter.
+	 * The order tag: a paper tag on a string, as it is tied to the bag. The string comes down through the section into the
+	 * eyelet; the first answer, the day, is written largest; the name is the next size down; each answer has one rule under
+	 * it, and a line of perforations parts what is made from whom it is for. The tag is paper on every ground.
 	 */
+	.so-form:where(.so-form--layout-order) {
+		padding-block-start: var(--so-space-xl);
+	}
 	:where(.so-form--layout-order) .so-form__inner {
+		--tag-head: 4.5rem;
+		--tag-pad: clamp(var(--so-space-md), 6vw, var(--so-space-2xl));
+		--form-rule: color-mix(in srgb, var(--so-color-text) 38%, transparent);
+		--form-edge: color-mix(in srgb, var(--so-color-text) 62%, transparent);
+		--form-quiet: var(--so-color-muted);
+		--form-label: var(--so-color-brand);
+		--form-mark: var(--so-color-brand);
+		--form-field: var(--so-color-surface);
+		--form-error: var(--so-color-error);
+		--form-ink: var(--so-color-text);
+		--so-surface-ink: var(--so-color-brand);
+		--so-surface-ink-text: var(--so-color-on-brand);
+		--so-surface-ink-hover: var(--so-color-brand-strong);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
@@ -1267,36 +1287,58 @@
 		position: relative;
 		box-sizing: border-box;
 		inline-size: calc(100% - 2 * var(--so-container-gutter));
-		max-inline-size: 50rem;
-		padding: clamp(var(--so-space-xl), 5vw, var(--so-space-3xl)) clamp(var(--so-space-lg), 6vw, var(--so-space-3xl));
-		border-radius: var(--so-radius-lg);
-		background-color: var(--form-field);
-		box-shadow: var(--so-shadow-sm);
+		max-inline-size: 45rem;
+		padding-block: var(--tag-head) var(--so-space-xl);
+		padding-inline: var(--tag-pad);
+		color: var(--so-color-text);
+		color-scheme: normal;
+		background: linear-gradient(var(--so-color-surface) 0 0) 0 100% / 100% calc(100% - var(--tag-head) + 1px) no-repeat;
 	}
+	/* The head of the tag, its corners cut and its eyelet punched through. */
 	:where(.so-form--layout-order) .so-form__inner::before {
 		content: '';
 		position: absolute;
-		inset: var(--so-space-xs);
-		border: 1px solid var(--form-rule);
-		border-radius: var(--so-radius-md);
+		inset-block-start: 0;
+		inset-inline: 0;
+		block-size: var(--tag-head);
+		clip-path: polygon(2.25rem 0, calc(100% - 2.25rem) 0, 100% 2.25rem, 100% 100%, 0 100%, 0 2.25rem);
+		background: radial-gradient(circle at 50% 2rem, transparent 0.5rem, var(--so-color-accent) 0.55rem 0.95rem, var(--so-color-surface) 1rem);
+		pointer-events: none;
+	}
+	/* The string, two strands twisted, from the section's edge to the eyelet. */
+	:where(.so-form--layout-order) .so-form__inner::after {
+		content: '';
+		position: absolute;
+		inset-block: calc(-1 * var(--so-space-xl)) auto;
+		inset-inline-start: calc(50% - 2px);
+		inline-size: 4px;
+		block-size: calc(var(--so-space-xl) + 1.9rem);
+		border-radius: 0 0 2px 2px;
+		background: repeating-linear-gradient(155deg, var(--so-color-surface) 0 3px, color-mix(in srgb, var(--so-color-surface) 62%, var(--so-color-muted)) 3px 5px);
 		pointer-events: none;
 	}
 	:where(.so-form--layout-order) .so-form__intro {
 		justify-items: center;
 		text-align: center;
 	}
+	:where(.so-form--layout-order) .so-form__heading {
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
 	:where(.so-form--layout-order) .so-form__form {
 		position: relative;
-		gap: 0;
-		margin-block-start: var(--so-space-lg);
-	}
-	:where(.so-form--layout-order .so-form__form) > .so-form__field {
-		grid-column: 1 / -1;
-	}
-	:where(.so-form--layout-order) .so-form__group {
-		margin: 0;
-		padding-block: var(--so-space-xl) var(--so-space-2xs);
+		gap: var(--so-space-md);
+		margin-block-start: var(--so-space-sm);
+		padding-block-start: 0;
 		border-block-start: 0;
+	}
+	/* Perforated across the whole tag. */
+	:where(.so-form--layout-order) .so-form__group {
+		margin: var(--so-space-sm) calc(-1 * var(--tag-pad)) 0;
+		padding-block: var(--so-space-lg) 0;
+		padding-inline: var(--tag-pad);
+		border-block-start: 0;
+		background: repeating-linear-gradient(90deg, var(--form-edge) 0 6px, transparent 6px 12px) 0 0 / 100% 2px no-repeat;
 		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -1305,43 +1347,59 @@
 		text-transform: none;
 	}
 	.so-form__group:where(.so-form--layout-order *):where(:not(.so-form__field ~ .so-form__group)) {
-		padding-block-start: var(--so-space-sm);
+		margin-block-start: 0;
+		padding-block-start: 0;
+		background: none;
 	}
 	:where(.so-form--layout-order) .so-form__control {
-		border-width: 0 0 2px;
-		border-style: dotted;
+		border-width: 0 0 1px;
 		border-radius: 0;
 		background-color: transparent;
-		padding-inline: var(--so-space-2xs);
-	}
-	:where(.so-form--layout-order) textarea.so-form__control {
-		min-block-size: 5.5rem;
+		padding-inline: 0;
+		font-size: var(--so-text-lead-size);
 	}
 	:where(.so-form--layout-order) .so-form__field {
 		gap: 0;
-		padding-block-start: var(--so-space-md);
 	}
-	@container (min-width: 34rem) {
-		:where(.so-form--layout-order) .so-form__field:where(:not(.so-form__choices)) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			align-items: baseline;
-			column-gap: var(--so-space-md);
-			padding-block-start: var(--so-space-sm);
-		}
-		:where(.so-form--layout-order .so-form__field:not(.so-form__choices)) > :is(.so-form__hint, .so-form__error) {
-			grid-column: 2;
-			padding-block-start: var(--so-space-2xs);
-		}
+	/* The answers read from across the shelf: the first, and the name on the bag. */
+	:where(.so-form--layout-order .so-form__field:not(.so-form__field ~ .so-form__field)) > .so-form__control:where(:not(textarea)) {
+		inline-size: 100%;
+		min-inline-size: 0;
+		min-block-size: 4rem;
+		border-block-end: 3px solid var(--form-mark);
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-h1-size), 11.5cqi);
+		line-height: 1.2;
+		font-weight: var(--so-text-display-weight);
+		color: var(--form-mark);
 	}
-	/* A note under an answer stands clear of the dots it is written on. */
+	:where(.so-form--layout-order) .so-form__control::-webkit-calendar-picker-indicator {
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+		mask-size: contain;
+	}
+	.so-form__field:where(.so-form--layout-order *):where(:not(.so-form__field ~ .so-form__field)) {
+		grid-column: 1 / -1;
+	}
+	:where(.so-form--layout-order) .so-form__control:where([autocomplete='name']) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+	}
+	:where(.so-form--layout-order) textarea.so-form__control {
+		block-size: 6.5rem;
+		min-block-size: 5.5rem;
+	}
 	:where(.so-form--layout-order .so-form__field) > .so-form__hint:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-xs);
 	}
-	:where(.so-form--layout-order) .so-form__actions {
-		margin-block-start: var(--so-space-xl);
+	:where(.so-form--layout-order .so-form__form) > :global(.so-form__privacy) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 	:where(.so-form--layout-order) .so-form__send {
 		inline-size: 100%;
+		min-block-size: 3.5rem;
 	}
 	:where(.so-form--layout-order) .so-form__messages {
 		justify-items: center;

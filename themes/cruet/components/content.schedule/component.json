@@ -213,6 +213,16 @@
 			"group": "Media",
 			"description": "Beside the week in the page opening layout: the food or the truck, tall. Without one the week takes the whole width."
 		},
+		"vehicle": {
+			"type": "image",
+			"label": "Truck, cut out",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "In the painted sign layout: the truck from the side with nothing behind it, its wheels at the foot of the picture. It stands on the week beside the title."
+		},
 		"emptyText": {
 			"type": "string",
 			"label": "Text when there are no stops",
@@ -265,7 +275,8 @@
 		"actionLabel",
 		"emptyText",
 		"emptyActionLabel",
-		"image"
+		"image",
+		"vehicle"
 	],
 	"outline": {
 		"buttonsOnly": true,
