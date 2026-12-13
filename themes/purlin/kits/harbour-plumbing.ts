@@ -3,12 +3,13 @@
  * fictional place (Harbour Bay, and the areas Millbrook, Eastside and North Quay), so every name, number and hour here
  * is sample data the owner replaces.
  *
- * Pages: Home, Services (a list of the six service entries), Service areas, About and Request a quote. The collection
+ * Pages: Home, Services (a list of the six service entries), Repair visits, Service areas, About and Request a quote. The collection
  * `services` holds one entry per job type on the `service` layout, and `jobs` holds three finished jobs on the
  * `project` layout. Nothing here claims a licence, a price, a response time or round-the-clock work.
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { call, officeHours, repairSheet, visitTasks } from '../sections';
 import { areasPage, areasStrip } from './areas-page';
 import { AREA_SHORT, AREAS, EMAIL, HOURS, PHONE, PLACES, TEL } from './harbour-details';
 import { requestPage } from './request-page';
@@ -62,9 +63,9 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
   {
     id: 'harbour-plumbing',
     name: 'Harbour Plumbing',
-    description: 'A local plumber’s website for repair calls and planned work: it opens on a pipe running to four services, then a repair-or-installation choice, a page for each service, a service area chart, example jobs and a quote request form.',
+    description: 'A local plumber’s website with a pipe running to four services, a repair line and visit checklist, a searchable area chart and a quote form with a valve for each kind of job.',
     siteTypes: ['business'],
-    tags: ['plumber', 'plumbing', 'drains', 'leak repair', 'hot water', 'bathroom plumbing', 'trades', 'service area', 'quote form'],
+    tags: ['plumber', 'plumbing', 'drains', 'leak repair', 'hot water', 'bathroom plumbing', 'trades', 'service area', 'call-out', 'visit checklist', 'quote form'],
     sampleSiteName: 'Harbour Plumbing',
     siteDescription: '{siteName}: plumbing repairs and installations in Harbour Bay, Millbrook, Eastside and North Quay.',
     pages: [
@@ -92,17 +93,17 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           jumpLinks: false,
           routes: [
             {
-              tag: 'Can\u2019t wait', icon: 'phone', title: 'Something has stopped working',
+              tag: 'Repair', icon: 'phone', title: 'Something has stopped working',
               summary: '',
               signs: signs('Water where it should not be', 'A drain or toilet that will not clear', 'No hot water, or a tap that will not turn off'),
-              start: 'You call, tell us what you can see and where, and we say when we can come.',
+              start: 'Call with the fault and your suburb. We’ll check when we can come.',
               linkLabel: `Call ${PHONE}`, link: TEL, note: `Lines open ${HOURS}`
             },
             {
               tag: 'Planned', icon: 'clipboard-list', title: 'Work you want done',
               summary: 'A new tap or basin, a cylinder near its end, pipework for a new kitchen or bathroom.',
               signs: signs('You are adding a fixture or moving pipework', 'You are replacing a fixture that still works'),
-              start: 'You send the job and the suburb. We look at the work, then quote it.',
+              start: 'Send a short description and your suburb. We look at the work, then quote it.',
               linkLabel: 'Request a quote', link: pageLink('contact'), note: ''
             }
           ]
@@ -121,17 +122,19 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             lead: '',
             items: [
               { question: 'How do you price a job?', answer: 'We quote repairs and fitting after we have seen the job, and go through what is included with you. A maintenance check is priced when you book it.' },
-              { question: 'Which areas do you cover?', answer: `${AREAS}. Ask us if you are close to those.` },
-              { question: 'What should I tell you?', answer: 'What is wrong, where in the house, when it started and whether the water is still running. Photos help, and you can describe them in the form.' },
+              { question: 'Which areas do you cover?', answer: `${AREAS}. If you live just outside, call with the nearest cross street.` },
+              { question: 'What should I tell you?', answer: 'Which room the fault is in, when you first noticed it and whether the water is still running.' },
               { question: 'Do I need to be home?', answer: 'Someone needs to let us in and agree the work. Tell us if access is awkward.' }
-            ]
+            ],
+            actionLabel: 'Prepare for a repair visit',
+            actionLink: pageLink('visit')
           },
           { variant: { tone: 'default' } }
         ),
         b.place('cta.banner', {
           eyebrow: 'Get a quote',
           heading: 'Tell us what needs fixing',
-          lead: 'Send the job and where it is. We will look at it and quote it.',
+          lead: 'A few words about the fault and the nearest town are enough to start.',
           primaryLabel: 'Request a quote',
           primaryLink: pageLink('contact'),
           secondaryLabel: `Call ${PHONE}`,
@@ -154,16 +157,37 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             eyebrow: '',
             heading: 'From first call to finished work',
             lead: '',
+            actionLabel: 'What to have ready for a repair',
+            actionLink: pageLink('visit'),
             steps: [
               { icon: 'phone', title: 'Tell us the problem', description: 'Call or send the form with what you can see and where.' },
               { icon: 'clipboard-list', title: 'We look and quote', description: 'We trace it to the source, then give you a price.' },
-              { icon: 'wrench', title: 'We do the work', description: 'Tidy work, and we tell you what we find.' },
+              { icon: 'wrench', title: 'We do the work', description: 'We agree the parts and fit them. If we find another fault, we stop and ask.' },
               { icon: 'circle-check', title: 'We check and tidy up', description: 'We test it and clean up before we leave.' }
             ]
           },
           { variant: { tone: 'muted' } }
         ),
         b.place('cta.banner', { eyebrow: 'Not sure which one?', heading: 'Describe the job and we will help', lead: 'Tell us what is happening and we will say what it needs.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact'), secondaryLabel: `Call ${PHONE}`, secondaryLink: TEL })
+      ]),
+
+      kitPage({ key: 'visit', title: 'Repair visits', route: '/repair-visits/', description: 'How to arrange a plumbing repair with {siteName}, what to have ready and an example of the work recorded after a visit.' }, (b) => [
+        b.place('contact.callout', {
+          ...call, eyebrow: 'Repair visits', heading: 'Need a plumber to come out?', headingLevel: 'h1',
+          lead: 'Tell us which room, what you can see and where the job is. We’ll check the next available visit and agree a time with you.',
+          actionLabel: 'Check your service area', actionLink: pageLink('areas')
+        }, { variant: { tone: 'brand' } }),
+        b.place('content.checklist', {
+          heading: 'Ready for the van?', lead: 'Once you have a time, run through these four things before we arrive.',
+          items: visitTasks, note: 'Print a copy to leave for the person meeting us. Your ticks clear when the page reloads.'
+        }, { variant: { tone: 'muted' } }),
+        repairSheet(b),
+        b.place('cta.banner', {
+          eyebrow: 'Planned work', heading: 'Replacing a tap or moving a sink?',
+          lead: 'Tell us what you’d like to change and what you’d like to keep.',
+          primaryLabel: 'Request a quote', primaryLink: pageLink('contact'),
+          secondaryLabel: 'See all services', secondaryLink: pageLink('services')
+        }, { variant: { spacing: 'compact' } })
       ]),
 
       kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) =>
@@ -207,11 +231,12 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             body: ['You call, we come and look, and the same people do the job. If we find something else on the way, we stop and tell you before we touch it.'],
             points: [],
             image: sampleImage('harbour-visit'),
-            actionLabel: '',
-            linkLabel: ''
+            actionLabel: 'How a repair visit works',
+            actionLink: pageLink('visit')
           },
           { variant: { layout: 'media-end' } }
         ),
+        b.place('content.schedule', officeHours, { variant: { layout: 'hours', tone: 'muted' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Have a job in mind?', lead: 'Tell us what needs doing and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 
@@ -219,15 +244,15 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         requestPage(b, {
           intro: {
             eyebrow: '',
-            heading: 'Turn the valve nearest your problem',
-            lead: 'Then tell us where it is and what you can see. We call to arrange a look and quote once we have seen the pipework. A maintenance check is priced when you book it.'
+            heading: 'Choose the valve for your job',
+            lead: 'Pick the closest match, then tell us what you can see. We’ll arrange a look before we quote. A maintenance check is priced when you book it.'
           },
           call: {
             heading: 'Or ring us about it',
             items: [
               { icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
               { icon: 'clock', label: 'Hours', value: HOURS, link: { type: 'none', target: '' } },
-              { icon: 'map-pin', label: 'Service area', value: AREAS, link: { type: 'none', target: '' } },
+              { icon: 'map-pin', label: 'Service area', value: AREAS, link: pageLink('areas') },
               { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ]
           },
@@ -423,6 +448,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         links: [
           { label: 'Services', link: pageLink('services') },
+          { label: 'Repair visits', link: pageLink('visit') },
           { label: 'Service areas', link: pageLink('areas') },
           { label: 'About', link: pageLink('about') }
         ],
@@ -438,13 +464,15 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Plumbing repairs and installations in Harbour Bay.',
-        linksHeading: 'Explore',
+        linksHeading: 'Our work',
+        links2Heading: 'Plan a visit',
         links: [
           { label: 'Services', link: pageLink('services'), column: '1' },
-          { label: 'Service areas', link: pageLink('areas'), column: '1' },
           { label: 'Example jobs', link: collectionLink('jobs'), column: '1' },
           { label: 'About', link: pageLink('about'), column: '1' },
-          { label: 'Request a quote', link: pageLink('contact'), column: '1' }
+          { label: 'Service areas', link: pageLink('areas'), column: '2' },
+          { label: 'Repair visits', link: pageLink('visit'), column: '2' },
+          { label: 'Request a quote', link: pageLink('contact'), column: '2' }
         ],
         contactHeading: 'Contact',
         contact: [
@@ -453,7 +481,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           { label: HOURS, link: { type: 'none', target: '' } }
         ],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { drawing: 'street' } })
     ]
   }
 );
