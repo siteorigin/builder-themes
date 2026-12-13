@@ -136,7 +136,7 @@
 						"alt": ""
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -190,13 +190,13 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "alarm-clock",
+					"icon": "settings",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Urgent callouts",
-					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",

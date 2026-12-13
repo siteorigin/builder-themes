@@ -466,7 +466,7 @@
 						"alt": "Copper pipes fixed to a wall"
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "See this service",
 					"link": {
 						"type": "url",
@@ -520,13 +520,13 @@
 				},
 				{
 					"id": "service-6",
-					"icon": "alarm-clock",
+					"icon": "settings",
 					"image": {
 						"assetId": "@media:harbour-pipework",
 						"alt": "Copper pipes fixed to a wall"
 					},
-					"title": "Urgent callouts",
-					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
 					"linkLabel": "See this service",
 					"link": {
 						"type": "url",
@@ -556,7 +556,7 @@
 						"alt": "Copper pipes fixed to a wall"
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "See this service",
 					"link": {
 						"type": "url",
@@ -610,13 +610,13 @@
 				},
 				{
 					"id": "service-12",
-					"icon": "alarm-clock",
+					"icon": "settings",
 					"image": {
 						"assetId": "@media:harbour-pipework",
 						"alt": "Copper pipes fixed to a wall"
 					},
-					"title": "Urgent callouts",
-					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
 					"linkLabel": "Ask us about hot-water cylinder replacement and new pipework for an upstairs bathroom",
 					"link": {
 						"type": "url",
@@ -815,7 +815,7 @@
 						"alt": ""
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -885,7 +885,7 @@
 						"alt": "Copper pipes fixed to a wall"
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "See this service",
 					"link": {
 						"type": "url",
@@ -939,13 +939,13 @@
 				},
 				{
 					"id": "service-6",
-					"icon": "alarm-clock",
+					"icon": "settings",
 					"image": {
 						"assetId": "@media:harbour-pipework",
 						"alt": "Copper pipes fixed to a wall"
 					},
-					"title": "Urgent callouts",
-					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
 					"linkLabel": "See this service",
 					"link": {
 						"type": "url",
@@ -975,7 +975,7 @@
 						"alt": "Copper pipes fixed to a wall"
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "See this service",
 					"link": {
 						"type": "url",
@@ -1029,13 +1029,13 @@
 				},
 				{
 					"id": "service-12",
-					"icon": "alarm-clock",
+					"icon": "settings",
 					"image": {
 						"assetId": "@media:harbour-pipework",
 						"alt": "Copper pipes fixed to a wall"
 					},
-					"title": "Urgent callouts",
-					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
 					"linkLabel": "Ask us about hot-water cylinder replacement and new pipework for an upstairs bathroom",
 					"link": {
 						"type": "url",
@@ -1061,7 +1061,7 @@
 						"alt": ""
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
 					"link": {
 						"type": "url",
@@ -1115,13 +1115,13 @@
 				},
 				{
 					"id": "service-12",
-					"icon": "alarm-clock",
+					"icon": "settings",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Urgent callouts",
-					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
 					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
 					"link": {
 						"type": "url",
@@ -1148,7 +1148,7 @@
 						"alt": ""
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
 					"link": {
 						"type": "url",
@@ -1202,13 +1202,13 @@
 				},
 				{
 					"id": "service-12",
-					"icon": "alarm-clock",
+					"icon": "settings",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Urgent callouts",
-					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
 					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
 					"link": {
 						"type": "url",

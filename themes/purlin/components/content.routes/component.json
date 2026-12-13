@@ -186,9 +186,9 @@
 			"default": [
 				{
 					"id": "route-1",
-					"tag": "Urgent",
+					"tag": "Repair",
 					"icon": "phone",
-					"title": "A repair that can’t wait",
+					"title": "Something has stopped working",
 					"summary": "A leak, a blocked drain or a loss of hot water.",
 					"signs": [
 						{
