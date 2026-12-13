@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs that read like a menu's section headings, each opening a heading, rich text, an optional link and an optional 4:3 picture on a paper mat. Use it for ways to eat with you, menus by meal or the different kinds of event you cater.",
+	"description": "An index of meals, services or events. Let guests choose a tab or show the whole list. Set the picture on either side, or below the words. A single panel, print and pages without scripts always show all available content.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Three ways to share a table",
+			"default": "Where would you like to eat?",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sitting down tonight, taking something home or planning for a crowd: choose the one that fits.",
+			"default": "Join us in the dining room, pick up supper or plan a meal for a crowd.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -76,7 +76,53 @@
 			"type": "boolean",
 			"label": "Show tab icons",
 			"default": true,
-			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "presentation",
+						"equals": "tabs"
+					}
+				}
+			],
+			"group": "Index"
+		},
+		"firstTab": {
+			"type": "number",
+			"label": "Open tab",
+			"description": "Position in the visible list, starting at 1. If the list is shorter, its last tab opens.",
+			"group": "Index",
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"default": 1,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "presentation",
+						"equals": "tabs"
+					}
+				}
+			]
+		},
+		"tabListLabel": {
+			"type": "string",
+			"label": "Tab list name",
+			"description": "A short name for screen readers. Leave blank to use the heading.",
+			"group": "Index",
+			"default": "",
+			"maxLength": 100,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "presentation",
+						"equals": "tabs"
+					}
+				}
+			]
 		},
 		"tabs": {
 			"type": "list",
@@ -89,7 +135,9 @@
 					"type": "string",
 					"label": "Tab label",
 					"default": "Tab",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 80,
+					"description": "The panel heading stands in for a blank tab label."
 				},
 				"icon": {
 					"type": "icon",
@@ -122,7 +170,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 85
 				},
 				"actionLink": {
 					"type": "link",
@@ -130,7 +179,8 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Add both a label and a link for the action to appear."
 				},
 				"image": {
 					"type": "image",
@@ -146,13 +196,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -177,7 +227,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -202,7 +252,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -218,7 +268,7 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 1,
 			"max": 6,
 			"sampleDefault": true
 		}
@@ -240,104 +290,135 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "repeat",
-					"id": "md-tabs",
-					"list": "tabs",
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "list",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-tab",
-									"tag": "dt",
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "span",
-											"text": {
-												"$item": "label"
-											}
-										}
-									]
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
 								}
 							]
 						},
 						{
-							"kind": "element",
-							"id": "panels",
-							"tag": "div",
+							"kind": "repeat",
+							"id": "md-tabs",
+							"list": "tabs",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-panel",
+									"id": "list",
 									"tag": "div",
-									"shownWhenChosen": true,
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-heading",
-											"tag": "h3",
-											"text": {
-												"$item": "heading"
-											},
-											"when": {
-												"$item": "heading"
-											},
-											"itemHeading": true
-										},
+											"kind": "element",
+											"id": "tab",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "panels",
+									"tag": "div",
+									"children": [
 										{
-											"kind": "rich",
-											"id": "md-copy",
-											"text": {
-												"$item": "copy"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "actionLabel"
-											}
+											"kind": "element",
+											"id": "panel",
+											"tag": "div",
+											"shownWhenChosen": true,
+											"children": [
+												{
+													"kind": "element",
+													"id": "content",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h3",
+															"text": {
+																"$item": "heading"
+															},
+															"when": {
+																"$item": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "rich",
+															"id": "panelCopy",
+															"text": {
+																"$item": "copy"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-link",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "panelAction",
+																	"link": {
+																		"$item": "actionLink"
+																	},
+																	"label": {
+																		"$item": "actionLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "actionLabel"
+																	}
+																}
+															],
+															"when": {
+																"$item": "actionLink"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -373,6 +454,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -399,6 +488,15 @@
 				"justify"
 			]
 		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Index label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
+		},
 		"panels": {
 			"nodeId": "panels",
 			"label": "Panels",
@@ -413,7 +511,7 @@
 					"css": "--tabs-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",
+					"description": "Columns out of twelve for the text beside a picture, or for the heading beside its description. A stacked panel uses the reading width.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -434,6 +532,10 @@
 						{
 							"value": 7,
 							"label": "Wide copy"
+						},
+						{
+							"value": 8,
+							"label": "Widest text"
 						}
 					]
 				}
@@ -444,7 +546,27 @@
 			"label": "Panel",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "tabs"
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Panel text",
+			"styleControls": [
+				"gap",
+				"align"
+			],
+			"list": "tabs"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Panel heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "tabs"
 		},
 		"panelCopy": {
 			"nodeId": "panelCopy",
@@ -453,7 +575,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"panelAction": {
 			"nodeId": "panelAction",
@@ -462,7 +585,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "tabs"
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -474,15 +598,22 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -501,7 +632,56 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture at end"
+				},
+				"start": {
+					"label": "Picture at start"
+				},
+				"stack": {
+					"label": "Picture below"
+				}
+			}
+		},
+		"presentation": {
+			"label": "Show as",
+			"prop": "variant_presentation",
+			"default": "tabs",
+			"options": {
+				"tabs": {
+					"label": "Tabs"
+				},
+				"all": {
+					"label": "Full list"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"image"
+	],
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"has": [
+				"tabs.actionLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"panels",
+					"panel",
+					"content",
+					"panelAction"
+				]
+			]
+		}
+	}
 }
