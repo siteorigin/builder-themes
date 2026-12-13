@@ -50,10 +50,8 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
-	const periods = $derived([
-		{ id: 'monthly', label: has(monthlyLabel) ? monthlyLabel : 'Monthly', prop: 'monthlyLabel' },
-		{ id: 'annual', label: has(annualLabel) ? annualLabel : 'Annual', prop: 'annualLabel' }
-	]);
+	const monthText = $derived(has(monthlyLabel) ? monthlyLabel : 'Monthly');
+	const yearText = $derived(has(annualLabel) ? annualLabel : 'Annual');
 	const action = (plan) => has(plan.actionLabel) && (so_editing || has(plan.actionLink));
 	const monthly = (plan) => has(plan.monthlyPrice) || has(plan.monthlyNote);
 	const annual = (plan) => has(plan.annualPrice) || has(plan.annualNote);
@@ -69,7 +67,7 @@
 	const count = $derived(listed.length);
 	const switchable = $derived(listed.some(paired));
 	const announcement = $derived([
-		periods[billing === 'annual' ? 1 : 0].label,
+		billing === 'annual' ? yearText : monthText,
 		...listed.filter(paired).map((plan) => [plan.name, billing === 'annual' ? plan.annualPrice || plan.annualNote : plan.monthlyPrice || plan.monthlyNote].filter(has).join(' '))
 	].join(', '));
 
@@ -113,19 +111,30 @@
 			</div>
 		{/if}
 		<div class={['billing__switch', so_o?.switch]} hidden={!switchable} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
-			{#each periods as period (period.id)}
-				<SoLink
-					data-so-text={so_text?.(period.prop)}
-					link={null}
-					appearance="secondary"
-					so_control
-					aria-controls={uid}
-					aria-pressed={billing === period.id}
-					onkeydown={navigate}
-					onclick={() => (picked = period.id)}
-					class="billing__option">{period.label}</SoLink
-				>
-			{/each}
+			<SoLink
+				link={null}
+				appearance="secondary"
+				so_control
+				aria-controls={uid}
+				aria-pressed={billing === 'monthly'}
+				onkeydown={navigate}
+				onclick={() => (picked = 'monthly')}
+				class="billing__option"
+			>
+				<span data-so-text={so_text?.('monthlyLabel')}>{monthText}</span>
+			</SoLink>
+			<SoLink
+				link={null}
+				appearance="secondary"
+				so_control
+				aria-controls={uid}
+				aria-pressed={billing === 'annual'}
+				onkeydown={navigate}
+				onclick={() => (picked = 'annual')}
+				class="billing__option"
+			>
+				<span data-so-text={so_text?.('annualLabel')}>{yearText}</span>
+			</SoLink>
 		</div>
 		{#if switchable}<p class="so-visually-hidden" role="status" aria-atomic="true">{announcement}</p>{/if}
 		{#if has(plans)}
@@ -145,7 +154,7 @@
 							<div class={['billing__prices', both && 'billing__prices--paired']}>
 								{#if monthly(plan)}
 									<p class={['billing__price-row', both && billing !== 'monthly' && 'so-choice-off']}>
-										<span class="billing__cycle">{periods[0].label}</span>
+										<span class="billing__cycle">{monthText}</span>
 										{#if has(plan.monthlyPrice)}
 											<span data-so-text={so_text?.('plans.monthlyPrice', plan.id)} class={['billing__price', so_o?.monthlyPrice, so_oi?.[plan.id]?.monthlyPrice]}>{plan.monthlyPrice}</span>
 										{/if}
@@ -156,7 +165,7 @@
 								{/if}
 								{#if annual(plan)}
 									<p class={['billing__price-row', both && billing !== 'annual' && 'so-choice-off']}>
-										<span class="billing__cycle">{periods[1].label}</span>
+										<span class="billing__cycle">{yearText}</span>
 										{#if has(plan.annualPrice)}
 											<span data-so-text={so_text?.('plans.annualPrice', plan.id)} class={['billing__price', so_o?.annualPrice, so_oi?.[plan.id]?.annualPrice]}>{plan.annualPrice}</span>
 										{/if}
