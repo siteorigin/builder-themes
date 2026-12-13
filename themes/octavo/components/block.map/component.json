@@ -94,8 +94,7 @@
 		}
 	},
 	"copyFields": [
-		"caption",
-		"title"
+		"caption"
 	],
 	"parts": {
 		"root": {

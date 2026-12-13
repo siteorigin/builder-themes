@@ -4,7 +4,10 @@
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
 		}
 	},
 	"video-file": {
@@ -116,6 +119,153 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"portrait": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"frameShape": "vertical"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"square": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"frameShape": "square"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"standard": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"frameShape": "standard",
+			"poster": {
+				"assetId": "@media:map-desk",
+				"alt": "",
+				"decorative": true
+			}
+		}
+	},
+	"long-title": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "A walk through the bindery from the first fold to the last stitch, with an introduction to the tools each person keeps close at hand while the winter issue is on the press",
+			"caption": "Folding the last sheets of the winter issue."
+		}
+	},
+	"untitled": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "",
+			"caption": "Folding the last sheets of the winter issue."
+		}
+	},
+	"vimeo": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue."
+		}
+	},
+	"stacked": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"eyebrow": "The reading room",
+			"heading": "Making the winter issue"
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		}
+	},
+	"wide-layout": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"heading": "This Friday"
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "muted"
+		}
+	},
+	"narrow-rail": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"heading": "At the end of the week"
+		},
+		"variants": {
+			"layout": "rail"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"caption-only": {
+		"props": {
+			"caption": "Text without a frame",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"title": "",
+			"poster": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": ""
+		}
+	},
+	"unnamed-file": {
+		"props": {
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"title": "",
+			"caption": ""
 		}
 	}
 }

@@ -9,6 +9,7 @@
 	 * address shows nothing.
 	 */
 	import { has } from '../runtime/util.js';
+	import { parseEmbedUrl } from '../runtime/embed.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 
 	let {
@@ -21,7 +22,10 @@
 		size = '16:9',
 		height = 480,
 		clickToLoad = true,
+		caption = '',
+		variant_layout = 'rail',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,28 +33,41 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const empty = $derived(!parseEmbedUrl(url));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	// The notice can outgrow this minimum. The runtime sizes the live frame.
+	const floor = $derived(size === 'fixed'
+		? `${Math.max(100, Math.min(1600, Number(height) || 480))}px`
+		: size === '1:1' ? '100cqi' : size === '4:3' ? '75cqi' : '56.25cqi');
 </script>
 
-<section
-	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['embed-section__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['embed-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['embed-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<div class={['embed-section__main', so_o?.media]}>
-			<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+{#if hasIntro || !empty || so_editing}
+	<section
+		class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, size === 'fixed' && height <= 200 && 'embed-section--compact', `embed-section--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['embed-section__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['embed-section__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['embed-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if !empty || so_editing}
+				<figure style:--embed-floor={floor} class={['embed-section__main', so_o?.media]}>
+					<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+					{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-section__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+				</figure>
+			{/if}
 		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.embed-section) {
@@ -58,6 +75,7 @@
 	}
 	/* The section is the container its rail answers to, measured inside the page's gutters, as every headed band's is. */
 	.embed-section {
+		overflow-wrap: anywhere;
 		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
@@ -79,6 +97,7 @@
 	}
 	.embed-section__main {
 		min-width: 0;
+		margin: 0;
 	}
 	.embed-section__main:where(:empty) {
 		display: none;
@@ -181,23 +200,58 @@
 	 * from the next column line, the seam every band's content starts on.
 	 */
 	@container (min-width: 56rem) {
-		.embed-section__inner {
+		:where(.embed-section--layout-rail) .embed-section__inner:where(:has(> .embed-section__main)) {
 			--embed-section-columns: max(2, var(--so-grid-columns));
 			--embed-section-rail: round(max(1, min(var(--embed-section-columns) - 1, var(--embed-section-columns) * var(--embed-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--embed-section-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		.embed-section__intro {
+		:where(.embed-section--layout-rail) .embed-section__intro:where(:not(:only-child)) {
 			grid-column: 1 / span var(--embed-section-rail);
 			min-width: 0;
 			max-width: none;
 			align-self: start;
 		}
-		.embed-section__main {
+		:where(.embed-section--layout-rail) .embed-section__main {
 			grid-column: calc(var(--embed-section-rail) + 1) / -1;
 		}
-		.embed-section__main:where(:only-child) {
+		:where(.embed-section--layout-rail) .embed-section__main:where(:only-child) {
 			grid-column: 1 / span round(var(--embed-section-columns) * 3 / 4, 1);
+		}
+	}
+
+	:where(.embed-section--layout-stack) .embed-section__inner {
+		max-inline-size: var(--so-container-reading);
+	}
+	.embed-section__caption {
+		margin-block-start: var(--so-space-xs);
+		max-inline-size: 60ch;
+		color: var(--embed-section-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/* The runtime sets an inline ratio or height for the embedded page.
+	   Only its notice gets a flexible height, until the visitor loads it. */
+	@media screen {
+		.embed-section :global(.so-embed) {
+			container-type: inline-size;
+		}
+		.embed-section :global(.so-embed__frame:has(> .so-embed__show)) {
+			container-type: normal;
+			aspect-ratio: auto !important;
+			height: auto !important;
+			min-block-size: max(100px, var(--embed-floor));
+		}
+		.embed-section:where(.embed-section--compact) :global(.so-embed__show) {
+			padding: var(--so-space-2xs) var(--so-space-sm);
+			gap: var(--so-space-2xs);
+		}
+		.embed-section:where(.embed-section--compact) :global(.so-embed__icon) {
+			display: none;
 		}
 	}
 </style>

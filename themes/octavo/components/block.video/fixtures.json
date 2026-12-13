@@ -60,5 +60,101 @@
 			"caption": "ملاحظات ميدانية من عدد الخريف."
 		},
 		"lang": "ar"
+	},
+	"portrait": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"frameShape": "vertical"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"square": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"frameShape": "square"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"standard": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue.",
+			"frameShape": "standard",
+			"poster": {
+				"assetId": "@media:map-desk",
+				"alt": "",
+				"decorative": true
+			}
+		}
+	},
+	"long-title": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "A walk through the bindery from the first fold to the last stitch, with an introduction to the tools each person keeps close at hand while the winter issue is on the press",
+			"caption": "Folding the last sheets of the winter issue."
+		}
+	},
+	"untitled": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "",
+			"caption": "Folding the last sheets of the winter issue."
+		}
+	},
+	"vimeo": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"title": "An afternoon at the print shop",
+			"caption": "Folding the last sheets of the winter issue."
+		}
+	},
+	"muted-loop": {
+		"props": {
+			"title": "A short video",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"playback": "loop"
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"poster": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": ""
+		}
+	},
+	"unnamed-file": {
+		"props": {
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"title": "",
+			"caption": ""
+		}
 	}
 }
