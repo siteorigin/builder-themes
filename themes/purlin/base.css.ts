@@ -392,6 +392,8 @@ ${ALL_PANELS(':root:not(.so-js)')}
   /* Colours print as designed. Without their backgrounds, light text on a dark band (the footer, a dark section,
      a button) would print pale grey on white. */
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* A focus ring belongs to the current screen interaction. */
+  :focus-visible { outline-color: transparent; }
   /* Every disclosure prints its content without being opened, so the questions a visitor opened are still the
      ones open after printing, or after cancelling the print dialog. */
   details::details-content { content-visibility: visible; display: block; }

@@ -73,7 +73,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Service areas and visiting days",
+			"default": "Weekday service area",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
 			"sampleDefault": true
 		},
@@ -98,31 +98,11 @@
 				],
 				"rows": [
 					{
-						"id": "row_1",
+						"id": "area_0",
 						"cells": {
 							"col_area": [
 								{
-									"text": "Harbour Bay town"
-								}
-							],
-							"col_days": [
-								{
-									"text": "Monday to Saturday"
-								}
-							],
-							"col_notes": [
-								{
-									"text": "Most jobs can be booked within the week."
-								}
-							]
-						}
-					},
-					{
-						"id": "row_2",
-						"cells": {
-							"col_area": [
-								{
-									"text": "Northside"
+									"text": "Harbour Bay"
 								}
 							],
 							"col_days": [
@@ -132,27 +112,67 @@
 							],
 							"col_notes": [
 								{
-									"text": "Book a day ahead where you can."
+									"text": "The town centre and harbour front."
 								}
 							]
 						}
 					},
 					{
-						"id": "row_3",
+						"id": "area_1",
 						"cells": {
 							"col_area": [
 								{
-									"text": "Hill Road and the coast"
+									"text": "Millbrook"
 								}
 							],
 							"col_days": [
 								{
-									"text": "Tuesday and Thursday"
+									"text": "Monday to Friday"
 								}
 							],
 							"col_notes": [
 								{
-									"text": "Call to check we can reach you."
+									"text": "The terraces west of the brook."
+								}
+							]
+						}
+					},
+					{
+						"id": "area_2",
+						"cells": {
+							"col_area": [
+								{
+									"text": "Eastside"
+								}
+							],
+							"col_days": [
+								{
+									"text": "Monday to Friday"
+								}
+							],
+							"col_notes": [
+								{
+									"text": "The estates and shops on the east road."
+								}
+							]
+						}
+					},
+					{
+						"id": "area_3",
+						"cells": {
+							"col_area": [
+								{
+									"text": "North Quay"
+								}
+							],
+							"col_days": [
+								{
+									"text": "Monday to Friday"
+								}
+							],
+							"col_notes": [
+								{
+									"text": "The flats and lanes above the water."
 								}
 							]
 						}
@@ -170,7 +190,21 @@
 			"type": "string",
 			"label": "Swipe note",
 			"description": "Shown on a phone above a table of four or more columns, which scrolls sideways there.",
-			"default": "Swipe to see every column"
+			"default": "Scroll to see more columns"
+		},
+		"fitSmall": {
+			"type": "boolean",
+			"label": "Fit short tables on phones",
+			"default": true,
+			"group": "Table",
+			"description": "Let up to three columns share the available width. Switch off for long entries that read better in wide cells."
+		},
+		"printGroups": {
+			"type": "boolean",
+			"label": "Split wide tables on paper",
+			"default": true,
+			"group": "Table",
+			"description": "Print up to six columns at a time, repeating the first when it names the rows. Turn off for a single wide sheet."
 		}
 	},
 	"parts": {
@@ -224,7 +258,9 @@
 			"label": "Column heading",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"textStyle",
+				"color"
 			]
 		},
 		"rowHead": {
@@ -232,7 +268,9 @@
 			"label": "Row heading",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"textStyle",
+				"color"
 			]
 		},
 		"cell": {
@@ -240,7 +278,9 @@
 			"label": "Cell",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"textStyle",
+				"color"
 			]
 		},
 		"scrollHint": {
@@ -249,6 +289,17 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	},
@@ -266,6 +317,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"density": {
+			"label": "Spacing",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Regular"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}
