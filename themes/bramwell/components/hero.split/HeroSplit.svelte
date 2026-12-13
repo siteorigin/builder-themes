@@ -392,7 +392,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		width: 100%;
 	}
 	.hero__actions:where(.hero__lead + *) {
@@ -430,7 +430,7 @@
 	}
 	.hero__panel-title {
 		font-stretch: var(--so-space-heading-width, 100%);
-		padding-block-end: var(--so-space-sm);
+		padding-block-end: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -552,7 +552,7 @@
 		display: grid;
 		grid-template-columns: 2.5rem minmax(0, 1fr);
 		align-content: center;
-		row-gap: var(--so-space-2xs);
+		row-gap: var(--so-space-xs);
 	}
 	:where(.hero--panel-index, .hero--panel-steps) .hero__fact::before {
 		content: counter(hero-fact, decimal-leading-zero);
@@ -602,7 +602,7 @@
 		text-wrap: balance;
 	}
 	:where(.hero--panel-ledger) .hero__fact {
-		padding-block: var(--so-space-sm) var(--so-space-md);
+		padding-block: var(--so-space-md) var(--so-space-md);
 	}
 	:where(.hero--panel-ledger) .hero__fact-label {
 		font-family: var(--so-text-small-family);
@@ -623,7 +623,7 @@
 		color: inherit;
 	}
 	:where(.hero--panel-ledger) .hero__fact:where(.hero__fact--linked)::after {
-		inset-block-start: var(--so-space-sm);
+		inset-block-start: var(--so-space-md);
 		font-size: var(--so-text-body-size);
 	}
 	:where(.hero--panel-ledger) .hero__fact:where(.hero__fact--linked) {
@@ -635,7 +635,7 @@
 		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 	}
 
 	:where(.hero--panel-steps) .hero__fact-label {
@@ -669,7 +669,7 @@
 		color: var(--hero-on-field);
 	}
 	:where(.hero--panel-routes .hero__fact--linked) .hero__fact-label {
-		padding-inline-end: 1.15em;
+		padding-inline-end: calc(1em + var(--so-space-xs));
 	}
 	:where(.hero--panel-routes) .hero__fact-label {
 		font-family: var(--so-text-h1-family);
@@ -713,13 +713,13 @@
 	/* The portraits: each fact a picture with its name and a line under it, two across on a phone. */
 	:where(.hero--panel-portraits) .hero__facts {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-md);
 		row-gap: var(--so-space-lg);
 	}
 	:where(.hero--panel-portraits) .hero__fact {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		padding: 0;
 		border-block-start: 0;
 	}
@@ -1090,7 +1090,9 @@
 		}
 		/* An index with the full height to itself is the opening: its titles are as large as a page's heading. */
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact {
-			grid-template-columns: 4rem minmax(0, 1fr);
+			/* Reserve one track for the number and a matching measure for the arrow. */
+			--hero-index-rail: 4rem;
+			grid-template-columns: var(--hero-index-rail) minmax(0, 1fr);
 			align-items: baseline;
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact::before {
@@ -1098,7 +1100,7 @@
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact-label {
 			font-family: var(--so-text-h1-family);
-			font-size: clamp(var(--so-text-h3-size), (100cqi - 8rem) * 1.65 / var(--hero-word, 9), var(--so-text-h1-size) * 0.84);
+			font-size: clamp(var(--so-text-h3-size), (100cqi - 2 * var(--hero-index-rail)) * 1.65 / var(--hero-word, 9), var(--so-text-h1-size) * 0.84);
 			line-height: var(--so-text-h1-line-height);
 			font-weight: var(--so-text-h1-weight);
 			letter-spacing: var(--so-text-h1-tracking);
@@ -1126,7 +1128,7 @@
 			border-block-start: 0;
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact:where(.hero__fact--linked)::after {
-			font-size: clamp(var(--so-text-h3-size), (100cqi - 8rem) * 1.65 / var(--hero-word, 9), var(--so-text-h1-size) * 0.84);
+			font-size: clamp(var(--so-text-h3-size), (100cqi - 2 * var(--hero-index-rail)) * 1.65 / var(--hero-word, 9), var(--so-text-h1-size) * 0.84);
 		}
 
 		/* A short index beside the text is the firm's register: each title as large as a section's heading, its line under it. */
@@ -1134,7 +1136,7 @@
 			grid-template-columns: 4rem minmax(0, 1fr);
 			column-gap: 0;
 			align-items: baseline;
-			padding-block: var(--so-space-sm);
+			padding-block: var(--so-space-md);
 		}
 		:where(.hero--aside-panel.hero--panel-index:not(.hero--layout-column, .hero--layout-foot) .hero__facts:not(.hero__facts--paired)) .hero__fact::before {
 			font-size: calc(var(--so-text-h2-size) * 0.68);
@@ -1201,7 +1203,7 @@
 			grid-template-columns: repeat(var(--hero-across), minmax(0, 1fr));
 		}
 		:where(.hero--layout-foot:is(.hero--panel-index, .hero--panel-steps)) .hero__fact {
-			padding-block: var(--so-space-sm) var(--so-space-lg);
+			padding-block: var(--so-space-xs) var(--so-space-lg);
 			border-block-start: 0;
 		}
 		:where(.hero--layout-foot.hero--panel-index) .hero__fact {
@@ -1209,10 +1211,10 @@
 			flex-direction: column;
 			align-items: start;
 			align-content: start;
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 		}
 		:where(.hero--layout-foot:is(.hero--panel-index, .hero--panel-steps)) .hero__fact:where(.hero__fact--linked)::after {
-			inset-block: var(--so-space-sm) auto;
+			inset-block: var(--so-space-xs) auto;
 		}
 		:where(.hero--layout-foot.hero--panel-routes) .hero__panel {
 			padding: 0;
@@ -1348,14 +1350,14 @@
 		}
 		:where(.hero--panel-portraits) .hero__facts {
 			grid-template-rows: minmax(0, 1fr) auto auto;
-			row-gap: var(--so-space-2xs);
+			row-gap: var(--so-space-xs);
 		}
 		/* Picture, name and work keep a line each across the row, so a name of two lines never shortens its picture. */
 		:where(.hero--panel-portraits) .hero__fact {
 			display: grid;
 			grid-row: span 3;
 			grid-template-rows: subgrid;
-			row-gap: var(--so-space-2xs);
+			row-gap: var(--so-space-xs);
 		}
 		:where(.hero--layout-column.hero--panel-portraits:not(.hero--principal)) .hero__facts {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
@@ -1380,7 +1382,7 @@
 	@media (max-width: 599.98px) {
 		:where(.hero--panel-portraits) .hero__facts {
 			grid-template-columns: minmax(0, 1fr);
-			row-gap: var(--so-space-sm);
+			row-gap: var(--so-space-xs);
 		}
 		:where(.hero--panel-portraits) .hero__fact {
 			display: grid;
@@ -1426,7 +1428,7 @@
 	}
 	.hero__compare-label:where(.hero__compare-label--row) {
 		display: block;
-		margin-block-end: var(--so-space-2xs);
+		margin-block-end: var(--so-space-xs);
 	}
 	@media (max-width: 1023.98px) {
 		/* The last answer closes the field, with none of the field's own ground left under it. */
@@ -1437,7 +1439,7 @@
 	:where(.hero--panel-compare) .hero__fact {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		padding-block: var(--so-space-md) 0;
 		border-block-start: 0;
 	}
@@ -1495,7 +1497,7 @@
 		container-type: inline-size;
 		--hero-bar: var(--so-color-field, var(--so-color-inverse));
 		margin-inline-start: calc((var(--hero-at) - 1) * 7%);
-		padding: var(--so-space-sm) var(--so-space-md);
+		padding: var(--so-space-xs) var(--so-space-md);
 		border-block-start: 0;
 		background: color-mix(in srgb, var(--hero-bar) calc(100% - (var(--hero-at) - 1) * 6%), var(--so-color-plate, var(--so-color-surface)));
 		color: var(--so-color-on-field, var(--so-color-on-inverse));
@@ -1552,7 +1554,7 @@
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: calc(2 * var(--so-space-xl));
-			padding-block-end: var(--so-space-sm);
+			padding-block-end: var(--so-space-xs);
 		}
 		:where(.hero__compare-head) > .hero__compare-label:where(:last-child) {
 			color: var(--so-color-on-plate, var(--so-color-text));
@@ -1573,8 +1575,8 @@
 			grid-template-rows: auto minmax(0, 1fr);
 			align-items: start;
 			column-gap: calc(2 * var(--so-space-xl));
-			row-gap: var(--so-space-2xs);
-			padding-block: var(--so-space-sm);
+			row-gap: var(--so-space-xs);
+			padding-block: var(--so-space-xs);
 		}
 		/* The rule of each line crosses both halves in the ink of the half it is on. */
 		:where(.hero--panel-compare) .hero__fact::before {
@@ -1598,7 +1600,7 @@
 		.hero__fact-after::before {
 			content: '';
 			position: absolute;
-			inset-block-start: calc(-1 * var(--so-space-sm));
+			inset-block-start: calc(-1 * var(--so-space-md));
 			inset-inline: 0;
 			border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 		}
@@ -1635,7 +1637,7 @@
 			align-items: center;
 			column-gap: var(--so-space-lg);
 			margin-inline-start: calc((var(--hero-at) - 1) * 7%);
-			padding-block: var(--so-space-sm);
+			padding-block: var(--so-space-xs);
 			padding-inline-start: var(--so-space-lg);
 			padding-inline-end: max(var(--so-space-xl), min(var(--hero-bleed), var(--so-space-2xl)));
 		}
@@ -1643,7 +1645,7 @@
 			:where(.hero--panel-cascade) .hero__fact {
 				grid-template-columns: minmax(0, 1fr);
 				align-content: center;
-				row-gap: var(--so-space-2xs);
+				row-gap: var(--so-space-xs);
 				margin-inline-start: calc((var(--hero-at) - 1) * 5%);
 				padding-inline-start: var(--so-space-md);
 			}
@@ -1741,7 +1743,7 @@
 			order: -1;
 			align-self: start;
 			/* The glyph's own margin, taken off so it starts on the line of the words. */
-			margin-inline-start: -0.095em;
+			text-indent: -0.095em;
 			/* design-lint-allow literal-font-size: the arrow is half as large again as the words under it, with a cap in step */
 			font-size: min(calc(var(--so-text-display-size) * 2), 13.5vw);
 			line-height: 0.8;
@@ -1834,7 +1836,7 @@
 		}
 		:where(.hero--layout-column-end.hero--panel-portraits) .hero__facts {
 			grid-template-rows: auto auto minmax(0, 1fr);
-			column-gap: var(--so-space-sm);
+			column-gap: var(--so-space-md);
 		}
 		:where(.hero--layout-column-end.hero--panel-portraits) .hero__portrait {
 			aspect-ratio: 10 / 22;
@@ -1942,7 +1944,7 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.hero--layout-cover:not(.hero--cover-band)) .hero__fact {
-			padding-block: var(--so-space-sm) 0;
+			padding-block: var(--so-space-xs) 0;
 			border-block-start: 1px solid currentColor;
 		}
 		:where(.hero--layout-cover.hero--panel-ledger) .hero__fact-label {
@@ -2190,7 +2192,7 @@
 	:where(.hero--vista) .hero__panel-title {
 		order: 1;
 		margin: 0;
-		padding-block: var(--so-space-sm);
+		padding-block: var(--so-space-md);
 		padding-inline: var(--hero-bleed);
 		background: var(--so-color-plate, var(--so-color-surface));
 		color: var(--so-color-on-plate, var(--so-color-text));
@@ -2248,7 +2250,8 @@
 			aspect-ratio: auto;
 		}
 		:where(.hero--vista) .hero__panel {
-			padding-block-start: 15rem;
+			/* Scale the clear part of the photograph with the width the plan actually gets. */
+			padding-block-start: clamp(12rem, 35%, 18rem);
 		}
 		:where(.hero--vista) .hero__panel-title {
 			padding-inline: var(--so-space-md);
@@ -2264,7 +2267,7 @@
 			flex-direction: column;
 			align-items: start;
 			justify-content: start;
-			gap: var(--so-space-sm);
+			gap: var(--so-space-xs);
 			border-block-start: 0;
 			border-inline-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 			min-height: calc(12.5rem + (var(--hero-stages, 4) - var(--hero-at)) * var(--hero-stage-drop) * 1rem);
@@ -2298,7 +2301,7 @@
 			grid-template-columns: auto minmax(0, 1fr);
 			align-items: center;
 			column-gap: var(--so-space-md);
-			padding-block: var(--so-space-2xs);
+			padding-block: var(--so-space-xs);
 		}
 		:where(.hero--numerals) .hero__fact-value {
 			font-size: var(--so-text-small-size);
@@ -2311,7 +2314,7 @@
 	@media (min-width: 1024px) {
 		:where(.hero--numerals) .hero__fact {
 			gap: var(--so-space-xs);
-			padding-block-start: var(--so-space-sm);
+			padding-block-start: var(--so-space-xs);
 			min-height: calc(15.5rem + (var(--hero-stages, 4) - var(--hero-at)) * var(--hero-stage-drop) * 1rem);
 		}
 		:where(.hero--numerals) .hero__fact-label {
@@ -2321,7 +2324,7 @@
 			line-height: 0.95;
 			font-weight: var(--so-text-display-weight);
 			letter-spacing: var(--so-text-display-tracking);
-			margin-inline-start: -0.04em;
+			text-indent: -0.04em;
 		}
 	}
 
@@ -2348,7 +2351,7 @@
 	:where(.hero--panel-flow) .hero__panel {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-xs);
 		row-gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
 	}
@@ -2375,11 +2378,11 @@
 		flex: 0 0 auto;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
 		min-height: 6.5rem;
 		margin: 0;
-		padding: var(--so-space-sm);
+		padding: var(--so-space-xs);
 		background: color-mix(in srgb, var(--hero-on-field) 7%, var(--hero-field));
 	}
 	:where(.hero__lane--after) .hero__stage {
@@ -2435,8 +2438,11 @@
 		text-decoration: line-through;
 	}
 	@media (max-width: 767.98px) {
+		.hero__stage:where(.hero__stage--wait) {
+			container-type: inline-size;
+		}
 		:where(.hero__stage--wait) .hero__stage-text {
-			font-size: clamp(var(--so-text-lead-size), 6.5vw, var(--so-text-h2-size));
+			font-size: clamp(var(--so-text-lead-size), 8cqi, var(--so-text-h2-size));
 		}
 	}
 	@media (min-width: 768px) {
@@ -2622,7 +2628,7 @@
 	:where(.hero--principal) .hero__fact {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		padding-block-end: var(--so-space-md);
 	}
 	:where(.hero--principal) .hero__fact-value {
@@ -2640,14 +2646,14 @@
 		flex: 0 0 auto;
 		min-height: 0;
 		aspect-ratio: 1;
-		margin-block-end: var(--so-space-sm);
+		margin-block-end: var(--so-space-xs);
 	}
 	:where(.hero--principal .hero__portrait) :global(.hero__portrait-image) {
 		object-position: 50% 8%;
 	}
 	:where(.hero--principal) :is(.hero__fact-label, .hero__fact-value) {
 		align-self: stretch;
-		padding-inline: var(--so-space-sm);
+		padding-inline: var(--so-space-xs);
 	}
 	:where(.hero--principal .hero__fact:first-child) :is(.hero__fact-label, .hero__fact-value) {
 		padding-inline: var(--so-container-gutter);
@@ -2690,7 +2696,7 @@
 			flex: 1 1 11rem;
 			min-height: 11rem;
 			aspect-ratio: auto;
-			margin-block-end: var(--so-space-sm);
+			margin-block-end: var(--so-space-xs);
 		}
 		:where(.hero--principal) :is(.hero__fact-label, .hero__fact-value) {
 			padding-inline: var(--so-space-md);
