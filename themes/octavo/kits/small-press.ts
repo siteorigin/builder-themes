@@ -38,6 +38,7 @@ export const SMALL_PRESS_KIT: SiteKit = siteKit(
     siteTypes: ['publication', 'business'],
     tags: ['publisher', 'small press', 'books', 'imprint', 'fiction', 'booksellers', 'submissions'],
     variation: 'almanac',
+    sampleSiteName: 'Quay Row Press',
     siteDescription: 'Fiction and essays from {siteName}. Read a sample, explore our list or get in touch about bookselling, rights and submissions.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
