@@ -17,14 +17,17 @@
 		eyebrow = '',
 		heading = 'From rough notes to a status update',
 		headingLevel = 'h2',
-		lead = 'One worked example, so you can see the shape of the result before you try it.',
+		lead = 'Three lines from the project board become an update the team can read before stand-up.',
 		exampleLabel = 'Example',
-		provenance = 'A static example written by hand. Not a live result.',
+		provenance = 'Written by hand to show the format.',
 		inputLabel = 'Input',
 		input = 'Turn these notes into a status update for the team.\n\nFixed the export bug. Invoices page ships Tuesday. Onboarding still needs a design review.',
 		outputLabel = 'Output',
 		output = [],
+		transcript = '',
 		outputMaxHeight = 20,
+		wrapOutput = false,
+		stageRings = 'end',
 		moreLabel = '',
 		moreLink = null,
 		checkLabel = 'To check',
@@ -44,9 +47,15 @@
 	} = $props();
 
 	const uid = $props.id();
-	const limit = $derived(Number(outputMaxHeight) > 0 ? Number(outputMaxHeight) : 0);
 	const checks = $derived(has(checkQuote) || has(check));
 	const code = $derived(variant_format === 'code');
+	// Allow a couple of lines to clear the fade, even for the shortest preview.
+	const limit = $derived(outputMaxHeight > 0 ? Math.max(code ? 3 : 5, outputMaxHeight) : 0);
+	const showInput = $derived(has(input) || so_editing);
+	const showOutput = $derived(has(transcript) || has(output) || so_editing);
+	const more = $derived(has(moreLabel) && (so_editing || has(moreLink)));
+	const pair = $derived(showInput && showOutput);
+	const scroll = $derived(code && (!wrapOutput || (limit > 0 && !so_editing)));
 
 	// The output is capped only once the page's script has measured it as taller than the limit.
 	let inner = $state(null);
@@ -54,13 +63,14 @@
 	$effect(() => {
 		// Terminal output scrolls inside its own region instead (below), so it is never cut; and an output is cut only
 		// when a link to the full example follows it, so nothing is hidden with no way to read it.
-		if (!inner || !limit || so_editing || code || !has(moreLabel)) {
+		if (!inner || !limit || so_editing || code || !more) {
 			capped = false;
 			return;
 		}
 		const measure = () => {
 			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-			capped = inner.offsetHeight > limit * rem + 1;
+			// An inline link must remain reachable by mouse, touch and keyboard.
+			capped = !inner.querySelector('a') && inner.offsetHeight > limit * rem + 1;
 		};
 		measure();
 		const watch = new ResizeObserver(measure);
@@ -70,7 +80,7 @@
 </script>
 
 <section
-	class={['example', 'so-section', `example--tone-${variant_tone}`, `example--layout-${variant_layout}`, `example--format-${variant_format}`, so_o?.root, className]}
+	class={['example', 'so-section', `example--tone-${variant_tone}`, `example--layout-${variant_layout}`, `example--format-${variant_format}`, variant_tone === 'stage' && `example--rings-${stageRings}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['example__container', so_o?.container]}>
@@ -84,58 +94,69 @@
 			</div>
 		{/if}
 
-		<div class={['example__frame', 'so-surface', so_o?.frame]} role="group" aria-labelledby={has(exampleLabel) ? `${uid}-tab` : undefined}>
-			{#if has(exampleLabel) || has(provenance)}
-				<div class={['example__bar', so_o?.bar]}>
-					{#if has(exampleLabel)}<p id="{uid}-tab" data-so-text={so_text?.('exampleLabel')} class={['example__tab', so_o?.tab]}>{exampleLabel}</p>{/if}
-					{#if has(provenance)}<p data-so-text={so_text?.('provenance')} class={['example__provenance', so_o?.provenance]}>{provenance}</p>{/if}
-				</div>
-			{/if}
-			<div class={['example__body', checks && 'example__body--checked', so_o?.body]}>
-				<!-- The divider on the canvas stands between these two parts. Beside a check three columns share the row by another
-				     setting (Brief and draft balance), so they are not offered to it there. -->
-				<div class={['example__input-column', !checks && so_o?.inputColumn]}>
-					<div class={['example__input', so_o?.inputPanel]}>
-						{#if has(inputLabel)}<p data-so-text={so_text?.('inputLabel')} class={['example__label', so_o?.inputLabel]}>{inputLabel}</p>{/if}
-						<!-- dir="auto": an example in another language reads in its own direction. -->
-						<p dir="auto" data-so-text={so_text?.('input')} class={['example__input-text', so_o?.input]}>{input}</p>
-					</div>
-				</div>
-				<div class={['example__output-column', !checks && so_o?.outputColumn]}>
-					<div class={['example__output', so_o?.outputPanel]}>
-						{#if has(outputLabel)}<p data-so-text={so_text?.('outputLabel')} class={['example__label', so_o?.outputLabel]}>{outputLabel}</p>{/if}
-						<div class={['example__clip', capped && 'example__clip--capped']} style="--example-cap: {limit}">
-							<!-- Terminal output keeps its lines whole: a line wider than the panel scrolls, in a region a keyboard can reach. -->
-							<div
-								class="example__inner"
-								bind:this={inner}
-								role={code ? 'region' : undefined}
-								aria-label={code ? (has(outputLabel) ? outputLabel : 'Output') : undefined}
-								tabindex={code ? 0 : undefined}
-								style={code && limit ? `--example-scroll: ${limit}rem` : undefined}
-							>
-								<SoRichText dir="auto" data-so-text={so_text?.('output')} value={output} class={['example__output-text', so_o?.output]} />
-							</div>
-						</div>
-						{#if has(moreLabel) && !checks}
-							<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>
-						{/if}
-					</div>
-				</div>
-				{#if checks}
-					<div class={['example__check', so_o?.checkPanel]}>
-						{#if has(checkLabel)}<p data-so-text={so_text?.('checkLabel')} class="example__label">{checkLabel}</p>{/if}
-						{#if has(checkQuote)}<p class="example__quote"><mark dir="auto" data-so-text={so_text?.('checkQuote')} class="example__mark">{checkQuote}</mark></p>{/if}
-						{#if has(check)}
-							<div class="example__advice-cell">
-								<p data-so-text={so_text?.('check')} class={['example__advice', so_o?.checkAdvice]}>{check}</p>
-							</div>
-						{/if}
-						{#if has(moreLabel)}<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>{/if}
+		{#if showInput || showOutput || checks}
+			<div class={['example__frame', 'so-surface', so_o?.frame]} role="group" aria-labelledby={has(exampleLabel) ? `${uid}-tab` : undefined}>
+				{#if has(exampleLabel) || has(provenance)}
+					<div class={['example__bar', so_o?.bar]}>
+						{#if has(exampleLabel)}<p id="{uid}-tab" data-so-text={so_text?.('exampleLabel')} class={['example__tab', so_o?.tab]}>{exampleLabel}</p>{/if}
+						{#if has(provenance)}<p data-so-text={so_text?.('provenance')} class={['example__provenance', so_o?.provenance]}>{provenance}</p>{/if}
 					</div>
 				{/if}
+				<div class={['example__body', pair && 'example__body--pair', checks && 'example__body--checked', so_o?.body]}>
+					<!-- The divider on the canvas stands between these two parts. Beside a check three columns share the row by another
+					     setting (Brief and draft balance), so they are not offered to it there. -->
+					{#if showInput}
+						<div class={['example__input-column', !checks && so_o?.inputColumn]}>
+							<div class={['example__input', so_o?.inputPanel]}>
+								{#if has(inputLabel)}<p data-so-text={so_text?.('inputLabel')} class={['example__label', so_o?.inputLabel]}>{inputLabel}</p>{/if}
+								<!-- dir="auto": an example in another language reads in its own direction. -->
+								<p dir={code ? 'ltr' : 'auto'} data-so-text={so_text?.('input')} class={['example__input-text', so_o?.input]}>{input}</p>
+							</div>
+						</div>
+					{/if}
+					{#if showOutput}
+						<div class={['example__output-column', !checks && so_o?.outputColumn]}>
+							<div class={['example__output', so_o?.outputPanel]}>
+								{#if has(outputLabel)}<p data-so-text={so_text?.('outputLabel')} class={['example__label', so_o?.outputLabel]}>{outputLabel}</p>{/if}
+								<div class={['example__clip', capped && 'example__clip--capped']} style="--example-cap: {limit}">
+									<!-- Terminal output keeps its lines whole: a line wider than the panel scrolls, in a region a keyboard can reach. -->
+									<div
+										class={['example__inner', code && wrapOutput && 'example__inner--wrap']}
+										bind:this={inner}
+										role={scroll ? 'region' : undefined}
+										dir={code ? 'ltr' : undefined}
+										aria-label={scroll ? (has(outputLabel) ? outputLabel : 'Output') : undefined}
+										tabindex={scroll ? 0 : undefined}
+										style={code && limit && !so_editing ? `--example-scroll: ${limit}rem` : undefined}
+									>
+										{#if has(transcript)}
+											<p dir={code ? 'ltr' : 'auto'} data-so-text={so_text?.('transcript')} class={['example__output-text', 'example__transcript', so_o?.output]}>{transcript}</p>
+										{:else}
+											<SoRichText dir={code ? 'ltr' : 'auto'} data-so-text={so_text?.('output')} value={output} class={['example__output-text', so_o?.output]} />
+										{/if}
+									</div>
+								</div>
+								{#if more && !checks}
+									<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>
+								{/if}
+							</div>
+						</div>
+					{/if}
+					{#if checks}
+						<div class={['example__check', so_o?.checkPanel]}>
+							{#if has(checkLabel)}<p data-so-text={so_text?.('checkLabel')} class={['example__label', so_o?.checkLabel]}>{checkLabel}</p>{/if}
+							{#if has(checkQuote)}<p class={['example__quote', so_o?.quote]}><mark dir="auto" data-so-text={so_text?.('checkQuote')} class="example__mark">{checkQuote}</mark></p>{/if}
+							{#if has(check)}
+								<div class="example__advice-cell">
+									<p data-so-text={so_text?.('check')} class={['example__advice', so_o?.checkAdvice]}>{check}</p>
+								</div>
+							{/if}
+							{#if more}<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>{/if}
+						</div>
+					{/if}
+				</div>
 			</div>
-		</div>
+		{/if}
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['example__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
@@ -258,7 +279,7 @@
 		display: contents;
 	}
 	@media (min-width: 768px) {
-		:where(.example:not(.example--layout-stacked)) .example__body {
+		:where(.example:not(.example--layout-stacked)) .example__body:where(.example__body--pair) {
 			grid-template-columns: calc(100% * var(--example-input-split) / 12) minmax(0, 1fr);
 		}
 		:where(.example:not(.example--layout-stacked)) .example__input-column,
@@ -289,8 +310,9 @@
 		background: color-mix(in srgb, var(--so-color-surface-alt) 45%, var(--so-color-surface));
 		border-block-end: 1px solid var(--so-color-border);
 	}
+	:where(.example__body:not(.example__body--pair)) .example__input { border-block-end: 0; }
 	@media (min-width: 768px) {
-		:where(.example:not(.example--layout-stacked)) .example__input {
+		:where(.example:not(.example--layout-stacked) .example__body--pair) .example__input {
 			border-block-end: 0;
 			border-inline-end: 1px solid var(--so-color-border);
 		}
@@ -320,8 +342,7 @@
 	}
 	.example__clip:where(.example__clip--capped) {
 		max-height: calc(var(--example-cap) * 1rem);
-		/* Hidden, not clipped: a link under the cut that takes focus scrolls into view rather than staying unseen. */
-		overflow: hidden;
+		overflow: clip;
 	}
 	/* A fade where the output is cut: the frame's own ground into itself, no wider than a few lines. */
 	.example__clip:where(.example__clip--capped)::after {
@@ -329,7 +350,7 @@
 		position: absolute;
 		inset-inline: 0;
 		inset-block-end: 0;
-		height: var(--so-space-3xl);
+		height: min(50%, var(--so-space-3xl));
 		background: linear-gradient(to bottom, transparent, var(--so-color-surface));
 		pointer-events: none;
 	}
@@ -341,6 +362,7 @@
 		line-height: var(--so-text-body-line-height);
 		overflow-wrap: anywhere;
 	}
+	.example__transcript:where(.example--format-prose *) { white-space: pre-wrap; }
 	/* Terminal output: the command and its output in the mono face, the output one line per paragraph with no gap between
 	   them, as a terminal prints it. */
 	:where(.example--format-code) .example__input-text {
@@ -355,7 +377,17 @@
 	/* Terminal output past the height limit scrolls in its region, so its last line (usually the result) stays reachable. */
 	:where(.example--format-code) .example__inner {
 		max-height: var(--example-scroll, none);
+		min-height: 44px;
 		overflow: auto;
+		overscroll-behavior-inline: contain;
+		/* A soft edge shows when a transcript continues off screen. Each cover moves
+		   with the text and clears the shadow as the reader reaches that end. */
+		--example-edge: color-mix(in srgb, var(--so-color-text) 14%, transparent);
+		background:
+			linear-gradient(to right, var(--so-color-surface) 50%, transparent) left / var(--so-space-lg) 100% no-repeat local,
+			linear-gradient(to left, var(--so-color-surface) 50%, transparent) right / var(--so-space-lg) 100% no-repeat local,
+			linear-gradient(to right, var(--example-edge), transparent) left / var(--so-space-sm) 100% no-repeat,
+			linear-gradient(to left, var(--example-edge), transparent) right / var(--so-space-sm) 100% no-repeat;
 	}
 	.example__inner:where(.example--format-code *, .example--format-code):where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
@@ -376,7 +408,17 @@
 	:where(.example--format-code .example__inner) :global(.example__output-text > * + *) {
 		margin-block-start: 0;
 	}
+	:where(.example__inner--wrap) :global(.example__output-text),
+	:where(.example__inner--wrap) :global(.example__output-text > *) {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
 	@media print {
+		:where(.example--format-code .example__inner) :global(.example__output-text),
+		:where(.example--format-code .example__inner) :global(.example__output-text > *) {
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+		}
 		.example__clip:where(.example__clip--capped),
 		:where(.example--format-code) .example__inner {
 			max-height: none;
@@ -386,8 +428,9 @@
 		}
 	}
 
-	/* A 44px target: the text button has no height of its own, so its padding gives it one. */
+	/* Keep a full touch target even for a short link. */
 	:where(.example__output, .example__check) :global(.example__more) {
+		min-height: 44px;
 		padding-block: var(--so-space-sm);
 	}
 
@@ -404,17 +447,21 @@
 	/* Product stage: the section opens a page on the theme's stage colour. */
 	:where(.example--tone-stage) {
 		background-color: var(--so-color-stage, var(--so-color-brand));
-		background-image: repeating-radial-gradient(
-			circle at 88% 8%,
-			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
-			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
-		);
 		color: var(--so-color-on-stage, var(--so-color-on-brand));
 		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.example--rings-end) { --example-rings: 88%; }
+	:where(.example--rings-end:dir(rtl)) { --example-rings: 12%; }
+	:where(.example--rings-end, .example--rings-center) {
+		background-image: repeating-radial-gradient(
+			circle at var(--example-rings, 50%) 8%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
 	}
 	.example__eyebrow:where(.example--tone-stage *), .example__lead:where(.example--tone-stage *) {
 		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
@@ -462,8 +509,8 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.example__mark {
-		padding: 0.08em 0.2em;
-		margin-inline-start: -0.2em;
+		padding: calc(var(--so-space-xs) / 4) calc(var(--so-space-xs) / 2);
+		margin-inline-start: calc(var(--so-space-xs) / -2);
 		background-color: var(--so-color-highlight, var(--so-color-surface-alt));
 		color: inherit;
 		-webkit-box-decoration-break: clone;
@@ -481,12 +528,12 @@
 		}
 	}
 	@media (min-width: 768px) {
-		.example__check:where(.example:not(.example--layout-stacked) *) {
+		.example__check:where(.example:not(.example--layout-stacked) .example__body--pair *) {
 			grid-column: 1 / -1;
 		}
 	}
 	@media (min-width: 1024px) {
-		.example__body:where(.example__body--checked):where(.example:not(.example--layout-stacked) *) {
+		.example__body:where(.example__body--checked.example__body--pair):where(.example:not(.example--layout-stacked) *) {
 			grid-template-columns:
 				calc(100% * (4 + var(--example-checked-input-bias)) / 13)
 				calc(100% * (5 - var(--example-checked-input-bias)) / 13)
@@ -496,7 +543,7 @@
 		:where(.example__body--checked) .example__output-column {
 			display: contents;
 		}
-		.example__check:where(.example:not(.example--layout-stacked) *) {
+		.example__check:where(.example:not(.example--layout-stacked) .example__body--pair *) {
 			grid-column: auto;
 			border-block-start: 0;
 			border-inline-start: 1px solid var(--so-color-border);
@@ -504,8 +551,8 @@
 	}
 
 	/* With something to check, bold words in the output carry the same mark, so a reader meets them where they stand. */
-	:where(.example__body--checked .example__output) :global(strong) {
-		padding: 0.05em 0.15em;
+	:where(.example--format-prose .example__body--checked .example__output) :global(strong) {
+		padding: 0 calc(var(--so-space-xs) / 4);
 		font-weight: inherit;
 		background-color: var(--so-color-highlight, var(--so-color-surface-alt));
 		-webkit-box-decoration-break: clone;
