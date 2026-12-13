@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A list of files for a column or the foot of a report. Show a name, format, size and description, with a note after the list. The index puts a rule between files.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -91,7 +91,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Choose a document from the library, so it downloads under its own file name."
+					"description": "Name the file and choose a document from the library. Entries without a destination run as plain text."
 				}
 			},
 			"default": [
@@ -131,8 +131,15 @@
 			],
 			"max": 12,
 			"titleField": "title",
-			"min": 1,
+			"min": 0,
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"multiline": true,
+			"description": "A revision date, licence or instructions for the set of files."
 		}
 	},
 	"copyFields": [
@@ -140,7 +147,8 @@
 		"files.title",
 		"files.format",
 		"files.size",
-		"files.description"
+		"files.description",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -230,6 +238,17 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"id": "note",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
 				}
 			]
 		}
@@ -272,8 +291,10 @@
 		},
 		"tile": {
 			"nodeId": "tile",
-			"label": "File tile",
+			"label": "Format",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"background",
 				"border",
 				"radius",
@@ -284,7 +305,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
@@ -292,7 +314,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
 		},
 		"fileRow": {
 			"nodeId": "fileRow",
@@ -303,6 +326,32 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "Size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {
@@ -319,6 +368,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "List"
+				},
+				"index": {
+					"label": "Ruled index"
 				}
 			}
 		}
