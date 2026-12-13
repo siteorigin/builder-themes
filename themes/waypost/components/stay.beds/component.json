@@ -2,7 +2,7 @@
 	"componentId": "stay.beds",
 	"contractVersion": 1,
 	"name": "Who sleeps where",
-	"description": "The beds in each room, drawn at one scale along one floor line, with the room’s name, its beds and what to know under each, then its photograph. For a cottage, a villa or an apartment let as a whole. Without drawings the photographs stand in their place.",
+	"description": "See the beds at one scale along a single floor, or go room by room with larger photographs. Each has space for its floor, beds, access notes and a link. For a cottage, a villa or a small hotel.",
 	"category": "content",
 	"tags": [
 		"beds",
@@ -73,6 +73,13 @@
 					"required": true,
 					"sampleDefault": true
 				},
+				"floor": {
+					"type": "string",
+					"label": "Floor or location",
+					"default": "",
+					"maxLength": 60,
+					"description": "For example, Ground floor or East wing."
+				},
 				"beds": {
 					"type": "string",
 					"label": "Beds",
@@ -112,7 +119,21 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "Opens full size."
+					"description": "A view of the room. Add the same number of pictures as drawings to line them up along the floor."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link words",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Room link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -141,7 +162,8 @@
 			"max": 9,
 			"titleField": "title",
 			"sampleDefault": true,
-			"description": "Up to four rooms stand side by side on one floor. More than four stand three to a row."
+			"description": "Up to four sets of beds share a floor. Larger groups stand three to a row. Incomplete sets and very different widths go room by room to keep each name readable.",
+			"min": 0
 		},
 		"note": {
 			"type": "string",
@@ -149,16 +171,58 @@
 			"default": "",
 			"multiline": true,
 			"description": "What everyone shares, such as the bathroom and the towels."
+		},
+		"photoOrder": {
+			"type": "enum",
+			"label": "Photograph position",
+			"default": "end",
+			"options": [
+				{
+					"value": "end",
+					"label": "After the words"
+				},
+				{
+					"value": "start",
+					"label": "Before the words"
+				},
+				{
+					"value": "alternate",
+					"label": "Alternate sides"
+				}
+			],
+			"description": "Which side of each room the photograph takes on a wide screen.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rooms"
+					}
+				}
+			]
+		},
+		"openPhotos": {
+			"type": "boolean",
+			"label": "Open photographs full size",
+			"default": true
+		},
+		"fitPhotos": {
+			"type": "boolean",
+			"label": "Show photographs without cropping",
+			"default": false,
+			"description": "Keep all four edges in view, even in a narrow column."
 		}
 	},
 	"copyFields": [
 		"heading",
 		"lead",
+		"rooms.floor",
 		"rooms.title",
 		"rooms.beds",
 		"rooms.text",
 		"rooms.drawing",
 		"rooms.photo",
+		"rooms.linkLabel",
 		"note"
 	],
 	"outline": {
@@ -215,6 +279,17 @@
 									"children": [
 										{
 											"kind": "text",
+											"id": "floor",
+											"tag": "p",
+											"text": {
+												"$item": "floor"
+											},
+											"when": {
+												"$item": "floor"
+											}
+										},
+										{
+											"kind": "text",
 											"id": "title",
 											"tag": "h2",
 											"text": {
@@ -245,6 +320,20 @@
 											},
 											"when": {
 												"$item": "text"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "roomLink",
+											"label": {
+												"$item": "linkLabel"
+											},
+											"link": {
+												"$item": "link"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
 											}
 										}
 									]
@@ -289,7 +378,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"lead": {
@@ -313,7 +403,7 @@
 					"css": "--beds-floor-depth",
 					"kind": "number",
 					"label": "Floor in front of the beds",
-					"description": "How far the beds stand in front of the wall, as a percentage of the usual depth.",
+					"description": "How far the beds stand in front of the wall when they share a floor, as a percentage of the usual depth.",
 					"min": 50,
 					"max": 150,
 					"step": 10,
@@ -359,19 +449,38 @@
 				}
 			}
 		},
+		"room": {
+			"nodeId": "room",
+			"label": "Room",
+			"styleControls": [
+				"color"
+			],
+			"list": "rooms"
+		},
 		"drawing": {
 			"nodeId": "drawing",
 			"label": "Drawing",
 			"styleControls": [
 				"opacity"
-			]
+			],
+			"list": "rooms"
 		},
 		"text": {
 			"nodeId": "text",
 			"label": "Room words",
 			"styleControls": [
 				"paddingBlock"
-			]
+			],
+			"list": "rooms"
+		},
+		"floor": {
+			"nodeId": "floor",
+			"label": "Floor or location",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "rooms"
 		},
 		"title": {
 			"nodeId": "title",
@@ -389,7 +498,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "rooms"
 		},
 		"detail": {
 			"nodeId": "detail",
@@ -398,14 +508,29 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "rooms"
+		},
+		"roomLink": {
+			"nodeId": "roomLink",
+			"label": "Room link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "rooms"
 		},
 		"photo": {
 			"nodeId": "photo",
 			"label": "Photograph",
 			"styleControls": [
-				"objectPosition"
-			]
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "rooms"
 		},
 		"note": {
 			"nodeId": "note",
@@ -416,5 +541,272 @@
 				"maxWidth"
 			]
 		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "floor",
+			"options": {
+				"floor": {
+					"label": "On one floor"
+				},
+				"rooms": {
+					"label": "Room by room"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"rooms.linkLabel": {
+			"has": [
+				"rooms.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"photo"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"beds",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"beds__intro"
+				],
+				"part": "intro",
+				"rules": {
+					"base": {
+						"background": {
+							"token": "color.surface-alt"
+						}
+					},
+					"tone-muted": {
+						"background": {
+							"token": "color.background"
+						}
+					},
+					"tone-inverse": {
+						"background": {
+							"token": "color.inverse"
+						}
+					}
+				},
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"beds__words"
+						],
+						"children": [
+							{
+								"tag": "h1",
+								"classes": [
+									"beds__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"beds__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "ul",
+				"classes": [
+					"beds__rooms"
+				],
+				"part": "rooms",
+				"children": [
+					{
+						"tag": "li",
+						"classes": [
+							"beds__room"
+						],
+						"part": "room",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"beds__text"
+								],
+								"part": "text",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"beds__floor"
+										],
+										"part": "floor",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.brand"
+												},
+												"textStyle": "text.eyebrow"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"field": "floor"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"beds__title"
+										],
+										"part": "title",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"beds__beds"
+										],
+										"part": "beds",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "beds"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"beds__detail"
+										],
+										"part": "detail",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.body"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "text"
+										}
+									}
+								]
+							}
+						],
+						"each": "rooms"
+					}
+				]
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"beds__foot"
+				],
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"beds__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.lead"
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
 	}
 }
