@@ -1092,14 +1092,11 @@
 		/* Keep separate rows for the signature and caption. They can both wrap, and an unprinted
 		   photograph stops short of them. A two-ink print continues behind the signed corner. */
 		.so-form__figure:where(.so-form--align-spread *) {
-			grid-area: 1 / 2 / span 5;
-			align-self: stretch;
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: subgrid;
+			display: contents;
 		}
 		.so-form__plate:where(.so-form--align-spread *) {
-			grid-area: 1 / 1 / span 3;
+			grid-area: 1 / 2 / span 3;
+			align-self: stretch;
 			position: relative;
 			container-type: size;
 			min-block-size: 12rem;
@@ -1121,7 +1118,7 @@
 			max-block-size: calc(100cqb + var(--so-space-md));
 		}
 		.so-form__caption:where(.so-form--align-spread *) {
-			grid-area: 5 / 1;
+			grid-area: 5 / 2;
 			place-self: end;
 			z-index: 1;
 			margin-block-start: var(--so-space-2xs);
