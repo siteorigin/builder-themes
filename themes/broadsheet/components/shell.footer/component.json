@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: its name, tagline and social links, up to four titled columns of page links and one of contact details, and the small print with the copyright and policy links. Each link’s Column says which column shows it. For a newsletter signup, place a section with a signup block directly above the footer.",
+	"description": "The publication’s name or logo, tagline, social profiles and small print. Group page links in up to four columns, or choose a single row or a closing line. Each link’s Column setting chooses its group.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -13,7 +13,9 @@
 		"privacy",
 		"legal",
 		"social",
-		"bottom"
+		"bottom",
+		"logo",
+		"colophon"
 	],
 	"icon": "panel-bottom",
 	"properties": {
@@ -23,32 +25,107 @@
 			"default": "The Lantern Review",
 			"sampleDefault": true
 		},
+		"showLogo": {
+			"type": "boolean",
+			"label": "Show logo",
+			"default": false,
+			"description": "Use the header logo here too, or choose a separate mark for the footer."
+		},
+		"logo": {
+			"type": "image",
+			"label": "Footer logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "Turn off to show the logo alone. Screen readers still read the name. Without a logo the name always shows.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
+		},
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
 			"default": "A quarterly of essays on work, place and public life.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",
-			"default": "Explore"
+			"default": "Explore",
+			"description": "Names the first column. When links run in a single row this names the navigation for screen readers."
 		},
 		"links2Heading": {
 			"type": "string",
 			"label": "Column 2 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links3Heading": {
 			"type": "string",
 			"label": "Column 3 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links4Heading": {
 			"type": "string",
 			"label": "Column 4 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links": {
 			"type": "list",
@@ -97,12 +174,21 @@
 			"default": [],
 			"max": 32,
 			"titleField": "label",
-			"description": "Up to four columns of page links, each link in the column its Column names, in list order."
+			"description": "Place each link in a column in the Columns layout. Other layouts show all links in list order."
 		},
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Contact",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"contact": {
 			"type": "list",
@@ -152,7 +238,16 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"copyright": {
 			"type": "string",
@@ -270,9 +365,17 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Name and tagline",
+			"label": "Name, logo and tagline",
 			"styleControls": [
 				"rowGap"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Footer logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -296,7 +399,7 @@
 		},
 		"columns": {
 			"nodeId": "columns",
-			"label": "Links",
+			"label": "Link columns",
 			"styleControls": [
 				"rowGap"
 			]
@@ -378,5 +481,60 @@
 			"of": 4,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"shownWhen": {
+		"linksHeading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"links2Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"links3Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"links4Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"contactHeading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			}
+		},
+		"tagline": {
+			"variant": {
+				"layout": [
+					"default",
+					"statement",
+					"signoff"
+				]
+			}
+		},
+		"contact.label": {
+			"variant": {
+				"layout": [
+					"default",
+					"statement",
+					"signoff"
+				]
+			}
+		}
+	}
 }
