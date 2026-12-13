@@ -1214,6 +1214,10 @@
 		}
 		.so-header__sub:where(.so-header--surface-opening:not(.so-header--compact) *) {
 			--so-surface-ink: initial;
+			--so-surface-ink-text: initial;
+			--so-surface-ink-hover: initial;
+			--so-surface-ink-secondary: initial;
+			--so-surface-ink-secondary-edge: initial;
 		}
 		.so-header__sub:where(.so-header--surface-inverse:not(.so-header--compact) *) {
 			background: var(--so-color-inverse);

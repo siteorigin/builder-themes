@@ -262,7 +262,8 @@
 			"label": "Portrait",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale"
 			]
 		},
 		"title": {
