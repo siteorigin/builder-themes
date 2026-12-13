@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"description": "Compare two to four subscriptions, memberships or service plans. Group the features, mark a recommendation and let readers pick out the differences. Link each plan to the right checkout or desk.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -22,14 +22,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "What each subscription brings",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 192
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +72,8 @@
 			"default": "Every subscription includes the online archive.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 500
 		},
 		"planOne": {
 			"type": "object",
@@ -80,24 +83,28 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Online",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$6",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 56
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "a month",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 92
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -129,24 +136,28 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Print and online",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$80",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 56
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "a year",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 92
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -178,24 +189,28 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Gift",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$80",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 56
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "for one year",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 92
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -226,22 +241,26 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": ""
+					"default": "",
+					"maxLength": 56
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": ""
+					"default": "",
+					"maxLength": 92
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -269,8 +288,18 @@
 			"type": "string",
 			"label": "Recommended label",
 			"default": "Recommended",
-			"description": "Shown under the recommended plan’s name and price. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"description": "A short, factual line under the plan you recommend.",
+			"group": "Plans",
+			"maxLength": 64,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			]
 		},
 		"features": {
 			"type": "list",
@@ -279,15 +308,23 @@
 			"fields": {
 				"feature": {
 					"type": "string",
-					"label": "Feature",
-					"default": "A feature",
+					"label": "Feature or group",
+					"default": "Reader access",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 180
+				},
+				"groupHeading": {
+					"type": "boolean",
+					"label": "Group heading",
+					"default": false,
+					"description": "Start a group with this line. Its plan values are ignored."
 				},
 				"detail": {
 					"type": "string",
 					"label": "Detail",
-					"default": ""
+					"default": "",
+					"maxLength": 280
 				},
 				"one": {
 					"type": "enum",
@@ -311,7 +348,8 @@
 				"oneNote": {
 					"type": "string",
 					"label": "First plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 176
 				},
 				"two": {
 					"type": "enum",
@@ -335,7 +373,8 @@
 				"twoNote": {
 					"type": "string",
 					"label": "Second plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 176
 				},
 				"three": {
 					"type": "enum",
@@ -359,7 +398,8 @@
 				"threeNote": {
 					"type": "string",
 					"label": "Third plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 176
 				},
 				"four": {
 					"type": "enum",
@@ -383,7 +423,8 @@
 				"fourNote": {
 					"type": "string",
 					"label": "Fourth plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 176
 				}
 			},
 			"default": [
@@ -398,7 +439,8 @@
 					"three": "text",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": true
 				},
 				{
 					"id": "item-2",
@@ -411,7 +453,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-3",
@@ -424,7 +467,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-4",
@@ -437,7 +481,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-5",
@@ -450,7 +495,8 @@
 					"three": "text",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": true
 				},
 				{
 					"id": "item-6",
@@ -463,7 +509,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-7",
@@ -476,7 +523,8 @@
 					"three": "text",
 					"threeNote": "$24 a year",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-8",
@@ -489,7 +537,8 @@
 					"three": "text",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": true
 				},
 				{
 					"id": "item-9",
@@ -502,7 +551,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-10",
@@ -515,26 +565,53 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				}
 			],
 			"max": 30,
 			"titleField": "feature",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Insert a group heading before the first feature in each group. Choose a check, a dash or a note for each plan. The third and fourth plans appear when you give them names."
+		},
+		"allowFiltering": {
+			"type": "boolean",
+			"label": "Offer a differences filter",
+			"default": false,
+			"group": "Comparison",
+			"description": "Readers can hide features shared by every plan. The filter appears only when there are both shared and different features."
+		},
+		"differencesLabel": {
+			"type": "string",
+			"label": "Filter label",
+			"default": "Show differences only",
+			"maxLength": 96,
+			"group": "Comparison",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "allowFiltering",
+						"equals": true
+					}
+				}
+			]
 		},
 		"includedLabel": {
 			"type": "string",
 			"label": "Included, for screen readers",
 			"default": "Included",
 			"description": "What screen readers say for a check.",
-			"group": "Labels"
+			"group": "Labels",
+			"maxLength": 80
 		},
 		"excludedLabel": {
 			"type": "string",
 			"label": "Not included, for screen readers",
 			"default": "Not included",
 			"description": "What screen readers say for a dash.",
-			"group": "Labels"
+			"group": "Labels",
+			"maxLength": 80
 		},
 		"note": {
 			"type": "string",
@@ -543,14 +620,16 @@
 			"multiline": true,
 			"description": "A short line under the comparison, beside the buttons, such as what the prices include.",
 			"group": "Labels",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 500
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"note"
+		"note",
+		"differencesLabel"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -701,7 +780,7 @@
 		},
 		"feature": {
 			"nodeId": "feature",
-			"label": "Feature name",
+			"label": "Feature and group names",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -761,6 +840,88 @@
 			"styleControls": [
 				"paddingBlock"
 			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature details",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"valueNote": {
+			"nodeId": "valueNote",
+			"label": "Plan notes",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Billing periods",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"flag": {
+			"nodeId": "flag",
+			"label": "Recommendation",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"filterLabel": {
+			"nodeId": "filterLabel",
+			"label": "Filter label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Comparison table",
+			"variables": {
+				"rowSpace": {
+					"css": "--compare-row-space",
+					"kind": "number",
+					"label": "Row spacing",
+					"description": "Space above and below each feature, as a percentage of the usual space.",
+					"min": 75,
+					"max": 200,
+					"step": 25,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Usual"
+						},
+						{
+							"value": 150,
+							"label": "Open"
+						},
+						{
+							"value": 200,
+							"label": "Double"
+						}
+					]
+				}
+			}
 		}
 	},
 	"variantAxes": {

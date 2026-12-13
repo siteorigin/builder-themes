@@ -6,8 +6,8 @@
 	 * small-capitals label. Under the last line the note stands at the start edge with the plans' buttons beside it. The
 	 * recommended plan is named in red under it and its button is filled; its column is not shaded or boxed.
 	 *
-	 * A feature whose every plan is "Note only" with no note is a group's label: it heads the features under it, in a
-	 * row group of its own. On a phone each feature stacks its plans' values under it, each named by its plan.
+	 * Group labels head their own row groups. The optional filter compares only visible plan values and their notes.
+	 * When room is short each feature stacks its values under it, each named by its plan.
 	 *
 	 * The first two plans always show, named "First plan" and "Second plan" until they are given names, in the column
 	 * header and beside each value alike; the third and fourth each show only while they have a name. A check or a dash is an icon named for screen
@@ -28,13 +28,15 @@
 		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: null },
 		highlightLabel = 'Recommended',
 		features,
+		allowFiltering = false,
+		differencesLabel = 'Show differences only',
+		so_editing = false,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
 		note = 'Prices are in US dollars. An online subscription can be cancelled any month; print is refunded for any issue not yet posted.',
 		variant_tone = 'default',
 		variant_highlight = 'two',
 		so_text,
-		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -57,24 +59,39 @@
 			has(planFour?.name) && { ...planFour, key: 'four' }
 		].filter(Boolean)
 	);
-	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
-	/** A feature with nothing under any plan (every one "Note only", with no note) labels the group of features under it. */
-	const isLabel = (row) => plans.every((plan) => row?.[plan.key] === 'text' && !has(row?.[`${plan.key}Note`]));
-	/** The features in their groups: those before the first label form a group without one. */
+	const hasAction = (plan) => has(plan.actionLabel) && (so_editing || has(plan.actionLink));
+	const linked = $derived(plans.filter(hasAction));
+	const actions = $derived(linked.length > 0);
+	const primary = $derived(linked.length === 1 ? linked[0].key : variant_highlight);
+
+	// Never lose a note or a check when hiding shared benefits. Ignore unused plans and stray white space.
+	const differs = (row) => plans.slice(1).some(({ key }) =>
+		row[key] !== row.one || (row[key + 'Note'] ?? '').trim() !== (row.oneNote ?? '').trim()
+	);
 	const groups = $derived.by(() => {
 		const list = [];
-		for (const row of Array.isArray(features) ? features : []) {
-			if (isLabel(row)) list.push({ id: row.id, label: row, rows: [] });
+		for (const row of features ?? []) {
+			if (!has(row.feature) && !has(row.detail)) continue;
+			if (row.groupHeading) list.push({ id: row.id, label: row, rows: [] });
 			else {
+				if (!plans.some(({ key }) => row[key] === 'included' || row[key] === 'excluded' || has(row[key + 'Note']))) continue;
 				if (!list.length) list.push({ id: '', label: null, rows: [] });
 				list[list.length - 1].rows.push(row);
 			}
 		}
-		return list;
+		return list.filter((group) => group.rows.length || (so_editing && group.label));
 	});
+	const rows = $derived(groups.flatMap((group) => group.rows));
+	const differences = $derived(rows.filter(differs));
+	const filterable = $derived(allowFiltering && differences.length > 0 && differences.length < rows.length);
+	let checked = $state(false);
+	const filtering = $derived(filterable && checked);
+	const showTable = $derived(so_editing || rows.length > 0 || actions || has(planOne?.name)
+		|| has(planTwo?.name) || plans.length > 2 || plans.some((plan) => has(plan.price) || has(plan.period)));
 </script>
 
 <section
+	hidden={!hasIntro && !showTable && !has(note)}
 	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, plans.length > 3 && 'compare--four-plans', plans.length < 4 && 'compare--side-by-side', plans.length === 3 && 'compare--three-plans', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
@@ -89,55 +106,105 @@
 			</div>
 		{/if}
 		<div class="compare__body">
-			<table class="compare__table" role="table">
+			{#if filterable}
+				<label class="compare__filter">
+					<input class="compare__check" type="checkbox" bind:checked aria-controls={uid} aria-labelledby={uid + '-filter'} />
+					<span class="compare__box" aria-hidden="true"><SoIcon name="check" /></span>
+					<span id={uid + '-filter'} class={['compare__filter-label', so_o?.filterLabel]} data-so-text={so_text?.('differencesLabel')}>{has(differencesLabel) ? differencesLabel : 'Show differences only'}</span>
+					<span class="compare__count" role="status" aria-atomic="true">{filtering ? differences.length : rows.length} / {rows.length}</span>
+				</label>
+			{/if}
+			<!-- Explicit roles preserve the table relationships when its rows use block or grid layout.
+			     Keep each plan’s field paths literal so the editor can identify every piece of copy. -->
+			<table hidden={!showTable} id={uid} class={['compare__table', so_o?.table]} role="table" aria-label={has(heading) ? heading : plans.map((plan) => plan.name).join(', ')}>
 				<thead class="compare__head" role="rowgroup">
 					<tr class={['compare__plans', so_o?.plans]} role="row">
 						<td class="compare__corner" role="cell"></td>
 						{#each plans as plan (plan.key)}
 							{@const highlighted = plan.key === variant_highlight}
-							<th scope="col" role="columnheader" id={planId(plan)} class={['compare__plan', highlighted && 'compare__plan--highlight', so_o?.planHeader]}>
-								{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
+							<th scope="col" role="columnheader" id={planId(plan)} data-flag={highlightLabel} class={['compare__plan', highlighted && 'compare__plan--highlight', so_o?.planHeader]}>
+								<p class={['compare__plan-name', so_o?.planName]}>
+									{#if plan.key === 'one'}
+										<span data-so-text={so_text?.('planOne.name')}>{plan.name}</span>
+									{:else if plan.key === 'two'}
+										<span data-so-text={so_text?.('planTwo.name')}>{plan.name}</span>
+									{:else if plan.key === 'three'}
+										<span data-so-text={so_text?.('planThree.name')}>{plan.name}</span>
+									{:else}
+										<span data-so-text={so_text?.('planFour.name')}>{plan.name}</span>
+									{/if}
+								</p>
 								{#if has(plan.price) || has(plan.period)}
 									<p class="compare__price-row">
-										{#if has(plan.price)}<span class={['compare__price', so_o?.price]}>{plan.price}</span>{/if}
-										{#if has(plan.period)}<span class="compare__period">{plan.period}</span>{/if}
+										{#if has(plan.price)}
+											{#if plan.key === 'one'}
+												<span data-so-text={so_text?.('planOne.price')} class={['compare__price', so_o?.price]}>{plan.price}</span>
+											{:else if plan.key === 'two'}
+												<span data-so-text={so_text?.('planTwo.price')} class={['compare__price', so_o?.price]}>{plan.price}</span>
+											{:else if plan.key === 'three'}
+												<span data-so-text={so_text?.('planThree.price')} class={['compare__price', so_o?.price]}>{plan.price}</span>
+											{:else}
+												<span data-so-text={so_text?.('planFour.price')} class={['compare__price', so_o?.price]}>{plan.price}</span>
+											{/if}
+										{/if}
+										{#if has(plan.period)}
+											{#if plan.key === 'one'}
+												<span data-so-text={so_text?.('planOne.period')} class={['compare__period', so_o?.period]}>{plan.period}</span>
+											{:else if plan.key === 'two'}
+												<span data-so-text={so_text?.('planTwo.period')} class={['compare__period', so_o?.period]}>{plan.period}</span>
+											{:else if plan.key === 'three'}
+												<span data-so-text={so_text?.('planThree.period')} class={['compare__period', so_o?.period]}>{plan.period}</span>
+											{:else}
+												<span data-so-text={so_text?.('planFour.period')} class={['compare__period', so_o?.period]}>{plan.period}</span>
+											{/if}
+										{/if}
 									</p>
 								{/if}
-								{#if highlighted && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
+								{#if highlighted && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class={['compare__flag', so_o?.flag]}>{highlightLabel}</p>{/if}
 							</th>
 						{/each}
 					</tr>
 				</thead>
 				{#each groups as group (group.id)}
-					<tbody class={['compare__group', group.label && 'compare__group--labelled']} role="rowgroup">
+					<tbody class={['compare__group', group.label && 'compare__group--labelled', filtering && !group.rows.some(differs) && 'so-state-off']} role="rowgroup">
 						{#if group.label}
 							<tr class="compare__group-row" role="row">
 								<th scope="rowgroup" role="rowheader" id={featureId(group.label)} colspan={plans.length + 1} class="compare__group-head">
-									<p data-so-text={so_text?.('features.feature', group.label.id)} class={['compare__group-label', so_o?.feature]}>{group.label.feature}</p>
-									{#if has(group.label.detail)}<p data-so-text={so_text?.('features.detail', group.label.id)} class="compare__detail">{group.label.detail}</p>{/if}
+									{#if has(group.label.feature)}<p data-so-text={so_text?.('features.feature', group.label.id)} class={['compare__group-label', so_o?.feature]}>{group.label.feature}</p>{/if}
+									{#if has(group.label.detail)}<p data-so-text={so_text?.('features.detail', group.label.id)} class={['compare__detail', so_o?.detail]}>{group.label.detail}</p>{/if}
 								</th>
 							</tr>
 						{/if}
 						{#each group.rows as row (row.id)}
-							<tr class="compare__row" role="row">
+							<tr class={['compare__row', filtering && !differs(row) && 'so-state-off']} role="row">
 								<th scope="row" role="rowheader" id={featureId(row)} class="compare__feature">
-									<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature]}>{row.feature}</p>
-									{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
+									{#if has(row.feature)}<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature]}>{row.feature}</p>{/if}
+									{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class={['compare__detail', so_o?.detail]}>{row.detail}</p>{/if}
 								</th>
 								{#each plans as plan (plan.key)}
 									{@const value = row[plan.key]}
 									{@const valueNote = row[`${plan.key}Note`]}
 									<td class="compare__cell" role="cell" headers={cellHeaders(plan, row, group)}>
-										<!-- The plan's name labels the value where the columns stack, and is read with it at every width, so a check
-										     is always "Online, Included"; from tablet the column header shows it instead. -->
-										<span class="compare__cell-plan">{plan.name}</span>
+<span aria-hidden="true" class="compare__cell-plan">{plan.name}</span>
 										<span class="compare__value">
 											{#if value === 'included'}
 												<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
 											{:else if value === 'excluded'}
 												<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : 'Not included'} class="compare__no" />
 											{/if}
-											{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
+											{#if has(valueNote)}
+												<span class={['compare__value-note', so_o?.valueNote]}>
+													{#if plan.key === 'one'}
+														<span data-so-text={so_text?.('features.oneNote', row.id)}>{valueNote}</span>
+													{:else if plan.key === 'two'}
+														<span data-so-text={so_text?.('features.twoNote', row.id)}>{valueNote}</span>
+													{:else if plan.key === 'three'}
+														<span data-so-text={so_text?.('features.threeNote', row.id)}>{valueNote}</span>
+													{:else}
+														<span data-so-text={so_text?.('features.fourNote', row.id)}>{valueNote}</span>
+													{/if}
+												</span>
+											{/if}
 										</span>
 									</td>
 								{/each}
@@ -152,9 +219,19 @@
 								{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
 							</td>
 							{#each plans as plan (plan.key)}
-								<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__action-cell--highlight']} role="cell" headers={planId(plan)}>
+								<td class={['compare__action-cell', plan.key === primary && 'compare__action-cell--highlight']} role="cell" headers={planId(plan)}>
 									{#if has(plan.actionLabel)}
-										<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
+										<SoLink link={plan.actionLink} appearance={plan.key === primary ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>
+											{#if plan.key === 'one'}
+												<span data-so-text={so_text?.('planOne.actionLabel')}>{plan.actionLabel}</span>
+											{:else if plan.key === 'two'}
+												<span data-so-text={so_text?.('planTwo.actionLabel')}>{plan.actionLabel}</span>
+											{:else if plan.key === 'three'}
+												<span data-so-text={so_text?.('planThree.actionLabel')}>{plan.actionLabel}</span>
+											{:else}
+												<span data-so-text={so_text?.('planFour.actionLabel')}>{plan.actionLabel}</span>
+											{/if}
+										</SoLink>
 									{/if}
 								</td>
 							{/each}
@@ -169,6 +246,7 @@
 
 <style>
 	.compare {
+		overflow-wrap: anywhere;
 		align-content: center;
 		--compare-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		padding-block: var(--so-space-section);
@@ -238,8 +316,79 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 	}
+	/* The reader can drop shared rows on screen. Without scripting and on paper the table is complete. */
+	.compare__filter {
+		display: none;
+	}
+	@media screen {
+		:where(:global(.so-js)) .compare__filter {
+			position: relative;
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr) auto;
+			align-items: center;
+			gap: var(--so-space-xs);
+			max-width: 100%;
+			width: fit-content;
+			min-height: max(44px, 2.75rem);
+			margin-block-end: var(--so-space-md);
+			cursor: pointer;
+		}
+	}
+	.compare__check {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		cursor: pointer;
+	}
+	.compare__box {
+		display: grid;
+		place-content: center;
+		width: 1.125rem;
+		height: 1.125rem;
+		border: 1px solid currentColor;
+	}
+	:where(.compare__check:not(:checked) + *) :global(.so-icon) {
+		visibility: hidden;
+	}
+	@container compare-body (width < 15rem) {
+		.compare__filter {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+		.compare__count {
+			grid-column: 2;
+		}
+	}
+	.compare__filter:where(:has(:focus-visible)) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	.compare__filter-label {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+	.compare__count {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		direction: ltr;
+		unicode-bidi: isolate;
+		font-variant-numeric: tabular-nums;
+	}
+
 	/* Laid out as blocks on a phone, where each feature stacks its plans' values; a real table's columns from tablet. */
 	.compare__table {
+		--compare-row-space: 100;
+		--compare-pad: calc(var(--so-space-sm) * var(--compare-row-space) / 100);
 		display: block;
 		width: 100%;
 		border-collapse: separate;
@@ -265,7 +414,7 @@
 	 * terms wrapping beneath. */
 	.compare__plan {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) fit-content(50%);
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
 		padding-block: var(--so-space-xs);
@@ -347,10 +496,7 @@
 		text-align: end;
 	}
 	/* The recommended plan's label shares the line of the price's terms, so the terms stay under their price. */
-	@media (max-width: 767.98px) {
-		.compare__plan:where(:has(> .compare__flag)) {
-			grid-template-columns: minmax(0, 1fr) fit-content(50%);
-		}
+	@container compare-body (width < 40rem) {
 		.compare__flag {
 			grid-column: 1;
 		}
@@ -359,6 +505,21 @@
 		}
 		.compare__period:where(.compare__plan:has(> .compare__flag) *) {
 			grid-column: 2;
+		}
+	}
+	/* Let each price and flag take a line in very narrow columns and at large text sizes. */
+	@container compare-body (width < 17rem) {
+		.compare__plan {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.compare__price-row:where(.compare__plan > *) {
+			display: flex;
+		}
+		.compare__period:where(.compare__plan *) {
+			text-align: start;
+		}
+		.compare__value {
+			flex-wrap: wrap;
 		}
 	}
 
@@ -388,7 +549,7 @@
 	/* A feature, then each plan's value under it, named by the plan, over a hairline (REVIEW.md D48). */
 	.compare__row {
 		display: block;
-		padding-block: var(--so-space-sm);
+		padding-block: var(--compare-pad);
 		border-block-end: var(--compare-rule);
 	}
 	.compare__feature {
@@ -449,6 +610,7 @@
 	}
 	:where(.compare__action-cell) :global(.compare__action) {
 		width: 100%;
+		max-width: 100%;
 		margin-block-start: var(--so-space-sm);
 	}
 	/* The note is the table's small print: from tablet in the column of the features' names, beside the buttons; as wide as
@@ -468,42 +630,28 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* From tablet, a table: the features take a third of the width (a quarter with four plans) and the plans share the
-	 * rest. */
-	/* On a phone with two or three plans, where each plan's track has room for twelve characters of the small style,
-	 * a feature's values sit side by side under its name, each over its plan's name; four plans, or less room, keep
-	 * the stack. */
-	@media (max-width: 767.98px) {
-		@container compare-body (min-width: 25ch) {
-			.compare__row:where(.compare--side-by-side:not(.compare--three-plans) *) {
-				display: grid;
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				column-gap: var(--so-space-xs);
-			}
-		}
-		@container compare-body (min-width: 38ch) {
-			.compare__row:where(.compare--three-plans *) {
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				column-gap: var(--so-space-xs);
-			}
+	/* Allow roughly twelve small characters per plan when the values can sit side by side in the stack. */
+	@container compare-body (25ch <= width < 40rem) {
+		.compare__row:where(.compare--side-by-side:not(.compare--three-plans) *) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xs);
 		}
 		.compare__feature:where(.compare--side-by-side *) {
 			grid-column: 1 / -1;
 		}
-	}
-	@container compare-body (min-width: 25ch) {
-		@media (max-width: 767.98px) {
-			.compare__cell:where(.compare--side-by-side:not(.compare--three-plans) *) {
-				grid-template-columns: minmax(0, 1fr);
-			}
+		.compare__cell:where(.compare--side-by-side:not(.compare--three-plans) *) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-	@container compare-body (min-width: 38ch) {
-		@media (max-width: 767.98px) {
-			.compare__cell:where(.compare--three-plans *) {
-				grid-template-columns: minmax(0, 1fr);
-			}
+	@container compare-body (38ch <= width < 40rem) {
+		.compare__row:where(.compare--three-plans *) {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-xs);
+		}
+		.compare__cell:where(.compare--three-plans *) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
@@ -520,6 +668,9 @@
 		.compare__lead {
 			text-wrap: balance;
 		}
+	}
+	/* Use the width inside the section so a narrow placement keeps the stacked labels on a large screen. */
+	@container compare-body (min-width: 40rem) {
 		.compare__table {
 			display: table;
 			table-layout: fixed;
@@ -581,11 +732,17 @@
 		.compare__plan {
 			padding-block: 0 var(--so-space-md);
 		}
-		/* The other plans keep one line free where the recommended plan has its label, so prices stay level. */
+		/* Reserve the same lines under every price, including when the recommendation wraps. */
 		.compare__plan:where(.compare__plans:has(.compare__flag) > :not(.compare__plan--highlight))::after {
-			content: '';
+			content: attr(data-flag);
 			display: block;
-			block-size: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+			visibility: hidden;
+			font-family: var(--so-text-eyebrow-family);
+			font-size: var(--so-text-eyebrow-size);
+			line-height: var(--so-text-eyebrow-line-height);
+			font-weight: var(--so-text-eyebrow-weight);
+			letter-spacing: var(--so-text-eyebrow-tracking);
+			text-transform: var(--so-text-eyebrow-transform, none);
 		}
 		.compare__price-row:where(.compare__plan > *) {
 			display: flex;
@@ -607,11 +764,11 @@
 		.compare__feature {
 			display: table-cell;
 			margin: 0;
-			padding-block: var(--so-space-sm);
+			padding-block: var(--compare-pad);
 			padding-inline-end: var(--so-space-lg);
 		}
 		.compare__cell {
-			padding-block: var(--so-space-sm);
+			padding-block: var(--compare-pad);
 		}
 		/* A check or a note is level with the first line of its feature's name, which is set larger. */
 		.compare__value {
@@ -637,7 +794,7 @@
 
 	/* On a tablet the plans' cells take tight insets, so each column keeps room for its name and its button's words;
 	 * four plans keep their prices at the third heading's size, and their buttons a narrower inset. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	@container compare-body (40rem <= width < 58rem) {
 		.compare__corner:where(.compare--four-plans *) {
 			width: 21%;
 		}
@@ -658,7 +815,7 @@
 			flex-basis: 100%;
 		}
 	}
-	@media (min-width: 1024px) {
+	@container compare-body (min-width: 58rem) {
 		.compare__price:where(.compare--four-plans *) {
 			font-family: var(--so-text-h2-family);
 			font-size: var(--so-text-h2-size);
@@ -667,16 +824,21 @@
 			letter-spacing: var(--so-text-h2-tracking);
 			text-transform: var(--so-text-h2-transform, none);
 		}
-	}
-
-	@media (min-width: 1024px) {
 		:where(.compare__action-cell) :global(.compare__action) {
 			width: auto;
 		}
 	}
 
+	.compare:where([hidden]),
+	.compare__table:where([hidden]) {
+		display: none;
+	}
+
 	/* Printed, a feature stays whole with its values. */
 	@media print {
+		.compare__group-row {
+			break-after: avoid;
+		}
 		.compare__row {
 			break-inside: avoid;
 		}

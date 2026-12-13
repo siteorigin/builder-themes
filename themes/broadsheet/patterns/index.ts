@@ -147,6 +147,9 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
       note: [{ type: 'p', spans: [{ text: 'Write to the subscriptions desk for a delivery quote outside the US.' }] }]
     }, { variant: { layout: 'boxes' } })
   ]),
+  pattern({ id: 'compare-rates', name: 'Compare subscriptions', description: 'A ruled table of rates, with a switch to show just the differences and a button under each plan.', category: 'conversion', tags: ['subscription', 'membership', 'pricing', 'compare', 'plans'] }, (b) => [
+    b.place('pricing.compare', { allowFiltering: true })
+  ]),
   pattern({ id: 'rates-and-questions', name: 'Rates and questions', description: 'The rates box, then the questions readers ask before subscribing.', category: 'conversion', tags: ['pricing', 'subscribe', 'rates', 'faq'] }, (b) => [
     b.place('pricing.plans', { eyebrow: '' }),
     b.place('faq.list', {}, muted)

@@ -305,6 +305,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     variants: { highlight: 'two' },
     props: {
       heading: 'What each package includes',
+      allowFiltering: true,
       lead: 'Lessons are online or at our center, with the same tutor each week.',
       planOne: { name: 'Single lesson', price: '$40', period: 'An hour', actionLabel: 'Book a lesson', actionLink: '/book/' },
       planTwo: { name: 'Term', price: '$380', period: 'Ten weekly lessons', actionLabel: 'Book a term', actionLink: '/book/' },
