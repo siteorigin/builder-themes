@@ -94,5 +94,66 @@
 				}
 			}
 		}
+	},
+	"side-note": {
+		"variants": {
+			"layout": "aside",
+			"size": "featured",
+			"tone": "inverse"
+		},
+		"props": {
+			"quote": "A longer note that runs to three or four sentences, to show how the card holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
+			"name": "A longer name for the person who wrote the note",
+			"role": "A longer line about the occasion, running onto a second line on a phone",
+			"sourceLabel": "Where the note first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			},
+			"disclosure": "A longer note that runs to three or four sentences, to show how the card holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
+			"initials": "MWTM"
+		}
+	},
+	"missing-source": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"sourceLabel": "Read the original",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		}
+	},
+	"no-quote": {
+		"props": {
+			"quote": "",
+			"sourceLabel": "Read the original",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "aside",
+			"tone": "muted"
+		},
+		"props": {
+			"quote": "اكتب هنا ملاحظة من أحد الضيوف بكلماته الخاصة بعد الحصول على إذنه.",
+			"name": "اسم الضيف",
+			"initials": "أ ب",
+			"role": "المناسبة",
+			"sourceLabel": "الملاحظة الأصلية",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"disclosure": "هذا مثال فقط."
+		}
 	}
 }
