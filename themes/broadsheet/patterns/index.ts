@@ -140,7 +140,19 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'by-the-numbers', name: 'By the numbers', description: 'Large figures side by side on a soft band, each with the sentence that explains it.', category: 'social-proof', tags: ['stats', 'numbers', 'figures'] }, (b) => [b.place('stats.row', { eyebrow: '' }, muted)]),
 
-  // Subscriptions.
+  // Sponsorships and subscriptions.
+  pattern({ id: 'sponsor-series', name: 'Sponsor a series', description: 'Three ways to sponsor a run of readings, with dates, rates and a booking link under each.', category: 'conversion', tags: ['sponsor', 'sponsorship', 'advertising', 'events', 'bookings', 'rates'] }, (b) => [
+    b.place('pricing.series', {
+      heading: 'Sponsor the spring readings',
+      lead: 'We name the sponsor in the programme and thank them at the start of the evening.',
+      items: [
+        { name: 'One evening', unit: 'Reading', count: 1, price: '$180', description: 'Choose a date from March to May.', actionLabel: 'Ask for dates', actionLink: { type: 'email', target: 'events@example.com' } },
+        { name: 'A pair of readings', unit: 'Reading', count: 2, price: '$320', description: 'Two consecutive Thursdays with the same notice in both programmes.', actionLabel: 'Book two evenings', actionLink: { type: 'email', target: 'events@example.com' } },
+        { name: 'The season', unit: 'Reading', count: 6, price: '$840', description: 'All six readings, with a place on the printed calendar.', actionLabel: 'Enquire about the season', actionLink: { type: 'email', target: 'events@example.com' } }
+      ],
+      note: 'Please send the wording for your notice at least two weeks before the first event.'
+    }, { variant: { layout: 'compact' } })
+  ]),
   pattern({ id: 'annual-rates', name: 'Monthly and annual rates', description: 'Three subscription offers in thin frames, with the annual rates selected and a note on delivery.', category: 'conversion', tags: ['subscription', 'membership', 'pricing', 'monthly', 'annual', 'renewal'] }, (b) => [
     b.place('pricing.toggle', {
       startPeriod: 'annual',

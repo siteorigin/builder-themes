@@ -1,0 +1,980 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"one-item": {
+		"props": {
+			"heading": "",
+			"note": "",
+			"items": [
+				{
+					"name": "One letter",
+					"unit": "Friday",
+					"count": 1,
+					"qualifier": "",
+					"price": "$250",
+					"description": "Your name at the top and a paragraph of up to 80 words near the end, with one link.",
+					"actionLabel": "Ask about this Friday",
+					"actionLink": {
+						"type": "email",
+						"target": "events@example.com"
+					},
+					"id": "offer-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "display"
+		}
+	},
+	"no-title": {
+		"props": {
+			"heading": "",
+			"lead": "Choose one of the following places for your notice.",
+			"headingLevel": "h1",
+			"items": [
+				{
+					"name": "A month of letters",
+					"unit": "Friday",
+					"count": 4,
+					"qualifier": "and a fifth, if there is one",
+					"price": "$900",
+					"description": "One each Friday, four or five in a row, with a different paragraph each week if you like. Book at least four weeks ahead.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "The archive page",
+					"unit": "All month",
+					"count": 1,
+					"qualifier": "",
+					"price": "$150",
+					"description": "A line with your name and link at the top of the archive, for one calendar month.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "display"
+		}
+	},
+	"mixed": {
+		"props": {
+			"lead": "Ask for dates. We hold the place for a week.",
+			"items": [
+				{
+					"name": "One letter",
+					"unit": "Spring",
+					"count": 1,
+					"qualifier": "",
+					"price": "$250",
+					"description": "Your name at the top and a paragraph of up to 80 words near the end, with one link.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "One letter",
+					"unit": "Friday",
+					"count": 1,
+					"qualifier": "",
+					"price": "$250",
+					"description": "Your name at the top and a paragraph of up to 80 words near the end, with one link.",
+					"actionLabel": "Ask about this Friday",
+					"actionLink": {
+						"type": "email",
+						"target": "events@example.com"
+					},
+					"id": "offer-2"
+				},
+				{
+					"name": "A listing",
+					"unit": "All month",
+					"count": 1,
+					"qualifier": "",
+					"price": "By quotation",
+					"description": "A line with your name and link at the top of the archive, for one calendar month.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "display"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"name": "One letter",
+					"unit": "Friday",
+					"count": 1,
+					"qualifier": "",
+					"price": "$250",
+					"description": "Your name at the top and a paragraph of up to 80 words near the end, with one link.",
+					"actionLabel": "Ask about this Friday",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"unit": "",
+					"count": 1,
+					"qualifier": "",
+					"name": "",
+					"price": "",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				},
+				{
+					"unit": "",
+					"count": 1,
+					"qualifier": "",
+					"name": "",
+					"price": "",
+					"description": "",
+					"actionLabel": "Write for dates",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-3"
+				},
+				{
+					"name": "The archive page",
+					"unit": "All month",
+					"count": 1,
+					"qualifier": "",
+					"price": "$150",
+					"description": "A line with your name and link at the top of the archive, for one calendar month.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "display"
+		}
+	},
+	"no-amount": {
+		"props": {
+			"items": [
+				{
+					"name": "The archive page",
+					"unit": "June and July",
+					"count": 1,
+					"qualifier": "",
+					"price": "",
+					"description": "A line with your name and link at the top of the archive, for one calendar month.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"unit": "Monday",
+					"count": 6,
+					"qualifier": "",
+					"name": "",
+					"price": "",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				},
+				{
+					"unit": "",
+					"count": 1,
+					"qualifier": "",
+					"name": "Cover sponsorship",
+					"price": "$480",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "display"
+		}
+	},
+	"missing-unit": {
+		"props": {
+			"note": "",
+			"items": [
+				{
+					"unit": "",
+					"count": 1,
+					"qualifier": "or a fifth",
+					"name": "One evening",
+					"price": "$50",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"unit": "",
+					"count": 1,
+					"qualifier": "",
+					"name": "",
+					"price": "",
+					"description": "For runs of more than one month write to ask for a price.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "display"
+		}
+	},
+	"no-offers": {
+		"props": {
+			"heading": "",
+			"note": "",
+			"items": [
+				{
+					"unit": "",
+					"count": 1,
+					"qualifier": "",
+					"name": "",
+					"price": "",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"unit": "",
+					"count": 1,
+					"qualifier": "not visible",
+					"name": "",
+					"price": "",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "display"
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "We take one sponsorship each month, beginning in April.",
+			"items": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "display"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Take the same space in each issue of the year or choose a handful of dates when it matters most",
+			"lead": "Out on the platform with the two people who keep it open all night.",
+			"items": [
+				{
+					"name": "Every issue in the spring and early summer",
+					"unit": "Saturday morning",
+					"count": 6,
+					"qualifier": "plus the special issue on the longest day of the year",
+					"price": "$1,800.50",
+					"description": "A short paragraph and a link at the end of the letter. For the first notice we also include a photograph of your choice and a dated invitation to an event.",
+					"actionLabel": "Check whether the whole spring run is available",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/spring"
+					},
+					"id": "offer-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "display"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"name": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+					"unit": "CalendarsBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+					"count": 2,
+					"qualifier": "Andmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+					"price": "USD000000000000000000000000000000000000000000000000000000000000",
+					"description": "Mnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+					"actionLabel": "Storyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"actionLink": {
+						"type": "email",
+						"target": "events@example.com"
+					},
+					"id": "offer-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "display"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:scale": 130
+				}
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Sponsor the year",
+			"items": [
+				{
+					"name": "The January issue",
+					"unit": "Week",
+					"count": 1,
+					"qualifier": "",
+					"price": "$100",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "The February issue",
+					"unit": "Week",
+					"count": 2,
+					"qualifier": "",
+					"price": "$200",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				},
+				{
+					"name": "The March issue",
+					"unit": "Week",
+					"count": 3,
+					"qualifier": "",
+					"price": "$300",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-3"
+				},
+				{
+					"name": "The April issue",
+					"unit": "Week",
+					"count": 4,
+					"qualifier": "",
+					"price": "$400",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-4"
+				},
+				{
+					"name": "The May issue",
+					"unit": "Week",
+					"count": 5,
+					"qualifier": "",
+					"price": "$500",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-5"
+				},
+				{
+					"name": "The June issue",
+					"unit": "Week",
+					"count": 6,
+					"qualifier": "",
+					"price": "$600",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-6"
+				},
+				{
+					"name": "The July issue",
+					"unit": "Week",
+					"count": 7,
+					"qualifier": "",
+					"price": "$700",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-7"
+				},
+				{
+					"name": "The August issue",
+					"unit": "Week",
+					"count": 8,
+					"qualifier": "",
+					"price": "$800",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-8"
+				},
+				{
+					"name": "The September issue",
+					"unit": "Week",
+					"count": 9,
+					"qualifier": "",
+					"price": "$900",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-9"
+				},
+				{
+					"name": "The October issue",
+					"unit": "Week",
+					"count": 10,
+					"qualifier": "",
+					"price": "$1000",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-10"
+				},
+				{
+					"name": "The November issue",
+					"unit": "Week",
+					"count": 11,
+					"qualifier": "",
+					"price": "$1100",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-11"
+				},
+				{
+					"name": "The December issue",
+					"unit": "Week",
+					"count": 12,
+					"qualifier": "",
+					"price": "$1200",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-12"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "display"
+		}
+	},
+	"compact-maximum": {
+		"props": {
+			"heading": "Sponsor the year",
+			"items": [
+				{
+					"name": "The January issue",
+					"unit": "Week",
+					"count": 1,
+					"qualifier": "",
+					"price": "$100",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "The February issue",
+					"unit": "Week",
+					"count": 2,
+					"qualifier": "",
+					"price": "$200",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				},
+				{
+					"name": "The March issue",
+					"unit": "Week",
+					"count": 3,
+					"qualifier": "",
+					"price": "$300",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-3"
+				},
+				{
+					"name": "The April issue",
+					"unit": "Week",
+					"count": 4,
+					"qualifier": "",
+					"price": "$400",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-4"
+				},
+				{
+					"name": "The May issue",
+					"unit": "Week",
+					"count": 5,
+					"qualifier": "",
+					"price": "$500",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-5"
+				},
+				{
+					"name": "The June issue",
+					"unit": "Week",
+					"count": 6,
+					"qualifier": "",
+					"price": "$600",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-6"
+				},
+				{
+					"name": "The July issue",
+					"unit": "Week",
+					"count": 7,
+					"qualifier": "",
+					"price": "$700",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-7"
+				},
+				{
+					"name": "The August issue",
+					"unit": "Week",
+					"count": 8,
+					"qualifier": "",
+					"price": "$800",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-8"
+				},
+				{
+					"name": "The September issue",
+					"unit": "Week",
+					"count": 9,
+					"qualifier": "",
+					"price": "$900",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-9"
+				},
+				{
+					"name": "The October issue",
+					"unit": "Week",
+					"count": 10,
+					"qualifier": "",
+					"price": "$1000",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-10"
+				},
+				{
+					"name": "The November issue",
+					"unit": "Week",
+					"count": 11,
+					"qualifier": "",
+					"price": "$1100",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-11"
+				},
+				{
+					"name": "The December issue",
+					"unit": "Week",
+					"count": 12,
+					"qualifier": "",
+					"price": "$1200",
+					"description": "One line for every week booked.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-12"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "compact"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:scale": 70
+				}
+			}
+		}
+	},
+	"resized": {
+		"props": {
+			"items": [
+				{
+					"name": "One letter",
+					"unit": "Saturday",
+					"count": 3,
+					"qualifier": "",
+					"price": "$1,180",
+					"description": "Your name at the top and a paragraph of up to 80 words near the end, with one link.",
+					"actionLabel": "Ask about this Friday",
+					"actionLink": {
+						"type": "email",
+						"target": "events@example.com"
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "The archive page",
+					"unit": "All month",
+					"count": 1,
+					"qualifier": "",
+					"price": "$150",
+					"description": "A line with your name and link at the top of the archive, for one calendar month.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "display"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:scale": 130
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		}
+	},
+	"compact-terms": {
+		"props": {
+			"items": [
+				{
+					"name": "A month of letters",
+					"unit": "Friday",
+					"count": 4,
+					"qualifier": "and a fifth, if there is one",
+					"price": "$900",
+					"description": "One each Friday, four or five in a row, with a different paragraph each week if you like. Book at least four weeks ahead.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "One letter",
+					"unit": "Friday",
+					"count": 1,
+					"qualifier": "",
+					"price": "$250",
+					"description": "Your name at the top and a paragraph of up to 80 words near the end, with one link.",
+					"actionLabel": "Ask about this Friday",
+					"actionLink": {
+						"type": "email",
+						"target": "events@example.com"
+					},
+					"id": "offer-2"
+				},
+				{
+					"unit": "",
+					"count": 1,
+					"qualifier": "",
+					"name": "",
+					"price": "",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "compact"
+		}
+	},
+	"ar": {
+		"props": {
+			"heading": "موعد كل رسالة",
+			"note": "",
+			"items": [
+				{
+					"name": "نهاية الخط",
+					"unit": "الجمعة",
+					"count": 1,
+					"qualifier": "",
+					"price": "١٢٠ دولارًا",
+					"description": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "على ضفة النهر",
+					"unit": "الجمعة",
+					"count": 2,
+					"qualifier": "",
+					"price": "١٢٠ دولارًا",
+					"description": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "offer-2"
+				},
+				{
+					"name": "قاعات القراءة",
+					"unit": "الجمعة",
+					"count": 3,
+					"qualifier": "",
+					"price": "١٢٠ دولارًا",
+					"description": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "offer-3"
+				},
+				{
+					"name": "جسر المدينة",
+					"unit": "الجمعة",
+					"count": 4,
+					"qualifier": "",
+					"price": "١٢٠ دولارًا",
+					"description": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "offer-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "display"
+		},
+		"lang": "ar"
+	},
+	"ja": {
+		"props": {
+			"heading": "木曜日の読書会",
+			"note": "",
+			"items": [
+				{
+					"name": "市立図書館",
+					"unit": "木曜",
+					"count": 1,
+					"qualifier": "",
+					"price": "12,000円",
+					"description": "平日は午後十時まで開いています。",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-1"
+				},
+				{
+					"name": "最終電車",
+					"unit": "木曜",
+					"count": 2,
+					"qualifier": "",
+					"price": "12,000円",
+					"description": "終電のあともホームは明るい。",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-2"
+				},
+				{
+					"name": "橋の上から",
+					"unit": "木曜",
+					"count": 3,
+					"qualifier": "",
+					"price": "12,000円",
+					"description": "古い橋を渡ってみた。",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "offer-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "display"
+		},
+		"lang": "ja"
+	}
+}
