@@ -32,13 +32,21 @@ const muted = { variant: { tone: 'muted' } };
  */
 const subscribe = { primaryLink: pageLink('subscribe') };
 
+/** Example notices stay with the layouts so a blank form never promises a particular use of the answers. */
+export const letterNotice = [{ type: 'p', spans: [{ text: 'We use your email to reply. If we’d like to print your letter, we’ll ask first.' }] }];
+
 /**
  * A signup form in a section of its own on the reading measure, not connected to any service until the author connects
  * it. It opens with one line, its heading (REVIEW.md D11). One that leads its page takes the Content width, so its
  * headline has room past the form's measure.
  */
 export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string; width?: string; spacing?: string; overrides?: Record<string, ResponsiveStyles> } = {}) => {
-  const signup = b.place('block.signup', { endpoint: '', accessKey: '', ...props });
+  const signup = b.place('block.signup', {
+    endpoint: '',
+    accessKey: '',
+    privacyNotice: [{ type: 'p', spans: [{ text: 'We use your address for this newsletter. You can unsubscribe in any issue.' }] }],
+    ...props
+  });
   return b.place('layout.section', {}, { variant: { width: opts.width ?? 'reading', ...(opts.tone ? { tone: opts.tone } : {}), ...(opts.spacing ? { spacing: opts.spacing } : {}) }, slots: { content: [signup] }, ...(opts.overrides ? { overrides: opts.overrides } : {}), ...(opts.anchor ? { anchor: opts.anchor } : {}) });
 };
 
@@ -56,7 +64,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'contact', name: 'Contact', description: 'The addresses for letters, tips and advertising as large as headlines under the page’s title, and a form for letters to the editor.', category: 'contact', tags: ['contact', 'letters', 'get in touch', 'form'] }, (b) => [
     b.place('contact.details', title, { variant: { layout: 'lines' } }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: letterNotice }, muted)
   ]),
   pageLayout({ id: 'pricing', name: 'Subscribe', description: 'The rates side by side under the page’s title, and the questions readers ask before subscribing.', category: 'pricing', tags: ['pricing', 'subscribe', 'rates', 'plans', 'membership'] }, (b) => [
     b.place('pricing.plans', title),

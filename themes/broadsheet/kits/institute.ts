@@ -286,6 +286,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             headingLevel: 'h2',
             lead: 'About six a year, each with the summary and a link to the data. Nothing else.',
             submitLabel: 'Sign up',
+            privacyNotice: [{ type: 'p', spans: [{ text: 'We use your address for report alerts. Each email includes an unsubscribe link.' }] }],
             alternativeLabel: 'Or write to lab@example.com',
             alternativeLink: { type: 'email', target: 'lab@example.com' },
             align: 'spread'
@@ -358,7 +359,17 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { label: 'Answer me at', name: 'email', type: 'email', required: true, placeholder: 'your email' },
             { label: 'What it should say, and how I know:', name: 'message', type: 'textarea', required: true, placeholder: 'the right figure, and where you found it' }
           ],
-          submitLabel: 'Send the correction'
+          submitLabel: 'Send the correction',
+          privacyNotice: [
+            {
+              type: 'p',
+              spans: [
+                { text: 'We use your details to check the correction and reply. We leave your name off the public record. You can also email ' },
+                { text: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
+                { text: '.' }
+              ]
+            }
+          ]
         }, { variant: { layout: 'sentence' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, form: { base: { 'var:sentenceScale': 120 }, phone: { 'var:sentenceScale': 100 } } } }),
         // For everything else, its desks.
         b.place('contact.details', {

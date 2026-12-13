@@ -6,7 +6,7 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
-import { signupSection } from '../layouts';
+import { letterNotice, signupSection } from '../layouts';
 
 const muted = { variant: { tone: 'muted' } };
 /** The subscription notice's button, to the site's Subscribe page. */
@@ -68,7 +68,7 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   pattern({ id: 'letters-page', name: 'Letters page', description: 'Readers’ letters in columns parted by rules, then the form for writing one.', category: 'social-proof', tags: ['letters', 'readers', 'testimonials', 'form'] }, (b) => [
     b.place('testimonials.grid', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' })
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: letterNotice })
   ]),
   pattern({ id: 'staff-box', name: 'Staff box', description: 'The masthead’s staff list, then how a piece goes from pitch to print.', category: 'social-proof', tags: ['team', 'masthead', 'staff', 'contributors', 'writers'] }, (b) => [
     b.place('team.grid', { eyebrow: '' }),

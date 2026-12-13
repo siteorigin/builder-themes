@@ -345,7 +345,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', options: [] }
           ],
           submitLabel: 'Send the letter',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'Or email your letter to ' }, { text: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } }, { text: '. We keep your name and town only to print what you allow.' }] }],
+          privacyNotice: [{ type: 'p', spans: [{ text: 'Or email your letter to ' }, { text: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } }, { text: '. We use your email to reply and ask permission before printing your letter.' }] }],
           endpoint: '',
           accessKey: ''
         }, { variant: { layout: 'postcard', tone: 'muted' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } } }),

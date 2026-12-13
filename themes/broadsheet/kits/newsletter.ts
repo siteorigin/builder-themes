@@ -53,12 +53,16 @@ const WRITER = 'Ada Whitlock';
 /** A sun print is square, on every screen. */
 const PRINT = { media: { base: { aspectRatio: '1/1' } } };
 /** What works until a mailing service is connected. */
-const BY_EMAIL = { alternativeLabel: 'Or write to letters@example.com', alternativeLink: { type: 'email', target: 'letters@example.com' } };
+const BY_EMAIL = {
+  alternativeLabel: 'Or write to letters@example.com',
+  alternativeLink: { type: 'email', target: 'letters@example.com' },
+  privacyNotice: [{ type: 'p', spans: [{ text: 'I use your email for this letter. Unsubscribe any Friday.' }] }]
+};
 /**
  * The sign-up on the other pages: a section of its own that opens with one line, its heading at the level of the
  * page's other sections, beside the note and its field, as on Home.
  */
-const SIGNUP_COPY = { ...BY_EMAIL, heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up', align: 'spread' };
+const SIGNUP_COPY = { ...BY_EMAIL, heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'Five minutes on what grew, what failed and what to try in your garden this weekend.', submitLabel: 'Sign up', align: 'spread' };
 
 /** The letter About is: its first sentence, which is the whole garden, as large as a headline; then the rest, signed. */
 function gardenSection(b: ContentBuilder): string {
