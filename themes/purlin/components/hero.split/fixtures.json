@@ -424,7 +424,7 @@
 					},
 					"image": {
 						"assetId": "@media:harbour-pipework",
-						"alt": "A finished job"
+						"alt": "Copper and plastic pipes clipped to a utility room wall"
 					}
 				},
 				{
@@ -437,7 +437,7 @@
 					},
 					"image": {
 						"assetId": "@media:harbour-bathroom",
-						"alt": "A finished job"
+						"alt": "A white basin and chrome tap beside a bath with pale grey tiles"
 					}
 				},
 				{
@@ -450,7 +450,7 @@
 					},
 					"image": {
 						"assetId": "@media:harbour-heater",
-						"alt": "A finished job"
+						"alt": "A hot water cylinder and insulated pipes fitted inside a cupboard"
 					}
 				},
 				{
@@ -463,7 +463,7 @@
 					},
 					"image": {
 						"assetId": "@media:harbour-kitchen",
-						"alt": "A finished job"
+						"alt": "A mixer tap over a stainless steel sink set into a timber worktop"
 					}
 				}
 			]
@@ -799,7 +799,7 @@
 			},
 			"image": {
 				"assetId": "@media:paw-half",
-				"alt": "A cream dog with one half of its coat long and the other freshly trimmed"
+				"alt": "One side of a ginger dog’s face is neatly trimmed and the longer curls on the other side cover one eye"
 			},
 			"services": [
 				{
