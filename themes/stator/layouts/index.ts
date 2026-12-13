@@ -128,7 +128,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
     ] }, muted),
     b.place('layout.section', {}, { variant: { tone: 'stage' }, slots: { content: [
       b.text('download-heading', 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h1'), marginBlockEnd: tok('space.lg') } }),
-      b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'stage' } })
+      b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' })
     ] } })
   ]),
   pageLayout({ id: 'features', name: 'Features', description: 'The features in alternating rows with a picture each, under the page title, a grid of the smaller ones and a call to action.', category: 'services', tags: ['features', 'capabilities', 'product tour', 'what it does'] }, (b) => [

@@ -36,7 +36,7 @@ const downloadBand = (b: ContentBuilder, anchor: string, tone: 'stage' | 'defaul
     slots: {
       content: [
         b.text(`${anchor}-heading`, 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h1'), marginBlockEnd: tok('space.lg') } }),
-        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone } })
+        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' })
       ]
     }
   });

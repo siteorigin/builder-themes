@@ -386,5 +386,195 @@
 				}
 			]
 		}
+	},
+	"stores-default": {
+		"variants": {
+			"tone": "default",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stores",
+					"props": {
+						"stores": [
+							{
+								"id": "item-1",
+								"platform": "ios",
+								"label": "App Store",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/ios"
+								},
+								"hint": "iOS 16 or later"
+							},
+							{
+								"id": "item-2",
+								"platform": "android",
+								"label": "Google Play",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/android"
+								},
+								"hint": "Android 10 or later"
+							}
+						],
+						"note": "Choose your platform."
+					}
+				}
+			]
+		}
+	},
+	"stores-muted": {
+		"variants": {
+			"tone": "muted",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stores",
+					"props": {
+						"stores": [
+							{
+								"id": "item-1",
+								"platform": "ios",
+								"label": "App Store",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/ios"
+								},
+								"hint": "iOS 16 or later"
+							},
+							{
+								"id": "item-2",
+								"platform": "android",
+								"label": "Google Play",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/android"
+								},
+								"hint": "Android 10 or later"
+							}
+						],
+						"note": "Choose your platform."
+					}
+				}
+			]
+		}
+	},
+	"stores-inverse": {
+		"variants": {
+			"tone": "inverse",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stores",
+					"props": {
+						"stores": [
+							{
+								"id": "item-1",
+								"platform": "ios",
+								"label": "App Store",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/ios"
+								},
+								"hint": "iOS 16 or later"
+							},
+							{
+								"id": "item-2",
+								"platform": "android",
+								"label": "Google Play",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/android"
+								},
+								"hint": "Android 10 or later"
+							}
+						],
+						"note": "Choose your platform."
+					}
+				}
+			]
+		}
+	},
+	"stores-brand": {
+		"variants": {
+			"tone": "brand",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stores",
+					"props": {
+						"stores": [
+							{
+								"id": "item-1",
+								"platform": "ios",
+								"label": "App Store",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/ios"
+								},
+								"hint": "iOS 16 or later"
+							},
+							{
+								"id": "item-2",
+								"platform": "android",
+								"label": "Google Play",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/android"
+								},
+								"hint": "Android 10 or later"
+							}
+						],
+						"note": "Choose your platform."
+					}
+				}
+			]
+		}
+	},
+	"stores-stage": {
+		"variants": {
+			"tone": "stage",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stores",
+					"props": {
+						"stores": [
+							{
+								"id": "item-1",
+								"platform": "ios",
+								"label": "App Store",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/ios"
+								},
+								"hint": "iOS 16 or later"
+							},
+							{
+								"id": "item-2",
+								"platform": "android",
+								"label": "Google Play",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/get-the-app/android"
+								},
+								"hint": "Android 10 or later"
+							}
+						],
+						"note": "Choose your platform."
+					}
+				}
+			]
+		}
 	}
 }
