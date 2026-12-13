@@ -75,13 +75,24 @@
 			"logos": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Cotton",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"caption": "Twill overshirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cotton"
 					}
 				}
-			]
+			],
+			"heading": "One material"
+		},
+		"variants": {
+			"layout": "wrap",
+			"tone": "muted",
+			"finish": "original"
 		}
 	},
 	"empty": {
@@ -167,5 +178,1428 @@
 				}
 			}
 		}
+	},
+	"directory": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Twill overshirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cotton"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Long-sleeved shirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linen"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Crew neck",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/merino"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Belt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/leather"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Canvas",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Tote bag",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/canvas"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Wool",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Winter scarf",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wool"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "muted",
+			"finish": "original"
+		}
+	},
+	"links": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Twill overshirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cotton"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Long-sleeved shirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linen"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Crew neck",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/merino"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Belt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/leather"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Canvas",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Tote bag",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/canvas"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Wool",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Winter scarf",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wool"
+					}
+				}
+			],
+			"speed": "slow",
+			"direction": "end"
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "inverse",
+			"finish": "original"
+		}
+	},
+	"products": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": "@media:alder-overshirt",
+						"alt": "An olive cotton-twill field overshirt with four flap pockets, laid flat"
+					},
+					"caption": "Twill overshirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cotton"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": "@media:alder-shirt",
+						"alt": "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"
+					},
+					"caption": "Long-sleeved shirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linen"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": "@media:alder-sweater",
+						"alt": "An oat merino wool crew-neck sweater, neatly folded on a neutral ground"
+					},
+					"caption": "Crew neck",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/merino"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": "@media:alder-belt",
+						"alt": "A brown leather belt coiled beside its plain brushed-metal buckle"
+					},
+					"caption": "Belt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/leather"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Canvas",
+					"logo": {
+						"assetId": "@media:alder-tote",
+						"alt": "A natural canvas tote bag with two tan leather handles, standing upright"
+					},
+					"caption": "Tote bag",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/canvas"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Wool",
+					"logo": {
+						"assetId": "@media:alder-scarf",
+						"alt": "A rust-coloured lambswool scarf, looped with its fringed ends hanging, on a neutral ground"
+					},
+					"caption": "Winter scarf",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wool"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "default",
+			"finish": "original"
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:scale": 130
+				}
+			}
+		}
+	},
+	"marks": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": "@media:alder-shirt",
+						"alt": "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"
+					},
+					"caption": "Long-sleeved shirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linen"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": "@media:alder-sweater",
+						"alt": "An oat merino wool crew-neck sweater, neatly folded on a neutral ground"
+					},
+					"caption": "Crew neck",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/merino"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": "@media:alder-belt",
+						"alt": "A brown leather belt coiled beside its plain brushed-metal buckle"
+					},
+					"caption": "Belt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/leather"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wrap",
+			"tone": "inverse",
+			"finish": "grey"
+		}
+	},
+	"names": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Canvas",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Wool",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wrap",
+			"tone": "default",
+			"finish": "ink"
+		}
+	},
+	"no-words": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Twill overshirt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cotton"
+					}
+				},
+				{
+					"name": " ",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Missing item",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"id": "empty"
+				},
+				{
+					"id": "item-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Belt",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/leather"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "inverse",
+			"finish": "grey"
+		}
+	},
+	"ticker": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Canvas",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Wool",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"name": "Twill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"name": "Rib knit",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"name": "Jersey",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"name": "Suede",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"name": "Cord",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-12",
+					"name": "Denim",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "default",
+			"finish": "grey"
+		}
+	},
+	"slow": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Canvas",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Wool",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"name": "Twill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"name": "Rib knit",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"name": "Jersey",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"name": "Suede",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"name": "Cord",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-12",
+					"name": "Denim",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "slow",
+			"direction": "end"
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted",
+			"finish": "original"
+		}
+	},
+	"crowded": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Canvas",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Wool",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"name": "Twill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"name": "Rib knit",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"name": "Jersey",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"name": "Suede",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"name": "Cord",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-12",
+					"name": "Denim",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "inverse",
+			"finish": "ink"
+		}
+	},
+	"picture-ticker": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-1",
+					"name": "Cotton",
+					"logo": {
+						"assetId": "@media:alder-overshirt",
+						"alt": "An olive cotton-twill field overshirt with four flap pockets, laid flat"
+					},
+					"caption": "Twill overshirt",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Linen",
+					"logo": {
+						"assetId": "@media:alder-shirt",
+						"alt": "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"
+					},
+					"caption": "Long-sleeved shirt",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Merino",
+					"logo": {
+						"assetId": "@media:alder-sweater",
+						"alt": "An oat merino wool crew-neck sweater, neatly folded on a neutral ground"
+					},
+					"caption": "Crew neck",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Leather",
+					"logo": {
+						"assetId": "@media:alder-belt",
+						"alt": "A brown leather belt coiled beside its plain brushed-metal buckle"
+					},
+					"caption": "Belt",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Canvas",
+					"logo": {
+						"assetId": "@media:alder-tote",
+						"alt": "A natural canvas tote bag with two tan leather handles, standing upright"
+					},
+					"caption": "Tote bag",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Wool",
+					"logo": {
+						"assetId": "@media:alder-scarf",
+						"alt": "A rust-coloured lambswool scarf, looped with its fringed ends hanging, on a neutral ground"
+					},
+					"caption": "Winter scarf",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"name": "Cotton",
+					"logo": {
+						"assetId": "@media:alder-overshirt",
+						"alt": "An olive cotton-twill field overshirt with four flap pockets, laid flat"
+					},
+					"caption": "Twill overshirt",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"name": "Linen",
+					"logo": {
+						"assetId": "@media:alder-shirt",
+						"alt": "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"
+					},
+					"caption": "Long-sleeved shirt",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"name": "Merino",
+					"logo": {
+						"assetId": "@media:alder-sweater",
+						"alt": "An oat merino wool crew-neck sweater, neatly folded on a neutral ground"
+					},
+					"caption": "Crew neck",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"name": "Leather",
+					"logo": {
+						"assetId": "@media:alder-belt",
+						"alt": "A brown leather belt coiled beside its plain brushed-metal buckle"
+					},
+					"caption": "Belt",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"name": "Canvas",
+					"logo": {
+						"assetId": "@media:alder-tote",
+						"alt": "A natural canvas tote bag with two tan leather handles, standing upright"
+					},
+					"caption": "Tote bag",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-12",
+					"name": "Wool",
+					"logo": {
+						"assetId": "@media:alder-scarf",
+						"alt": "A rust-coloured lambswool scarf, looped with its fringed ends hanging, on a neutral ground"
+					},
+					"caption": "Winter scarf",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "default",
+			"finish": "original"
+		}
+	},
+	"large-word": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-2",
+					"name": "Kleidungsstückpflegehinweisverzeichnis",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Open the full list of garments and care notes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linen"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "muted",
+			"finish": "grey"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "قطن",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "كتان",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "صوف ميرينو",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "جلد",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "قماش",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "صوف",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "مواد المجموعة"
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "inverse",
+			"finish": "original"
+		},
+		"lang": "ar"
+	},
+	"rtl-ticker": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-1",
+					"name": "قطن",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "كتان",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "صوف ميرينو",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "جلد",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "قماش",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "صوف",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"name": "قطن",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"name": "كتان",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"name": "صوف ميرينو",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"name": "جلد",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"name": "قماش",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-12",
+					"name": "صوف",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "مواد المجموعة",
+			"speed": "slow",
+			"direction": "start"
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted",
+			"finish": "grey"
+		},
+		"lang": "ar"
 	}
 }

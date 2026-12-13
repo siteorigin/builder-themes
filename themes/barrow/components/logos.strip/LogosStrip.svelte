@@ -1,7 +1,6 @@
 <script>
 	/**
-	 * Logo strip: client, partner or stockist logos under a short label, every one in the same grey at the same optical
-	 * size, so no single brand shouts. A logo without an image shows its name as a wordmark.
+	 * Material names, makers or stockists. A linked row stays still so its links never move out of reach.
 	 *
 	 * The Ticker layout moves the row past slowly, looping without a seam, but only once the page's scripts run and the
 	 * logos are wider than the strip; until then, for a visitor who asks for reduced motion, in print and in the editor's
@@ -13,15 +12,17 @@
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'Names we work with',
+		heading = 'In the collection',
 		logos = [],
 		speed = 'standard',
 		direction = 'start',
 		variant_tone = 'default',
 		variant_layout = 'wrap',
+		variant_finish = 'grey',
 		so_text,
 		so_editing,
 		so_oi,
@@ -40,7 +41,10 @@
 	/** The motion the ticker may make: on a screen, for a visitor who has not asked for reduced motion. */
 	const MOTION = 'screen and (prefers-reduced-motion: no-preference)';
 
-	const ticker = $derived(variant_layout === 'ticker');
+	const usable = (logo) => has(logo?.name) || has(logo?.logo);
+	const linked = (logo) => has(logo.link) && (has(logo.name) || has(logo.caption) || (!logo.logo?.decorative && has(logo.logo?.alt)));
+	const marks = $derived(Array.isArray(logos) ? logos.filter(usable) : []);
+	const ticker = $derived(variant_layout === 'ticker' && marks.length > 1 && !marks.some(linked));
 	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
 	let motion = $state(false);
 	/** Not in the editor's Edit mode, where the row holds still to be selected and typed into. */
@@ -114,6 +118,8 @@
 		'so-section',
 		`logos--tone-${variant_tone}`,
 		`logos--layout-${variant_layout}`,
+		`logos--finish-${variant_finish}`,
+		!marks.length && 'logos--empty',
 		ticker && live && 'logos--live',
 		moving && 'logos--moving',
 		moving && direction === 'end' && 'logos--toward-end',
@@ -128,30 +134,48 @@
 >
 	<div class={['logos__inner', so_o?.container]}>
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
-		{#if has(logos)}
+		{#if marks.length}
 			<div class="logos__viewport" bind:this={viewport}>
 				<div class="logos__track">
 					<ul class={['logos__row', so_o?.row]} bind:this={row}>
 						{#each logos as logo (logo.id)}
-							<li class="logos__item">
-								{#if has(logo.logo)}
-									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-								{:else}
-									<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-								{/if}
-							</li>
+							{#if usable(logo)}
+								<li class="logos__item">
+									<SoLink link={linked(logo) ? logo.link : null} card="div" class="logos__target">
+										<div class={['logos__mark', so_o?.item, so_oi?.[logo.id]?.item]}>
+											{#if has(logo.logo)}
+												<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 180px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+											{:else}
+												<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+											{/if}
+											{#if has(logo.caption)}
+												<span data-so-text={so_text?.('logos.caption', logo.id)} class={['logos__caption', so_o?.caption, so_oi?.[logo.id]?.caption]}>{logo.caption}</span>
+											{/if}
+										</div>
+									</SoLink>
+								</li>
+							{/if}
 						{/each}
 					</ul>
 					{#if moving}
 						<ul class={['logos__row', 'logos__copy', so_o?.row]} aria-hidden="true" inert>
 							{#each logos as logo (logo.id)}
-								<li class="logos__item">
-									{#if has(logo.logo)}
-										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-									{:else}
-										<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-									{/if}
-								</li>
+								{#if usable(logo)}
+									<li class="logos__item">
+										<div class="logos__target">
+											<div class={['logos__mark', so_o?.item, so_oi?.[logo.id]?.item]}>
+												{#if has(logo.logo)}
+													<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 180px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+												{:else}
+													<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+												{/if}
+												{#if has(logo.caption)}
+													<span class={['logos__caption', so_o?.caption, so_oi?.[logo.id]?.caption]}>{logo.caption}</span>
+												{/if}
+											</div>
+										</div>
+									</li>
+								{/if}
 							{/each}
 						</ul>
 					{/if}
@@ -174,6 +198,7 @@
 
 <style>
 	.logos {
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -190,6 +215,7 @@
 	}
 
 	.logos__inner {
+		container: stockists / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -211,13 +237,14 @@
 	}
 	:where(.logos--tone-inverse) .logos__heading {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		opacity: 0.84;
 	}
 
 	/* Two to a row on a phone, three on a tablet, then one centred row that wraps. A logo asks for a little over a
 	   quarter or a third of the row and grows to its half or third, so a column gap narrows the logos in a row rather
 	   than pushing the last one out of it. */
 	.logos__row {
+		--mark-scale: 100;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -232,35 +259,78 @@
 		max-width: 50%;
 		min-width: 0;
 		min-height: 44px;
-		padding-inline: var(--so-space-2xs);
+		padding-inline: var(--so-space-xs);
 	}
 
-	/* One height and one grey for every logo, whatever its proportions or colours. */
+	:where(.logos__item) :global(.logos__target) {
+		display: block;
+		max-width: 100%;
+		min-width: 0;
+	}
+	.logos__mark {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+		max-width: 100%;
+		min-height: 44px;
+		text-align: center;
+	}
+	:where(.logos__item) :global(a.logos__target) {
+		min-width: 44px;
+	}
+	:global(:where(a.logos__target)) .logos__caption,
+	:global(:where(a.logos__target)) .logos__wordmark:where(:only-child) {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	@media (hover: hover) {
+		:global(:where(a.logos__target:hover)) .logos__caption,
+		:global(:where(a.logos__target:hover)) .logos__wordmark:where(:only-child) {
+			text-decoration-color: currentColor;
+			text-decoration-thickness: 2px;
+		}
+	}
 	:where(.logos__item) :global(.logos__image) {
+		height: calc(2rem * var(--mark-scale) / 100);
 		width: auto;
-		height: 32px;
-		min-height: 0;
-		max-width: 96px;
+		max-width: min(100%, 8rem);
 		object-fit: contain;
-		filter: grayscale(1) contrast(1.15) opacity(0.7);
 	}
-	:where(.logos--tone-inverse .logos__item) :global(.logos__image) {
-		filter: brightness(0) invert(1) opacity(0.72);
+	:where(.logos--finish-grey .logos__item) :global(.logos__image) {
+		filter: grayscale(1);
 	}
-
+	:where(.logos--finish-ink .logos__item) :global(.logos__image) {
+		filter: brightness(0);
+	}
+	:where(.logos--finish-ink.logos--tone-inverse .logos__item) :global(.logos__image) {
+		filter: brightness(0) invert(1);
+	}
+	.logos__caption {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.logos--tone-inverse) .logos__caption {
+		color: var(--so-color-on-inverse);
+		opacity: 0.84;
+	}
 	.logos__wordmark {
-		font-family: var(--so-font-display);
+		font-family: var(--so-text-h3-family);
 		font-size: calc(var(--so-text-h3-size) * 1.1);
 		line-height: 1.2;
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 		text-align: center;
-		color: var(--so-color-muted);
-	}
-	:where(.logos--tone-inverse) .logos__wordmark {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: inherit;
 	}
 
 	/* The ticker's copy and its button exist only while it moves, and never on paper or for reduced motion. */
@@ -269,7 +339,7 @@
 		display: none;
 	}
 
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	@container stockists (36rem <= width < 58rem) {
 		.logos__row {
 			max-width: 640px;
 			margin-inline: auto;
@@ -279,15 +349,12 @@
 			max-width: 33.333%;
 		}
 		:where(.logos__item) :global(.logos__image) {
-			height: 36px;
-			max-width: 108px;
+			height: calc(2.25rem * var(--mark-scale) / 100);
+			max-width: min(100%, 10rem);
 		}
 	}
 
-	@media (min-width: 1024px) {
-		.logos {
-			padding-block: var(--so-space-3xl);
-		}
+	@container stockists (min-width: 58rem) {
 		.logos__inner {
 			gap: var(--so-space-xl);
 		}
@@ -302,11 +369,45 @@
 			padding-inline: 0;
 		}
 		:where(.logos__item) :global(.logos__image) {
-			height: 40px;
-			max-width: 120px;
+			height: calc(2.5rem * var(--mark-scale) / 100);
+			max-width: min(100%, 12rem);
 		}
 		.logos__wordmark {
 			font-size: calc(var(--so-text-h3-size) * 1.25);
+		}
+	}
+
+	/* Each linked mark is one stationary target. Long words wrap within the cell. */
+	:where(.logos--layout-index) .logos__row {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+		gap: 0 var(--so-space-lg);
+		align-items: stretch;
+	}
+	@container stockists (min-width: 34rem) {
+		:where(.logos--layout-index) .logos__row {
+			grid-template-columns: repeat(auto-fit, minmax(max(10rem, 28%), 1fr));
+		}
+		:where(.logos--layout-index) .logos__row:where(:has(> :is(:nth-child(4), :nth-child(8), :nth-child(12)):last-child)) {
+			grid-template-columns: repeat(auto-fit, minmax(max(9rem, 21%), 1fr));
+		}
+	}
+	:where(.logos--layout-index) .logos__item {
+		max-width: none;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 27%, transparent);
+	}
+	:where(.logos--layout-index) .logos__mark {
+		width: 100%;
+		height: 100%;
+	}
+	:global(:where(html:not([data-so-editing]))) .logos:where(.logos--empty) {
+		display: none;
+	}
+	@container stockists (width < 18rem) {
+		.logos__item {
+			flex-basis: 100%;
+			max-width: 100%;
 		}
 	}
 
@@ -336,7 +437,7 @@
 		}
 		:where(.logos--live) .logos__item {
 			flex: 0 1 auto;
-			max-width: none;
+			max-width: min(27em, 90cqi);
 			padding-inline: 0;
 		}
 		:where(.logos--moving) .logos__viewport {
@@ -350,6 +451,7 @@
 			display: flex;
 		}
 		:where(.logos--moving) .logos__track {
+			/* Constant speed keeps the join between identical rows invisible. */
 			animation: logos-ticker var(--logos-duration, 40s) linear infinite;
 		}
 		:where(.logos--moving.logos--toward-end) .logos__track {
@@ -363,13 +465,13 @@
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 			align-self: center;
 			min-height: 44px;
 			padding-block: 0;
-			padding-inline: var(--so-space-sm) var(--so-space-md);
+			padding-inline: var(--so-space-md);
 			border: 1px solid currentColor;
-			border-radius: var(--so-radius-pill);
+			border-radius: var(--so-radius-button);
 			background: transparent;
 			font-family: var(--so-text-small-family);
 			font-size: var(--so-text-small-size);
