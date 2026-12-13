@@ -10,8 +10,8 @@
  * A timetable is a regular week. Only the studio confirms a place.
  */
 import type { SiteKit } from '@catalogue/content';
-import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { connect } from './connect';
 import {
   ADDRESS_TEXT,
   CLASSES,
@@ -53,12 +53,6 @@ type KitEntries = NonNullable<SiteKit['collections']>[number]['entries'];
  * `entryId` so the entries that name them (a class's teachers, a session's class and its link) can be written down.
  */
 const asEntries = (rows: unknown[]): KitEntries => rows as KitEntries;
-
-/** Connect one of a placed section's list properties to a collection, in the section's node (builder `listSources`). */
-function connect(b: ContentBuilder, id: string, prop: string, connection: Record<string, unknown>): string {
-  (b.nodes[id] as unknown as { listSources?: Record<string, unknown> }).listSources = { [prop]: connection };
-  return id;
-}
 
 /** Plain text rich-text rows, as a feature list. */
 const checks = (rows: string[]): string => rows.map((r) => `- [x] ${r}`).join('\n');
