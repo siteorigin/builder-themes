@@ -1,12 +1,14 @@
 /**
- * The Business kit: Home, About and Contact for a small interior design studio, with the shared header and footer. It
- * began as the Builder's original Business starter, page for page. The header and footer menus list the kit's pages.
+ * An interior design studio. Each line in the price list opens the service it describes. The two smaller jobs
+ * share their schedules, checklists and questions with the page layouts a customer can use for another service.
  */
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { ACROSS } from '../content-styles';
+import { roomQuestions, roomTimetable, visitList, visitQuestions } from '../layouts/guides';
+import { floorPlan } from '../patterns/floor-plan';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio creating calm, practical homes and small workplaces.';
 
@@ -68,7 +70,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
     id: 'business',
     name: 'Business',
     description:
-      'A small service business shown through an interior design studio. Follow a kitchen from a card model to the finished room, compare fees, meet the team and request a first call beside a drawing of the worktop.',
+      'An interior design studio, from a card model to the finished kitchen. Compare fees, prepare for a visit, slide between two layouts for a room and ask the team for a whole house quote.',
     siteTypes: ['business'],
     tags: ['small business', 'services', 'interior design', 'architect', 'home renovation', 'decorator', 'consultancy', 'local business', 'agency', 'team'],
     sampleSiteName: 'Millbrook Interiors',
@@ -114,15 +116,93 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           heading: 'One room, or the whole house',
           lead: 'Stop after any line. What you have paid for is yours to keep.',
           items: [
-            { category: '', name: 'A first call', price: 'Free', description: 'Fifteen minutes on your rooms, your dates and a rough budget.', tags: '' },
-            { category: '', name: 'A visit at home', price: '$350', description: 'Two hours. We measure, listen and leave you a written list of priorities.', tags: '' },
-            { category: '', name: 'One room', price: 'From $1,900', description: 'Three weeks, for the model, the drawings, and every color and fabric chosen.', tags: '' },
-            { category: '', name: 'The whole house', price: 'By quote', description: 'Six to ten weeks to draw every room, then we run the trades until the keys come back.', tags: '' }
+            { category: '', name: 'A first call', price: 'Free', description: 'Fifteen minutes on your rooms, your dates and a rough budget.', tags: '', actionLabel: 'Request a call', actionLink: pageLink('contact') },
+            { category: '', name: 'A visit at home', price: '$350', description: 'Two hours to look, listen and measure. Written priorities within a week.', tags: '', actionLabel: 'Plan your visit', actionLink: pageLink('first-visit') },
+            { category: '', name: 'One room', price: 'From $1,900', description: 'Three weeks, for the model, the drawings, and every color and fabric chosen.', tags: '', actionLabel: 'See the two layouts', actionLink: pageLink('one-room') },
+            { category: '', name: 'The whole house', price: 'By quote', description: 'Six to ten weeks to draw every room, then we run the trades until the keys come back.', tags: '', actionLabel: 'See what’s included', actionLink: pageLink('whole-house') }
           ],
           note: '',
           priceStyle: 'display'
         }, { variant: { tone: 'muted' } }),
         closing(b, 'Bring a sketch. A napkin will do.', 'Tell us a little about the room. We reply within two working days to arrange the free call.', 'Tell us about it')
+      ]),
+      kitPage({
+        key: 'first-visit', title: 'First visit', route: '/first-visit/',
+        description: 'How to prepare for a two-hour home consultation with {siteName}, what it costs and what you keep.'
+      }, (b) => [
+        b.place('media.guide', {
+          eyebrow: 'First visit · $350',
+          heading: 'What to put on the table',
+          headingLevel: 'h1',
+          lead: 'We have two hours in your home. Three things make a useful start.',
+          image: sampleImage('bring'),
+          controlsLabel: 'Things to bring to the first meeting',
+          notes: [
+            { x: 17, y: 56, title: 'A rough plan', description: 'Show us where you come in and the long way round to the sink. A napkin and a pencil will do.' },
+            { x: 48, y: 46, title: 'A view from each corner', description: 'Four photographs on your phone are enough. They help us remember what’s just out of sight.' },
+            { x: 81, y: 56, title: 'Something that stays', description: 'A favorite lamp gives us a place to start. We need an outlet, a table and a chair close enough to read by it.' }
+          ]
+        }, { overrides: {
+          heading: { base: { textStyle: tok('text.display') } },
+          frame: { base: { radius: '0px' } }
+        } }),
+        visitList(b),
+        visitQuestions(b)
+      ]),
+      kitPage({
+        key: 'one-room', title: 'One room', route: '/one-room/',
+        description: 'Two layouts, a model and working drawings for one room. See the three-week design process and fees at {siteName}.'
+      }, (b) => [
+        b.place('media.compare', {
+          eyebrow: 'One room · From $1,900',
+          heading: 'Six seats and a clear way through',
+          headingLevel: 'h1',
+          lead: 'We make two plans for your room. Here all it took was a quarter turn of the table.',
+          firstImage: sampleImage('table-long'),
+          firstLabel: 'Along the wall',
+          firstCaption: 'Pull out a chair and the door catches its back.',
+          secondImage: sampleImage('table-turned'),
+          secondLabel: 'Under the window',
+          secondCaption: 'Now you can get to the sink while everyone is sitting down.',
+          sliderLabel: 'Show more of the first layout',
+          startPosition: 46,
+          shape: 'landscape'
+        }, { variant: { layout: 'split', tone: 'inverse' }, overrides: {
+          heading: { base: { textStyle: tok('text.display') } },
+          frame: { base: { radius: '0px' } }
+        } }),
+        roomTimetable(b),
+        roomQuestions(b),
+        closing(b, 'Which room comes first?', 'Start with a free fifteen-minute call. We’ll talk about the room and give you a fixed fee before we start.', 'Arrange a call')
+      ]),
+      kitPage({
+        key: 'whole-house', title: 'Whole house', route: '/whole-house/',
+        description: 'Plan the rooms together with {siteName}. How we design your home, arrange the work and agree a fee.'
+      }, (b) => [
+        ...floorPlan(b),
+        b.place('content.steps-media', {
+          eyebrow: 'A walk through the house',
+          heading: 'One choice leads to another',
+          lead: 'We trace a day in the life of your home, room by room.',
+          steps: [
+            { title: 'Breakfast at the counter', image: sampleImage('kitchen'), description: 'The first person up needs a light over the counter. From the hall we check how far it shines.' },
+            { title: 'A chair in the hall', image: sampleImage('reading'), description: 'Moving the books out of the bedroom makes a quiet spot by the window. We try an armchair there, clear of the kitchen door.' },
+            { title: 'The last room to wake up', image: sampleImage('bedroom'), description: 'Hang the bedroom door the other way. Even with the door ajar, the kitchen light can’t reach the pillow.' }
+          ]
+        }, { variant: { layout: 'media-first', tone: 'muted' } }),
+        b.place('faq.list', {
+          eyebrow: 'Scope and fees',
+          heading: 'From survey to keys',
+          lead: 'Allow six to ten weeks for the design. We agree the building schedule with you and the trades once we have drawings to price.',
+          startOpen: 'first',
+          items: [
+            { question: 'How do you set the fee?', answer: 'We visit, measure and agree a list of rooms and the work each one needs. Your quote separates the design fee from the cost of running the work on site.' },
+            { question: 'What will we be able to try?', answer: 'Move walls and furniture in the card model first. Then we bring samples to try against your own things in daylight and after dark.' },
+            { question: 'Who runs the work?', answer: 'Marcus books the trades, checks progress on site and takes you through the costs each week. You approve any change in price before we go ahead.' },
+            { question: 'Can we stay in the house?', answer: 'Sometimes. We plan around the rooms you need each day and mark any dates you’ll need to be away before you commit to the work.' }
+          ]
+        }),
+        closing(b, 'Tell us where you live', 'A neighborhood, the rooms you have in mind and when you hope to move back in are enough for a first call.', 'Talk to the team')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Meet the team behind {siteName}.' }, (b) => [
         // The three of them at work, as wide as the window, under the day it was: the page opens on people, not on a room.

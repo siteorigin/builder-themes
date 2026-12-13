@@ -297,7 +297,7 @@ describe('the release record', () => {
     const offers = releaseOffers(manifest);
     const covers = releaseCovers(pictures, release, offers);
     expect(offers.siteKits.map((k) => [k.id, k.siteTypes, k.home, k.pages.map((p) => p.key)])).toEqual([
-      ['business', ['business'], 'home', ['home', 'about', 'contact']],
+      ['business', ['business'], 'home', ['home', 'first-visit', 'one-room', 'whole-house', 'about', 'contact']],
       ['studio', ['portfolio', 'business'], 'home', ['home', 'work', 'light-study', 'process', 'about', 'open-studio', 'contact']],
       ['journal', ['publication', 'personal'], 'home', ['home', 'about', 'contact']]
     ]);
@@ -315,7 +315,7 @@ describe('the release record', () => {
     // Every page of every kit on both screens, in its own style and in each of the theme's others (five for Business,
     // four for Studio and Journal, each made in one of them), in the Builder's order, each the bytes beside the release
     // that covers.json lists.
-    expect(covers).toHaveLength(2 * (3 * 6 + 7 * 5 + 3 * 5));
+    expect(covers).toHaveLength(2 * (6 * 6 + 7 * 5 + 3 * 5));
     expect(covers.slice(0, 2).map((c) => [c.kit, c.page, c.viewport, c.variation, c.file, c.width, c.height])).toEqual([
       ['business', 'home', 'desktop', undefined, 'covers/desktop.business.home.webp', 2560, 1600],
       ['business', 'home', 'phone', undefined, 'covers/phone.business.home.webp', 780, 1688]
@@ -498,7 +498,7 @@ describe('the release record', () => {
     // A kit made in one of the theme's styles is drawn in the others, never again in its own.
     expect(coversWith((c) => c, offers).filter((c) => c.kit === 'studio')).toHaveLength(2 * 7 * 5);
     const night = releaseOffers({ ...manifest, siteKits: manifest.siteKits!.map((k) => (k.id === 'business' ? { ...k, variation: 'night' } : k)) });
-    expect(coversWith((c) => c.filter((x) => !(x.kit === 'business' && x.variation === 'night')), night).filter((c) => c.kit === 'business')).toHaveLength(2 * 3 * 5);
+    expect(coversWith((c) => c.filter((x) => !(x.kit === 'business' && x.variation === 'night')), night).filter((c) => c.kit === 'business')).toHaveLength(2 * 6 * 5);
     expect(() => coversWith((c) => c, night)).toThrow('covers.json lists a cover of business/home in the style "night", which is not one of the theme\'s other style variations.');
     const covers = releaseCovers(pictures, release, offers);
     const all = { ...offers, covers };

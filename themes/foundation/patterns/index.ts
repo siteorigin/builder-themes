@@ -4,11 +4,13 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pattern } from '@catalogue/content-dsl';
+import { floorPlan } from './floor-plan';
 import { bookends, concertina, dovetail, fullStop, intercom, letterSlot, nested, sunrise } from './drawn';
 import { awning, bubble, marks, patch, ribbons, shafts, uTurn, weave } from './drawn-people';
 
 export const FOUNDATION_PATTERNS: Pattern[] = [
   // Openings.
+  pattern({ id: 'floor-plan', name: 'Floor plan', description: 'An opening beside a house drawn from above. Move the walls, turn a chair or change the color of the quilt.', category: 'hero', tags: ['interiors', 'architecture', 'services', 'plan'] }, floorPlan),
   pattern({ id: 'hero-with-logos', name: 'Hero with logos', description: 'A shopfront: a striped awning, the headline under it, and the names of people you work with.', category: 'hero', tags: ['hero', 'logos', 'opening'] }, awning),
   pattern({ id: 'hero-with-numbers', name: 'Hero with numbers', description: 'An opening over a morning sun, with what it costs set in the ground beneath it.', category: 'hero', tags: ['hero', 'stats', 'numbers'] }, sunrise),
 

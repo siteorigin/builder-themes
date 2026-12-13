@@ -255,7 +255,7 @@ describe('the Business kit', () => {
 
     const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
     expect(header.props).toMatchObject({ siteName: 'Harbor Studio', ctaLabel: 'Get in touch', ctaLink: { type: 'page', target: contact.id } });
-    expect((header.props.links as Array<{ label: string }>).map((l) => l.label)).toEqual(['Home', 'About', 'Contact']);
+    expect((header.props.links as Array<{ label: string }>).map((l) => l.label)).toEqual(['Home', 'First visit', 'One room', 'Whole house', 'About', 'Contact']);
     const footer = Object.values(s.site.shell.footer!.nodes)[0] as InstanceNode;
     expect(footer.props).toMatchObject({ tagline: 'The first thing we make you is easy to change.', copyright: '© {year} Harbor Studio. Interior design for homes and small workplaces in Millbrook.' });
   });
