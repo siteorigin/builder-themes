@@ -353,6 +353,126 @@
 			},
 			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
 			"group": "Messages"
+		},
+		"houseAnswers": {
+			"type": "enum",
+			"label": "House highlights",
+			"default": "kit",
+			"options": [
+				{
+					"value": "kit",
+					"label": "Follow kit answers"
+				},
+				{
+					"value": "order",
+					"label": "Use answer order"
+				},
+				{
+					"value": "off",
+					"label": "Skip answer illustrations"
+				}
+			],
+			"group": "Illustration",
+			"description": "Kit answers keep their illustrations when renamed or moved. To illustrate a custom list, choose “Use answer order” and arrange the first single-choice field’s answers as extension, loft, kitchen, bathroom, whole house, other.",
+			"rules": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "drawing"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"gardenAnswers": {
+			"type": "enum",
+			"label": "Garden highlights",
+			"default": "kit",
+			"options": [
+				{
+					"value": "kit",
+					"label": "Follow kit answers"
+				},
+				{
+					"value": "order",
+					"label": "Use answer order"
+				},
+				{
+					"value": "off",
+					"label": "Skip answer illustrations"
+				}
+			],
+			"group": "Illustration",
+			"description": "Kit answers keep their illustrations when renamed or moved. To illustrate a custom list, choose “Use answer order” and arrange the first single-choice field’s answers as whole garden, patio, lawn, hedge, trees, other.",
+			"rules": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "plan"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"rotaAnswers": {
+			"type": "enum",
+			"label": "Cleaning intervals",
+			"default": "kit",
+			"options": [
+				{
+					"value": "kit",
+					"label": "Follow kit answers"
+				},
+				{
+					"value": "order",
+					"label": "Use answer order"
+				},
+				{
+					"value": "off",
+					"label": "Skip answer illustrations"
+				}
+			],
+			"group": "Illustration",
+			"description": "Kit answers keep their illustrations when renamed or moved. To illustrate a custom list, choose “Use answer order” and arrange the first single-choice field’s answers as once, weekly, fortnightly, monthly, unsure.",
+			"rules": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "rota"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"dogAnswers": {
+			"type": "enum",
+			"label": "Dog sizes",
+			"default": "kit",
+			"options": [
+				{
+					"value": "kit",
+					"label": "Follow kit answers"
+				},
+				{
+					"value": "order",
+					"label": "Use answer order"
+				},
+				{
+					"value": "off",
+					"label": "Skip answer illustrations"
+				}
+			],
+			"group": "Illustration",
+			"description": "Kit answers keep their illustrations when renamed or moved. To illustrate a custom list, choose “Use answer order” and arrange the first single-choice field’s answers as small, medium, large, unsure.",
+			"rules": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "dogs"
+					},
+					"effect": "show"
+				}
+			]
 		}
 	},
 	"copyFields": [

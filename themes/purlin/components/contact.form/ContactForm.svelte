@@ -45,6 +45,10 @@
 		fallbackLink = null,
 		variant_tone = 'default',
 		variant_frame = 'open',
+		houseAnswers = 'kit',
+		gardenAnswers = 'kit',
+		rotaAnswers = 'kit',
+		dogAnswers = 'kit',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -115,7 +119,29 @@
 	const isOwn = (i) => ['tel', 'email'].includes(fields[i]?.type) || names[i] === 'name';
 	// Only a frame whose object can be sized or divided offers it for that.
 	const sized = $derived(['board', 'control', 'rota', 'dogs', 'plan'].includes(variant_frame));
-	const mainChoice = $derived((fields ?? []).findIndex((field) => field?.type === 'choice'));
+	// Kit answers carry stable IDs. Renaming, translating or moving an answer must not change which room,
+	// frequency or size it illustrates. New lists can explicitly opt into the illustrated order.
+	const ANSWERS = {
+		drawing: ['type-extension', 'type-loft', 'type-kitchen', 'type-bathroom', 'type-refurb', 'type-other'],
+		plan: ['garden-design', 'garden-patio', 'garden-lawn', 'garden-maintenance', 'garden-seasonal', 'garden-other'],
+		rota: ['clean-once', 'clean-weekly', 'clean-fortnightly', 'clean-monthly', 'clean-other'],
+		dogs: ['dog-small', 'dog-medium', 'dog-large', 'dog-unsure']
+	};
+	const guide = $derived(({ drawing: houseAnswers, plan: gardenAnswers, rota: rotaAnswers, dogs: dogAnswers })[variant_frame]);
+	const keys = $derived(ANSWERS[variant_frame] ?? []);
+	const mainChoice = $derived.by(() => {
+		if (guide === 'kit') {
+			const matched = fields?.findIndex((field) => field?.type === 'choice' && choicesOf(field).some((answer) => keys.includes(answer.id)));
+			if (matched >= 0) return matched;
+		}
+		return (fields ?? []).findIndex((field) => field?.type === 'choice');
+	});
+	const illustrations = $derived(choicesOf(fields?.[mainChoice]).map((choice, index) => {
+		const key = guide === 'order' ? keys[index] : guide === 'kit' ? choice.id : undefined;
+		return keys.includes(key) ? key : undefined;
+	}));
+	// The leader lines on the house reach the right rooms only for the complete, original arrangement.
+	const leaders = $derived(variant_frame === 'drawing' && illustrations.length === keys.length && keys.every((key, i) => illustrations[i] === key));
 	const ownFrom = $derived.by(() => {
 		let from = fields?.length ?? 0;
 		while (from > 0 && isOwn(from - 1)) from--;
@@ -496,8 +522,7 @@
 	</svg>
 {/snippet}
 
-<!-- The first single choice follows the section in this order: rear extension, loft, kitchen,
-     bathroom, whole house, then something else (leave the drawing unmarked). -->
+<!-- The highlighted room follows the answer even when the house has to sit above the choices. -->
 {#snippet drawing()}
 	<svg class="so-form__section" aria-hidden="true" viewBox="0 0 800 504" fill="none" stroke="currentColor" stroke-width="1.6">
 		<defs>
@@ -601,8 +626,7 @@
 	</svg>
 {/snippet}
 
-<!-- The plan belongs to the first single choice, in order: the whole garden, terrace and wall,
-     lawn and planting, hedge and edging, trees and compost, then unsure (line only). -->
+<!-- The selected answer picks out the relevant part of the garden. -->
 {#snippet plan()}
 	<svg class="so-form__plan" aria-hidden="true" viewBox="0 0 940 558" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
 		<defs>
@@ -818,12 +842,13 @@
 					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
-					<fieldset class={['so-form__field', 'so-form__choices', placeOf(field, i), sized && i === mainChoice && so_o?.object]} style:--so-form-count={choicesOf(field).length} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+					<fieldset class={['so-form__field', 'so-form__choices', placeOf(field, i), leaders && i === mainChoice && 'so-form__field--leaders', sized && i === mainChoice && so_o?.object]} style:--so-form-count={choicesOf(field).length} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 						{#if variant_frame === 'drawing' && i === mainChoice}{@render drawing()}{/if}
 						{#if variant_frame === 'plan' && i === mainChoice}{@render plan()}{/if}
 						{#each choicesOf(field) as choice, j (choice.key)}
-							<label class="so-form__option">
+							{@const illustration = i === mainChoice ? illustrations[j] : undefined}
+							<label class="so-form__option" data-illustration={illustration}>
 								<input
 									class="so-form__toggle"
 									type={field.type === 'choice' ? 'radio' : 'checkbox'}
@@ -839,7 +864,7 @@
 								<span class={['so-form__box', field.type === 'choice' ? 'so-form__box--radio' : 'so-form__box--check']} aria-hidden="true"></span>
 								<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
 								{#if variant_frame === 'board' && field.type === 'choice'}{@render breaker()}{/if}
-								{#if variant_frame === 'dogs' && i === mainChoice && j < 4}{@render dog(j)}{/if}
+								{#if variant_frame === 'dogs' && illustration}{@render dog(keys.indexOf(illustration))}{/if}
 							</label>
 						{/each}
 						{@render hint(field, i)}
@@ -1255,7 +1280,7 @@
 	:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__form { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-lg) var(--so-space-md); }
 	@container (min-width: 46rem) {
 		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__intro { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: var(--so-space-xl); align-items: end; }
-		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__eyebrow { grid-column: 1 / -1; }
+		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs, .so-form--frame-drawing) .so-form__eyebrow { grid-column: 1 / -1; }
 		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__heading { font-size: min(calc(1.15 * var(--so-text-display-size)), 7cqi); }
 		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__form { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 		:where(:is(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__form) > :global(*) { grid-column: 1 / -1; }
@@ -1549,8 +1574,8 @@
 	}
 
 	/*
-	 * The rota: eight weeks of a wall planner with a round sticker on each clean. The stickers belong to five choices in
-	 * this order: once, every week, every two weeks, every month, and not sure, which has none. Any other list is plain.
+	 * The rota: eight weeks of a wall planner with a round sticker on each clean. Only choices with matching intervals get dots.
+	 * A new answer is a plain row until the author deliberately opts into the illustrated order.
 	 */
 	:where(.so-form--frame-rota) .so-form__field--main { display: grid; }
 	:where(.so-form--frame-rota .so-form__field--main) > .so-form__option { --so-form-dot: var(--so-form-ink); flex-wrap: wrap; align-items: center; gap: 0 var(--so-space-xs); min-height: 3.5rem; padding: var(--so-space-xs); border-block-start: 2px solid var(--so-form-ink); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); }
@@ -1561,7 +1586,7 @@
 	:where(.so-form--frame-rota .so-form__field--main) > .so-form__option:where(:has(:checked)) { --so-form-dot: var(--so-form-ground); background: var(--so-form-ink); color: var(--so-form-ground); }
 	:where(.so-form--frame-rota .so-form__field--main) > .so-form__option:where(:has(:checked))::before { border-width: 0.45rem; }
 	:where(.so-form--frame-rota .so-form__field--main) .so-form__box { display: none; }
-	:where(.so-form--frame-rota .so-form__field--main:has(> :nth-child(5 of .so-form__option):nth-last-child(1 of .so-form__option))) .so-form__box {
+	:where(.so-form--frame-rota .so-form__field--main > .so-form__option[data-illustration]) .so-form__box {
 		--so-form-week: calc(100% / 8);
 		display: block;
 		order: 1;
@@ -1575,10 +1600,10 @@
 		box-shadow: none;
 	}
 	:where(.so-form--frame-rota .so-form__field--main) .so-form__box::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle closest-side, var(--so-form-dot) 72%, transparent 75%) 0 0 / var(--so-form-week) 100%; mask: linear-gradient(to right, currentColor var(--so-form-week), transparent 0); }
-	:where(.so-form--frame-rota .so-form__field--main > :nth-child(2 of .so-form__option)) .so-form__box::after { mask: none; }
-	:where(.so-form--frame-rota .so-form__field--main > :nth-child(3 of .so-form__option)) .so-form__box::after { mask: repeating-linear-gradient(to right, currentColor 0 var(--so-form-week), transparent 0 25%); }
-	:where(.so-form--frame-rota .so-form__field--main > :nth-child(4 of .so-form__option)) .so-form__box::after { mask: repeating-linear-gradient(to right, currentColor 0 var(--so-form-week), transparent 0 50%); }
-	:where(.so-form--frame-rota .so-form__field--main > :nth-child(5 of .so-form__option)) .so-form__box::after { content: none; }
+	:where(.so-form--frame-rota .so-form__field--main > [data-illustration='clean-weekly']) .so-form__box::after { mask: none; }
+	:where(.so-form--frame-rota .so-form__field--main > [data-illustration='clean-fortnightly']) .so-form__box::after { mask: repeating-linear-gradient(to right, currentColor 0 var(--so-form-week), transparent 0 25%); }
+	:where(.so-form--frame-rota .so-form__field--main > [data-illustration='clean-monthly']) .so-form__box::after { mask: repeating-linear-gradient(to right, currentColor 0 var(--so-form-week), transparent 0 50%); }
+	:where(.so-form--frame-rota .so-form__field--main > [data-illustration='clean-other']) .so-form__box::after { content: none; }
 	:where(.so-form--frame-rota .so-form__field--main[aria-invalid='true'] .so-form__toggle:not(:checked)) + .so-form__box { box-shadow: none; }
 	:where(.so-form--frame-rota .so-form__field--main[aria-invalid='true']) > .so-form__option { border-color: var(--so-form-error); }
 	@media (hover: hover) {
@@ -1588,7 +1613,7 @@
 		:where(.so-form--frame-rota .so-form__form) > .so-form__field--long { grid-row: auto; }
 		:where(.so-form--frame-rota .so-form__field--main) > .so-form__option { flex-wrap: nowrap; gap: var(--so-space-sm); padding: 0 var(--so-space-sm); min-height: calc(4.25rem * var(--form-object-scale) / 100); }
 		:where(.so-form--frame-rota .so-form__field--main) .so-form__option-text { flex: 0 0 min(15rem, 30cqi); }
-		:where(.so-form--frame-rota .so-form__field--main:has(> :nth-child(5 of .so-form__option):nth-last-child(1 of .so-form__option))) .so-form__box { flex: 1; height: auto; align-self: stretch; }
+		:where(.so-form--frame-rota .so-form__field--main > .so-form__option[data-illustration]) .so-form__box { flex: 1; height: auto; align-self: stretch; }
 	}
 	@media (forced-colors: active) { :where(.so-form--frame-rota .so-form__field--main) .so-form__box::after { forced-color-adjust: none; background: radial-gradient(circle closest-side, CanvasText 72%, transparent 75%) 0 0 / var(--so-form-week) 100%; } }
 
@@ -1705,11 +1730,11 @@
 	/* Change washes in the same paint as the radio, even with a site-wide transition duration. */
 	.so-form__section :where(path) { transition-property: none; }
 	.so-form__leaders, .so-form__callouts { display: none; }
-	:where(.so-form__field--main:has(.so-form__option:nth-of-type(1) :checked)) .so-form__section { --drawing-extension: var(--drawing-wash); }
-	:where(.so-form__field--main:has(.so-form__option:nth-of-type(2) :checked)) .so-form__section { --drawing-loft: var(--drawing-wash); }
-	:where(.so-form__field--main:has(.so-form__option:nth-of-type(3) :checked)) .so-form__section { --drawing-kitchen: var(--drawing-wash); }
-	:where(.so-form__field--main:has(.so-form__option:nth-of-type(4) :checked)) .so-form__section { --drawing-bath: var(--drawing-wash); }
-	:where(.so-form__field--main:has(.so-form__option:nth-of-type(5) :checked)) .so-form__section {
+	:where(.so-form__field--main:has(.so-form__option[data-illustration='type-extension'] :checked)) .so-form__section { --drawing-extension: var(--drawing-wash); }
+	:where(.so-form__field--main:has(.so-form__option[data-illustration='type-loft'] :checked)) .so-form__section { --drawing-loft: var(--drawing-wash); }
+	:where(.so-form__field--main:has(.so-form__option[data-illustration='type-kitchen'] :checked)) .so-form__section { --drawing-kitchen: var(--drawing-wash); }
+	:where(.so-form__field--main:has(.so-form__option[data-illustration='type-bathroom'] :checked)) .so-form__section { --drawing-bath: var(--drawing-wash); }
+	:where(.so-form__field--main:has(.so-form__option[data-illustration='type-refurb'] :checked)) .so-form__section {
 		--drawing-extension: var(--drawing-wash);
 		--drawing-loft: var(--drawing-wash);
 		--drawing-kitchen: var(--drawing-wash);
@@ -1742,11 +1767,11 @@
 		:where(.so-form--frame-drawing .so-form__option:hover:has(:enabled)) .so-form__option-text { text-decoration: underline; text-underline-offset: .2em; }
 	}
 	@container (max-width: 44.99rem) {
-		:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__callouts { display: inline; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) > .so-form__option:where(:nth-of-type(4)) { grid-area: 2 / 1; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) > .so-form__option:where(:nth-of-type(2)) { grid-area: 2 / 2; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) > .so-form__option:where(:nth-of-type(3)) { grid-area: 4 / 1; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) > .so-form__option:where(:nth-of-type(1)) { grid-area: 4 / 2; }
+		:where(.so-form__field--leaders) .so-form__callouts { display: inline; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) > .so-form__option:where(:nth-of-type(4)) { grid-area: 2 / 1; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) > .so-form__option:where(:nth-of-type(2)) { grid-area: 2 / 2; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) > .so-form__option:where(:nth-of-type(3)) { grid-area: 4 / 1; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) > .so-form__option:where(:nth-of-type(1)) { grid-area: 4 / 2; }
 	}
 	@container (max-width: 23.99rem) {
 		:where(.so-form--frame-drawing .so-form__field--main) .so-form__option:where(:nth-of-type(n+5)) { grid-column: 1 / -1; }
@@ -1770,29 +1795,29 @@
 		:where(.so-form--frame-drawing) .so-form__field--long { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--so-space-lg); }
 		:where(.so-form--frame-drawing .so-form__field--long) .so-form__control { grid-row: 1 / span 3; grid-column: 2; }
 		:where(.so-form--frame-drawing) .so-form__messages { display: flex; align-items: center; gap: var(--so-space-md); flex-wrap: wrap; }
-		:where(.so-form--frame-drawing) .so-form__field--main:where(:has(label:nth-of-type(6):last-of-type)) {
+		:where(.so-form--frame-drawing) .so-form__field--leaders {
 			grid-template-columns: 1fr min(1% * var(--form-drawing-share), 100% - 21rem) 1fr;
 			grid-template-rows: auto repeat(3, 1fr);
 			column-gap: 0;
 		}
-		:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__section { grid-area: 2 / 2 / 5; max-inline-size: none; }
-		:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__leaders { display: inline; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) > .so-form__label { grid-area: 1 / 1; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) > .so-form__hint { grid-area: 1 / 2 / 2 / -1; justify-self: end; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__option {
+		:where(.so-form__field--leaders) .so-form__section { grid-area: 2 / 2 / 5; max-inline-size: none; }
+		:where(.so-form__field--leaders) .so-form__leaders { display: inline; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) > .so-form__label { grid-area: 1 / 1; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) > .so-form__hint { grid-area: 1 / 2 / 2 / -1; justify-self: end; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) .so-form__option {
 			grid-column: 1;
 			align-self: center;
 			border: 0;
 		}
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__option::after {
+		:where(.so-form--frame-drawing .so-form__field--leaders) .so-form__option::after {
 			content: '';
 			flex: 1 0 var(--so-space-xs);
 			border-block-start: 1px solid currentColor;
 		}
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__option:where(:nth-of-type(1), :nth-of-type(n+5)) { grid-column: 3; flex-direction: row-reverse; text-align: end; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__option:where(:nth-of-type(2), :nth-of-type(5)) { grid-row: 2; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__option:where(:nth-of-type(1), :nth-of-type(4)) { grid-row: 3; }
-		:where(.so-form--frame-drawing .so-form__field--main:has(label:nth-of-type(6):last-of-type)) .so-form__option:where(:nth-of-type(3), :nth-of-type(6)) { grid-row: 4; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) .so-form__option:where(:nth-of-type(1), :nth-of-type(n+5)) { grid-column: 3; flex-direction: row-reverse; text-align: end; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) .so-form__option:where(:nth-of-type(2), :nth-of-type(5)) { grid-row: 2; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) .so-form__option:where(:nth-of-type(1), :nth-of-type(4)) { grid-row: 3; }
+		:where(.so-form--frame-drawing .so-form__field--leaders) .so-form__option:where(:nth-of-type(3), :nth-of-type(6)) { grid-row: 4; }
 	}
 	@container (min-width: 60rem) {
 		:where(.so-form--frame-drawing) .so-form__intro { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--so-space-lg); }
@@ -1903,7 +1928,7 @@
 	@container (max-width: 36rem) {
 		.so-form__scale :where(text) { transform-box: fill-box; transform-origin: center; scale: 1.6; }
 	}
-	:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type):has(label:first-of-type :checked)) .so-form__plan {
+	:where(.so-form__field--main:has([data-illustration='garden-design'] :checked)) .so-form__plan {
 		--lawn: color-mix(in srgb, var(--grass) 85%, var(--paper));
 		--stone: color-mix(in srgb, var(--sun) 32%, var(--paper));
 		--wall: var(--sun);
@@ -1912,18 +1937,18 @@
 		--flower: var(--sun);
 	}
 	.so-form__plan :where(*) { transition-property: none; }
-	:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type):has(label:not(:first-of-type) :checked)) .so-form__plan {
+	:where(.so-form__field--main:has([data-illustration]:not([data-illustration='garden-design']) :checked)) .so-form__plan {
 		--stripe: .025;
 		--edge: transparent;
 		--green: var(--paper);
 		--sun: var(--paper);
 		--spring: var(--paper);
 	}
-	:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type):has(label:nth-of-type(2) :checked)) .so-form__plan {
+	:where(.so-form__field--main:has([data-illustration='garden-patio'] :checked)) .so-form__plan {
 		--stone: color-mix(in srgb, var(--so-color-accent) 38%, var(--paper));
 		--wall: var(--so-color-accent);
 	}
-	:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type):has(label:nth-of-type(3) :checked)) .so-form__plan {
+	:where(.so-form__field--main:has([data-illustration='garden-lawn'] :checked)) .so-form__plan {
 		--stripe: .1;
 		--shrub: color-mix(in srgb, var(--so-color-brand) 55%, var(--paper));
 		--tuft: var(--grass);
@@ -1931,11 +1956,11 @@
 		--flower: var(--so-color-accent);
 		--lawn: color-mix(in srgb, var(--grass) 82%, var(--paper));
 	}
-	:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type):has(label:nth-of-type(4) :checked)) .so-form__plan {
+	:where(.so-form__field--main:has([data-illustration='garden-maintenance'] :checked)) .so-form__plan {
 		--hedge: color-mix(in srgb, var(--so-color-brand) 65%, var(--so-color-accent));
 		--edge: var(--so-color-brand);
 	}
-	:where(.so-form__field--main:has(label:nth-of-type(6):last-of-type):has(label:nth-of-type(5) :checked)) .so-form__plan {
+	:where(.so-form__field--main:has([data-illustration='garden-seasonal'] :checked)) .so-form__plan {
 		--canopy: color-mix(in srgb, var(--so-color-accent) 55%, var(--grass));
 		--autumn: var(--so-color-accent);
 		--compost: color-mix(in srgb, var(--so-color-accent) 60%, var(--paper));

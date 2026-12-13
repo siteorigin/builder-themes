@@ -499,7 +499,12 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
                   name: 'size',
                   type: 'choice',
                   required: true,
-                  options: choices('Small, up to about 10 kg', 'Medium, about 10 to 25 kg', 'Large, over about 25 kg', 'Not sure'),
+                  options: [
+                    { id: 'dog-small', label: 'Small, up to about 10 kg', value: 'Small, up to about 10 kg' },
+                    { id: 'dog-medium', label: 'Medium, about 10 to 25 kg', value: 'Medium, about 10 to 25 kg' },
+                    { id: 'dog-large', label: 'Large, over about 25 kg', value: 'Large, over about 25 kg' },
+                    { id: 'dog-unsure', label: 'Not sure', value: 'Not sure' }
+                  ],
                   hint: 'A guess is fine. Questions marked * need an answer.'
                 },
                 {

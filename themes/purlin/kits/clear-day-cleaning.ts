@@ -258,7 +258,16 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           object: { frame: 'rota' },
           form: {
             fields: [
-              { label: 'How often?', name: 'frequency', type: 'choice', required: true, hint: 'Each dot is a clean, over eight weeks. Questions marked * need an answer.', options: choices(['One-off', 'Every week', 'Every two weeks', 'Every month', 'Not sure yet']) },
+              {
+                label: 'How often?', name: 'frequency', type: 'choice', required: true, hint: 'Each dot is a clean, over eight weeks. Questions marked * need an answer.',
+                options: [
+                  { id: 'clean-once', label: 'One-off', value: 'One-off' },
+                  { id: 'clean-weekly', label: 'Every week', value: 'Every week' },
+                  { id: 'clean-fortnightly', label: 'Every two weeks', value: 'Every two weeks' },
+                  { id: 'clean-monthly', label: 'Every month', value: 'Every month' },
+                  { id: 'clean-other', label: 'Not sure yet', value: 'Not sure yet' }
+                ]
+              },
               { label: 'Property type', name: 'property_type', type: 'select', required: true, placeholder: 'Choose one', options: choices(['House', 'Flat or apartment', 'Office', 'Shop or studio']) },
               { label: 'Approximate size', name: 'size', type: 'text', required: false, placeholder: '', hint: 'Bedrooms, rooms or floor area' },
               { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices([...AREAS, 'Somewhere else']), hint: 'Somewhere else? Name the town in your notes.' },

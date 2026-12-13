@@ -242,7 +242,17 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           object: { frame: 'plan', tone: 'default' },
           form: {
             fields: [
-              { label: 'What does the garden need?', name: 'service', type: 'choice', required: true, hint: 'Choose one. Questions marked * need an answer.', options: choices(['Garden design', 'Patio, wall or paving', 'Lawn and planting', 'Regular maintenance', 'Seasonal clear-up', 'Not sure yet']) },
+              {
+                label: 'What does the garden need?', name: 'service', type: 'choice', required: true, hint: 'Choose one. Questions marked * need an answer.',
+                options: [
+                  { id: 'garden-design', label: 'Garden design', value: 'Garden design' },
+                  { id: 'garden-patio', label: 'Patio, wall or paving', value: 'Patio, wall or paving' },
+                  { id: 'garden-lawn', label: 'Lawn and planting', value: 'Lawn and planting' },
+                  { id: 'garden-maintenance', label: 'Regular maintenance', value: 'Regular maintenance' },
+                  { id: 'garden-seasonal', label: 'Seasonal clear-up', value: 'Seasonal clear-up' },
+                  { id: 'garden-other', label: 'Not sure yet', value: 'Not sure yet' }
+                ]
+              },
               { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices([...AREAS, 'Somewhere else']), hint: 'Somewhere else? Name the town in your notes.' },
               { label: 'Approximate size of the garden', name: 'site_size', type: 'text', required: false, placeholder: '', hint: 'If you know it' },
               { label: 'What would you like done?', name: 'message', type: 'textarea', required: true, placeholder: '' },

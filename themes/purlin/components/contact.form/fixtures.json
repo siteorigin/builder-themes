@@ -1080,32 +1080,32 @@
 					"hint": "Choose one. Questions marked * need an answer.",
 					"options": [
 						{
-							"id": "choice-1",
+							"id": "garden-design",
 							"label": "Garden design",
 							"value": "Garden design"
 						},
 						{
-							"id": "choice-2",
+							"id": "garden-patio",
 							"label": "Patio, wall or paving",
 							"value": "Patio, wall or paving"
 						},
 						{
-							"id": "choice-3",
+							"id": "garden-lawn",
 							"label": "Lawn and planting",
 							"value": "Lawn and planting"
 						},
 						{
-							"id": "choice-4",
+							"id": "garden-maintenance",
 							"label": "Regular maintenance",
 							"value": "Regular maintenance"
 						},
 						{
-							"id": "choice-5",
+							"id": "garden-seasonal",
 							"label": "Seasonal clear-up",
 							"value": "Seasonal clear-up"
 						},
 						{
-							"id": "choice-6",
+							"id": "garden-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -1630,27 +1630,27 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "clean-once",
 							"label": "One-off",
 							"value": "One-off"
 						},
 						{
-							"id": "o1",
+							"id": "clean-weekly",
 							"label": "Every week",
 							"value": "Every week"
 						},
 						{
-							"id": "o2",
+							"id": "clean-fortnightly",
 							"label": "Every two weeks",
 							"value": "Every two weeks"
 						},
 						{
-							"id": "o3",
+							"id": "clean-monthly",
 							"label": "Every month",
 							"value": "Every month"
 						},
 						{
-							"id": "o4",
+							"id": "clean-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -1830,27 +1830,27 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "clean-once",
 							"label": "One-off",
 							"value": "One-off"
 						},
 						{
-							"id": "o1",
+							"id": "clean-weekly",
 							"label": "Every week",
 							"value": "Every week"
 						},
 						{
-							"id": "o2",
+							"id": "clean-fortnightly",
 							"label": "Every two weeks",
 							"value": "Every two weeks"
 						},
 						{
-							"id": "o3",
+							"id": "clean-monthly",
 							"label": "Every month",
 							"value": "Every month"
 						},
 						{
-							"id": "o4",
+							"id": "clean-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -1942,27 +1942,27 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "clean-once",
 							"label": "One-off",
 							"value": "One-off"
 						},
 						{
-							"id": "o1",
+							"id": "clean-weekly",
 							"label": "Every week",
 							"value": "Every week"
 						},
 						{
-							"id": "o2",
+							"id": "clean-fortnightly",
 							"label": "Every two weeks",
 							"value": "Every two weeks"
 						},
 						{
-							"id": "o3",
+							"id": "clean-monthly",
 							"label": "Every month",
 							"value": "Every month"
 						},
 						{
-							"id": "o4",
+							"id": "clean-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -2054,22 +2054,22 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "dog-small",
 							"label": "Small, up to about 10 kg",
 							"value": "Small, up to about 10 kg"
 						},
 						{
-							"id": "o1",
+							"id": "dog-medium",
 							"label": "Medium, about 10 to 25 kg",
 							"value": "Medium, about 10 to 25 kg"
 						},
 						{
-							"id": "o2",
+							"id": "dog-large",
 							"label": "Large, over about 25 kg",
 							"value": "Large, over about 25 kg"
 						},
 						{
-							"id": "o3",
+							"id": "dog-unsure",
 							"label": "Not sure",
 							"value": "Not sure"
 						}
@@ -2154,22 +2154,22 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "dog-small",
 							"label": "Small, up to about 10 kg",
 							"value": "Small, up to about 10 kg"
 						},
 						{
-							"id": "o1",
+							"id": "dog-medium",
 							"label": "Medium, about 10 to 25 kg",
 							"value": "Medium, about 10 to 25 kg"
 						},
 						{
-							"id": "o2",
+							"id": "dog-large",
 							"label": "Large, over about 25 kg",
 							"value": "Large, over about 25 kg"
 						},
 						{
-							"id": "o3",
+							"id": "dog-unsure",
 							"label": "Not sure",
 							"value": "Not sure"
 						},
@@ -2264,22 +2264,22 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "dog-small",
 							"label": "Small, up to about 10 kg",
 							"value": "Small, up to about 10 kg"
 						},
 						{
-							"id": "o1",
+							"id": "dog-medium",
 							"label": "Medium, about 10 to 25 kg",
 							"value": "Medium, about 10 to 25 kg"
 						},
 						{
-							"id": "o2",
+							"id": "dog-large",
 							"label": "Large, over about 25 kg",
 							"value": "Large, over about 25 kg"
 						},
 						{
-							"id": "o3",
+							"id": "dog-unsure",
 							"label": "Not sure",
 							"value": "Not sure"
 						}
@@ -2371,22 +2371,22 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "dog-small",
 							"label": "Small, up to about 10 kg",
 							"value": "Small, up to about 10 kg"
 						},
 						{
-							"id": "o1",
+							"id": "dog-medium",
 							"label": "Medium, about 10 to 25 kg",
 							"value": "Medium, about 10 to 25 kg"
 						},
 						{
-							"id": "o2",
+							"id": "dog-large",
 							"label": "Large, over about 25 kg",
 							"value": "Large, over about 25 kg"
 						},
 						{
-							"id": "o3",
+							"id": "dog-unsure",
 							"label": "Not sure",
 							"value": "Not sure"
 						}
@@ -2479,32 +2479,32 @@
 					"hint": "Choose one. Questions marked * need an answer.",
 					"options": [
 						{
-							"id": "choice-1",
+							"id": "garden-design",
 							"label": "Garden design",
 							"value": "Garden design"
 						},
 						{
-							"id": "choice-2",
+							"id": "garden-patio",
 							"label": "Patio, retaining wall or replacement paving",
 							"value": "Patio, wall or paving"
 						},
 						{
-							"id": "choice-3",
+							"id": "garden-lawn",
 							"label": "Lawn and planting",
 							"value": "Lawn and planting"
 						},
 						{
-							"id": "choice-4",
+							"id": "garden-maintenance",
 							"label": "Regular maintenance",
 							"value": "Regular maintenance"
 						},
 						{
-							"id": "choice-5",
+							"id": "garden-seasonal",
 							"label": "Seasonal clear-up",
 							"value": "Seasonal clear-up"
 						},
 						{
-							"id": "choice-6",
+							"id": "garden-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -2566,32 +2566,32 @@
 					"hint": "Choose one. Questions marked * need an answer.",
 					"options": [
 						{
-							"id": "choice-1",
+							"id": "garden-design",
 							"label": "Garden design",
 							"value": "Garden design"
 						},
 						{
-							"id": "choice-2",
+							"id": "garden-patio",
 							"label": "Patio, retaining wall or replacement paving",
 							"value": "Patio, wall or paving"
 						},
 						{
-							"id": "choice-3",
+							"id": "garden-lawn",
 							"label": "Lawn and planting",
 							"value": "Lawn and planting"
 						},
 						{
-							"id": "choice-4",
+							"id": "garden-maintenance",
 							"label": "Regular maintenance",
 							"value": "Regular maintenance"
 						},
 						{
-							"id": "choice-5",
+							"id": "garden-seasonal",
 							"label": "Seasonal clear-up",
 							"value": "Seasonal clear-up"
 						},
 						{
-							"id": "choice-6",
+							"id": "garden-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -2632,6 +2632,408 @@
 					"var:planShare": 9
 				}
 			}
+		}
+	},
+	"drawing-reordered": {
+		"description": "Moved the first answer to the end and the third to the start. Each answer keeps its illustration.",
+		"props": {
+			"fields": [
+				{
+					"id": "project",
+					"label": "Project type",
+					"name": "project-type",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "type-kitchen",
+							"label": "Kitchen renovation",
+							"value": "kitchen"
+						},
+						{
+							"id": "type-loft",
+							"label": "Loft conversion",
+							"value": "loft"
+						},
+						{
+							"id": "type-bathroom",
+							"label": "Bathroom renovation",
+							"value": "bathroom"
+						},
+						{
+							"id": "type-refurb",
+							"label": "General refurbishment",
+							"value": "refurbishment"
+						},
+						{
+							"id": "type-other",
+							"label": "Something else",
+							"value": "other"
+						},
+						{
+							"id": "type-extension",
+							"label": "House extension",
+							"value": "extension"
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Choose one",
+			"lead": ""
+		},
+		"variants": {
+			"frame": "drawing",
+			"tone": "muted"
+		}
+	},
+	"plan-reordered": {
+		"description": "Moved the first answer to the end and the third to the start. Each answer keeps its illustration.",
+		"props": {
+			"fields": [
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "garden-lawn",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "garden-patio",
+							"label": "Patio, wall or paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "garden-maintenance",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "garden-seasonal",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "garden-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						},
+						{
+							"id": "garden-design",
+							"label": "Garden design",
+							"value": "Garden design"
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Choose one",
+			"lead": ""
+		},
+		"variants": {
+			"frame": "plan"
+		}
+	},
+	"rota-reordered": {
+		"description": "Moved the first answer to the end and the third to the start. Each answer keeps its illustration.",
+		"props": {
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How often?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "clean-fortnightly",
+							"label": "Every two weeks",
+							"value": "Every two weeks"
+						},
+						{
+							"id": "clean-weekly",
+							"label": "Every week",
+							"value": "Every week"
+						},
+						{
+							"id": "clean-monthly",
+							"label": "Every month",
+							"value": "Every month"
+						},
+						{
+							"id": "clean-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						},
+						{
+							"id": "clean-once",
+							"label": "One-off",
+							"value": "One-off"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				}
+			],
+			"endpoint": "https://forms.example.com/send",
+			"heading": "Choose one",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "rota"
+		}
+	},
+	"dogs-reordered": {
+		"description": "Moved the first answer to the end and the third to the start. Each answer keeps its illustration.",
+		"props": {
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How big is your dog?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "dog-large",
+							"label": "Large, over about 25 kg",
+							"value": "Large, over about 25 kg"
+						},
+						{
+							"id": "dog-medium",
+							"label": "Medium, about 10 to 25 kg",
+							"value": "Medium, about 10 to 25 kg"
+						},
+						{
+							"id": "dog-unsure",
+							"label": "Not sure",
+							"value": "Not sure"
+						},
+						{
+							"id": "dog-small",
+							"label": "Small, up to about 10 kg",
+							"value": "Small, up to about 10 kg"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				}
+			],
+			"endpoint": "https://forms.example.com/send",
+			"heading": "Choose one",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "dogs"
+		}
+	},
+	"custom-house": {
+		"props": {
+			"houseAnswers": "order",
+			"fields": [
+				{
+					"id": "field1",
+					"type": "choice",
+					"label": "Which room?",
+					"name": "work",
+					"required": true,
+					"options": [
+						{
+							"id": "a0",
+							"label": "Rear addition",
+							"value": "Rear addition"
+						},
+						{
+							"id": "a1",
+							"label": "Roof space",
+							"value": "Roof space"
+						},
+						{
+							"id": "a2",
+							"label": "Kitchen",
+							"value": "Kitchen"
+						},
+						{
+							"id": "a3",
+							"label": "Bathroom",
+							"value": "Bathroom"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "drawing",
+			"tone": "muted"
+		}
+	},
+	"custom-garden": {
+		"props": {
+			"gardenAnswers": "order",
+			"fields": [
+				{
+					"id": "field1",
+					"type": "choice",
+					"label": "Job type",
+					"name": "work",
+					"required": true,
+					"options": [
+						{
+							"id": "a0",
+							"label": "Design",
+							"value": "Design"
+						},
+						{
+							"id": "a1",
+							"label": "Paving",
+							"value": "Paving"
+						},
+						{
+							"id": "a2",
+							"label": "Planting",
+							"value": "Planting"
+						},
+						{
+							"id": "a3",
+							"label": "Hedges",
+							"value": "Hedges"
+						},
+						{
+							"id": "a4",
+							"label": "Trees",
+							"value": "Trees"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "plan",
+			"tone": "brand"
+		}
+	},
+	"dogs-plain": {
+		"props": {
+			"dogAnswers": "off",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How big is your dog?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "dog-small",
+							"label": "Small, up to about 10 kg",
+							"value": "Small, up to about 10 kg"
+						},
+						{
+							"id": "dog-medium",
+							"label": "Medium, about 10 to 25 kg",
+							"value": "Medium, about 10 to 25 kg"
+						},
+						{
+							"id": "dog-large",
+							"label": "Large, over about 25 kg",
+							"value": "Large, over about 25 kg"
+						},
+						{
+							"id": "dog-unsure",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				}
+			]
+		},
+		"variants": {
+			"frame": "dogs",
+			"tone": "muted"
+		}
+	},
+	"custom-size": {
+		"props": {
+			"dogAnswers": "order",
+			"fields": [
+				{
+					"id": "field1",
+					"type": "choice",
+					"name": "size",
+					"label": "Choose a size",
+					"options": [
+						{
+							"id": "a0",
+							"label": "Under 8 kg",
+							"value": "Under 8 kg"
+						},
+						{
+							"id": "a1",
+							"label": "8–20 kg",
+							"value": "8–20 kg"
+						},
+						{
+							"id": "a2",
+							"label": "Over 20 kg",
+							"value": "Over 20 kg"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "dogs",
+			"tone": "inverse"
+		}
+	},
+	"custom-rota": {
+		"props": {
+			"rotaAnswers": "order",
+			"fields": [
+				{
+					"id": "field1",
+					"type": "choice",
+					"name": "frequency",
+					"label": "Visits",
+					"options": [
+						{
+							"id": "a0",
+							"label": "Once",
+							"value": "Once"
+						},
+						{
+							"id": "a1",
+							"label": "Weekly",
+							"value": "Weekly"
+						},
+						{
+							"id": "a2",
+							"label": "Fortnightly",
+							"value": "Fortnightly"
+						},
+						{
+							"id": "a3",
+							"label": "Monthly",
+							"value": "Monthly"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "rota",
+			"tone": "default"
 		}
 	}
 }
