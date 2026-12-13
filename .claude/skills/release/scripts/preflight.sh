@@ -69,7 +69,8 @@ active=$(gh run list -R "$repo" --workflow sopack.yml --event workflow_dispatch 
 
 # The live catalogue. Its signed file holds the index as base64 canonical JSON in `payload` (the Builder's
 # SignedCatalogueIndex). A version it already lists is published once: a release of it now must come out as the same
-# manifest digest, which verify.mjs checks after the build against .tmp/release/catalogue-digests.json.
+# manifest digest, which the run's verify job checks after signing; verified.mjs then holds the catalogue the run was
+# planned on to .tmp/release/catalogue-digests.json.
 printf '{}\n' >"$out/catalogue-digests.json"
 base=$(gh variable get CATALOGUE_BASE_URL --env theme-release 2>/dev/null) || base=""
 if [ -z "$base" ]; then
