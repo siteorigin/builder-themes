@@ -737,5 +737,12 @@
 				}
 			]
 		}
+	},
+	"manual-empty": {
+		"props": {
+			"source": "manual",
+			"products": [],
+			"emptyMessage": "There are no featured products this week."
+		}
 	}
 }

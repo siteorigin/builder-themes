@@ -2181,5 +2181,164 @@
 				}
 			}
 		}
+	},
+	"all-contacts": {
+		"props": {
+			"heading": "Contact the right team",
+			"lead": "Write directly to a team or leave a message here.",
+			"contacts": [
+				{
+					"id": "c1",
+					"label": "Support",
+					"value": "support@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "support@taskline.example"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Training",
+					"value": "training@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "training@taskline.example"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Renewals",
+					"value": "renewals@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "renewals@taskline.example"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Accounts",
+					"value": "accounts@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "accounts@taskline.example"
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Release notes",
+					"value": "release-notes@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "release-notes@taskline.example"
+					}
+				},
+				{
+					"id": "c6",
+					"label": "General enquiries",
+					"value": "general-enquiries@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "general-enquiries@taskline.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "handover",
+			"tone": "inverse"
+		}
+	},
+	"empty-lists": {
+		"props": {
+			"contacts": [],
+			"fields": []
+		},
+		"variants": {
+			"layout": "handover",
+			"tone": "stage"
+		}
+	},
+	"instead-only": {
+		"props": {
+			"heading": "Write to the team",
+			"fields": [],
+			"lead": "",
+			"insteadLabel": "hello@taskline.example",
+			"insteadLink": {
+				"type": "email",
+				"target": "hello@taskline.example"
+			}
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "handover"
+		}
+	},
+	"addresses-only": {
+		"props": {
+			"heading": "Write directly to a team",
+			"lead": "",
+			"fields": [],
+			"contacts": [
+				{
+					"id": "c1",
+					"label": "Support",
+					"value": "support@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "support@taskline.example"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Training",
+					"value": "training@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "training@taskline.example"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Renewals",
+					"value": "renewals@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "renewals@taskline.example"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Accounts",
+					"value": "accounts@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "accounts@taskline.example"
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Release notes",
+					"value": "release-notes@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "release-notes@taskline.example"
+					}
+				},
+				{
+					"id": "c6",
+					"label": "General enquiries",
+					"value": "general-enquiries@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "general-enquiries@taskline.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "split"
+		}
 	}
 }

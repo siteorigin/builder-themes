@@ -98,7 +98,7 @@
 	const leadAsReply = $derived(handover && has(lead) && !has(replyText) && !hasContacts);
 	const hasReply = $derived(handover && (leadAsReply || has(replyText) || hasContacts));
 	const introLead = $derived(has(lead) && !leadAsReply);
-	const hasIntro = $derived(has(eyebrow) || has(heading) || introLead || (!handover && hasContacts));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || introLead || (!handover && hasContacts) || (!showForm && has(insteadLabel)));
 	// What the form says of its own progress, in the language of the page.
 	const text = visitorText();
 
@@ -608,8 +608,15 @@
 	</div>
 {/snippet}
 
-{#if hasIntro || showForm}
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${showForm ? variant_layout : 'default'}`, paired.size && 'so-form--paired', fullButton && 'so-form--full', ((variant_layout === 'split' && hasIntro) || hasReply) && 'so-form--ends-on-stage', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#snippet alternateAddress()}
+	<p class="so-form__instead">
+		{#if has(insteadText)}<span data-so-text={so_text?.('insteadText')}>{insteadText}</span>{/if}
+		<SoLink link={instead.link} appearance={has(instead.link) ? 'link' : 'plain'} dir="auto" class="so-form__instead-link">{instead.label}</SoLink>
+	</p>
+{/snippet}
+
+{#if showForm || hasContacts || has(insteadLabel)}
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${showForm ? variant_layout : 'default'}`, paired.size && 'so-form--paired', fullButton && 'so-form--full', ((showForm && variant_layout === 'split' && hasIntro) || hasReply) && 'so-form--ends-on-stage', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', !hasIntro && 'so-form__inner--bare', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['so-form__intro', hasReply && has(heading) && introLead && 'so-form__intro--paired', so_o?.intro]}>
@@ -636,6 +643,9 @@
 							{/if}
 						{/each}
 					</ul>
+				{/if}
+				{#if !showForm && has(insteadLabel) && insteadLabel !== first?.value}
+					{@render alternateAddress()}
 				{/if}
 			</div>
 		{/if}
@@ -695,7 +705,7 @@
 				<div class={['so-form__messages', !ready && 'so-form__messages--setup']}>
 					<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
 					{#if !connected && has(instead.label) && (!handover || has(insteadLabel))}
-						<p class="so-form__instead"><span data-so-text={so_text?.('insteadText')}>{insteadText}</span> <SoLink link={instead.link} appearance={has(instead.link) ? 'link' : 'plain'} dir="auto" class="so-form__instead-link">{instead.label}</SoLink></p>
+						{@render alternateAddress()}
 					{/if}
 					<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{has(errorMessage) ? errorMessage : text().formFailed}{/if}</p>
 				</div>

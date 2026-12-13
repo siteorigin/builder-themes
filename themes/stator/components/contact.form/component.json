@@ -110,14 +110,14 @@
 		},
 		"insteadLabel": {
 			"type": "string",
-			"label": "Address shown then",
+			"label": "Alternative address",
 			"default": "",
 			"group": "Sending",
-			"description": "Leave empty to use the first available address in the contact list."
+			"description": "Shown while the form is disconnected or has no questions. Leave empty to use the first contact address."
 		},
 		"insteadLink": {
 			"type": "link",
-			"label": "Link for that address",
+			"label": "Alternative address link",
 			"default": {
 				"type": "none",
 				"target": ""

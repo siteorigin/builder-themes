@@ -846,5 +846,10 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"empty-fields": {
+		"props": {
+			"fields": []
+		}
 	}
 }

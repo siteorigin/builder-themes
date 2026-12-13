@@ -33,7 +33,8 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "",
-			"lead": ""
+			"lead": "",
+			"suggestions": []
 		}
 	},
 	"muted": {
