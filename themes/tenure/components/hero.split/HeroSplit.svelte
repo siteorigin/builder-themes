@@ -1018,6 +1018,15 @@
 		--hero-mark: var(--so-color-accent);
 		padding-block: var(--so-space-lg);
 	}
+	/* What the firm does, in the heading's own face and large enough to read beside it, however small the page is shown. */
+	.hero__eyebrow:where(.hero--stance-laid .hero__statement .hero__eyebrow) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 0.58);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1.1;
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: none;
+	}
 	.hero__heading:where(.hero--stance-laid .hero__statement .hero__heading) {
 		max-width: none;
 		color: inherit;
@@ -1136,6 +1145,16 @@
 	@media (min-width: 1024px) {
 		.hero__heading:where(.hero--stance-laid .hero__statement .hero__heading) {
 			font-size: calc(var(--so-text-display-size) * 1.64);
+		}
+		/* With a line over the heading, its first line sits nearer the top, and the routes stay on the first screen. */
+		:where(.hero--stance-laid) .hero__statement:where(:has(> .hero__eyebrow)) {
+			padding-block-start: var(--so-space-sm);
+		}
+		.hero__heading:where(.hero--stance-laid .hero__eyebrow + .hero__heading) {
+			margin-block-start: var(--so-space-2xs);
+		}
+		.hero__figure:where(.hero--stance-laid:has(.hero__statement > .hero__eyebrow) .hero__figure) {
+			max-height: calc(100svh - 27.5rem);
 		}
 		:where(.hero--stance-laid .hero__route) :global(.hero__route-link) {
 			font-size: var(--so-text-h2-size);

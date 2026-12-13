@@ -168,7 +168,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: wills, lasting powers of attorney, trusts and estate administration, with the fee agreed first.' }, (b) => {
         const hero = b.place('hero.split', {
-          eyebrow: '',
+          eyebrow: 'Wills, trusts and estates',
           heading: 'The violin goes to\u00a0Ruth.',
           lead: '',
           image: sampleImage('violin-for-ruth'),

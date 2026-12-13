@@ -3,7 +3,8 @@
 	 * Every job in a piece of work, in the order it happens, as one solid block each. The visitor's stand on the line
 	 * in the light colour and the firm's drop below it in the bright one, so how little is asked of the visitor is seen
 	 * before a word is read. Each block also says whose it is, for anyone who cannot tell the colours apart or hears the
-	 * list read out. On phones the row turns on its side: the visitor's blocks at the start edge, the firm's at the end.
+	 * list read out. On phones the row turns on its side: the visitor's blocks at the start edge, the firm's at the end,
+	 * and the action comes before it, so somebody who needs to call never scrolls past the whole list first.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -233,6 +234,19 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		text-wrap: pretty;
+	}
+	@media (max-width: 767.98px) {
+		/* The words that introduce the list and the action stand over it; the note stays under it. */
+		.jobs__foot {
+			display: contents;
+		}
+		.jobs__row {
+			order: 1;
+			margin-block-start: var(--so-space-xs);
+		}
+		.jobs__note {
+			order: 2;
+		}
 	}
 	@media (max-width: 559.98px) {
 		:where(.jobs__foot) :global(.jobs__action) {
