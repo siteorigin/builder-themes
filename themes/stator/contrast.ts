@@ -12,7 +12,8 @@ import type { ContrastPair } from '@shared/contrast';
  * edges of the fields to put right, are drawn in Errors on the three light grounds and in Errors on dark sections
  * in dark ones; an edge needs 3:1, as a focus outline does.
  */
-/** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
+/** The two tints behind callouts (components/block.callout). */
+const calloutDark = { mix: ['color.on-inverse', 7, 'color.inverse'] as [string, number, string] };
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 
 const grounds: Array<[token: string, label: string]> = [
@@ -65,6 +66,8 @@ export const STATOR_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'stage-button', use: 'Button text on the product stage', fg: 'color.on-stage-action', bg: 'color.stage-action', state: 'rest', group: 'stage-button', varyingGround: true },
   { id: 'stage-button-hover', use: 'Button text on the product stage on hover', fg: 'color.on-stage-action', bg: { mix: ['color.stage-action', 88, 'color.stage'] }, state: 'hover', group: 'stage-button', fixable: false, varyingGround: true },
   { id: 'dark-wait', use: 'Pending states in dark sections', fg: 'color.wait-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-wait', fixable: false },
+  { id: 'callout-dark-text', use: 'Text in dark callouts', fg: 'color.on-inverse', bg: calloutDark, state: 'rest', group: 'dark-text', fixable: false },
+  { id: 'callout-dark-accent', use: 'Icons and eyebrows in dark callouts', fg: 'color.accent', bg: calloutDark, state: 'rest', group: 'dark-accent', fixable: false },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
