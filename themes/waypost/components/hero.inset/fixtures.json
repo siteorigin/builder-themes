@@ -403,7 +403,8 @@
 				"type": "url",
 				"target": "https://example.com/rooms"
 			}
-		}
+		},
+		"lang": "ar"
 	},
 	"on-muted": {
 		"props": {

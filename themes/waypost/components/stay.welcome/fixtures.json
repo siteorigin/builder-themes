@@ -682,7 +682,8 @@
 				"type": "url",
 				"target": "https://example.com/enquire"
 			}
-		}
+		},
+		"lang": "ar"
 	},
 	"custom-colours": {
 		"props": {

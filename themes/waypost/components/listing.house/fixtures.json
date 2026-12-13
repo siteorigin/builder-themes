@@ -1093,7 +1093,8 @@
 		"props": {
 			"status": "متاح",
 			"statusKind": "open"
-		}
+		},
+		"lang": "ar"
 	},
 	"availability-pending": {
 		"props": {

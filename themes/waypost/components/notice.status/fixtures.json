@@ -293,7 +293,8 @@
 		},
 		"variants": {
 			"emphasis": "decision"
-		}
+		},
+		"lang": "ar"
 	},
 	"availability-pending": {
 		"props": {

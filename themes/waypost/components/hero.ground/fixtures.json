@@ -212,7 +212,8 @@
 				"assetId": "@media:sr-chalk",
 				"alt": "A floor plan chalked on paving"
 			}
-		}
+		},
+		"lang": "ar"
 	},
 	"whole-plan": {
 		"props": {

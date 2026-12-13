@@ -1244,7 +1244,8 @@
 		"props": {
 			"status": "متاح",
 			"statusKind": "open"
-		}
+		},
+		"lang": "ar"
 	},
 	"availability-pending": {
 		"props": {
@@ -2531,7 +2532,8 @@
 		},
 		"variants": {
 			"tone": "inverse"
-		}
+		},
+		"lang": "ar"
 	},
 	"all-plans": {
 		"props": {

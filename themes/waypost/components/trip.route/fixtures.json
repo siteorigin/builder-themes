@@ -2564,7 +2564,8 @@
 		"props": {
 			"status": "متاح",
 			"statusKind": "open"
-		}
+		},
+		"lang": "ar"
 	},
 	"availability-pending": {
 		"props": {
@@ -4166,7 +4167,8 @@
 		},
 		"variants": {
 			"tone": "inverse"
-		}
+		},
+		"lang": "ar"
 	},
 	"short-fields": {
 		"props": {
@@ -4255,7 +4257,8 @@
 					"text": "نلتقي عند الطريق إلى المنارة."
 				}
 			]
-		}
+		},
+		"lang": "ar"
 	},
 	"long-course": {
 		"props": {

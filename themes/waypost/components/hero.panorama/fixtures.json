@@ -2728,7 +2728,8 @@
 				}
 			],
 			"clearMap": true
-		}
+		},
+		"lang": "ar"
 	},
 	"unlinked": {
 		"props": {

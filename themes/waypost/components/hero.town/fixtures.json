@@ -1362,7 +1362,8 @@
 					"away": false
 				}
 			]
-		}
+		},
+		"lang": "ar"
 	},
 	"empty": {
 		"props": {

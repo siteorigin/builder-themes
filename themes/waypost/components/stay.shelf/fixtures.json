@@ -285,6 +285,7 @@
 				"type": "url",
 				"target": "https://example.com/packing"
 			}
-		}
+		},
+		"lang": "ar"
 	}
 }
