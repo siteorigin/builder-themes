@@ -359,7 +359,7 @@
 		object-fit: contain;
 		object-position: left center;
 	}
-	:where(.footer__mark) :global(.footer__logo:dir(rtl)) {
+	:where(.footer__mark:dir(rtl)) :global(.footer__logo) {
 		object-position: right center;
 	}
 	.footer__mark:where(.footer--layout-signoff *) {
