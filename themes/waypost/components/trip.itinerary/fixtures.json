@@ -63,6 +63,13 @@
 		},
 		"variants": {
 			"layout": "compact"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:timeWidth": 4.5
+				}
+			}
 		}
 	},
 	"day-by-day": {
@@ -593,6 +600,13 @@
 		"variants": {
 			"tone": "muted",
 			"layout": "compact"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:timeWidth": 4.5
+				}
+			}
 		}
 	},
 	"empty": {
@@ -723,6 +737,13 @@
 		},
 		"variants": {
 			"layout": "compact"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:timeWidth": 4.5
+				}
+			}
 		}
 	},
 	"no-heading": {
@@ -827,6 +848,510 @@
 					"paddingBlock": "28px"
 				}
 			}
+		}
+	},
+	"photos": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Three days on the coast path",
+			"lead": "Luggage moves between guesthouses, so you carry only a day pack.",
+			"items": [
+				{
+					"time": "Day 1",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch",
+					"image": {
+						"assetId": "@media:ot-hero",
+						"alt": "Two walkers on the path above the cliffs"
+					},
+					"caption": "The path high above the water",
+					"linkLabel": "Directions to the harbour",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting-point"
+					}
+				},
+				{
+					"time": "Day 2",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 3",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Distances are approximate and the route may change with the weather.",
+			"customLine": true,
+			"lineColour": {
+				"token": "color.brand"
+			}
+		}
+	},
+	"long-range": {
+		"props": {
+			"items": [
+				{
+					"time": "09:30–11:40",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch",
+					"image": {
+						"assetId": "@media:ot-hero",
+						"alt": "Two walkers on the path above the cliffs"
+					},
+					"caption": "The path high above the water",
+					"linkLabel": "Directions to the harbour",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting-point"
+					}
+				},
+				{
+					"time": "12:30",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "14:10–15:15",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			],
+			"stickyIntro": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-clocks": {
+		"props": {
+			"items": [
+				{
+					"time": "",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"untimed": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Three days on the coast path",
+			"lead": "Luggage moves between guesthouses, so you carry only a day pack.",
+			"items": [
+				{
+					"time": "Day 1",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch",
+					"image": {
+						"assetId": "@media:ot-hero",
+						"alt": "Two walkers on the path above the cliffs"
+					},
+					"caption": "The path high above the water",
+					"linkLabel": "Directions to the harbour",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting-point"
+					}
+				},
+				{
+					"time": "Day 2",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 3",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Distances are approximate and the route may change with the weather.",
+			"timeAbove": true
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "muted"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:timeWidth": 4.5
+				}
+			}
+		}
+	},
+	"no-link": {
+		"props": {
+			"items": [
+				{
+					"time": "Day 1",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The path high above the water",
+					"linkLabel": "Directions to the harbour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"wide-time": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Three days on the coast path",
+			"lead": "Luggage moves between guesthouses, so you carry only a day pack.",
+			"items": [
+				{
+					"time": "Day 1",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 2",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 3",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Distances are approximate and the route may change with the weather."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:timeWidth": 9
+				}
+			}
+		}
+	},
+	"narrow-time": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Three days on the coast path",
+			"lead": "Luggage moves between guesthouses, so you carry only a day pack.",
+			"items": [
+				{
+					"time": "Day 1",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 2",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 3",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Distances are approximate and the route may change with the weather."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:timeWidth": 4
+				}
+			}
+		}
+	},
+	"icon-spacing": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Three days on the coast path",
+			"lead": "Luggage moves between guesthouses, so you carry only a day pack.",
+			"items": [
+				{
+					"time": "Day 1",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 2",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 3",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Distances are approximate and the route may change with the weather."
+		},
+		"overrides": {
+			"wrap": {
+				"base": {
+					"maxWidth": "31rem"
+				}
+			},
+			"node": {
+				"base": {
+					"width": "80%"
+				}
+			}
+		}
+	},
+	"heading-and-note": {
+		"props": {
+			"items": []
 		}
 	}
 }
