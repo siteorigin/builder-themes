@@ -438,7 +438,6 @@
 			"nodeId": "groups",
 			"label": "Link groups",
 			"styleControls": [
-				"rowGap",
 				"columnGap"
 			]
 		},
