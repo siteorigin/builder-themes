@@ -412,5 +412,19 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [],
+	"shownWhen": {
+		"frames.title": [
+			{
+				"has": [
+					"frames.link"
+				]
+			},
+			{
+				"lacks": [
+					"frames.link"
+				]
+			}
+		]
+	}
 }

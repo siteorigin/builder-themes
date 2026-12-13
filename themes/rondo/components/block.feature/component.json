@@ -280,5 +280,18 @@
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			],
+			"parts": [
+				[
+					"root",
+					"link"
+				]
+			]
+		}
+	}
 }

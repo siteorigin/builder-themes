@@ -537,5 +537,18 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"tiers.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"cake",
+					"tier",
+					"action"
+				]
+			]
+		}
 	}
 }

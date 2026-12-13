@@ -524,5 +524,16 @@
 				"actionLabel": "Book a first visit"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"action"
+				]
+			]
+		}
+	}
 }

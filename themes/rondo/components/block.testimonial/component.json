@@ -246,5 +246,21 @@
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"initials": {
+			"lacks": [
+				"portrait"
+			]
+		},
+		"sourceLabel": {
+			"parts": [
+				[
+					"root",
+					"attribution",
+					"source"
+				]
+			]
+		}
+	}
 }

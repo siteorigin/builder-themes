@@ -549,5 +549,18 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"rows",
+					"row",
+					"rowCopy"
+				]
+			]
+		}
+	}
 }

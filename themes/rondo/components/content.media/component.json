@@ -498,5 +498,27 @@
 				"linkLabel": "See this week’s bakes"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"actions",
+					"link"
+				]
+			]
+		}
+	}
 }

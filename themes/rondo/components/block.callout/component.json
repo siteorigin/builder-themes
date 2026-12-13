@@ -244,5 +244,16 @@
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"content",
+					"action"
+				]
+			]
+		}
+	}
 }

@@ -517,5 +517,16 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panels"
+				]
+			]
+		}
+	}
 }

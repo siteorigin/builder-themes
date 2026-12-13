@@ -629,5 +629,25 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"contactHeading": {
+			"variant": {
+				"layout": [
+					"default",
+					"ribbon",
+					"credits"
+				]
+			}
+		},
+		"contact.label": {
+			"variant": {
+				"layout": [
+					"default",
+					"ribbon",
+					"credits"
+				]
+			}
+		}
+	}
 }

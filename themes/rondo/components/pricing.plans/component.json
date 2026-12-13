@@ -641,5 +641,18 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
+		}
+	}
 }

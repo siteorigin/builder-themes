@@ -785,5 +785,18 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"card",
+					"cardAction"
+				]
+			]
+		}
+	}
 }

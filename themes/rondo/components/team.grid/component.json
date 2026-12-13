@@ -424,5 +424,19 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"people.name": [
+			{
+				"has": [
+					"people.link"
+				]
+			},
+			{
+				"lacks": [
+					"people.link"
+				]
+			}
+		]
 	}
 }

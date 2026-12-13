@@ -309,5 +309,12 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"logos.name": {
+			"lacks": [
+				"logos.logo"
+			]
+		}
 	}
 }

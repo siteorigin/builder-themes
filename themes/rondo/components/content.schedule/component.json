@@ -486,5 +486,17 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"days",
+					"action"
+				]
+			]
+		}
+	}
 }

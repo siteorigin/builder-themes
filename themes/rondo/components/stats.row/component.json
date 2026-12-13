@@ -505,5 +505,12 @@
 				"note": "Counted from our distribution log, January to December 2025."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.unit": {
+			"has": [
+				"items.value"
+			]
+		}
+	}
 }
