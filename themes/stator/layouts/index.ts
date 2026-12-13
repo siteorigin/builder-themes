@@ -98,7 +98,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
   // Home pages, one for each kind of product.
-  pageLayout({ id: 'home-product', name: 'Home: software product', description: 'A hero over the product, features in alternating rows, a tour in tabs, how a week runs, plans with a monthly and yearly switch and a call to action.', category: 'home', tags: ['home', 'saas', 'software', 'app', 'product'] }, (b) => [
+  pageLayout({ id: 'home-product', name: 'Home: software product', description: 'A hero over the product, features in alternating rows, a tour in tabs, plans with a monthly and yearly switch and a call to action.', category: 'home', tags: ['home', 'saas', 'software', 'app', 'product'] }, (b) => [
     b.place('hero.screenshot', { primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: 'See features', secondaryLink: pageLink('features'), image: sampleImage('taskline-hero'), imagePhone: sampleImage('taskline-hero-phone'), frameTitle: '' }),
     b.place('features.alternating', rows()),
     b.place('tabs.showcase', tabs(), muted),

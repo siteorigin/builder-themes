@@ -275,7 +275,7 @@ export const PATCH_LAYOUT = collectionLayout(
  * is read about. The lines are the collection's Lines field; an entry with none is its title and its text.
  */
 export const EXAMPLE_LAYOUT = collectionLayout(
-  { id: 'example', name: 'Static example', description: 'A hand-written example read line by line: the title and lead, and where the example comes from (the Provenance field); then each line of the result, large, beside the words it came from (the Lines field), a line with no source marked across the page; then the entry’s text and links to the next and previous entries.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
+  { id: 'example', name: 'Static example', description: 'A hand-written example read line by line: the title and lead; then each line of the result, large, beside the words it came from (the Lines field), a line with no source marked across the page; then the entry’s text, where the example comes from (the Provenance field) and links to the next and previous entries.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
   (b) => {
     const lines = { $entry: 'field.lines' };
     const from = { $item: 'from' };

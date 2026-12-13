@@ -33,7 +33,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'clear',
     name: 'Clear',
-    description: 'Light: a sharp white technical page in Inter, with thin blue-grey frames, small square corners, no shadows and a pale ruled stage.',
+    description: 'Light: a sharp white technical page in Inter, with thin blue-grey frames, small square corners, almost no shadows and a pale ruled stage.',
     tags: ['light', 'white', 'blue', 'sharp', 'saas'],
     tokens: {
       'color.background': '#ffffff',
@@ -253,7 +253,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'console',
     name: 'Console',
-    description: 'Dark: near-black and square, with headings in JetBrains Mono, hairline rules and one mint for actions, for tools that live in a terminal.',
+    description: 'Dark: near-black and square, with headings in JetBrains Mono, hairline rules and one mint for the stage and actions, for tools that live in a terminal.',
     tags: ['dark', 'black', 'mint', 'monospace', 'terminal', 'developer', 'command line'],
     tokens: {
       'picture.lost': '4',

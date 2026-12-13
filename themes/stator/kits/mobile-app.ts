@@ -193,7 +193,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     id: 'mobile-app',
     name: 'Mobile app',
-    description: 'For an iPhone and Android app: a deep green, rounded site that opens on two large phones beside the download buttons, then a photo held in a map pin on the features page, a screenshot gallery, support answers, FAQs, release notes and a contact form.',
+    description: 'For an iPhone and Android app: a deep green, rounded site that opens on two large phones beside the download buttons, then a picture held in a map pin on the features page, one walk in numbered screenshots, support answers, FAQs, release notes and a contact form.',
     siteTypes: ['product', 'other'],
     tags: ['mobile app', 'app landing page', 'ios', 'android', 'iphone', 'app store', 'google play', 'screenshots', 'release notes'],
     siteDescription: DESCRIPTION,
