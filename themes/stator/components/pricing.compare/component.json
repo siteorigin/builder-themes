@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Projects, tasks and shared timelines are on every plan. Review steps, reporting and admin controls arrive as you move up.",
+			"default": "See which plans include reviews, reporting and controls for your workspace.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -269,7 +269,30 @@
 			"label": "Recommended label",
 			"default": "Recommended",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"group": "Plans",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"pinPlans": {
+			"type": "boolean",
+			"label": "Pin plan headings",
+			"group": "Plans",
+			"default": true,
+			"description": "Keep plan names in view as the rows scroll. Very tall headings always scroll with the table."
+		},
+		"tableLabel": {
+			"type": "string",
+			"label": "Accessible table name",
+			"default": "Plans compared",
+			"maxLength": 120,
+			"description": "Read by screen readers if the section has no heading."
 		},
 		"features": {
 			"type": "list",
@@ -568,7 +591,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "Sample prices: replace them with your own. Taxes are added at checkout where they apply.",
+			"default": "Sample prices in US dollars, before tax.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
@@ -728,6 +751,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -761,9 +792,33 @@
 				"paddingInline"
 			]
 		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Billing intervals",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"feature": {
 			"nodeId": "feature",
 			"label": "Feature name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature details",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -850,7 +905,164 @@
 					"label": "Fourth plan"
 				}
 			}
+		},
+		"details": {
+			"label": "Plan headings",
+			"prop": "variant_details",
+			"default": "full",
+			"options": {
+				"full": {
+					"label": "Names and prices"
+				},
+				"names": {
+					"label": "Names only"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"highlightLabel": [
+			{
+				"variant": {
+					"highlight": [
+						"one"
+					]
+				},
+				"has": [
+					"planOne.name"
+				]
+			},
+			{
+				"variant": {
+					"highlight": [
+						"two"
+					]
+				},
+				"has": [
+					"planTwo.name"
+				]
+			},
+			{
+				"variant": {
+					"highlight": [
+						"three"
+					]
+				},
+				"has": [
+					"planThree.name"
+				]
+			},
+			{
+				"variant": {
+					"highlight": [
+						"four"
+					]
+				},
+				"has": [
+					"planFour.name"
+				]
+			}
+		],
+		"planOne.actionLabel": {
+			"has": [
+				"planOne.actionLink"
+			]
+		},
+		"planOne.price": {
+			"variant": {
+				"details": [
+					"full"
+				]
+			}
+		},
+		"planOne.period": {
+			"variant": {
+				"details": [
+					"full"
+				]
+			}
+		},
+		"planTwo.actionLabel": {
+			"has": [
+				"planTwo.actionLink"
+			]
+		},
+		"planTwo.price": {
+			"variant": {
+				"details": [
+					"full"
+				]
+			}
+		},
+		"planTwo.period": {
+			"variant": {
+				"details": [
+					"full"
+				]
+			}
+		},
+		"planThree.actionLabel": {
+			"has": [
+				"planThree.name",
+				"planThree.actionLink"
+			]
+		},
+		"planThree.name": {
+			"has": [
+				"planThree.name"
+			]
+		},
+		"planThree.price": {
+			"variant": {
+				"details": [
+					"full"
+				]
+			},
+			"has": [
+				"planThree.name"
+			]
+		},
+		"planThree.period": {
+			"variant": {
+				"details": [
+					"full"
+				]
+			},
+			"has": [
+				"planThree.name"
+			]
+		},
+		"planFour.actionLabel": {
+			"has": [
+				"planFour.name",
+				"planFour.actionLink"
+			]
+		},
+		"planFour.name": {
+			"has": [
+				"planFour.name"
+			]
+		},
+		"planFour.price": {
+			"variant": {
+				"details": [
+					"full"
+				]
+			},
+			"has": [
+				"planFour.name"
+			]
+		},
+		"planFour.period": {
+			"variant": {
+				"details": [
+					"full"
+				]
+			},
+			"has": [
+				"planFour.name"
+			]
+		}
+	}
 }

@@ -20,7 +20,7 @@
 		eyebrow = 'Compare plans',
 		heading = 'Every plan, feature by feature',
 		headingLevel = 'h2',
-		lead = 'Projects, tasks and shared timelines are on every plan. Review steps, reporting and admin controls arrive as you move up.',
+		lead = 'See which plans include reviews, reporting and controls for your workspace.',
 		planOne = { name: 'Plan one', price: '$20', period: 'per month', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Plan two', price: '$40', period: 'per month', actionLabel: '', actionLink: null },
 		planThree = { name: 'Plan three', price: 'Custom', period: 'per month', actionLabel: '', actionLink: null },
@@ -29,11 +29,14 @@
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'Sample prices: replace them with your own. Taxes are added at checkout where they apply.',
+		note = 'Sample prices in US dollars, before tax.',
+		pinPlans = true,
+		tableLabel = 'Plans compared',
+		variant_details = 'full',
 		variant_tone = 'default',
 		variant_highlight = 'two',
 		so_text,
-
+		so_editing = undefined,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -53,9 +56,28 @@
 			has(planFour?.name) && { ...planFour, key: 'four', prop: 'planFour' }
 		].filter(Boolean)
 	);
-	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
+	const linked = (plan) => has(plan.actionLabel) && (so_editing || has(plan.actionLink));
+	const actions = $derived(plans.some(linked));
+	const prices = $derived(variant_details === 'full');
 	/** Whether one of the plans shown carries the recommended label, so every header keeps a line for it. */
-	const flagged = $derived(has(highlightLabel) && plans.some((plan) => plan.key === variant_highlight));
+	const recommended = $derived(plans.find((plan) => plan.key === variant_highlight));
+	const flagged = $derived(has(highlightLabel) && has(recommended?.name));
+
+	// A tall sticky header can cover the very rows it is meant to help read, particularly at higher zoom.
+	let head = $state();
+	let tall = $state(false);
+	$effect(() => {
+		if (!head || !pinPlans) return;
+		const measure = () => { tall = head.getBoundingClientRect().height > window.innerHeight * 0.4; };
+		const watch = new ResizeObserver(measure);
+		watch.observe(head);
+		window.addEventListener('resize', measure);
+		measure();
+		return () => {
+			watch.disconnect();
+			window.removeEventListener('resize', measure);
+		};
+	});
 	/**
 	 * The feature rows under their group: a row that names a group (other than the one before) starts it, and the rows
 	 * after it belong to it until another is named. Rows before any group name sit under none.
@@ -63,6 +85,7 @@
 	const groups = $derived.by(() => {
 		const out = [];
 		for (const row of Array.isArray(features) ? features : []) {
+			if (!has(row.feature) && !has(row.detail) && !so_editing) continue;
 			const label = typeof row.group === 'string' ? row.group.trim() : '';
 			const last = out.at(-1);
 			if (!last || (label && label !== last.label)) out.push({ label: label || '', first: row, rows: [row] });
@@ -86,22 +109,30 @@
 {/snippet}
 
 <section
-	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, `compare--plans-${plans.length}`, so_o?.root, className]}
+	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, `compare--plans-${plans.length}`, (!pinPlans || tall) && 'compare--flow', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style="--compare-plans: {plans.length}"
 >
 	<div class={['compare__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['compare__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['compare__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<table class="compare__table" role="table" aria-label={has(heading) ? heading : 'Plans compared'}>
-			<thead class="compare__head" role="rowgroup">
+		<table class="compare__table" role="table" aria-label={has(heading) ? heading : has(tableLabel) ? tableLabel : 'Plans compared'}>
+			{#if flagged}
+				<!-- At narrow widths give the label a full line. Its accessible copy stays in the column heading. -->
+				<caption class="compare__recommendation" aria-hidden="true">
+					<span data-so-text={so_text?.('highlightLabel')}>{highlightLabel}</span>
+					<span> · </span>
+					<bdi data-so-text={so_text?.(`${recommended.prop}.name`)}>{recommended.name}</bdi>
+				</caption>
+			{/if}
+			<thead class="compare__head" role="rowgroup" bind:this={head}>
 				<tr class={['compare__plans', so_o?.plans]} role="row">
 					<td class="compare__corner" role="cell"></td>
 					{#each plans as plan (plan.key)}
@@ -109,9 +140,9 @@
 						<th scope="col" role="columnheader" class={['compare__plan', on && 'compare__plan--on', so_o?.plan]}>
 							{#if on && flagged}<span data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</span>
 							{:else if flagged}<span class="compare__flag compare__flag--space" aria-hidden="true"></span>{/if}
-							<span data-so-text={so_text?.(`${plan.prop}.name`)} class="compare__plan-name">{plan.name}</span>
-							{#if has(plan.price)}<span data-so-text={so_text?.(`${plan.prop}.price`)} class={['compare__price', !/\p{N}/u.test(plan.price) && 'compare__price--word', so_o?.price]}>{plan.price}</span>{/if}
-							{#if has(plan.period)}<span data-so-text={so_text?.(`${plan.prop}.period`)} class="compare__period">{plan.period}</span>{/if}
+							<span data-so-text={so_text?.(`${plan.prop}.name`)} class={['compare__plan-name', so_o?.planName]}>{plan.name}</span>
+							{#if prices && has(plan.price)}<span dir="auto" data-so-text={so_text?.(`${plan.prop}.price`)} class={['compare__price', !/\p{N}/u.test(plan.price) && 'compare__price--word', so_o?.price]}>{plan.price}</span>{/if}
+							{#if prices && has(plan.period)}<span data-so-text={so_text?.(`${plan.prop}.period`)} class={['compare__period', so_o?.period]}>{plan.period}</span>{/if}
 						</th>
 					{/each}
 				</tr>
@@ -127,7 +158,7 @@
 						<tr class="compare__row" role="row">
 							<th scope="row" role="rowheader" class="compare__feature">
 								<span data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature]}>{row.feature}</span>
-								{#if has(row.detail)}<span data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</span>{/if}
+								{#if has(row.detail)}<span data-so-text={so_text?.('features.detail', row.id)} class={['compare__detail', so_o?.detail]}>{row.detail}</span>{/if}
 							</th>
 							{#each plans as plan (plan.key)}
 								<td role="cell" class={['compare__cell', plan.key === variant_highlight && 'compare__cell--on', row[plan.key] === 'excluded' && 'compare__cell--off', so_o?.cell]}>
@@ -144,7 +175,7 @@
 						<td class="compare__corner" role="cell"></td>
 						{#each plans as plan (plan.key)}
 							<td role="cell" class={['compare__action-cell', plan.key === variant_highlight && 'compare__cell--on']}>
-								{#if has(plan.actionLabel)}
+								{#if linked(plan)}
 									<!-- On a phone the actions stack under one another, so each says which plan it is for. -->
 									<span data-so-text={so_text?.(`${plan.prop}.name`)} class="compare__action-plan">{plan.name}</span>
 									<SoLink data-so-text={so_text?.(`${plan.prop}.actionLabel`)} link={plan.actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
@@ -230,6 +261,7 @@
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--compare-muted);
 	}
@@ -249,6 +281,18 @@
 		border-radius: var(--so-radius-lg);
 		background: var(--compare-frame);
 	}
+	.compare__recommendation {
+		display: none;
+		padding: var(--so-space-xs) var(--so-space-md);
+		background: var(--compare-on);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-align: start;
+	}
+	:where(.compare--flow) { --compare-pin: static; }
 	.compare__head, .compare__body, .compare__foot { display: block; }
 	.compare__plans, .compare__group, .compare__row, .compare__actions {
 		display: grid;
@@ -266,7 +310,7 @@
 		white-space: nowrap;
 	}
 	.compare__head {
-		position: sticky;
+		position: var(--compare-pin, sticky);
 		inset-block-start: var(--so-header-offset, 0px);
 		z-index: 2;
 		border-block-end: 1px solid var(--compare-line);
@@ -274,12 +318,22 @@
 	}
 	.compare__plans { padding-block: var(--so-space-md); }
 	.compare__plan, .compare__group-name, .compare__feature, .compare__cell, .compare__action-cell { text-align: start; vertical-align: top; font-weight: inherit; }
-	.compare__plan { display: flex; flex-direction: column; min-width: 0; }
+	/* Line prices up below the longest name. An empty row takes no space. */
+	.compare__plan {
+		display: grid;
+		grid-row: 1 / span 4;
+		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+	}
+	.compare__plan-name { grid-row: 2; }
+	.compare__price { grid-row: 3; overflow-wrap: anywhere; }
+	.compare__period { grid-row: 4; }
 
 	/* The label for the recommended plan, ink like any static label; the other plans keep its line empty. */
 	.compare__flag {
 		display: block;
-		min-height: var(--so-text-eyebrow-line-height);
+		min-height: 1lh;
 		margin-block-end: var(--so-space-2xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -290,7 +344,7 @@
 	}
 	.compare__flag--space::before { content: '\00a0'; }
 	/* Four plans on a phone leave no column wide enough for the label: it stays for screen readers, and the
-	   recommended name is underlined in its place. */
+	   caption names the plan where the row is too narrow. */
 	.compare__flag:where(.compare--plans-4 *) {
 		position: absolute;
 		width: 1px;
@@ -298,11 +352,6 @@
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
-	}
-	:where(.compare--plans-4 .compare__plan--on) .compare__plan-name {
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.3em;
 	}
 	/* Name, price and terms each take a line of their own, in the phone's grid and in a table cell alike. */
 	.compare__plan-name, .compare__price, .compare__period { display: block; }
@@ -312,7 +361,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		hyphens: auto;
 	}
 	.compare__price {
@@ -335,7 +384,7 @@
 		grid-column: 1 / -1;
 		margin-inline: calc(var(--so-space-md) * -1);
 		/* An even band: the label centred in its fill, not sitting on the hairline under it. */
-		padding: var(--so-space-sm) var(--so-space-md);
+		padding: var(--so-space-xs) var(--so-space-md);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -357,8 +406,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	/* design-lint-allow literal-font-weight: row labels one step above the muted detail, between body 400 and headings 600 */
-	.compare__feature-name { font-weight: 500; }
+	.compare__feature-name { font-weight: var(--so-text-eyebrow-weight); }
 	.compare__detail { color: var(--compare-muted); }
 	.compare__cell {
 		display: flex;
@@ -420,7 +468,8 @@
 
 	/* Four columns below desktop (after the base rules, which weigh the same): a narrower gap and the small size, so a plan's name keeps its word. */
 	@media (max-width: 1023.98px) {
-		:where(.compare--plans-4) :is(.compare__plans, .compare__row) { column-gap: var(--so-space-xs); }
+		:where(.compare--plans-4) :is(.compare__plans, .compare__row) { column-gap: var(--so-space-xs); padding-inline: var(--so-space-xs); }
+		:where(.compare--plans-4) .compare__recommendation { display: block; }
 		:where(.compare--plans-4) .compare__plan-name { font-size: var(--so-text-small-size); }
 		:where(.compare--plans-4) .compare__price { font-size: var(--so-text-body-size); }
 		/* The recommended tint reaches half into the narrower gap, so it never touches a neighbour's value. */
@@ -443,19 +492,19 @@
 		:where(.compare:not(.compare--plans-4)) :is(.compare__corner) { position: static; width: 30%; height: auto; overflow: visible; clip-path: none; }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__plan, .compare__feature, .compare__cell, .compare__action-cell, .compare__group-name) { display: table-cell; margin: 0; }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__plan) {
-			position: sticky;
+			position: var(--compare-pin, sticky);
 			inset-block-start: var(--so-header-offset, 0px);
 			z-index: 2;
 			padding: var(--so-space-lg) var(--so-space-md) var(--so-space-md);
 			border-block-end: 1px solid var(--compare-line);
 			background: var(--compare-frame);
 		}
-		:where(.compare:not(.compare--plans-4)) :is(.compare__corner):where(thead *) { position: sticky; inset-block-start: var(--so-header-offset, 0px); z-index: 2; border-block-end: 1px solid var(--compare-line); background: var(--compare-frame); }
+		:where(.compare:not(.compare--plans-4)) :is(.compare__corner):where(thead *) { position: var(--compare-pin, sticky); inset-block-start: var(--so-header-offset, 0px); z-index: 2; border-block-end: 1px solid var(--compare-line); background: var(--compare-frame); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__plan-name) { font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__feature, .compare__cell) { padding: var(--so-space-md); border-block-start: 1px solid var(--compare-line); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__row:where(:first-child) > *) { border-block-start: 0; }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__detail) { display: block; margin-block-start: var(--so-space-2xs); }
-		:where(.compare:not(.compare--plans-4)) :is(.compare__group-name) { padding: var(--so-space-sm) var(--so-space-md); }
+		:where(.compare:not(.compare--plans-4)) :is(.compare__group-name) { padding: var(--so-space-xs) var(--so-space-md); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__plan--on, .compare__cell--on) { margin: 0; border-radius: 0; background: var(--compare-on); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__action-cell) { padding: var(--so-space-lg) var(--so-space-xs); border-block-start: 1px solid var(--compare-line); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__corner):where(tfoot *) { border-block-start: 1px solid var(--compare-line); }
@@ -470,7 +519,7 @@
 		.compare__corner { position: static; width: 30%; height: auto; overflow: visible; clip-path: none; }
 		.compare__plan, .compare__feature, .compare__cell, .compare__action-cell, .compare__group-name { display: table-cell; margin: 0; }
 		.compare__plan {
-			position: sticky;
+			position: var(--compare-pin, sticky);
 			inset-block-start: var(--so-header-offset, 0px);
 			z-index: 2;
 			padding: var(--so-space-lg) var(--so-space-md) var(--so-space-md);
@@ -478,24 +527,24 @@
 			background: var(--compare-frame);
 		}
 		/* The corner pins with the plan names, so the rows never show through beside them. */
-		.compare__corner:where(thead *) { position: sticky; inset-block-start: var(--so-header-offset, 0px); z-index: 2; border-block-end: 1px solid var(--compare-line); background: var(--compare-frame); }
+		.compare__corner:where(thead *) { position: var(--compare-pin, sticky); inset-block-start: var(--so-header-offset, 0px); z-index: 2; border-block-end: 1px solid var(--compare-line); background: var(--compare-frame); }
 		.compare__plan-name { font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); }
 		.compare__feature, .compare__cell { padding: var(--so-space-md); border-block-start: 1px solid var(--compare-line); }
 		.compare__row:where(:first-child) > * { border-block-start: 0; }
 		.compare__detail { display: block; margin-block-start: var(--so-space-2xs); }
-		.compare__group-name { padding: var(--so-space-sm) var(--so-space-md); }
+		.compare__group-name { padding: var(--so-space-xs) var(--so-space-md); }
 		.compare__plan--on, .compare__cell--on { margin: 0; border-radius: 0; background: var(--compare-on); }
 		.compare__action-cell { padding: var(--so-space-lg) var(--so-space-md); border-block-start: 1px solid var(--compare-line); }
 		.compare__flag:where(.compare--plans-4 *) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
-		:where(.compare--plans-4 .compare__plan--on) .compare__plan-name { text-decoration: none; }
 		.compare__corner:where(tfoot *) { border-block-start: 1px solid var(--compare-line); }
 		.compare__action-plan { display: none; }
 	}
-	@media print {
-		.compare__head { position: static; }
+	@media print, (max-height: 479.98px) {
+		:where(.compare) { --compare-pin: static; }
 	}
 	/* Nor do three on a small phone: the same treatment. */
 	@media (max-width: 479.98px) {
+		.compare__recommendation { display: block; }
 		.compare__flag {
 			position: absolute;
 			width: 1px;
@@ -504,10 +553,20 @@
 			clip-path: inset(50%);
 			white-space: nowrap;
 		}
-		:where(.compare__plan--on) .compare__plan-name {
-			text-decoration: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: 0.3em;
+	}
+	/* At the narrowest widths use the gutter for the fourth column before breaking a plan name. */
+	@media (max-width: 359.98px) {
+		.compare__plans, .compare__row { padding-inline: var(--so-space-xs); column-gap: var(--so-space-xs); }
+		.compare__plan-name { font-size: var(--so-text-small-size); }
+		.compare__cell--on, .compare__plan--on {
+			margin-inline: calc(var(--so-space-2xs) * -1);
+			padding-inline: var(--so-space-2xs);
+		}
+		.compare__table:where(.compare--plans-4 *) {
+			width: calc(100% + 2 * var(--so-container-gutter));
+			margin-inline: calc(-1 * var(--so-container-gutter));
+			border-inline: 0;
+			border-radius: 0;
 		}
 	}
 </style>
