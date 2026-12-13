@@ -45,5 +45,118 @@
 				}
 			}
 		}
+	},
+	"percentage": {
+		"props": {
+			"value": "36",
+			"unit": "%",
+			"label": "Readers who buy the print edition",
+			"footnote": "Counted from the January survey."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-label": {
+		"props": {
+			"value": "50",
+			"unit": "years",
+			"label": "",
+			"footnote": "Since the first issue appeared in 1976."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-value": {
+		"props": {
+			"value": "",
+			"unit": "subscribers",
+			"label": "Annual subscriptions are still being counted.",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-words": {
+		"props": {
+			"value": "0",
+			"unit": "",
+			"label": "",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"note-only": {
+		"props": {
+			"value": "",
+			"unit": "",
+			"label": "",
+			"footnote": "Figures for this issue are due in March."
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"blank": {
+		"props": {
+			"value": "",
+			"unit": "",
+			"label": "",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"value": "1,372,409,105",
+			"unit": "contributionsXXXXXXXXXXXXXXXXXXXXXXXX",
+			"label": "Subscribershhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+			"footnote": "InstituteQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"value": "١٬٢٥٠–٢٬٠٠٠",
+			"unit": "نسخة",
+			"label": "عدد النسخ في كل طبعة",
+			"footnote": "وفقاً لسجلات العام الماضي."
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"lang": "ar"
+	},
+	"rtl-sign": {
+		"props": {
+			"value": "٣٧",
+			"unit": "٪",
+			"label": "نسبة القراء من المشتركين",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"value": "9,700",
+			"unit": "部",
+			"label": "最新号の発行部数",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"lang": "ja"
 	}
 }

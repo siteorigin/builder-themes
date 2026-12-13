@@ -72,12 +72,15 @@
 					"type": "string",
 					"label": "Value",
 					"default": "12",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "A figure or a range, such as 14, 1,860 or 09:00–17:00. Use the unit for words and signs."
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"maxLength": 64,
+					"description": "A sign like % prints next to the figure. Words such as “copies” use small capitals."
 				},
 				"label": {
 					"type": "string",
@@ -97,7 +100,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the figure comes from: its table, or the report that found it."
+					"description": "Turn the label into a link to the report or table behind the figure."
 				}
 			},
 			"default": [
@@ -410,6 +413,24 @@
 			],
 			"list": "items"
 		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Label",
@@ -504,5 +525,24 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"items.label": [
+			{
+				"has": [
+					"items.link"
+				]
+			},
+			{
+				"lacks": [
+					"items.link"
+				]
+			}
+		],
+		"items.unit": {
+			"has": [
+				"items.value"
+			]
+		}
+	}
 }

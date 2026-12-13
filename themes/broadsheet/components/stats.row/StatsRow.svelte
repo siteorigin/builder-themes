@@ -38,19 +38,47 @@
 		class: className = ''
 	} = $props();
 
+	const filled = (item) => has(item.value) || has(item.label) || has(item.context);
+	const figures = $derived(items?.filter(filled));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** How many figures stand side by side from desktop: none in the ledger and the index. */
-	const across = $derived(variant_layout === 'split' || variant_layout === 'index' ? 0 : Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4));
+	const columns = $derived(Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4));
+	const across = $derived(variant_layout === 'split' || variant_layout === 'index' ? 0 : Math.min(columns, figures?.length ?? 0));
 	/** A figure too long for a narrow column at the large size: the whole section takes the smaller one. */
-	const long = $derived(Boolean(items?.some((item) => String(item.value ?? '').length > 6)));
+	const long = $derived(Boolean(figures?.some((item) => String(item.value ?? '').length > 6)));
 	/** A unit with no letter in it, such as %, belongs to its figure. */
-	const isSign = (unit) => !/\p{L}/u.test(unit);
+	const isSign = (unit) => has(unit) && !/\p{L}/u.test(unit);
+	// A figure made up of digits, punctuation and currency symbols is read in the order it was entered.
+	const numeric = (value) => /^[\p{Nd}\p{Sc}.,:+−–—\-\u066b\u066c\s]+$/u.test(value);
 	/** A figure with a unit under it: every figure keeps that line, so the sentences start level. */
-	const units = $derived(Boolean(items?.some((item) => has(item.unit) && !isSign(item.unit))));
+	const units = $derived(Boolean(figures?.some((item) => has(item.value) && has(item.unit) && !isSign(item.unit))));
+
+	// The stylesheet reserves a line for the units. If a unit wraps or a figure is enlarged, let the other
+	// figures on that same line keep pace. Only the track changes height, never the elements we measure.
+	function alignLabels(grid) {
+		if (!figures?.length || across < 2) return;
+		const amounts = Array.from(grid.querySelectorAll('.stats__amount'));
+		const observer = new ResizeObserver(() => {
+			const lines = new Map();
+			const rows = amounts.map((amount) => amount.parentElement?.offsetTop);
+			for (const [i, amount] of amounts.entries()) {
+				const top = rows[i];
+				lines.set(top, Math.max(lines.get(top) ?? 0, amount.offsetHeight));
+			}
+			for (const [i, amount] of amounts.entries()) {
+				amount.parentElement?.style.setProperty('--stats-line', lines.get(rows[i]) + 'px');
+			}
+		});
+		for (const amount of amounts) observer.observe(amount);
+		return () => {
+			observer.disconnect();
+			for (const amount of amounts) amount.parentElement?.style.removeProperty('--stats-line');
+		};
+	}
 </script>
 
 <!-- With no figure and no note the visitor sees no section, not a heading over nothing, unless its heading is the page's title. -->
-{#if has(items) || has(note) || so_editing || headingLevel === 'h1'}
+{#if has(figures) || has(note) || so_editing || headingLevel === 'h1'}
 <section
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, across > 0 && `stats--across stats--across-${across}`, units && 'stats--units', long && 'stats--long', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -65,25 +93,29 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items) || has(note)}
+		{#if has(figures) || has(note)}
 			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
-					<dl class={['stats__grid', so_o?.grid]}>
+				{#if has(figures)}
+					<dl class={['stats__grid', so_o?.grid]} {@attach alignLabels}>
 						{#each items as item (item.id)}
-							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-								<dt class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
-									{#if has(item.link)}
-										<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span><span class="stats__tail" aria-hidden="true">&#8288;<SoIcon name="arrow-right" class="stats__arrow" /></span></SoLink>
-									{:else}
-										<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
-									{/if}
-								</dt>
-								<dd class="stats__amount">
-									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={isSign(item.unit) ? 'stats__sign' : 'stats__unit'}>{item.unit}</span>{/if}
-								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
-							</div>
+							{#if filled(item)}
+								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+									<dt class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
+										{#if has(item.label)}
+											{#if has(item.link)}
+												<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span><span class="stats__tail" aria-hidden="true">&#8288;<SoIcon name="arrow-right" class="stats__arrow" /></span></SoLink>
+											{:else}
+												<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
+											{/if}
+										{/if}
+									</dt>
+									<dd class={['stats__amount', has(item.value) && isSign(item.unit) && 'stats__amount--signed']}>
+										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{#if numeric(item.value)}<bdo dir="ltr">{item.value}</bdo>{:else if has(item.value)}{item.value}{:else}—{/if}</span>
+										{#if has(item.value) && has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={[isSign(item.unit) ? 'stats__sign' : 'stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
+									</dd>
+									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
+								</div>
+							{/if}
 						{/each}
 					</dl>
 				{/if}
@@ -98,6 +130,8 @@
 	/* A taller section than its content (the Section part's minimum height) holds the content on its middle. */
 	.stats {
 		align-content: center;
+		container: stats / inline-size;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -181,6 +215,7 @@
 		min-width: 0;
 	}
 	.stats__amount {
+		align-self: baseline;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -192,6 +227,7 @@
 	/* The figure a step over the section's heading, so it is what the eye finds first (REVIEW.md D40). */
 	.stats__value,
 	.stats__sign {
+		min-inline-size: 0;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -209,10 +245,12 @@
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	/* A sign stands against its figure. */
-	.stats__sign {
-		margin-inline-start: calc(var(--so-grid-gutter) / -7);
+	.stats__amount:where(.stats__amount--signed) {
+		column-gap: 0;
+		flex-wrap: nowrap;
 	}
 	.stats__unit {
+		min-inline-size: 0;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -222,6 +260,7 @@
 		color: var(--so-color-muted);
 	}
 	.stats__label {
+		min-width: 0;
 		grid-row: 2;
 		max-width: var(--so-container-reading);
 		font-family: var(--so-text-body-family);
@@ -268,6 +307,19 @@
 	}
 
 	/* A figure that leads somewhere: its sentence is the link, and its box reaches over the whole entry. */
+	:where(.stats__label) :global(.stats__link) {
+		display: block;
+		min-block-size: 44px;
+		--so-plain-link-line: underline;
+	}
+	.stats__figure:where(:has(:global(.stats__link:focus-visible))) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	:where(.stats__label) :global(.stats__link:where(:focus-visible)) {
+		outline-color: transparent;
+		text-decoration: underline;
+	}
 	.stats__figure:where(:has(:global(.stats__link))) {
 		position: relative;
 	}
@@ -314,6 +366,11 @@
 		font-size: var(--so-text-display-size);
 		line-height: 1;
 	}
+	/* Keep a long index entry within the track beside its explanation. */
+	:where(.stats--layout-index.stats--long) .stats__value,
+	:where(.stats--layout-index.stats--long) .stats__sign {
+		font-size: clamp(var(--so-text-h2-size), 7cqi, var(--so-text-display-size));
+	}
 	.stats__amount:where(.stats--layout-index .stats__figure:first-child *) {
 		color: var(--so-color-brand);
 	}
@@ -324,7 +381,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
-	@media (min-width: 768px) {
+	@container stats (min-width: 42rem) {
 		.stats__figure:where(.stats--layout-index *) {
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--stats-index-share) / 12)) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
@@ -347,7 +404,7 @@
 
 	/* From tablet the figures stand side by side under the centred opening, a column rule between them, a little nearer the text before
 	 * it (REVIEW.md D44). */
-	@media (min-width: 768px) {
+	@container stats (min-width: 42rem) {
 		.stats__inner:where(.stats--across *) {
 			row-gap: var(--so-space-2xl);
 		}
@@ -362,9 +419,13 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		.stats__figure:where(.stats--across *) {
+			grid-template-rows: minmax(var(--stats-line, 0px), auto) auto auto;
 			position: relative;
 			row-gap: 0;
 			align-content: start;
+		}
+		.stats__amount:where(.stats--across *) {
+			align-self: start;
 		}
 		/* Where any figure has a unit under it, every figure keeps the room for one. */
 		.stats__amount:where(.stats--across.stats--units *) {
@@ -389,6 +450,7 @@
 			text-align: center;
 		}
 		.stats__figure:where(.stats--across *)::after {
+			pointer-events: none;
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
@@ -407,12 +469,12 @@
 			justify-content: center;
 		}
 
-		/* The ledger: every figure shares one start track sized to the widest figure and unit (a quarter of the measure at
+		/* The ledger: every figure shares one start track sized to the widest figure and unit (a little over a third of the measure at
 		 * most), the sentence beside it on the same baseline and its context under that. The note sits on the sentence
 		 * track. */
 		.stats__body:where(.stats--layout-split *) {
 			display: grid;
-			grid-template-columns: fit-content(25%) minmax(0, 1fr);
+			grid-template-columns: fit-content(36%) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		.stats__grid:where(.stats--layout-split *),
@@ -436,7 +498,7 @@
 		}
 	}
 
-	@media (min-width: 1024px) {
+	@container stats (min-width: 56rem) {
 		.stats__grid:where(.stats--across-3 *) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}

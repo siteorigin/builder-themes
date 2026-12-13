@@ -3,7 +3,7 @@
 	 * Broadsheet's key facts are a sidebar's fact list, not a box: the heading as a red small-caps kicker, in a narrow
 	 * rail at the start of a wide block with a column rule between it and the list (above the list in a narrow one),
 	 * then each label in quiet small capitals with its value in the reading face, grouped by space alone. Labels beside values is
-	 * a two-column list, the labels' column as wide as the longest needs (up to sixteen characters) and each label on its value's
+	 * a two-column list, the labels' column as wide as the longest needs (sixteen characters by default) and each label on its value's
 	 * first baseline; labels above values stacks each pair; the grid sets the pairs in columns. A value links somewhere
 	 * when it has a link and shows a dash when it is empty. In a narrow column the two-column list stacks its pairs.
 	 */
@@ -69,6 +69,8 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: start;
 		container-type: inline-size;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 		width: 100%;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -83,6 +85,8 @@
 		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--facts-link-hover: var(--so-color-accent);
 		--facts-rule: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
 	}
 
@@ -106,6 +110,7 @@
 
 	/* Every layout starts as pairs stacked down the column, each label over its value. */
 	.facts__list {
+		--facts-label-measure: 16;
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -143,7 +148,7 @@
 		white-space: pre-line;
 		text-wrap: pretty;
 	}
-	/* A linked value stands alone: at least 24px tall, and 44px on a touch screen. It is a block only as wide as its
+	/* A linked value stands alone: at least 44px tall. It is a block only as wide as its
 	   words, so they, a time range set apart in it and the arrow after it run as ordinary text, wrapping together with
 	   their spaces; its first line sits at the top of the target, as far from the label as a plain value's, and gives
 	   the row its baseline, so a label stays level with the first line of a value that wraps. */
@@ -153,10 +158,11 @@
 		box-sizing: border-box;
 		inline-size: fit-content;
 		max-inline-size: 100%;
+		min-inline-size: min(44px, 100%);
 		/* The arrow's room, after the last word. */
 		padding-inline-end: 1.3em;
 		color: var(--so-surface-ink, var(--so-color-brand));
-		min-block-size: 24px;
+		min-block-size: 44px;
 		/* Already in the red at rest, a value is not a heading: the theme's plain link answers the pointer with its
 		   underline here, as REVIEW.md D9 leaves to a component that needs one. */
 		--so-plain-link-line: underline;
@@ -186,36 +192,27 @@
 	:where(.facts__value) :global(.so-plain-link:where(:dir(rtl)))::after {
 		content: '←' / '';
 	}
-	@media (any-pointer: coarse) {
-		:where(.facts__value) :global(.so-plain-link) {
-			min-block-size: 44px;
-		}
+	/* In a stack the value's tap area already includes most of the gap above the next label. */
+	.facts__row:where(.facts--layout-stacked .facts__row:has(:global(.so-plain-link)) + *) {
+		margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
 	}
-
-	/* Stacked on a touch screen, a linked value's 44px target already holds the space under it: the next pair follows
-	   a small step after it rather than the list's usual one. */
-	@media (any-pointer: coarse) {
-		.facts__row:where(.facts--layout-stacked .facts__row:has(:global(.so-plain-link)) + *) {
+	@container (width < 24rem) {
+		.facts__row:where(.facts--layout-default .facts__row:has(:global(.so-plain-link)) + *) {
 			margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
-		}
-		@container (width < 24rem) {
-			.facts__row:where(.facts--layout-default .facts__row:has(:global(.so-plain-link)) + *) {
-				margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
-			}
 		}
 	}
 
 	/* The grid: the pairs in as many columns as fit, each at least eleven rems wide. */
 	.facts__list:where(.facts--layout-grid *) {
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 		gap: var(--so-space-lg);
 	}
 
-	/* Labels beside values, with room for both: two columns, the labels' as wide as the longest needs up to sixteen
-	   characters (or a little over a third of the list); a longer label wraps. */
+	/* Labels beside values, with room for both: two columns, the labels' as wide as the longest needs sixteen
+	   characters by default (or a little over a third of the list); a longer label wraps. */
 	@container (width >= 24rem) {
 		.facts__list:where(.facts--layout-default *) {
-			grid-template-columns: fit-content(min(36%, 16ch)) minmax(0, 1fr);
+			grid-template-columns: fit-content(min(36%, calc(var(--facts-label-measure) * 1ch))) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			row-gap: var(--so-space-sm);
 		}

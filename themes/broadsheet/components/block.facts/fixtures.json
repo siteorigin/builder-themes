@@ -58,10 +58,42 @@
 		"props": {
 			"heading": "Opening hours",
 			"items": [
-				{ "id": "item-1", "label": "Weekdays", "value": "08:00–18:00", "link": { "type": "none", "target": "" } },
-				{ "id": "item-2", "label": "Saturday", "value": "09:00–13:00", "link": { "type": "none", "target": "" } },
-				{ "id": "item-3", "label": "Sunday", "value": "Closed", "link": { "type": "none", "target": "" } },
-				{ "id": "item-4", "label": "Phone", "value": "555 0142", "link": { "type": "tel", "target": "5550142" } }
+				{
+					"id": "item-1",
+					"label": "Weekdays",
+					"value": "08:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Saturday",
+					"value": "09:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Sunday",
+					"value": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Phone",
+					"value": "555 0142",
+					"link": {
+						"type": "tel",
+						"target": "5550142"
+					}
+				}
 			]
 		}
 	},
@@ -124,6 +156,755 @@
 					"rowGap": {
 						"token": "space.md"
 					}
+				}
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Volume 1",
+					"value": "Issues 1–4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Volume 2",
+					"value": "Issues 5–8",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Volume 3",
+					"value": "Issues 9–12",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Volume 4",
+					"value": "Issues 13–16",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Volume 5",
+					"value": "Issues 17–20",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-5"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Volume 6",
+					"value": "Issues 21–24",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-6"
+					}
+				},
+				{
+					"id": "item-7",
+					"label": "Volume 7",
+					"value": "Issues 25–28",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-7"
+					}
+				},
+				{
+					"id": "item-8",
+					"label": "Volume 8",
+					"value": "Issues 29–32",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-8"
+					}
+				},
+				{
+					"id": "item-9",
+					"label": "Volume 9",
+					"value": "Issues 33–36",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-9"
+					}
+				},
+				{
+					"id": "item-10",
+					"label": "Volume 10",
+					"value": "Issues 37–40",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-10"
+					}
+				},
+				{
+					"id": "item-11",
+					"label": "Volume 11",
+					"value": "Issues 41–44",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-11"
+					}
+				},
+				{
+					"id": "item-12",
+					"label": "Volume 12",
+					"value": "Issues 45–48",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-12"
+					}
+				},
+				{
+					"id": "item-13",
+					"label": "Volume 13",
+					"value": "Issues 49–52",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-13"
+					}
+				},
+				{
+					"id": "item-14",
+					"label": "Volume 14",
+					"value": "Issues 53–56",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-14"
+					}
+				},
+				{
+					"id": "item-15",
+					"label": "Volume 15",
+					"value": "Issues 57–60",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-15"
+					}
+				},
+				{
+					"id": "item-16",
+					"label": "Volume 16",
+					"value": "Issues 61–64",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-16"
+					}
+				}
+			],
+			"heading": "The complete index"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"maximum-linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Volume 1",
+					"value": "Issues 1–4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Volume 2",
+					"value": "Issues 5–8",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Volume 3",
+					"value": "Issues 9–12",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Volume 4",
+					"value": "Issues 13–16",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Volume 5",
+					"value": "Issues 17–20",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-5"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Volume 6",
+					"value": "Issues 21–24",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-6"
+					}
+				},
+				{
+					"id": "item-7",
+					"label": "Volume 7",
+					"value": "Issues 25–28",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-7"
+					}
+				},
+				{
+					"id": "item-8",
+					"label": "Volume 8",
+					"value": "Issues 29–32",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-8"
+					}
+				},
+				{
+					"id": "item-9",
+					"label": "Volume 9",
+					"value": "Issues 33–36",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-9"
+					}
+				},
+				{
+					"id": "item-10",
+					"label": "Volume 10",
+					"value": "Issues 37–40",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-10"
+					}
+				},
+				{
+					"id": "item-11",
+					"label": "Volume 11",
+					"value": "Issues 41–44",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-11"
+					}
+				},
+				{
+					"id": "item-12",
+					"label": "Volume 12",
+					"value": "Issues 45–48",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-12"
+					}
+				},
+				{
+					"id": "item-13",
+					"label": "Volume 13",
+					"value": "Issues 49–52",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-13"
+					}
+				},
+				{
+					"id": "item-14",
+					"label": "Volume 14",
+					"value": "Issues 53–56",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-14"
+					}
+				},
+				{
+					"id": "item-15",
+					"label": "Volume 15",
+					"value": "Issues 57–60",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-15"
+					}
+				},
+				{
+					"id": "item-16",
+					"label": "Volume 16",
+					"value": "Issues 61–64",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-16"
+					}
+				}
+			],
+			"heading": "Contents by volume"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"opening-hours": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Tuesday to Friday",
+					"value": "09:00–12:00, 13:00–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Saturday",
+					"value": "10:30–14:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Sunday and Monday",
+					"value": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Reading room",
+					"value": "Level 2, 17 Bridge Street",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Enquiries",
+					"value": "archive@example.com",
+					"link": {
+						"type": "email",
+						"target": "archive@example.com"
+					}
+				}
+			],
+			"heading": "Visiting the archive"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"without-heading": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Tuesday to Friday",
+					"value": "09:00–12:00, 13:00–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Saturday",
+					"value": "10:30–14:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Sunday and Monday",
+					"value": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Reading room",
+					"value": "Level 2, 17 Bridge Street",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Enquiries",
+					"value": "archive@example.com",
+					"link": {
+						"type": "email",
+						"target": "archive@example.com"
+					}
+				}
+			],
+			"heading": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Tuesday to Friday",
+					"value": "09:00–12:00, 13:00–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Saturday",
+					"value": "10:30–14:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Sunday and Monday",
+					"value": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Reading room",
+					"value": "Level 2, 17 Bridge Street",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Enquiries",
+					"value": "archive@example.com",
+					"link": {
+						"type": "email",
+						"target": "archive@example.com"
+					}
+				}
+			],
+			"heading": "Reading room"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"one-grid": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Reading room",
+					"value": "Level 2, 17 Bridge Street",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			],
+			"heading": "Find the archive"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "grid"
+		}
+	},
+	"missing-value": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Results",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/figures"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Next count",
+					"value": "March",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Subscriptions"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Internationalxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"value": "Archiveuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/index"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Call",
+					"value": "+1 202 555 0114",
+					"link": {
+						"type": "phone",
+						"target": "+12025550114"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "No link",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "DepartmentQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"long-grid": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Internationalxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"value": "Archiveuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/index"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Call",
+					"value": "+1 202 555 0114",
+					"link": {
+						"type": "phone",
+						"target": "+12025550114"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "No link",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "At a glance"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		}
+	},
+	"rtl": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "الأحد إلى الأربعاء",
+					"value": "٠٩:٠٠–١٢:٣٠، ١٣:٠٠–١٧:٠٠",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "الخميس",
+					"value": "10:00–14:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "التواصل",
+					"value": "archive@example.com",
+					"link": {
+						"type": "email",
+						"target": "archive@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "العنوان",
+					"value": "قاعة المطالعة، الطابق الثاني",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"heading": "ساعات المكتبة"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"rtl-stacked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "الأحد إلى الأربعاء",
+					"value": "٠٩:٠٠–١٢:٣٠، ١٣:٠٠–١٧:٠٠",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "الخميس",
+					"value": "10:00–14:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "التواصل",
+					"value": "archive@example.com",
+					"link": {
+						"type": "email",
+						"target": "archive@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "العنوان",
+					"value": "قاعة المطالعة، الطابق الثاني",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"heading": "ساعات المكتبة"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "開館時間",
+					"value": "毎週火曜日から土曜日の09:00–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "閲覧室",
+					"value": "別館の二階",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			],
+			"heading": "図書館"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		},
+		"lang": "ja"
+	},
+	"short-labels": {
+		"props": {},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelMeasure": 10
+				}
+			}
+		}
+	},
+	"long-labels": {
+		"props": {},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelMeasure": 22
 				}
 			}
 		}
