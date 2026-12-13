@@ -10,7 +10,7 @@ import { SOLWAY_CONTENT } from './content';
 export const SOLWAY = createPack({
   id: "solway",
   name: "Solway",
-  version: '0.1.0',
+  version: '0.2.0',
   license: "MIT-0",
   description: "A welcoming theme for appointment-led care and wellbeing: each site opens on a large sentence with its own drawing or picture on a ground of colour, Lora headings over Source Sans 3, and seven looks from pale sage to marigold, aqua, lilac, flamingo, sienna and charcoal. Fits counsellors and therapists, physiotherapy and dental practices, yoga and Pilates studios, personal trainers and hair salons.",
   tokens: SOLWAY_TOKENS,

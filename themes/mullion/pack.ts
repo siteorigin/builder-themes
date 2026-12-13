@@ -10,7 +10,7 @@ import { MULLION_CONTENT } from './content';
 export const MULLION = createPack({
   id: "mullion",
   name: "Mullion",
-  version: '0.1.0',
+  version: '0.2.0',
   license: "MIT-0",
   description: "A photographic monograph: one large picture opens each kit’s Home, with a short title, one action and a caption set like a wall label. One quiet sans-serif, square-cornered pictures without shadows, and a ground that changes with the exhibition: warm grey, gallery white, deep umber or a painted ochre wall.",
   tokens: MULLION_TOKENS,

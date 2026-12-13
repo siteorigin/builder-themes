@@ -10,7 +10,7 @@ import { PURLIN_CONTENT } from './content';
 export const PURLIN = createPack({
   id: "purlin",
   name: "Purlin",
-  version: '0.1.0',
+  version: '0.2.0',
   license: "MIT-0",
   description: "For local trades and home services: plumbers, electricians, builders, gardeners, cleaners, garages and groomers. Each home page opens on one large object from the trade, such as a pipe, a thermostat or a car from underneath, with heavy Archivo lettering and the services on it or beside it. The phone number is in every header. Square marks, ruled rows and eight looks from evergreen to signal red.",
   tokens: PURLIN_TOKENS,

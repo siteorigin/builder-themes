@@ -10,7 +10,7 @@ import { WAYPOST_CONTENT } from './content';
 export const WAYPOST = createPack({
   id: "waypost",
   name: "Waypost",
-  version: '0.1.0',
+  version: '0.2.0',
   license: "MIT-0",
   description: "One large picture, map, cutaway or plan of the place, its rooms, routes or prices labelled and the title on solid ground, for places people stay in, tour or buy. Grounds of limestone, linen, sea-glass, lichen, navy or dark slate, with Playfair Display serif headings over Inter. Fits boutique hotels, B&Bs, holiday cottages, tour operators, estate agents and new-build property developments.",
   tokens: WAYPOST_TOKENS,

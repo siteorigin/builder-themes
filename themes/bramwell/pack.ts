@@ -10,7 +10,7 @@ import { BRAMWELL_CONTENT } from './content';
 export const BRAMWELL = createPack({
   id: "bramwell",
   name: "Bramwell",
-  version: '0.1.0',
+  version: '0.2.0',
   license: "MIT-0",
   description: "A Swiss prospectus for professional services: IBM Plex Sans set large, a narrow information rail beside a wide field of evidence, numbered ruled rows instead of cards and square controls, in seven looks from petroleum to legal-pad yellow, persimmon and graphite. For consultants, accountants, law firms, recruiters, engineers, financial advisers and IT providers.",
   tokens: BRAMWELL_TOKENS,
