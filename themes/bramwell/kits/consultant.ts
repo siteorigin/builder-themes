@@ -22,6 +22,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { pictureOverForm } from './law-firm';
 import { tok } from '@catalogue/dsl';
 
 /** The index rows of a collection, each linking to its page. */
@@ -315,6 +316,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Start with a conversation', lead: 'Tell us about the business and what is getting in its way.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Tell {siteName} what you need help with and roughly when.' }, (b) => [
+        pictureOverForm(b, 'calls', 'Everybody’s calls', 'phone-notes'),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Tell us what is going on',

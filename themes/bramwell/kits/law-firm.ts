@@ -102,6 +102,12 @@ export function wordsOnPicture(b: ContentBuilder, id: string, o: { name: string;
   ]);
 }
 
+/** A picture over the form on phones and tablets, where the form's own drawing has no room. A wide screen keeps the drawing. */
+export function pictureOverForm(b: ContentBuilder, id: string, name: string, picture: string): string {
+  const shown = (aspectRatio: string, objectPosition: string) => ({ width: 'fill', aspectRatio, objectFit: 'cover', objectPosition, customCss: 'display: block' });
+  return b.image(id, sampleImage(picture), { name, styles: { base: { customCss: 'display: none' }, tablet: shown('2/1', '50% 12%'), phone: shown('3/2', '50% 50%') } });
+}
+
 /** The three solicitors, each where their work is done, and each a way to their own page. */
 function theThree(b: ContentBuilder): string {
   const person = (id: string, entryId: string, picture: string, name: string, work: string) =>

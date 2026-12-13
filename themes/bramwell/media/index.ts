@@ -106,6 +106,8 @@ export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("door-job", "Leaving the job", "A box packed with a plant, a mug and slippers by an open office door, a lanyard hanging from its handle"),
   photo("door-piano", "The piano on its way out", "An upright piano on a trolley, stuck fast in a front door"),
   photo("door-business", "Last day at the shop", "An apron on the hook of an open shop door, the keys and a cake with one candle on a stool"),
+  photo("phone-notes", "Can you just", "An office telephone almost buried under yellow sticky notes, the top one reading “Can you just”"),
+  photo("router-fan", "Keeping the internet cool", "An office router propped on two mugs with a desk fan blowing at it and a yellow umbrella taped to the wall above"),
   photo("impeller-bore", "Into the bore", "The bright turned rim and dark opening of a machined aluminum impeller, its blades running out of the picture"),
   photo("kit-box", "One job, one box", "An open plywood box packed with shafts, seals, bolts and a bracket, one part lifted out beside it"),
   photo("first-part", "The first part", "A machined aluminum housing still clamped in the vise, with a square and a caliper ready to measure it"),

@@ -29,7 +29,7 @@ import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { connect, wordsOnPicture } from './law-firm';
+import { connect, pictureOverForm, wordsOnPicture } from './law-firm';
 
 const PROJECTS = '@collection:projects';
 
@@ -396,6 +396,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask {siteName} for a quote or a conversation about your business’s IT.' }, (b) => [
+        pictureOverForm(b, 'improvised', 'The internet, for now', 'router-fan'),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Discuss your business needs',

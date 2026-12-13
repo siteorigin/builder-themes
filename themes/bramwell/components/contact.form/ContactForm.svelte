@@ -972,6 +972,13 @@
 		padding-block: var(--so-space-sm);
 		border-block-end: 1px solid var(--so-form-rule);
 	}
+	/* On a phone each way is one line, so the first question is never far down. */
+	@media (min-width: 360px) and (max-width: 767.98px) {
+		.so-form__direct-row {
+			grid-template-columns: 7.25rem minmax(0, 1fr);
+			align-items: baseline;
+		}
+	}
 	.so-form__direct-term {
 		display: flex;
 		align-items: baseline;
@@ -1968,7 +1975,7 @@
 	}
 	.so-form__body:where(.so-form--layout-through .so-form__body) {
 		position: relative;
-		margin-block-start: calc(var(--so-space-lg) + 5.5rem);
+		margin-block-start: calc(var(--so-space-sm) + 2.25rem);
 		padding: var(--so-space-lg) var(--so-space-md);
 		border: 0;
 		background: var(--so-color-surface);
@@ -1980,9 +1987,9 @@
 	.so-form__body:where(.so-form--layout-through .so-form__body)::before {
 		content: '';
 		position: absolute;
-		inset-block: -5.5rem auto;
+		inset-block: -2.25rem auto;
 		inset-inline: 0;
-		height: 5.5rem;
+		height: 2.25rem;
 		background: repeating-linear-gradient(to right, currentColor 0 var(--form-lane-line), transparent var(--form-lane-line) var(--form-lane));
 	}
 	.so-form__step-list:where(.so-form--layout-through .so-form__step-list) {
