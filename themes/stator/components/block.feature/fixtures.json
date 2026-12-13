@@ -105,5 +105,227 @@
 				}
 			}
 		}
+	},
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-review",
+				"alt": "A review request with a due date and a link to the design."
+			},
+			"title": "Ask for a review",
+			"description": "Add a reviewer and a due date to the task. The reply stays beside the design.",
+			"linkLabel": "See reviews",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"picture-beside": {
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-review",
+				"alt": "A review request with a due date and a link to the design."
+			},
+			"title": "Ask for a review",
+			"description": "Add a reviewer and a due date to the task. The reply stays beside the design.",
+			"linkLabel": "See reviews",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
+	},
+	"tall": {
+		"props": {
+			"image": {
+				"assetId": "@media:trailnote-new",
+				"alt": "A field note with space for a route, picture and location."
+			},
+			"title": "Take notes on the trail",
+			"description": "Save a note and a map pin before you move on.",
+			"linkLabel": "See the notebook",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/notes"
+			}
+		},
+		"variants": {
+			"layout": "beside"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"crop": {
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-review",
+				"alt": "A review request with a due date and a link to the design."
+			},
+			"title": "Ask for a review",
+			"description": "Add a reviewer and a due date to the task. The reply stays beside the design.",
+			"linkLabel": "See reviews",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			},
+			"pictureFit": "cover"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"aspectRatio": "16/9"
+				}
+			},
+			"image": {
+				"base": {
+					"objectPosition": "center"
+				}
+			}
+		}
+	},
+	"picture-alone": {
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-review",
+				"alt": "A review request with a due date and a link to the design."
+			},
+			"title": "",
+			"badge": "",
+			"description": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"beside": {
+		"props": {
+			"linkLabel": "See how assignment works",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/features/assign"
+			}
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"copy-only": {
+		"props": {
+			"linkLabel": "See how assignment works",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/features/assign"
+			},
+			"icon": "",
+			"badge": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"long-badge": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"badge": "EarlyAccessForAnyoneOnTheProductEngineeringTeam",
+			"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"small-slot": {
+		"props": {
+			"image": {
+				"assetId": "@media:trailnote-new",
+				"alt": "A field note with space for a route, picture and location."
+			},
+			"title": "Take notes on the trail",
+			"description": "Save a note and a map pin before you move on.",
+			"linkLabel": "See the notebook",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/notes"
+			},
+			"badge": "Test on the trail"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "17rem"
+				}
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"linkLabel": "Take a tour",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"all-empty": {
+		"props": {
+			"title": "",
+			"description": "",
+			"badge": "",
+			"icon": "",
+			"linkLabel": "No destination",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"beside-rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "عيّن كل مهمة",
+			"badge": "جديد",
+			"description": "امنح كل مهمة مسؤولا واحدا وتاريخا.",
+			"linkLabel": "اقرأ المزيد",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/x"
+			},
+			"image": {
+				"assetId": "@media:taskline-review",
+				"alt": "A review request with a due date and a link to the design."
+			}
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
 	}
 }
