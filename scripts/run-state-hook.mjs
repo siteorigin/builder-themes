@@ -69,7 +69,16 @@ function find(from) {
 
 const target = input.tool_input?.file_path ?? input.tool_input?.notebook_path;
 const base = input.cwd || process.cwd();
-const starts = [typeof target === 'string' ? dirname(resolve(base, target)) : undefined, input.cwd, process.env.CLAUDE_PROJECT_DIR, process.cwd()];
+// A shell command may reach another checkout by naming it (`git -C <dir>`, an absolute path): its run counts too.
+const named = [];
+if (typeof input.tool_input?.command === 'string') {
+  const words = input.tool_input.command.split(/[\s;&|()<>'"`=]+/).filter(Boolean);
+  words.forEach((w, k) => {
+    if (w.startsWith('/') || w.startsWith('~/')) named.push(resolve(base, w.replace(/^~/, process.env.HOME ?? '~')));
+    else if (words[k - 1] === '-C') named.push(resolve(base, w));
+  });
+}
+const starts = [typeof target === 'string' ? dirname(resolve(base, target)) : undefined, input.cwd, process.env.CLAUDE_PROJECT_DIR, process.cwd(), ...named.slice(0, 16)];
 let found;
 for (const s of starts) if (s && (found = find(s))) break;
 const root = found?.root;

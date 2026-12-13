@@ -6,7 +6,7 @@
  * shows changes, at the same commit or not.
  */
 import { execFileSync, spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -573,7 +573,26 @@ describe('a new-theme run, held to its steps', () => {
     sh('git', ['checkout', '-q', '-b', 'old-tooling']);
     write('shared/run-state-tree.ts', `${readFileSync(join(dir, 'shared/run-state-tree.ts'), 'utf8')}\n// an older revision\n`);
     commit('older tooling');
+    write(`themes/${T}/BRIEF.md`, '# Quill, stashed\n');
+    sh('git', ['stash', 'push', '-q', '-m', 'on old tooling']);
     sh('git', ['checkout', '-q', branch]);
+    // The previous checkout, and a stash made on it, bring the old tooling back.
+    expect(denied(bash('git checkout -'))).toBe(true);
+    expect(denied(bash('git switch -'))).toBe(true);
+    expect(denied(bash('git stash branch recover'))).toBe(true);
+    expect(denied(bash('git -C scripts -C .. reset --hard old-tooling'))).toBe(true);
+    sh('git', ['stash', 'drop', '-q']);
+    // A deleted tracked file is a path, not a revision.
+    rmSync(join(dir, `themes/${T}/BRIEF.md`));
+    expect(denied(bash(`git checkout themes/${T}/BRIEF.md`))).toBe(false);
+    sh('git', ['checkout', '--', `themes/${T}/BRIEF.md`]);
+    // Globs are matched as the shell matches them, a trailing slash kept; a bracket that isn't one is literal.
+    write('.tmp/snapshots/pre-theme/run-state-hook.mjs', '// older\n');
+    expect(denied(bash('rsync -a .tmp/snapshots/pre-*/ scripts/'))).toBe(true);
+    expect(denied(bash("rg -F 'state.receipts[' scripts/run-state.ts"))).toBe(false);
+    write('.tmp/pkg/dist/x.js', '\n');
+    expect(denied(bash('rm -rf .tmp/*/dist'))).toBe(false);
+    expect(denied(bash('rm -rf */run-state.ts'))).toBe(true);
     expect(denied(bash("git restore --source=old-tooling -- 'shared/*.ts'"))).toBe(true);
     expect(denied(bash("git -C scripts restore --source=old-tooling -- ':(top)shared/run-state-tree.ts'"))).toBe(true);
     expect(denied(bash('git reset --hard old-tooling'))).toBe(true);
@@ -646,7 +665,15 @@ describe('a new-theme run, held to its steps', () => {
       }).stdout;
     // From the linked checkout, and from the primary one, which holds no run of its own.
     expect(write(linked)).toMatch(/"deny"/);
-    expect(write(main)).toMatch(/"deny"/);
+    expect(write(main)).toMatch(/run's state changes only through/);
+    expect(existsSync(join(main, '.git', 'new-theme'))).toBe(false);
+    const shell = spawnSync('node', [join(linked, 'scripts/run-state-hook.mjs')], {
+      cwd: main,
+      encoding: 'utf8',
+      input: JSON.stringify({ hook_event_name: 'PreToolUse', session_id: 'S', tool_name: 'Bash', cwd: main, tool_input: { command: `rm ${join(linked, 'scripts/run-state-hook.mjs')}` } }),
+      env: { ...process.env, CLAUDE_PROJECT_DIR: main },
+    }).stdout;
+    expect(shell).toMatch(/holds the run/);
     rmSync(linked, { recursive: true, force: true });
     rmSync(main, { recursive: true, force: true });
   });

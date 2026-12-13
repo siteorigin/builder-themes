@@ -451,23 +451,43 @@ export function bashProblem(
     }
   };
   /**
-   * The paths a shell word names: a glob in its last segment matched against the folder (as the shell would, hidden
-   * names only by a pattern that starts with a dot), or for a glob deeper in the path the deepest folder without one.
+   * The paths a shell word names, globs matched as the shell matches them (hidden names only by a pattern starting with
+   * a dot) segment by segment, and a trailing slash kept; a word that matches nothing stands for itself.
    */
   const globbed = (word: string): string[] => {
     if (!/[*?[]/.test(word)) return [word];
-    const parts = expand(word).split(sep);
-    const at = parts.findIndex((part) => /[*?[]/.test(part));
-    const folder = parts.slice(0, at).join(sep) || sep;
-    if (at < parts.length - 1) return [folder];
-    const pattern = parts[at];
-    const re = new RegExp(`^${pattern.replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`);
-    try {
-      const found = readdirSync(folder).filter((n) => re.test(n) && (pattern.startsWith('.') || !n.startsWith('.')));
-      return found.length ? found.map((n) => join(folder, n)) : [word];
-    } catch {
-      return [word];
-    }
+    const slash = word.endsWith('/') ? '/' : '';
+    const abs = expand(word);
+    const parts = abs.split(sep).filter(Boolean);
+    const matcher = (pattern: string): ((name: string) => boolean) => {
+      let source = '';
+      for (let k = 0; k < pattern.length; k++) {
+        const c = pattern[k];
+        const close = c === '[' ? pattern.indexOf(']', k + 2) : -1;
+        if (c === '*') source += '.*';
+        else if (c === '?') source += '.';
+        else if (close > 0) {
+          source += `[${pattern.slice(k + 1, close).replace(/^!/, '^').replace(/[\\\]]/g, '\\$&')}]`;
+          k = close;
+        } else source += c.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+      }
+      const re = new RegExp(`^${source}$`);
+      return (name) => re.test(name) && (pattern.startsWith('.') || !name.startsWith('.'));
+    };
+    const walk = (base: string, rest: string[]): string[] => {
+      if (!rest.length) return [base];
+      const [part, ...more] = rest;
+      if (!/[*?[]/.test(part)) return walk(join(base, part), more);
+      let names: string[];
+      try {
+        names = readdirSync(base).filter(matcher(part));
+      } catch {
+        return [];
+      }
+      return names.flatMap((n) => walk(join(base, n), more));
+    };
+    const found = walk(sep, parts);
+    return found.length ? found.map((f) => f + slash) : [word];
   };
   /** A direct write to one file: what holds the run is refused, and a file in the checkout is held to the step. */
   const writeTo = (target: string, what: string): string | undefined => {
@@ -556,11 +576,12 @@ export function bashProblem(
       let i = 0;
       let gitDir = dir;
       while (i < args.length && args[i].startsWith('-')) {
-        if (args[i] === '-C') gitDir = expand(args[i + 1] ?? '.');
+        if (args[i] === '-C') gitDir = expand(args[i + 1] ?? '.', gitDir);
         i += ['-C', '-c', '--git-dir', '--work-tree'].includes(args[i]) ? 2 : 1;
       }
       const sub = args[i];
-      const rest = args.slice(i + 1);
+      // `-` is the previous checkout, for checkout and switch as for cd.
+      const rest = args.slice(i + 1).map((x) => (x === '-' && (sub === 'checkout' || sub === 'switch') ? '@{-1}' : x));
       // Only this checkout's own repository: the Builder submodule or another clone keeps its own history.
       if (topLevel(gitDir) !== realRoot) continue;
       if (sub === 'add' || sub === 'rm' || sub === 'mv') staged = true;
@@ -595,11 +616,24 @@ export function bashProblem(
           return realPath(expand(at < 0 ? path : parts.slice(0, at).join('/') || '.', base));
         };
         const specs = dd >= 0 ? rest.slice(dd + 1) : plain;
+        /** Whether Git reads a word as a commit rather than a path. */
+        const isRevision = (word: string): boolean => {
+          try {
+            io.git(gitDir, ['rev-parse', '--verify', '--quiet', `${word}^{commit}`]);
+            return true;
+          } catch {
+            return false;
+          }
+        };
         // Where the files come from, and whether the command moves the whole tree.
         let source: string | undefined;
         let sweeps = (sub === 'reset' && flags.some((f) => ['--hard', '--merge', '--keep'].includes(f))) || (sub === 'stash' && !['list', 'show', 'branch'].includes(plain[0] ?? ''));
         let pathspecs = specs;
-        if (sub === 'restore') {
+        if (sub === 'stash' && plain[0] === 'branch') {
+          // A new branch at the commit the stash was made on, with the stash applied.
+          source = `${plain[2] ?? 'stash@{0}'}^1`;
+          sweeps = true;
+        } else if (sub === 'restore') {
           for (let k = 0; k < rest.length; k++) {
             if (rest[k] === '-s' || rest[k] === '--source') source = rest[k + 1];
             else if (rest[k].startsWith('--source=')) source = rest[k].slice(9);
@@ -616,7 +650,7 @@ export function bashProblem(
           } else if (dd >= 0) {
             source = before[0];
             pathspecs = specs;
-          } else if (before.length && !existsSync(expand(before[0], gitDir))) {
+          } else if (before.length && isRevision(before[0])) {
             // A revision first: the rest are paths, or with none the whole tree moves to it.
             source = before[0];
             pathspecs = before.slice(1);
