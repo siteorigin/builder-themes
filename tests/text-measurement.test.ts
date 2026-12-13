@@ -18,6 +18,7 @@ interface Glyph {
   top: number;
   bottom: number;
   ch: string;
+  initial?: boolean;
 }
 const measurement = runInNewContext(TEXT_MEASUREMENT) as {
   groupLines: (glyphs: Glyph[], lineHeight: number) => string[];
@@ -58,6 +59,10 @@ describe('lines and their numbers', () => {
     // An opening set large on lines of its own (48 px type on a 56 px line), then the body below it.
     const large = [...[...'First words'].map((ch) => box(ch, 46, 48)), ...[...'set large'].map((ch) => box(ch, 102, 48)), ...glyphs(['then body', 'text', 'ends'], { first: 112 })];
     expect(group(large)).toEqual(['First words', 'set large', 'then body', 'text', 'ends']);
+    // An opening of one letter set as a block of its own is a line, not a drop initial.
+    const letter = [{ ...box('I', 46, 48), initial: false }, ...glyphs(['then body', 'text'], { first: 56 })];
+    expect(group(letter)).toEqual(['I', 'then body', 'text']);
+    expect(group([box('I', 46, 48), ...glyphs(['then body', 'text'], { first: 56 })])).toEqual(['Ithen body', 'text']);
   });
 
   it('judges three lines or more on the median of every line but the last, and the longest of all', () => {
@@ -181,16 +186,19 @@ describe('in the browser', () => {
     const rows = await paragraphsOf(`<!doctype html><html><head><style>${FACES} body { margin: 0; font: 16px/24px 'T Inter'; } p { margin: 0 0 1em; inline-size: 40em; }</style></head><body>
       <p>First line with <a href="#">a link</a>   and <em>emphasis</em>,<br>a second   line\n   of text,<br>last.</p>
       <p>Soft hy­phens count nothing,<br>and cáfé is four letters,<br>an emoji 👩‍👩‍👧 is one.</p>
+      <p>A name <span style="display: inline-flex; flex-direction: column-reverse; vertical-align: text-bottom; margin-block-start: -2rem; line-height: normal"><span>written</span><span style="font-size: 20px">Over it</span></span> sits above,<br>a second line,<br>last.</p>
       <p dir="rtl" lang="ar">مرحبا بالعالم <span dir="ltr">Builder 2</span> هنا<br>سطر ثان<br>ثالث</p>
       <p>Two lines<br>only.</p>
     </body></html>`);
     expect(rows.map((r) => r.lineChars)).toEqual([
       ['First line with a link and emphasis,'.length, 'a second line of text,'.length, 'last.'.length],
       ['Soft hyphens count nothing,'.length, 'and café is four letters,'.length, 'an emoji x is one.'.length],
+      // A box set on the line counts with it, whatever it holds above the line.
+      ['A name writtenOver it sits above,'.length, 'a second line,'.length, 'last.'.length],
       ['مرحبا بالعالم Builder 2 هنا'.length, 'سطر ثان'.length, 'ثالث'.length]
     ]);
     expect(rows[0]).toMatchObject({ index: 0, medianFullLine: 29, longestLine: 36, width: 640 });
-    expect(rows.map((r) => r.index)).toEqual([0, 1, 2]);
+    expect(rows.map((r) => r.index)).toEqual([0, 1, 2, 3]);
   });
 
   it('reads the breaks the browser chose, matching a count word by word', async (ctx) => {

@@ -67,19 +67,22 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
   const INVISIBLE = /^[­​-‍⁠﻿]+$/;
 
   /**
-   * Glyphs, in the order the text runs, into lines: each glyph is { top, bottom, ch } (its box and its characters, a
-   * space as ' '). Glyphs of one line sit on one baseline, so their boxes' bottoms lie close together whatever their
-   * size, direction or place across the line: a glyph stays on the line while its bottom is within 0.4 of a line-height
-   * of the line's lowest, and starts the next line otherwise (a line below, or the top of the next column). A glyph
-   * taller than one and a half lines with no tall neighbour (a drop initial) joins the line it is beside without
-   * starting one. Returns each line's text, its edges trimmed; a line of nothing but spaces is no line.
+   * Glyphs, in the order the text runs, into lines: each glyph is { top, bottom, ch, initial } (its box, its characters,
+   * a space as ' ', and false when it cannot be a drop initial). Glyphs of one line sit on one baseline, so their boxes'
+   * bottoms lie close together whatever their size, direction or place across the line: a glyph stays on the line while
+   * its bottom is within 0.4 of a line-height of the line's lowest, and starts the next line otherwise (a line below, or
+   * the top of the next column). A glyph taller than one and a half lines with no tall neighbour (a drop initial) joins
+   * the line it is beside without starting one, unless it is marked as never one. Returns each line's text, its edges
+   * trimmed; a line of nothing but spaces is no line.
    */
   function groupLines(glyphs, lineHeight) {
     const tall = (g) => Boolean(g) && g.bottom - g.top > lineHeight * 1.5;
+    // A drop initial: tall, alone, and in the paragraph's own run of text or a float beside it.
+    const initial = (g, i) => g.initial !== false && tall(g) && !tall(glyphs[i - 1]) && !tall(glyphs[i + 1]);
     const lines = [];
     let pending = '';
     glyphs.forEach((g, i) => {
-      if (tall(g) && !tall(glyphs[i - 1]) && !tall(glyphs[i + 1])) {
+      if (initial(g, i)) {
         if (lines.length) lines[lines.length - 1].text += g.ch;
         else pending += g.ch;
         return;
@@ -112,6 +115,23 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
     return Number.isFinite(lh) ? lh : px(style.fontSize) * 1.2;
   }
 
+  /**
+   * Where a text node's glyphs sit in the paragraph's lines. Inside an atomic inline box (inline-block, inline-flex,
+   * inline-grid), the box sits on the line, whatever its content does inside it (a name written in over the line), so
+   * its glyphs take the box's place. Inside a block of the paragraph's own (an opening set on lines of its own), they
+   * make lines of their own and are never a drop initial; only text in the paragraph's own run, or in a float, may be.
+   */
+  function frameOf(node, p) {
+    let atomic = null;
+    let block = false;
+    for (let el = node.parentElement; el && el !== p; el = el.parentElement) {
+      const style = getComputedStyle(el);
+      if (/^inline-/.test(style.display)) atomic = el;
+      else if (style.display !== 'inline' && style.display !== 'contents' && style.float === 'none') block = true;
+    }
+    return { atomic, initial: !block && !atomic };
+  }
+
   /** The glyphs of a paragraph as laid out, through links, emphasis and any other inline markup. */
   function glyphsOf(p) {
     const glyphs = [];
@@ -119,6 +139,8 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
     const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (node.parentElement && node.parentElement.closest('.so-visually-hidden, [hidden]')) continue;
+      const { atomic, initial } = frameOf(node, p);
+      const frame = atomic && atomic.getBoundingClientRect();
       let offset = 0;
       for (const g of graphemes(node.data)) {
         const start = offset;
@@ -130,7 +152,8 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
         // A space the browser collapsed, or one a line ends on, has no box worth counting.
         const space = /^\s+$/.test(g);
         if (!rect || (space && rect.width === 0)) continue;
-        glyphs.push({ top: rect.top, bottom: rect.bottom, ch: space ? ' ' : g });
+        const box = frame || rect;
+        glyphs.push({ top: box.top, bottom: box.bottom, initial, ch: space ? ' ' : g });
       }
     }
     return glyphs;
@@ -267,5 +290,8 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
     }
   }
 
-  return { groupLines, lineStats, paragraphs, faceWidth };
+  /** A paragraph's lines as laid out, each line's text. */
+  const linesOf = (p) => groupLines(glyphsOf(p), lineHeightOf(getComputedStyle(p)));
+
+  return { groupLines, lineStats, linesOf, paragraphs, faceWidth };
 })()`;
