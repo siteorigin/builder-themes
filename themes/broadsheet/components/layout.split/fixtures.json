@@ -980,5 +980,367 @@
 				}
 			}
 		}
+	},
+	"primary-at-end": {
+		"variants": {
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The last ferry",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "On weekday evenings, eleven people still cross the river by ferry. Each has a different answer to a question they have heard for years. Why spend eleven minutes on the water when the new bridge is free?"
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Field notes",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "West quay, 6 pm. Five bicycles, a dog and a box of early apples."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"end-with-rule": {
+		"variants": {
+			"side": "end",
+			"divider": "line",
+			"tone": "muted"
+		},
+		"slots": {
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Field notes",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "West quay, 6 pm. Five bicycles, a dog and a box of early apples."
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The last ferry",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "On weekday evenings, eleven people still cross the river by ferry. Each has a different answer to a question they have heard for years. Why spend eleven minutes on the water when the new bridge is free?"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"end-with-pinned-rail": {
+		"variants": {
+			"side": "end",
+			"divider": "line",
+			"sticky": "pin-secondary",
+			"tone": "inverse"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The last ferry",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "On weekday evenings, eleven people still cross the river by ferry. Each has a different answer to a question they have heard for years. Why spend eleven minutes on the water when the new bridge is free?"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Between the long pieces, shorter dispatches record what the writers found along the way: a tollbooth turned into a café, a bridge named after a woman nobody remembers, a ferry timetable that has not changed since 1964."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "As always, the issue closes with letters from readers, including three corrections to the autumn issue and a long reply from a retired lock keeper on the canals we left out."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Field notes",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "West quay, 6 pm. Five bicycles, a dog and a box of early apples."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"secondary-alone": {
+		"variants": {
+			"side": "end",
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Field notes",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "West quay, 6 pm. Five bicycles, a dog and a box of early apples."
+				}
+			]
+		}
+	},
+	"end-without-rail": {
+		"variants": {
+			"side": "end",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The last ferry",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "On weekday evenings, eleven people still cross the river by ferry. Each has a different answer to a question they have heard for years. Why spend eleven minutes on the water when the new bridge is free?"
+				}
+			],
+			"secondary": []
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"side": "end",
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "آخر عبّارة",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "يعبر النهر أحد عشر راكبًا كل مساء. التقيناهم عند الرصيف وسألناهم لماذا اختاروا العبّارة بعد افتتاح الجسر الجديد."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "من دفتر الميدان",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "الرصيف الغربي، الساعة السادسة مساءً."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"nested-sides": {
+		"variants": {
+			"tone": "inverse",
+			"side": "end",
+			"sticky": "pin-secondary",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"component": "layout.split",
+					"variants": {
+						"side": "start"
+					},
+					"slots": {
+						"primary": [
+							{
+								"kind": "text",
+								"tag": "h2",
+								"text": "The last ferry",
+								"styles": {
+									"base": {
+										"textStyle": {
+											"token": "text.h2"
+										}
+									}
+								}
+							},
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "On weekday evenings, eleven people still cross the river by ferry. Each has a different answer to a question they have heard for years. Why spend eleven minutes on the water when the new bridge is free?"
+							}
+						],
+						"secondary": [
+							{
+								"kind": "text",
+								"tag": "h3",
+								"text": "Field notes",
+								"styles": {
+									"base": {
+										"textStyle": {
+											"token": "text.h3"
+										}
+									}
+								}
+							},
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "West quay, 6 pm. Five bicycles, a dog and a box of early apples."
+							}
+						]
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "The crossings issue",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
 	}
 }
