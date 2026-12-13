@@ -8,7 +8,26 @@
 	"long-caption": {
 		"props": {
 			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:alder-mend",
+				"alt": "",
+				"decorative": true
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Thread a needle and double the thread. Begin from inside the shirt. Sew through the four holes in pairs. Wind the thread around the stem, then tie it off on the inside."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Allstepsandthecompleteequipmentlistfromtheworkshop"
 		}
 	},
 	"every-control": {
@@ -40,6 +59,147 @@
 					"aspectRatio": "21/9"
 				}
 			}
+		}
+	},
+	"shirt-care": {
+		"props": {
+			"title": "Replacing a shirt button",
+			"poster": {
+				"assetId": "@media:alder-mend",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The spare button lives in the side seam.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Thread a needle and double the thread. Begin from inside the shirt. Sew through the four holes in pairs. Wind the thread around the stem, then tie it off on the inside."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		},
+		"variants": {
+			"tone": "card",
+			"shape": "square"
+		}
+	},
+	"wear-it": {
+		"props": {
+			"title": "Two ways to wear it",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"playback": "loop",
+			"poster": {
+				"assetId": "@media:alder-behind",
+				"alt": "",
+				"decorative": true
+			}
+		},
+		"variants": {
+			"shape": "portrait",
+			"tone": "campaign"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/12345678"
+			},
+			"title": "خياطة زر القميص",
+			"poster": {
+				"assetId": "@media:alder-mend",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "الزر الاحتياطي موجود في الخياطة الجانبية.",
+			"transcriptLabel": "نص الفيديو",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "مرّر الإبرة في ثقبين ثم في الثقبين الآخرين. اربط الخيط من الداخل."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"shape": "wide",
+			"tone": "inverse"
+		}
+	},
+	"no-title": {
+		"props": {
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "  "
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"title": "Replacing a shirt button",
+			"poster": {
+				"assetId": "@media:alder-mend",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The spare button lives in the side seam.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Thread a needle and double the thread. Begin from inside the shirt. Sew through the four holes in pairs. Wind the thread around the stem, then tie it off on the inside."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"url": {
+				"url": ""
+			}
+		}
+	},
+	"empty-file": {
+		"props": {
+			"url": {
+				"url": ""
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "   "
+						}
+					]
+				}
+			],
+			"caption": "Orphan"
 		}
 	}
 }

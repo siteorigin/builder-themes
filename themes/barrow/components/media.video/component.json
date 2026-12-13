@@ -2,7 +2,7 @@
 	"componentId": "media.video",
 	"contractVersion": 1,
 	"name": "Video",
-	"description": "One video in a widescreen frame that fits every screen, under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a studio tour, a product demo or a talk.",
+	"description": "Show a product in use. Run the film across the page or beside a product card, key facts or instructions. Add a transcript and a link to shop. Supports video files, YouTube and Vimeo.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -26,12 +26,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,14 +71,15 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"title": {
 			"type": "string",
 			"label": "Video title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the video is, such as “Tour of our studio”. Screen readers announce it, and the Play button shows it."
+			"description": "A short name for the video. This is announced to screen readers and shown on the play button for a hosted video."
 		},
 		"url": {
 			"type": "video",
@@ -111,12 +114,60 @@
 				}
 			],
 			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 300,
+			"description": "A line below the picture, such as a credit or the name of the product shown."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Give the spoken words and describe what happens in the picture. Include captions in your original video too.",
+			"group": "Transcript"
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60,
+			"group": "Transcript"
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false,
+			"group": "Transcript"
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"maxLength": 72,
+			"group": "Link"
+		},
+		"link": {
+			"type": "link",
+			"label": "Link to",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Link",
+			"description": "Point to a product page, care guide or collection."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"caption",
+		"transcript",
+		"linkLabel"
 	],
 	"parts": {
 		"root": {
@@ -136,7 +187,37 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--video-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide film"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					],
+					"description": "Twelfths of the space used by the introduction when it sits beside the film."
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -177,7 +258,43 @@
 			"label": "Player",
 			"styleControls": [
 				"maxWidth",
-				"aspectRatio"
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -197,6 +314,241 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"shape": {
+			"label": "Frame",
+			"prop": "variant_shape",
+			"default": "wide",
+			"options": {
+				"wide": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "full",
+			"options": {
+				"full": {
+					"label": "Full width"
+				},
+				"reading": {
+					"label": "Reading width"
+				},
+				"beside": {
+					"label": "Beside the film"
+				}
+			}
 		}
+	},
+	"slots": {
+		"offer": {
+			"label": "In the film",
+			"description": "Link the product shown, list specifications or offer the instructions as a download.",
+			"componentIds": [
+				"shop.product-card",
+				"block.facts",
+				"block.download",
+				"block.callout"
+			],
+			"max": 1
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"video",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"video__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"video__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"video__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"video__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"video__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.86
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"video__offer"
+								],
+								"slot": "offer"
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"video__media"
+						],
+						"children": [
+							{
+								"tag": "figure",
+								"classes": [
+									"video__figure"
+								],
+								"children": [
+									{
+										"tag": "figcaption",
+										"classes": [
+											"video__caption"
+										],
+										"part": "caption",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"opacity": 0.86
+											}
+										},
+										"text": {
+											"prop": "caption"
+										}
+									}
+								]
+							},
+							{
+								"tag": "details",
+								"classes": [
+									"video__transcript"
+								],
+								"children": [
+									{
+										"tag": "summary",
+										"classes": [
+											"video__summary"
+										],
+										"part": "transcriptLabel",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"video__label"
+												],
+												"text": {
+													"prop": "transcriptLabel"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"video__transcript-text"
+										],
+										"part": "transcript",
+										"text": {
+											"prop": "transcript",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
