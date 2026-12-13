@@ -203,6 +203,14 @@
 				"maxWidth"
 			]
 		},
+		"searchForm": {
+			"nodeId": "searchForm",
+			"label": "Search form",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
 		"field": {
 			"nodeId": "field",
 			"label": "Search box",

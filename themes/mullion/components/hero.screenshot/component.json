@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a page that leads with one wide picture: a heading beside a short statement and up to two actions, then the picture across the full width with its caption beneath. No window chrome; the Titled frame adds the picture's title as a small line above it.",
+	"description": "An opening for a page that leads with one wide picture: a line of display type with a short statement and up to two actions beside it, then the picture across the page, or edge to edge, with its caption beneath. The caption can name the work and link to it. No window chrome; the Titled frame adds the picture's title as a small line above it.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -128,7 +128,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A wide picture: a screenshot of the product, a sample page, or a photograph of the work. It is cropped to 2:1 on wide screens (13:5 edge to edge) and 3:2 on a phone (12:5 edge to edge), around its Image focus.",
 			"group": "Picture"
 		},
 		"frameTitle": {
@@ -136,6 +136,23 @@
 			"label": "Picture title",
 			"default": "",
 			"description": "Shown above the picture in the Titled frame, such as the project's name. Leave it empty for none.",
+			"group": "Picture"
+		},
+		"captionTitle": {
+			"type": "string",
+			"label": "Work title",
+			"default": "",
+			"description": "The name of the pictured work, at the start of its caption.",
+			"group": "Picture"
+		},
+		"captionLink": {
+			"type": "link",
+			"label": "Work link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the work's name leads, such as its own page.",
 			"group": "Picture"
 		},
 		"caption": {
@@ -154,6 +171,7 @@
 		"primaryLabel",
 		"secondaryLabel",
 		"frameTitle",
+		"captionTitle",
 		"caption",
 		"image"
 	],
@@ -245,12 +263,33 @@
 							"tag": "figure",
 							"children": [
 								{
-									"kind": "text",
-									"id": "caption",
+									"kind": "element",
+									"id": "label",
 									"tag": "figcaption",
-									"text": {
-										"$prop": "caption"
-									}
+									"children": [
+										{
+											"kind": "link",
+											"id": "captionTitle",
+											"link": {
+												"$prop": "captionLink"
+											},
+											"label": {
+												"$prop": "captionTitle"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "captionTitle"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "caption",
+											"tag": "span",
+											"text": {
+												"$prop": "caption"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -296,7 +335,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 7,
+					"default": 6,
 					"presets": [
 						{
 							"value": 4,
@@ -412,6 +451,15 @@
 				"maxWidth"
 			]
 		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Title above the picture",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"marginBlockEnd"
+			]
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Picture frame",
@@ -429,12 +477,28 @@
 				"objectPosition"
 			]
 		},
+		"label": {
+			"nodeId": "label",
+			"label": "Caption line",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"captionTitle": {
+			"nodeId": "captionTitle",
+			"label": "Work title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"caption": {
 			"nodeId": "caption",
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -492,6 +556,19 @@
 				},
 				"window": {
 					"label": "Titled"
+				}
+			}
+		},
+		"width": {
+			"label": "Picture width",
+			"prop": "variant_width",
+			"default": "content",
+			"options": {
+				"content": {
+					"label": "Page width"
+				},
+				"full": {
+					"label": "Edge to edge"
 				}
 			}
 		}

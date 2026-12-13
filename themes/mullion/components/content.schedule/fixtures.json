@@ -1023,5 +1023,70 @@
 				}
 			]
 		}
+	},
+	"day-least": {
+		"props": {
+			"heading": "Everything that happens across the long weekend of the annual neighbourhood arts and makers festival",
+			"items": [
+				{
+					"day": "Saturday, the first day of the festival weekend",
+					"time": "10:00 am – 12:30 pm, then again from 2:00 pm",
+					"title": "An unusually long session title that runs over two or three lines on a phone to check the rail holds",
+					"details": "A long description that keeps going so the details wrap several times and the hairline beside it keeps running down the side of the item without a break.",
+					"place": "The large marquee on the village green, beside the church"
+				},
+				{
+					"day": "Saturday, the first day of the festival weekend",
+					"time": "All day",
+					"title": "Stalls"
+				},
+				{
+					"time": "",
+					"title": "An item with no time"
+				}
+			]
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:dayShare": 3
+				}
+			}
+		}
+	},
+	"day-most": {
+		"props": {},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:dayShare": 6
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {},
+		"overrides": {
+			"days": {
+				"base": {
+					"rowGap": "128px"
+				}
+			},
+			"dayGroup": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"item": {
+				"base": {
+					"rowGap": "20px"
+				}
+			},
+			"details": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
 	}
 }

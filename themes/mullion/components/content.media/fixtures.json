@@ -391,5 +391,55 @@
 				"target": "https://example.com/project"
 			}
 		}
+	},
+	"handles-set": {
+		"variants": {
+			"layout": "media-end"
+		},
+		"props": {
+			"heading": "The long house",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A long, low house of timber and brick, set into a meadow so that the eaves are the first thing you see. We worked with the family for a year before the first drawing was made."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"caption": "The long house, concept visualisation, 2025.",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Brief and site study"
+				},
+				{
+					"id": "item-2",
+					"text": "Concept design"
+				}
+			],
+			"actionLabel": "Enquire about a project",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"frame": {
+				"base": {
+					"rowGap": "32px"
+				}
+			}
+		}
 	}
 }

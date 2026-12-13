@@ -77,5 +77,19 @@
 			"retryLabel": "Try once more",
 			"headingLevel": "h2"
 		}
+	},
+	"handles-set": {
+		"props": {
+			"showVendor": true,
+			"optionStyle": "swatches",
+			"buttonLabel": "A button label"
+		},
+		"overrides": {
+			"thumbnails": {
+				"base": {
+					"gap": "24px"
+				}
+			}
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "A process in order: numbered steps, each with a title and a short description, and an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -245,8 +245,40 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available width the heading takes beside the steps, in the split layout from desktop up. The steps take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide steps"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"introRail": {
+			"nodeId": "introRail",
+			"label": "Introduction column",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -274,6 +306,21 @@
 				"maxWidth"
 			]
 		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": []
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			],
+			"list": "steps"
+		},
 		"marker": {
 			"nodeId": "marker",
 			"label": "Marker",
@@ -298,7 +345,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -322,6 +370,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"introRail",
+				"list"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

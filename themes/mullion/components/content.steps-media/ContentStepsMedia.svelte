@@ -18,6 +18,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -26,6 +27,15 @@
 		class: className = ''
 	} = $props();
 
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
+
 	const uid = $props.id();
 
 	/** The step the visitor chose; until then (or once it is removed) the first is open. */
@@ -33,10 +43,13 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const open = $derived(activeItem(steps, chosen, 0));
 
+	/** Published with no pictures at all, the steps take the whole measure. */
+	const pictured = $derived(so_editing === true || (steps ?? []).some((step) => has(step.image)));
+
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
 	/** What a step's button opens: its description, when it has one, and its picture. */
-	const controls = (step) => [has(step.description) && detailsId(step), pictureId(step)].filter(Boolean).join(' ');
+	const controls = (step) => [has(step.description) && detailsId(step), pictured && pictureId(step)].filter(Boolean).join(' ');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -48,7 +61,7 @@
 	<div class={['tour__stage', so_o?.stage]}>
 		{#each steps as step (step.id)}
 			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+				<SoImage image={step.image} sizes={cropped(step.image, 3 / 2, 'auto, (min-width: 1320px) 820px, (min-width: 768px) 62vw, 100vw')} class={['tour__picture', so_o?.picture]} />
 			</figure>
 		{/each}
 	</div>
@@ -70,7 +83,7 @@
 		{/if}
 		{#if has(steps)}
 			<div class={['tour__layout', so_o?.layout]}>
-				{#if variant_layout === 'media-first'}{@render pictures()}{/if}
+				{#if pictured && variant_layout === 'media-first'}{@render pictures()}{/if}
 				<ol class={['tour__steps', so_o?.list]}>
 					{#each steps as step (step.id)}
 						<li class={['tour__step', open === step.id && 'tour__step--open', so_o?.step, so_oi?.[step.id]?.step]}>
@@ -94,7 +107,7 @@
 						</li>
 					{/each}
 				</ol>
-				{#if variant_layout !== 'media-first'}{@render pictures()}{/if}
+				{#if pictured && variant_layout !== 'media-first'}{@render pictures()}{/if}
 			</div>
 		{/if}
 	</div>
@@ -102,8 +115,8 @@
 
 <style>
 	.tour {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--tour-quiet: var(--so-color-muted);
@@ -217,6 +230,18 @@
 	}
 	:where(.tour__step--open) :global(.tour__trigger) {
 		color: inherit;
+	}
+	/* A closed step ends in a plus, so it reads as something to open. */
+	:where(.tour__step:not(.tour__step--open)) :global(.tour__trigger)::after {
+		content: '';
+		flex: none;
+		align-self: center;
+		width: 11px;
+		height: 11px;
+		margin-inline-start: auto;
+		background:
+			linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+			linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
 	}
 	.tour__text {
 		max-width: 32em;

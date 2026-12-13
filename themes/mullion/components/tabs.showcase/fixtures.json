@@ -49,7 +49,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-kitchen-1",
-						"alt": "A calm kitchen with timber cabinets and a stone worktop"
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
 					}
 				},
 				{
@@ -74,7 +74,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-reading-1",
-						"alt": "A reading corner with an armchair and shelves of books"
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
 					}
 				}
 			]
@@ -529,7 +529,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-kitchen-1",
-						"alt": "مطبخ هادئ بخزائن خشبية وسطح من الحجر"
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
 					}
 				},
 				{
@@ -554,7 +554,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-reading-1",
-						"alt": "ركن قراءة فيه كرسي ورفوف كتب"
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
 					}
 				}
 			]
@@ -614,7 +614,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-kitchen-1",
-						"alt": "木の収納と石の天板のある落ち着いたキッチン"
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
 					}
 				},
 				{
@@ -639,7 +639,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-reading-1",
-						"alt": "肘掛け椅子と本棚のある読書コーナー"
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
 					}
 				}
 			]
@@ -695,7 +695,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-kitchen-1",
-						"alt": "A calm kitchen with timber cabinets and a stone worktop"
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
 					}
 				},
 				{
@@ -720,7 +720,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-reading-1",
-						"alt": "A reading corner with an armchair and shelves of books"
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
 					}
 				}
 			]
@@ -783,7 +783,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-kitchen-1",
-						"alt": "A calm kitchen with timber cabinets and a stone worktop"
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
 					}
 				},
 				{
@@ -808,7 +808,7 @@
 					},
 					"image": {
 						"assetId": "@media:in-reading-1",
-						"alt": "A reading corner with an armchair and shelves of books"
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
 					}
 				}
 			]
@@ -917,6 +917,118 @@
 		"props": {
 			"lead": "",
 			"tabs": []
+		}
+	},
+	"handles-set": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Design",
+					"icon": "pen-tool",
+					"heading": "Plans drawn around how you live",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price."
+								}
+							]
+						}
+					],
+					"actionLabel": "See recent projects",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/projects"
+					},
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "Material samples and drawings spread across a studio table"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Build",
+					"icon": "hammer",
+					"heading": "One team from demolition to handover",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Care",
+					"icon": "shield-check",
+					"heading": "Looked after long after we leave",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"tab": {
+				"base": {
+					"paddingBlock": "16px",
+					"paddingInline": "20px",
+					"minHeight": "64px"
+				}
+			},
+			"panel": {
+				"base": {
+					"rowGap": "56px"
+				}
+			},
+			"panelCopy": {
+				"base": {
+					"rowGap": "28px"
+				}
+			},
+			"panelText": {
+				"base": {
+					"maxWidth": "16em"
+				}
+			},
+			"panelAction": {
+				"base": {
+					"paddingBlock": "16px",
+					"paddingInline": "24px",
+					"minHeight": "64px"
+				}
+			}
 		}
 	}
 }

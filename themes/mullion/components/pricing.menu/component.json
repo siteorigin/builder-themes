@@ -241,6 +241,46 @@
 				"maxWidth"
 			]
 		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Price groups",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category takes beside its items, from desktop up, where categories stand beside them; a tablet gives it one more.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide menu"
+						},
+						{
+							"value": 3,
+							"label": "Original"
+						},
+						{
+							"value": 4,
+							"label": "Wide category"
+						}
+					]
+				}
+			}
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Category and its items",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"category": {
 			"nodeId": "category",
 			"label": "Category headings",
@@ -253,7 +293,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"name": {

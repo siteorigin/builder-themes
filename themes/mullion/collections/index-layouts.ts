@@ -3,12 +3,13 @@
  * cards. Each entry is one link: its picture, then a caption under it set like a gallery label (the title, then a
  * small line of what, where and when). The archive's own heading, filters and page links come before and after.
  *
- * Two hangs. Plates crop every picture to one landscape shape in two wide columns, for practices whose projects are
- * photographed alike (houses, rooms). Hung on a line keeps every picture at its own proportions, all at one height,
- * as many to a row as fit, left to right, with one gutter between them and the row's slack at its end (as a wall is
- * hung), so an upright picture is never left in a half-empty column and each row's captions read across as one: for
- * photographs and artwork, where cropping changes the work. Each reads the entry through `{ $item: field }`, so a new entry needs only its words and
- * its picture; a caption field the entry leaves empty, and its separator, are left out.
+ * Three hangs. Plates are large pictures in a sequence, most on nine of twelve columns with their label in the margin,
+ * on one side and then the other, with a pair and a full-width plate between them, for buildings. In columns keeps every picture at its own proportions, as wide as its column, the columns
+ * running down the page: large pictures in two for photographs, smaller ones in three for rooms. Hung on a line keeps
+ * every picture at its own proportions, all at one height, as many to a row as fit, with one gutter between them and
+ * the row's slack at its end (as a wall is hung), for artwork. Each reads the entry through `{ $item: field }`, so a
+ * new entry needs only its words and its picture; a caption field the entry leaves empty, and its separator, are left
+ * out.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
@@ -17,11 +18,16 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 /** The caption line's fields after the category, in the order a label reads: what, where, when, and its standing. */
 type CaptionField = 'place' | 'year' | 'status' | 'availability';
 
+/**
+ * How an index hangs: `plates`, one large picture to a row with its label in the margin; `columns`, two or three
+ * columns that run down the page; `line`, every picture at one height. All keep each picture's own proportions.
+ */
 interface Hang {
-  /** Columns on a wide screen for plates (a tablet takes two and a phone one); a line hang fits as many as its height allows. */
-  columns: number;
-  /** A shape every picture is cropped to, or none to keep each picture's own. */
-  ratio?: string;
+  kind: 'plates' | 'columns' | 'line';
+  /** How many columns, for `columns` (a tablet takes two and a phone one). */
+  columns?: number;
+  /** Whether a plate's margin shows the project's `front`, every one drawn at the same scale. */
+  front?: boolean;
   caption: CaptionField[];
 }
 
@@ -59,31 +65,29 @@ function field(b: ContentBuilder, id: string, binding: string): string {
   return b.el(id, 'span', { name: binding.replace('field.', ''), when: value, styles: { base: { layout: 'row', columnGap: `${DOT_GAP}em`, minWidth: '0px' } } }, [dot, text]);
 }
 
-/** A line hang's picture height: three landscape pictures to a desktop row, two to a tablet's. */
-const LINE_HEIGHT = { base: '17rem', tablet: '13.5rem' };
+/** A line hang's picture height: a few pictures to a desktop row, two to a tablet's. */
+const LINE_HEIGHT = { base: '18rem', tablet: '10.25rem' };
 
 /**
- * One entry: its picture, then its title and the caption line, all one link to the entry's page. As plates, the entry
- * takes two rows of the list (the picture's and the label's) through a subgrid, so every picture in a row stands on
- * one line and every label starts on the next, however long one title or caption runs; an entry with no picture keeps
- * its label on the labels' line. Hung on a line, every picture is one height, so the labels start together without
- * one, and the entry is as wide as its picture (its label takes no width of its own and wraps to it), never narrower
- * than 11rem.
+ * One entry: its picture, then its title and the caption line, all one link to the entry's page. Hung on a line, the
+ * entry is as wide as its picture (its label takes no width of its own and wraps to it), never narrower than 9rem.
  */
 function entry(b: ContentBuilder, hang: Hang): string {
+  const own = hang.kind === 'line';
   const picture = b.image('picture', { $item: 'featuredImage' }, {
     name: 'Picture',
     when: { $item: 'featuredImage' },
     styles: {
-      base: hang.ratio
-        ? { width: 'fill', aspectRatio: hang.ratio, objectFit: 'cover', objectPosition: '50% 40%', alignSelf: 'end', pointerEvents: 'auto', transition: 'opacity' }
-        : // Its own proportions at the row's one height, as wide as that makes it.
+      base: own
+        ? // Its own proportions at the row's one height, as wide as that makes it.
           // Its width is the picture's own, never a share of the entry's (which takes its width from the picture),
           // up to a 3:1 panorama; a wider one is shown whole inside that, from its start edge.
-          { alignSelf: 'start', pointerEvents: 'auto', transition: 'opacity', customCss: `width: auto; height: ${LINE_HEIGHT.base}; max-width: min(100%, ${LINE_HEIGHT.base} * 3); object-fit: contain; object-position: 0% 100%` },
+          { alignSelf: 'start', pointerEvents: 'auto', transition: 'opacity', customCss: `width: auto; height: ${LINE_HEIGHT.base}; max-width: min(100%, ${LINE_HEIGHT.base} * 3); object-fit: contain; object-position: 0% 100%` }
+        : // As wide as its column at its own proportions; an upright picture in a wide one is cut at the screen's height.
+          { width: 'fill', objectFit: 'cover', objectPosition: '50% 40%', pointerEvents: 'auto', transition: 'opacity', customCss: hang.kind === 'plates' ? 'height: auto; max-height: 46rem' : 'height: auto' },
       // One to a row on a phone, an upright picture may be as tall as it needs to fill the column (a 2:3 picture at
       // the phone's measure), so it is not shrunk beside the full-width landscapes above and below it.
-      ...(hang.ratio
+      ...(!own
         ? {}
         : {
             tablet: { customCss: `height: ${LINE_HEIGHT.tablet}; max-width: min(100%, ${LINE_HEIGHT.tablet} * 3)` },
@@ -118,11 +122,39 @@ function entry(b: ContentBuilder, hang: Hang): string {
     {
       name: 'Label',
       styles: {
-        base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), pointerEvents: 'auto', customCss: hang.ratio ? 'grid-row: 2' : 'width: 0px; min-width: 100%' }
+        base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), pointerEvents: 'auto', customCss: { plates: hang.front ? 'order: 1; margin-block-end: -0.3em' : 'margin-block-end: -0.3em', columns: 'width: 100%', line: 'width: 0px; min-width: 100%' }[hang.kind] }
       }
     },
     [title, clip]
   );
+  // A building's front stands over its label in the margin, its ground line the rule above the title. Every front is
+  // drawn on the same measure of ground, so all of them down the page are at one scale. A phone sets it beside the words.
+  const front = hang.front
+    ? [
+        b.image('front', { $item: 'field.front' }, {
+          name: 'Front',
+          when: { $item: 'field.front' },
+          styles: {
+            // The width of the margin, wherever it stands: a wider place never makes a building bigger.
+            base: { objectFit: 'contain', pointerEvents: 'auto', customCss: 'height: auto; width: calc((min(100vw, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter) - 3 * var(--so-grid-gutter)) / 4)' },
+            tablet: { customCss: 'width: 16rem' },
+            phone: { customCss: 'width: 64%' }
+          }
+        })
+      ]
+    : [];
+  const margin = hang.front
+    ? [
+        b.el('margin', 'div', {
+          name: 'Front and label',
+          styles: {
+            base: { layout: 'stack', gap: '0px', minWidth: '0px' },
+            tablet: { paddingBlockStart: tok('space.md') },
+            phone: { paddingBlockStart: tok('space.md') }
+          }
+        }, [...front, caption])
+      ]
+    : [caption];
   return b.el(
     'entry',
     'article',
@@ -134,18 +166,27 @@ function entry(b: ContentBuilder, hang: Hang): string {
       // The room between entries is the entry's margin, outside the link, so the space between two works is not
       // part of either one's click or focus area; and the pointer takes only the picture and its label, not the paper
       // above a picture shorter than its row (the keyboard still reaches the one link).
-      styles: hang.ratio
+      styles: hang.kind === 'columns'
         ? {
-            base: { pointerEvents: 'none', customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0px; margin-block-end: var(--so-space-3xl)' },
-            phone: { customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0px; margin-block-end: var(--so-space-2xl)' }
+            // An inline block is never split between two columns.
+            base: { pointerEvents: 'none', paddingBlockEnd: tok('space.3xl'), customCss: 'display: inline-block; width: 100%; vertical-align: top' },
+            phone: { paddingBlockEnd: tok('space.2xl') }
+          }
+        : hang.kind === 'plates'
+        ? {
+            // A plate takes nine of the twelve columns with its label in the other three, on its foot. The base
+            // stylesheet hangs the sequence over this (.so-archive + section > section).
+            base: { pointerEvents: 'none', customCss: 'display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: var(--so-grid-gutter); align-items: end; margin-block-end: var(--so-space-3xl)' },
+            tablet: { customCss: 'grid-template-columns: minmax(0, 1fr)' },
+            phone: { customCss: 'grid-template-columns: minmax(0, 1fr); margin-block-end: var(--so-space-2xl)' }
           }
         : {
-            base: { pointerEvents: 'none', customCss: `display: flex; flex-direction: column; width: fit-content; min-width: 11rem; max-width: min(100%, ${LINE_HEIGHT.base} * 3); margin-block-end: var(--so-space-3xl)` },
+            base: { pointerEvents: 'none', customCss: `display: flex; flex-direction: column; width: fit-content; min-width: 9rem; max-width: min(100%, ${LINE_HEIGHT.base} * 3); margin-block-end: var(--so-space-3xl)` },
             tablet: { customCss: `max-width: min(100%, ${LINE_HEIGHT.tablet} * 3)` },
             phone: { customCss: 'width: 100%; max-width: 100%; margin-block-end: var(--so-space-2xl)' }
           }
     },
-    [picture, caption]
+    [picture, ...margin]
   );
 }
 
@@ -159,33 +200,17 @@ function index(b: ContentBuilder, hang: Hang): string[] {
   (b.nodes[loop] as { list: unknown }).list = { $archive: true };
   const list = b.el(
     'list',
-    'div',
+    // The base stylesheet knows a list of plates by its element.
+    hang.kind === 'plates' ? 'section' : 'div',
     {
       name: 'Entries list',
       styles: {
-        base: hang.ratio
-          ? {
-              layout: 'grid',
-              columns: hang.columns,
-              columnGap: tok('space.xl'),
-              // The rows are each entry's picture and label; the room between entries is the entry's own margin.
-              rowGap: '0px',
-              width: 'fill',
-              maxWidth: tok('container.content'),
-              marginInline: 'auto'
-            }
-          : {
-              layout: 'row',
-              wrap: true,
-              alignItems: 'start',
-              columnGap: tok('space.xl'),
-              rowGap: '0px',
-              width: 'fill',
-              maxWidth: tok('container.content'),
-              marginInline: 'auto'
-            },
-        ...(hang.ratio && hang.columns > 2 ? { tablet: { columns: 2 } } : {}),
-        ...(hang.ratio ? { phone: { columns: 1 } } : {})
+        base:
+          hang.kind === 'line'
+            ? { layout: 'row', wrap: true, alignItems: 'start', columnGap: tok('space.xl'), rowGap: '0px', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }
+            : { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...(hang.kind === 'columns' ? { customCss: `columns: ${hang.columns ?? 2}; column-gap: var(--so-space-xl)` } : {}) },
+        ...(hang.kind === 'columns' ? { tablet: { customCss: 'columns: 2' }, phone: { customCss: 'columns: 1' } } : {}),
+        ...(hang.kind === 'line' ? { tablet: { columnGap: tok('space.md') } } : {})
       }
     },
     [loop]
@@ -216,37 +241,37 @@ function index(b: ContentBuilder, hang: Hang): string[] {
 export const PROJECT_INDEX_LAYOUT = collectionLayout(
   {
     id: 'project-index',
-    name: 'Project plates',
-    description: 'Each project as a wide plate in two columns, every picture cropped to one landscape shape, with its title and a small line of category, place and status under it.',
+    name: 'Project plates, labels in the margin',
+    description: 'Large plates at their own proportions, hung in a sequence: at the start, at the end, two unequal ones on a line, one across the page. The building’s front, when it is drawn, and the project’s title with a small line of category, place and status stand beside or under each.',
     tags: ['projects', 'portfolio', 'architecture', 'interior', 'index', 'archive', 'plates'],
     target: 'archive',
     kind: 'structured'
   },
-  (b) => index(b, { columns: 2, ratio: '3/2', caption: ['place', 'status'] })
+  (b) => index(b, { kind: 'plates', front: true, caption: ['place', 'status'] })
 );
 
 export const ROOM_INDEX_LAYOUT = collectionLayout(
   {
     id: 'room-index',
-    name: 'Room plates',
-    description: 'Each room as a plate in three columns, every picture cropped to one 4:3 shape, with its title and a small line of category, place and status under it.',
+    name: 'Rooms, in columns',
+    description: 'Each room’s picture at its own proportions in three columns that run down the page, with its title and a small line of category and place under it.',
     tags: ['rooms', 'interiors', 'interior design', 'portfolio', 'index', 'archive', 'plates'],
     target: 'archive',
     kind: 'structured'
   },
-  (b) => index(b, { columns: 3, ratio: '4/3', caption: ['place', 'status'] })
+  (b) => index(b, { kind: 'columns', columns: 3, caption: ['place'] })
 );
 
 export const WORK_INDEX_LAYOUT = collectionLayout(
   {
     id: 'work-index',
-    name: 'Work, hung on a line',
-    description: 'Each project’s picture at its own proportions, all at one height and as many to a row as fit, with its title and a small line of category, place and year under it.',
+    name: 'Work, in two columns',
+    description: 'Each project’s picture large and at its own proportions, in two columns that run down the page, with its title and a small line of category, place and year under it.',
     tags: ['work', 'portfolio', 'photography', 'index', 'archive', 'masonry'],
     target: 'archive',
     kind: 'structured'
   },
-  (b) => index(b, { columns: 3, caption: ['place', 'year'] })
+  (b) => index(b, { kind: 'columns', columns: 2, caption: ['place', 'year'] })
 );
 
 export const ARTWORK_INDEX_LAYOUT = collectionLayout(
@@ -258,7 +283,7 @@ export const ARTWORK_INDEX_LAYOUT = collectionLayout(
     target: 'archive',
     kind: 'structured'
   },
-  (b) => index(b, { columns: 3, caption: ['year', 'availability'] })
+  (b) => index(b, { kind: 'line', caption: ['year', 'availability'] })
 );
 
 /**
@@ -393,8 +418,143 @@ export const ARTICLE_INDEX_LAYOUT = collectionLayout(
             phone: { customCss: 'margin-block-start: 0px' }
           }
         },
-        [list]
+        // One element further in than an index of works, which the base stylesheet hangs by how many there are.
+        [b.el('rows', 'div', { name: 'Rows', styles: { base: { width: 'fill' } } }, [list])]
       )
+    ];
+  }
+);
+
+/**
+ * Works at one scale: each print is as wide as its own centimetres make it, on a wall two metres across, hung on one
+ * centre line, so the widest and the smallest are seen for what they are. A series page hangs its own the same way.
+ */
+export const SCALE_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'scale-index',
+    name: 'Works, at one scale',
+    description: 'Every work hung at the same scale from its own width and height, so a small print is small beside a large one, with its title, size, series and availability under it.',
+    tags: ['artwork', 'artist', 'illustration', 'prints', 'index', 'archive', 'scale', 'size'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => {
+    const availability = b.text('availability', 'p', { $item: 'field.availability' }, { name: 'Availability', when: { $item: 'field.availability' } });
+    const work = b.place('media.work', {
+      image: { $item: 'featuredImage' },
+      width: { $item: 'field.width' },
+      height: { $item: 'field.height' },
+      heading: { $item: 'title' },
+      series: { $item: 'categories' },
+      link: { $item: 'entryLink' }
+    }, { name: 'Work', slots: { details: [availability] } });
+    const loop = b.repeat('entries', 'entries', [work], { name: 'Works on this page' });
+    (b.nodes[loop] as { list: unknown }).list = { $archive: true };
+    const wall = b.el(
+      'wall',
+      'div',
+      {
+        name: 'Wall',
+        styles: {
+          base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.3xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'center', containerType: 'inline-size' },
+          phone: { columnGap: tok('space.md'), rowGap: tok('space.2xl') }
+        }
+      },
+      [loop]
+    );
+    return [
+      b.el(
+        'section',
+        'section',
+        {
+          name: 'Works',
+          styles: {
+            base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter'), customCss: 'margin-block-start: calc(var(--so-space-lg) * -1)' },
+            phone: { paddingBlockEnd: tok('space.2xl'), customCss: 'margin-block-start: 0px' }
+          }
+        },
+        [wall]
+      )
+    ];
+  }
+);
+
+/** Rooms as bands of colour from edge to edge: each one's picture, then its main finish, its second and its accent. */
+export const PALETTE_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'palette-index',
+    name: 'Rooms, by their finishes',
+    description: 'Each room as a band across the window, its picture and then its main finish, its second and its accent side by side, with its name and place under it.',
+    tags: ['rooms', 'interiors', 'interior design', 'materials', 'colour', 'finishes', 'index', 'archive'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => {
+    const room = b.place('media.room', {
+      image: { $item: 'featuredImage' },
+      mainFinish: { $item: 'field.mainFinish' },
+      secondFinish: { $item: 'field.secondFinish' },
+      accentFinish: { $item: 'field.accentFinish' },
+      heading: { $item: 'title' },
+      note: { $item: 'field.place' },
+      link: { $item: 'entryLink' }
+    }, { name: 'Room' });
+    const loop = b.repeat('entries', 'entries', [room], { name: 'Rooms on this page' });
+    (b.nodes[loop] as { list: unknown }).list = { $archive: true };
+    return [
+      b.el(
+        'section',
+        'section',
+        {
+          name: 'Rooms',
+          styles: {
+            base: { layout: 'stack', gap: tok('space.xl'), paddingBlockStart: '0px', paddingBlockEnd: tok('space.3xl'), customCss: 'margin-block-start: calc(var(--so-space-lg) * -1)' },
+            phone: { paddingBlockEnd: tok('space.2xl'), customCss: 'margin-block-start: 0px' }
+          }
+        },
+        [loop]
+      )
+    ];
+  }
+);
+
+/** Stories as pairs: the picture everybody sat still for, and the one just after, whole and on one line. */
+export const SEQUEL_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'sequel-index',
+    name: 'Work, the pose and just after',
+    description: 'Each story as two whole pictures side by side on one line, the first and the one after it, with its name and place over them and what was happening under each.',
+    tags: ['work', 'portfolio', 'photography', 'stories', 'moments', 'pairs', 'index', 'archive'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => {
+    const story = b.place('media.sequel', {
+      image: { $item: 'field.before' },
+      firstNote: { $item: 'field.beforeNote' },
+      nextImage: { $item: 'field.after' },
+      nextNote: { $item: 'field.afterNote' },
+      heading: { $item: 'title' },
+      note: { $item: 'field.place' },
+      link: { $item: 'entryLink' }
+    }, { name: 'Story' });
+    const loop = b.repeat('entries', 'entries', [story], { name: 'Stories on this page' });
+    (b.nodes[loop] as { list: unknown }).list = { $archive: true };
+    const list = b.el('list', 'div', {
+      name: 'Stories',
+      styles: {
+        base: { layout: 'stack', gap: tok('space.3xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' },
+        phone: { gap: tok('space.2xl') }
+      }
+    }, [loop]);
+    return [
+      b.el('section', 'section', {
+        name: 'Work',
+        styles: {
+          base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter'), customCss: 'margin-block-start: calc(var(--so-space-lg) * -1)' },
+          phone: { paddingBlockEnd: tok('space.2xl'), customCss: 'margin-block-start: 0px' }
+        }
+      }, [list])
     ];
   }
 );

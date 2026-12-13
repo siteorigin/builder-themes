@@ -188,6 +188,39 @@
 				"paddingBlock",
 				"paddingInline",
 				"rowGap"
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--audio-recording-split",
+					"kind": "number",
+					"label": "Label width",
+					"description": "How many of twelve columns the recording's title and artist take beside the player, from desktop up; the player takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide player"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"recordingLabel": {
+			"nodeId": "recordingLabel",
+			"label": "Recording label",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"title": {
@@ -205,6 +238,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"playback": {
+			"nodeId": "playback",
+			"label": "Player and transcript",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"player": {
@@ -240,6 +280,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Recording label and player",
+			"part": "card",
+			"variable": "labelShare",
+			"between": [
+				"recordingLabel",
+				"playback"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

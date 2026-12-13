@@ -102,5 +102,31 @@
 				}
 			}
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A heading for this search",
+			"lead": "A sentence that says what this search finds.",
+			"label": "Words to look for",
+			"placeholder": "A word or phrase",
+			"buttonLabel": "Find",
+			"clearLabel": "Empty the box",
+			"emptyMessage": "Type something to search for first.",
+			"noResultsMessage": "Try another word, or a shorter one."
+		},
+		"overrides": {
+			"result": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "24px"
+				}
+			},
+			"excerpt": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			}
+		}
 	}
 }

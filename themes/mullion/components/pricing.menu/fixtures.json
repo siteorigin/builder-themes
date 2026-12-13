@@ -498,5 +498,206 @@
 				}
 			]
 		}
+	},
+	"category-least": {
+		"props": {
+			"eyebrow": "Menu",
+			"heading": "A heading long enough to wrap onto a second line of the section",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Slow-cooked dishes to share between two or more people at the table",
+					"name": "Twelve-hour braised shoulder of lamb with preserved lemon, green olives and buttered couscous",
+					"price": "$78 for two, $110 for three",
+					"description": "Needs ordering a day ahead. Served with three seasonal sides, flatbread from the wood oven and a sauce made from the braising juices.",
+					"tags": "Contains nuts, GF on request, Halal, Serves 2 to 3, Order a day ahead"
+				},
+				{
+					"id": "item-2",
+					"category": "Slow-cooked dishes to share between two or more people at the table",
+					"name": "Supercalifragilisticexpialidociousmarinatedvegetables",
+					"price": "$1,250.00",
+					"description": "",
+					"tags": ""
+				}
+			]
+		},
+		"overrides": {
+			"groups": {
+				"base": {
+					"var:categoryShare": 2
+				}
+			}
+		}
+	},
+	"category-most": {
+		"props": {
+			"eyebrow": "Services",
+			"heading": "Cuts, colour and care",
+			"lead": "Colour appointments need a patch test two days before.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Cuts",
+					"name": "Wash and cut",
+					"price": "$65",
+					"description": "Includes a short consultation.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "Cuts",
+					"name": "Fringe trim",
+					"price": "$15",
+					"description": "",
+					"tags": "10 min"
+				},
+				{
+					"id": "item-3",
+					"category": "Colour",
+					"name": "Root tint",
+					"price": "From $85",
+					"description": "Price depends on length.",
+					"tags": "90 min, Patch test"
+				},
+				{
+					"id": "item-4",
+					"category": "Colour",
+					"name": "Full head highlights",
+					"price": "From $160",
+					"description": "Includes a toner and blow-dry.",
+					"tags": "2 hr 30 min, Patch test"
+				},
+				{
+					"id": "item-5",
+					"category": "Treatments",
+					"name": "Deep conditioning",
+					"price": "$30",
+					"description": "Add to any appointment.",
+					"tags": "15 min"
+				},
+				{
+					"id": "item-6",
+					"category": "Treatments",
+					"name": "Scalp treatment",
+					"price": "$45",
+					"description": "",
+					"tags": "30 min"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"groups": {
+				"base": {
+					"var:categoryShare": 5
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Menu",
+			"heading": "Breakfast until three",
+			"lead": "Everything is made here each morning.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Breakfast",
+					"name": "Porridge with stewed pears",
+					"price": "$9",
+					"description": "Oats, cinnamon and toasted hazelnuts.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "item-2",
+					"category": "Breakfast",
+					"name": "Eggs on sourdough",
+					"price": "$12",
+					"description": "Two free-range eggs, poached or scrambled, with cultured butter.",
+					"tags": "V"
+				},
+				{
+					"id": "item-3",
+					"category": "Breakfast",
+					"name": "Mushrooms on toast",
+					"price": "$14",
+					"description": "Field mushrooms, thyme and soft cheese.",
+					"tags": "V, GF on request"
+				},
+				{
+					"id": "item-4",
+					"category": "Lunch",
+					"name": "Soup of the day",
+					"price": "$11",
+					"description": "With seeded bread.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "item-5",
+					"category": "Lunch",
+					"name": "Roast chicken salad",
+					"price": "$16",
+					"description": "Fennel, orange and almonds.",
+					"tags": "GF"
+				},
+				{
+					"id": "item-6",
+					"category": "Lunch",
+					"name": "Baked potato",
+					"price": "$10",
+					"description": "Slaw and a filling from the board.",
+					"tags": "GF"
+				},
+				{
+					"id": "item-7",
+					"category": "Drinks",
+					"name": "Flat white",
+					"price": "$5",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-8",
+					"category": "Drinks",
+					"name": "Pot of tea",
+					"price": "$4.50",
+					"description": "For one or two.",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "Drinks",
+					"name": "Fresh orange juice",
+					"price": "$6",
+					"description": "",
+					"tags": "Vegan"
+				}
+			],
+			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
+		},
+		"variants": {
+			"layout": "columns"
+		},
+		"overrides": {
+			"groups": {
+				"base": {
+					"rowGap": "112px"
+				}
+			},
+			"group": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"item": {
+				"base": {
+					"rowGap": "20px"
+				}
+			}
+		}
 	}
 }

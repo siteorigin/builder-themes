@@ -272,6 +272,16 @@
 				"gap"
 			]
 		},
+		"row": {
+			"nodeId": "row",
+			"label": "File",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			],
+			"list": "files"
+		},
 		"tile": {
 			"nodeId": "tile",
 			"label": "File tile",
@@ -297,6 +307,14 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "File description",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {

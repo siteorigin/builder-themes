@@ -3,6 +3,7 @@
 	"shell.footer",
 	"hero.centered",
 	"hero.split",
+	"hero.strip",
 	"hero.screenshot",
 	"intro.page",
 	"logos.strip",
@@ -60,5 +61,10 @@
 	"shop.product-gallery",
 	"shop.variant-selector",
 	"shop.price",
-	"shop.purchase"
+	"shop.purchase",
+	"media.wall",
+	"media.finishes",
+	"media.work",
+	"media.room",
+	"media.sequel"
 ]

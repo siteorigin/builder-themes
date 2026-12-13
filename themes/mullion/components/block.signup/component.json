@@ -309,8 +309,40 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"rowGap"
-			]
+				"rowGap",
+				"minHeight"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--signup-split",
+					"kind": "number",
+					"label": "Intro width",
+					"description": "How many twelfths of the available width the introduction takes beside the form, where the card is wide enough for both. The form takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide form"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"introRail": {
+			"nodeId": "introRail",
+			"label": "Introduction column",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -343,6 +375,19 @@
 			"styleControls": [
 				"textStyle",
 				"color",
+				"maxWidth"
+			]
+		},
+		"formRail": {
+			"nodeId": "formRail",
+			"label": "Form column",
+			"styleControls": []
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"rowGap",
 				"maxWidth"
 			]
 		},
@@ -384,6 +429,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and form",
+			"part": "inner",
+			"variable": "introShare",
+			"between": [
+				"introRail",
+				"formRail"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -649,6 +649,23 @@
 			],
 			"list": "plans"
 		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "What the plan includes",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Plan button",

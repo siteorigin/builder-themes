@@ -142,6 +142,15 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown above the plan in the Under pictures layout: the kind of work it buys."
 				}
 			},
 			"default": [
@@ -264,7 +273,8 @@
 		"plans.priceNote",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"plans.image"
 	],
 	"outline": {
 		"root": {
@@ -472,7 +482,7 @@
 			"nodeId": "grid",
 			"label": "Rows",
 			"styleControls": [
-				"rowGap"
+				"columnGap"
 			]
 		},
 		"plan": {
@@ -487,6 +497,16 @@
 			],
 			"list": "plans"
 		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
 		"price": {
 			"nodeId": "price",
 			"label": "Price",
@@ -496,6 +516,13 @@
 			],
 			"list": "plans"
 		},
+		"features": {
+			"nodeId": "features",
+			"label": "What the plan includes",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Plan button",
@@ -503,6 +530,17 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			],
+			"list": "plans"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectFit",
+				"objectPosition",
+				"radius"
 			],
 			"list": "plans"
 		}
@@ -521,6 +559,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Ruled rows"
+				},
+				"pictures": {
+					"label": "Under pictures"
 				}
 			}
 		}

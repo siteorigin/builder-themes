@@ -37,7 +37,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-flat-1",
-				"alt": "A garden-flat living room with a linen sofa and tall doors to a garden"
+				"alt": "A white living room whose glossy bottle green floorboards run out through open glass doors to a brick wall"
 			},
 			"eyebrow": "Interior",
 			"heading": "Garden Flat, limewash and linen",
@@ -101,7 +101,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-kitchen-1",
-				"alt": "A calm kitchen with oak cabinets"
+				"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
 			},
 			"caption": ""
 		}
@@ -169,6 +169,249 @@
 			"eyebrow": "",
 			"lead": "",
 			"caption": ""
+		}
+	},
+	"cut-into-the-picture": {
+		"variants": {
+			"layout": "cover"
+		},
+		"props": {
+			"eyebrow": "Portrait photography",
+			"heading": "Just after the pose",
+			"lead": "",
+			"primaryLabel": "Enquire about a session",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three older swimmers floating with their heads together in dark water, all laughing"
+			},
+			"captionTitle": "Cold Water",
+			"caption": "The harbour swimmers, 2025"
+		}
+	},
+	"cover-panel-narrow": {
+		"variants": {
+			"layout": "cover"
+		},
+		"props": {
+			"eyebrow": "Portrait photography",
+			"heading": "Just after the pose",
+			"lead": "",
+			"primaryLabel": "Enquire about a session",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three older swimmers floating with their heads together in dark water, all laughing"
+			},
+			"captionTitle": "Cold Water",
+			"caption": "The harbour swimmers, 2025"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:coverPanelWidth": 18
+				}
+			}
+		}
+	},
+	"cover-panel-wide": {
+		"variants": {
+			"layout": "cover"
+		},
+		"props": {
+			"eyebrow": "Portrait photography",
+			"heading": "Just after the pose",
+			"lead": "",
+			"primaryLabel": "Enquire about a session",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three older swimmers floating with their heads together in dark water, all laughing"
+			},
+			"captionTitle": "Cold Water",
+			"caption": "The harbour swimmers, 2025"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:coverPanelWidth": 34
+				}
+			}
+		}
+	},
+	"cover-shaped": {
+		"variants": {
+			"layout": "cover"
+		},
+		"props": {
+			"eyebrow": "Portrait photography",
+			"heading": "Just after the pose",
+			"lead": "",
+			"primaryLabel": "Enquire about a session",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three older swimmers floating with their heads together in dark water, all laughing"
+			},
+			"captionTitle": "Cold Water",
+			"caption": "The harbour swimmers, 2025"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"aspectRatio": "21 / 9"
+				}
+			}
+		}
+	},
+	"pair": {
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A blue landing"
+			},
+			"caption": "The landing.",
+			"detail": {
+				"assetId": "@media:in-landing-2",
+				"alt": "A red rail"
+			},
+			"detailCaption": "The rail."
+		}
+	},
+	"pair-narrow-first": {
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A blue landing"
+			},
+			"caption": "The landing.",
+			"detail": {
+				"assetId": "@media:in-landing-2",
+				"alt": "A red rail"
+			},
+			"detailCaption": "The rail."
+		},
+		"overrides": {
+			"plate": {
+				"base": {
+					"var:mainPictureShare": 4,
+					"var:detailInset": 32
+				}
+			}
+		}
+	},
+	"pair-wide-first": {
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A blue landing"
+			},
+			"caption": "The landing.",
+			"detail": {
+				"assetId": "@media:in-landing-2",
+				"alt": "A red rail"
+			},
+			"detailCaption": "The rail."
+		},
+		"overrides": {
+			"plate": {
+				"base": {
+					"var:mainPictureShare": 7,
+					"var:detailInset": 60
+				}
+			}
+		}
+	},
+	"on-the-wall": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"caption": "Gouache and linocut on paper",
+			"captionTitle": "Wading Birds"
+		},
+		"variants": {
+			"layout": "wall",
+			"mat": "mat"
+		}
+	},
+	"wall-narrow-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"caption": "Gouache and linocut on paper",
+			"captionTitle": "Wading Birds"
+		},
+		"variants": {
+			"layout": "wall",
+			"mat": "mat"
+		},
+		"overrides": {
+			"plate": {
+				"base": {
+					"var:wallPictureShare": 8
+				}
+			}
+		}
+	},
+	"wall-wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"caption": "Gouache and linocut on paper",
+			"captionTitle": "Wading Birds"
+		},
+		"variants": {
+			"layout": "wall",
+			"mat": "mat"
+		},
+		"overrides": {
+			"plate": {
+				"base": {
+					"var:wallPictureShare": 11
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A brick terrace seen from the garden, with a glazed courtyard room added to the back"
+			},
+			"caption": "Courtyard House, the north coast. The glazed room from the garden, 2024."
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px",
+					"maxWidth": "560px"
+				}
+			},
+			"content": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "24px"
+				}
+			}
 		}
 	}
 }

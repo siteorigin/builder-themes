@@ -64,7 +64,7 @@
 			<div class={['product-details__columns', so_o?.columns]}>
 				<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
 					{#if variant_content === 'built-in'}
-						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
+						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
 					{:else}
 						{@render slot_gallery?.()}
 					{/if}
@@ -90,8 +90,8 @@
 		/* The hairline and the muted ink, retoned for a dark ground below. */
 		--product-details-rule: var(--so-color-border);
 		--product-details-muted: var(--so-color-muted);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */

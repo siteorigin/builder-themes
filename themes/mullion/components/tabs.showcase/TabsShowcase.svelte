@@ -20,6 +20,7 @@
 		tabs,
 		variant_tone = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -27,6 +28,15 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	/**
+	 * A picture cut to a slot is drawn larger than the slot: a panorama in a square one, three times as wide. So the
+	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
+	 */
+	const cropped = (image, slot, sizes) => {
+		const over = Number(image?.width) / Number(image?.height) / slot;
+		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
+	};
 
 	const uid = $props.id();
 	/** Each panel's heading sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
@@ -59,7 +69,7 @@
 					<SoLink
 						appearance="plain"
 						so_control
-						class="tabs__tab"
+						class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
 						role="tab"
 						id={tabId(tab)}
 						aria-selected={open === tab.id}
@@ -76,23 +86,23 @@
 				{#each tabs as tab, i (tab.id)}
 					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
 					<div
-						class={['tabs__panel', open !== tab.id && 'so-state-off']}
+						class={['tabs__panel', open !== tab.id && 'so-state-off', so_o?.panel, so_oi?.[tab.id]?.panel]}
 						id={panelId(tab)}
 						role="tabpanel"
 						aria-labelledby={tabId(tab)}
 						tabindex="0"
 						data-tab-label={label(tab, i)}
 					>
-						<div class="tabs__content">
+						<div class={['tabs__content', so_o?.panelCopy, so_oi?.[tab.id]?.panelCopy]}>
 							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelText]} />{/if}
 							{#if has(tab.actionLabel)}
-								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.panelAction, so_oi?.[tab.id]?.panelAction]}>{tab.actionLabel}</SoLink>
 							{/if}
 						</div>
 						{#if has(tab.image)}
 							<figure class={['tabs__frame', so_o?.frame]}>
-								<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
+								<SoImage image={tab.image} eager={so_eager} sizes={cropped(tab.image, 3 / 2, '(min-width: 1024px) 66vw, 100vw')} class={['tabs__image', so_o?.image]} />
 							</figure>
 						{/if}
 					</div>
@@ -104,8 +114,8 @@
 
 <style>
 	.tabs {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		--tabs-quiet: var(--so-color-muted);

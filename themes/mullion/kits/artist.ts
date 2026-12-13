@@ -5,8 +5,9 @@
  * exhibition, collector or award is claimed.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, PICTURES, choices, facts, shots, statusValue, OVER_RULED_LIST } from './common';
+import { NO_LINK, type NavLink, shellFor, PICTURES, choices, facts, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an illustrator and printmaker making layered gouache and linocut work about shorelines, gardens and weather.';
 
@@ -26,6 +27,8 @@ const ARTWORK_FIELDS = {
     ],
     default: AVAILABLE
   },
+  width: { type: 'number' as const, label: 'Width (cm)', default: 0, min: 0, max: 1000 },
+  height: { type: 'number' as const, label: 'Height (cm)', default: 0, min: 0, max: 1000 },
   pictures: PICTURES,
   facts: {
     type: 'list' as const,
@@ -42,13 +45,14 @@ const tombstone = (medium: string, size: string, year: string, availability: str
   facts([['Medium', medium], ['Size', size], ['Year', year], ['Availability', availability]]);
 
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Commissions', pageLink('commissions')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Ask about a commission', actionLink: pageLink('contact'), tagline: 'Illustration and printmaking. All work shown is original and invented for this sample.', prompt: 'Looking for something made for you? Tell me what you have in mind.', email: 'studio@rowanvale.example' });
+const SHELL = shellFor({ nav: NAV, action: 'Ask about a commission', actionLink: pageLink('contact'), tagline: 'Illustration and printmaking', prompt: 'Looking for something made for you? Tell me what you have in mind.', email: 'studio@rowanvale.example' });
 
 export const ARTIST_KIT: SiteKit = siteKit(
   {
     id: 'mullion-artist',
     name: 'Artist or illustrator',
-    description: 'For an illustrator, printmaker or painter: opens on a whole artwork, then work hung by series and a work index filtered by series and availability, medium and size on every piece, how commissions work with an FAQ, an about page and an enquiry form. Works are sold by enquiry, not a shop.',
+    description: 'For an illustrator, printmaker or painter: opens on one print in its mat on a painted ochre wall, then work hung by series and a work index filtered by series and availability, medium and size on every piece, how commissions work with an FAQ, an about page and an enquiry form. Works are sold by enquiry, not a shop.',
+    variation: 'ochre',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['artist', 'illustrator', 'illustration', 'printmaker', 'painter', 'art portfolio', 'commissions', 'artwork'],
     siteDescription: DESCRIPTION,
@@ -60,16 +64,15 @@ export const ARTIST_KIT: SiteKit = siteKit(
           lead: 'Original work, limited editions and commissions in gouache and linocut.',
           primaryLabel: 'Ask about a commission',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See the work',
-          secondaryLink: collectionLink('work'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
           image: sampleImage('ac-garden-3', 'An illustration of a moonlit greenhouse full of plants in ink blue and sage'),
-          caption: 'The Greenhouse at Night, 2025. Gouache and linocut on paper, 48 × 36 cm. A sample work, invented for this site.'
+          captionTitle: 'The Greenhouse at Night',
+          captionLink: NO_LINK,
+          caption: 'Gouache and linocut on paper\n40 × 40 cm, 2025'
         }, {
-          // The work on the start edge, so the page opens on it and the studio section below (picture last) answers
-          // from the other side.
-          variant: { layout: 'media-start' },
-          // An artwork is shown whole: a work of another shape sits on the frame's quiet ground rather than being cut.
-          overrides: { media: { base: { objectFit: 'contain' } } }
+          // One print in a narrow mat, alone in the middle of a painted wall, with its label beside it.
+          variant: { layout: 'wall', mat: 'mat' }
         }),
         // The work is hung by series, each with its line, so a visitor reads the series before the whole wall; the Work
         // page keeps every piece with its filters.
@@ -91,21 +94,30 @@ export const ARTIST_KIT: SiteKit = siteKit(
           points: [],
           eyebrow: 'In the studio',
           heading: 'Cut, inked and painted by hand',
-          body: ['Each piece starts as a drawing, becomes a carved block, and is finished in gouache so no two impressions are the same.', 'Work is made in a small studio, a few pieces at a time.'],
-          image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'),
+          body: ['Each piece starts as a drawing, becomes a carved block, and is finished in gouache so no two impressions are the same.', 'Two or three blocks are on the bench at once.'],
+          image: sampleImage('ac-hand', 'An open hand held up, night-blue ink in every line of the palm and green and ochre paint on it'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: 'About the studio',
           link: pageLink('about')
-        }, { variant: { layout: 'media-end' } }),
+        }, {
+          // The hand comes up out of the next section's edge, on the wall's own colour; on a phone, out of a panel's.
+          variant: { layout: 'media-end' },
+          overrides: {
+            root: { base: { paddingBlockEnd: '0px' }, phone: { paddingBlockEnd: tok('space.2xl') } },
+            container: { base: { 'var:pictureShare': 5 } },
+            frame: { phone: { background: tok('color.surface-alt'), paddingBlock: `${tok('space.xl')} 0px`, paddingInline: tok('space.3xl') } },
+            media: { base: { aspectRatio: '7/10' } }
+          }
+        }),
         b.place('blog.posts', {
           eyebrow: 'Series',
           heading: 'Night Garden',
-          lead: 'Glasshouses, moths and plants after dark, in ink blue and sage.',
+          lead: 'Glasshouses, moths and plants after dark, in ink blue, sage and ochre.',
           collection: '@collection:work',
           category: 'night-garden',
-          count: 2,
-          columns: '2',
+          count: 3,
+          columns: '3',
           imageShape: 'auto',
           showExcerpt: true,
           showCategories: false,
@@ -113,43 +125,47 @@ export const ARTIST_KIT: SiteKit = siteKit(
           showAuthor: false,
           linkLabel: 'All work',
           link: collectionLink('work')
-        }, { variant: { layout: 'masonry' } })
+        }, { variant: { layout: 'masonry', tone: 'muted' } })
       ]),
       kitPage({ key: 'commissions', title: 'Commissions', route: '/commissions/', description: 'How a commission works, from first message to delivery.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Commissions', lead: 'A commission is a conversation first. The steps below are how it goes.' }, OVER_RULED_LIST),
-        b.place('content.steps', {
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Made for your wall',
+          lead: 'A place, a person or a garden, carved and painted as one print.',
+          image: sampleImage('ac-detail', 'Thick strokes of green, blue and ochre gouache, seen close enough to show the paper'),
+          captionTitle: 'Gouache, close up',
+          captionLink: NO_LINK,
+          caption: 'The last layer, over the print'
+        }, { variant: { width: 'full' } }),
+        // The four steps as one print: the empty sheet, the sketch, half printed, done.
+        b.place('features.grid', {
           eyebrow: '',
           heading: '',
-          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          // No section heading: the page title above is its heading, so each step's title is the next level down.
           headingLevel: 'h1',
           lead: '',
-          steps: [
-            { id: 'st-1', title: 'Tell me what you have in mind', description: 'A subject, a size, and where it will hang. A few lines is enough.' },
-            { id: 'st-2', title: 'A sketch and a quote', description: 'I reply with a small sketch, a price and a time. You decide whether to go on.' },
-            { id: 'st-3', title: 'Making', description: 'The piece is carved, printed and painted, with a photograph sent along the way.' },
-            { id: 'st-4', title: 'Delivery', description: 'Framed or unframed, packed flat and sent with a signed note about the piece.' }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { layout: 'default' } }),
-        // A callout is a block: it sits in a section, so it keeps the page's margins.
-        b.place('layout.section', {}, {
-          name: 'Two enquiries',
-          variant: { width: 'reading' },
-          slots: {
-            content: [
-              b.place('block.callout', {
-                icon: 'info',
-                eyebrow: 'Commissions and available work',
-                heading: 'Two different enquiries',
-                headingLevel: 'h2',
-                text: 'A commission is a new piece made for you, quoted before it begins. A work marked Available is finished and can be bought as it is. Both start with a message.',
-                actionLabel: 'Browse the work',
-                actionLink: collectionLink('work')
-              })
-            ]
-          }
-        }),
+          items: [
+            { id: 'st-1', icon: 'compass', image: sampleImage('ac-proof-1', 'A blank sheet of cream printmaking paper on a wooden bench'), title: 'Tell me what you have in mind', description: 'A subject, a size, and where it will hang. A few lines is enough.', linkLabel: '', link: NO_LINK },
+            { id: 'st-2', icon: 'pencil', image: sampleImage('ac-proof-2', 'The same sheet with a pencil sketch of a pear tree over a garden wall and an empty chair'), title: 'A sketch and a quote', description: 'I reply with a thumbnail sketch, a price and a time. You decide whether to go on.', linkLabel: '', link: NO_LINK },
+            { id: 'st-3', icon: 'palette', image: sampleImage('ac-proof-3', 'The same picture as a carved print in two colours, not yet finished'), title: 'Making', description: 'The piece is carved, printed and painted, with a photograph sent along the way.', linkLabel: '', link: NO_LINK },
+            { id: 'st-4', icon: 'package', image: sampleImage('ac-proof-4', 'The finished print of the pear tree and the chair, painted over in ochre, sage and night blue'), title: 'Delivery', description: 'Framed or unframed, packed flat and sent with a signed note about the piece.', linkLabel: '', link: NO_LINK }
+          ]
+        }, { variant: { layout: 'four-columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, grid: { phone: { columns: 2 } }, imageFrame: { base: { aspectRatio: '1/1' } } } }),
+        // What a commission is and what the finished work is, said once, before the questions.
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'New, or already made',
+          body: [
+            {
+              type: 'p',
+              spans: [
+                { text: 'A commission is a new piece made for you, quoted before it begins. A work marked Available is finished and can be bought as it is. Both start with a message, and everything finished is ' },
+                { text: 'on the Work page', link: collectionLink('work') },
+                { text: '.' }
+              ]
+            }
+          ]
+        }, { overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',
@@ -161,52 +177,79 @@ export const ARTIST_KIT: SiteKit = siteKit(
             { id: 'q-4', question: 'What if I do not like the sketch?', answer: answer('Then we stop there and you pay nothing. The sketch is part of the quote, not a commitment.') }
           ],
           structuredData: true
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { tone: 'muted', layout: 'labels' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Rowan Vale and the studio.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'An illustrator and printmaker working in layers.' }),
-        b.place('content.media', {
-          points: [],
+        // The subjects are near at hand: one print, held up to the shore it was made from.
+        b.place('hero.screenshot', {
           eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ac-held-up', 'An inky hand holding a long print up against the beach it shows, the printed hills and surf running on into the real ones'),
+          frameTitle: '',
+          captionTitle: 'Long Shore',
+          captionLink: NO_LINK,
+          caption: 'Held up to it'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.xl') } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '5/4' } }, media: { phone: { objectPosition: '36% 50%' } } } }),
+        b.place('hero.split', {
+          eyebrow: 'About',
           heading: 'Rowan Vale',
-          body: ['Rowan Vale makes illustrations and prints from a small studio, working in carved linocut and gouache. The subjects are the ones near at hand: tidal shores, night gardens and passing weather.', 'Each piece is made in layers, so the finished work has a slightly different surface from every angle.'],
-          image: sampleImage('ac-portrait', 'The artist at a worktable with paint on their hands'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: ''
-        }, {
-          // A portrait is upright, so it is shown upright and uncut, the picture and the copy in equal halves.
-          overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
+          lead: 'An illustrator and printmaker working in layers.',
+          image: sampleImage('ac-self', 'A self-portrait as a carved and painted print: a person with tousled dark hair looking straight out, a carving tool in one hand, a sea cliff in the window behind'),
+          captionTitle: 'Self-portrait',
+          captionLink: NO_LINK,
+          caption: 'From a mirror on the worktable'
+        }, { variant: { layout: 'wall', mat: 'mat' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Carved, then painted',
+          body: ['Rowan Vale makes illustrations and prints at one long bench, working in carved linocut and gouache. The subjects are the ones near at hand: tidal shores, night gardens and passing weather.', 'Each piece is made in layers, so the finished work has a slightly different surface from every angle.'].join('\n\n')
         }),
         b.place('media.gallery', {
           eyebrow: '',
           heading: 'Surface and process',
           lead: '',
           images: [
-            { id: 'g-1', image: sampleImage('ac-detail', 'A close view of the layered, brush-marked surface of a gouache illustration on textured paper'), caption: 'The surface of a layered gouache.', action: 'image' },
+            { id: 'g-1', image: sampleImage('ac-jar', 'A glass jar of brush rinse water settled into bands of pale grey, night blue, sage and ochre, like a shoreline'), caption: 'A week of rinse water. It settled like this by itself.', action: 'image' },
             { id: 'g-2', image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'), caption: 'Blocks, ink and gouache on the worktable.', action: 'image' }
           ]
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { tone: 'muted', layout: 'sequence' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a commission or a work.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Ask about a commission', lead: 'Or about a work you have seen. I reply within a week.' }),
-        enquiry(
-          b,
-          {
-            heading: 'Write directly',
-            items: [{ id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@rowanvale.example', link: { type: 'email', target: 'studio@rowanvale.example' } }]
-          },
-          {
-            heading: 'Tell me what you have in mind',
-            fields: [
-              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { id: 'f-about', label: 'What are you asking about?', name: 'about', type: 'select', required: true, options: choices('A commission\nA work that is available\nA work that is enquiry only\nSomething else'), placeholder: '' },
-              { id: 'f-message', label: 'Tell me more', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'For a work: its title from the Work page. For a commission: the subject, roughly what size, where it will hang, and any date it is needed by.' }
-            ],
-            submitLabel: 'Send message'
-          }
-        )
+        // One print hung, and a place the same size kept beside it in masking tape: the commission not yet asked for.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ac-kept-place', 'A framed print of a moonlit garden on an ochre wall, and beside it an empty outline of the same size in masking tape'),
+          frameTitle: '',
+          captionTitle: 'Night Garden I',
+          captionLink: NO_LINK,
+          caption: 'And a place kept beside it'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '3/2' } }, media: { phone: { objectPosition: '50% 50%' } } } }),
+        // The words straight on the wall's own ochre, so the print keeps the page.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Ask about a commission',
+          headingLevel: 'h1',
+          lead: 'Or about a work you have seen. I reply within a week.',
+          directNote: 'Or write to me directly',
+          directLabel: 'studio@rowanvale.example',
+          directLink: { type: 'email', target: 'studio@rowanvale.example' },
+          endpoint: '',
+          accessKey: '',
+          fields: [
+            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { id: 'f-about', label: 'What are you asking about?', name: 'about', type: 'select', required: true, options: choices('A commission\nA work that is available\nA work that is enquiry only\nSomething else'), placeholder: '' },
+            { id: 'f-message', label: 'Tell me what you have in mind', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'For a work, its title. For a commission, the subject, the size, where it will hang and any date it is needed by.' }
+          ],
+          submitLabel: 'Send message'
+        }, { variant: { layout: 'default' }, overrides: { root: { phone: { paddingBlockStart: tok('space.xl') } }, heading: { base: { textStyle: tok('text.h1') } } } })
       ])
     ],
     collections: [
@@ -223,11 +266,11 @@ export const ARTIST_KIT: SiteKit = siteKit(
           fields: ARTWORK_FIELDS,
           cardFields: ['year', 'availability'],
           archivePreset: { layout: 'masonry', columns: 3, show: { categories: true } },
-          browse: { search: true, filters: ['terms.categories', 'field.availability'] },
+          browse: { search: false, filters: ['terms.categories', 'field.availability'] },
           pageSize: 12
         },
         entryLayout: 'artwork',
-        archiveLayout: 'artwork-index',
+        archiveLayout: 'scale-index',
         inMenu: true,
         entries: [
           {
@@ -235,13 +278,15 @@ export const ARTIST_KIT: SiteKit = siteKit(
             terms: { categories: ['tide-lines'] },
             publishedAt: '2026-10-10',
             draft: false,
-            excerpt: 'Two birds on the shallows, in bands of sand and water.',
+            excerpt: 'Three birds in the shallows, in bands of sand and water.',
             featuredImage: sampleRef('ac-tide-1'),
             values: {
               year: '2026',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '42 × 30 cm', '2026', 'Available'),
-              pictures: shots([['ac-tide-1', 'Wading Birds, Low Tide, 2026.'], ['ac-detail', 'Detail of the layered surface.']])
+              width: 42,
+              height: 40,
+              facts: tombstone('Gouache and linocut on paper', '42 × 40 cm', '2026', 'Available'),
+              pictures: shots([['ac-tide-1', 'Wading Birds, Low Tide, 2026.']])
             },
             body: 'The first of the Tide Lines series: a stretch of shore drawn as flat bands, with the birds the only things that move.'
           },
@@ -255,7 +300,9 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: ENQUIRY,
-              facts: tombstone('Gouache and linocut on paper', '25 × 60 cm', '2026', 'Enquiry only'),
+              width: 28,
+              height: 60,
+              facts: tombstone('Gouache and linocut on paper', '28 × 60 cm', '2026', 'Enquiry only'),
               pictures: shots([['ac-tide-2', 'Strata, 2026.']])
             },
             body: 'A tall, narrow piece, made to hang in a hall or beside a door. Ask about it, or about a commission in the same vein.'
@@ -263,14 +310,16 @@ export const ARTIST_KIT: SiteKit = siteKit(
           {
             title: 'Long Shore',
             terms: { categories: ['tide-lines'] },
-            publishedAt: '2026-10-20',
+            publishedAt: '2026-05-20',
             draft: false,
             excerpt: 'A very wide, quiet shoreline, repeating one wave.',
             featuredImage: sampleRef('ac-tide-3'),
             values: {
               year: '2026',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '90 × 30 cm', '2026', 'Available'),
+              width: 90,
+              height: 30,
+              facts: tombstone('Gouache and linocut on paper', '90 × 30 cm', '2026', 'Available'),
               pictures: shots([['ac-tide-3', 'Long Shore, 2026.']])
             },
             body: 'The widest piece in the series, made to run along a wall above a sofa or a table.'
@@ -285,10 +334,12 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '30 × 42 cm', '2026', 'Available'),
+              width: 40,
+              height: 42,
+              facts: tombstone('Gouache and linocut on paper', '40 × 42 cm', '2026', 'Available'),
               pictures: shots([['ac-garden-1', 'Night Garden I, 2026.']])
             },
-            body: 'The first of the Night Garden pieces: the same plants as the day garden, seen once the colour has gone.'
+            body: 'One of the Night Garden pieces: the same plants as the day garden, seen once the colour has gone.'
           },
           {
             title: 'Lantern Moths',
@@ -300,7 +351,9 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: ENQUIRY,
-              facts: tombstone('Gouache and linocut on paper', '35 × 35 cm', '2026', 'Enquiry only'),
+              width: 35,
+              height: 35,
+              facts: tombstone('Gouache and linocut on paper', '35 × 35 cm', '2026', 'Enquiry only'),
               pictures: shots([['ac-garden-2', 'Lantern Moths, 2026.']])
             },
             body: 'A square piece with the lantern at the centre and every other shape arranged around its light.'
@@ -308,14 +361,16 @@ export const ARTIST_KIT: SiteKit = siteKit(
           {
             title: 'The Greenhouse at Night',
             terms: { categories: ['night-garden'] },
-            publishedAt: '2025-10-02',
+            publishedAt: '2026-11-02',
             draft: false,
             excerpt: 'A glasshouse lit from within, under the moon.',
             featuredImage: sampleRef('ac-garden-3'),
             values: {
               year: '2025',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '48 × 36 cm', '2025', 'Available'),
+              width: 40,
+              height: 40,
+              facts: tombstone('Gouache and linocut on paper', '40 × 40 cm', '2025', 'Available'),
               pictures: shots([['ac-garden-3', 'The Greenhouse at Night, 2025.']])
             },
             body: 'The most detailed of the series. The plants inside were carved on a separate block so the glass could be painted over them.'
@@ -330,8 +385,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2025',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '25 × 25 cm', '2025', 'Available'),
-              pictures: shots([['ac-weather-1', 'Small Cloud, Field, 2025.']])
+              width: 25,
+              height: 25,
+              facts: tombstone('Gouache and linocut on paper', '25 × 25 cm', '2025', 'Available'),
+              pictures: shots([['ac-weather-1', 'Small Cloud, Field, 2025.'], ['ac-cloud-block', 'The block it was printed from, the other way round, as blocks are.']])
             },
             body: 'The smallest piece, and the quietest: a study in leaving most of the paper alone.'
           },
@@ -345,8 +402,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2025',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '30 × 40 cm', '2025', 'Available'),
-              pictures: shots([['ac-weather-2', 'Wind in the Grass, 2025.']])
+              width: 29,
+              height: 40,
+              facts: tombstone('Gouache and linocut on paper', '29 × 40 cm', '2025', 'Available'),
+              pictures: shots([['ac-weather-2', 'Wind in the Grass, 2025.'], ['ac-stones', 'The first drawing. Four stones and a boot.']])
             },
             body: 'A piece about direction: every line in the picture leans the same way, and so does the eye.'
           }

@@ -69,8 +69,8 @@
 	.embed-section {
 		min-width: 0;
 		max-width: 100%;
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
 		align-content: center;
 	}

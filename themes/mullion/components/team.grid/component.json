@@ -396,6 +396,14 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Bio",
+			"list": "people",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [

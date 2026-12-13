@@ -83,7 +83,10 @@ export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box;
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
    reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+/* Under reduced motion every element has a near-instant transition, and an element that names no property to move would
+   move all of them, its type size included, so a page could be drawn with its type at the size it is leaving. Nothing
+   moves unless it says what; the rule has no weight, so whatever names a property still moves it. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -260,12 +263,83 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    control's edge, the text at 60% as the contact form's fields do, rather than the hairline every rule on the site is
    drawn in, so the field can be found at rest. */
 .so-browse, .so-browse__more-band { --so-border-default: 1px solid color-mix(in srgb, var(--so-color-text) 60%, transparent); }
-/* Its labels in the theme's one heading weight (never bold), and its checkboxes ticked in the ink rather than the
-   browser's blue, a little larger than the browser's so they read as controls beside the 13.5px options. */
-.so-browse__label { font-weight: 500; }
-.so-browse input[type='checkbox'] { accent-color: var(--so-color-text); inline-size: 1.0625rem; block-size: 1.0625rem; }
+/* Set like captions: the filter's name in the quiet ink at the start of its line, then each choice as plain text after a
+   small square that fills with the ink when it is chosen. Every choice keeps its 44 px target. The class is doubled to
+   outweigh the Builder's own scoped rules for the same parts. */
+.so-browse.so-browse .so-browse__label { font-weight: 400; color: var(--so-color-muted); }
+.so-browse.so-browse .so-browse__controls { align-items: center; gap: 0 var(--so-space-2xl); }
+.so-browse.so-browse .so-browse__group { align-items: center; gap: 0 var(--so-space-lg); }
+.so-browse.so-browse .so-browse__group > legend { inline-size: auto; margin: 0; }
+.so-browse.so-browse .so-browse__option { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer; }
+.so-browse.so-browse .so-browse__option:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.so-browse input[type='checkbox'] {
+  appearance: none; flex: none; inline-size: 0.75rem; block-size: 0.75rem; margin: 0; border: 1px solid var(--so-color-text); border-radius: 0; background: none; cursor: inherit;
+}
+.so-browse input[type='checkbox']:checked { background: var(--so-color-text); box-shadow: inset 0 0 0 2px var(--so-color-background); }
+@media (forced-colors: active) { .so-browse input[type='checkbox'] { appearance: auto; } }
+/* Clear all is a text action, and takes no room until there is something to clear. */
+.so-browse.so-browse .so-browse__controls > .so-browse__button {
+  padding-inline: 0; border: 0; font-size: var(--so-text-small-size); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em;
+}
+.so-browse.so-browse .so-browse__controls > .so-browse__button:disabled { display: none; }
 /* A collection index's title keeps a title's measure, however long the owner names the collection. */
 .so-archive__heading { max-width: 16em; }
+/* The sequence of an index hung in plates (collections/index-layouts.ts), by place in the list, so it holds whatever is
+   filtered or replaced. Seven to a turn: a plate at the start, one at the end with its label before it, two unequal
+   ones on a line, a plate at the start, one across the page, and one at the end. A tablet keeps the sides and the
+   pair, its labels under the pictures. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .so-archive + section > section:has(> .so-card-link .so-img) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link { grid-column: 1 / -1; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 2) { grid-column: 3 / -1; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 3):not(:last-of-type) { grid-column: span 7; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > picture { display: block; min-width: 0; align-self: end; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 5) { grid-column: 1 / span 10; }
+}
+@media (min-width: 1024px) {
+  .so-archive + section > section:has(> .so-card-link .so-img) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link { grid-column: 1 / -1; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 2), .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n) { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 2) .so-img, .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n) .so-img { order: 1; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 3):not(:last-of-type), .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 7; grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > picture { display: block; min-width: 0; align-self: end; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 6) { grid-template-columns: minmax(0, 1fr); }
+}
+/* An index wears the narrower mount too. */
+.so-archive + section { --mount-share: 0.35; }
+/* A category with three works or fewer hangs them across the page instead of filling one narrow column: one large with
+   its label beside its foot, two side by side, three in a row. */
+@media (min-width: 768px) {
+  .so-archive + section > div:has(> .so-card-link:nth-last-of-type(-n + 3):first-of-type .so-img) { display: grid; align-items: start; column-gap: var(--so-grid-gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .so-archive + section > div > .so-card-link:nth-last-of-type(-n + 3):first-of-type, .so-archive + section > div > .so-card-link:nth-last-of-type(-n + 3):first-of-type ~ .so-card-link { width: 100%; max-width: 100%; }
+  .so-archive + section > div > .so-card-link:nth-last-of-type(-n + 3):first-of-type .so-img, .so-archive + section > div > .so-card-link:nth-last-of-type(-n + 3):first-of-type ~ .so-card-link .so-img { width: 100%; height: auto; max-width: 100%; }
+  .so-archive + section > div:has(> .so-card-link:only-of-type:first-of-type .so-img) { grid-template-columns: minmax(0, 1fr); }
+  .so-archive + section > div > .so-card-link:only-of-type:has(.so-img) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: var(--so-grid-gutter); align-items: end; }
+  .so-archive + section > div > .so-card-link:only-of-type .so-img { width: 100%; max-height: 44rem; }
+}
+@media (min-width: 1024px) {
+  .so-archive + section > div:has(> .so-card-link:nth-last-of-type(3):first-of-type .so-img) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Four in a list of three columns would leave the third empty, so four hang in two. */
+@media (min-width: 1024px) { .so-archive + section > div:has(> .so-card-link:nth-last-of-type(4):first-of-type .so-img) { columns: 2; } }
+/* With no pictures an index is a list of titles: each on its own rule at a heading's size, its label at the line's end. */
+.so-archive + section > :is(div, section):has(> .so-card-link):not(:has(.so-img)) { display: block; columns: auto; border-block-end: 1px solid var(--so-color-border); }
+.so-archive + section > :is(div, section):not(:has(.so-img)) > .so-card-link { display: block; width: 100%; max-width: none; margin-block-end: 0; padding-block: 0; border-block-start: 1px solid var(--so-color-border); }
+.so-archive + section > :is(div, section):not(:has(.so-img)) > .so-card-link > div { display: grid; width: 100%; margin: 0; padding-block: var(--so-space-lg); row-gap: var(--so-space-xs); }
+.so-archive + section > :is(div, section):not(:has(.so-img)) > .so-card-link h2 { font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); letter-spacing: var(--so-text-h1-tracking); font-weight: var(--so-text-h1-weight); }
+@media (min-width: 768px) {
+  .so-archive + section > :is(div, section):not(:has(.so-img)) > .so-card-link > div { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--so-grid-gutter); align-items: baseline; }
+}
+/* The journal opens on its latest essay: a larger picture and title than the rows after it. */
+@media (min-width: 1024px) {
+  .so-archive + section > div > div > .so-card-link:first-of-type:has(.so-img) > div:nth-of-type(2) { grid-column: 3 / span 4; }
+  .so-archive + section > div > div > .so-card-link:first-of-type .so-img { grid-column: 7 / -1; }
+  .so-archive + section > div > div > .so-card-link:first-of-type:has(.so-img) h2 { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+}
 /* On a phone the index's heading band is drawn tighter (48px around it, 24 between the heading and the filters), so the
    first work comes up into the first screen. Only the band's own spacing reads these two; its filters use smaller steps. */
 @media (max-width: 767.98px) {
@@ -356,6 +430,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(.so-btn--text, .so-link, .so-plain-link):where([aria-selected='true'], [aria-pressed='true']) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
 .so-img { width: 100%; height: auto; object-fit: cover; }
+/* A look may hang its pictures on a mount: an even margin of board round each photograph, a share of its own width up to a board's
+   usual margin, so a panorama is not sunk in one. A
+   logo and a work already on a mat set --so-space-mount to 0 and have none. */
+.so-img:not(.so-img--placeholder) { box-sizing: border-box; padding: min(var(--so-space-mount) * var(--mount-share, 1), 2.75rem); background: var(--so-color-mount); }
 .so-img--placeholder {
   display: grid; place-items: center; width: 100%; min-height: 160px; aspect-ratio: 4 / 3;
   /* A quiet frame with its own ground and ink: muted on the soft ground (a checked pair), or on a dark or brand section
@@ -481,12 +559,60 @@ ${ALL_PANELS()}
   }
 }
 
+/* A journal of things (collections/things.ts): the newest across the page, cut to a band; the rest in unequal pairs, the
+   wide one first and then second. One left over at the end keeps its own width. */
+.so-archive + section > ul { display: flex; flex-direction: column; row-gap: var(--so-space-2xl); }
+@media (min-width: 768px) {
+  .so-archive + section > ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--so-space-md) var(--so-grid-gutter); }
+  /* Each essay's picture and words share their neighbour's two rows, so the objects stand on one line and the titles start on one. */
+  .so-archive + section > ul > li { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  .so-archive + section > ul > li { grid-column: span 5; }
+  .so-archive + section > ul > li .so-img { align-self: end; }
+  .so-archive + section > ul > li:not(:first-of-type) { margin-block-start: var(--so-space-2xl); }
+  .so-archive + section > ul > li:is(:nth-of-type(4n + 2), :nth-of-type(4n + 5)) { grid-column: span 7; }
+  .so-archive + section > ul > li:first-of-type { grid-column: 1 / -1; }
+  .so-archive + section > ul > li:first-of-type .so-img { aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%; }
+  .so-archive + section > ul > li:first-of-type h2 { font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); }
+}
+
+/* An address the site does not have is the place on the wall where a picture hung: the wall has faded round it, so its
+   patch keeps a deeper colour, with the nail still in. The words stand beside its foot as the label did; on a phone,
+   under it. The patch is cut from the look's own ground, so every look gets its own. */
+.so-not-found.so-not-found { overflow: clip; padding-block: var(--so-space-lg) var(--so-space-3xl); }
+.so-not-found .so-not-found__inner.so-not-found__inner { position: relative; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); row-gap: var(--so-space-sm); }
+.so-not-found .so-not-found__inner::before {
+  content: ''; width: 100%; aspect-ratio: 1; margin-block-end: var(--so-space-sm);
+  background: linear-gradient(162deg, color-mix(in oklab, var(--so-color-background) 95%, black), color-mix(in oklab, var(--so-color-background) 91%, black));
+  box-shadow: 0 0 2px 1px color-mix(in oklab, var(--so-color-background) 95%, black);
+}
+/* The nail, and the shadow it throws down the patch. */
+.so-not-found .so-not-found__inner::after {
+  --nail: 0.7rem;
+  content: ''; position: absolute; inset-block-start: 2.5rem; inset-inline-start: 50%; width: var(--nail); height: 4.5rem; pointer-events: none;
+  background:
+    radial-gradient(circle closest-side at 50% 50%, color-mix(in oklab, white 50%, black) 0, color-mix(in oklab, white 28%, black) 80%, transparent 96%) 0 0 / var(--nail) var(--nail) no-repeat,
+    linear-gradient(to bottom, color-mix(in srgb, black 55%, transparent), transparent) 50% calc(var(--nail) * 0.6) / 3px 100% no-repeat;
+  transform: rotate(-28deg); transform-origin: 50% calc(var(--nail) / 2);
+}
+.so-not-found .so-not-found__inner > .so-not-found__heading { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); }
+.so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 26em; margin-block-end: var(--so-space-sm); font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); text-wrap: pretty; }
+@media (min-width: 768px) {
+  .so-not-found .so-not-found__inner.so-not-found__inner { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-rows: 1fr auto auto; column-gap: var(--so-space-xl); align-items: end; justify-items: start; }
+  .so-not-found .so-not-found__inner::before { grid-row: 1 / -1; aspect-ratio: 3 / 2; max-height: max(24rem, 70svh); margin-block-end: 0; }
+  .so-not-found .so-not-found__inner > * { grid-column: 2; }
+  .so-not-found .so-not-found__inner::after { --nail: 0.9rem; inset-block-start: 3.5rem; inset-inline-start: 33.3%; height: 7rem; }
+}
+
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* Where a look sets words on a reading sheet of another colour (--so-color-sheet), the sheet's edge shows between the two,
+   so a sheet, and the section after one, keeps the look's room at its top (--so-space-sheet, none in most looks). */
+:is(.text, .steps, .faq, .pricing, .features).so-section, :is(.text, .steps, .faq, .pricing, .features) + .so-section { --sheet-room: var(--so-space-sheet); }
+:is(.text, .steps, .faq, .pricing, .features) + :is(.text, .steps, .faq, .pricing, .features).so-section { --sheet-room: 0px; }
+${SAME_TONE} { padding-block-start: var(--sheet-room, 0px); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
 /** Mullion base stylesheet: reset, document defaults and shared primitive styles. */

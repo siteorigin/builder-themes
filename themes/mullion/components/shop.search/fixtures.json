@@ -47,5 +47,19 @@
 			"heading": "商品をご覧ください",
 			"lead": "スタジオのプリントと限定版。ご注文から一週間以内に発送します。"
 		}
+	},
+	"handles-set": {
+		"props": {
+			"label": "A search box label",
+			"placeholder": "A placeholder"
+		},
+		"overrides": {
+			"searchForm": {
+				"base": {
+					"rowGap": "24px",
+					"maxWidth": "24rem"
+				}
+			}
+		}
 	}
 }

@@ -32,6 +32,23 @@ export const PICTURES = {
   default: []
 };
 
+/** A room's finishes, the one it has most of first, each with the parts of the room it covers. */
+export const FINISHES = {
+  type: 'list' as const,
+  label: 'Finishes',
+  itemLabel: 'Finish',
+  titleField: 'name',
+  fields: {
+    image: { type: 'image' as const, label: 'Picture of the finish', default: { assetId: null, alt: '' } },
+    name: text('Name'),
+    share: { type: 'number' as const, label: 'Parts of the room', default: 1 }
+  },
+  default: []
+};
+
+/** A room's finishes as an entry stores them: the picture's ID after `in-finish-`, the name, the parts of the room. */
+export const finishes = (rows: Array<[id: string, name: string, share: number]>) => rows.map(([id, name, share], i) => ({ id: `finish-${i + 1}`, image: sampleImage(`in-finish-${id}`), name, share }));
+
 /**
  * The custom fields of a collection of projects, works or services: where and when, a status the kit names, the
  * pictures with their captions, and a list of facts. `status` takes the kit's own words.
@@ -70,13 +87,16 @@ export type NavLink = [label: string, link: { type: string; target: string }];
  * enquiry, and the footer's prompt with that action, so every page ends on the way to start a conversation. The footer
  * is the one-row colophon: the studio, the links and the email on one ruled line.
  */
-export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type: string; target: string }; tagline: string; prompt: string; email: string }): {
+export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type: string; target: string }; tagline: string; prompt: string; email: string; plainHeader?: boolean }): {
   header: (b: ContentBuilder) => string[];
   footer: (b: ContentBuilder) => string[];
 } {
   const links = o.nav.map(([label, link], i) => ({ id: `nav-${i + 1}`, label, link }));
+  // The header's enquiry already leads to Contact, so the header does not name that page twice; the footer does.
+  // A kit whose opening has its action right under the header keeps the plain link there instead.
+  const top = o.plainHeader ? links : links.filter((l) => l.link.target !== o.actionLink.target);
   return {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.action, ctaLink: o.actionLink, links: links.map((l) => ({ ...l, sub: false })) })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.plainHeader ? '' : o.action, ctaLink: o.plainHeader ? NO_LINK : o.actionLink, links: top.map((l) => ({ ...l, sub: false })) })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
@@ -101,3 +121,19 @@ export function enquiry(b: ContentBuilder, details: Record<string, unknown>, for
   const sheet = b.place('contact.form', { eyebrow: '', lead: '', endpoint: '', accessKey: '', ...form });
   return b.place('layout.split', {}, { name: 'Enquiry', slots: { primary: [ways], secondary: [sheet] }, variant: { side: 'start', divider: 'none' }, overrides: { container: { base: { 'var:primaryShare': 5 } } } });
 }
+
+/** The work a page layout or pattern opens on: a picture of the theme's own, its label and the line beside it. */
+export const OPENING = {
+  eyebrow: 'Recent project',
+  heading: 'Courtyard Extension',
+  lead: 'A glazed room at the back of a brick terrace, opened to its garden.',
+  image: sampleImage('ar-court-1'),
+  captionTitle: 'Courtyard Extension',
+  caption: 'Concept study, 2026'
+};
+
+/** The people of a studio, for a layout that shows them. */
+export const PEOPLE = [
+  { id: 'p-1', portrait: sampleImage('ar-person-1'), name: 'Ines Calder', role: 'Founder', bio: 'Leads the design, from the first visit to the last.', link: NO_LINK },
+  { id: 'p-2', portrait: sampleImage('ar-person-2'), name: 'Tomas Wren', role: 'Partner', bio: 'Draws the details and follows the work on site.', link: NO_LINK }
+];

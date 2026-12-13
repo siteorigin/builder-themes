@@ -384,5 +384,87 @@
 				}
 			]
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Memberships",
+			"heading": "Train on your schedule",
+			"lead": "Pay month to month, or pay for the year and get two months free.",
+			"monthlyLabel": "Monthly",
+			"annualLabel": "Annual",
+			"switchLabel": "Billing period",
+			"plans": [
+				{
+					"name": "Off-peak",
+					"description": "Weekday daytime access for flexible schedules.",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "per month",
+					"annualPrice": "$290",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Gym floor 9am – 4pm",
+						"Two classes a week",
+						"Locker and towel"
+					],
+					"actionLabel": "Join off-peak",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/offpeak"
+					}
+				},
+				{
+					"name": "Anytime",
+					"description": "Every class and every hour we are open.",
+					"badge": "Recommended",
+					"monthlyPrice": "$49",
+					"monthlyNote": "per month",
+					"annualPrice": "$490",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Open 5am – 11pm",
+						"Unlimited classes",
+						"One guest pass a month",
+						"Locker and towel"
+					],
+					"actionLabel": "Join anytime",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/anytime"
+					}
+				},
+				{
+					"name": "Coached",
+					"description": "Anytime access with a coach in your corner.",
+					"badge": "",
+					"monthlyPrice": "$119",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,190",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Everything in Anytime",
+						"Two personal sessions a month",
+						"A training plan reviewed monthly"
+					],
+					"actionLabel": "Meet a coach",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/coached"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"description": {
+				"base": {
+					"maxWidth": "16em"
+				}
+			},
+			"features": {
+				"base": {
+					"maxWidth": "12em"
+				}
+			}
+		}
 	}
 }

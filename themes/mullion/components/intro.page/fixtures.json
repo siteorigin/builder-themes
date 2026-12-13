@@ -74,5 +74,53 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"split-least": {
+		"props": {
+			"eyebrow": "Practice",
+			"heading": "About the studio",
+			"lead": "A small architecture practice working with families on homes and extensions."
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"showBreadcrumbs": true,
+			"eyebrow": "A much longer label that runs to a second line on a narrow screen",
+			"heading": "A much longer page title that runs over three or four lines on a phone and still holds beside its description",
+			"lead": "A longer description that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should."
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Practice",
+			"heading": "About the studio",
+			"lead": "A small architecture practice working with families on homes and extensions."
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"paddingBlockEnd": "72px"
+				}
+			},
+			"titleColumn": {
+				"base": {
+					"rowGap": "32px"
+				}
+			}
+		}
 	}
 }

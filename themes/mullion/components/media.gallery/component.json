@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "The pictures of one body of work, each with its caption beneath or beside it. Hang them as a grid, a sequence (one picture on its own row at its own proportions, then pairs) or staggered large and small, cropped to a fixed ratio or shown whole on a quiet ground. Each picture can do nothing when clicked, open full size in a lightbox, or link to a page such as a case study.",
+	"description": "The pictures of one body of work, each with its caption beneath or beside it. Hang them as a grid, a sequence (one picture on its own row at its own proportions, then pairs), staggered large and small, or as a story (the first picture across the window, then each caption set large before its picture), cropped to a fixed ratio or shown whole on a quiet ground. Each picture can do nothing when clicked, open full size in a lightbox, or link to a page such as a case study.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -183,6 +183,15 @@
 				}
 			],
 			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+		},
+		"pick": {
+			"type": "number",
+			"label": "Picked picture",
+			"default": 0,
+			"min": 0,
+			"max": 24,
+			"step": 1,
+			"description": "On a contact sheet, which picture is set three times the size of the rest, counted from the first. 0 keeps them all alike."
 		}
 	},
 	"copyFields": [
@@ -323,7 +332,92 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--gallery-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns an upright picture takes beside its words from tablet up, in the Story layout.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide words"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"sheetColumns": {
+					"css": "--gallery-sheet-across",
+					"kind": "number",
+					"label": "Pictures across",
+					"description": "How many pictures stand in a row of a contact sheet from tablet up.",
+					"min": 3,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Larger"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 7,
+							"label": "Smaller"
+						}
+					]
+				},
+				"phoneSheetColumns": {
+					"css": "--gallery-sheet-across-phone",
+					"kind": "number",
+					"label": "Pictures across on a phone",
+					"description": "How many pictures stand in a row of a contact sheet on a phone.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Larger"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						}
+					]
+				}
+			}
+		},
+		"sheetGrid": {
+			"nodeId": "sheetGrid",
+			"label": "Contact sheet",
+			"styleControls": [
+				"columnGap"
 			]
+		},
+		"tile": {
+			"nodeId": "tile",
+			"label": "Picture and its space",
+			"styleControls": [
+				"marginBlockEnd"
+			],
+			"list": "images"
 		},
 		"item": {
 			"nodeId": "item",
@@ -361,7 +455,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -395,6 +490,12 @@
 				},
 				"sequence": {
 					"label": "Sequence, one then pairs"
+				},
+				"story": {
+					"label": "Story, each caption before its picture"
+				},
+				"contact": {
+					"label": "Contact sheet, edge to edge"
 				}
 			}
 		},

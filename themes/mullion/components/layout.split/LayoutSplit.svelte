@@ -87,6 +87,7 @@
 	.split__primary,
 	.split__secondary {
 		--nested-band: 0px;
+		--nested-ground: transparent;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);

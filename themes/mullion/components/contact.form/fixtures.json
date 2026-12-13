@@ -810,5 +810,354 @@
 				}
 			}
 		}
+	},
+	"columns-with-address": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"beside-a-picture": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "picture"
+		}
+	},
+	"sheet-and-print": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "wall"
+		}
+	},
+	"picture-missing": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			}
+		},
+		"variants": {
+			"layout": "picture"
+		}
+	},
+	"narrow-picture": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "picture"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "picture"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"narrow-sheet": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "wall"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sheetShare": 4
+				}
+			}
+		}
+	},
+	"wide-sheet": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "wall"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sheetShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "wall"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"rowGap": "56px"
+				}
+			},
+			"body": {
+				"base": {
+					"paddingBlock": "72px",
+					"paddingInline": "64px"
+				}
+			},
+			"fieldGroup": {
+				"base": {
+					"rowGap": "20px"
+				}
+			}
+		}
+	},
+	"pegged-out": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ar-ground",
+				"alt": ""
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "site"
+		}
+	},
+	"string-close": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ar-ground",
+				"alt": ""
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "site"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:stringGap": 0.5
+				}
+			}
+		}
+	},
+	"string-wide": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ar-ground",
+				"alt": ""
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "site"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:stringGap": 3
+				}
+			}
+		}
+	},
+	"pegged-no-picture": {
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment"
+		},
+		"variants": {
+			"layout": "site"
+		}
+	},
+	"pegged-long-copy": {
+		"props": {
+			"eyebrow": "Residential and small commercial projects across the county",
+			"heading": "Tell us about the rooms you would like to change, and when you would like to start",
+			"lead": "Share as much or as little as you like: the rooms, the budget you have in mind, any drawings or photographs, and the dates that work. We read every message ourselves and reply within two working days with the next step, usually a short call or a site visit.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Your full name as you would like us to address you",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "The email address we should reply to",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "A phone number, if you would rather talk",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "Company or organisation, for workplace projects",
+					"name": "company",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "The rooms, the budget and anything else we should know before we reply",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Send the project details to the studio",
+			"image": {
+				"assetId": "@media:ar-ground",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "site"
+		}
 	}
 }

@@ -62,7 +62,9 @@
 <style>
 	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
 	   a tone with a ground of its own sets its own. */
+	/* The Label width: how many twelfths of a row the label takes beside its value. */
 	.facts {
+		--facts-label-split: 5;
 		container: facts / inline-size;
 		display: flex;
 		flex-direction: column;
@@ -164,10 +166,11 @@
 	}
 
 	/* Compact rows: a narrow label column beside the value at every width and tight rows, so a project's facts stay a
-	   short block beside or under its title instead of pushing the first picture down. Long values wrap in place. */
+	   short block beside or under its title instead of pushing the first picture down. Long values wrap in place. The
+	   Label width moves the narrow column by steps of its own. */
 	:where(.facts--layout-compact) .facts__row {
 		display: grid;
-		grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+		grid-template-columns: calc(5.5rem + max((var(--facts-label-split) - 5) * 0.3rem, (var(--facts-label-split) - 5) * 0.75rem)) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: baseline;
 		padding-block: var(--so-space-2xs);
@@ -179,7 +182,7 @@
 	}
 	@container facts (min-width: 30rem) {
 		:where(.facts--layout-compact) .facts__row {
-			grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+			grid-template-columns: calc(6.5rem + max((var(--facts-label-split) - 5) * 0.3rem, (var(--facts-label-split) - 5) * 0.75rem)) minmax(0, 1fr);
 			padding-block: var(--so-space-xs);
 		}
 	}
@@ -188,7 +191,7 @@
 	@container facts (min-width: 22rem) {
 		:where(.facts--layout-default) .facts__row {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-md)) * var(--facts-label-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			align-items: baseline;
 		}

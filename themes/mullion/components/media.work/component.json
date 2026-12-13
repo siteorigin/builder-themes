@@ -1,0 +1,211 @@
+{
+	"componentId": "media.work",
+	"contractVersion": 1,
+	"name": "Work at its own size",
+	"description": "One picture whose width is a share of the wall it hangs on, so several in a row keep their true size beside each other, with its name, its size and where it stands under it. For prints, paintings, textiles or furniture shown together.",
+	"category": "media",
+	"tags": [
+		"art",
+		"artwork",
+		"print",
+		"painting",
+		"size",
+		"scale",
+		"wall",
+		"index",
+		"picture"
+	],
+	"icon": "image",
+	"properties": {
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"width": {
+			"type": "number",
+			"label": "Width",
+			"default": 0,
+			"min": 0,
+			"max": 1000,
+			"description": "The work’s own width. Two works in one row are as wide beside each other as they really are."
+		},
+		"height": {
+			"type": "number",
+			"label": "Height",
+			"default": 0,
+			"min": 0,
+			"max": 1000
+		},
+		"unit": {
+			"type": "string",
+			"label": "Unit",
+			"default": "cm",
+			"description": "What the width and height are measured in, as the label says it."
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The name of the work",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"series": {
+			"type": "string",
+			"label": "Series",
+			"default": ""
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Work",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"wallWidth": {
+					"css": "--work-wall-wide",
+					"kind": "number",
+					"label": "Width of the wall",
+					"description": "How many centimetres of wall a full row shows from tablet up. Fewer makes every work larger.",
+					"min": 100,
+					"max": 320,
+					"step": 10,
+					"default": 200,
+					"presets": [
+						{
+							"value": 140,
+							"label": "Large works"
+						},
+						{
+							"value": 200,
+							"label": "Original"
+						},
+						{
+							"value": 280,
+							"label": "Small works"
+						}
+					]
+				},
+				"phoneWallWidth": {
+					"css": "--work-wall",
+					"kind": "number",
+					"label": "Width of the wall on a phone",
+					"description": "How many centimetres of wall a full row shows on a phone.",
+					"min": 40,
+					"max": 160,
+					"step": 10,
+					"default": 90,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Large works"
+						},
+						{
+							"value": 90,
+							"label": "Original"
+						},
+						{
+							"value": 130,
+							"label": "Small works"
+						}
+					]
+				}
+			}
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"borderWidth",
+				"borderColor",
+				"shadow"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "Size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Series and details",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"slots": {
+		"details": {
+			"label": "Details",
+			"description": "Anything else the label says, a line each: whether it is for sale, its year, its edition."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"series"
+	]
+}

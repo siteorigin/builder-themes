@@ -436,5 +436,64 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"handles-set": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"eyebrow": "Terms",
+			"heading": "What to expect",
+			"lead": "The same terms apply to every single-project commission.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "weeks",
+					"label": "From first visit to a written proposal",
+					"context": "For a single project"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "Deposit to reserve a start date",
+					"context": "Refunded if we cannot begin"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "days",
+					"label": "To reply to an enquiry",
+					"context": "Working days, Monday to Friday"
+				},
+				{
+					"id": "item-4",
+					"value": "12",
+					"unit": "months",
+					"label": "Aftercare after handover",
+					"context": "Questions and small fixes included"
+				}
+			],
+			"note": "Terms for a single project; larger commissions are quoted individually."
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"rowGap": "72px"
+				}
+			},
+			"figure": {
+				"base": {
+					"rowGap": "24px",
+					"paddingInline": "24px"
+				}
+			},
+			"context": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			}
+		}
 	}
 }

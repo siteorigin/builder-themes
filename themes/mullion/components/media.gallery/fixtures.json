@@ -1240,5 +1240,1277 @@
 				}
 			]
 		}
+	},
+	"story": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"headingLevel": "h1",
+			"lead": "Three friends who swim off the harbour steps every morning, whatever the month.",
+			"images": [
+				{
+					"id": "s-ph-swim-2",
+					"image": {
+						"assetId": "@media:ph-swim-2",
+						"alt": "Three women going down harbour steps"
+					},
+					"caption": "Going in.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim",
+					"image": {
+						"assetId": "@media:ph-swim",
+						"alt": "Three women laughing in the water"
+					},
+					"caption": "Ten minutes later, a few seconds after the joke.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim-3",
+					"image": {
+						"assetId": "@media:ph-swim-3",
+						"alt": "A woman in a towel with a mug"
+					},
+					"caption": "And then, at last, tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-shore-2",
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "A woman against a harbour wall"
+					},
+					"caption": "A second upright takes the other side.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"story-upright-first": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "Salt and Flour",
+			"lead": "A bakery at five in the morning.",
+			"images": [
+				{
+					"id": "s-ph-salt-1",
+					"image": {
+						"assetId": "@media:ph-salt-1",
+						"alt": "A baker"
+					},
+					"caption": "Before opening.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-salt-2",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Hands on dough"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"story-one": {
+		"variants": {
+			"layout": "story",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "One picture",
+			"lead": "",
+			"images": [
+				{
+					"id": "s-ph-estuary-pano",
+					"image": {
+						"assetId": "@media:ph-estuary-pano",
+						"alt": "An estuary"
+					},
+					"caption": "Dusk.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"story-narrow-picture": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"headingLevel": "h1",
+			"lead": "Three friends who swim off the harbour steps every morning, whatever the month.",
+			"images": [
+				{
+					"id": "s-ph-swim-2",
+					"image": {
+						"assetId": "@media:ph-swim-2",
+						"alt": "Three women going down harbour steps"
+					},
+					"caption": "Going in.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim",
+					"image": {
+						"assetId": "@media:ph-swim",
+						"alt": "Three women laughing in the water"
+					},
+					"caption": "Ten minutes later, a few seconds after the joke.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim-3",
+					"image": {
+						"assetId": "@media:ph-swim-3",
+						"alt": "A woman in a towel with a mug"
+					},
+					"caption": "And then, at last, tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-shore-2",
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "A woman against a harbour wall"
+					},
+					"caption": "A second upright takes the other side.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"story-wide-picture": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"headingLevel": "h1",
+			"lead": "Three friends who swim off the harbour steps every morning, whatever the month.",
+			"images": [
+				{
+					"id": "s-ph-swim-2",
+					"image": {
+						"assetId": "@media:ph-swim-2",
+						"alt": "Three women going down harbour steps"
+					},
+					"caption": "Going in.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim",
+					"image": {
+						"assetId": "@media:ph-swim",
+						"alt": "Three women laughing in the water"
+					},
+					"caption": "Ten minutes later, a few seconds after the joke.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim-3",
+					"image": {
+						"assetId": "@media:ph-swim-3",
+						"alt": "A woman in a towel with a mug"
+					},
+					"caption": "And then, at last, tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-shore-2",
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "A woman against a harbour wall"
+					},
+					"caption": "A second upright takes the other side.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"headingLevel": "h1",
+			"lead": "Three friends who swim off the harbour steps every morning, whatever the month.",
+			"images": [
+				{
+					"id": "s-ph-swim-2",
+					"image": {
+						"assetId": "@media:ph-swim-2",
+						"alt": "Three women going down harbour steps"
+					},
+					"caption": "Going in.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim",
+					"image": {
+						"assetId": "@media:ph-swim",
+						"alt": "Three women laughing in the water"
+					},
+					"caption": "Ten minutes later, a few seconds after the joke.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim-3",
+					"image": {
+						"assetId": "@media:ph-swim-3",
+						"alt": "A woman in a towel with a mug"
+					},
+					"caption": "And then, at last, tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-shore-2",
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "A woman against a harbour wall"
+					},
+					"caption": "A second upright takes the other side.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"tile": {
+				"base": {
+					"marginBlockEnd": "24px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			}
+		}
+	},
+	"contact-sheet": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Twenty pictures from one session",
+			"lead": "Two hours on a harbour wall, as it is handed over.",
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-8",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Hands around a steel flask, its steam blown sideways"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-9",
+					"image": {
+						"assetId": "@media:ph-sheet-09",
+						"alt": "The woman with her eyes shut against the wind"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-10",
+					"image": {
+						"assetId": "@media:ph-sheet-10",
+						"alt": "A scarf left on the empty harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-11",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-12",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Both leaning into the wind with their arms out"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-13",
+					"image": {
+						"assetId": "@media:ph-sheet-13",
+						"alt": "The back of an indigo jacket, the sea beyond it"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-14",
+					"image": {
+						"assetId": "@media:ph-sheet-14",
+						"alt": "The man pointing at something out of the picture"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-15",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two faces side by side, close, looking at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-16",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "A gull passing, one friend ducking out of its way"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-17",
+					"image": {
+						"assetId": "@media:ph-sheet-17",
+						"alt": "Hands deep in the pockets of an indigo jacket"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-18",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "The two friends from behind, arm in arm, facing the sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-19",
+					"image": {
+						"assetId": "@media:ph-sheet-19",
+						"alt": "The woman laughing with her head thrown back"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-20",
+					"image": {
+						"assetId": "@media:ph-sheet-20",
+						"alt": "The two friends on the beach, seen from high on the wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "contact"
+		}
+	},
+	"contact-sheet-no-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-8",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Hands around a steel flask, its steam blown sideways"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-9",
+					"image": {
+						"assetId": "@media:ph-sheet-09",
+						"alt": "The woman with her eyes shut against the wind"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-10",
+					"image": {
+						"assetId": "@media:ph-sheet-10",
+						"alt": "A scarf left on the empty harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-11",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-12",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Both leaning into the wind with their arms out"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-13",
+					"image": {
+						"assetId": "@media:ph-sheet-13",
+						"alt": "The back of an indigo jacket, the sea beyond it"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-14",
+					"image": {
+						"assetId": "@media:ph-sheet-14",
+						"alt": "The man pointing at something out of the picture"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-15",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two faces side by side, close, looking at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-16",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "A gull passing, one friend ducking out of its way"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-17",
+					"image": {
+						"assetId": "@media:ph-sheet-17",
+						"alt": "Hands deep in the pockets of an indigo jacket"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-18",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "The two friends from behind, arm in arm, facing the sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-19",
+					"image": {
+						"assetId": "@media:ph-sheet-19",
+						"alt": "The woman laughing with her head thrown back"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-20",
+					"image": {
+						"assetId": "@media:ph-sheet-20",
+						"alt": "The two friends on the beach, seen from high on the wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "contact"
+		}
+	},
+	"contact-sheet-seven": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Twenty pictures from one session",
+			"lead": "Two hours on a harbour wall, as it is handed over.",
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "contact"
+		}
+	},
+	"contact-sheet-handles": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Twenty pictures from one session",
+			"lead": "Two hours on a harbour wall, as it is handed over.",
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-8",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Hands around a steel flask, its steam blown sideways"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-9",
+					"image": {
+						"assetId": "@media:ph-sheet-09",
+						"alt": "The woman with her eyes shut against the wind"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-10",
+					"image": {
+						"assetId": "@media:ph-sheet-10",
+						"alt": "A scarf left on the empty harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-11",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-12",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Both leaning into the wind with their arms out"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-13",
+					"image": {
+						"assetId": "@media:ph-sheet-13",
+						"alt": "The back of an indigo jacket, the sea beyond it"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-14",
+					"image": {
+						"assetId": "@media:ph-sheet-14",
+						"alt": "The man pointing at something out of the picture"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-15",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two faces side by side, close, looking at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-16",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "A gull passing, one friend ducking out of its way"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-17",
+					"image": {
+						"assetId": "@media:ph-sheet-17",
+						"alt": "Hands deep in the pockets of an indigo jacket"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-18",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "The two friends from behind, arm in arm, facing the sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-19",
+					"image": {
+						"assetId": "@media:ph-sheet-19",
+						"alt": "The woman laughing with her head thrown back"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-20",
+					"image": {
+						"assetId": "@media:ph-sheet-20",
+						"alt": "The two friends on the beach, seen from high on the wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "contact"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:sheetColumns": 8,
+					"var:phoneSheetColumns": 2,
+					"rowGap": "0px"
+				}
+			}
+		}
 	}
 }

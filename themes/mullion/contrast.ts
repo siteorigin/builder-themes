@@ -10,7 +10,7 @@ import type { ContrastPair } from '@shared/contrast';
  * light grounds; on dark and brand ones it takes their text colour instead, as do links, text buttons and check
  * marks there, and a primary button there reverses: Dark sections on Text on dark sections, hovering to a mix of
  * the two. Its fill lands on the section, not the page, hence the varying ground. A form's error messages, and the
- * edges of the fields to put right, are drawn in Errors on the three light grounds and in Errors on dark sections
+ * edges of the fields to put right, are drawn in Errors on the light grounds and in Errors on dark sections
  * in dark ones; an edge needs 3:1, as a focus outline does.
  */
 /** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
@@ -19,7 +19,8 @@ const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, numbe
 const grounds: Array<[token: string, label: string]> = [
   ['color.background', 'the page'],
   ['color.surface', 'cards and panels'],
-  ['color.surface-alt', 'alternate sections']
+  ['color.surface-alt', 'alternate sections'],
+  ['color.sheet', 'reading sheets']
 ];
 
 export const MULLION_CONTRAST_PAIRS: ContrastPair[] = [

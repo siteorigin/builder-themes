@@ -57,11 +57,19 @@
 		{/if}
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['intro__content', so_o?.content]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if has(eyebrow) || has(heading)}
+					<div class={['intro__title', so_o?.titleColumn]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}
+					<div class={['intro__description', so_o?.leadColumn]}>
+						<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>
+					</div>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -103,14 +111,28 @@
 	}
 
 	/* The Copy part: a column on a phone (or in a narrow column), title first; from 42rem wide the site's twelve columns, the title across the
-	   first seven and the description across the last five, level with the title's last line. The hairline closes it. */
+	   first seven and the description across the last five, level with the title's last line. The hairline closes it.
+	   The title's share is its split. */
 	.intro__content {
+		--intro-split: 7;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
 		padding-block-end: var(--so-space-lg);
 		border-block-end: 1px solid var(--intro-rule);
+	}
+	/* The eyebrow and the title keep the block's own gap until they are given another. */
+	.intro__title {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: inherit;
+		width: 100%;
+		min-width: 0;
+	}
+	.intro__description {
+		width: 100%;
+		min-width: 0;
 	}
 	.intro__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -196,29 +218,28 @@
 	@container intro (min-width: 42rem) {
 		.intro__content {
 			--intro-columns: max(2, var(--so-grid-columns));
-			--intro-span: round(max(1, min(var(--intro-columns) - 1, var(--intro-columns) * 7 / 12)), 1);
+			--intro-span: round(max(1, min(var(--intro-columns) - 1, var(--intro-columns) * var(--intro-split) / 12)), 1);
 			--intro-line: calc(var(--intro-span) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--intro-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xs);
 		}
-		.intro__eyebrow,
-		.intro__heading {
+		.intro__title {
 			grid-column: 1 / var(--intro-line);
+			grid-row: 1;
+			align-self: stretch;
+		}
+		.intro__description {
+			grid-column: var(--intro-line) / -1;
+			grid-row: 1;
+			align-self: end;
 		}
 		.intro__lead {
-			grid-column: var(--intro-line) / -1;
-			grid-row: 1 / span 2;
-			align-self: end;
 			margin-block-start: 0;
 		}
-		/* With no eyebrow the description takes the title's row alone. */
-		:where(.intro__content:not(:has(.intro__eyebrow))) .intro__lead {
-			grid-row: 1;
-		}
 		/* A description with no title beside it takes the whole width, under its eyebrow. */
-		:where(.intro__content:not(:has(.intro__heading))) .intro__lead {
+		:where(.intro__content:not(:has(.intro__heading))) .intro__description {
 			grid-column: 1 / -1;
 			grid-row: auto;
 		}
