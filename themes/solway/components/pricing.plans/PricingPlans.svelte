@@ -17,9 +17,10 @@
 		eyebrow = '',
 		heading = 'Passes and memberships',
 		headingLevel = 'h2',
-		lead = 'Choose how you would like to come. Every option includes the same warm welcome.',
+		lead = 'Drop in for a class, buy a pass or join for the month.',
 		plans,
 		variant_tone = 'default',
+		variant_layout = 'auto',
 		so_text,
 		so_editing,
 		so_oi,
@@ -36,12 +37,14 @@
 	/** A plan with something to show: a name, words, a price, what it includes or an action. */
 	const usable = (plan) =>
 		has(plan?.name) || has(plan?.description) || has(plan?.price) || has(plan?.priceNote) || has(plan?.features) ||
-		has(plan?.actionLabel);
+		(has(plan?.actionLabel) && has(plan?.actionLink));
 	/** The plans a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. */
 	const shown = $derived((Array.isArray(plans) ? plans : []).filter((plan) => so_editing || usable(plan)));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const stack = $derived(variant_layout === 'stack' || shown.length === 1);
+	const columns = $derived(variant_layout === 'pairs' ? 2 : shown.length === 4 ? 4 : Math.min(shown.length, 3));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
@@ -64,28 +67,36 @@
 			</div>
 		{/if}
 		{#if shown.length}
-			<ul class={['pricing__plans', so_o?.grid]} style:--pricing-count={Math.min(shown.length, 4)}>
+			<ul class={['pricing__plans', stack ? 'pricing__plans--stack' : 'pricing__plans--rows', so_o?.grid]} style:--pricing-count={columns}>
 				{#each plans ?? [] as plan (plan.id)}
 					{#if shown.includes(plan)}
 						{@const featured = has(plan.badge)}
 						<li class={['pricing__plan', variant_tone !== 'inverse' && 'so-surface', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-							<div class="pricing__top">
-								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
-								{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
-							</div>
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
-							<div class="pricing__cost">
-								<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-								<p class="pricing__price-row">
-									{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-									<bdi data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</bdi>
-									{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
-								</p>
-								{#if has(plan.priceNote)}<p data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</p>{/if}
-							</div>
+							{#if has(plan.name) || featured}
+								<div class="pricing__top">
+									{#if has(plan.name)}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class={['pricing__name', so_o?.name, so_oi?.[plan.id]?.name]}>{plan.name}</svelte:element>{/if}
+									{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+								</div>
+							{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['pricing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
+							{#if has(plan.price) || has(plan.priceNote)}
+								<div class="pricing__cost">
+									<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+									{#if has(plan.price)}
+										<p class="pricing__price-row">
+											{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+											<bdi data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', String(plan.price).length > 6 && 'pricing__price--long', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</bdi>
+											{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+										</p>
+									{/if}
+									{#if has(plan.priceNote)}<p data-so-text={so_text?.('plans.priceNote', plan.id)} class={['pricing__price-note', so_o?.note, so_oi?.[plan.id]?.note]}>{plan.priceNote}</p>{/if}
+								</div>
+							{/if}
 							{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
-							{#if has(plan.actionLabel)}
-								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+							{#if has(plan.actionLabel) && has(plan.actionLink)}
+								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink}
+									aria-label={has(plan.name) && !plan.actionLabel.includes(plan.name) ? [plan.actionLabel, plan.name].join(' · ') : undefined}
+									appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
 							{/if}
 						</li>
 					{/if}
@@ -124,6 +135,9 @@
 	}
 
 	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.pricing__inner {
+		container: pricing / inline-size;
+	}
 	.pricing__intro {
 		display: grid;
 		gap: var(--so-space-xs);
@@ -148,7 +162,7 @@
 		text-transform: var(--so-text-h2-transform);
 	}
 	.pricing__lead {
-		max-width: 34em;
+		max-width: 27em;
 		color: var(--sx-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -164,8 +178,6 @@
 	}
 	.pricing__plan {
 		display: grid;
-		grid-template-rows: subgrid;
-		grid-row: span 5;
 		row-gap: var(--so-space-md);
 		padding: var(--so-space-lg);
 		border: 1px solid var(--sx-rule);
@@ -178,7 +190,6 @@
 		box-shadow: inset 0 0 0 1px var(--so-surface-ink, var(--so-color-brand));
 	}
 	.pricing__top {
-		grid-row: 1;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -204,13 +215,13 @@
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.pricing__description {
-		grid-row: 2;
+		max-width: 27em;
 		color: var(--sx-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
 	.pricing__cost {
-		grid-row: 3;
+		container-type: inline-size;
 		display: grid;
 		align-content: start;
 		gap: var(--so-space-xs);
@@ -239,54 +250,68 @@
 		font-size: var(--so-text-small-size);
 	}
 	.pricing__price-note {
+		max-width: 27em;
 		color: var(--sx-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
 	:global(.pricing__features) {
-		grid-row: 4;
 		align-self: start;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
 	:global(.pricing__action) {
-		grid-row: 5;
 		align-self: end;
 		width: 100%;
 	}
 
-	@media (min-width: 768px) {
-		.pricing__plans {
+	.pricing__plans:where(.pricing__plans--stack) {
+		max-width: 36rem;
+	}
+	/* Across a row align the prices and actions. A stacked plan follows its own content. */
+	@container pricing (min-width: 40rem) {
+		:where(.pricing__plans--rows) .pricing__plan {
+			grid-template-rows: subgrid;
+			grid-row: span 5;
+		}
+		:where(.pricing__plans--rows) .pricing__top {
+			grid-row: 1;
+		}
+		:where(.pricing__plans--rows) .pricing__description {
+			grid-row: 2;
+		}
+		:where(.pricing__plans--rows) .pricing__cost {
+			grid-row: 3;
+		}
+		:where(.pricing__plans--rows) :global(.pricing__features) {
+			grid-row: 4;
+		}
+		:where(.pricing__plans--rows) :global(.pricing__action) {
+			grid-row: 5;
+		}
+		.pricing__plans:where(.pricing__plans--rows) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		/* An odd one out runs the full width rather than leaving a hole. */
 		.pricing__plan:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
 	}
-	@media (min-width: 1024px) {
-		.pricing__plans {
+	@container pricing (min-width: 56rem) {
+		.pricing__plans:where(.pricing__plans--rows) {
 			grid-template-columns: repeat(var(--pricing-count, 3), minmax(0, 1fr));
 		}
 		.pricing__plan:where(:last-child:nth-child(odd)) {
 			grid-column: auto;
 		}
 	}
-	/* A phone: the panels stack, and each keeps its own natural rows. */
-	@media (max-width: 767.98px) {
-		.pricing__plans {
-			grid-auto-rows: auto;
+
+	/* A narrow plan leaves less room for prices with a prefix, a separator or cents. */
+	@container (max-width: 16rem) {
+		.pricing__price {
+			font-size: var(--so-text-h2-size);
 		}
-		.pricing__plan {
-			grid-template-rows: none;
-			grid-row: auto;
-		}
-		.pricing__top,
-		.pricing__description,
-		.pricing__cost,
-		:global(.pricing__features),
-		:global(.pricing__action) {
-			grid-row: auto;
+		.pricing__price:where(.pricing__price--long) {
+			font-size: var(--so-text-h3-size);
 		}
 	}
 </style>

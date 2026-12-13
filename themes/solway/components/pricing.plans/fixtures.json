@@ -646,5 +646,809 @@
 				}
 			]
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "باقات الاشتراك",
+			"lead": "اختر ما يناسبك.",
+			"plans": [
+				{
+					"id": "0-membership",
+					"name": "أيام الأسبوع",
+					"badge": "",
+					"description": "من الاثنين إلى الجمعة، من ١٣:٣٠–١٥:٣٠",
+					"pricePrefix": "",
+					"price": "٨٩ ج.م.",
+					"period": "شهرياً",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "احجز",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "1-membership",
+					"name": "كل يوم",
+					"badge": "الأكثر طلباً",
+					"description": "من الاثنين إلى الجمعة، من ١٣:٣٠–١٥:٣٠",
+					"pricePrefix": "",
+					"price": "٨٩ ج.م.",
+					"period": "شهرياً",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "احجز",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "2-membership",
+					"name": "للطلاب",
+					"badge": "",
+					"description": "من الاثنين إلى الجمعة، من ١٣:٣٠–١٥:٣٠",
+					"pricePrefix": "",
+					"price": "٨٩ ج.م.",
+					"period": "شهرياً",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "احجز",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "auto"
+		},
+		"lang": "ar"
+	},
+	"maximum": {
+		"props": {
+			"plans": [
+				{
+					"id": "option-0",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "£1,250.00",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-1",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-2",
+					"name": "Concession",
+					"badge": "",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-3",
+					"name": "Student",
+					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book two weeks ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-4",
+					"name": "Weekend",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "£1,250.00",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-5",
+					"name": "Evenings",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "auto"
+		}
+	},
+	"stack": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Drop-in",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Ten-class pass",
+					"badge": "Most chosen",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stack"
+		}
+	},
+	"pairs": {
+		"props": {
+			"plans": [
+				{
+					"id": "option-0",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "£1,250.00",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-1",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-2",
+					"name": "Concession",
+					"badge": "",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-3",
+					"name": "Student",
+					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book two weeks ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pairs",
+			"tone": "muted"
+		}
+	},
+	"no-link": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Drop-in",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cleared",
+					"name": "",
+					"badge": "",
+					"description": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "No destination",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"partial": {
+		"props": {
+			"plans": [
+				{
+					"id": "cleared",
+					"name": "",
+					"badge": "",
+					"description": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "Book a class",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/classes"
+					}
+				},
+				{
+					"id": "name",
+					"name": "Training by arrangement",
+					"badge": "",
+					"description": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plain",
+					"name": "",
+					"badge": "",
+					"description": "Ask at reception for class times.",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"narrow": {
+		"props": {
+			"plans": [
+				{
+					"id": "option-0",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "£1,250.00",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-1",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-2",
+					"name": "Concession",
+					"badge": "",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-3",
+					"name": "Student",
+					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book two weeks ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "29rem"
+				}
+			}
+		}
+	},
+	"four-prices": {
+		"props": {
+			"plans": [
+				{
+					"id": "option-0",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "£1,250.00",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-1",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-2",
+					"name": "Concession",
+					"badge": "",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-3",
+					"name": "Student",
+					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book two weeks ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "auto"
+		}
 	}
 }
