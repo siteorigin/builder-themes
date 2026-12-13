@@ -338,7 +338,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (hover: hover) { :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
 /* Pressed, the secondary button deepens its tint and keeps the solid edge. */
 :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):active { border-color: currentColor; background: color-mix(in srgb, currentColor 12%, var(--so-btn-bg, transparent)); }
-.so-btn--text { position: relative; min-height: 0; padding-block: 0.2em; padding-inline: 0 1.35em; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
+.so-btn--text { position: relative; min-height: 44px; min-width: min(44px, 100%); padding-block: 0.2em; padding-inline: 0 1.5em; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge. The arrow stands out of the flow, straight after the last word and in the padding kept
    for it: an underline marks the words and never runs under the arrow (REVIEW.md D21), and the arrow can't wrap to a
@@ -350,9 +350,6 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (hover: hover) { :is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
 /* Pressed, the underline thickens. */
 :is(a, button).so-btn--text:active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
-/* A text button standing alone is at least 24 px tall, and 44 px on a touch screen. */
-.so-btn--text { min-block-size: 24px; }
-@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
 /* Right to left, the arrow points the way the text runs. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
