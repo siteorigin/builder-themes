@@ -20,10 +20,12 @@
 		eyebrow = '',
 		heading = 'Contact details',
 		headingLevel = 'h2',
-		lead = 'Call, email or call in. We usually reply within one working day.',
+		lead = 'Call or email to arrange a visit. You’ll find us on Harbour Lane, opposite the library.',
 		items,
+		showIcons = true,
 		hoursLabel = 'Opening hours',
 		hours,
+		hoursStyle = 'auto',
 		directionsLabel = '',
 		directionsLink = null,
 		actionLabel = '',
@@ -34,6 +36,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_px = undefined,
@@ -47,9 +50,14 @@
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	const methods = $derived((Array.isArray(items) ? items : []).filter((item) => has(words(item?.value))));
 	const rows = $derived((Array.isArray(hours) ? hours : []).filter((row) => has(words(row?.day)) && has(words(row?.time))));
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
+	const action = $derived(has(actionLabel) && has(actionLink));
+	const copy = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasIntro = $derived(copy || action);
 	const directions = $derived(has(words(directionsLabel)) && has(directionsLink));
 	const pictured = $derived(Boolean(image?.assetId || image?.src));
+	// Only split the details when both sides of the layout have content.
+	const panel = $derived(variant_layout === 'panel' && (copy || methods.length || directions) && (pictured || rows.length));
+	const columns = $derived(rows.length && (variant_layout === 'large' ? methods.length > 1 : variant_layout === 'columns' && methods.length));
 	const uid = $props.id();
 	/**
 	 * A clock range: a time ("9", "9am", "10 am", "8:00", "8.30 pm"), a dash or "to", and another time. Split on it, a
@@ -62,31 +70,18 @@
 	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(words(value));
 </script>
 
-{#snippet hoursBox()}
-	<div class={['contact__hours', variant_layout === 'panel' && 'so-surface', so_o?.hours]}>
-		{#if has(hoursLabel)}<p data-so-text={so_text?.('hoursLabel')} class="contact__hours-label" id={uid + '-hours'}>{hoursLabel}</p>{/if}
-		<dl class="contact__rows" aria-labelledby={has(hoursLabel) ? uid + '-hours' : undefined}>
-			{#each rows as row (row.id)}
-				<div class={['contact__row', so_o?.hoursRow]}>
-					<dt data-so-text={so_text?.('hours.day', row.id)} class="contact__day">{row.day}</dt>
-					<dd data-so-text={so_text?.('hours.time', row.id)} class="contact__time"><bdi>{#each ranges(row.time) as part, i (i)}{#if i % 2}<span class="contact__range">{part}</span>{:else}{part}{/if}{/each}</bdi></dd>
-				</div>
-			{/each}
-		</dl>
-	</div>
-{/snippet}
-
-<!-- An email address may break after its @ and nowhere else; the text stays the same to copy or hear. -->
+<!-- Keep a phone number in dialling order on right-to-left pages. An address breaks at its @ first. -->
 {#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{value}{/if}{/snippet}
 
+{#if hasIntro || methods.length || rows.length || directions || pictured || so_editing}
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, pictured && 'contact--pictured', so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, pictured && 'contact--pictured', panel && 'contact--paired', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', 'so-container', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['contact__content', so_o?.content]}>
-				{#if has(eyebrow) || has(heading) || has(lead)}
+				{#if copy}
 					<div class={['contact__intro', so_o?.intro]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
 						{#if has(heading)}
@@ -95,23 +90,27 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(actionLabel) && actionOn === 'phone'}
+				{#if action && actionOn === 'phone'}
 					<div class="contact__phone"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={so_o?.action}>{actionLabel}</SoLink></div>
-				{:else if has(actionLabel)}
+				{:else if action}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
 		{#if methods.length || rows.length || directions || pictured}
-			<div class={['contact__details', so_o?.details]}>
+			<div class={['contact__details', columns && 'contact__details--columns', so_o?.details]}>
 				{#if methods.length}
 					<ul role="list" class={['contact__list', so_o?.list]}>
 						{#each items ?? [] as item (item.id)}
 							{#if methods.includes(item)}
-								<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-									<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} class="contact__glyph" /></div>
+								<li class={['contact__method', words(item.value).length > 24 && 'contact__method--long', so_o?.method, so_oi?.[item.id]?.method]}>
+									{#if showIcons && has(item.icon)}
+										<div aria-hidden="true" class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} class="contact__glyph" /></div>
+									{/if}
 									{#if has(words(item.label))}<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>{/if}
-									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render address(item.value, item.link)}</SoLink>
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">
+										<bdi dir={item.link?.href?.startsWith('tel:') || emailish(item.value, item.link) ? 'ltr' : 'auto'}>{@render address(item.value, item.link)}</bdi>
+									</SoLink>
 								</li>
 							{/if}
 						{/each}
@@ -123,7 +122,25 @@
 					</figure>
 				{/if}
 				{#if rows.length}
-					{#if variant_layout === 'columns'}<div class={['contact__hours-column', so_o?.hoursColumn]}>{@render hoursBox()}</div>{:else}{@render hoursBox()}{/if}
+					<div class={[
+						'contact__hours',
+						variant_layout === 'panel' && 'so-surface',
+						variant_layout === 'columns' && so_o?.hoursColumn,
+						hoursStyle === 'stack' && 'contact__hours--stack',
+						so_o?.hours,
+					]}>
+						{#if has(hoursLabel)}<p data-so-text={so_text?.('hoursLabel')} class="contact__hours-label" id={uid + '-hours'}>{hoursLabel}</p>{/if}
+						<dl class="contact__rows" aria-labelledby={has(hoursLabel) ? uid + '-hours' : undefined}>
+							{#each hours ?? [] as row (row.id)}
+								{#if rows.includes(row)}
+									<div class={['contact__row', so_o?.hoursRow, so_oi?.[row.id]?.hoursRow]}>
+										<dt data-so-text={so_text?.('hours.day', row.id)} class="contact__day">{row.day}</dt>
+										<dd data-so-text={so_text?.('hours.time', row.id)} class="contact__time"><bdi>{#each ranges(row.time) as part, i (i)}{#if i % 2}<span class="contact__range">{part}</span>{:else}{part}{/if}{/each}</bdi></dd>
+									</div>
+								{/if}
+							{/each}
+						</dl>
+					</div>
 				{/if}
 				{#if directions}
 					<SoLink data-so-text={so_text?.('directionsLabel')} link={directionsLink} appearance="link" class={['contact__directions', so_o?.directions]}>{directionsLabel}</SoLink>
@@ -132,12 +149,12 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.contact) {
 		--sx-quiet: var(--so-color-muted);
 		--sx-rule: var(--so-color-border);
-		--sx-panel: var(--so-color-surface);
 	}
 	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
 	:where(.contact--tone-default) {
@@ -153,7 +170,6 @@
 		color: var(--so-color-on-inverse);
 		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
-		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
 	:where(.contact--tone-opening) {
 		background-color: var(--so-color-opening, var(--so-color-surface-alt));
@@ -171,7 +187,6 @@
 		display: grid;
 		gap: var(--so-space-xs);
 		max-width: 40rem;
-		margin-block-end: var(--so-space-2xl);
 	}
 	.contact__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -202,7 +217,7 @@
 		text-wrap: balance;
 	}
 	.contact__lead {
-		max-width: 34em;
+		max-width: 27em;
 		color: var(--sx-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -221,10 +236,7 @@
 		display: grid;
 		align-content: start;
 		justify-items: start;
-		gap: var(--so-space-lg);
-	}
-	.contact__intro {
-		margin-block-end: 0;
+		gap: var(--so-space-xl);
 	}
 	.contact__details {
 		--contact-methods-split: 6;
@@ -243,18 +255,21 @@
 	}
 	.contact__method {
 		display: grid;
-		grid-template-columns: 2.25rem minmax(0, 1fr);
+		grid-template-columns: minmax(2.25rem, max-content) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: start;
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--sx-rule);
 	}
-	/* A line icon in the brand colour, the same mark wherever practical facts are listed. */
+	.contact__method:where(:not(:has(> .contact__icon))) {
+		grid-template-columns: minmax(0, 1fr);
+	}
 	.contact__icon {
 		grid-row: span 2;
 		display: grid;
 		place-items: center;
 		width: 1.5rem;
+		max-width: 3rem;
 		height: 1.5rem;
 		color: var(--so-color-brand);
 	}
@@ -291,6 +306,7 @@
 	/* The hours: day and time kept together on each row, times set in tabular figures. */
 	.contact__hours {
 		width: 100%;
+		min-width: 0;
 		container: contact-hours / inline-size;
 	}
 	.contact__hours-label {
@@ -307,10 +323,6 @@
 	/* Day and times keep their sides on every row: a long day wraps within its own column, so the times stay one
 	   right-aligned column down the list. The day always keeps a fair share of the row; hours with more to say wrap
 	   between their words, and each range of times ("10 am–2 pm") stays on one line. */
-	.contact__hours-column {
-		width: 100%;
-		min-width: 0;
-	}
 	.contact__row {
 		display: grid;
 		grid-template-columns: minmax(min(9rem, 40%), 1fr) minmax(min-content, max-content);
@@ -328,8 +340,16 @@
 		color: var(--sx-quiet);
 		text-align: end;
 	}
+	:where(.contact__hours--stack) .contact__row {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0;
+	}
+	:where(.contact__hours--stack) .contact__time {
+		text-align: start;
+	}
 	.contact__range {
-		white-space: nowrap;
+		display: inline-block;
+		max-inline-size: 100%;
 	}
 	/* Too narrow for two fair columns (a phone, a sidebar): each row's times sit under its day, at the line's start. */
 	@container contact-hours (max-width: 21rem) {
@@ -372,6 +392,12 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* Allow an email or a street address to lead without turning its words into a column of fragments. */
+	:where(.contact--layout-large .contact__method--long:first-child) :global(.contact__value) {
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
 	/* The picture of the place: a frame of its own, the hours' card crossing its foot where they are on one. */
 	.contact__figure {
 		width: 100%;
@@ -397,7 +423,7 @@
 	.contact__hours:where(.contact--layout-panel .contact__hours) {
 		--sx-quiet: var(--so-color-muted);
 		--sx-rule: var(--so-color-border);
-		padding: var(--so-space-card-inset, var(--so-space-lg));
+		padding: var(--so-space-card-inset, var(--so-space-xl));
 		border: var(--so-border-card, var(--so-border-default));
 		border-radius: var(--so-radius-lg);
 		background: var(--so-color-card, var(--so-color-surface));
@@ -411,16 +437,16 @@
 
 	@media (min-width: 1024px) {
 		/* Columns: the intro on its own row, the methods and the hours beneath it side by side. */
-		.contact__details:where(:is(.contact--layout-columns, .contact--layout-large) .contact__details) {
+		.contact__details--columns {
 			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--contact-methods-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}
 		/* Large: the number across the page, then the other methods down one side and the hours down the other. */
-		.contact__list:where(.contact--layout-large .contact__list) {
+		.contact__list:where(.contact--layout-large .contact__details--columns .contact__list) {
 			display: contents;
 		}
-		.contact__details:where(.contact--layout-large .contact__details) {
+		.contact__details:where(.contact--layout-large .contact__details--columns) {
 			row-gap: 0;
 		}
 		.contact__method:where(.contact--layout-large .contact__method) {
@@ -431,32 +457,37 @@
 			grid-column: 1 / -1;
 			padding-block-end: var(--so-space-xl);
 		}
-		.contact__hours:where(.contact--layout-large .contact__hours) {
-			grid-row: 2 / span 5;
+		.contact__hours:where(.contact--layout-large .contact__details--columns .contact__hours) {
+			grid-row: 2 / span 7;
 			grid-column: 2;
 			padding-block-start: var(--so-space-md);
+		}
+		:where(.contact__details--columns) :global(.contact__directions) {
+			grid-column: 1;
 		}
 		.contact__figure:where(:is(.contact--layout-columns, .contact--layout-large) .contact__figure) {
 			grid-column: 1 / -1;
 			order: 1;
 			aspect-ratio: 21 / 9;
+		}
+		.contact__figure:where(.contact--layout-large .contact__details--columns .contact__figure) {
 			margin-block-start: var(--so-space-xl);
 		}
-		.contact:where(.contact--layout-panel) {
+		.contact:where(.contact--paired) {
 			container: contact / inline-size;
 			overflow-x: clip;
 			padding-block: 0;
 		}
 		/* The panel layout's three parts stand on one grid: the intro over the methods, the hours beside them. */
-		.contact__inner:where(.contact--layout-panel .contact__inner) {
+		.contact__inner:where(.contact--paired .contact__inner) {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
-			grid-template-rows: auto 1fr;
+			grid-template-rows: auto auto 1fr;
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xl);
 			padding-block: var(--so-space-3xl) var(--so-space-section);
 		}
-		.contact__inner:where(.contact--layout-panel .contact__inner)::before {
+		.contact__inner:where(.contact--paired .contact__inner)::before {
 			content: '';
 			grid-row: 1 / -1;
 			grid-column: calc(8 + var(--contact-panel-shift)) / -1;
@@ -464,33 +495,35 @@
 			margin-inline-end: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2)));
 			background: var(--so-color-opening, var(--so-color-surface-alt));
 		}
-		.contact__details:where(.contact--layout-panel .contact__details) {
+		.contact__details:where(.contact--paired .contact__details) {
 			display: contents;
 		}
-		.contact__content:where(.contact--layout-panel .contact__content) {
+		.contact__content:where(.contact--paired .contact__content) {
 			grid-row: 1;
 			grid-column: 1 / span calc(6 + var(--contact-panel-shift));
 		}
-		.contact__list:where(.contact--layout-panel .contact__list) {
+		.contact__list:where(.contact--paired .contact__list) {
 			grid-row: 2;
 			grid-column: 1 / span calc(6 + var(--contact-panel-shift));
 			align-self: start;
 		}
-		.contact__hours:where(.contact--layout-panel .contact__hours) {
-			grid-row: 1 / span 2;
+		.contact__hours:where(.contact--paired .contact__hours) {
+			grid-row: 1 / -1;
 			grid-column: calc(7 + var(--contact-panel-shift)) / -1;
 			align-self: center;
 			position: relative;
 			margin-block-end: calc(-1 * var(--so-space-xl));
 		}
 		/* A picture fills the panel but for a margin of its colour, and the hours stand across its lower half. */
-		.contact__inner:where(.contact--layout-panel.contact--pictured .contact__inner) {
+		.contact__inner:where(.contact--paired.contact--pictured .contact__inner) {
 			min-height: 44rem;
 		}
-		.contact__figure:where(.contact--layout-panel .contact__figure) {
-			grid-row: 1 / span 2;
+		.contact__figure:where(.contact--paired .contact__figure) {
+			grid-row: 1 / -1;
 			grid-column: calc(8 + var(--contact-panel-shift)) / -1;
 			aspect-ratio: auto;
+			width: auto;
+			min-width: 0;
 			height: 0;
 			min-height: calc(100% + var(--so-space-3xl));
 			margin-block-start: calc(-1 * var(--so-space-3xl));
@@ -498,18 +531,20 @@
 			border-start-start-radius: 0;
 			border-start-end-radius: 0;
 		}
-		.contact__hours:where(.contact--layout-panel .contact__figure + .contact__hours) {
+		.contact__hours:where(.contact--paired .contact__figure + .contact__hours) {
 			align-self: end;
 			width: auto;
 			margin-inline: 0 var(--so-space-xl);
-			margin-block-start: 0;
+			margin-block-start: calc(2 * var(--so-space-3xl));
 		}
-		:where(.contact--layout-panel) :global(.contact__directions) {
+		:where(.contact--paired) :global(.contact__directions) {
 			grid-row: 3;
+			align-self: start;
+			justify-self: start;
 			grid-column: 1 / span calc(6 + var(--contact-panel-shift));
 		}
 
-		.contact__inner:where(.contact--layout-default .contact__inner:has(> .contact__content + .contact__details)) {
+		.contact__inner:where(.contact--layout-default .contact__inner:has(> .contact__content + .contact__details):not(:has(.contact__phone:only-child))) {
 			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;
@@ -517,7 +552,9 @@
 	}
 	/* A button only a phone shows: its form is further down there than on a wide page. */
 	@media (min-width: 768px) {
-		.contact__phone {
+		.contact__phone,
+		.contact__content:where(:has(> .contact__phone:only-child)),
+		.contact:where(:has(> .contact__inner > .contact__content:only-child > .contact__phone:only-child)) {
 			display: none;
 		}
 	}

@@ -538,5 +538,591 @@
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "12 Harbour Lane, Solway",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "office0",
+					"icon": "mail",
+					"label": "Appointments",
+					"value": "visits@practice.example",
+					"link": {
+						"type": "email",
+						"target": "visits@practice.example"
+					}
+				},
+				{
+					"id": "office1",
+					"icon": "mail",
+					"label": "Cancellations",
+					"value": "changes@practice.example",
+					"link": {
+						"type": "email",
+						"target": "changes@practice.example"
+					}
+				},
+				{
+					"id": "office2",
+					"icon": "mail",
+					"label": "Accounts",
+					"value": "accounts@practice.example",
+					"link": {
+						"type": "email",
+						"target": "accounts@practice.example"
+					}
+				},
+				{
+					"id": "office3",
+					"icon": "mail",
+					"label": "Access",
+					"value": "access@practice.example",
+					"link": {
+						"type": "email",
+						"target": "access@practice.example"
+					}
+				},
+				{
+					"id": "office4",
+					"icon": "mail",
+					"label": "General enquiries",
+					"value": "office@practice.example",
+					"link": {
+						"type": "email",
+						"target": "office@practice.example"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h0-0",
+					"day": "Monday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h0-1",
+					"day": "Monday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h1-0",
+					"day": "Tuesday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h1-1",
+					"day": "Tuesday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h2-0",
+					"day": "Wednesday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h2-1",
+					"day": "Wednesday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h3-0",
+					"day": "Thursday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h3-1",
+					"day": "Thursday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h4-0",
+					"day": "Friday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h4-1",
+					"day": "Friday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h5-0",
+					"day": "Saturday morning",
+					"time": "Closed"
+				},
+				{
+					"id": "h5-1",
+					"day": "Saturday afternoon",
+					"time": "Closed"
+				},
+				{
+					"id": "h6-0",
+					"day": "Sunday morning",
+					"time": "Closed"
+				},
+				{
+					"id": "h6-1",
+					"day": "Sunday afternoon",
+					"time": "Closed"
+				}
+			],
+			"directionsLabel": "Find the entrance",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"long-number": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "a",
+					"icon": "mail",
+					"label": "Email",
+					"value": "a-much-longer-email-address-than-usual@a-rather-long-practice-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "a@b.example.com"
+					}
+				},
+				{
+					"id": "b",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Suite 4, The Old Customs House, 1200 Long Harbour Road, Upper Solway, Northern Province, AB1 2CD",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h",
+					"day": "Monday to Friday, except bank holidays and the week between Christmas and New Year",
+					"time": "8:00 am – 6:00 pm"
+				},
+				{
+					"id": "h2",
+					"day": "Saturday",
+					"time": "9am to 1pm, 2pm to 6pm"
+				},
+				{
+					"id": "h4",
+					"day": "Saturday clinic",
+					"time": "10 am–2 pm on the first Saturday of each month"
+				},
+				{
+					"id": "h3",
+					"day": "Sunday",
+					"time": "Closed, but we answer messages in the evening"
+				}
+			],
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "primary",
+			"directionsLabel": "Find the entrance",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "large",
+			"tone": "opening"
+		}
+	},
+	"long-panel": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h0-0",
+					"day": "Monday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h0-1",
+					"day": "Monday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h1-0",
+					"day": "Tuesday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h1-1",
+					"day": "Tuesday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h2-0",
+					"day": "Wednesday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h2-1",
+					"day": "Wednesday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h3-0",
+					"day": "Thursday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h3-1",
+					"day": "Thursday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h4-0",
+					"day": "Friday morning",
+					"time": "8:30 am – 12 noon"
+				},
+				{
+					"id": "h4-1",
+					"day": "Friday afternoon",
+					"time": "2:30 pm – 6:00 pm"
+				},
+				{
+					"id": "h5-0",
+					"day": "Saturday morning",
+					"time": "Closed"
+				},
+				{
+					"id": "h5-1",
+					"day": "Saturday afternoon",
+					"time": "Closed"
+				},
+				{
+					"id": "h6-0",
+					"day": "Sunday morning",
+					"time": "Closed"
+				},
+				{
+					"id": "h6-1",
+					"day": "Sunday afternoon",
+					"time": "Closed"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "primary",
+			"directionsLabel": "Find the entrance",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "inverse"
+		}
+	},
+	"bare": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"hoursLabel": "",
+			"hours": [],
+			"directionsLabel": "",
+			"directionsLink": {
+				"type": "none",
+				"target": ""
+			},
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Make an appointment",
+			"directionsLabel": "Open a map"
+		}
+	},
+	"no-details": {
+		"props": {
+			"items": [],
+			"hours": [],
+			"actionLabel": "Call us",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550134"
+			},
+			"actionOn": "phone"
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"number-and-hours": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "large"
+		}
+	},
+	"single-method": {
+		"props": {
+			"items": [
+				{
+					"id": "item-3",
+					"icon": "",
+					"label": "",
+					"value": "12 Harbour Lane, Solway",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"hours": [],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"panel-hours-alone": {
+		"props": {
+			"items": [],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"hours-and-one-link": {
+		"props": {
+			"items": [],
+			"directionsLabel": "Find the entrance",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"phone-button": {
+		"props": {
+			"hours": [],
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "primary",
+			"actionOn": "phone"
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"rtl-panel": {
+		"props": {
+			"heading": "معلومات الاتصال",
+			"lead": "اتصل بنا أو راسلنا.",
+			"items": [
+				{
+					"id": "a",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "البريد الإلكتروني",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h",
+					"day": "من الاثنين إلى الجمعة",
+					"time": "8:00 – 18:00"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			},
+			"hoursLabel": "ساعات العمل"
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "panel"
+		},
+		"lang": "ar"
+	},
+	"stacked-times": {
+		"props": {
+			"showIcons": false,
+			"hoursStyle": "stack",
+			"hours": [
+				{
+					"id": "day",
+					"day": "Monday, Wednesday and Friday",
+					"time": "8:30 am – noon and 2 pm – 6 pm by appointment"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "opening"
+		}
+	},
+	"phone-action-alone": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"hours": [],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550134"
+			},
+			"actionOn": "phone"
+		}
+	},
+	"one-row-style": {
+		"props": {
+			"heading": "Open on Saturday",
+			"lead": "",
+			"items": [],
+			"hours": [
+				{
+					"id": "sat",
+					"day": "Saturday",
+					"time": "9 am to 3 pm"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel"
+		},
+		"overrides": {
+			"hoursRow": {
+				"base": {
+					"paddingBlock": "18px",
+					"paddingInline": "16px",
+					"background": {
+						"token": "color.surface-alt"
+					}
+				}
+			}
+		}
 	}
 }
