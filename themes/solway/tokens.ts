@@ -29,8 +29,8 @@ export const SOLWAY_TOKENS: TokenDef[] = [
   { id: 'color.on-opening-muted', label: 'Quiet text on the opening', group: 'color', value: '#38534a' },
   { id: 'color.opening-label', label: 'Labels on the opening', group: 'color', value: '#205444' },
   // The drawn faces run into a band behind the words on a phone, so each drawing needs its own legible ink.
-  { id: 'color.opening-figure', label: 'Drawings on the opening', group: 'color', value: { token: 'color.brand' }, description: 'The raised hands, faces and other drawings on the opening ground. On a phone the faces extend behind the words.' },
-  { id: 'color.on-opening-figure', label: 'Text on the drawings', group: 'color', value: { token: 'color.on-brand' }, description: 'Fine detail on the hands, and text on the band that joins the faces on a phone.' },
+  { id: 'color.opening-figure', label: 'Drawings on the opening', group: 'color', value: { token: 'color.brand' }, description: 'The raised hands, faces and first visit block on the opening ground.' },
+  { id: 'color.on-opening-figure', label: 'Text on the drawings', group: 'color', value: { token: 'color.on-brand' }, description: 'Fine detail on the hands, words below the faces and text on the first visit block.' },
   { id: 'color.inverse-highlight', label: 'Invitation on dark sections', group: 'color', value: { token: 'color.opening' }, description: 'The full-width appointment link. On a dark opening, use the light accent here.' },
   { id: 'color.card', label: 'Visit card', group: 'color', value: '#ffffff', description: 'The paper of the visit card: where, how long, how, and the appointment action.' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,

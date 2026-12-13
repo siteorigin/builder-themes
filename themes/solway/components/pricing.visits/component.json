@@ -2,7 +2,7 @@
 	"componentId": "pricing.visits",
 	"contractVersion": 1,
 	"name": "First visit and after, drawn to length",
-	"description": "A first visit and each one after as two blocks as wide as they are long in minutes, with the time in large words, its name, price and a line about it. On a phone the height carries the minutes. Use for a first and a follow-up appointment, or a short and a full lesson.",
+	"description": "Compare two appointments by duration, name and price. The blocks follow the minutes across a wide screen and down a phone. Give them equal space for a simpler comparison.",
 	"category": "pricing",
 	"tags": [
 		"appointments",
@@ -17,7 +17,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The time you will have",
+			"default": "How long is a visit?",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -69,7 +69,7 @@
 			"label": "First visit: length in minutes",
 			"default": "45",
 			"sampleDefault": true,
-			"description": "A number such as 45, which sets how wide the block is. Empty leaves it out."
+			"description": "Enter a length such as 45 or 45 min. Only a plain number takes the shared unit. Leave blank to omit the visit."
 		},
 		"firstPrice": {
 			"type": "string",
@@ -80,14 +80,14 @@
 		"firstNote": {
 			"type": "string",
 			"label": "First visit: a line about it",
-			"default": "Time to talk, be examined and agree a plan.",
+			"default": "We’ll talk about what brings you in and agree on a plan.",
 			"sampleDefault": true,
 			"multiline": true
 		},
 		"nextTitle": {
 			"type": "string",
 			"label": "Later visits: name",
-			"default": "Each one after",
+			"default": "Follow-up visit",
 			"sampleDefault": true
 		},
 		"nextMinutes": {
@@ -95,7 +95,7 @@
 			"label": "Later visits: length in minutes",
 			"default": "30",
 			"sampleDefault": true,
-			"description": "A number such as 45, which sets how wide the block is. Empty leaves it out."
+			"description": "Enter a length such as 45 or 45 min. Only a plain number takes the shared unit. Leave blank to omit the visit."
 		},
 		"nextPrice": {
 			"type": "string",
@@ -363,7 +363,33 @@
 			"styleControls": [
 				"rowGap",
 				"columnGap"
-			]
+			],
+			"variables": {
+				"visitHeight": {
+					"kind": "number",
+					"css": "--visits-height",
+					"label": "Block height",
+					"min": 12,
+					"max": 24,
+					"step": 1,
+					"default": 17,
+					"description": "The minimum height of the longer visit in rem. Both blocks grow to fit the words.",
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 12
+						},
+						{
+							"label": "Standard",
+							"value": 17
+						},
+						{
+							"label": "Tall",
+							"value": 24
+						}
+					]
+				}
+			}
 		},
 		"visit": {
 			"nodeId": "visit",
@@ -372,6 +398,7 @@
 				"paddingBlock",
 				"paddingInline",
 				"background",
+				"color",
 				"radius",
 				"minHeight",
 				"rowGap"
@@ -441,6 +468,25 @@
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				}
+			}
+		},
+		"scale": {
+			"label": "Block sizes",
+			"prop": "variant_scale",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Follow the minutes"
+				},
+				"equal": {
+					"label": "Equal space"
 				}
 			}
 		}
@@ -461,5 +507,42 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"firstTitle": {
+			"has": [
+				"firstMinutes"
+			]
+		},
+		"firstPrice": {
+			"has": [
+				"firstMinutes"
+			]
+		},
+		"firstNote": {
+			"has": [
+				"firstMinutes"
+			]
+		},
+		"nextTitle": {
+			"has": [
+				"nextMinutes"
+			]
+		},
+		"nextPrice": {
+			"has": [
+				"nextMinutes"
+			]
+		},
+		"nextNote": {
+			"has": [
+				"nextMinutes"
+			]
+		}
+	}
 }

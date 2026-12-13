@@ -77,7 +77,7 @@ export const SOLWAY_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'opening-button-hover', use: 'Button text on the opening ground on hover', fg: 'color.opening', bg: { mix: ['color.on-opening', 88, 'color.opening'] }, state: 'hover', group: 'opening-button', fixable: false, varyingGround: true },
   // On a phone the drawn profiles continue below the faces. The primary button on that band reverses its ink.
   { id: 'opening-figure', use: 'Drawings against the opening ground', fg: 'color.opening-figure', bg: 'color.opening', state: 'rest', group: 'opening-figure', min: 3 },
-  { id: 'opening-figure-text', use: 'Text on the band below the faces', fg: 'color.on-opening-figure', bg: 'color.opening-figure', state: 'rest', group: 'opening-figure-text' },
+  { id: 'opening-figure-text', use: 'Text on the opening drawings and first visit block', fg: 'color.on-opening-figure', bg: 'color.opening-figure', state: 'rest', group: 'opening-figure-text' },
   { id: 'opening-figure-button-hover', use: 'Button below the faces on hover', fg: 'color.opening-figure', bg: { mix: ['color.on-opening-figure', 88, 'color.opening-figure'] }, state: 'hover', group: 'opening-figure-button', fixable: false, varyingGround: true },
   { id: 'opening-notice', use: 'Notice on an opening header', fg: 'color.on-opening', bg: { mix: ['color.on-opening', 10, 'color.opening'] }, state: 'rest', group: 'opening-text' },
   { id: 'dark-notice', use: 'Notice on a dark header', fg: 'color.on-inverse', bg: { mix: ['color.on-inverse', 10, 'color.inverse'] }, state: 'rest', group: 'dark-text' },
