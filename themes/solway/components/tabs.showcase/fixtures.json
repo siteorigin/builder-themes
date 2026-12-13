@@ -5,7 +5,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -30,7 +30,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -55,7 +55,7 @@
 				{
 					"id": "item-3",
 					"label": "Groups",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
@@ -86,7 +86,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -111,7 +111,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -136,7 +136,7 @@
 				{
 					"id": "item-3",
 					"label": "Groups",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
@@ -167,7 +167,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -192,7 +192,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -217,7 +217,7 @@
 				{
 					"id": "item-3",
 					"label": "Groups",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
@@ -330,7 +330,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -355,7 +355,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -386,7 +386,7 @@
 				{
 					"id": "item-1",
 					"label": "One-to-one appointments",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Come to the practice",
 					"copy": [
 						{
@@ -411,7 +411,7 @@
 				{
 					"id": "item-2",
 					"label": "Video appointments from home",
-					"icon": "",
+					"icon": "video",
 					"heading": "Join us online",
 					"copy": [
 						{
@@ -436,7 +436,7 @@
 				{
 					"id": "item-3",
 					"label": "Small group classes",
-					"icon": "",
+					"icon": "users",
 					"heading": "Find a group",
 					"copy": [
 						{
@@ -461,7 +461,7 @@
 				{
 					"id": "item-4",
 					"label": "Supervised exercise sessions",
-					"icon": "",
+					"icon": "calendar",
 					"heading": "Practise together",
 					"copy": [
 						{
@@ -486,7 +486,7 @@
 				{
 					"id": "item-5",
 					"label": "Planning your next steps",
-					"icon": "",
+					"icon": "footprints",
 					"heading": "Take an exercise plan home",
 					"copy": [
 						{
@@ -511,7 +511,7 @@
 				{
 					"id": "item-6",
 					"label": "A conversation before you decide",
-					"icon": "",
+					"icon": "message-circle",
 					"heading": "Arrange a call",
 					"copy": [
 						{
@@ -542,7 +542,7 @@
 				{
 					"id": "item-1",
 					"label": "A very long label for the first tab",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "A comprehensive first assessment with a full history, movement testing and a written plan",
 					"copy": [
 						{
@@ -575,7 +575,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -609,7 +609,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -634,7 +634,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -668,7 +668,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -693,7 +693,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -726,7 +726,7 @@
 				{
 					"id": "item-1",
 					"label": "حضوريًا",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "في العيادة",
 					"copy": [
 						{
@@ -751,7 +751,7 @@
 				{
 					"id": "item-2",
 					"label": "عبر الفيديو",
-					"icon": "",
+					"icon": "video",
 					"heading": "من منزلك",
 					"copy": [
 						{
@@ -789,7 +789,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -814,7 +814,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -839,7 +839,7 @@
 				{
 					"id": "item-3",
 					"label": "Groups",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
@@ -887,7 +887,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -922,7 +922,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "",
 					"copy": [
 						{
@@ -971,7 +971,7 @@
 						"alt": ""
 					},
 					"label": "Blank",
-					"icon": ""
+					"icon": "map-pin"
 				}
 			]
 		}
@@ -1002,12 +1002,12 @@
 						"alt": ""
 					},
 					"label": "Blank",
-					"icon": ""
+					"icon": "map-pin"
 				},
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "video",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -1049,7 +1049,7 @@
 						"alt": ""
 					},
 					"label": "Blank",
-					"icon": ""
+					"icon": "map-pin"
 				},
 				{
 					"id": "blank2",
@@ -1065,7 +1065,7 @@
 						"alt": ""
 					},
 					"label": "Blank",
-					"icon": ""
+					"icon": "video"
 				}
 			]
 		}
@@ -1076,7 +1076,7 @@
 				{
 					"id": "item-1",
 					"label": "",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -1101,7 +1101,7 @@
 				{
 					"id": "item-2",
 					"label": "",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -1126,7 +1126,7 @@
 				{
 					"id": "item-3",
 					"label": "",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
@@ -1162,7 +1162,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -1187,7 +1187,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -1212,7 +1212,7 @@
 				{
 					"id": "item-3",
 					"label": "Groups",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
@@ -1409,7 +1409,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -1434,7 +1434,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -1459,7 +1459,7 @@
 				{
 					"id": "item-3",
 					"label": "Groups",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
@@ -1496,7 +1496,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -1521,7 +1521,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -1546,7 +1546,7 @@
 				{
 					"id": "item-3",
 					"label": "Groups",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
@@ -1583,7 +1583,7 @@
 				{
 					"id": "item-1",
 					"label": "OccupationalPhysiotherapyAndRehabilitationAtWorkOrAtHome",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -1608,7 +1608,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -1657,7 +1657,7 @@
 						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"label": "",
-					"icon": ""
+					"icon": "map-pin"
 				},
 				{
 					"id": "item-2",
@@ -1673,7 +1673,7 @@
 						"alt": "A trainer on a video call by the window"
 					},
 					"label": "",
-					"icon": ""
+					"icon": "video"
 				},
 				{
 					"id": "item-3",
@@ -1689,7 +1689,7 @@
 						"alt": "A small class in a sunlit studio"
 					},
 					"label": "",
-					"icon": ""
+					"icon": "users"
 				}
 			]
 		}
@@ -1700,7 +1700,7 @@
 				{
 					"id": "item-1",
 					"label": "One-to-one appointments",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Come to the practice",
 					"copy": [
 						{
@@ -1725,7 +1725,7 @@
 				{
 					"id": "item-2",
 					"label": "Video appointments from home",
-					"icon": "",
+					"icon": "video",
 					"heading": "Join us online",
 					"copy": [
 						{
@@ -1750,7 +1750,7 @@
 				{
 					"id": "item-3",
 					"label": "Small group classes",
-					"icon": "",
+					"icon": "users",
 					"heading": "Find a group",
 					"copy": [
 						{
@@ -1775,7 +1775,7 @@
 				{
 					"id": "item-4",
 					"label": "Supervised exercise sessions",
-					"icon": "",
+					"icon": "calendar",
 					"heading": "Practise together",
 					"copy": [
 						{
@@ -1800,7 +1800,7 @@
 				{
 					"id": "item-5",
 					"label": "Planning your next steps",
-					"icon": "",
+					"icon": "footprints",
 					"heading": "Take an exercise plan home",
 					"copy": [
 						{
@@ -1825,7 +1825,7 @@
 				{
 					"id": "item-6",
 					"label": "A conversation before you decide",
-					"icon": "",
+					"icon": "message-circle",
 					"heading": "Arrange a call",
 					"copy": [
 						{
@@ -1867,7 +1867,7 @@
 				{
 					"id": "item-1",
 					"label": "A very long label for the first tab",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "A comprehensive first assessment with a full history, movement testing and a written plan",
 					"copy": [
 						{
@@ -1900,7 +1900,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -1941,7 +1941,7 @@
 				{
 					"id": "item-1",
 					"label": "A very long label for the first tab",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "A comprehensive first assessment with a full history, movement testing and a written plan",
 					"copy": [
 						{
@@ -1974,7 +1974,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -2017,7 +2017,7 @@
 				{
 					"id": "item-1",
 					"label": "حضوريًا",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "في العيادة",
 					"copy": [
 						{
@@ -2042,7 +2042,7 @@
 				{
 					"id": "item-2",
 					"label": "عبر الفيديو",
-					"icon": "",
+					"icon": "video",
 					"heading": "من منزلك",
 					"copy": [
 						{
@@ -2078,6 +2078,11 @@
 		"props": {
 			"heading": "",
 			"headingLevel": "h1"
+		}
+	},
+	"icons-on-default-items": {
+		"props": {
+			"tabIcons": true
 		}
 	}
 }

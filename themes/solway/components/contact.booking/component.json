@@ -99,7 +99,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": ""
+					"default": "calendar"
 				},
 				"actionLabel": {
 					"type": "string",

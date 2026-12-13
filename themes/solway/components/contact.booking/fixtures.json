@@ -544,7 +544,7 @@
 					"heading": "",
 					"text": "",
 					"note": "",
-					"icon": "",
+					"icon": "calendar",
 					"actionLabel": "Request a first visit",
 					"actionLink": {
 						"type": "url",
@@ -557,14 +557,15 @@
 					"heading": "",
 					"text": "",
 					"note": "",
-					"icon": "",
+					"icon": "users",
 					"actionLabel": "Ask about a follow-up",
 					"actionLink": {
 						"type": "url",
 						"target": "https://example.com/follow-up"
 					}
 				}
-			]
+			],
+			"showIcons": false
 		}
 	},
 	"maximum": {

@@ -962,7 +962,7 @@
 			"items": [
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "map-pin",
 					"label": "",
 					"value": "12 Harbour Lane, Solway",
 					"link": {
@@ -973,7 +973,8 @@
 			],
 			"hours": [],
 			"heading": "",
-			"lead": ""
+			"lead": "",
+			"showIcons": false
 		},
 		"variants": {
 			"layout": "columns"

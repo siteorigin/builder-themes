@@ -87,8 +87,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
-					"description": "Optional. Without one the step shows its number."
+					"default": "calendar",
+					"description": "Turn on Show icons to use these marks in place of the numbers."
 				},
 				"when": {
 					"type": "string",
@@ -120,7 +120,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "calendar",
 					"when": "Before you come",
 					"title": "Ask for an appointment",
 					"description": "Send a short request or call. We reply to agree a time and tell you who you will see.",
@@ -128,7 +128,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "door-open",
 					"when": "On the day",
 					"title": "Arrive and settle in",
 					"description": "Come a few minutes early. There is a quiet place to wait and somewhere private to change.",
@@ -136,7 +136,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "message-circle",
 					"when": "In the room",
 					"title": "Talk, then a gentle look",
 					"description": "We ask what has been happening and what you would like to be able to do, then look at the area that is troubling you, explaining each step first.",
@@ -144,7 +144,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "notebook-pen",
 					"when": "Before you leave",
 					"title": "Agree a plan together",
 					"description": "We explain what we found in plain words and suggest what to do next. You leave with a short written plan.",

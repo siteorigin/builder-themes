@@ -120,8 +120,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
-					"description": "An optional line icon shown above the title when the service has no picture. Leave empty for none."
+					"default": "clipboard-list",
+					"description": "Turn on Show icons to use this above the service name when there is no picture."
 				},
 				"image": {
 					"type": "image",
@@ -207,7 +207,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "clipboard-list",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -226,7 +226,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "calendar",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -245,7 +245,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "dumbbell",
 					"image": {
 						"assetId": null,
 						"alt": ""

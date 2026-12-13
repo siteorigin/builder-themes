@@ -65,7 +65,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
+					"default": "check",
 					"description": "A line icon shown before the fact. The label always stays visible beside it."
 				},
 				"label": {

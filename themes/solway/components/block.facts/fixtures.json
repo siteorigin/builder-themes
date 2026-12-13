@@ -215,7 +215,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "check",
 					"label": "Where",
 					"value": "14 Mill Lane, with step-free access and parking at the back",
 					"link": {
@@ -225,7 +225,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "check",
 					"label": "How long",
 					"value": "A first appointment takes about an hour",
 					"link": {
@@ -235,7 +235,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "check",
 					"label": "In person or online",
 					"value": "Both are available",
 					"link": {
@@ -245,7 +245,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "check",
 					"label": "Phone",
 					"value": "020 7946 0000",
 					"link": {
@@ -255,7 +255,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "check",
 					"label": "Email",
 					"value": "hello@example.com",
 					"link": {
@@ -263,7 +263,8 @@
 						"target": "hello@example.com"
 					}
 				}
-			]
+			],
+			"showIcons": false
 		}
 	},
 	"empty-values": {
@@ -771,7 +772,7 @@
 				},
 				{
 					"id": "other0",
-					"icon": "",
+					"icon": "check",
 					"label": "Bus",
 					"value": "Number 5 to Mill Lane",
 					"link": {
@@ -781,7 +782,7 @@
 				},
 				{
 					"id": "other1",
-					"icon": "",
+					"icon": "check",
 					"label": "Parking",
 					"value": "Two spaces in the courtyard",
 					"link": {
@@ -791,7 +792,7 @@
 				},
 				{
 					"id": "other2",
-					"icon": "",
+					"icon": "check",
 					"label": "Access",
 					"value": "Lift to the first floor",
 					"link": {
@@ -801,7 +802,7 @@
 				},
 				{
 					"id": "other3",
-					"icon": "",
+					"icon": "check",
 					"label": "To change an appointment",
 					"value": "Please call reception",
 					"link": {
@@ -811,7 +812,7 @@
 				},
 				{
 					"id": "other4",
-					"icon": "",
+					"icon": "check",
 					"label": "On arrival",
 					"value": "Ring the bell",
 					"link": {
@@ -821,7 +822,7 @@
 				},
 				{
 					"id": "other5",
-					"icon": "",
+					"icon": "check",
 					"label": "Payment",
 					"value": "Card or cash",
 					"link": {
@@ -831,7 +832,7 @@
 				},
 				{
 					"id": "other6",
-					"icon": "",
+					"icon": "check",
 					"label": "Times",
 					"value": "Monday to Friday 9 am–5 pm",
 					"link": {
@@ -1001,7 +1002,7 @@
 				},
 				{
 					"id": "other6",
-					"icon": "",
+					"icon": "check",
 					"label": "Times",
 					"value": "Monday to Friday 9 am–5 pm",
 					"link": {

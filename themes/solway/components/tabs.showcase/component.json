@@ -93,7 +93,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Tab icon",
-					"default": "",
+					"default": "map-pin",
 					"description": "Shown before the tab's label when Show tab icons is on."
 				},
 				"heading": {
@@ -145,7 +145,7 @@
 				{
 					"id": "item-1",
 					"label": "In person",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In the room",
 					"copy": [
 						{
@@ -170,7 +170,7 @@
 				{
 					"id": "item-2",
 					"label": "By video",
-					"icon": "",
+					"icon": "video",
 					"heading": "From your own home",
 					"copy": [
 						{
@@ -195,7 +195,7 @@
 				{
 					"id": "item-3",
 					"label": "Groups",
-					"icon": "",
+					"icon": "users",
 					"heading": "In a small group",
 					"copy": [
 						{
