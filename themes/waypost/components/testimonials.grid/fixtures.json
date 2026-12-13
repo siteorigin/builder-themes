@@ -641,5 +641,266 @@
 				}
 			}
 		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "Maren H.",
+					"role": "Walked the headland path",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "A smiling guest in a green fleece"
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "Idris V.",
+					"role": "Cycled the lanes",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "A guest in a navy jacket"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "A guest",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "inverse"
+		}
+	},
+	"long-letters": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "A much longer name that has to wrap inside its column without breaking the layout",
+					"role": "A much longer role that wraps too",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "Second guest",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "Third guest",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"showPortraits": false
+		},
+		"variants": {
+			"layout": "letters",
+			"tone": "default"
+		}
+	},
+	"one-regular": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "Idris V.",
+					"role": "Cycled the lanes",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "A guest in a navy jacket"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-2"
+					}
+				}
+			]
+		}
+	},
+	"blank": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "",
+					"name": "Maren H.",
+					"role": "Walked the headland path",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "A smiling guest in a green fleece"
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-1"
+					}
+				}
+			]
+		}
+	},
+	"anonymous": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "A guest in a navy jacket"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "",
+					"role": "",
+					"source": "An entry from the guest book, with permission",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "letters"
+		}
+	},
+	"cropped": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "Maren H.",
+					"role": "Walked the headland path",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "A smiling guest in a green fleece"
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "Idris V.",
+					"role": "Cycled the lanes",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "A guest in a navy jacket"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "A guest",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guest-book/item-3"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"scale": 1.12
+				}
+			},
+			"portraitFrame": {
+				"base": {
+					"width": "72px"
+				}
+			}
+		}
 	}
 }
