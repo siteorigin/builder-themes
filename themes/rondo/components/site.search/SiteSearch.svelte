@@ -400,7 +400,7 @@
 		min-width: 0;
 		padding: var(--so-space-2xs);
 		padding-inline-start: var(--so-space-md);
-		border: 2px solid var(--so-search-edge);
+		border: var(--so-space-rule, 2px) solid var(--so-search-edge);
 		border-radius: 0;
 		background: var(--so-search-field);
 		cursor: text;
@@ -450,7 +450,7 @@
 		-webkit-appearance: none;
 		appearance: none;
 	}
-	/* A 44px target round a quiet 28px disc, which fills a little and takes the ink under the pointer. */
+	/* A 44px target around a quiet 28px square, which fills a little and takes the ink under the pointer. */
 	.so-search__clear {
 		display: grid;
 		place-items: center;
@@ -511,6 +511,7 @@
 	/* Under 24rem the label gives way to an arrow in a square button, and stays its name for screen readers. */
 	@container so-search (max-width: 23.99rem) {
 		.so-search__button {
+			flex: none;
 			width: 46px;
 			max-width: none;
 			padding: 0;
