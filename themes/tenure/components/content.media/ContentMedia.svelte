@@ -21,7 +21,7 @@
 		caption = '',
 		showWhole = false,
 		showMat = true,
-		slot_supplement = undefined,
+		supplement = [],
 		actionLabel = '',
 		actionLink = null,
 		linkLabel = '',
@@ -45,7 +45,7 @@
 	const secondary = $derived(has(linkLabel) && (has(link) || so_editing));
 	const list = $derived((points ?? []).filter((point) => has(point.text)));
 	const numbers = $derived(new Map(list.map((point, index) => [point.id, String(index + 1).padStart(2, '0')])));
-	const copy = $derived(has(eyebrow) || has(heading) || has(body) || primary || secondary || slot_supplement);
+	const copy = $derived(has(eyebrow) || has(heading) || has(body) || primary || secondary || has(supplement));
 	const words = $derived(copy || list.length > 0);
 	const plaque = $derived(variant_layout.startsWith('plaque') && words && pictured);
 	const spread = $derived(variant_layout === 'spread' || (pictured && !words));
@@ -104,10 +104,8 @@
 						{/each}
 					</ul>
 				{/if}
-				{#if slot_supplement}
-					<div class={['media__supplement', so_o?.supplement]}>
-						{@render slot_supplement()}
-					</div>
+				{#if has(supplement)}
+					<SoRichText data-so-text={so_text?.('supplement')} value={supplement} class={['media__supplement', so_o?.supplement]} />
 				{/if}
 				{#if primary || secondary}
 					<div class={['media__actions', so_o?.actions]}>
@@ -296,12 +294,14 @@
 	.media__point-text {
 		min-width: 0;
 	}
-	.media__supplement {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-md);
-		width: 100%;
+	:where(.media__content) :global(.media__supplement) {
+		max-width: 40em;
 		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
 	}
 	.media__actions {
 		max-width: 100%;
@@ -313,7 +313,8 @@
 	}
 
 	:where(.media__content) :global(.media__body:where(:first-child)),
-	:is(.media__supplement, .media__points, .media__actions):where(:first-child) {
+	:where(.media__content) :global(.media__supplement:where(:first-child)),
+	:is(.media__points, .media__actions):where(:first-child) {
 		margin-block-start: 0;
 	}
 	@container account (width < 26rem) {
@@ -390,7 +391,7 @@
 			max-width: none;
 			margin-block-start: 0;
 		}
-		:where(.media--ledger) .media__supplement {
+		:where(.media--ledger .media__content) :global(.media__supplement) {
 			grid-area: supplement;
 		}
 		:where(.media--ledger:not(.media--points-only)) .media__actions {

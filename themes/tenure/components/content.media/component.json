@@ -242,6 +242,14 @@
 				}
 			]
 		},
+		"supplement": {
+			"type": "richtext",
+			"label": "Supporting note",
+			"default": [],
+			"group": "Text",
+			"codeForm": "blocks",
+			"description": "An optional source, document link or disclosure after the points."
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
@@ -286,6 +294,7 @@
 		"image",
 		"caption",
 		"points.text",
+		"supplement",
 		"actionLabel",
 		"linkLabel"
 	],
@@ -356,6 +365,16 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "rich",
+							"id": "supplement",
+							"text": {
+								"$prop": "supplement"
+							},
+							"when": {
+								"$prop": "supplement"
+							}
 						},
 						{
 							"kind": "link",
@@ -619,9 +638,10 @@
 		},
 		"supplement": {
 			"nodeId": "supplement",
-			"label": "Supporting material",
+			"label": "Supporting note",
 			"styleControls": [
-				"rowGap",
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -705,12 +725,6 @@
 			"has": [
 				"link"
 			]
-		}
-	},
-	"slots": {
-		"supplement": {
-			"label": "Supporting material",
-			"description": "An optional note, file or disclosure before the links. Choose a block that fits in the text column."
 		}
 	},
 	"clippedPictures": [
@@ -896,7 +910,15 @@
 									"media__supplement"
 								],
 								"part": "supplement",
-								"slot": "supplement"
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "supplement",
+									"rich": true
+								}
 							}
 						]
 					}

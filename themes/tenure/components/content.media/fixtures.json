@@ -436,14 +436,15 @@
 			"eyebrow": "",
 			"heading": "",
 			"body": [],
-			"points": []
-		},
-		"slots": {
+			"points": [],
 			"supplement": [
 				{
-					"kind": "text",
-					"tag": "p",
-					"text": "Please bring the estimate with you to the meeting."
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please bring the estimate with you to the meeting."
+						}
+					]
 				}
 			]
 		},
@@ -467,49 +468,25 @@
 			"link": {
 				"type": "url",
 				"target": "https://example.com/fees"
-			}
-		},
-		"slots": {
+			},
 			"supplement": [
 				{
-					"component": "block.disclosure",
-					"props": {
-						"label": "Fee estimate",
-						"text": "The estimate covers the work named above. Check the date it expires."
-					}
+					"type": "p",
+					"spans": [
+						{
+							"text": "Fee estimate. ",
+							"strong": true
+						},
+						{
+							"text": "The estimate covers the work named above. Check the date it expires."
+						}
+					]
 				}
 			]
 		},
 		"variants": {
 			"tone": "default",
 			"layout": "default"
-		}
-	},
-	"slot-with-list": {
-		"props": {
-			"actionLabel": "Speak to a planner",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/contact"
-			},
-			"linkLabel": "Our fees",
-			"link": {
-				"type": "url",
-				"target": "https://example.com/fees"
-			}
-		},
-		"slots": {
-			"supplement": [
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "Please bring the estimate with you to the meeting."
-				}
-			]
-		},
-		"variants": {
-			"tone": "sheet",
-			"layout": "media-end"
 		}
 	},
 	"no-picture": {
@@ -760,6 +737,34 @@
 		"variants": {
 			"layout": "plaque",
 			"tone": "muted"
+		}
+	},
+	"note-with-list": {
+		"props": {
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"supplement": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please bring the estimate with you to the meeting."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "media-end"
 		}
 	}
 }
