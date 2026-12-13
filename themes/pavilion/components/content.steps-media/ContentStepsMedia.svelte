@@ -326,6 +326,7 @@
 	}
 	/* Give a missing photograph the large type of a day on the board. */
 	.tour__plate {
+		container-type: inline-size;
 		display: flex;
 		aspect-ratio: 4 / 3;
 		min-height: 100%;
@@ -346,7 +347,7 @@
 	.tour__plate-number {
 		font-family: var(--so-text-h3-family);
 		font-weight: var(--so-text-h3-weight);
-		font-size: clamp(5rem, 12vw, 10rem);
+		font-size: min(2.25 * var(--so-text-display-size), 55cqi);
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
 	}

@@ -372,6 +372,8 @@
 	.schedule__filters:where(.schedule--tone-opening *) {
 		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
 		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
 	}
 	.schedule__filters:where(.schedule--layout-book *) {
 		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
@@ -870,7 +872,6 @@
 			display: block;
 		}
 		.schedule__start {
-			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
 			font-size: min(34cqi, 1.75 * var(--so-text-display-size));
 			margin-inline-end: 0;
 		}
@@ -880,7 +881,6 @@
 	}
 	@media (min-width: 1024px) {
 		.schedule__start {
-			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
 			font-size: min(34cqi, 2.2 * var(--so-text-display-size));
 		}
 		.schedule__opening:where(.schedule--layout-book *):where(:has(> .schedule__lead-column)) {
@@ -892,7 +892,6 @@
 	}
 	@media (min-width: 1200px) {
 		.schedule__start {
-			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
 			font-size: min(34cqi, 2.4 * var(--so-text-display-size));
 		}
 	}
