@@ -31,7 +31,8 @@
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
-		tagline = 'Advice on money, tax and growth for independent businesses.',
+		tagline = 'Operations and growth planning for independent firms.',
+		markColor = 'var(--so-color-accent)',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -64,6 +65,7 @@
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 
 	const oneRow = $derived(variant_layout === 'minimal');
+	const labelled = (items) => (Array.isArray(items) ? items.filter((item) => has(item?.label)) : []);
 	const policyName = $derived(has(legalLabel) ? String(legalLabel).trim().replace(/\s+/g, ' ') : 'Policies');
 	/**
 	 * The groups of page links: each one that has links, in order, under its heading and named by it for screen
@@ -77,7 +79,7 @@
 			{ key: '3', heading: links3Heading, name: 'Links, column 3' },
 			{ key: '4', heading: links4Heading, name: 'Links, column 4' }
 		];
-		const items = Array.isArray(links) ? links : [];
+		const items = labelled(links);
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		const shown = oneRow
 			? items.length ? [{ ...all[0], heading: '', items }] : []
@@ -95,18 +97,22 @@
 			return { ...c, label };
 		});
 	});
-	const contactRows = $derived((Array.isArray(contact) ? contact : []).filter((item) => has(item.label)));
+	const contactRows = $derived(labelled(contact));
+	const longTerms = $derived(contactRows.some((item) => item.term?.trim().length > 9));
+	const policies = $derived(labelled(legal));
+	const profiles = $derived(labelled(social).filter((item) => has(item.link) && has(item.icon)));
 	/** Labelled details are a definition list; when any row has no label they are a plain list instead. */
 	const termed = $derived(contactRows.every((item) => has(item.term)));
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
+	const hasBrand = $derived(named || logoShown || has(tagline) || profiles.length > 0);
 	const nameHidden = $derived(logoShown && named && !showSiteName);
 	// The notice's link to its full text is left out on that page itself, where the current-page policy link marks it.
 	const noticeMore = $derived(has(noticeLinkLabel) && has(noticeLink) && !isCurrent(noticeLink));
 	const noticeShown = $derived(has(notice) || noticeMore);
 	/** Details and one or two groups of links stand beside the name as two columns, rather than one over the other. */
 	const strip = $derived(!oneRow && contactRows.length > 0 && columns.length >= 1 && columns.length <= 2);
-	const bottomShown = $derived(has(copyright) || has(legal));
+	const bottomShown = $derived(has(copyright) || policies.length > 0);
 </script>
 
 {#snippet detail(item)}
@@ -122,22 +128,20 @@
 		{#if logoShown}
 			<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
 				<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
-				<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+				{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
 			</div>
-		{:else}
+		{:else if named}
 			<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
 		{/if}
 		{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
-		{#if has(social)}
+		{#if profiles.length}
 			<ul class="footer__social">
-				{#each social as item (item.id)}
-					{#if has(item.link)}
-						<li class="footer__social-item">
-							<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-								<SoIcon name={item.icon} class="footer__social-icon" />
-							</SoLink>
-						</li>
-					{/if}
+				{#each profiles as item (item.id)}
+					<li class="footer__social-item">
+						<SoLink link={item.link} card="span" class="footer__social-link" aria-label={item.label}>
+							<SoIcon name={item.icon} class="footer__social-icon" />
+						</SoLink>
+					</li>
 				{/each}
 			</ul>
 		{/if}
@@ -146,7 +150,7 @@
 
 {#snippet reach()}
 	{#if contactRows.length}
-		<div class="footer__contact">
+		<div class={['footer__contact', longTerms && 'footer__contact--wide']}>
 			{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class={['footer__heading', oneRow && 'so-visually-hidden']} id={uid + '-contact'}>{contactHeading}</h2>{/if}
 			{#if termed}
 				<dl class="footer__panel" aria-labelledby={has(contactHeading) ? uid + '-contact' : undefined}>
@@ -195,15 +199,17 @@
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !columns.length && 'footer--no-links', !contactRows.length && 'footer--no-contact', !oneRow && columns.length >= 1 && columns.length <= 3 && `footer--groups-${columns.length}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
-		<div class={['footer__top', so_o?.columns]}>
+		<div class={['footer__top', so_o?.columns]} style:--footer-mark={markColor}>
 			{#if oneRow}
-				<div class="footer__lead">
-					{@render firm()}
-					{@render reach()}
-				</div>
+				{#if hasBrand || contactRows.length}
+					<div class="footer__lead">
+						{#if hasBrand}{@render firm()}{/if}
+						{@render reach()}
+					</div>
+				{/if}
 				{@render pages()}
 			{:else}
-				{@render firm()}
+				{#if hasBrand}{@render firm()}{/if}
 				{#if contactRows.length || columns.length}
 					<div class={['footer__information', !strip && so_o?.informationColumn]}>
 						{@render reach()}
@@ -227,10 +233,10 @@
 		{#if bottomShown}
 			<div class="footer__bottom">
 				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
-				{#if has(legal)}
+				{#if policies.length}
 					<nav class="footer__legal-nav" aria-label={policyName}>
 						<ul class="footer__legal">
-							{#each legal as item (item.id)}
+							{#each policies as item (item.id)}
 								<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 							{/each}
 						</ul>
@@ -251,11 +257,11 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--footer-label: var(--so-color-on-inverse);
 		--footer-quiet: var(--so-color-on-inverse);
 		--footer-hair: color-mix(in srgb, currentColor 22%, transparent);
-		padding-block: var(--so-space-3xl) var(--so-space-lg);
+		padding-block: var(--so-space-section) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -304,7 +310,7 @@
 		inset-inline-start: 0;
 		width: 3.5rem;
 		height: 3px;
-		background: var(--so-color-accent);
+		background: var(--footer-mark);
 	}
 
 	/* How to reach the firm, then its pages. On a phone the details stand closer to the name than the pages do. */
@@ -415,10 +421,14 @@
 	   track beside its value, a hairline between rows; a value that is a link (email, phone) is underlined as a link,
 	   one that is not (an address, hours) is plain text. A row without a label gives its value the whole width. */
 	.footer__contact {
+		--footer-term: 4.5rem;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		min-width: 0;
+	}
+	.footer__contact:where(.footer__contact--wide) {
+		--footer-term: min(32%, 5.5rem);
 	}
 	.footer__panel {
 		display: flex;
@@ -436,7 +446,7 @@
 	   it inside the link, so the link itself is the whole row's height. */
 	.footer__row {
 		display: grid;
-		grid-template-columns: 4.5rem minmax(0, 1fr);
+		grid-template-columns: var(--footer-term) minmax(0, 1fr);
 		align-items: baseline;
 		gap: 0 var(--so-space-sm);
 		min-height: 44px;
@@ -447,13 +457,10 @@
 	.footer__row:where(.footer__row--bare) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	/* On the narrowest phones the label gives way and the value is set a little smaller, so an email address stays whole. */
+	/* Give addresses the full measure on small phones, keeping even the longest value at reading size. */
 	@media (max-width: 359.98px) {
 		.footer__row {
-			grid-template-columns: 3.25rem minmax(0, 1fr);
-		}
-		.footer__value {
-			font-size: calc(var(--so-text-small-size) * 0.87);
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 	.footer__term,
@@ -463,6 +470,13 @@
 	}
 	.footer__term {
 		color: var(--footer-quiet);
+		overflow-wrap: anywhere;
+	}
+	@media (max-width: 359.98px) {
+		.footer__term {
+			padding-block-end: 0;
+			font-weight: var(--so-text-button-weight);
+		}
 	}
 	.footer__value {
 		min-width: 0;
@@ -561,7 +575,7 @@
 		flex-wrap: wrap;
 		align-items: start;
 		justify-content: space-between;
-		gap: var(--so-space-lg) var(--so-space-2xl);
+		gap: var(--so-space-lg) var(--so-grid-gutter);
 	}
 	:where(.footer--layout-minimal) .footer__lead {
 		flex: 1 1 18rem;
@@ -682,10 +696,12 @@
 			grid-template-columns: minmax(0, calc((100% + var(--so-grid-gutter)) * 4 / 12 - var(--so-grid-gutter))) minmax(0, 1fr);
 		}
 		:where(.footer--layout-default) .footer__top {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--footer-columns: max(2, var(--so-grid-columns));
+			--footer-span: round(max(1, min(var(--footer-columns) - 1, var(--footer-columns) * var(--footer-brand-share) / 12)), 1);
+			grid-template-columns: repeat(var(--footer-columns), minmax(0, 1fr));
 		}
 		:where(.footer--layout-default) .footer__brand {
-			grid-column: 1 / span var(--footer-brand-share);
+			grid-column: 1 / span var(--footer-span);
 		}
 		/* Links or details alone keep a step of air under them, before the small print. */
 		:where(.footer--layout-default:is(.footer--no-contact, .footer--no-links)) .footer__brand {
@@ -693,7 +709,7 @@
 		}
 		.footer__information {
 			grid-template-columns: minmax(0, 1fr);
-			grid-column: calc(var(--footer-brand-share) + 1) / -1;
+			grid-column: calc(var(--footer-span) + 1) / -1;
 		}
 		.footer__notice-body {
 			grid-column: 2;
@@ -743,7 +759,7 @@
 			grid-template-columns: 7.5rem minmax(0, 1fr);
 		}
 		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__row:where(:not(.footer__row--bare)) {
-			grid-template-columns: 4.5rem minmax(0, 1fr);
+			grid-template-columns: var(--footer-term) minmax(0, 1fr);
 		}
 		:where(.footer--layout-default) .footer__row:where(.footer__row--bare) {
 			grid-template-columns: minmax(0, 1fr);
@@ -778,8 +794,14 @@
 		}
 	}
 
+	.footer__information:where(:only-child),
+	.footer__brand:where(:only-child) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+
 	@media (hover: hover) {
-		:where(.footer__inner) :global(.footer__link:where(:hover)) {
+		:where(.footer__inner) :global(.footer__link:where([href]:hover)) {
 			color: inherit;
 			text-decoration: underline;
 			text-decoration-thickness: 2px;
