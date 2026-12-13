@@ -1,0 +1,6 @@
+{
+	"copies": { "props": { "quantityLabel": "Number of copies", "buttonLabel": "Add to bag" } },
+	"single": { "props": { "showQuantity": false, "buttonLabel": "Order the signed print and its numbered certificate" } },
+	"blank": { "props": { "quantityLabel": "  ", "buttonLabel": "" } },
+	"arabic": { "lang": "ar", "props": { "quantityLabel": "عدد النسخ", "buttonLabel": "أضف إلى السلة" } }
+}

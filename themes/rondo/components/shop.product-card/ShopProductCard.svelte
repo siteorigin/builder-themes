@@ -62,6 +62,7 @@
 		color: var(--so-color-text);
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
+		overflow-x: clip;
 	}
 	.product-feature:where(.product-feature--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -159,7 +160,7 @@
 		outline-offset: var(--so-space-2xs);
 	}
 	/* The compact card is a print in the middle of the page. Measure the backing field from the
-	   centre of the frame so it still runs to the container edge when the card width changes. */
+	   centre of the frame so it still runs to the page edge when the card width changes. */
 	:where(.product-feature--layout-card .product-feature__card) :global(.shop-card) {
 		max-width: 26rem;
 		margin-inline: auto;
@@ -169,16 +170,17 @@
 		position: absolute;
 		z-index: -1;
 		inset-block: 32% 0;
-		inset-inline: calc(50% - 50cqi);
+		pointer-events: none;
+		inset-inline: calc(50% - 50vi);
 		clip-path: polygon(0 55%, 50% 55%, 50% 0, 100% 0, 100% 100%, 0 100%);
 		background: var(--product-panel);
 	}
 	:where(.product-feature--panel.product-feature--layout-featured .product-feature__card) :global(.shop-card__frame)::before {
 		clip-path: none;
-		inset-inline: calc(-1 * var(--so-space-lg)) 50%;
+		inset-inline: -100vi 28%;
 	}
 	:where(.product-feature--panel.product-feature--layout-featured .product-feature__card) :global(.shop-card__frame) {
-		margin-inline-start: var(--so-space-lg);
+		padding-block-end: min(6cqi, var(--so-space-step, var(--so-space-2xl)));
 	}
 	:where(.product-feature--panel.product-feature--layout-card:dir(rtl) .product-feature__card) :global(.shop-card__frame)::before {
 		transform: scaleX(-1);
@@ -193,10 +195,10 @@
 	}
 	@container product-feature (max-width: 29.99rem) {
 		:where(.product-feature--layout-card.product-feature--panel .product-feature__card) :global(.shop-card__frame) {
-			margin-inline-end: var(--so-space-lg);
+			padding-block-end: min(6cqi, var(--so-space-step, var(--so-space-2xl)));
 		}
 		:where(.product-feature--layout-card.product-feature--panel .product-feature__card) :global(.shop-card__frame)::before {
-			inset-inline: 50% calc(-1 * var(--so-space-lg));
+			inset-inline: 28% -100vi;
 			clip-path: none;
 		}
 	}

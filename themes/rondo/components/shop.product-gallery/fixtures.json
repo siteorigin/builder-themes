@@ -1,0 +1,6 @@
+{
+	"whole-print": { "props": { "fitImage": true }, "variants": { "thumbnails": "below" } },
+	"side-strip": { "props": { "showThumbnails": true }, "variants": { "thumbnails": "beside" } },
+	"one-view": { "props": { "showThumbnails": false, "fitImage": true } },
+	"right-to-left": { "lang": "ar", "props": { "fitImage": false }, "variants": { "thumbnails": "beside" } }
+}

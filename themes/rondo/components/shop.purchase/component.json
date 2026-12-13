@@ -2,7 +2,7 @@
 	"componentId": "shop.purchase",
 	"contractVersion": 1,
 	"name": "Add to cart",
-	"description": "Quantity and the Add to cart button for the options chosen in the Product details section around it.",
+	"description": "Place a quantity selector and Add to cart button under a rule in Product details. The stock message follows the selected edition.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -24,7 +24,16 @@
 			"type": "string",
 			"label": "Quantity label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				}
+			]
 		},
 		"buttonLabel": {
 			"type": "string",
