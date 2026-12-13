@@ -1,4 +1,15 @@
 {
+	"hall-details": {
+		"props": {
+			"heading": "Contact Open Hands",
+			"eyebrow": "Millbrook Community Hall",
+			"actionLabel": "Ask for directions",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
 	"long-values": {
 		"props": {
 			"eyebrow": "A short label that runs longer than most",
@@ -363,6 +374,356 @@
 					"width": "4rem",
 					"minHeight": "4rem",
 					"background": "{color.surface-alt}"
+				}
+			}
+		}
+	},
+	"joined-contacts": {
+		"props": {
+			"heading": "Find the hall",
+			"eyebrow": "Wednesdays",
+			"lead": "Our host meets you at the side door.",
+			"actionLabel": "Ask for directions",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"odd-contacts": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Visit",
+					"value": "Millbrook Community Hall, 12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIcons": false
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"joined-list": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"label": "Second phone",
+					"value": "+1 555 0178",
+					"link": {
+						"type": "tel",
+						"target": "+15550178"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Second address",
+					"value": "Another street, Another town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "mail",
+					"label": "Second email",
+					"value": "info@example.com",
+					"link": {
+						"type": "email",
+						"target": "info@example.com"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "link",
+					"label": "Website",
+					"value": "example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"just-the-number": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "1",
+					"icon": "phone",
+					"label": "",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"unlinked-values": {
+		"props": {
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Visit",
+					"value": "Millbrook Community Hall, 12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Shared table",
+					"value": "Wednesdays, noon to 2 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"one-hidden-value": {
+		"props": {
+			"items": [
+				{
+					"id": "1",
+					"icon": "mail",
+					"label": "No value",
+					"value": "",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "2",
+					"icon": "map-pin",
+					"label": "",
+					"value": "Meet at the side door.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "opening"
+		}
+	},
+	"reading-column": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action with a longer label",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email for general questions and anything else",
+					"value": "a.long.mailbox.name@a-much-longer-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134 extension 2025",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a postcode",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm, and the first weekend of each month by arrangement",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIcons": false
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"rtl-contact": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دار الحي",
+			"heading": "تواصل معنا",
+			"lead": "اسأل عن مواعيد اللقاء أو الطريق إلى القاعة.",
+			"items": [
+				{
+					"id": "1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "2",
+					"icon": "mail",
+					"label": "البريد",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "3",
+					"icon": "map-pin",
+					"label": "المدخل",
+					"value": "الباب الجانبي للقاعة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "اسأل عن الطريق",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "grid"
+		}
+	},
+	"text-without-icons": {
+		"props": {
+			"showIcons": false
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
 				}
 			}
 		}

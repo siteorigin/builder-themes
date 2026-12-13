@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "Email, phone, address and opening hours in ruled rows or joined pairs of cells. Add a button for directions. A value can stand alone or link to a call, an email or a map.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -11,7 +11,8 @@
 		"address",
 		"location",
 		"hours",
-		"get in touch"
+		"get in touch",
+		"directions"
 	],
 	"icon": "contact",
 	"properties": {
@@ -64,10 +65,16 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Email is the quickest way to reach us. We usually reply within two working days.",
+			"default": "Ask about a session, a seat at the table or the way in from Cedar Lane. We check messages on weekdays.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"description": "Switch off for a text-only list. The icons you chose are kept."
 		},
 		"items": {
 			"type": "list",
@@ -88,7 +95,8 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"description": "The detail visitors see. Clear this to take the whole row off the page."
 				},
 				"link": {
 					"type": "link",
@@ -96,7 +104,8 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Optional. Choose Phone or Email for a direct call or message."
 				}
 			},
 			"default": [
@@ -104,27 +113,27 @@
 					"id": "item-1",
 					"icon": "mail",
 					"label": "Email",
-					"value": "hello@example.org",
+					"value": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-2",
 					"icon": "phone",
 					"label": "Phone",
-					"value": "01632 960 123",
+					"value": "+1 555 0134",
 					"link": {
 						"type": "tel",
-						"target": "01632960123"
+						"target": "+15550134"
 					}
 				},
 				{
 					"id": "item-3",
 					"icon": "map-pin",
 					"label": "Visit",
-					"value": "The Old School Hall, Mill Lane, Oakford",
+					"value": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -133,8 +142,8 @@
 				{
 					"id": "item-4",
 					"icon": "clock",
-					"label": "Hours",
-					"value": "Tuesday to Friday, 10:00 to 15:00",
+					"label": "Shared table",
+					"value": "Wednesdays, noon to 2 pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -149,7 +158,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Give the button both a label and a destination to show it."
 		},
 		"actionLink": {
 			"type": "link",
@@ -169,6 +179,43 @@
 		"items.label",
 		"items.value"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"action"
+				]
+			]
+		},
+		"items.label": {
+			"has": [
+				"items.value"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"method",
+					"label"
+				]
+			]
+		},
+		"items.value": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"method",
+					"value"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -206,7 +253,7 @@
 				},
 				{
 					"kind": "link",
-					"id": "md-action",
+					"id": "action",
 					"link": {
 						"$prop": "actionLink"
 					},
@@ -215,7 +262,7 @@
 					},
 					"appearance": "primary",
 					"when": {
-						"$prop": "actionLabel"
+						"$prop": "actionLink"
 					}
 				},
 				{
@@ -235,7 +282,7 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-label",
+											"id": "label",
 											"tag": "span",
 											"text": {
 												"$item": "label"
@@ -243,7 +290,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-value",
+											"id": "value",
 											"link": {
 												"$item": "link"
 											},
@@ -266,7 +313,10 @@
 												"$item": "link"
 											}
 										}
-									]
+									],
+									"when": {
+										"$item": "value"
+									}
 								}
 							]
 						}
@@ -297,7 +347,7 @@
 					"css": "--contact-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the contact details.",
+					"description": "Columns out of twelve for the introduction in the side-by-side layout.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -306,6 +356,10 @@
 						{
 							"value": 4,
 							"label": "Wide contact details"
+						},
+						{
+							"value": 5,
+							"label": "Wider list"
 						},
 						{
 							"value": 6,
@@ -332,6 +386,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -397,6 +459,26 @@
 				"background"
 			],
 			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Method label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontWeight"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Contact value",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontWeight"
+			],
+			"list": "items"
 		}
 	},
 	"examples": [
@@ -428,6 +510,22 @@
 					}
 				]
 			}
+		},
+		{
+			"description": "Getting to a shared lunch",
+			"variants": {
+				"layout": "grid"
+			},
+			"props": {
+				"heading": "Find the hall",
+				"eyebrow": "Wednesdays",
+				"lead": "Our host meets you at the side door.",
+				"actionLabel": "Ask for directions",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			}
 		}
 	],
 	"handles": [
@@ -451,7 +549,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -461,6 +559,22 @@
 				},
 				"opening": {
 					"label": "Page opening"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Heading beside"
+				},
+				"stacked": {
+					"label": "Heading above"
+				},
+				"grid": {
+					"label": "Joined pairs"
 				}
 			}
 		}
