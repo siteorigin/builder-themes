@@ -1,0 +1,1185 @@
+{
+	"componentId": "content.letter",
+	"contractVersion": 1,
+	"name": "Signed letter",
+	"description": "A dated letter with a signature and portrait. Keep a record of decisions, follow-up dates or enclosures beside it or after the signature.",
+	"category": "content",
+	"icon": "mail-open",
+	"tags": [
+		"letter",
+		"review",
+		"report",
+		"record",
+		"signature",
+		"mail",
+		"principal",
+		"correspondence",
+		"author",
+		"note",
+		"enclosures"
+	],
+	"properties": {
+		"reference": {
+			"label": "Letterhead",
+			"group": "Letter",
+			"type": "string",
+			"default": "From the practice",
+			"description": "The practice name or a short description.",
+			"maxLength": 128,
+			"sampleDefault": true
+		},
+		"date": {
+			"label": "Date or period",
+			"group": "Letter",
+			"type": "string",
+			"default": "",
+			"description": "A date, quarter or edition in your own words.",
+			"maxLength": 96
+		},
+		"heading": {
+			"label": "Subject",
+			"group": "Letter",
+			"type": "string",
+			"default": "A note after our meeting",
+			"maxLength": 220,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Letter"
+		},
+		"greeting": {
+			"label": "Greeting",
+			"group": "Letter",
+			"type": "string",
+			"default": "Dear Alex,",
+			"maxLength": 176,
+			"sampleDefault": true
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Letter",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You asked for one sheet you could take to your next family meeting. I have put the dates we agreed in one place so you can check them together."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If your plans change between now and then, please call me. We can amend the list as often as we need to."
+						}
+					]
+				}
+			],
+			"group": "Letter",
+			"codeForm": "blocks",
+			"sampleDefault": true
+		},
+		"closing": {
+			"label": "Closing",
+			"group": "Signature",
+			"type": "string",
+			"default": "With best wishes,",
+			"maxLength": 120,
+			"sampleDefault": true
+		},
+		"portrait": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Signature",
+			"description": "An optional photograph of the person who signs."
+		},
+		"signName": {
+			"label": "Name",
+			"group": "Signature",
+			"type": "string",
+			"default": "Mira Desai",
+			"maxLength": 130,
+			"sampleDefault": true
+		},
+		"signRole": {
+			"label": "Role",
+			"group": "Signature",
+			"type": "string",
+			"default": "Senior planner",
+			"maxLength": 136,
+			"sampleDefault": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Reply or profile label",
+			"default": "",
+			"group": "Signature",
+			"maxLength": 96,
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
+		},
+		"link": {
+			"type": "link",
+			"label": "Reply or profile link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Signature",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
+		},
+		"recordLabel": {
+			"label": "Heading above the record",
+			"group": "Record",
+			"type": "string",
+			"default": "What we agreed",
+			"description": "Only shown with at least one entry.",
+			"maxLength": 146,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"group": "Record",
+			"label": "Record",
+			"itemLabel": "Entry",
+			"titleField": "title",
+			"description": "List decisions, dates, enclosures or a short reading list. Clear the list to keep the letter alone.",
+			"fields": {
+				"timing": {
+					"type": "string",
+					"label": "Date or reference",
+					"default": "",
+					"maxLength": 112
+				},
+				"title": {
+					"type": "string",
+					"label": "Subject",
+					"default": "",
+					"maxLength": 156
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"multiline": true,
+					"maxLength": 580
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 100,
+					"description": "For instance the name of an enclosure or the person responsible. Pair it with a destination."
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy."
+				}
+			],
+			"sampleDefault": true,
+			"max": 12
+		},
+		"numbered": {
+			"label": "Number the entries",
+			"group": "Record",
+			"type": "boolean",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "column"
+					},
+					"value": true
+				}
+			]
+		},
+		"note": {
+			"label": "Postscript or disclosure",
+			"group": "Foot of the letter",
+			"type": "string",
+			"default": "",
+			"description": "A final qualification, source or reminder.",
+			"maxLength": 960,
+			"multiline": true
+		},
+		"printLabel": {
+			"label": "Print button label",
+			"group": "Print",
+			"type": "string",
+			"default": "",
+			"description": "Leave blank to omit the button. On a Tenure page it prints just this letter and the site masthead. On other themes it opens the page print dialog.",
+			"maxLength": 96
+		}
+	},
+	"copyFields": [
+		"reference",
+		"date",
+		"heading",
+		"greeting",
+		"body",
+		"closing",
+		"portrait",
+		"signName",
+		"signRole",
+		"linkLabel",
+		"recordLabel",
+		"items.timing",
+		"items.title",
+		"items.detail",
+		"items.linkLabel",
+		"note",
+		"printLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "head",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "reference",
+							"tag": "p",
+							"text": {
+								"$prop": "reference"
+							},
+							"when": {
+								"$prop": "reference"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "date",
+							"tag": "p",
+							"text": {
+								"$prop": "date"
+							},
+							"when": {
+								"$prop": "date"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "message",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "greeting",
+							"tag": "p",
+							"text": {
+								"$prop": "greeting"
+							},
+							"when": {
+								"$prop": "greeting"
+							}
+						},
+						{
+							"kind": "rich",
+							"id": "body",
+							"text": {
+								"$prop": "body"
+							},
+							"when": {
+								"$prop": "body"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "sign",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "closing",
+									"tag": "p",
+									"text": {
+										"$prop": "closing"
+									},
+									"when": {
+										"$prop": "closing"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "signName",
+									"tag": "p",
+									"text": {
+										"$prop": "signName"
+									},
+									"when": {
+										"$prop": "signName"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "signRole",
+									"tag": "p",
+									"text": {
+										"$prop": "signRole"
+									},
+									"when": {
+										"$prop": "signRole"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "link",
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"link": {
+										"$prop": "link"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "link"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "record",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "recordLabel",
+							"tag": "h3",
+							"text": {
+								"$prop": "recordLabel"
+							},
+							"when": {
+								"$prop": "recordLabel"
+							},
+							"itemHeading": true
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "entry",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "timing",
+													"tag": "p",
+													"text": {
+														"$item": "timing"
+													},
+													"when": {
+														"$item": "timing"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "subject",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "detail",
+													"tag": "p",
+													"text": {
+														"$item": "detail"
+													},
+													"when": {
+														"$item": "detail"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "file",
+													"label": {
+														"$item": "linkLabel"
+													},
+													"link": {
+														"$item": "link"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "link"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					"when": {
+						"$prop": "items"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"letterShare": {
+					"css": "--letter-split",
+					"label": "Letter width",
+					"kind": "number",
+					"description": "The share of twelve columns taken by the first side when the two sit side by side.",
+					"min": 4,
+					"max": 8,
+					"default": 7,
+					"step": 1,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Third"
+						},
+						{
+							"value": 5,
+							"label": "Two fifths"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 7,
+							"label": "Three fifths"
+						},
+						{
+							"value": 8,
+							"label": "Two thirds"
+						}
+					]
+				}
+			}
+		},
+		"head": {
+			"nodeId": "head",
+			"label": "Letterhead",
+			"styleControls": [
+				"paddingBlock",
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"reference": {
+			"nodeId": "reference",
+			"label": "Practice or reference",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"message": {
+			"nodeId": "message",
+			"label": "Letter",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Subject",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"greeting": {
+			"nodeId": "greeting",
+			"label": "Greeting",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Letter text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"sign": {
+			"nodeId": "sign",
+			"label": "Signature",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"closing": {
+			"nodeId": "closing",
+			"label": "Closing",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"signName": {
+			"nodeId": "signName",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"signRole": {
+			"nodeId": "signRole",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		},
+		"record": {
+			"nodeId": "record",
+			"label": "Record",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"recordLabel": {
+			"nodeId": "recordLabel",
+			"label": "Record heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Entry",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"timing": {
+			"nodeId": "timing",
+			"label": "Date or reference",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"subject": {
+			"nodeId": "subject",
+			"label": "Subject",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"file": {
+			"nodeId": "file",
+			"label": "Entry link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Postscript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"print": {
+			"nodeId": "print",
+			"label": "Print button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Letter width",
+			"part": "container",
+			"variable": "letterShare",
+			"between": [
+				"message",
+				"record"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "sheet",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Record alongside"
+				},
+				"column": {
+					"label": "Record after the signature"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		},
+		"recordLabel": {
+			"has": [
+				"items"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"portrait"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"letter",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"letter__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"letter__head"
+						],
+						"part": "head",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"letter__reference"
+								],
+								"part": "reference",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "reference"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"letter__date"
+								],
+								"part": "date",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "date"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"letter__message"
+						],
+						"part": "message",
+						"children": [
+							{
+								"tag": "h2",
+								"classes": [
+									"letter__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"letter__greeting"
+								],
+								"part": "greeting",
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"prop": "greeting"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"letter__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"letter__sign"
+								],
+								"part": "sign",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"letter__closing"
+										],
+										"part": "closing",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "closing"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"letter__name"
+										],
+										"part": "signName",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"prop": "signName"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"letter__role"
+										],
+										"part": "signRole",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"prop": "signRole"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"letter__record"
+						],
+						"part": "record",
+						"children": [
+							{
+								"tag": "h3",
+								"classes": [
+									"letter__record-label"
+								],
+								"part": "recordLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"prop": "recordLabel",
+									"itemHeading": true
+								}
+							},
+							{
+								"tag": "ul",
+								"classes": [
+									"letter__list"
+								],
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"letter__entry"
+										],
+										"part": "entry",
+										"each": "items",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"letter__timing"
+												],
+												"part": "timing",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													},
+													"tone-sheet": {
+														"color": {
+															"token": "color.inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "timing"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"letter__subject"
+												],
+												"part": "subject",
+												"rules": {
+													"base": {
+														"textStyle": "text.lead"
+													}
+												},
+												"text": {
+													"field": "title"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"letter__detail"
+												],
+												"part": "detail",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "detail"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"letter__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.small"
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
+	}
+}
