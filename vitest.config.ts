@@ -20,9 +20,10 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
-    // Many tests build or load every theme's release, which takes longer than vitest's 5 and 10 second defaults on any
-    // machine, so local runs get the timeouts CI uses.
-    testTimeout: 30_000,
-    hookTimeout: 60_000
+    // Many tests build or load every theme's release (tests/content.test.ts, site-grid, ship-readiness,
+    // sample-defaults), which takes a minute or more on a developer machine and grows with every theme added. These are
+    // ceilings for a hang, not expected durations.
+    testTimeout: 120_000,
+    hookTimeout: 300_000
   }
 });
