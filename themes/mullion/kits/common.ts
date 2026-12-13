@@ -76,12 +76,6 @@ export function projectFields(statusLabel: string, statuses: string[]) {
 /** The option value `projectFields` makes of a status label. */
 export const statusValue = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-/**
- * A page title placed straight over a ruled list (services, steps): the list's first rule closes the title, so the
- * title's own rule goes, rather than two parallel lines framing an empty band.
- */
-export const OVER_RULED_LIST = { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } };
-
 /** A guide can sit under the previous page in the header. The footer lists each page directly. */
 export type NavLink = [label: string, link: { type: string; target: string }, placement?: 'sub'];
 
@@ -114,29 +108,3 @@ export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type
     ]
   };
 }
-
-/**
- * A Contact page's one piece: the ways to write directly in a narrow column beside the enquiry form, which has a
- * heading of its own (five and seven of twelve columns from tablet up; on a phone the email first, then the form).
- */
-export function enquiry(b: ContentBuilder, details: Record<string, unknown>, form: Record<string, unknown>): string {
-  const ways = b.place('contact.details', { eyebrow: '', lead: '', actionLabel: '', actionLink: NO_LINK, ...details });
-  const sheet = b.place('contact.form', { eyebrow: '', lead: '', endpoint: '', accessKey: '', ...form });
-  return b.place('layout.split', {}, { name: 'Enquiry', slots: { primary: [ways], secondary: [sheet] }, variant: { side: 'start', divider: 'none' }, overrides: { container: { base: { 'var:primaryShare': 5 } } } });
-}
-
-/** The work a page layout or pattern opens on: a picture of the theme's own, its label and the line beside it. */
-export const OPENING = {
-  eyebrow: 'Recent project',
-  heading: 'Courtyard Extension',
-  lead: 'A glazed room at the back of a brick terrace, opened to its garden.',
-  image: sampleImage('ar-court-1'),
-  captionTitle: 'Courtyard Extension',
-  caption: 'Concept study, 2026'
-};
-
-/** The people of a studio, for a layout that shows them. */
-export const PEOPLE = [
-  { id: 'p-1', portrait: sampleImage('ar-person-1'), name: 'Ines Calder', role: 'Founder', bio: 'Leads the design, from the first visit to the last.', link: NO_LINK },
-  { id: 'p-2', portrait: sampleImage('ar-person-2'), name: 'Tomas Wren', role: 'Partner', bio: 'Draws the details and follows the work on site.', link: NO_LINK }
-];
