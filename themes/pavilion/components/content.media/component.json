@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A framed picture beside a heading, text, a ruled list of check-marked points and up to two actions, the picture first or last. Without a picture the copy takes the whole width, with no empty frame.",
+	"description": "Pair a photograph with a heading, text, practical points and two actions. Put a wide picture above the words or pin one beside longer text. Without a picture, the heading stands beside the details.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -97,7 +97,7 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short detail worth checking off",
+					"default": "A place to leave coats and bags",
 					"sampleDefault": true
 				}
 			},
@@ -120,6 +120,28 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"showMarks": {
+			"type": "boolean",
+			"label": "Mark each point",
+			"default": true,
+			"description": "Add the same small symbol to each row.",
+			"group": "Text"
+		},
+		"pointIcon": {
+			"type": "icon",
+			"label": "Point symbol",
+			"default": "check",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showMarks",
+						"equals": true
+					}
+				}
+			],
+			"group": "Text"
+		},
 		"image": {
 			"type": "image",
 			"label": "Image",
@@ -129,12 +151,44 @@
 			},
 			"group": "Media"
 		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"description": "A short credit or a detail worth pointing out.",
+			"maxLength": 240,
+			"group": "Media"
+		},
+		"pinPicture": {
+			"type": "boolean",
+			"label": "Keep picture in view",
+			"default": true,
+			"description": "On larger screens the picture stays alongside long copy as you scroll.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-end"
+					}
+				}
+			],
+			"group": "Media"
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
 			"group": "Actions",
-			"maxLength": 72
+			"maxLength": 72,
+			"description": "Add a destination and label to show this action."
 		},
 		"actionLink": {
 			"type": "link",
@@ -150,7 +204,8 @@
 			"label": "Text link label",
 			"default": "",
 			"group": "Actions",
-			"maxLength": 72
+			"maxLength": 72,
+			"description": "Add a destination and label to show this action."
 		},
 		"link": {
 			"type": "link",
@@ -167,10 +222,50 @@
 		"heading",
 		"body",
 		"image",
+		"caption",
 		"points.text",
 		"actionLabel",
 		"linkLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copyColumn",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copyColumn",
+					"actions",
+					"link"
+				]
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"frame",
+					"caption"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -179,107 +274,142 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "content",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "headingRail",
+							"id": "content",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
+									"kind": "element",
+									"id": "headingRail",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
+									"kind": "element",
+									"id": "copyColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "rich",
+											"id": "body",
+											"text": {
+												"$prop": "body"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "points",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-points",
+													"list": "points",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-point",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "pointText",
+																	"tag": "span",
+																	"text": {
+																		"$item": "text"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "actionLink"
+													},
+													"label": {
+														"$prop": "actionLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "actionLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "link",
+													"link": {
+														"$prop": "link"
+													},
+													"label": {
+														"$prop": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "linkLabel"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						},
 						{
 							"kind": "element",
-							"id": "copyColumn",
-							"tag": "div",
+							"id": "frame",
+							"tag": "figure",
 							"children": [
 								{
-									"kind": "rich",
-									"id": "body",
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
 									"text": {
-										"$prop": "body"
-									}
-								},
-								{
-									"kind": "element",
-									"id": "points",
-									"tag": "ul",
-									"children": [
-										{
-											"kind": "repeat",
-											"id": "md-points",
-											"list": "points",
-											"children": [
-												{
-													"kind": "element",
-													"id": "md-point",
-													"tag": "li",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-point-text",
-															"tag": "span",
-															"text": {
-																"$item": "text"
-															}
-														}
-													]
-												}
-											]
-										}
-									]
-								},
-								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "actionLink"
+										"$prop": "caption"
 									},
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"appearance": "primary",
 									"when": {
-										"$prop": "actionLabel"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "link",
-									"link": {
-										"$prop": "link"
-									},
-									"label": {
-										"$prop": "linkLabel"
-									},
-									"appearance": "text",
-									"when": {
-										"$prop": "linkLabel"
+										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -378,6 +508,14 @@
 			"label": "Text column",
 			"styleControls": []
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -407,9 +545,18 @@
 		},
 		"mark": {
 			"nodeId": "mark",
-			"label": "Check mark",
+			"label": "Point symbol",
 			"styleControls": [
 				"color"
+			],
+			"list": "points"
+		},
+		"pointText": {
+			"nodeId": "pointText",
+			"label": "Point text",
+			"styleControls": [
+				"color",
+				"textStyle"
 			],
 			"list": "points"
 		},
@@ -437,7 +584,21 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"action": {
@@ -525,6 +686,9 @@
 				},
 				"media-end": {
 					"label": "Image last"
+				},
+				"wide": {
+					"label": "Wide picture above"
 				}
 			}
 		}
@@ -559,5 +723,8 @@
 				"actionLabel": "Arrange a first lesson"
 			}
 		}
+	],
+	"clippedPictures": [
+		"media"
 	]
 }
