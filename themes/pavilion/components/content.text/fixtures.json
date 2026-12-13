@@ -3,38 +3,32 @@
 		"props": {
 			"eyebrow": "Open Hands",
 			"heading": "A table for the neighbourhood",
-			"body": {
-				"type": "richtext",
-				"label": "Text",
-				"default": [
-					{
-						"type": "p",
-						"spans": [
-							{
-								"text": "Open Hands started with a borrowed pot and a few folding tables. Now we set a place for anyone who comes to Millbrook Community Hall on a Wednesday."
-							}
-						]
-					},
-					{
-						"type": "p",
-						"spans": [
-							{
-								"text": "Come in through the doors on Cedar Lane between noon and two. You can sit with us for lunch or take a seat by the window with a cup of tea."
-							}
-						]
-					},
-					{
-						"type": "p",
-						"spans": [
-							{
-								"text": "If you have time to lend a hand, ask the person at the door. We always have tables to set or chairs to put away."
-							}
-						]
-					}
-				],
-				"codeForm": "blocks",
-				"sampleDefault": true
-			}
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open Hands started with a borrowed pot and a few folding tables. Now the neighbours pull those tables into one long row every Wednesday at Millbrook Community Hall."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We eat together from noon to two. Tell us you’re coming so we can set you a place, then come in through the doors on Cedar Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have time to lend a hand, ask the person at the door. We always have tables to set or chairs to put away."
+						}
+					]
+				}
+			]
 		}
 	},
 	"long-copy": {
@@ -350,7 +344,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "No booking is needed for lunch. If you want to help set up, come half an hour early."
+							"text": "Tell us you’re coming for lunch. If you want to help set up, come half an hour early."
 						}
 					]
 				}

@@ -167,7 +167,7 @@
 					"id": "item-1",
 					"audience": "For families",
 					"title": "Start with a visit",
-					"description": "Come to the hall on Wednesday, meet the volunteers and stay for lunch.",
+					"description": "Let us know you’re coming on Wednesday. Meet the volunteers and stay for lunch.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -191,7 +191,7 @@
 					"id": "item-3",
 					"audience": "For supporters",
 					"title": "Help us keep going",
-					"description": "See what a bag of seed, a box of spare parts or a week’s groceries costs.",
+					"description": "Help buy a bag of seed, a box of spare parts or a week’s groceries.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",

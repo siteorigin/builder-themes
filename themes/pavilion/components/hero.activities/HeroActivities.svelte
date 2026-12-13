@@ -11,7 +11,7 @@
 		eyebrow = 'Eating together',
 		heading = 'Shared table',
 		headingLevel = 'h1',
-		lead = 'Pull up a chair at Millbrook Community Hall every Wednesday from noon to 2 pm. Join the kitchen team from 10 am if you like.',
+		lead = 'We eat at Millbrook Community Hall on Wednesdays from noon to 2 pm. Let us know you’re coming. Cooks meet at 10 am.',
 		image = { src: null, alt: '' },
 		showDrawings = true,
 		activities,

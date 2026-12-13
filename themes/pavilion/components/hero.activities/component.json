@@ -80,7 +80,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Purpose",
-			"default": "Pull up a chair at Millbrook Community Hall every Wednesday from noon to 2 pm. Join the kitchen team from 10 am if you like.",
+			"default": "We eat at Millbrook Community Hall on Wednesdays from noon to 2 pm. Let us know you’re coming. Cooks meet at 10 am.",
 			"group": "Text",
 			"sampleDefault": true,
 			"multiline": true

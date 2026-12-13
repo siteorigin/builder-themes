@@ -1833,7 +1833,7 @@
 		"props": {
 			"eyebrow": "At the hall",
 			"heading": "What happens each week",
-			"lead": "Drop in for a meal, work on a repair or spend a morning in the garden.",
+			"lead": "Join us for a meal, work on a repair or spend a morning in the garden.",
 			"items": [
 				{
 					"id": "item-1",
@@ -1842,7 +1842,7 @@
 					"audience": "For everyone",
 					"title": "The shared table",
 					"description": "Come for lunch at the long table in the hall.",
-					"joining": "Just come along",
+					"joining": "Call or email first",
 					"link": {
 						"type": "url",
 						"target": "https://example.org/table"

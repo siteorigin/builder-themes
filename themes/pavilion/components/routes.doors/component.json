@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Come as you are. You don’t need to book.",
+			"default": "Tell us if you’re coming for lunch. For repairs, just bring your item.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

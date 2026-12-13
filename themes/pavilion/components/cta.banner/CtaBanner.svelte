@@ -19,7 +19,7 @@
 		eyebrow = 'Open Hands Initiative',
 		heading = 'Join us for Wednesday lunch',
 		headingLevel = 'h2',
-		lead = 'Drop in between noon and two at Millbrook Community Hall, 12 Cedar Lane. There’s a place for you at the table.',
+		lead = 'We eat together from noon to two at Millbrook Community Hall, 12 Cedar Lane. Call or email so we can set you a place.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',

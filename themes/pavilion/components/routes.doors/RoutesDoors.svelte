@@ -19,7 +19,7 @@
 		eyebrow = '',
 		heading = 'This week at the hall',
 		headingLevel = 'h2',
-		lead = 'Come as you are. You don’t need to book.',
+		lead = 'Tell us if you’re coming for lunch. For repairs, just bring your item.',
 		showPictures = true,
 		showMoon = true,
 		items = [],

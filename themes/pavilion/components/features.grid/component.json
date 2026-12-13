@@ -62,7 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Drop in for a meal, join a weekly group or give a few hours to help at Millbrook Community Hall.",
+			"default": "Join us for a meal, meet a weekly group or give a few hours to help at Millbrook Community Hall.",
 			"multiline": true,
 			"sampleDefault": true
 		},

@@ -16,7 +16,7 @@
 		eyebrow = '',
 		heading = 'What we do',
 		headingLevel = 'h2',
-		lead = 'Drop in for a meal, join a weekly group or give a few hours to help at Millbrook Community Hall.',
+		lead = 'Join us for a meal, meet a weekly group or give a few hours to help at Millbrook Community Hall.',
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',

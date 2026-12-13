@@ -15,7 +15,7 @@
 		eyebrow = '',
 		heading = 'A week at the hall',
 		headingLevel = 'h2',
-		lead = 'There’s always room at the table. Stop in for lunch, a repair or a morning in the garden.',
+		lead = 'Call ahead for lunch or drop in for a repair or a morning in the garden.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',

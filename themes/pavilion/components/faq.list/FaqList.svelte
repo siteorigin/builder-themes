@@ -19,7 +19,7 @@
 		eyebrow = '',
 		heading = 'Your first Wednesday',
 		headingLevel = 'h2',
-		lead = 'An extra place is always set at the shared table. Here is what to expect at Millbrook Community Hall.',
+		lead = 'We eat together at Millbrook Community Hall every week. Here’s what to expect at the shared table.',
 		items,
 		structuredData = true,
 		openFirst = false,

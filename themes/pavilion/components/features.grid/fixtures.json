@@ -927,10 +927,11 @@
 					"id": "item-1",
 					"icon": "users",
 					"image": {
-						"alt": ""
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours sharing soup and bread"
 					},
 					"title": "Weekly groups",
-					"description": "Regular meetings for different ages and interests.",
+					"description": "Join us for Wednesday lunch at the long table.",
 					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
@@ -941,10 +942,11 @@
 					"id": "item-2",
 					"icon": "users",
 					"image": {
-						"alt": ""
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers planting a raised bed"
 					},
 					"title": "One-off events",
-					"description": "Regular meetings for different ages and interests.",
+					"description": "Open mornings and special planting days in the garden.",
 					"linkLabel": "Check event dates",
 					"link": {
 						"type": "none",
@@ -955,10 +957,11 @@
 					"id": "item-3",
 					"icon": "users",
 					"image": {
-						"alt": ""
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer at the repair bench"
 					},
 					"title": "Volunteering",
-					"description": "Regular meetings for different ages and interests.",
+					"description": "Mend a broken household item alongside its owner.",
 					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",

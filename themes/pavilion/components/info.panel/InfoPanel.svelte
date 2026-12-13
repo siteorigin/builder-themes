@@ -13,7 +13,7 @@
 		eyebrow = '',
 		heading = 'Plan your visit',
 		headingLevel = 'h2',
-		lead = 'The shared table is open to everyone. Drop in on Wednesday for lunch or come early to cook.',
+		lead = 'The shared table is open to everyone. Let us know if you’re coming for lunch or joining the cooks.',
 		items = [],
 		actionLabel = '',
 		actionLink = null,

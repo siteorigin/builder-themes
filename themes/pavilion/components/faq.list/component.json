@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "An extra place is always set at the shared table. Here is what to expect at Millbrook Community Hall.",
+			"default": "We eat together at Millbrook Community Hall every week. Here’s what to expect at the shared table.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -109,7 +109,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "No. Come to the hall any Wednesday between noon and two. A host will show you to a seat."
+									"text": "Please email or call first so we can cook enough. Lunch runs from noon to two every Wednesday."
 								}
 							]
 						}
@@ -123,7 +123,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Millbrook Community Hall is at 12 Cedar Lane. Come through the side entrance and look for the long table."
+									"text": "Millbrook Community Hall is at 12 Cedar Lane. Come through the front door and look for the long table."
 								}
 							]
 						}
@@ -131,13 +131,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Is there a charge?",
+					"question": "When can I arrive?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Lunch is free. There is no collection at the door."
+									"text": "Doors open at 11:30 for lunch. If you’d like to cook with us, meet by the kitchen at 10:00."
 								}
 							]
 						}

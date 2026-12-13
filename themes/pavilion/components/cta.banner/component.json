@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Drop in between noon and two at Millbrook Community Hall, 12 Cedar Lane. There’s a place for you at the table.",
+			"default": "We eat together from noon to two at Millbrook Community Hall, 12 Cedar Lane. Call or email so we can set you a place.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

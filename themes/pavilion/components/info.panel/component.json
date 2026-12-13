@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The shared table is open to everyone. Drop in on Wednesday for lunch or come early to cook.",
+			"default": "The shared table is open to everyone. Let us know if you’re coming for lunch or joining the cooks.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -135,7 +135,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -153,7 +153,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""

@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "There’s always room at the table. Stop in for lunch, a repair or a morning in the garden.",
+			"default": "Call ahead for lunch or drop in for a repair or a morning in the garden.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

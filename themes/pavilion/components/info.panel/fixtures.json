@@ -3,7 +3,7 @@
 		"props": {
 			"eyebrow": "Shared table",
 			"heading": "Plan your visit",
-			"lead": "Join us for soup and bread. If you’d like to help make lunch, come an hour or two early.",
+			"lead": "Call or email to join us for soup and bread. Come at ten if you’d like to help make lunch.",
 			"items": [
 				{
 					"id": "item-1",
@@ -18,7 +18,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -37,7 +37,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -667,7 +667,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -686,7 +686,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -795,7 +795,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -836,7 +836,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -855,7 +855,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -886,7 +886,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -905,7 +905,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -945,7 +945,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -964,7 +964,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1014,7 +1014,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1033,7 +1033,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1093,7 +1093,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1112,7 +1112,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1182,7 +1182,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1201,7 +1201,7 @@
 				{
 					"id": "item-4",
 					"label": "Entrance",
-					"value": "Use the door on the garden side of the hall.",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1299,7 +1299,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
