@@ -21,7 +21,7 @@
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
-		variant_marker = 'auto',
+		variant_marker = 'number',
 		so_editing,
 		so_text,
 		so_oi,

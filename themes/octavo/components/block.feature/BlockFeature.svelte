@@ -13,7 +13,8 @@
 	let {
 		imageShape = 'landscape',
 		showWholeImage = false,
-		icon = '',
+		showIcon = false,
+		icon = 'eye',
 		image = { src: null, alt: '' },
 		title = 'A second pair of eyes',
 		headingLevel = 'h3',
@@ -45,7 +46,7 @@
 			<div class="feature__frame">
 				<SoImage {image} eager={so_eager} sizes="(min-width: 48rem) 50vw, 100vw" class={['feature__image', so_o?.image]} />
 			</div>
-		{:else if has(icon)}
+		{:else if showIcon && has(icon)}
 			<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
 		{/if}
 		{#if has(title)}

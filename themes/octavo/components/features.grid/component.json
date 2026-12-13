@@ -75,8 +75,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
-					"description": "With automatic markers, replaces the number on a note without a picture."
+					"default": "book-open",
+					"description": "Shown on notes without a picture when icons are selected under Note markers."
 				},
 				"image": {
 					"type": "image",
@@ -118,7 +118,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -133,7 +133,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -148,7 +148,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -163,7 +163,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -178,7 +178,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -193,7 +193,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -214,11 +214,11 @@
 		"markers": {
 			"type": "enum",
 			"label": "Note markers",
-			"default": "auto",
+			"default": "numbers",
 			"options": [
 				{
 					"value": "auto",
-					"label": "Numbers or icons"
+					"label": "Icons where there is no picture"
 				},
 				{
 					"value": "numbers",

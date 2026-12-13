@@ -96,7 +96,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Tab icon",
-					"default": "",
+					"default": "map-pin",
 					"description": "Shown beside the tab’s label when “Icons in the tabs” is on."
 				},
 				"heading": {
@@ -149,7 +149,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -174,7 +174,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -199,7 +199,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{

@@ -7,7 +7,7 @@
 				{
 					"id": "item-1",
 					"label": "A much longer tab label",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "A much longer panel heading that runs over two or three lines on a phone, to show how it holds",
 					"copy": [
 						{
@@ -32,7 +32,7 @@
 				{
 					"id": "item-2",
 					"label": "Second",
-					"icon": "",
+					"icon": "key",
 					"heading": "Second subject",
 					"copy": [
 						{
@@ -57,7 +57,7 @@
 				{
 					"id": "item-3",
 					"label": "Third",
-					"icon": "",
+					"icon": "compass",
 					"heading": "Third subject",
 					"copy": [
 						{
@@ -82,7 +82,7 @@
 				{
 					"id": "item-4",
 					"label": "Fourth",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Fourth subject",
 					"copy": [
 						{
@@ -107,7 +107,7 @@
 				{
 					"id": "item-5",
 					"label": "Fifth subject label",
-					"icon": "",
+					"icon": "key",
 					"heading": "Fifth subject",
 					"copy": [
 						{
@@ -132,7 +132,7 @@
 				{
 					"id": "item-6",
 					"label": "Sixth",
-					"icon": "",
+					"icon": "compass",
 					"heading": "Sixth subject",
 					"copy": [
 						{
@@ -163,7 +163,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -188,7 +188,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -213,7 +213,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -295,7 +295,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "signpost",
+					"icon": "compass",
 					"heading": "The words we read",
 					"copy": [
 						{
@@ -326,7 +326,7 @@
 				{
 					"id": "item-1",
 					"label": "Print",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "In print",
 					"copy": [
 						{
@@ -351,7 +351,7 @@
 				{
 					"id": "item-2",
 					"label": "Online",
-					"icon": "",
+					"icon": "key",
 					"heading": "Online",
 					"copy": [
 						{
@@ -382,7 +382,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -423,7 +423,7 @@
 				{
 					"id": "item-1",
 					"label": "الأماكن",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "شوارع ومحطات وساحات",
 					"copy": [
 						{
@@ -448,7 +448,7 @@
 				{
 					"id": "item-2",
 					"label": "الأشياء",
-					"icon": "",
+					"icon": "key",
 					"heading": "أشياء يومية",
 					"copy": [
 						{
@@ -473,7 +473,7 @@
 				{
 					"id": "item-3",
 					"label": "اللافتات",
-					"icon": "",
+					"icon": "compass",
 					"heading": "الكلمات التي نقرؤها دون أن نقرأ",
 					"copy": [
 						{
@@ -513,7 +513,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -538,7 +538,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -563,7 +563,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -588,7 +588,7 @@
 				{
 					"id": "x0",
 					"label": "The harbour",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "The harbour",
 					"copy": [
 						{
@@ -613,7 +613,7 @@
 				{
 					"id": "x1",
 					"label": "The library",
-					"icon": "",
+					"icon": "key",
 					"heading": "The library",
 					"copy": [
 						{
@@ -638,7 +638,7 @@
 				{
 					"id": "x2",
 					"label": "The station",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The station",
 					"copy": [
 						{
@@ -673,7 +673,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -698,7 +698,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -723,7 +723,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -759,7 +759,7 @@
 				{
 					"id": "empty",
 					"label": "The harbour",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "",
 					"copy": [],
 					"actionLabel": "",
@@ -775,7 +775,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "key",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -809,7 +809,7 @@
 				{
 					"id": "item-1",
 					"label": "",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -834,7 +834,7 @@
 				{
 					"id": "item-2",
 					"label": "",
-					"icon": "",
+					"icon": "key",
 					"heading": "",
 					"copy": [
 						{
@@ -868,7 +868,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -893,7 +893,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -918,7 +918,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -953,7 +953,7 @@
 				{
 					"id": "empty",
 					"label": "",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "",
 					"copy": [],
 					"actionLabel": "",
@@ -969,7 +969,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "key",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -994,7 +994,7 @@
 				{
 					"id": "label",
 					"label": "No words",
-					"icon": "",
+					"icon": "compass",
 					"heading": "",
 					"copy": [],
 					"actionLabel": "",
@@ -1010,7 +1010,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1042,7 +1042,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1067,7 +1067,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1098,7 +1098,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1123,7 +1123,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1148,7 +1148,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -1183,7 +1183,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1208,7 +1208,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1241,7 +1241,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1266,7 +1266,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1291,7 +1291,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -1323,7 +1323,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1348,7 +1348,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1373,7 +1373,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -1408,7 +1408,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1433,7 +1433,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1458,7 +1458,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -1496,7 +1496,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1521,7 +1521,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1546,7 +1546,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -1584,7 +1584,7 @@
 				{
 					"id": "item-1",
 					"label": "ThingsLeftByTheLastPeopleToLeaveTheFerryTerminalBeforeTheTideChanged",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1609,7 +1609,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1640,7 +1640,7 @@
 				{
 					"id": "item-1",
 					"label": "A",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -1665,7 +1665,7 @@
 				{
 					"id": "item-2",
 					"label": "B",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -1700,7 +1700,7 @@
 				{
 					"id": "item-1",
 					"label": "الأماكن",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "شوارع ومحطات وساحات",
 					"copy": [
 						{
@@ -1725,7 +1725,7 @@
 				{
 					"id": "item-2",
 					"label": "الأشياء",
-					"icon": "",
+					"icon": "key",
 					"heading": "أشياء يومية",
 					"copy": [
 						{
@@ -1750,7 +1750,7 @@
 				{
 					"id": "item-3",
 					"label": "اللافتات",
-					"icon": "",
+					"icon": "compass",
 					"heading": "الكلمات التي نقرؤها دون أن نقرأ",
 					"copy": [
 						{
@@ -1777,6 +1777,11 @@
 		"variants": {
 			"layout": "media-first",
 			"tone": "inverse"
+		}
+	},
+	"icons-on": {
+		"props": {
+			"tabIcons": true
 		}
 	}
 }

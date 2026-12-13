@@ -80,8 +80,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
-					"description": "Shown in place of the step’s number. Leave it empty to keep the number."
+					"default": "mail",
+					"description": "Shown when Step marker is set to Step icons."
 				},
 				"title": {
 					"type": "string",
@@ -100,25 +100,25 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "Pitch",
 					"description": "Send a paragraph on what you want to look at and where. Tell us how much time you’ll need."
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Go and look",
 					"description": "Spend real time in the place and keep notes, including how long you stayed."
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "pencil",
 					"title": "Draft and edit",
 					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "book-open",
 					"title": "Publish",
 					"description": "The piece runs in print and online on the same day, with your notes at the end."
 				}
@@ -445,13 +445,13 @@
 		"marker": {
 			"label": "Step marker",
 			"prop": "variant_marker",
-			"default": "auto",
+			"default": "number",
 			"options": {
 				"auto": {
-					"label": "A step’s icon, or its number"
+					"label": "Step icons"
 				},
 				"number": {
-					"label": "Always the number"
+					"label": "Numbers"
 				},
 				"folio": {
 					"label": "Two-digit numbers"

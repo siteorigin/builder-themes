@@ -6,7 +6,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -21,7 +21,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -36,7 +36,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -51,7 +51,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -66,7 +66,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -87,7 +87,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -108,7 +108,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -123,7 +123,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -138,7 +138,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,7 +153,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -168,7 +168,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -183,7 +183,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -198,7 +198,7 @@
 				},
 				{
 					"id": "item-7",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -213,7 +213,7 @@
 				},
 				{
 					"id": "item-8",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -228,7 +228,7 @@
 				},
 				{
 					"id": "item-9",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -243,7 +243,7 @@
 				},
 				{
 					"id": "item-10",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -258,7 +258,7 @@
 				},
 				{
 					"id": "item-11",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -273,7 +273,7 @@
 				},
 				{
 					"id": "item-12",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -301,7 +301,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
@@ -316,7 +316,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": "@media:door-handles",
 						"alt": ""
@@ -331,7 +331,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": "@media:map-desk",
 						"alt": ""
@@ -395,7 +395,8 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"markers": "auto"
 		}
 	},
 	"rtl": {
@@ -407,7 +408,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -422,7 +423,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -437,7 +438,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -472,7 +473,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -487,7 +488,7 @@
 				},
 				{
 					"id": "empty",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -502,7 +503,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -523,7 +524,7 @@
 			"items": [
 				{
 					"id": "empty",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
@@ -547,7 +548,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -562,7 +563,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -577,7 +578,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -592,7 +593,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -607,7 +608,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -622,7 +623,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -643,7 +644,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -658,7 +659,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -673,7 +674,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -688,7 +689,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -703,7 +704,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -718,7 +719,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -742,7 +743,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -757,7 +758,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -772,7 +773,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -787,7 +788,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -802,7 +803,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -817,7 +818,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -893,7 +894,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
@@ -908,7 +909,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": "@media:door-handles",
 						"alt": ""
@@ -923,7 +924,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": "@media:map-desk",
 						"alt": ""
@@ -949,7 +950,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
@@ -964,7 +965,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": "@media:door-handles",
 						"alt": ""
@@ -989,7 +990,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
@@ -1004,7 +1005,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": "@media:door-handles",
 						"alt": ""
@@ -1019,7 +1020,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": "@media:map-desk",
 						"alt": ""
@@ -1053,7 +1054,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
@@ -1068,7 +1069,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": "@media:door-handles",
 						"alt": ""
@@ -1083,7 +1084,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": "@media:map-desk",
 						"alt": ""
@@ -1111,7 +1112,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1126,7 +1127,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1141,7 +1142,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1156,7 +1157,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1171,7 +1172,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1186,7 +1187,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1211,6 +1212,23 @@
 					"var:headingShare": 7
 				}
 			}
+		}
+	},
+	"icon-fallback": {
+		"props": {
+			"markers": "auto",
+			"items": [
+				{
+					"id": "a",
+					"title": "Field notes",
+					"icon": "pencil"
+				},
+				{
+					"id": "b",
+					"title": "No assigned icon",
+					"icon": ""
+				}
+			]
 		}
 	}
 }

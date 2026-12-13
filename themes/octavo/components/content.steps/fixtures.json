@@ -11,37 +11,37 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "A much longer step title that runs over two or three lines on a phone",
 					"description": "A longer passage that runs to three or four sentences, to show how a step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Step 2",
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "pencil",
 					"title": "Step 3",
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "book-open",
 					"title": "Step 4",
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "mail",
 					"title": "Step 5",
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Step 6",
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				}
@@ -53,7 +53,7 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "Pitch",
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				}
@@ -65,13 +65,13 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "Pitch",
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Publish",
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				}
@@ -117,6 +117,9 @@
 					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				}
 			]
+		},
+		"variants": {
+			"marker": "auto"
 		}
 	},
 	"inverse": {
@@ -140,19 +143,19 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "اقتراح",
 					"description": "أرسل فقرة عمّا تريد أن تنظر إليه، وأين."
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "اذهب وانظر",
 					"description": "اقضِ وقتاً حقيقياً في المكان."
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "pencil",
 					"title": "النشر",
 					"description": "تُنشر المقالة مطبوعة وعلى الإنترنت في اليوم نفسه."
 				}
@@ -234,13 +237,13 @@
 			"steps": [
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "mail",
 					"title": "Draft and edit",
 					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Publish",
 					"description": "The piece runs in print and online on the same day, with your notes at the end."
 				}
@@ -257,13 +260,13 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "Pitch",
 					"description": "Send a paragraph on what you want to look at and where. Tell us how much time you’ll need."
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Go and look",
 					"description": "Spend real time in the place and keep notes, including how long you stayed."
 				},
@@ -271,23 +274,23 @@
 					"id": "record",
 					"title": "Keep a record",
 					"description": "Write down who you spoke to, and when.",
-					"icon": ""
+					"icon": "pencil"
 				},
 				{
 					"id": "check",
 					"title": "Check the facts",
 					"description": "Send each source the facts you plan to use.",
-					"icon": ""
+					"icon": "book-open"
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "mail",
 					"title": "Draft and edit",
 					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Publish",
 					"description": "The piece runs in print and online on the same day, with your notes at the end."
 				}
@@ -302,13 +305,13 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "Pitch",
 					"description": "Send a paragraph on what you want to look at and where. Tell us how much time you’ll need."
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Go and look",
 					"description": "Spend real time in the place and keep notes, including how long you stayed."
 				},
@@ -316,17 +319,17 @@
 					"id": "record",
 					"title": "Keep a record",
 					"description": "Write down who you spoke to, and when.",
-					"icon": ""
+					"icon": "pencil"
 				},
 				{
 					"id": "check",
 					"title": "Check the facts",
 					"description": "Send each source the facts you plan to use.",
-					"icon": ""
+					"icon": "book-open"
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "mail",
 					"title": "Draft and edit",
 					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
 				}
@@ -346,19 +349,19 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "اقتراح",
 					"description": "أرسل فقرة عمّا تريد أن تنظر إليه، وأين."
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "اذهب وانظر",
 					"description": "اقضِ وقتاً حقيقياً في المكان."
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "pencil",
 					"title": "النشر",
 					"description": "تُنشر المقالة مطبوعة وعلى الإنترنت في اليوم نفسه."
 				}
@@ -394,13 +397,13 @@
 					"id": "a",
 					"title": "The first draft",
 					"description": "",
-					"icon": ""
+					"icon": "map-pin"
 				},
 				{
 					"id": "b",
 					"title": "",
 					"description": "Read it out loud to a friend.",
-					"icon": ""
+					"icon": "pencil"
 				}
 			]
 		},
@@ -420,6 +423,25 @@
 				"type": "none",
 				"target": ""
 			}
+		}
+	},
+	"icon-fallback": {
+		"variants": {
+			"marker": "auto"
+		},
+		"props": {
+			"steps": [
+				{
+					"id": "a",
+					"title": "Pitch",
+					"icon": "mail"
+				},
+				{
+					"id": "b",
+					"title": "No assigned icon",
+					"icon": ""
+				}
+			]
 		}
 	}
 }

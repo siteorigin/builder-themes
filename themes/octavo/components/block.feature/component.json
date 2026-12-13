@@ -17,10 +17,27 @@
 	],
 	"icon": "square-star",
 	"properties": {
+		"showIcon": {
+			"type": "boolean",
+			"label": "Show an icon",
+			"description": "An uploaded picture takes the place of the icon.",
+			"default": false,
+			"group": "Media"
+		},
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": ""
+			"default": "eye",
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showIcon",
+						"equals": false
+					}
+				}
+			]
 		},
 		"image": {
 			"type": "image",

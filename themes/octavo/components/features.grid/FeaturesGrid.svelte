@@ -18,7 +18,7 @@
 		headingLevel = 'h2',
 		lead = 'A small magazine keeps to a small shape. Every issue has the same six parts, in the same order.',
 		items,
-		markers = 'auto',
+		markers = 'numbers',
 		imageShape = 'landscape',
 		showWholeImage = false,
 		variant_tone = 'default',
