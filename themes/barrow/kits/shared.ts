@@ -1,5 +1,5 @@
 /**
- * What Barrow's four shop kits share: links to the connected store's own pages (the storefront link type), the shell
+ * What Barrow's shop kits share: links to the connected store's own pages (the storefront link type), the shell
  * (a shopping header with search and the cart, a footer of shop links), the parts every shop's pages are made of (a
  * product page, a listing, a message form), and the four ways a listing opens. A kit gives each its own words, products and pictures.
  *
