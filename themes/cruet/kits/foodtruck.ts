@@ -156,7 +156,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             'That, and a clear way in and out, is all we need from the venue. We run on our own generator; tell us if there are noise limits. We come out for about ten guests or more, and for larger numbers we bring a second server.',
             { type: 'p', spans: [{ text: 'We quote a price after your enquiry. Rather talk it through? Ring ' }, { text: '+1\u00a0555\u00a00188', link: { type: 'tel', target: '+15550188' } }, { text: ' or write to ' }, { text: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }, { text: '.' }] }
           ]
-        }, { variant: { layout: 'statement' } }),
+        }, { variant: { layout: 'statement', tone: 'service' } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Ask about an event',

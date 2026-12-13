@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A printed column of text: an eyebrow and heading in a ruled rail beside a reading column of rich text, or stacked above it. Use it for a story, a policy, notes on how you cook or anything that is mostly words.",
+	"description": "Set a story, a letter or a policy in a reading column. Place the heading in the margin, keep it with the text, or give it the scale of a printed statement.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -20,13 +20,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Our kitchen",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "A small kitchen with one long table",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -58,7 +60,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"byline": {
+			"type": "string",
+			"label": "Attribution or date",
+			"description": "An optional name, date or small note under the heading.",
+			"group": "Text",
+			"default": "",
+			"maxLength": 160
 		},
 		"body": {
 			"type": "richtext",
@@ -83,11 +94,42 @@
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"standfirst": {
+			"type": "boolean",
+			"label": "Enlarge the first paragraph",
+			"description": "Use larger type if the text opens with a paragraph.",
+			"group": "Text",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "column"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"byline",
 		"body"
 	],
 	"outline": {
@@ -97,32 +139,61 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "rich",
-					"id": "body",
-					"text": {
-						"$prop": "body"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "byline",
+									"tag": "p",
+									"text": {
+										"$prop": "byline"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -168,6 +239,30 @@
 							"label": "Text a little wider"
 						}
 					]
+				},
+				"measure": {
+					"kind": "number",
+					"label": "Reading width",
+					"description": "Percentage of the site’s reading width, up to the space available.",
+					"css": "--text-measure",
+					"min": 70,
+					"max": 120,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Reading width"
+						},
+						{
+							"value": 115,
+							"label": "Wide"
+						}
+					]
 				}
 			}
 		},
@@ -178,6 +273,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -185,6 +288,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"byline": {
+			"nodeId": "byline",
+			"label": "Attribution or date",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"content": {
@@ -233,6 +344,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"service": {
+					"label": "Service colour"
 				}
 			}
 		},
@@ -247,8 +361,11 @@
 				"stacked": {
 					"label": "Heading above text"
 				},
+				"column": {
+					"label": "Centred column"
+				},
 				"statement": {
-					"label": "Statement (the heading large on the service colour)"
+					"label": "Large statement"
 				}
 			}
 		}
