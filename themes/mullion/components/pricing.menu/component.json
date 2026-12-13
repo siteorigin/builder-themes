@@ -116,8 +116,8 @@
 					"label": "Name",
 					"maxLength": 140,
 					"default": "Item name",
-					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Leave the name and price blank for a note in the description column."
 				},
 				"price": {
 					"type": "string",

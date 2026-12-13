@@ -97,9 +97,8 @@
 					"label": "Time or time range",
 					"maxLength": 80,
 					"default": "10:00",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
-					"sampleDefault": true,
-					"required": true
+					"description": "Use a time, a range or words such as Evening. Leave it blank for an event that runs all day.",
+					"sampleDefault": true
 				},
 				"title": {
 					"type": "string",

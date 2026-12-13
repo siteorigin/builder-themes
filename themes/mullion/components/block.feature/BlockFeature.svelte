@@ -9,6 +9,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
+		showIcon = true,
 		icon = 'file-text',
 		image = { src: null, alt: '' },
 		title = 'A fixed fee, agreed first',
@@ -54,7 +55,7 @@
 		<div class={['feature__frame', so_o?.frame]}>
 			<SoImage {image} eager={so_eager} sizes={variant_fit === 'contain' ? 'auto, 100vw' : cropped(image, ratio, 'auto, 100vw')} class={['feature__image', so_o?.image]} />
 		</div>
-	{:else if has(icon)}
+	{:else if showIcon && has(icon)}
 		<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
 	{/if}
 	{#if has(title)}

@@ -17,10 +17,24 @@
 	],
 	"icon": "badge-info",
 	"properties": {
+		"showIcon": {
+			"type": "boolean",
+			"label": "Show icon",
+			"default": true
+		},
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "calendar"
+			"default": "calendar",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showIcon",
+						"equals": true
+					}
+				}
+			]
 		},
 		"eyebrow": {
 			"type": "string",

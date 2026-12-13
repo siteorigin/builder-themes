@@ -1088,5 +1088,41 @@
 				}
 			]
 		}
+	},
+	"return-call": {
+		"props": {
+			"heading": "Request a call",
+			"lead": "When can we reach you?",
+			"endpoint": "https://example.org/form",
+			"fields": [
+				{
+					"id": "number",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true
+				},
+				{
+					"id": "time",
+					"label": "Time to call",
+					"name": "time",
+					"type": "time",
+					"required": true,
+					"hint": "Use local time at the studio."
+				}
+			],
+			"buttonWidth": "fit",
+			"submitLabel": "Request a call",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your number to return your call."
+						}
+					]
+				}
+			]
+		}
 	}
 }

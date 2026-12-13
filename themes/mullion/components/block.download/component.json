@@ -137,7 +137,6 @@
 			],
 			"max": 12,
 			"titleField": "title",
-			"min": 1,
 			"sampleDefault": true
 		}
 	},

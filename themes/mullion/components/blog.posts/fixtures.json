@@ -107,7 +107,8 @@
 					},
 					"category": "Commercial"
 				}
-			]
+			],
+			"imageShape": "4/3"
 		}
 	},
 	"grid-two": {
@@ -183,14 +184,15 @@
 					},
 					"category": "Landscape"
 				}
-			]
+			],
+			"imageShape": "16/9"
 		}
 	},
 	"grid-four": {
 		"props": {
 			"heading": "All the work",
 			"columns": "4",
-			"imageShape": "4/3",
+			"imageShape": "3/2",
 			"items": [
 				{
 					"id": "post-1",

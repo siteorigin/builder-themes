@@ -43,11 +43,11 @@
 	},
 	"sparse": {
 		"props": {
-			"icon": "",
 			"eyebrow": "",
 			"heading": "",
 			"text": "Prices include VAT and every site visit.",
-			"actionLabel": ""
+			"actionLabel": "",
+			"showIcon": false
 		}
 	},
 	"dark": {
@@ -89,20 +89,20 @@
 	},
 	"no-icon": {
 		"props": {
-			"icon": "",
-			"eyebrow": "Short label"
+			"eyebrow": "Short label",
+			"showIcon": false
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
 			"heading": "",
-			"icon": "",
 			"text": "",
 			"actionLabel": "",
 			"actionLink": {
 				"type": "none"
-			}
+			},
+			"showIcon": false
 		}
 	},
 	"stacked": {

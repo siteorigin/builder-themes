@@ -10,7 +10,8 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/work"
-			}
+			},
+			"headingEntrance": "words"
 		}
 	},
 	"reading-column-actions": {

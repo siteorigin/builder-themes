@@ -17,11 +17,25 @@
 	],
 	"icon": "square-star",
 	"properties": {
+		"showIcon": {
+			"type": "boolean",
+			"label": "Show an icon without a picture",
+			"default": true
+		},
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
 			"default": "file-text",
-			"description": "Appears when there is no picture. Clear it for words alone."
+			"description": "A picture takes the place of this icon.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showIcon",
+						"equals": true
+					}
+				}
+			]
 		},
 		"image": {
 			"type": "image",

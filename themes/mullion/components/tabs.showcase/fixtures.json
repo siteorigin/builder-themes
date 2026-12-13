@@ -77,7 +77,8 @@
 						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
 					}
 				}
-			]
+			],
+			"tabIcons": true
 		}
 	},
 	"clinic-inverse": {
@@ -857,56 +858,39 @@
 	},
 	"no-icons": {
 		"props": {
+			"tabIcons": false,
 			"tabs": [
 				{
-					"id": "item-1",
-					"label": "First tab",
-					"icon": "",
-					"heading": "What the first tab covers",
+					"id": "one",
+					"label": "At home",
+					"heading": "Bring the prints to the room",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Start by seeing how the paper looks against the wall."
 								}
 							]
 						}
 					],
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
+					"icon": "house"
 				},
 				{
-					"id": "item-2",
-					"label": "Second tab",
-					"icon": "",
-					"heading": "What the second tab covers",
+					"id": "two",
+					"label": "At the studio",
+					"heading": "Compare two frames",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Move a print between them while the light stays the same."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
+					"icon": "image"
 				}
 			]
 		}
@@ -1271,6 +1255,11 @@
 					}
 				}
 			]
+		}
+	},
+	"icons-on": {
+		"props": {
+			"tabIcons": true
 		}
 	}
 }

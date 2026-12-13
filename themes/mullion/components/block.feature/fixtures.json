@@ -52,11 +52,11 @@
 	},
 	"sparse": {
 		"props": {
-			"icon": "",
 			"title": "Weekly site reports",
 			"badge": "",
 			"description": "",
-			"linkLabel": ""
+			"linkLabel": "",
+			"showIcon": false
 		}
 	},
 	"dark-picture": {
@@ -119,7 +119,7 @@
 			"badge": "",
 			"description": "",
 			"title": "",
-			"icon": ""
+			"showIcon": false
 		}
 	},
 	"square": {
@@ -167,6 +167,13 @@
 			"badge": "",
 			"linkLabel": "",
 			"description": ""
+		}
+	},
+	"caption-only": {
+		"props": {
+			"showIcon": false,
+			"title": "Borrow a sample",
+			"description": "Take the colours home and see which ones stay warm after sunset."
 		}
 	}
 }

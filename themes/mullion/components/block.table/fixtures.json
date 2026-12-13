@@ -385,11 +385,11 @@
 			"table": {
 				"columns": [
 					{
-						"id": "size",
+						"id": "col_size",
 						"label": "Sheet"
 					},
 					{
-						"id": "single",
+						"id": "col_single",
 						"label": "Single print",
 						"align": "end"
 					}
@@ -406,34 +406,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "size",
+						"id": "col_size",
 						"label": "Sheet"
 					},
 					{
-						"id": "single",
+						"id": "col_single",
 						"label": "Single print",
 						"align": "end"
 					},
 					{
-						"id": "pair",
+						"id": "col_pair",
 						"label": "Pair",
 						"align": "end"
 					},
 					{
-						"id": "edge",
+						"id": "col_edge",
 						"label": "Border"
 					},
 					{
-						"id": "link",
+						"id": "col_link",
 						"label": "Availability"
 					}
 				],
 				"rows": [
 					{
-						"id": "group-0",
-						"groupColumnId": "size",
+						"id": "row_1",
+						"groupColumnId": "col_size",
 						"cells": {
-							"size": [
+							"col_size": [
 								{
 									"text": "On cotton rag"
 								}
@@ -441,29 +441,29 @@
 						}
 					},
 					{
-						"id": "row-1",
+						"id": "row_2",
 						"cells": {
-							"size": [
+							"col_size": [
 								{
 									"text": "A3"
 								}
 							],
-							"single": [
+							"col_single": [
 								{
 									"text": "£95"
 								}
 							],
-							"pair": [
+							"col_pair": [
 								{
 									"text": "£170"
 								}
 							],
-							"edge": [
+							"col_edge": [
 								{
 									"text": "15 mm"
 								}
 							],
-							"link": [
+							"col_link": [
 								{
 									"text": "Enquire",
 									"link": {
@@ -475,29 +475,29 @@
 						}
 					},
 					{
-						"id": "row-2",
+						"id": "row_3",
 						"cells": {
-							"size": [
+							"col_size": [
 								{
 									"text": "A2"
 								}
 							],
-							"single": [
+							"col_single": [
 								{
 									"text": "£160"
 								}
 							],
-							"pair": [
+							"col_pair": [
 								{
 									"text": "£280"
 								}
 							],
-							"edge": [
+							"col_edge": [
 								{
 									"text": "30 mm"
 								}
 							],
-							"link": [
+							"col_link": [
 								{
 									"text": "Enquire",
 									"link": {
@@ -509,10 +509,10 @@
 						}
 					},
 					{
-						"id": "group-3",
-						"groupColumnId": "size",
+						"id": "row_4",
+						"groupColumnId": "col_size",
 						"cells": {
-							"size": [
+							"col_size": [
 								{
 									"text": "On handmade paper, with four deckle edges"
 								}
@@ -520,29 +520,29 @@
 						}
 					},
 					{
-						"id": "row-4",
+						"id": "row_5",
 						"cells": {
-							"size": [
+							"col_size": [
 								{
 									"text": "20 × 20 cm"
 								}
 							],
-							"single": [
+							"col_single": [
 								{
 									"text": "£75"
 								}
 							],
-							"pair": [
+							"col_pair": [
 								{
 									"text": "£125"
 								}
 							],
-							"edge": [
+							"col_edge": [
 								{
 									"text": "10 mm"
 								}
 							],
-							"link": [
+							"col_link": [
 								{
 									"text": "Sold out"
 								}
@@ -550,29 +550,29 @@
 						}
 					},
 					{
-						"id": "row-5",
+						"id": "row_6",
 						"cells": {
-							"size": [
+							"col_size": [
 								{
 									"text": "30 × 30 cm"
 								}
 							],
-							"single": [
+							"col_single": [
 								{
 									"text": "£110"
 								}
 							],
-							"pair": [
+							"col_pair": [
 								{
 									"text": "£195"
 								}
 							],
-							"edge": [
+							"col_edge": [
 								{
 									"text": "15 mm"
 								}
 							],
-							"link": [
+							"col_link": [
 								{
 									"text": "Enquire",
 									"link": {

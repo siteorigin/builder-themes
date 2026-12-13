@@ -83,7 +83,8 @@
 			"showVendor": true,
 			"quickAdd": true,
 			"quickAddLabel": "Choose a size",
-			"pageSize": 8
+			"pageSize": 8,
+			"showBadge": false
 		}
 	},
 	"after-switch": {
