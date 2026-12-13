@@ -26,7 +26,7 @@
 		pictureFit = 'cover',
 		stageRings = 'end',
 		items = [],
-		so_editing = false,
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'image-left',
 		so_text,

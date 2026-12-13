@@ -22,7 +22,7 @@
 		variant_shape = 'landscape',
 		variant_arrangement = 'wall',
 		so_text,
-		so_editing = false,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,

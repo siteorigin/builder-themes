@@ -26,7 +26,7 @@
 		transcriptOpen = false,
 		variant_tone = 'default',
 		so_text,
-		so_editing = false,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,

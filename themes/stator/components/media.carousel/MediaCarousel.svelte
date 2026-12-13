@@ -23,7 +23,7 @@
 		pictureFit = 'cover',
 		showCaptions = true,
 		numberCaptions = false,
-		so_editing = false,
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
