@@ -220,18 +220,20 @@ function ringsSection(b: ContentBuilder): string {
  */
 function reversalSection(b: ContentBuilder): string {
   const PLACES = ['Under ½ mile', '½ to 1 mile', '1 to 2 miles', 'Rest of the city'];
-  // [angle, length] of a line that climbs three places, and of one that climbs one: on the 2:1 drawing, then a phone's 2:5.
-  const CLIMB: Record<string, [string, string][]> = { near: [['-20.556deg', '106.8%'], ['-61.928deg', '212.5%']], mile: [['-7.125deg', '100.78%'], ['-32.005deg', '117.92%']], two: [['7.125deg', '100.78%'], ['32.005deg', '117.92%']], rest: [['20.556deg', '106.8%'], ['61.928deg', '212.5%']] };
+  // [angle, length] of a line that climbs three places, and of one that climbs one: on the desktop's 5:2 drawing, a tablet's 2:1 and a phone's 2:5.
+  const THREE = [['16.699deg', '104.4%'], ['20.556deg', '106.8%'], ['61.928deg', '212.5%']], ONE = [['5.711deg', '100.5%'], ['7.125deg', '100.78%'], ['32.005deg', '117.92%']];
+  const up = (climb: string[][]) => climb.map(([angle, length]) => [`-${angle}`, length]);
+  const CLIMB: Record<string, string[][]> = { near: up(THREE), mile: up(ONE), two: ONE, rest: THREE };
   const line = (id: string, name: string) => {
-    const css = ([angle, length]: [string, string], thick: string, gap: string) =>
+    const css = ([angle, length]: string[], thick: string, gap: string) =>
       `grid-column: 1; grid-row: 1; place-self: center; width: ${length}; height: ${id === 'near' ? thick : '2px'}; rotate: ${angle}; background-color: ${id === 'near' ? 'var(--so-color-brand)' : 'var(--so-color-muted)'}${id === 'near' ? `; box-shadow: 0 0 0 ${gap} var(--so-color-background)` : ''}`;
-    return b.el(`line-${id}`, 'div', { name, styles: { base: { customCss: css(CLIMB[id][0], '10px', '6px') }, phone: { customCss: css(CLIMB[id][1], '7px', '4px') } } }, []);
+    return b.el(`line-${id}`, 'div', { name, styles: { base: { customCss: css(CLIMB[id][0], '10px', '6px') }, tablet: { customCss: css(CLIMB[id][1], '10px', '6px') }, phone: { customCss: css(CLIMB[id][2], '7px', '4px') } } }, []);
   };
   const year = (id: string, label: string, column: number, rows: [string, string, boolean][]) => [
     b.text(`${id}-year`, 'p', label, { name: 'Year', styles: { base: { textStyle: tok('text.h3'), customCss: `grid-column: ${column}; grid-row: 1; text-align: ${column === 1 ? 'end' : 'start'}` } } }),
     b.el(`${id}-rents`, 'ol', { name: `Rents in ${label}`, ariaLabel: `Asking rent in January ${label}, dearest first`, styles: { base: { customCss: `grid-column: ${column}; grid-row: 2; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); list-style-type: none; margin: 0; padding: 0; text-align: ${column === 1 ? 'end' : 'start'}` } } },
       rows.map(([rent, where, nearest], i) => b.el(`${id}-${i}`, 'li', { name: where, styles: { base: { customCss: 'display: flex; flex-direction: column; justify-content: center' } } }, [
-        b.text(`${id}-${i}-rent`, 'span', rent, { name: 'Rent', styles: { base: { textStyle: tok('text.h2'), ...(nearest ? { color: tok('color.brand') } : {}), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' }, phone: { textStyle: tok('text.h3'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' } } }),
+        b.text(`${id}-${i}-rent`, 'span', rent, { name: 'Rent', styles: { base: { textStyle: tok('text.h2'), ...(nearest ? { color: tok('color.brand') } : {}), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' }, tablet: { textStyle: tok('text.story'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' }, phone: { textStyle: tok('text.h3'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' } } }),
         b.text(`${id}-${i}-place`, 'span', where, { name: 'Distance', styles: { textStyle: tok('text.small'), customCss: 'line-height: 1.25' } })
       ]))
     )
@@ -241,14 +243,18 @@ function reversalSection(b: ContentBuilder): string {
   return b.el('reversal', 'section', { name: 'Ten years of rents', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), overflow: 'hidden' } } }, [
     b.el('reversal-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
       b.text('reversal-title', 'h1', 'The cheapest streets are now the dearest', { name: 'Title', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } } }),
+      b.el('reversal-key', 'div', { name: 'How to read it', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+        b.text('reversal-label', 'h2', 'Rent rankings, dearest at the top', { name: 'Label', styles: { textStyle: tok('text.h3') } }),
+        b.text('reversal-how', 'p', 'Each line follows one area’s rank, not its rent. Up means it overtook other areas; down means it was overtaken. Every rent rose.', { name: 'What up and down mean', styles: { textStyle: tok('text.body'), customCss: 'text-wrap: pretty' } })
+      ]),
       b.el('reversal-chart', 'div', { name: 'Drawing', styles: { base: { customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 1.5rem; row-gap: 0.5rem' }, phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5rem) minmax(0, 1fr); column-gap: 0.75rem; row-gap: 0.5rem' } } }, [
         ...year('then', '2016', 1, then),
-        b.el('reversal-lines', 'div', { name: 'Lines', styles: { base: { customCss: 'grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); aspect-ratio: 2 / 1' }, phone: { customCss: 'grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); aspect-ratio: 2 / 5' } } }, [
+        b.el('reversal-lines', 'div', { name: 'Lines', styles: { base: { customCss: 'grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); aspect-ratio: 5 / 2' }, tablet: { customCss: 'grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); aspect-ratio: 2 / 1' }, phone: { customCss: 'grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); aspect-ratio: 2 / 5' } } }, [
           line('rest', 'The rest of the city'), line('two', 'One to two miles'), line('mile', 'Half a mile to a mile'), line('near', 'Under half a mile')
         ]),
         ...year('now', '2026', 3, now)
       ]),
-      b.text('reversal-note', 'p', 'The median monthly asking rent for a one-bedroom apartment in January, in order of rent, by distance from the container terminal. The tables from two reports follow, each with its source. Reuse them freely, with credit.', { name: 'What the drawing shows', styles: { base: { textStyle: tok('text.lead'), maxWidth: '44rem', customCss: 'font-style: italic; text-wrap: pretty' } } })
+      b.text('reversal-note', 'p', 'The median monthly asking rent for a one-bedroom apartment in January, by distance from the container terminal. The tables from two reports follow, each with its source. Reuse them freely, with credit.', { name: 'What the drawing shows', styles: { base: { textStyle: tok('text.lead'), maxWidth: '44rem', customCss: 'font-style: italic; text-wrap: pretty' } } })
     ])
   ]);
 }
