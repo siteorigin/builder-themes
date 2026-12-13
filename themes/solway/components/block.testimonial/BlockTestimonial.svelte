@@ -77,7 +77,7 @@
 	}
 	.testimonial:where(.testimonial--tone-muted) {
 		border-color: transparent;
-		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 	}
 	.testimonial:where(.testimonial--tone-inverse) {
 		border-color: transparent;
@@ -188,7 +188,7 @@
 		padding: var(--so-space-xl);
 		border: 0;
 		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 	}
 	.testimonial:where(.testimonial--size-featured.testimonial--tone-inverse) {
 		padding: var(--so-space-xl);

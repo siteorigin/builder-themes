@@ -12,7 +12,7 @@ import type { ContrastPair } from '@shared/contrast';
  * edges of the fields to put right, are drawn in Errors on the three light grounds and in Errors on dark sections
  * in dark ones; an edge needs 3:1, as a focus outline does.
  */
-/** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
+/** The soft tint shared by the callout, feature, figure, quote, download and signup blocks. */
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 
 const grounds: Array<[token: string, label: string]> = [

@@ -57,7 +57,7 @@
 		border-radius: var(--so-radius-md);
 	}
 	.stat:where(.stat--tone-muted) {
-		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 	}
 	.stat:where(.stat--tone-inverse) {
 		background: var(--so-color-inverse);

@@ -557,7 +557,7 @@
 	}
 	.so-form:where(.so-form--tone-muted) {
 		border-color: transparent;
-		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 	}
 	.so-form:where(.so-form--tone-inverse) {
 		--sx-error: var(--so-color-error-on-inverse);

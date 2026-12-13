@@ -58,7 +58,7 @@
 		border-radius: var(--so-radius-md);
 	}
 	.download:where(.download--tone-muted) {
-		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 	}
 	.download:where(.download--tone-inverse) {
 		background: var(--so-color-inverse);
