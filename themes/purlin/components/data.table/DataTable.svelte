@@ -191,9 +191,9 @@
 		:where(.data-table__sheet) :global(.data-table__screen) { display: none; }
 		.data-table__paper { display: block; }
 		:where(.data-table__paper) :global(.so-table__scroll) { break-inside: avoid; margin-block-end: var(--so-space-lg); }
-		:where(.data-table__sheet) :global(.so-table__table:has(th:nth-child(10))) { table-layout: fixed; }
-		:where(.data-table__sheet) :global(.so-table__table:has(th:nth-child(5)) .so-table__cell) { font-size: var(--so-text-small-size); padding-inline: var(--so-space-2xs); }
-		:where(.data-table__sheet) :global(.so-table__table:has(th:nth-child(10)) .so-table__cell) { font-size: 0.8em; padding-inline: 0.125em; }
+		:where(.data-table__sheet) :global(.so-table__table:where(:has(th:nth-child(10)))) { table-layout: fixed; }
+		:where(.data-table__sheet) :global(:where(.so-table__table:has(th:nth-child(5))) .so-table__cell) { font-size: var(--so-text-small-size); padding-inline: var(--so-space-2xs); }
+		:where(.data-table__sheet) :global(:where(.so-table__table:has(th:nth-child(10))) .so-table__cell) { font-size: 0.8em; padding-inline: 0.125em; }
 		:where(.data-table) :global(.so-table__cell) { white-space: normal; overflow-wrap: anywhere; }
 	}
 </style>
