@@ -1,10 +1,11 @@
 <script>
 	/**
 	 * Callout box, Cruet's chef's note: a paper panel under a double rule, like a note printed at the foot of a menu. The
-	 * icon sits in a narrow gutter or above the words. A kitchen note can carry its own small list of facts or a price
-	 * table, with the same inks as the note. A button beside the note drops below it on narrow cards.
+	 * icon sits in a narrow gutter or above the words. A kitchen note can carry its own list of facts or prices,
+	 * with the same inks as the note. A button beside the note drops below it on narrow cards.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoRichText from '../runtime/RichText.svelte';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -18,7 +19,7 @@
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
-		slot_details = undefined,
+		details = [],
 		so_editing = false,
 		so_text,
 		so_o = undefined,
@@ -27,7 +28,7 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
-	const hasWords = $derived(has(eyebrow) || has(heading) || has(text) || !!slot_details);
+	const hasWords = $derived(has(eyebrow) || has(heading) || has(text) || has(details));
 	const show = $derived(hasWords || (has(actionLabel) && has(actionLink)) || so_editing);
 
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -52,8 +53,8 @@
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
-				{#if slot_details || so_editing}
-					<div class={['callout__details', so_o?.details]}>{@render slot_details?.()}</div>
+				{#if has(details)}
+					<SoRichText data-so-text={so_text?.('details')} value={details} class={['callout__details', so_o?.details]} />
 				{/if}
 			</div>
 		{/if}
@@ -117,10 +118,12 @@
 	.callout__note {
 		inline-size: 100%;
 	}
-	.callout__details {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-sm);
+	:where(.callout__note) :global(.callout__details) {
+		max-inline-size: var(--so-container-reading);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
 	}
 	:where(.callout--layout-strip) .callout__content {
 		flex-flow: row wrap;

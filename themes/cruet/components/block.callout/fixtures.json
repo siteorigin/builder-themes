@@ -95,35 +95,22 @@
 			"actionLink": {
 				"type": "url",
 				"target": "https://example.com/menu"
-			}
-		},
-		"slots": {
+			},
 			"details": [
 				{
-					"component": "block.facts",
-					"props": {
-						"heading": "",
-						"items": [
+					"type": "ul",
+					"items": [
+						[
 							{
-								"id": "sun",
-								"label": "Sunday",
-								"value": "1 pm to 6 pm",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							},
+								"text": "Sunday from 1 pm to 6 pm"
+							}
+						],
+						[
 							{
-								"id": "mon",
-								"label": "Monday",
-								"value": "Closed",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
+								"text": "Closed on Monday"
 							}
 						]
-					}
+					]
 				}
 			]
 		}
@@ -132,15 +119,27 @@
 		"props": {
 			"heading": "",
 			"text": "",
-			"icon": ""
-		},
-		"slots": {
+			"icon": "",
 			"details": [
 				{
-					"component": "block.table",
-					"props": {
-						"caption": "Bake sale"
-					}
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Walnut loaf, £6"
+							}
+						],
+						[
+							{
+								"text": "Cardamom bun, £3"
+							}
+						],
+						[
+							{
+								"text": "Two fruit tarts, £8"
+							}
+						]
+					]
 				}
 			]
 		}

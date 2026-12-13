@@ -73,6 +73,13 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"details": {
+			"type": "richtext",
+			"label": "Details",
+			"description": "Optional hours, a short list or links below the note.",
+			"codeForm": "blocks",
+			"default": []
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
@@ -93,6 +100,7 @@
 		"eyebrow",
 		"heading",
 		"text",
+		"details",
 		"actionLabel"
 	],
 	"outline": {
@@ -138,6 +146,13 @@
 									"tag": "p",
 									"text": {
 										"$prop": "text"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "details",
+									"text": {
+										"$prop": "details"
 									}
 								}
 							]
@@ -227,7 +242,8 @@
 			"nodeId": "details",
 			"label": "Details",
 			"styleControls": [
-				"gap",
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		},
@@ -294,22 +310,6 @@
 		}
 	},
 	"insertAs": "element",
-	"slots": {
-		"details": {
-			"label": "Details",
-			"description": "Add opening hours, a small table, or extra text and links after the note.",
-			"componentIds": [
-				"block.facts",
-				"block.table"
-			],
-			"primitives": [
-				"text",
-				"link",
-				"divider"
-			],
-			"max": 4
-		}
-	},
 	"shownWhen": {
 		"actionLabel": {
 			"has": [
@@ -428,7 +428,15 @@
 									"callout__details"
 								],
 								"part": "details",
-								"slot": "details"
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "details",
+									"rich": true
+								}
 							}
 						]
 					}
