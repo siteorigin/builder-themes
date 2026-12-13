@@ -299,7 +299,7 @@ describe('the release record', () => {
     expect(offers.siteKits.map((k) => [k.id, k.siteTypes, k.home, k.pages.map((p) => p.key)])).toEqual([
       ['business', ['business'], 'home', ['home', 'first-visit', 'one-room', 'whole-house', 'about', 'contact']],
       ['studio', ['portfolio', 'business'], 'home', ['home', 'work', 'light-study', 'process', 'about', 'open-studio', 'contact']],
-      ['journal', ['publication', 'personal'], 'home', ['home', 'about', 'contact']]
+      ['journal', ['publication', 'personal'], 'home', ['home', 'at-home', 'about', 'write-for-us', 'contact']]
     ]);
     const business = manifest.siteKits!.find((k) => k.id === 'business')!;
     expect(offers.siteKits.map(({ id, name, description, tags, pages, samplePictures }) => ({ id, name, description, tags, pages, samplePictures }))).toEqual(
@@ -315,7 +315,7 @@ describe('the release record', () => {
     // Every page of every kit on both screens, in its own style and in each of the theme's others (five for Business,
     // four for Studio and Journal, each made in one of them), in the Builder's order, each the bytes beside the release
     // that covers.json lists.
-    expect(covers).toHaveLength(2 * (6 * 6 + 7 * 5 + 3 * 5));
+    expect(covers).toHaveLength(2 * (6 * 6 + 7 * 5 + 5 * 5));
     expect(covers.slice(0, 2).map((c) => [c.kit, c.page, c.viewport, c.variation, c.file, c.width, c.height])).toEqual([
       ['business', 'home', 'desktop', undefined, 'covers/desktop.business.home.webp', 2560, 1600],
       ['business', 'home', 'phone', undefined, 'covers/phone.business.home.webp', 780, 1688]

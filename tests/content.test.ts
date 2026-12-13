@@ -311,7 +311,7 @@ describe('the Journal kit', () => {
       { type: 'page', target: pageAt(s, '/about/').id }
     ]);
     const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
-    expect((header.props.links as Array<{ label: string }>).map((l) => l.label)).toEqual(['Home', 'About', 'Contact', 'Journal']);
+    expect((header.props.links as Array<{ label: string }>).map((l) => l.label)).toEqual(['Home', 'At home', 'About', 'Write for us', 'Contact', 'Journal']);
   });
 
   it('starts with Categories and Tags, and files every sample post under a category and tags that exist', () => {
