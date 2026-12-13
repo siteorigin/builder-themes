@@ -19,6 +19,7 @@ interface Glyph {
   bottom: number;
   ch: string;
   initial?: boolean;
+  box?: boolean;
 }
 const measurement = runInNewContext(TEXT_MEASUREMENT) as {
   groupLines: (glyphs: Glyph[], lineHeight: number) => string[];
@@ -63,6 +64,20 @@ describe('lines and their numbers', () => {
     const letter = [{ ...box('I', 46, 48), initial: false }, ...glyphs(['then body', 'text'], { first: 56 })];
     expect(group(letter)).toEqual(['I', 'then body', 'text']);
     expect(group([box('I', 46, 48), ...glyphs(['then body', 'text'], { first: 56 })])).toEqual(['Ithen body', 'text']);
+  });
+
+  it('seats a flex box’s glyphs on the line the box sits on', () => {
+    /** Glyphs in a flex box set inline, each carrying the box's top and bottom. */
+    const inBox = (text: string, top: number, bottom: number): Glyph[] => [...text].map((ch) => ({ top, bottom, ch, box: true }));
+    // A name written in over the line, in a box from well above the line down to its text's bottom.
+    const proof = [...glyphs(['editor reads ']), ...inBox('Joan', -26, 21.25), ...glyphs([' every pitch']), ...glyphs(['next line', 'last'], { first: 24 })];
+    expect(group(proof)).toEqual(['editor reads Joan every pitch', 'next line', 'last']);
+    // A link padded to a 44 px target, centred on the line and reaching below it, ends the line.
+    const target = [...glyphs(['the last words ']), ...inBox('Read more', -8.5, 35.5), ...glyphs(['next line', 'last'], { first: 24 })];
+    expect(group(target)).toEqual(['the last words Read more', 'next line', 'last']);
+    // The same link wrapped to the start of the next line begins it.
+    const wrapped = [...glyphs(['the last words ']), ...inBox('Read more', 19.5, 63.5), ...glyphs([' then', 'last'], { first: 24 })];
+    expect(group(wrapped)).toEqual(['the last words', 'Read more then', 'last']);
   });
 
   it('judges three lines or more on the median of every line but the last, and the longest of all', () => {
@@ -187,6 +202,7 @@ describe('in the browser', () => {
       <p>First line with <a href="#">a link</a>   and <em>emphasis</em>,<br>a second   line\n   of text,<br>last.</p>
       <p>Soft hy­phens count nothing,<br>and cáfé is four letters,<br>an emoji 👩‍👩‍👧 is one.</p>
       <p>A name <span style="display: inline-flex; flex-direction: column-reverse; vertical-align: text-bottom; margin-block-start: -2rem; line-height: normal"><span>written</span><span style="font-size: 20px">Over it</span></span> sits above,<br>a second line,<br>last.</p>
+      <p>Ends with a link padded to a target <a href="#" style="display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 8px">Read more</a><br>then a second line,<br>last.</p>
       <p dir="rtl" lang="ar">مرحبا بالعالم <span dir="ltr">Builder 2</span> هنا<br>سطر ثان<br>ثالث</p>
       <p>Two lines<br>only.</p>
     </body></html>`);
@@ -195,10 +211,11 @@ describe('in the browser', () => {
       ['Soft hyphens count nothing,'.length, 'and café is four letters,'.length, 'an emoji x is one.'.length],
       // A box set on the line counts with it, whatever it holds above the line.
       ['A name writtenOver it sits above,'.length, 'a second line,'.length, 'last.'.length],
+      ['Ends with a link padded to a target Read more'.length, 'then a second line,'.length, 'last.'.length],
       ['مرحبا بالعالم Builder 2 هنا'.length, 'سطر ثان'.length, 'ثالث'.length]
     ]);
     expect(rows[0]).toMatchObject({ index: 0, medianFullLine: 29, longestLine: 36, width: 640 });
-    expect(rows.map((r) => r.index)).toEqual([0, 1, 2, 3]);
+    expect(rows.map((r) => r.index)).toEqual([0, 1, 2, 3, 4]);
   });
 
   it('reads the breaks the browser chose, matching a count word by word', async (ctx) => {
