@@ -240,13 +240,13 @@ export const PLANNER_KIT: SiteKit = siteKit(
           lead: 'Four stages, and the first conversation is free. We present a written recommendation at the second meeting, and nothing is done until you say so.',
           steps: [
             { title: 'A first conversation', timing: 'The first meeting', description: 'An hour, at our office or by video, with no charge. We ask what matters to you and explain how we work and how we are paid.' },
-            { title: 'Gathering the details', timing: 'If you ask us to prepare a plan', description: 'We collect your pensions, savings, policies and plans, and draw them together in one place for the first time.' },
+            { title: 'Gathering the details', timing: 'If you ask us to prepare a plan', description: 'We bring together the details of your pensions, savings and policies and ask about the plans you have in mind.' },
             { title: 'Your plan, on paper', timing: 'The second meeting', description: 'We present a written plan with the reasoning behind every recommendation, and the fee for putting it in place.' },
             { title: 'Putting it in place', timing: 'When you say you are ready', description: 'We do the paperwork and tell you as each step is done.' }
           ],
           actionLabel: '',
           actionLink: null
-        }, { variant: { layout: 'first' } }),
+        }, { variant: { layout: 'first', numbering: 'plain' } }),
         b.place('content.cycle', {
           eyebrow: 'After that',
           heading: 'A review every year, and when life changes',

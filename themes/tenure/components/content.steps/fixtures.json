@@ -11,40 +11,34 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
 					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"timing": "Within a week of your first call, or a much longer note of when it happens that wraps"
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
 					"title": "Second step",
 					"description": "A sentence or two about the second step.",
 					"timing": "The second meeting"
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
 					"title": "Third step",
 					"description": "A sentence or two about the third step.",
 					"timing": "Once you agree"
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
 					"title": "Fourth step",
 					"description": "A sentence or two about the fourth step."
 				},
 				{
 					"id": "item-5",
-					"icon": "circle-check",
 					"title": "Fifth step",
 					"description": "A sentence or two about the fifth step."
 				},
 				{
 					"id": "item-6",
-					"icon": "circle-check",
 					"title": "Sixth step",
 					"description": "A sentence or two about the sixth step."
 				}
@@ -57,7 +51,6 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
 					"title": "First step",
 					"description": "A sentence or two about the first step."
 				}
@@ -66,6 +59,8 @@
 	},
 	"empty": {
 		"props": {
+			"eyebrow": "",
+			"heading": "",
 			"lead": "",
 			"steps": []
 		}
@@ -87,35 +82,30 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
 					"title": "A first conversation",
 					"description": "An hour at our office or at your home, to hear what matters to you and explain exactly how we are paid.",
 					"timing": "Week one"
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
 					"title": "Gathering the detail",
 					"description": "We collect your pensions, savings, policies and wishes, and ask the questions that are easy to put off.",
 					"timing": "Weeks two to four"
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
 					"title": "Your written plan",
 					"description": "A plan in plain English: what we recommend, what it costs, and what we would leave as it is.",
 					"timing": "The following month"
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
 					"title": "Putting it in place",
 					"description": "We arrange what you agree to, handle the paperwork and tell you when each part is done.",
 					"timing": "When you are ready"
 				},
 				{
 					"id": "item-5",
-					"icon": "circle-check",
 					"title": "Handing over",
 					"description": "We confirm in writing that each step is done and what happens next.",
 					"timing": "When everything is done"
@@ -138,37 +128,31 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
 					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
 					"title": "Second step",
 					"description": "A sentence or two about the second step."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
 					"title": "Third step",
 					"description": "A sentence or two about the third step."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
 					"title": "Fourth step",
 					"description": "A sentence or two about the fourth step."
 				},
 				{
 					"id": "item-5",
-					"icon": "circle-check",
 					"title": "Fifth step",
 					"description": "A sentence or two about the fifth step."
 				},
 				{
 					"id": "item-6",
-					"icon": "circle-check",
 					"title": "Sixth step",
 					"description": "A sentence or two about the sixth step."
 				}
@@ -219,7 +203,8 @@
 	"first-narrow-panel": {
 		"props": {},
 		"variants": {
-			"layout": "first"
+			"layout": "first",
+			"numbering": "plain"
 		},
 		"overrides": {
 			"list": {
@@ -232,7 +217,8 @@
 	"first-wide-panel": {
 		"props": {},
 		"variants": {
-			"layout": "first"
+			"layout": "first",
+			"numbering": "plain"
 		},
 		"overrides": {
 			"list": {
@@ -240,6 +226,689 @@
 					"var:featuredShare": 7
 				}
 			}
+		}
+	},
+	"numbered": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": "At the first meeting"
+				},
+				{
+					"id": "item-2",
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": "When you decide to proceed"
+				},
+				{
+					"id": "item-3",
+					"title": "Read the plan",
+					"description": "We give you a written plan and explain what we recommend changing and what can stay as it is.",
+					"timing": "At the next meeting"
+				},
+				{
+					"id": "item-4",
+					"title": "Put it in place",
+					"description": "We handle the paperwork and let you know as each part is complete.",
+					"timing": "Once you agree"
+				},
+				{
+					"id": "fifth",
+					"title": "Confirm the details",
+					"description": "Check the names and addresses are up to date. Write to us if anything looks wrong."
+				},
+				{
+					"id": "sixth",
+					"title": "File your copy",
+					"timing": "By 16:30–17:30 on Friday",
+					"description": "The last sheet lists the dates on which things will change."
+				}
+			],
+			"actionLabel": "Speak to the office",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"numbering": "numbered"
+		}
+	},
+	"lettered-list": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Read the plan",
+					"description": "We give you a written plan and explain what we recommend changing and what can stay as it is.",
+					"timing": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Put it in place",
+					"description": "We handle the paperwork and let you know as each part is complete.",
+					"timing": ""
+				},
+				{
+					"id": "fifth",
+					"title": "Confirm the details",
+					"description": "Check the names and addresses are up to date. Write to us if anything looks wrong.",
+					"timing": ""
+				},
+				{
+					"id": "sixth",
+					"title": "File your copy",
+					"timing": "",
+					"description": "The last sheet lists the dates on which things will change."
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"numbering": "roman"
+		}
+	},
+	"plaque-numbers": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": "At the first meeting"
+				},
+				{
+					"id": "item-2",
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": "When you decide to proceed"
+				},
+				{
+					"id": "item-3",
+					"title": "Read the plan",
+					"description": "We give you a written plan and explain what we recommend changing and what can stay as it is.",
+					"timing": "At the next meeting"
+				},
+				{
+					"id": "item-4",
+					"title": "Put it in place",
+					"description": "We handle the paperwork and let you know as each part is complete.",
+					"timing": "Once you agree"
+				},
+				{
+					"id": "fifth",
+					"title": "Confirm the details",
+					"description": "Check the names and addresses are up to date. Write to us if anything looks wrong."
+				},
+				{
+					"id": "sixth",
+					"title": "File your copy",
+					"timing": "By 16:30–17:30 on Friday",
+					"description": "The last sheet lists the dates on which things will change."
+				}
+			],
+			"actionLabel": "Speak to the office",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "first",
+			"tone": "inverse",
+			"numbering": "numbered"
+		}
+	},
+	"plaque-roman": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": "At the first meeting"
+				},
+				{
+					"id": "item-2",
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": "When you decide to proceed"
+				},
+				{
+					"id": "item-3",
+					"title": "Read the plan",
+					"description": "We give you a written plan and explain what we recommend changing and what can stay as it is.",
+					"timing": "At the next meeting"
+				},
+				{
+					"id": "item-4",
+					"title": "Put it in place",
+					"description": "We handle the paperwork and let you know as each part is complete.",
+					"timing": "Once you agree"
+				}
+			]
+		},
+		"variants": {
+			"layout": "first",
+			"tone": "muted",
+			"numbering": "roman"
+		}
+	},
+	"first-without-times": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Read the plan",
+					"description": "We give you a written plan and explain what we recommend changing and what can stay as it is.",
+					"timing": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Put it in place",
+					"description": "We handle the paperwork and let you know as each part is complete.",
+					"timing": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "first",
+			"tone": "sheet",
+			"numbering": "plain"
+		}
+	},
+	"just-first": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": "At the first meeting"
+				}
+			]
+		},
+		"variants": {
+			"layout": "first",
+			"tone": "inverse",
+			"numbering": "plain"
+		}
+	},
+	"one-long": {
+		"props": {
+			"heading": "PreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeeting",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "FinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatements",
+					"description": "FamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusiness",
+					"timing": "PreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTime"
+				}
+			],
+			"note": "DocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentation",
+			"actionLabel": "ArrangementArrangementArrangementArrangementArrangementArrangementArrangementArrangement",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse",
+			"numbering": "roman"
+		}
+	},
+	"five-untimed": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Read the plan",
+					"description": "We give you a written plan and explain what we recommend changing and what can stay as it is.",
+					"timing": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Put it in place",
+					"description": "We handle the paperwork and let you know as each part is complete.",
+					"timing": ""
+				},
+				{
+					"id": "fifth",
+					"title": "Confirm the details",
+					"description": "Check the names and addresses are up to date. Write to us if anything looks wrong.",
+					"timing": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "sheet",
+			"numbering": "plain"
+		}
+	},
+	"two-plain": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": "At the first meeting"
+				},
+				{
+					"id": "item-2",
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": "When you decide to proceed"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default",
+			"numbering": "plain"
+		}
+	},
+	"split-no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": " ",
+					"description": " "
+				},
+				{
+					"id": "item-2",
+					"title": "Make a list"
+				},
+				{
+					"id": "item-3",
+					"timing": "Before the meeting",
+					"description": "Gather the letters that have arrived since we spoke."
+				},
+				{
+					"id": "item-4",
+					"title": "",
+					"timing": ""
+				},
+				{
+					"id": "item-5",
+					"title": "Read the letter",
+					"timing": "A week later"
+				},
+				{
+					"id": "item-6",
+					"description": "Write to us with any questions."
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		}
+	},
+	"intro-only": {
+		"props": {
+			"steps": [],
+			"actionLabel": "Speak to us",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"action-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [],
+			"actionLabel": "Speak to the office",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	},
+	"unfinished": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": " ",
+					"description": " "
+				},
+				{
+					"id": "item-2",
+					"title": "Make a list"
+				},
+				{
+					"id": "item-3",
+					"timing": "Before the meeting",
+					"description": "Gather the letters that have arrived since we spoke."
+				},
+				{
+					"id": "item-4",
+					"title": "",
+					"timing": ""
+				},
+				{
+					"id": "item-5",
+					"title": "Read the letter",
+					"timing": "A week later"
+				},
+				{
+					"id": "item-6",
+					"description": "Write to us with any questions."
+				}
+			]
+		}
+	},
+	"unfinished-plain": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": " ",
+					"description": " "
+				},
+				{
+					"id": "item-2",
+					"title": "Make a list"
+				},
+				{
+					"id": "item-3",
+					"timing": "Before the meeting",
+					"description": "Gather the letters that have arrived since we spoke."
+				},
+				{
+					"id": "item-4",
+					"title": "",
+					"timing": ""
+				},
+				{
+					"id": "item-5",
+					"title": "Read the letter",
+					"timing": "A week later"
+				},
+				{
+					"id": "item-6",
+					"description": "Write to us with any questions."
+				}
+			]
+		},
+		"variants": {
+			"layout": "first",
+			"tone": "muted",
+			"numbering": "plain"
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "PreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeetingPreparingForTheFirstMeeting",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "FinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatements",
+					"description": "FamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusiness",
+					"timing": "PreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTime"
+				},
+				{
+					"id": "item-2",
+					"title": "FinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatements",
+					"description": "FamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusiness",
+					"timing": "PreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTime"
+				},
+				{
+					"id": "item-3",
+					"title": "FinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatements",
+					"description": "FamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusiness",
+					"timing": "PreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTime"
+				},
+				{
+					"id": "item-4",
+					"title": "FinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatementsFinancialStatements",
+					"description": "FamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusinessFamilyBusiness",
+					"timing": "PreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTimePreparationTime"
+				}
+			],
+			"note": "DocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentationDocumentation",
+			"actionLabel": "ArrangementArrangementArrangementArrangementArrangementArrangementArrangementArrangement",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "first",
+			"numbering": "numbered"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:featuredShare": 7
+				}
+			}
+		}
+	},
+	"narrow-column": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": "At the first meeting"
+				},
+				{
+					"id": "item-2",
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": "When you decide to proceed"
+				},
+				{
+					"id": "item-3",
+					"title": "Read the plan",
+					"description": "We give you a written plan and explain what we recommend changing and what can stay as it is.",
+					"timing": "At the next meeting"
+				},
+				{
+					"id": "item-4",
+					"title": "Put it in place",
+					"description": "We handle the paperwork and let you know as each part is complete.",
+					"timing": "Once you agree"
+				},
+				{
+					"id": "fifth",
+					"title": "Confirm the details",
+					"description": "Check the names and addresses are up to date. Write to us if anything looks wrong."
+				},
+				{
+					"id": "sixth",
+					"title": "File your copy",
+					"timing": "By 16:30–17:30 on Friday",
+					"description": "The last sheet lists the dates on which things will change."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "خطوات العمل",
+			"heading": "ماذا يحدث بعد اتصالك بالمكتب؟",
+			"lead": "نبدأ بحوار نتعرّف فيه على ما تحتاجه.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "مكالمة",
+					"timing": "١٦:٣٠–١٧:٣٠",
+					"description": "نتفق على الموعد ونشرح كيفية احتساب الأتعاب."
+				},
+				{
+					"id": "item-2",
+					"title": "لقاء مع العائلة",
+					"description": "نستمع إلى أسئلتكم معاً."
+				},
+				{
+					"id": "item-3",
+					"title": "إرسال الخطة",
+					"timing": "بعد الاجتماع",
+					"description": "نشرح أسباب كل توصية من توصياتنا في رسالة."
+				}
+			],
+			"note": "يمكنك الاتصال بنا عند الحاجة إلى مزيد من المعلومات.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "first",
+			"numbering": "plain"
+		}
+	},
+	"arabic-row": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "خطوات العمل",
+			"heading": "ماذا يحدث بعد اتصالك بالمكتب؟",
+			"lead": "نبدأ بحوار نتعرّف فيه على ما تحتاجه.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "مكالمة",
+					"timing": "١٦:٣٠–١٧:٣٠",
+					"description": "نتفق على الموعد ونشرح كيفية احتساب الأتعاب."
+				},
+				{
+					"id": "item-2",
+					"title": "لقاء مع العائلة",
+					"description": "نستمع إلى أسئلتكم معاً."
+				},
+				{
+					"id": "item-3",
+					"title": "إرسال الخطة",
+					"timing": "بعد الاجتماع",
+					"description": "نشرح أسباب كل توصية من توصياتنا في رسالة."
+				}
+			],
+			"note": "يمكنك الاتصال بنا عند الحاجة إلى مزيد من المعلومات.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"arabic-split": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "خطوات العمل",
+			"heading": "ماذا يحدث بعد اتصالك بالمكتب؟",
+			"lead": "نبدأ بحوار نتعرّف فيه على ما تحتاجه.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "مكالمة",
+					"timing": "١٦:٣٠–١٧:٣٠",
+					"description": "نتفق على الموعد ونشرح كيفية احتساب الأتعاب."
+				},
+				{
+					"id": "item-2",
+					"title": "لقاء مع العائلة",
+					"description": "نستمع إلى أسئلتكم معاً."
+				},
+				{
+					"id": "item-3",
+					"title": "إرسال الخطة",
+					"timing": "بعد الاجتماع",
+					"description": "نشرح أسباب كل توصية من توصياتنا في رسالة."
+				}
+			],
+			"note": "يمكنك الاتصال بنا عند الحاجة إلى مزيد من المعلومات.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "split",
+			"numbering": "roman"
 		}
 	}
 }

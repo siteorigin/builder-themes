@@ -51,8 +51,8 @@ const CONTACTS = [
   { label: 'Office hours', value: 'Monday to Friday, 9am to 5.30pm', link: { type: 'none', target: '' } }
 ];
 
-/** A numbered stage of content.steps (its icon is not drawn in Tenure's design). */
-const step = (title: string, description: string, timing = '') => ({ icon: 'circle-check', title, timing, description });
+/** A stage of the process, with an optional time. */
+const step = (title: string, description: string, timing = '') => ({ title, timing, description });
 
 /** A person at the brokerage, as a People entry. */
 /** Where each person's own work is explained, beside the button on their profile. */
