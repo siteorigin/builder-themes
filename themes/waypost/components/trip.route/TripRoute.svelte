@@ -157,7 +157,7 @@
 							</SoAction>
 						</div>
 						<div class="route__course">
-							<ol class="route__stops" role="list">
+							<ol class={['route__stops', so_o?.stops]} role="list">
 								{#each itinerary as step (step.id)}
 									{#if stops.includes(step)}
 										<li class="route__call">

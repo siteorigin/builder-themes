@@ -148,6 +148,7 @@
 	.plans {
 		--plans-muted: var(--so-color-muted);
 		--plans-mark: var(--so-color-brand);
+		container-type: inline-size;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		/* Nothing under the picture: it stands on the section's foot. */
@@ -166,7 +167,7 @@
 	.plans__inner {
 		--plans-split: 6;
 		--plans-content: var(--so-container-content);
-		--plans-edge: max(var(--so-container-gutter), (100% - var(--plans-content)) / 2);
+		--plans-edge: max(var(--so-container-gutter), (100cqi - var(--plans-content)) / 2);
 		--plans-gap: var(--so-space-xl);
 		display: flex;
 		flex-direction: column;
@@ -352,44 +353,41 @@
 		}
 		.plans__inner {
 			display: grid;
-			grid-template-columns:
-				var(--plans-edge)
-				minmax(0, calc((100% - 2 * var(--plans-edge) - var(--plans-gap)) * var(--plans-split) / 12))
-				minmax(0, 1fr)
-				var(--plans-edge);
+			grid-template-columns: minmax(0, calc((100% - var(--plans-gap)) * var(--plans-split) / 12)) minmax(0, 1fr);
 			grid-template-rows: auto auto 1fr;
-			column-gap: 0;
+			column-gap: var(--plans-gap);
+			padding-inline: var(--plans-edge);
 			row-gap: var(--so-space-md);
 		}
 		:is(.plans__title, .plans__stage, .plans__text) {
 			margin-inline: 0;
 		}
 		.plans__title {
-			grid-column: 2;
+			grid-column: 1;
 			grid-row: 1;
 		}
 		.plans__text {
-			grid-column: 2;
+			grid-column: 1;
 			grid-row: 2;
 		}
 		.plans__stage {
-			grid-column: 3;
+			grid-column: 2;
 			grid-row: 1 / span 3;
-			margin-inline-start: var(--plans-gap);
 			padding-block-end: var(--so-space-lg);
 		}
 		.plans__place {
-			grid-column: 1 / 3;
+			grid-column: 1;
+			margin-inline-start: calc(-1 * var(--plans-edge));
 			grid-row: 3;
 			align-self: end;
 			margin-block-start: var(--so-space-sm);
 		}
 		/* With no plan the words and the picture take the row. */
 		:is(.plans__title, .plans__text, .plans__place):where(.plans--undrawn *) {
-			grid-column-end: -2;
+			grid-column-end: -1;
 		}
 		.plans__place:where(.plans--undrawn *) {
-			grid-column-end: -1;
+			margin-inline-end: calc(-1 * var(--plans-edge));
 		}
 	}
 	@media (min-width: 1024px) {

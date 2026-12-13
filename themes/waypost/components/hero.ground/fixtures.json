@@ -185,6 +185,11 @@
 				"base": {
 					"var:copyShare": 4
 				}
+			},
+			"picture": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
 			}
 		}
 	}

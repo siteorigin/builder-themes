@@ -59,7 +59,7 @@
 				</div>
 			{/if}
 			{#if pictured}
-				<div class="inset__view">
+				<div class={['inset__view', so_o?.view]}>
 					<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" class={['inset__picture', so_o?.picture]} />
 					{#if has(caption)}<p class={['inset__caption', so_o?.caption]} data-so-text={so_text?.('caption')}>{caption}</p>{/if}
 				</div>

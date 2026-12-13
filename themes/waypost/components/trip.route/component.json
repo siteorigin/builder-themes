@@ -1020,6 +1020,13 @@
 				"objectPosition"
 			]
 		},
+		"stops": {
+			"nodeId": "stops",
+			"label": "Stops",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"number": {
 			"nodeId": "number",
 			"label": "Stop number",

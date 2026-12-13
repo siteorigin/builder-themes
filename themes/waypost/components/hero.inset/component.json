@@ -350,6 +350,11 @@
 				"minHeight"
 			]
 		},
+		"view": {
+			"nodeId": "view",
+			"label": "Building",
+			"styleControls": []
+		},
 		"picture": {
 			"nodeId": "picture",
 			"label": "Picture",
@@ -414,6 +419,19 @@
 			]
 		}
 	},
-	"handles": [],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and building",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"words",
+				"view"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {}
 }

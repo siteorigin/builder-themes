@@ -2546,6 +2546,11 @@
 				"base": {
 					"var:coverWidth": 58
 				}
+			},
+			"stops": {
+				"base": {
+					"rowGap": "5rem"
+				}
 			}
 		}
 	}

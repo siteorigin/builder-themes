@@ -409,7 +409,7 @@
 				"copy"
 			],
 			"of": 12,
-			"sizing": "tracks"
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {}
