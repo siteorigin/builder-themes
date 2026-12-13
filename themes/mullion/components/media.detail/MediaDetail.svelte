@@ -37,9 +37,8 @@
 
 	const uid = $props.id();
 	const intro = $derived(has(heading) || has(eyebrow) || has(lead));
-	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
-	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
-	const itemHeading = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
+	// One level below the section, as the Builder writes it in the page outline.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const filled = (item) => has(item.title) || has(item.note) || has(item.image);
 	const notes = $derived((details ?? []).filter(filled));
 	const picture = $derived(has(image));

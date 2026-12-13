@@ -111,6 +111,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         b.place('team.grid', {
           eyebrow: '',
           heading: '',
+          headingLevel: 'h1',
           lead: '',
           people: [
             { id: 'p-1', portrait: { assetId: null, alt: '' }, name: 'Ines Calder', role: 'Architect, founder', bio: 'Leads design and the first conversation with every client.', link: NO_LINK },

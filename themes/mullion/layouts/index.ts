@@ -52,7 +52,7 @@ export const MULLION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
   pageLayout({ id: 'services', name: 'Services', description: 'An introduction, services on ruled rows with what each includes, and a way to ask.', category: 'services', tags: ['services', 'what we do', 'rates'] }, (b) => [
     intro(b),
-    b.place('pricing.plans', { eyebrow: '', heading: '', lead: '' }),
+    b.place('pricing.plans', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '' }),
     b.place('cta.banner', enquire, muted)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, a portrait beside your story, and the people.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
@@ -67,7 +67,7 @@ export const MULLION_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, services with their prices on ruled rows, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'rates', 'fees', 'prices'] }, (b) => [
     intro(b),
-    b.place('pricing.plans', { eyebrow: '', heading: '', lead: '' }),
+    b.place('pricing.plans', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '' }),
     b.place('faq.list', { eyebrow: '', heading: 'Questions about fees' }, muted)
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '', heading: '' })]),
@@ -88,7 +88,7 @@ export const MULLION_LAYOUTS: PageLayout[] = [
   // Other kinds of page.
   pageLayout({ id: 'work', name: 'Work', description: 'An introduction and the projects from a collection in rows of one height, every picture whole. A site whose projects have an index of their own links to it instead.', category: 'portfolio', tags: ['work', 'portfolio', 'projects', 'index'] }, (b) => [
     intro(b, { heading: 'Work' }),
-    b.place('blog.posts', { eyebrow: '', heading: '', lead: '', collection: '@collection:projects', count: 12, columns: '3', imageShape: 'auto', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'masonry' } }),
+    b.place('blog.posts', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', collection: '@collection:projects', count: 12, columns: '3', imageShape: 'auto', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'masonry' } }),
     b.place('cta.banner', enquire, muted)
   ]),
   pageLayout({ id: 'project', name: 'Project', description: 'One project as a page: its title and one line, a sequence of pictures with captions, the text beside its facts, and a way to enquire. Used by hand where a project has no collection entry.', category: 'portfolio', tags: ['project', 'case study', 'portfolio', 'photography', 'architecture'] }, (b) => {
@@ -141,7 +141,7 @@ export const MULLION_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'blog', name: 'Journal', description: "An introduction, then the latest entries in a list: the site's journal or news page.", category: 'blog', tags: ['blog', 'journal', 'news', 'posts', 'articles'] }, (b) => [
     intro(b, { heading: 'Journal' }),
-    b.place('blog.posts', { heading: '', count: 6 }, { variant: { layout: 'standard' } })
+    b.place('blog.posts', { heading: '', headingLevel: 'h1', count: 6 }, { variant: { layout: 'standard' } })
   ])
 ];
 

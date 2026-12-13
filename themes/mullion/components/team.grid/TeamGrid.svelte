@@ -40,9 +40,8 @@
 		: 'auto, (min-width: 1024px) 33vw, (min-width: 400px) 50vw, 100vw');
 	const ratio = $derived(pictureShape === 'square' ? 1 : 4 / 5);
 
-	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
-	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
-	const itemHeading = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
+	// One level below the section, as the Builder writes it in the page outline.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 </script>
 
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>

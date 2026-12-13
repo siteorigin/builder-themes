@@ -68,7 +68,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same.",
 			"group": "Text"
 		},
 		"lead": {
