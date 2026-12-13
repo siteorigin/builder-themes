@@ -51,8 +51,8 @@
 	},
 	"features.alternating": {
 		"check": "static",
-		"shipped": "85d311a4001a5479f9cf9623ac62d5b8fc6b431d87f4630d633d51a42c0aab1e",
-		"unmarked": "e2ad3a444968f962fa4b897d6ad52d243e4fb809d9646b276ed7f3187a8a59ed"
+		"shipped": "9de24ed76c8a6ae1453daec91cf6d5a546cc20b445d02de5b25c42490ca04ebf",
+		"unmarked": "91d0deeef8e4ed9cf02761b565c6b8a493be8371c9f48e946bacdae6789b79bc"
 	},
 	"stats.row": {
 		"check": "static",
