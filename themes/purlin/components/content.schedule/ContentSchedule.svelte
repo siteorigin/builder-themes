@@ -15,7 +15,6 @@
 		variant_layout = 'default',
 		so_text,
 		so_editing,
-		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -72,14 +71,14 @@
 						{/if}
 						<ol class="schedule__items" role="list">
 							{#each day.items as item (item.id)}
-								<li class={['schedule__item', so_o?.item, so_oi?.[item.id]?.item]}>
+								<li class={['schedule__item', so_o?.item]}>
 									<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
-									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time, so_oi?.[item.id]?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
+									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 									{#if has(words(item.title)) || has(words(item.details)) || has(words(item.place))}
 										<div class="schedule__entry">
-											{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</p>{/if}
-											{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details, so_oi?.[item.id]?.details]}>{item.details}</p>{/if}
-											{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class={['schedule__place', so_o?.place, so_oi?.[item.id]?.place]}>{item.place}</p>{/if}
+											{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
+											{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
+											{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class={['schedule__place', so_o?.place]}>{item.place}</p>{/if}
 										</div>
 									{/if}
 								</li>

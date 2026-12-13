@@ -291,8 +291,7 @@
 			"styleControls": [
 				"paddingBlock",
 				"rowGap"
-			],
-			"list": "items"
+			]
 		},
 		"time": {
 			"nodeId": "time",
@@ -300,8 +299,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "items"
+			]
 		},
 		"title": {
 			"nodeId": "title",
@@ -309,8 +307,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "items"
+			]
 		},
 		"action": {
 			"nodeId": "action",
@@ -338,8 +335,7 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			],
-			"list": "items"
+			]
 		},
 		"place": {
 			"nodeId": "place",
@@ -347,8 +343,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "items"
+			]
 		}
 	},
 	"variantAxes": {
