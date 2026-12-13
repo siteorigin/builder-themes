@@ -2,7 +2,7 @@
   "componentId": "block.download",
   "contractVersion": 1,
   "name": "Downloads",
-  "description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+  "description": "A file list for a reading guide, press material or an issue archive. Show the format on a tile or beside the size. Each attached document downloads under its own name.",
   "category": "content",
   "tags": [
     "download",
@@ -63,20 +63,23 @@
           "type": "string",
           "label": "Name",
           "default": "File name",
-          "required": true,
-          "sampleDefault": true
+          "sampleDefault": true,
+          "description": "Name each file you want to list.",
+          "maxLength": 160
         },
         "format": {
           "type": "string",
           "label": "Format",
           "default": "PDF",
-          "description": "The file’s format, such as PDF, DOCX or ZIP."
+          "description": "For example PDF or ZIP. Formats longer than five characters appear in the details line.",
+          "maxLength": 64
         },
         "size": {
           "type": "string",
           "label": "Size",
           "default": "",
-          "description": "As it should read, such as 240 KB or 2.4 MB."
+          "description": "As it should read, such as 240 KB or 2.4 MB.",
+          "maxLength": 75
         },
         "description": {
           "type": "string",
@@ -131,8 +134,14 @@
       ],
       "max": 12,
       "titleField": "title",
-      "min": 1,
       "sampleDefault": true
+    },
+    "unavailableLabel": {
+      "type": "string",
+      "label": "Missing file label",
+      "default": "Unavailable",
+      "description": "Shown in place of a link when the file is missing. Leave blank to hide those rows.",
+      "maxLength": 80
     }
   },
   "copyFields": [
@@ -217,6 +226,17 @@
                         },
                         {
                           "kind": "text",
+                          "id": "md-status",
+                          "tag": "span",
+                          "text": {
+                            "$prop": "unavailableLabel"
+                          },
+                          "unless": {
+                            "$item": "file"
+                          }
+                        },
+                        {
+                          "kind": "text",
                           "id": "md-description",
                           "tag": "p",
                           "text": {
@@ -225,7 +245,10 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "when": {
+                    "$item": "title"
+                  }
                 }
               ]
             }
@@ -285,15 +308,8 @@
         "background",
         "border",
         "radius",
-        "shadow",
-        "translateX",
-        "translateY",
-        "scale",
-        "transition",
-        "transitionDuration",
-        "transitionEasing",
-        "width",
-        "height"
+        "textStyle",
+        "color"
       ]
     },
     "title": {
@@ -303,6 +319,32 @@
         "textStyle",
         "color"
       ]
+    },
+    "meta": {
+      "nodeId": "meta",
+      "label": "File details",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "description": {
+      "nodeId": "description",
+      "label": "File description",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "item": {
+      "nodeId": "item",
+      "label": "File row",
+      "styleControls": [
+        "border",
+        "paddingBlock",
+        "paddingInline"
+      ],
+      "list": "files"
     }
   },
   "variantAxes": {
@@ -321,7 +363,172 @@
           "label": "Dark"
         }
       }
+    },
+    "layout": {
+      "label": "Format",
+      "prop": "variant_layout",
+      "default": "tiles",
+      "options": {
+        "tiles": {
+          "label": "File tiles"
+        },
+        "index": {
+          "label": "In the details line"
+        }
+      }
     }
   },
-  "insertAs": "element"
+  "insertAs": "element",
+  "paint": {
+    "tag": "div",
+    "classes": [
+      "download"
+    ],
+    "part": "root",
+    "rules": {
+      "base": {
+        "background": {
+          "token": "color.background"
+        },
+        "color": {
+          "token": "color.text"
+        }
+      },
+      "tone-muted": {
+        "background": {
+          "token": "color.surface-alt"
+        }
+      },
+      "tone-inverse": {
+        "background": {
+          "token": "color.inverse"
+        },
+        "color": {
+          "token": "color.on-inverse"
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "h3",
+        "classes": [
+          "download__heading"
+        ],
+        "part": "heading",
+        "rules": {
+          "base": {
+            "textStyle": "text.h3"
+          }
+        },
+        "text": {
+          "prop": "heading",
+          "tagProp": "headingLevel"
+        }
+      },
+      {
+        "tag": "ul",
+        "classes": [
+          "download__list"
+        ],
+        "part": "list",
+        "children": [
+          {
+            "tag": "li",
+            "classes": [
+              "download__item"
+            ],
+            "part": "item",
+            "children": [
+              {
+                "tag": "div",
+                "classes": [
+                  "download__row"
+                ],
+                "part": "row",
+                "children": [
+                  {
+                    "tag": "p",
+                    "classes": [
+                      "download__title"
+                    ],
+                    "part": "title",
+                    "rules": {
+                      "base": {
+                        "textStyle": "text.h3"
+                      }
+                    },
+                    "text": {
+                      "field": "title"
+                    }
+                  },
+                  {
+                    "tag": "p",
+                    "classes": [
+                      "download__tile"
+                    ],
+                    "part": "tile",
+                    "rules": {
+                      "base": {
+                        "textStyle": "text.eyebrow"
+                      }
+                    },
+                    "text": {
+                      "field": "format"
+                    }
+                  },
+                  {
+                    "tag": "p",
+                    "classes": [
+                      "download__meta"
+                    ],
+                    "part": "meta",
+                    "rules": {
+                      "base": {
+                        "textStyle": "text.small",
+                        "color": {
+                          "token": "color.muted"
+                        }
+                      },
+                      "tone-inverse": {
+                        "color": {
+                          "token": "color.on-inverse"
+                        }
+                      }
+                    },
+                    "text": {
+                      "field": "size"
+                    }
+                  },
+                  {
+                    "tag": "p",
+                    "classes": [
+                      "download__description"
+                    ],
+                    "part": "description",
+                    "rules": {
+                      "base": {
+                        "textStyle": "text.small",
+                        "color": {
+                          "token": "color.muted"
+                        }
+                      },
+                      "tone-inverse": {
+                        "color": {
+                          "token": "color.on-inverse"
+                        }
+                      }
+                    },
+                    "text": {
+                      "field": "description"
+                    }
+                  }
+                ]
+              }
+            ],
+            "each": "files"
+          }
+        ]
+      }
+    ]
+  }
 }
