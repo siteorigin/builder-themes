@@ -237,5 +237,16 @@
 				"target": "https://example.com/work"
 			}
 		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": ""
+		}
 	}
 }

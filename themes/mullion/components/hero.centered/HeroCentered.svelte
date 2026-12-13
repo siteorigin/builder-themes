@@ -189,7 +189,7 @@
 		}
 	}
 	/* SoLink omits an action without a destination. Leave no gap for its empty group. */
-	.hero__actions:where(:empty) {
+	.hero__actions:where(:not(:has(:global(.hero__action)))) {
 		display: none;
 	}
 	.hero:where(:not(.hero--reserved):not(:has(.hero__eyebrow, .hero__heading, .hero__lead, .hero__note, :global(.hero__action), .so-px-layer))) {

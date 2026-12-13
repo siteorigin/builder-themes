@@ -77,7 +77,7 @@
 		flex-direction: column;
 		row-gap: var(--so-space-sm);
 	}
-	.room:where(:empty) {
+	.room:where(:not(:has(> :global(*)))) {
 		display: none;
 	}
 	.room:where(.room--tone-muted, .room--tone-inverse) {

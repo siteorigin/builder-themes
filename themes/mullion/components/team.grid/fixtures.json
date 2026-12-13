@@ -1584,5 +1584,16 @@
 				}
 			]
 		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": []
+		}
 	}
 }

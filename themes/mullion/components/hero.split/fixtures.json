@@ -638,5 +638,16 @@
 			"lead": "",
 			"captionTitle": ""
 		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": ""
+		}
 	}
 }

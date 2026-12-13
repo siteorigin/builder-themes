@@ -108,8 +108,8 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	.wall:where(:empty),
-	.wall__details:where(:empty),
+	.wall:where(:not(:has(> :global(*)))),
+	.wall__details:where(:not(:has(> :global(*)))),
 	.wall__paper:where(:not(:has(.wall__heading, .wall__facts, :global(.wall__action), .wall__note))) {
 		display: none;
 	}

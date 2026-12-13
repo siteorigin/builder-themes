@@ -373,5 +373,16 @@
 				"target": "https://example.com/contact"
 			}
 		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": ""
+		}
 	}
 }

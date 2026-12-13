@@ -103,7 +103,7 @@
 		--strip-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
 		color: var(--so-color-on-inverse);
 	}
-	.strip:where(:empty) {
+	.strip:where(:not(:has(> :global(*)))) {
 		display: none;
 	}
 	.strip__figure {

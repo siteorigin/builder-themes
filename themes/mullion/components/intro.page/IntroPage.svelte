@@ -109,7 +109,7 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	.intro:where(:has(> .intro__inner:empty)) {
+	:global(:where(html:not([data-so-editing]))) .intro:where(:not(:has(> .intro__inner > :global(*)))) {
 		display: none;
 	}
 	/* On a phone the page's own content starts on the first screen; from tablet the title block takes more room. */

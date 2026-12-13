@@ -289,5 +289,14 @@
 			"heading": "Court House",
 			"lead": "A glazed room brings daylight back into the centre of a narrow terrace."
 		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "",
+			"lead": ""
+		}
 	}
 }

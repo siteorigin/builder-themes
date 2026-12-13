@@ -83,7 +83,7 @@
 	.work:where(.work--size-fit) {
 		width: 100%;
 	}
-	.work:where(:empty) {
+	.work:where(:not(:has(> :global(*)))) {
 		display: none;
 	}
 	.work:where(.work--tone-muted, .work--tone-inverse) {

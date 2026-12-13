@@ -421,7 +421,7 @@
 		}
 	}
 	/* SoLink omits an action without a destination. Leave no gap for its empty group. */
-	.hero__actions:where(:empty) {
+	.hero__actions:where(:not(:has(:global(.hero__action)))) {
 		display: none;
 	}
 	.hero__copy:where(:not(:has(.hero__lead, :global(.hero__action)))),

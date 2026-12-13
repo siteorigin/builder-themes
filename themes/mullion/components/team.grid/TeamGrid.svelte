@@ -100,7 +100,7 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	.team:where(:has(> .team__inner:empty)) {
+	:global(:where(html:not([data-so-editing]))) .team:where(:not(:has(> .team__inner > :global(*)))) {
 		display: none;
 	}
 	.team:where(.team--tone-muted) {

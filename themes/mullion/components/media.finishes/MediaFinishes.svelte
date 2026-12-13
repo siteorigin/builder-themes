@@ -95,7 +95,7 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	.finishes:where(:empty) {
+	.finishes:where(:not(:has(> :global(*)))) {
 		display: none;
 	}
 	.finishes:where(.finishes--tone-muted) {

@@ -78,7 +78,7 @@
 		row-gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	.sequel:where(:empty) {
+	.sequel:where(:not(:has(> :global(*)))) {
 		display: none;
 	}
 	.sequel:where(.sequel--tone-muted, .sequel--tone-inverse) {
