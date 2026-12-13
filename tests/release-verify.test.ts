@@ -37,7 +37,12 @@ function writeRelease(dir: string, id: string, version: string, change: (record:
     const bytes = Buffer.from(`${id} ${folder} ${viewport}`);
     const file = `${folder}/${id}-home-${viewport}.webp`;
     writeFileSync(join(at, file), bytes);
-    return { kit: 'main', page: 'home', viewport, file, size: bytes.length, sha256: sha256(bytes), width: viewport === 'desktop' ? 2560 : 780, height: 1600, alt: 'Home' };
+    // Each picture also lists its smaller width, a file of its own, as the Builder makes it.
+    const smallBytes = Buffer.from(`${id} ${folder} ${viewport} small`);
+    const smallFile = `${folder}/${id}-home-${viewport}-640.webp`;
+    writeFileSync(join(at, smallFile), smallBytes);
+    const sizes = [{ file: smallFile, size: smallBytes.length, sha256: sha256(smallBytes), width: 640, height: 400 }];
+    return { kit: 'main', page: 'home', viewport, file, size: bytes.length, sha256: sha256(bytes), width: viewport === 'desktop' ? 2560 : 780, height: 1600, alt: 'Home', sizes };
   };
   const covers = ['desktop', 'phone'].map((v) => picture('covers', v));
   const renders = ['desktop', 'phone'].map((v) => picture('captures', v));
