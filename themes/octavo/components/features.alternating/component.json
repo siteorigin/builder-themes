@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Numbered rows",
-	"description": "Rows of short essays, each numbered and ruled: a kicker, a title, text and an optional link, with an optional 3:2 picture on either side. Rows without a picture keep a reading measure.",
+	"description": "A series of ruled essays with optional folios and kickers. Alternate the pictures automatically or place each one individually.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -20,10 +20,11 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Three ways to read",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -67,7 +68,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "The magazine comes out in print four times a year. Everything in it, and a little more, is also online.",
 			"multiline": true,
 			"group": "Text",
@@ -80,14 +81,14 @@
 			"fields": {
 				"eyebrow": {
 					"type": "string",
-					"label": "Eyebrow",
-					"default": ""
+					"label": "Kicker",
+					"default": "",
+					"maxLength": 96
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
 					"default": "Row title",
-					"required": true,
 					"sampleDefault": true
 				},
 				"text": {
@@ -104,13 +105,17 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A 3:2 picture. Leave it empty and the row is set in text alone."
+					"description": "Leave this empty for a text-only essay."
 				},
 				"side": {
 					"type": "enum",
 					"label": "Picture side",
-					"default": "end",
+					"default": "auto",
 					"options": [
+						{
+							"value": "auto",
+							"label": "Alternate"
+						},
 						{
 							"value": "end",
 							"label": "After the text"
@@ -120,12 +125,13 @@
 							"label": "Before the text"
 						}
 					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+					"description": "Alternate counts only rows with a picture. On small screens, all pictures follow the text."
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -146,7 +152,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -162,7 +168,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "start",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -178,7 +184,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -190,6 +196,28 @@
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the rows",
+			"default": true,
+			"group": "Layout"
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"group": "Media",
+			"description": "Keep all four edges inside each frame. Useful for book covers and diagrams.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "shape",
+						"equals": "original"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -337,7 +365,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -423,8 +451,38 @@
 			"nodeId": "rowImage",
 			"label": "Row image",
 			"styleControls": [
+				"aspectRatio",
 				"objectPosition",
-				"aspectRatio"
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Row link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"rowEyebrow": {
+			"nodeId": "rowEyebrow",
+			"label": "Row kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -459,8 +517,211 @@
 				},
 				"wide": {
 					"label": "16:9 wide"
+				},
+				"portrait": {
+					"label": "Portrait (4:5)"
+				},
+				"original": {
+					"label": "Original proportions"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"rowImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"alternating",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"alternating__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"alternating__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"alternating__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"alternating__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"alternating__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"alternating__rows"
+						],
+						"part": "rows",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"alternating__row"
+								],
+								"part": "row",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"alternating__copy"
+										],
+										"part": "rowCopy",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"alternating__row-eyebrow"
+												],
+												"part": "rowEyebrow",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "eyebrow"
+												}
+											},
+											{
+												"tag": "h3",
+												"classes": [
+													"alternating__title"
+												],
+												"part": "rowTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2"
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"alternating__text"
+												],
+												"part": "rowText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "text"
+												}
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
