@@ -47,6 +47,7 @@
 	const text = visitorText();
 	// The section's anchor names its view in the page's address, so two grids of one collection keep their own.
 	const grid = productGrid(() => ({ source, collection, products, pageSize, sort, address: so_id }));
+	const filters = $derived(slot_filters && grid.canSort && grid.status !== 'idle');
 	const storeTitle = $derived(source === 'collection' && useCollectionTitle && has(grid.title));
 	const index = $derived(variant_layout === 'index');
 	const covers = $derived(imageShape !== 'none' && grid.products.some(item => item.featuredImage));
@@ -92,12 +93,13 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['product-grid__body', slot_filters && grid.canSort && 'product-grid__body--filtered']}>
-			{#if slot_filters && grid.canSort}<div class={['product-grid__filters', so_o?.filtersColumn]}>{@render slot_filters()}</div>{/if}
+		<div class={['product-grid__body', filters && 'product-grid__body--filtered']}>
+			{#if filters}<div class={['product-grid__filters', so_o?.filtersColumn]}>{@render slot_filters()}</div>{/if}
 			<div class={['product-grid__main', so_o?.main]}>
 				<ShopNote
-					status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry}
-					loadingMessage={loadingMessage.trim()} emptyMessage={emptyMessage.trim()}
+					status={grid.status === 'idle' ? 'none' : grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry}
+					loadingMessage={loadingMessage.trim()}
+					emptyMessage={emptyMessage.trim() || (grid.status === 'idle' ? text().shopUnavailable : '')}
 					errorMessage={errorMessage.trim()} retryLabel={retryLabel.trim()}
 				/>
 				{#if grid.products.length}

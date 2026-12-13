@@ -13,6 +13,7 @@
 	import ShopPrice from '../runtime/ShopPrice.svelte';
 	import ShopPurchase from '../runtime/ShopPurchase.svelte';
 	import { picture, productDetails } from '../runtime/shop.svelte.js';
+	import { visitorText } from '../runtime/visitor-text.js';
 
 	let {
 		product = null,
@@ -50,6 +51,7 @@
 		class: className = ''
 	} = $props();
 
+	const text = visitorText();
 	const shop = productDetails(() => ({ product }));
 	const enquiry = $derived(variant_content === 'enquiry');
 	const builtInGallery = $derived(variant_content === 'built-in' || enquiry);
@@ -70,8 +72,9 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['product-details__inner', so_o?.container]}>
-		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry}
-			loadingMessage={loadingMessage.trim()} emptyMessage={emptyMessage.trim()}
+		<ShopNote status={shop.status === 'idle' ? 'none' : shop.status} sampled={shop.unreached} retry={shop.retry}
+			loadingMessage={loadingMessage.trim()}
+			emptyMessage={emptyMessage.trim() || (shop.status === 'idle' ? text().shopUnavailable : '')}
 			errorMessage={errorMessage.trim()} retryLabel={retryLabel.trim()}
 		/>
 		{#if shop.product}

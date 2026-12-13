@@ -156,8 +156,9 @@
 		<div class="shop-search__found" id="{uid}-found" data-search-ignore>
 			{#if search.query.length >= 2}
 				<ShopNote
-					status={found.status} empty={!total} sampled={found.unreached} retry={found.retry}
-					loadingMessage={loadingMessage.trim()} emptyMessage={emptyMessage.trim()}
+					status={found.status === 'idle' ? 'none' : found.status} empty={!total} sampled={found.unreached} retry={found.retry}
+					loadingMessage={loadingMessage.trim()}
+					emptyMessage={emptyMessage.trim() || (found.status === 'idle' ? text().shopUnavailable : '')}
 					errorMessage={errorMessage.trim()} retryLabel={retryLabel.trim()}
 				/>
 				{#if suggest && total}

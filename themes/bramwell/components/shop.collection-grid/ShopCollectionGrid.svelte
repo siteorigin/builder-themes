@@ -8,6 +8,7 @@
 	import SoIcon from '../runtime/Icon.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
+	import { visitorText } from '../runtime/visitor-text.js';
 
 	let {
 		eyebrow = '',
@@ -33,6 +34,7 @@
 		class: className = ''
 	} = $props();
 
+	const text = visitorText();
 	const list = collectionList(() => ({ collections, count }));
 	const found = $derived(list.value ?? []);
 	const index = $derived(variant_layout === 'index');
@@ -66,8 +68,9 @@
 			</div>
 		{/if}
 		<ShopNote
-			status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry}
-			loadingMessage={loadingMessage.trim()} emptyMessage={emptyMessage.trim()}
+			status={list.status === 'idle' ? 'none' : list.status} empty={!found.length} sampled={list.unreached} retry={list.retry}
+			loadingMessage={loadingMessage.trim()}
+			emptyMessage={emptyMessage.trim() || (list.status === 'idle' ? text().shopUnavailable : '')}
 			errorMessage={errorMessage.trim()} retryLabel={retryLabel.trim()}
 		/>
 		{#if found.length}

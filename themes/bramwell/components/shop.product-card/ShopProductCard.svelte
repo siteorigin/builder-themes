@@ -8,6 +8,7 @@
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { productCard } from '../runtime/shop.svelte.js';
+	import { visitorText } from '../runtime/visitor-text.js';
 
 	let {
 		product = null,
@@ -35,6 +36,7 @@
 		class: className = ''
 	} = $props();
 
+	const text = visitorText();
 	const card = productCard(() => ({ product }));
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const featured = $derived(variant_layout === 'featured');
@@ -51,8 +53,9 @@
 >
 	<div class={['product-feature__inner', so_o?.container]}>
 		<ShopNote
-			status={card.status} sampled={card.unreached} retry={card.retry}
-			loadingMessage={loadingMessage.trim()} emptyMessage={emptyMessage.trim()}
+			status={card.status === 'idle' ? 'none' : card.status} sampled={card.unreached} retry={card.retry}
+			loadingMessage={loadingMessage.trim()}
+			emptyMessage={emptyMessage.trim() || (card.status === 'idle' ? text().shopUnavailable : '')}
 			errorMessage={errorMessage.trim()} retryLabel={retryLabel.trim()}
 		/>
 		{#if card.value}
