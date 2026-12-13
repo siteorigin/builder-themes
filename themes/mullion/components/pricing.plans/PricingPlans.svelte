@@ -394,6 +394,13 @@
 		padding-block-start: 0;
 		border-block: 0;
 	}
+	/* A full gap between services, including when the next photograph starts a new row on a phone. */
+	:where(.pricing--layout-pictures) .pricing__grid {
+		row-gap: var(--so-space-2xl);
+	}
+	:where(.pricing--layout-pictures) .pricing__plan {
+		padding-block-end: 0;
+	}
 	@container rates (width < 40rem) {
 		:where(.pricing__frame) :global(.pricing__image) {
 			aspect-ratio: 1;
@@ -403,7 +410,6 @@
 		.pricing__grid:where(.pricing--layout-pictures *) {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, (100% - 2 * var(--so-space-lg)) / 3)), 1fr));
 			column-gap: var(--so-space-lg);
-			row-gap: var(--so-space-2xl);
 		}
 		:where(.pricing--layout-pictures) .pricing__grid--pairs {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -413,8 +419,6 @@
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: subgrid;
 			row-gap: var(--so-space-md);
-			padding-block-end: 0;
-			border-block-end: 0;
 		}
 		:where(.pricing--layout-pictures) .pricing__frame {
 			grid-row: 1;
