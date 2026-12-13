@@ -101,9 +101,9 @@
 				{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
 				{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
 			{/if}
-			<ul class={['footer__list', oneRow && so_o?.linkRow]}>
+			<ul class={['footer__list', oneRow && so_o?.linkRow, variant_layout === 'blocks' && so_o?.blockLinks]}>
 				{#each column.items as item (item.id)}
-					<li class="footer__page"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+					<li class={['footer__page', variant_layout === 'blocks' && so_o?.blockTile]}><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 				{/each}
 			</ul>
 		</nav>
@@ -154,7 +154,7 @@
 	<div class={['footer__inner', so_o?.container]}>
 		{#if variant_layout === 'door'}
 			<div class="footer__front">
-				<div class="footer__door">
+				<div class={['footer__door', so_o?.doorPanel]}>
 					{@render name()}
 					{#if has(contact)}{@render reach()}{/if}
 					{@render profiles()}

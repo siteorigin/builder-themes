@@ -174,7 +174,39 @@
 			"styleControls": [
 				"maxWidth",
 				"textAlign"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--cycle-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the supporting text, on wide screens; the text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading side",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Supporting text side",
+			"styleControls": []
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -275,6 +307,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "intro",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

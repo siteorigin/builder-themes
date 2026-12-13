@@ -227,6 +227,14 @@
 				"maxWidth"
 			]
 		},
+		"tableTop": {
+			"nodeId": "tableTop",
+			"label": "Table top",
+			"styleControls": [
+				"minHeight",
+				"paddingInline"
+			]
+		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
 			"label": "Eyebrow",

@@ -51,9 +51,11 @@
 			<div class={['cycle__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['cycle__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cycle__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class={['cycle__heading-side', so_o?.headingColumn]}>
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cycle__heading', so_o?.heading]}>{heading}</svelte:element>
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cycle__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['cycle__lead-side', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['cycle__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		{#if list.length}
@@ -133,6 +135,7 @@
 	}
 
 	.cycle__intro {
+		--cycle-heading-share: 7;
 		max-width: 48rem;
 		margin-block-end: var(--so-space-xl);
 	}
@@ -262,7 +265,7 @@
 	@media (min-width: 1024px) {
 		.cycle__intro:where(:has(.cycle__heading):has(.cycle__lead)) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--cycle-heading-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 			max-width: none;

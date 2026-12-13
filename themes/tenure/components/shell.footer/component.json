@@ -336,6 +336,29 @@
 				"columnGap"
 			]
 		},
+		"doorPanel": {
+			"nodeId": "doorPanel",
+			"label": "Front door",
+			"styleControls": [
+				"maxWidth",
+				"minHeight",
+				"paddingInline"
+			]
+		},
+		"blockLinks": {
+			"nodeId": "blockLinks",
+			"label": "Blocks of links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"blockTile": {
+			"nodeId": "blockTile",
+			"label": "Block",
+			"styleControls": [
+				"minHeight"
+			]
+		},
 		"logo": {
 			"nodeId": "logo",
 			"label": "Logo",

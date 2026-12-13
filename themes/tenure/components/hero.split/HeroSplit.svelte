@@ -211,7 +211,7 @@
 	{/if}
 	<div class={['hero__stage', so_o?.stage]}>
 		{#if hasPhoto}
-			<figure class={['hero__figure', so_o?.figure]} aria-hidden={slides.length > 1 ? 'true' : undefined}>
+			<figure class={['hero__figure', so_o?.figure, stance === 'laid' && so_o?.laidPicture]} aria-hidden={slides.length > 1 ? 'true' : undefined}>
 				{#each slides as slide, index (index)}
 					{#if index === 0 || (rotates && started)}
 						<SoImage

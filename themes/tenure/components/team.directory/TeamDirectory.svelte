@@ -211,7 +211,7 @@
 		{#if atTable}
 			<div class="dir__table">
 				{@render seats(list.slice(0, nearSide), 'far')}
-				<div class={['dir__top', so_o?.intro]}>
+				<div class={['dir__top', so_o?.intro, so_o?.tableTop]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['dir__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['dir__heading', so_o?.heading]}>{heading}</svelte:element>

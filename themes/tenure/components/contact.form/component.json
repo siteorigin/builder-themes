@@ -506,6 +506,13 @@
 				"color"
 			]
 		},
+		"door": {
+			"nodeId": "door",
+			"label": "Door",
+			"styleControls": [
+				"minHeight"
+			]
+		},
 		"field": {
 			"nodeId": "field",
 			"label": "Fields",

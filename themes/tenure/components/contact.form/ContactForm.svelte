@@ -521,7 +521,7 @@
 					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
-							<label class="so-form__option">
+							<label class={['so-form__option', i === 0 && variant_layout === 'doors' && so_o?.door]}>
 								<input
 									class="so-form__toggle"
 									type={field.type === 'choice' ? 'radio' : 'checkbox'}

@@ -452,7 +452,8 @@
 			"nodeId": "list",
 			"label": "Ways",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"item": {
@@ -500,11 +501,9 @@
 			"list": "items"
 		},
 		"path": {
-			"nodeId": "picture",
+			"nodeId": "path",
 			"label": "Path picture",
-			"styleControls": [
-				"radius"
-			]
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
