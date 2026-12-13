@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "List teams and their addresses in ruled rows, a grid or a full-width directory. Add a note or a Copy button to help visitors reach the right person.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -11,7 +11,9 @@
 		"address",
 		"location",
 		"hours",
-		"get in touch"
+		"get in touch",
+		"directory",
+		"copy"
 	],
 	"icon": "contact",
 	"properties": {
@@ -19,7 +21,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -58,13 +61,13 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Use Heading 1 to open a page with its title at full size. The other levels set the place in the page outline.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Pick the address that matches your question and the right person reads it.",
+			"default": "Choose a team and send your question straight to them.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -82,12 +85,14 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Email"
+					"default": "Email",
+					"maxLength": 96
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"description": "Shown as entered. The Copy button takes this text, even when the link points elsewhere."
 				},
 				"link": {
 					"type": "link",
@@ -96,6 +101,13 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"detail": {
+					"type": "string",
+					"multiline": true,
+					"label": "Note",
+					"description": "For example, when to expect a reply or what to include.",
+					"default": ""
 				}
 			},
 			"default": [
@@ -107,7 +119,8 @@
 					"link": {
 						"type": "email",
 						"target": "support@taskline.example"
-					}
+					},
+					"detail": "Include the name of your workspace and what you tried."
 				},
 				{
 					"id": "item-2",
@@ -117,7 +130,8 @@
 					"link": {
 						"type": "email",
 						"target": "sales@taskline.example"
-					}
+					},
+					"detail": "Tell us how many people will need access."
 				},
 				{
 					"id": "item-3",
@@ -127,12 +141,133 @@
 					"link": {
 						"type": "url",
 						"target": "https://help.taskline.example"
-					}
+					},
+					"detail": "Read the setup guides and answers to common questions."
 				}
 			],
 			"max": 8,
 			"titleField": "label",
 			"sampleDefault": true
+		},
+		"pinIntro": {
+			"type": "boolean",
+			"label": "Keep introduction in view",
+			"default": false,
+			"description": "Pins the introduction beside long lists on wide screens.",
+			"group": "Text",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					},
+					"value": "center"
+				}
+			]
+		},
+		"showCopy": {
+			"type": "boolean",
+			"label": "Show Copy buttons",
+			"default": false,
+			"group": "Copy",
+			"description": "Offer to copy each value where the browser allows it.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": true
+				}
+			]
+		},
+		"copyLabel": {
+			"type": "string",
+			"label": "Copy button label",
+			"default": "Copy",
+			"group": "Copy",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 28
+		},
+		"copiedLabel": {
+			"type": "string",
+			"label": "Copied message",
+			"default": "Copied",
+			"group": "Copy",
+			"description": "Shown and announced when the address is on the clipboard.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 28
+		},
+		"copyFailedLabel": {
+			"type": "string",
+			"label": "Not copied message",
+			"default": "Select the address and copy it by hand.",
+			"group": "Copy",
+			"description": "Announced if copying fails. The address is also selected where possible.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
@@ -156,7 +291,8 @@
 		"lead",
 		"actionLabel",
 		"items.label",
-		"items.value"
+		"items.value",
+		"items.detail"
 	],
 	"outline": {
 		"root": {
@@ -254,6 +390,14 @@
 											"unless": {
 												"$item": "link"
 											}
+										},
+										{
+											"kind": "text",
+											"id": "md-detail",
+											"tag": "p",
+											"text": {
+												"$item": "detail"
+											}
 										}
 									]
 								}
@@ -286,7 +430,7 @@
 					"css": "--contact-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the contact details. Not used by Large addresses.",
+					"description": "How many twelfths of a wide screen the introduction takes when it sits beside the list.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -323,6 +467,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -354,7 +507,7 @@
 			"nodeId": "list",
 			"label": "Contact list",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"columns",
 				"gridTemplateRows",
 				"gridAutoFlow",
@@ -383,6 +536,36 @@
 				"minHeight",
 				"color",
 				"background"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Method label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Contact value",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		}
@@ -431,6 +614,9 @@
 				},
 				"directory": {
 					"label": "Large addresses, full width"
+				},
+				"grid": {
+					"label": "Contact grid"
 				}
 			}
 		}

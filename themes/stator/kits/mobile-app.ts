@@ -307,7 +307,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { question: 'How do I report a bug?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' or to the support address below. Tell us your phone, its software version and what you did.') }
           ]
         }, { variant: { tone: 'muted', layout: 'cards' } }),
-        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, onStage)
+        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', showCopy: true, lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, onStage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Questions about {siteName}: platforms, privacy and what is included.' }, (b) => [
         insideThePhone(b),

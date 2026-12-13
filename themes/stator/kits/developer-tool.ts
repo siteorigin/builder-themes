@@ -384,7 +384,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
         // Where a security report goes comes first, on its own ground, before any form it could be typed into.
-        b.place('contact.details', { eyebrow: '', heading: 'Found a security problem?', headingLevel: 'h1', items: [
+        b.place('contact.details', { eyebrow: '', heading: 'Found a security problem?', headingLevel: 'h1', showCopy: true, items: [
           { icon: 'shield-check', label: 'Security reports', value: 'security@branchkit.example', link: { type: 'email', target: 'security@branchkit.example' } }
         ], lead: 'Report it here, never in a public issue.', actionLabel: '', actionLink: NO_LINK }, { variant: { tone: 'stage', layout: 'directory' } }),
         contactForm(b, {
