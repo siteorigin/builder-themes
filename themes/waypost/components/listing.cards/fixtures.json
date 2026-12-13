@@ -4392,5 +4392,43 @@
 				}
 			}
 		}
+	},
+	"availability-marks": {
+		"props": {
+			"heading": "Availability by room",
+			"lead": "",
+			"items": [
+				{
+					"id": "auto",
+					"title": "Valley",
+					"status": "Available on request",
+					"statusKind": "auto"
+				},
+				{
+					"id": "open",
+					"title": "Riverside",
+					"status": "متاح",
+					"statusKind": "open"
+				},
+				{
+					"id": "pending",
+					"title": "Garden",
+					"status": "Réservé",
+					"statusKind": "pending"
+				},
+				{
+					"id": "closed",
+					"title": "Elm",
+					"status": "Sold",
+					"statusKind": "closed"
+				},
+				{
+					"id": "stage",
+					"title": "Hillside",
+					"status": "Available",
+					"statusKind": "stage"
+				}
+			]
+		}
 	}
 }

@@ -52,12 +52,13 @@
 	const copy = $derived(has(body) || drawings.some((plan) => has(plan.caption)) || factList.length || groups.length);
 	const action = $derived(has(actionLabel) && has(actionLink));
 	const offer = $derived(has(status) || has(price) || action);
+	const CLOSED = /^(?:(?:sold|withdrawn|fully booked|unavailable|not available|no availability)\b|let$)/i;
+	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|(?:reserved|pending)$)/i;
+	const OPEN = /^(available|for sale|to let)$/i;
 	const availability = $derived.by(() => {
-		if (statusKind !== 'auto') return statusKind;
+		if (['open', 'pending', 'closed', 'stage'].includes(statusKind)) return statusKind;
 		const words = String(status ?? '').trim();
-		if (/^(under offer|sold subject to contract|sold stc|sstc|reserved)\b/i.test(words)) return 'pending';
-		if (/^(sold|withdrawn|unavailable|not available|no availability)\b/i.test(words)) return 'closed';
-		return /^(available|for sale)$/i.test(words) ? 'open' : 'stage';
+		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
 
 	// Plan numbers count even empty rows. Removing a picture must never move its detail to another drawing.

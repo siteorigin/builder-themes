@@ -114,31 +114,31 @@
 		},
 		"statusKind": {
 			"type": "enum",
-			"label": "Status means",
+			"label": "Availability mark",
 			"default": "auto",
 			"options": [
 				{
 					"value": "auto",
-					"label": "Read it from the words (no mark unless they say)"
+					"label": "Automatic (English)"
 				},
 				{
 					"value": "open",
-					"label": "Available (solid mark)"
+					"label": "Available (solid square)"
 				},
 				{
 					"value": "pending",
-					"label": "Pending, such as under offer (a half mark)"
+					"label": "Pending (half square)"
 				},
 				{
 					"value": "closed",
-					"label": "Closed, such as sold or let (an outline, the line muted)"
+					"label": "Closed (outline)"
 				},
 				{
 					"value": "stage",
-					"label": "A stage, such as under construction (no mark)"
+					"label": "No mark"
 				}
 			],
-			"description": "Choose a mark to accompany the label. For a translated label, select the status here.",
+			"description": "Recognises common English phrases automatically. Only “Available”, “For sale” and “To let” get a solid mark. Choose a mark for other languages.",
 			"rules": [
 				{
 					"effect": "show",

@@ -81,12 +81,12 @@
 	 * with no mark.
 	 */
 	const CLOSED = /^(?:(?:sold|withdrawn|fully booked|unavailable|not available|no availability)\b|let$)/i;
-	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|reserved$)/i;
+	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|(?:reserved|pending)$)/i;
 	const OPEN = /^(available|for sale|to let)$/i;
 	const kindOf = (item) => {
 		if (!has(item.status)) return '';
 		if (['open', 'pending', 'closed', 'stage'].includes(item.statusKind)) return item.statusKind;
-		const words = item.status.trim();
+		const words = String(item.status).trim();
 		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	};
 	/**

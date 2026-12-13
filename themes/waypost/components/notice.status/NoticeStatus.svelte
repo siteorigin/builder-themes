@@ -47,7 +47,7 @@
 	 * "Available", "For sale" or "To let" on its own opens, and any other words claim nothing and show with no mark.
 	 */
 	const CLOSED = /^(?:(?:sold|withdrawn|fully booked|unavailable|not available|no availability)\b|let$)/i;
-	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|reserved$)/i;
+	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|(?:reserved|pending)$)/i;
 	const OPEN = /^(available|for sale|to let)$/i;
 	const status = $derived.by(() => {
 		if (['open', 'pending', 'closed', 'stage'].includes(statusKind)) return statusKind;

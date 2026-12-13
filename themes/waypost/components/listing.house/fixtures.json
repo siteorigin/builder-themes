@@ -1082,5 +1082,35 @@
 				}
 			}
 		}
+	},
+	"availability-auto": {
+		"props": {
+			"status": "Available on request",
+			"statusKind": "auto"
+		}
+	},
+	"availability-open-rtl": {
+		"props": {
+			"status": "متاح",
+			"statusKind": "open"
+		}
+	},
+	"availability-pending": {
+		"props": {
+			"status": "Réservé",
+			"statusKind": "pending"
+		}
+	},
+	"availability-closed": {
+		"props": {
+			"status": "Sold",
+			"statusKind": "closed"
+		}
+	},
+	"availability-stage": {
+		"props": {
+			"status": "Available",
+			"statusKind": "stage"
+		}
 	}
 }

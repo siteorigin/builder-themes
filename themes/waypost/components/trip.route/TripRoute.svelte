@@ -45,12 +45,13 @@
 	const groups = $derived([...new Set((items ?? []).filter((item) => has(item.title)).map(groupOf))]);
 	const factList = $derived((facts ?? []).filter((fact) => has(fact.label) && has(fact.value)));
 	const action = $derived(has(actionLabel) && has(actionLink));
+	const CLOSED = /^(?:(?:sold|withdrawn|fully booked|unavailable|not available|no availability)\b|let$)/i;
+	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|(?:reserved|pending)$)/i;
+	const OPEN = /^(available|for sale|to let)$/i;
 	const availability = $derived.by(() => {
-		if (statusKind !== 'auto') return statusKind;
+		if (['open', 'pending', 'closed', 'stage'].includes(statusKind)) return statusKind;
 		const words = String(status ?? '').trim();
-		if (/^(reserved|under offer|pending)\b/i.test(words)) return 'pending';
-		if (/^(fully booked|unavailable|sold|no availability|not available)\b/i.test(words)) return 'closed';
-		return /^available\b/i.test(words) ? 'open' : 'stage';
+		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
 	const offer = $derived(has(status) || has(price) || action);
 	const summary = $derived(factList.length || offer);

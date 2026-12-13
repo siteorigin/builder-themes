@@ -621,31 +621,31 @@
 				},
 				"statusKind": {
 					"type": "enum",
-					"label": "Status means",
+					"label": "Availability mark",
 					"default": "auto",
 					"options": [
 						{
 							"value": "auto",
-							"label": "Read it from the words (no mark unless they say)"
+							"label": "Automatic (English)"
 						},
 						{
 							"value": "open",
-							"label": "Can be had (a solid mark)"
+							"label": "Available (solid square)"
 						},
 						{
 							"value": "pending",
-							"label": "Pending, such as under offer (a half mark)"
+							"label": "Pending (half square)"
 						},
 						{
 							"value": "closed",
-							"label": "Closed, such as sold or let (an outline, the card muted)"
+							"label": "Closed (outline)"
 						},
 						{
 							"value": "stage",
-							"label": "A stage, such as under construction (no mark)"
+							"label": "No mark"
 						}
 					],
-					"description": "What the status says about whether the entry can be had. The words are always shown too."
+					"description": "Recognises common English phrases automatically. Only “Available”, “For sale” and “To let” get a solid mark. Choose a mark for other languages."
 				},
 				"link": {
 					"type": "link",

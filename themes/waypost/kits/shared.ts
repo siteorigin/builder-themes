@@ -48,16 +48,16 @@ export function listingFields(extra: Fields = {}): NonNullable<Fields> {
     status: text('Status', { description: 'For example Available or Under offer. Leave empty when the entry has none.' }),
     statusKind: {
       type: 'enum',
-      label: 'Status means',
+      label: 'Availability mark',
       default: 'auto',
       options: [
-        { value: 'auto', label: 'Read it from the words' },
-        { value: 'open', label: 'Can be had' },
-        { value: 'pending', label: 'Pending, such as under offer' },
-        { value: 'closed', label: 'Closed, such as sold or let' },
-        { value: 'stage', label: 'A stage, such as under construction' }
+        { value: 'auto', label: 'Automatic (English)' },
+        { value: 'open', label: 'Available (solid square)' },
+        { value: 'pending', label: 'Pending (half square)' },
+        { value: 'closed', label: 'Closed (outline)' },
+        { value: 'stage', label: 'No mark' }
       ],
-      description: 'What the status says about whether the entry can be had: it sets the mark beside the words, and a closed entry is muted.'
+      description: 'Recognises common English phrases automatically. Only “Available”, “For sale” and “To let” get a solid mark. Choose a mark for other languages.'
     },
     facts: {
       type: 'list',

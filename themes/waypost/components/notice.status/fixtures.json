@@ -276,5 +276,50 @@
 			"note": "Only with the action",
 			"linkLabel": "Request a viewing"
 		}
+	},
+	"availability-auto": {
+		"props": {
+			"label": "Available on request",
+			"statusKind": "auto"
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"availability-open-rtl": {
+		"props": {
+			"label": "متاح",
+			"statusKind": "open"
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"availability-pending": {
+		"props": {
+			"label": "Réservé",
+			"statusKind": "pending"
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"availability-closed": {
+		"props": {
+			"label": "Sold",
+			"statusKind": "closed"
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"availability-stage": {
+		"props": {
+			"label": "Available",
+			"statusKind": "stage"
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
 	}
 }
