@@ -11,6 +11,7 @@
  *   /products/field-overshirt/     Product: the sample product page (other handles come from the store's template)
  *   /about/                        The label: how the clothes are made and what they are made of
  *   /size-and-care/                Size and care: the size chart, then how to look after each fibre
+ *   /repairs/                    Repairs: what to photograph or measure before writing to the workshop
  *   /delivery-and-returns/         Delivery and returns: how it works; the store's own policy supplies the figures
  *   /contact/                      Contact
  *   /search/                       Search: the product search, at the storefront's own address for it
@@ -277,6 +278,30 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           ]
         }, { variant: { layout: 'default', spacing: 'compact' } })
       ]),
+      kitPage({ key: 'repairs', title: 'Repairs', route: '/repairs/', description: 'How to ask {siteName} about mending a pocket, replacing a button or altering a shirt.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Repairs and alterations', heading: 'Another season in it',
+          lead: 'A worn pocket, a loose button or a cuff that sits too low. Show us where the trouble is before you send anything in.',
+          image: sampleImage('alder-twill'), backLabel: 'Size and care', backLink: pageLink('size-and-care')
+        }, { variant: { layout: 'media-start', tone: 'campaign' } }),
+        b.place('pricing.menu', {
+          heading: 'What to show us', lead: 'Start with a photo of the whole piece. Then take a close-up in daylight.',
+          items: [
+            { category: 'Mending', name: 'Missing button', price: 'Send a photo', description: 'Include the buttonhole and one of the remaining buttons. Check the care label for a spare.', image: sampleImage('alder-mend') },
+            { category: 'Mending', name: 'Worn pocket', price: 'Send a photo', description: 'Turn it inside out so we can see the seam. Tell us if you’d like the patch to show.', image: sampleImage('alder-overshirt') },
+            { category: 'Mending', name: 'Hole in a knit', price: 'Send a photo', description: 'Lay the knit flat without stretching it. Put a ruler beside the hole for scale.', image: sampleImage('alder-knit') },
+            { category: 'Alterations', name: 'Shorten a sleeve', price: 'Take a measurement', description: 'Fold the cuff up to the length you want. Measure from the shoulder seam to the fold.', image: sampleImage('alder-shirt') },
+            { category: 'Alterations', name: 'Raise a hem', price: 'Take a measurement', description: 'Try the trousers on with your usual shoes. Turn up one leg and measure the depth of the fold.', image: sampleImage('alder-chino') }
+          ],
+          note: 'We’ll reply with the options, a quote and where to send the piece. Wait for that reply before posting it.'
+        }, { variant: { layout: 'default', leader: 'line' } }),
+        b.place('cta.banner', {
+          eyebrow: 'At the cutting table', heading: 'Send the photos',
+          lead: 'Attach both views and include the name of the garment. If you have the order number, add that too.',
+          primaryLabel: 'Email the workshop', primaryLink: email('hello@alderthread.example'),
+          secondaryLabel: 'Another question?', secondaryLink: pageLink('contact')
+        }, { variant: { layout: 'line', tone: 'inverse', width: 'full' } })
+      ]),
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
         // One overshirt, followed from the rail to the door and back: the shop's own edge-to-edge shelf, telling a story.
         b.place('intro.page', { eyebrow: '', heading: 'Delivery and returns', lead: 'One overshirt, from our rail to your door, and back again if it does not fit.' }, { variant: { layout: 'wide', tone: 'inverse' } }),
@@ -383,7 +408,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           items: [
             { icon: 'ruler', image: { assetId: null, alt: '' }, title: 'Which size am I?', description: 'Chest, length and sleeve for each size, and how to measure.', linkLabel: 'Size guide', link: pageLink('size-and-care') },
             { icon: 'refresh-cw', image: { assetId: null, alt: '' }, title: 'It does not fit', description: 'How to send something back, step by step.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
-            { icon: 'scissors', image: { assetId: null, alt: '' }, title: 'It needs a repair', description: 'Send us a photograph of the seam or the button, with your order number.', linkLabel: 'Email us', link: email('hello@alderthread.example') }
+            { icon: 'scissors', image: { assetId: null, alt: '' }, title: 'It needs a repair', description: 'What to photograph before you send a piece back to the workshop.', linkLabel: 'Ask about a repair', link: pageLink('repairs') }
           ]
         }, { variant: { layout: 'routes', tone: 'inverse' }, overrides: { root: { base: { paddingBlock: { token: 'space.lg' } } } } }),
         messageForm(b, { direct: 'hello@alderthread.example', heading: 'Something else?', lead: 'Write to us and we will reply by email, on working days.' }, { tone: 'muted' })
@@ -410,6 +435,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         ],
         help: [
           { label: 'Size and care', link: pageLink('size-and-care') },
+          { label: 'Repairs', link: pageLink('repairs') },
           { label: 'Delivery and returns', link: pageLink('delivery-and-returns') },
           { label: 'Contact', link: pageLink('contact') }
         ],

@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price lined up at the end of the row, a short description and badges such as GF, Vegan or 45 min.",
+	"name": "Service list and menu",
+	"description": "Group services or menu items by category. Line up fees with dots, a rule or space. Add a small picture and let the whole entry open a page.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -15,22 +15,25 @@
 		"cafe",
 		"bakery",
 		"salon",
-		"spa",
-		"clinic",
-		"treatments",
-		"rates"
+		"rates",
+		"repair",
+		"counter",
+		"workshop",
+		"price guide"
 	],
 	"icon": "list",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices"
+			"default": "Mending and alterations",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,9 +70,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on how prices are set and what they include.",
+			"default": "Start with a photo or book a fitting. We’ll confirm the cost before we begin.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
@@ -80,82 +84,135 @@
 					"type": "string",
 					"label": "Course or category",
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first.",
+					"maxLength": 86
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Item name",
+					"default": "Mend a seam",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 118
 				},
 				"price": {
 					"type": "string",
-					"label": "Price",
+					"label": "Price or short note",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none.",
+					"maxLength": 48
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 350
 				},
 				"tags": {
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas.",
+					"maxLength": 84
+				},
+				"link": {
+					"type": "link",
+					"label": "Link from this item",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Thumbnail",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"category": "Repairs",
+					"name": "Replace a button",
+					"description": "Send the spare from the care label if you still have it.",
+					"price": "Per button",
+					"tags": "By post",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"category": "Repairs",
+					"name": "Darn a fine knit",
+					"description": "Show the hole against a light background so we can see the missing stitches.",
+					"price": "By quote",
+					"tags": "Wool, Merino",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$30",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
+					"category": "Repairs",
+					"name": "Reinforce a pocket",
+					"description": "Let us know if you prefer a matching or a visible patch.",
+					"price": "By quote",
+					"tags": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
-					"category": "Second group",
-					"name": "Fourth item",
-					"price": "$40",
-					"description": "A sentence or two about the fourth item.",
-					"tags": ""
+					"category": "Alterations",
+					"name": "Shorten trousers",
+					"description": "Bring the shoes you wear most often with this pair.",
+					"price": "By fitting",
+					"tags": "In person",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
-					"category": "Second group",
-					"name": "Fifth item",
-					"price": "$50",
-					"description": "A sentence or two about the fifth item.",
-					"tags": ""
-				},
-				{
-					"id": "item-6",
-					"category": "Second group",
-					"name": "Sixth item",
-					"price": "By quote",
-					"description": "A sentence or two about the sixth item.",
-					"tags": ""
+					"category": "Alterations",
+					"name": "Adjust sleeves",
+					"description": "Button the cuff. Fold it back to show us where you want it to sit.",
+					"price": "By fitting",
+					"tags": "In person",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 100,
@@ -167,7 +224,57 @@
 			"label": "Note under the list",
 			"default": "",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"maxLength": 260
+		},
+		"initial": {
+			"type": "enum",
+			"label": "Open categories",
+			"default": "first",
+			"options": [
+				{
+					"value": "first",
+					"label": "First"
+				},
+				{
+					"value": "all",
+					"label": "All"
+				},
+				{
+					"value": "closed",
+					"label": "None"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "folds"
+					}
+				}
+			]
+		},
+		"exclusive": {
+			"type": "boolean",
+			"label": "One open at a time",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "folds"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "initial",
+						"equals": "all"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -186,7 +293,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -299,7 +408,8 @@
 			"label": "Item descriptions",
 			"styleControls": [
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"textStyle"
 			]
 		},
 		"note": {
@@ -309,6 +419,54 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Category control",
+			"styleControls": [
+				"paddingBlock",
+				"gap",
+				"minHeight"
+			]
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Thumbnail frame",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Thumbnail",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -339,66 +497,75 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"folds": {
+					"label": "Expandable categories"
+				}
+			}
+		},
+		"leader": {
+			"label": "Line to price",
+			"prop": "variant_leader",
+			"default": "dots",
+			"options": {
+				"dots": {
+					"label": "Dots"
+				},
+				"line": {
+					"label": "Fine rule"
+				},
+				"clear": {
+					"label": "Space"
 				}
 			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A neighbourhood café’s menu in two columns, by course",
+			"description": "Repairs available at a small clothing shop.",
 			"props": {
-				"eyebrow": "Menu",
-				"heading": "Breakfast until three",
-				"lead": "Everything is made here each morning.",
+				"heading": "Mending and alterations",
 				"items": [
 					{
-						"category": "Breakfast",
-						"name": "Porridge with stewed pears",
-						"price": "$9",
-						"description": "Oats, cinnamon and toasted hazelnuts",
-						"tags": "Vegan"
+						"category": "Repairs",
+						"name": "Replace a button",
+						"description": "Send the spare from the care label if you still have it.",
+						"price": "Per button",
+						"tags": "By post"
 					},
 					{
-						"category": "Breakfast",
-						"name": "Eggs on sourdough",
-						"price": "$12",
-						"description": "Two free-range eggs, poached or scrambled",
-						"tags": "V"
+						"category": "Repairs",
+						"name": "Darn a fine knit",
+						"description": "Show the hole against a light background so we can see the missing stitches.",
+						"price": "By quote",
+						"tags": "Wool, Merino"
 					},
 					{
-						"category": "Lunch",
-						"name": "Soup of the day",
-						"price": "$11",
-						"description": "With seeded bread",
-						"tags": "GF on request"
-					},
-					{
-						"category": "Lunch",
-						"name": "Roast chicken salad",
-						"price": "$16",
-						"description": "Fennel, orange and almonds",
-						"tags": "GF"
-					},
-					{
-						"category": "Drinks",
-						"name": "Flat white",
-						"price": "$5",
-						"description": "",
+						"category": "Repairs",
+						"name": "Reinforce a pocket",
+						"description": "Let us know if you prefer a matching or a visible patch.",
+						"price": "By quote",
 						"tags": ""
 					},
 					{
-						"category": "Drinks",
-						"name": "Pot of tea",
-						"price": "$4.50",
-						"description": "For one or two",
-						"tags": ""
+						"category": "Alterations",
+						"name": "Shorten trousers",
+						"description": "Bring the shoes you wear most often with this pair.",
+						"price": "By fitting",
+						"tags": "In person"
+					},
+					{
+						"category": "Alterations",
+						"name": "Adjust sleeves",
+						"description": "Button the cuff. Fold it back to show us where you want it to sit.",
+						"price": "By fitting",
+						"tags": "In person"
 					}
-				],
-				"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
-			},
-			"variants": {
-				"layout": "columns"
+				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"picture"
 	]
 }
