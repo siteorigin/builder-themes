@@ -1,0 +1,619 @@
+{
+	"empty": {
+		"props": { "points": [], "eyebrow": "", "heading": "", "lead": "" },
+		"variants": { "layout": "default", "tone": "default" },
+		"after": [
+			{
+				"component": "intro.page",
+				"props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+				"variants": { "tone": "default" }
+			}
+		]
+	},
+	"empty-rows": {
+		"props": {
+			"points": [
+				{ "title": "", "text": "", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "", "text": "", "linkLabel": "", "link": { "type": "none", "target": "" } }
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": { "layout": "default", "tone": "default" },
+		"after": [
+			{
+				"component": "intro.page",
+				"props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+				"variants": { "tone": "default" }
+			}
+		]
+	},
+	"one": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-1"
+				}
+			],
+			"heading": "Before you call",
+			"lead": ""
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"pair": {
+		"props": {
+			"points": [
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "See a room",
+					"link": { "type": "url", "target": "https://example.com/read-1" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "Ask a question",
+					"link": { "type": "url", "target": "https://example.com/read-2" },
+					"id": "point-3"
+				}
+			]
+		},
+		"variants": { "layout": "columns", "tone": "default" }
+	},
+	"three-columns": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-3"
+				}
+			],
+			"numbered": true
+		},
+		"variants": { "layout": "columns", "tone": "muted" }
+	},
+	"maximum": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-3"
+				},
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-4"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-5"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-6"
+				},
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-7"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-8"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-9"
+				},
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-10"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-11"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-12"
+				},
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-13"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-14"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-15"
+				},
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-16"
+				}
+			],
+			"showRules": true,
+			"numbered": true
+		},
+		"variants": { "layout": "columns", "tone": "inverse" }
+	},
+	"linked": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "Read the guide",
+					"link": { "type": "url", "target": "https://example.com/read-0" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "See a room",
+					"link": { "type": "url", "target": "https://example.com/read-1" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "Ask a question",
+					"link": { "type": "url", "target": "https://example.com/read-2" },
+					"id": "point-3"
+				}
+			],
+			"eyebrow": "Before the first call"
+		},
+		"variants": { "layout": "default", "tone": "muted" }
+	},
+	"ledger": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "Read the guide",
+					"link": { "type": "url", "target": "https://example.com/read-0" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "See a room",
+					"link": { "type": "url", "target": "https://example.com/read-1" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "Ask a question",
+					"link": { "type": "url", "target": "https://example.com/read-2" },
+					"id": "point-3"
+				}
+			],
+			"numbered": true
+		},
+		"variants": { "layout": "ledger", "tone": "inverse" }
+	},
+	"heavy": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "Read the guide",
+					"link": { "type": "url", "target": "https://example.com/read-0" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "See a room",
+					"link": { "type": "url", "target": "https://example.com/read-1" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "Ask a question",
+					"link": { "type": "url", "target": "https://example.com/read-2" },
+					"id": "point-3"
+				}
+			],
+			"showRules": true,
+			"ruleStyle": "strong"
+		},
+		"variants": { "layout": "columns", "tone": "muted" }
+	},
+	"plain-ledger": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-3"
+				}
+			],
+			"showRules": false
+		},
+		"variants": { "layout": "ledger", "tone": "default" }
+	},
+	"no-intro": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "Read the guide",
+					"link": { "type": "url", "target": "https://example.com/read-0" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "See a room",
+					"link": { "type": "url", "target": "https://example.com/read-1" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "Ask a question",
+					"link": { "type": "url", "target": "https://example.com/read-2" },
+					"id": "point-3"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"numbered": true
+		},
+		"variants": { "layout": "default", "tone": "inverse" }
+	},
+	"no-links": {
+		"props": {
+			"points": [
+				{
+					"title": "Measurements",
+					"text": "of the walls.",
+					"linkLabel": "Ask us for a guide",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"title": "A plan",
+					"text": "of the house.",
+					"linkLabel": "",
+					"link": { "type": "url", "target": "https://example.com/contact" }
+				}
+			]
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"text-only": {
+		"props": {
+			"points": [
+				{ "title": "", "text": "The door opens into the room.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "", "text": "The window opens out towards the garden.", "linkLabel": "", "link": { "type": "none", "target": "" } }
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"missing-words": {
+		"props": {
+			"points": [
+				{ "title": "", "text": "", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "A pencil drawing", "text": "", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "", "text": "A list of dimensions.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "", "text": "", "linkLabel": "Choose a time", "link": { "type": "url", "target": "https://example.com/contact" } }
+			]
+		},
+		"variants": { "layout": "ledger", "tone": "default" }
+	},
+	"label-only": {
+		"props": {
+			"points": [
+				{ "title": "Give us a call", "text": "", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Visit the studio", "text": "", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Plan a room", "text": "", "linkLabel": "", "link": { "type": "none", "target": "" } }
+			]
+		},
+		"variants": { "layout": "columns", "tone": "default" }
+	},
+	"long-copy": {
+		"props": {
+			"points": [
+				{
+					"title": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+					"text": "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+					"linkLabel": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+					"link": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"title": "If you are already working with someone on site,",
+					"text": "ask them to mark any load-bearing walls on the plan. A pencil outline of each room is enough for a first conversation.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-3"
+				}
+			]
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"long-columns": {
+		"props": {
+			"points": [
+				{
+					"title": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+					"text": "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+					"linkLabel": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+					"link": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"title": "If you are already working with someone on site,",
+					"text": "ask them to mark any load-bearing walls on the plan. A pencil outline of each room is enough for a first conversation.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-3"
+				}
+			],
+			"numbered": true
+		},
+		"variants": { "layout": "columns", "tone": "default" }
+	},
+	"long-ledger": {
+		"props": {
+			"points": [
+				{
+					"title": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+					"text": "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+					"linkLabel": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+					"link": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"title": "If you are already working with someone on site,",
+					"text": "ask them to mark any load-bearing walls on the plan. A pencil outline of each room is enough for a first conversation.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-3"
+				}
+			],
+			"ruleStyle": "strong"
+		},
+		"variants": { "layout": "ledger", "tone": "muted" }
+	},
+	"narrow": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "Read the guide",
+					"link": { "type": "url", "target": "https://example.com/read-0" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "See a room",
+					"link": { "type": "url", "target": "https://example.com/read-1" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "Ask a question",
+					"link": { "type": "url", "target": "https://example.com/read-2" },
+					"id": "point-3"
+				}
+			]
+		},
+		"variants": { "layout": "ledger", "tone": "default" },
+		"overrides": { "container": { "base": { "maxWidth": "22rem" } } }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"points": [
+				{
+					"title": "عند وصولك،",
+					"text": "أخبرنا بالغرفة التي تود البدء بها.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"title": "في نهاية الزيارة،",
+					"text": "نعطيك المخطط وقائمة بالخطوات التالية.",
+					"linkLabel": "تواصل معنا",
+					"link": { "type": "url", "target": "https://example.com/contact" }
+				}
+			],
+			"heading": "في أول زيارة",
+			"eyebrow": "",
+			"lead": ""
+		},
+		"variants": { "layout": "default", "tone": "muted" }
+	},
+	"rtl-ledger": {
+		"lang": "ar",
+		"props": {
+			"points": [
+				{
+					"title": "عند وصولك،",
+					"text": "أخبرنا بالغرفة التي تود البدء بها.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"title": "في نهاية الزيارة،",
+					"text": "نعطيك المخطط وقائمة بالخطوات التالية.",
+					"linkLabel": "تواصل معنا",
+					"link": { "type": "url", "target": "https://example.com/contact" }
+				}
+			],
+			"heading": "في أول زيارة",
+			"eyebrow": "",
+			"lead": "",
+			"numbered": true
+		},
+		"variants": { "layout": "ledger", "tone": "inverse" }
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"points": [
+				{ "title": "初めに、", "text": "使いにくい場所を一緒にまわります。", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "帰る前に、", "text": "先に取り組む部分を決めます。", "linkLabel": "", "link": { "type": "none", "target": "" } }
+			],
+			"heading": "お伺いする日",
+			"eyebrow": "",
+			"lead": ""
+		},
+		"variants": { "layout": "columns", "tone": "default" }
+	},
+	"with-lead": {
+		"props": {
+			"points": [
+				{
+					"title": "Bring the measurements",
+					"text": "of the walls, the windows and any furniture you want to keep.",
+					"linkLabel": "Read the guide",
+					"link": { "type": "url", "target": "https://example.com/read-0" },
+					"id": "point-1"
+				},
+				{
+					"title": "Photograph the room",
+					"text": "from the doorway and from the far corner. Take one picture when the light is at its best.",
+					"linkLabel": "See a room",
+					"link": { "type": "url", "target": "https://example.com/read-1" },
+					"id": "point-2"
+				},
+				{
+					"title": "Choose one thing to change.",
+					"text": "It might be the walk to the fridge or a chair that never gets used.",
+					"linkLabel": "Ask a question",
+					"link": { "type": "url", "target": "https://example.com/read-2" },
+					"id": "point-3"
+				}
+			],
+			"lead": "Three things that help us see where to start.",
+			"showRules": true
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	}
+}

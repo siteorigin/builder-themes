@@ -16,6 +16,7 @@
 	"content.events",
 	"content.steps",
 	"content.text",
+	"content.summary",
 	"stats.row",
 	"testimonials.grid",
 	"team.grid",

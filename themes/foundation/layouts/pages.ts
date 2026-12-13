@@ -100,22 +100,24 @@ const IN_SHORT = [
   ['Ask what we hold about you,', 'and we will reply within two working days. You can have it corrected, or have it removed.']
 ] as const;
 
-/** A policy: the whole of it in large print first, each paragraph hung from the words it turns on, then the full text. */
+/** Each short sentence has a hanging indent and a separate field for the words in green. */
 export function policyPage(b: ContentBuilder, full: string): string[] {
-  const size = 'font-size: clamp(1.375rem, 1.05rem + 1.35vw, 2.125rem); line-height: 1.42; letter-spacing: -0.01em';
   return [
-    b.el('short', 'section', { name: 'In large print', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') } } }, [
-      b.el('short-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.xl') }, phone: { gap: tok('space.lg') } } }, [
-        b.text('short-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.display'), paddingBlockEnd: tok('space.lg') }, phone: { paddingBlockEnd: '0px' } } }),
-        ...IN_SHORT.map(([turn, rest], n) =>
-          b.el(`short-${n + 1}`, 'p', { name: 'Paragraph', styles: { base: { customCss: `display: block; max-width: 30em; padding-inline-start: 2.4em; text-indent: -2.4em; text-wrap: pretty; ${size}` }, phone: { paddingInlineStart: '1.1em', customCss: 'text-indent: -1.1em' } } }, [
-            b.text(`short-${n + 1}-turn`, 'strong', turn, { name: 'Opening words', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), fontSize: '1.12em', lineHeight: '1', customCss: 'letter-spacing: inherit' } } }),
-            b.text(`short-${n + 1}-rest`, 'span', rest, { name: 'The rest' })
-          ])
-        )
-      ])
-    ]),
-    b.place('content.text', { eyebrow: '', heading: 'The same, in full', body: full }, { variant: { tone: 'muted' } })
+    b.place('content.summary', {
+      eyebrow: '',
+      heading: '{pageTitle}',
+      headingLevel: 'h1',
+      lead: '',
+      points: IN_SHORT.map(([title, text]) => ({ title, text }))
+    }, {
+      overrides: {
+        root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.2xl') } },
+        heading: { base: { textStyle: tok('text.display') } },
+        paragraph: { base: { fontSize: 'clamp(1.375rem, 1.05rem + 1.35vw, 2.125rem)', lineHeight: '1.42', letterSpacing: '-0.01em' } },
+        title: { base: { fontSize: '1.12em' } }
+      }
+    }),
+    b.place('content.text', { eyebrow: '', heading: 'The same, in full', body: full }, { variant: { layout: 'pinned', tone: 'muted' } })
   ];
 }
 
