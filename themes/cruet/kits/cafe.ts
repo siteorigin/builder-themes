@@ -1,11 +1,7 @@
 /**
- * The Morning Crumb kit: a neighbourhood café and bakery. Home opens on a centred headline and the opening facts over
- * bread across the whole width, then the signature bakes, a short menu, the story, the visit, the latest
- * notes and the advance-order invitation. Past it: the menu is the counter's own price cards, shelf by shelf, the bakes first; the story is a title page
- * over the oven; the visit stands beside the counter; orders open on a boxed cake and bagged loaves across the
- * window, with the notice, the collection and the delivery in a line under them. Seasonal notes are an editorial collection with two sample entries. Pages: Home `/`, Menu `/menu/`, Our story `/our-story/`,
- * Location and hours `/visit/`, Catering and orders `/orders/`, and the notes collection at `/notes/` (an index and
- * a page for each note). Every address is a kit page or the collection, never both.
+ * Morning Crumb, a neighbourhood café and bakery. The menu is a cabinet of price cards. A separate
+ * window display leads into the prices for whole cakes and pastry boxes. The order page takes enquiries
+ * for collection or local delivery. Seasonal notes are a small journal on the pavement board.
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -15,7 +11,7 @@ const NOTES = '@collection:notes';
 const PHONE = { phone: '+1 555 0177', phoneLink: { type: 'tel', target: '+15550177' } };
 
 export const CAFE_WEEK = hours(['Monday', 'Closed'], ['Tuesday to Friday', '7 am to 3 pm'], ['Saturday', '8 am to 3 pm'], ['Sunday', '8 am to 2 pm']);
-const HOURS_NOTE = 'Times are local. The cabinet fills as we open; order a loaf ahead to be sure of one.';
+const HOURS_NOTE = 'The cabinet fills as we open. Order a loaf ahead to be sure of one.';
 
 export const CAFE_MENU = [
   { category: 'Bakes', name: 'Butter croissant', price: '$4', description: 'Folded over two days. Baked from 6 am.', tags: '' },
@@ -24,9 +20,9 @@ export const CAFE_MENU = [
   { category: 'Bakes', name: 'Fruit tart', price: '$6', description: 'Seasonal fruit on almond cream, in a crisp case.', tags: '' },
   { category: 'Bakes', name: 'Sourdough loaf', price: '$9', description: 'Our long-fermented house loaf. Order two days ahead for a whole one.', tags: '' },
   { category: 'Coffee and tea', name: 'Flat white', price: '$4.50', description: 'Two shots of our house espresso with steamed milk.', tags: '' },
-  { category: 'Coffee and tea', name: 'Filter coffee', price: '$3.50', description: 'Brewed to order; ask what is in the pot.', tags: '' },
+  { category: 'Coffee and tea', name: 'Filter coffee', price: '$3.50', description: 'Brewed in small batches. Ask what’s in the pot.', tags: '' },
   { category: 'Coffee and tea', name: 'Cardamom latte', price: '$5.50', description: 'Espresso, steamed milk and a pinch of ground cardamom.', tags: 'Seasonal' },
-  { category: 'Coffee and tea', name: 'Loose-leaf tea', price: '$4', description: 'By the pot, with a second water.', tags: '' },
+  { category: 'Coffee and tea', name: 'Loose-leaf tea', price: '$4', description: 'A pot for one, with a refill of hot water.', tags: '' },
   { category: 'Savoury', name: 'Cheese and chive scone', price: '$4.50', description: 'Best eaten warm.', tags: 'Vegetarian' },
   { category: 'Savoury', name: 'Toast with ricotta and honey', price: '$8', description: 'On thick sourdough, with whipped ricotta and local honey.', tags: 'Vegetarian' },
   { category: 'Savoury', name: 'Ham and gruyère toastie', price: '$10', description: 'On sourdough, with a small pickle.', tags: '' },
@@ -54,7 +50,7 @@ export const CAFE_KIT: SiteKit = siteKit(
   {
     id: 'morning-crumb',
     name: 'Morning Crumb',
-    description: 'For a neighbourhood café or bakery: opens on what is baked each morning with the address and opening hours, then a short priced menu, a bread bag with the advance order and the address on it, and seasonal notes (a small blog). Includes a full café menu, the bakery’s own story, a visit page with a map and an advance-order enquiry for cakes, loaves and boxes.',
+    description: 'A bakery and café with a cabinet of price cards, a guide to cakes and pastry boxes and an advance-order form. A bread bag carries the hours and address. A pavement board announces seasonal bakes.',
     siteTypes: ['hospitality', 'shop', 'business'],
     tags: ['cafe', 'bakery', 'coffee shop', 'breakfast', 'pastry', 'sourdough', 'cake orders', 'seasonal notes'],
     sampleSiteName: 'Morning Crumb',
@@ -88,6 +84,8 @@ export const CAFE_KIT: SiteKit = siteKit(
           lead: 'Ask what’s still warm. The last tray of croissants comes out at ten.',
           linkLabel: 'See the whole menu',
           link: pageLink('menu'),
+          secondaryLinkLabel: 'Cakes and pastry boxes',
+          secondaryLink: pageLink('cakes'),
           items: CAFE_SHORT_MENU,
           note: 'Please tell us about any allergy before you order. Seasonal items change through the year.'
         }, { variant: { layout: 'excerpt', tone: 'muted' } }),
@@ -116,7 +114,66 @@ export const CAFE_KIT: SiteKit = siteKit(
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu at {siteName}: coffee, bakes, savoury and cold drinks, with prices.' }, (b) => [
         // No introduction: the cabinet itself, its title over the first shelf. A card with a badge is in butter yellow.
         b.place('pricing.menu', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Baked from six. Coffee from opening.', items: CAFE_MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; order ahead if you need a loaf on a set day.' }, { variant: { tone: 'inverse', layout: 'cabinet' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Order a loaf or a cake', lead: 'Two days of notice for loaves and boxes, a week for a celebration cake.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: 'Read the seasonal notes', secondaryLink: collectionLink('notes') }, { variant: { tone: 'muted', layout: 'band' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Order a loaf or a cake', lead: 'Two days’ notice for loaves and boxes, a week for a celebration cake.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: 'Cake and box prices', secondaryLink: pageLink('cakes') }, { variant: { tone: 'muted', layout: 'band' } })
+      ]),
+      kitPage({ key: 'cakes', title: 'Cakes and boxes', route: '/cakes/', description: 'Portions, prices and how far ahead to ask for a cake or pastry box at {siteName}.' }, (b) => [
+        b.place('pricing.special', {
+          eyebrow: 'Cakes and boxes',
+          service: 'Two days’ notice',
+          heading: 'The breakfast box',
+          headingLevel: 'h1',
+          lead: 'Three butter croissants and three almond croissants, packed together while the tops are still crisp.',
+          image: sampleImage('croissant-tray', 'Golden, flaky croissants on a dark baking tray'),
+          price: '$26', unit: 'Box of six',
+          actionLabel: 'Ask for a box', actionLink: pageLink('orders')
+        }, { variant: { layout: 'window', tone: 'brand' } }),
+        b.place('layout.counter', {
+          firstLabel: 'Two days’ notice',
+          secondLabel: 'One week’s notice',
+          thirdLabel: 'One week’s notice'
+        }, {
+          variant: { layout: 'rail', tone: 'muted' },
+          slots: {
+            first: [b.place('block.facts', {
+              heading: 'Pastry boxes', headingLevel: 'h2',
+              items: [
+                { label: 'Six butter croissants', value: '$22' },
+                { label: 'Six mixed croissants', value: '$26' },
+                { label: 'Twelve mixed croissants', value: '$50' }
+              ]
+            }, { variant: { layout: 'prices' } })],
+            second: [b.place('block.facts', {
+              heading: 'Carrot cake', headingLevel: 'h2',
+              items: [
+                { label: 'Serves 6', value: '$32' },
+                { label: 'Serves 10', value: '$48' },
+                { label: 'Serves 16', value: '$68' }
+              ]
+            }, { variant: { layout: 'prices' } })],
+            third: [b.place('block.facts', {
+              heading: 'Chocolate cake', headingLevel: 'h2',
+              items: [
+                { label: 'Serves 6', value: '$36' },
+                { label: 'Serves 10', value: '$52' },
+                { label: 'Serves 16', value: '$74' }
+              ]
+            }, { variant: { layout: 'prices' } })]
+          }
+        }),
+        b.place('faq.list', {
+          eyebrow: 'Collection and delivery', heading: 'Before you order', lead: '',
+          items: faqs(
+            ['Can you write a name on the cake?', 'Yes. Add the exact words to your enquiry. We’ll check they fit and confirm any extra cost before we bake.'],
+            ['Can you leave out nuts?', 'We use almonds and other nuts at the same counter. Tell us what you need to avoid and we’ll talk you through the ingredients before you order.'],
+            ['When can I collect?', [{ type: 'p', spans: [{ text: 'Tuesday to Sunday at 9 Cooper Street. We’ll agree a time within ' }, { text: 'our opening hours', link: pageLink('visit') }, { text: ' when we confirm the order.' }] }]],
+            ['Do you deliver?', 'For larger local orders, send your area and the time you need the boxes. We’ll check the route and include any delivery fee in our reply.']
+          )
+        }, { variant: { layout: 'stack' } }),
+        b.place('cta.banner', {
+          eyebrow: '', heading: 'What are we baking for you?', lead: 'Send the date, the size or quantity and any words for the cake. We’ll reply to confirm.',
+          primaryLabel: 'Start an enquiry', primaryLink: pageLink('orders'),
+          secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink
+        }, { variant: { layout: 'band', tone: 'inverse' } })
       ]),
       kitPage({ key: 'our-story', title: 'Our story', route: '/our-story/', description: 'How {siteName} bakes and why.' }, (b) => [
         // A loaf told by the light: mixed in the afternoon, left alone in the dark, and out of the oven by morning.
@@ -133,7 +190,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           ]
         }, { variant: { layout: 'overnight' } })
       ]),
-      kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
+      kitPage({ key: 'visit', title: 'Visit', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
         // The bakery as you walk up to it: past the flower stall, the bench under its window, the door open on the pavement.
         b.place('visit.strip', {
           eyebrow: '',
@@ -175,7 +232,10 @@ export const CAFE_KIT: SiteKit = siteKit(
         // What to know before asking (notice, collection and what is confirmed) opens the page in one line under its title.
         intro(b, {
           lead: 'Loaves, cakes and boxes, baked for the day you need them.',
-          links: [{ linkLabel: 'Go to the order form', link: { ...pageLink('orders'), anchor: 'order' } }],
+          links: [
+            { linkLabel: 'Go to the order form', link: { ...pageLink('orders'), anchor: 'order' } },
+            { linkLabel: 'Cake and box prices', link: pageLink('cakes') }
+          ],
           image: sampleImage('pickup-shelf', 'A boxed celebration cake tied with ribbon beside bagged loaves on the collection shelf'),
           facts: [
             { label: 'Notice', text: 'Two days, or a week for a celebration cake', link: { type: 'none', target: '' } },
@@ -188,8 +248,9 @@ export const CAFE_KIT: SiteKit = siteKit(
           heading: 'Order enquiry',
           lead: 'We’ll reply with what we can bake and the price. We agree the order with you before we start.',
           fields: [
-            field('Day you need it', 'date', 'date', { required: true, minDate: 'today' }),
-            field('What you need', 'order', 'textarea', { required: true, placeholder: 'For example: one carrot cake for 10, and four sourdough loaves' }),
+            field('Day you need it', 'date', 'date', { required: true, minDate: 'today', group: 'Your order', hint: 'Tuesday to Sunday. Allow two days for loaves and boxes or a week for a cake.' }),
+            field('What are you ordering?', 'bake', 'select', { options: choices('Breakfast box', 'Butter croissants', 'Carrot cake', 'Chocolate cake', 'Sourdough', 'A mix or something else'), placeholder: 'Choose a bake' }),
+            field('Quantities and any message for the cake', 'order', 'textarea', { required: true, placeholder: 'One carrot cake for 10 with “Happy birthday, Lou” and four sourdough loaves' }),
             field('Number of people', 'people', 'number', { minNumber: '1' }),
             field('Collection or delivery', 'fulfilment', 'select', { options: choices('Collect from the bakery', 'Ask about delivery'), placeholder: 'Choose one' }),
             field('Where to, if we deliver', 'delivery-area', 'text', { placeholder: 'A street or an area' }),
@@ -208,7 +269,7 @@ export const CAFE_KIT: SiteKit = siteKit(
       ]),
       ...visitorPages({
         search: 'Find a bake, check when we open or look up the notice we need for an order.',
-        links: [['Menu and prices', pageLink('menu')], ['Order ahead', pageLink('orders')], ['Location and hours', pageLink('visit')], ['Seasonal notes', collectionLink('notes')]],
+        links: [['Menu and prices', pageLink('menu')], ['Cakes and boxes', pageLink('cakes')], ['Order ahead', pageLink('orders')], ['Location and hours', pageLink('visit')], ['Seasonal notes', collectionLink('notes')]],
         purpose: 'We use the date, quantities and collection or delivery details you send to check what we can bake, price it and arrange a handover.',
         email: 'hello@example.com'
       })
@@ -261,7 +322,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           { label: PHONE.phone, link: PHONE.phoneLink },
           { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
         ],
-        legal: footerLinks(),
+        legal: [{ label: 'Seasonal notes', link: collectionLink('notes') }, ...footerLinks()],
         copyright: '© {year} {siteName}.'
       }, { variant: { layout: 'centered' } })
     ]
