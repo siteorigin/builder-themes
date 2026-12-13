@@ -53,7 +53,7 @@
 			"address": "",
 			"latitude": "",
 			"longitude": "",
-			"lead": "A sentence or two that sets out what the recording, film or map shows, and why it is here."
+			"lead": "We send the address and directions when we confirm your appointment."
 		}
 	},
 	"no-intro": {
@@ -86,7 +86,14 @@
 			"address": "شارع المثال 1، مدينة المثال",
 			"latitude": "24.7136",
 			"longitude": "46.6753",
-			"title": "مكتبنا"
+			"title": "مكتبنا",
+			"arrival": [
+				{
+					"id": "gate",
+					"label": "المدخل",
+					"detail": "استخدم بوابة الفناء والمصعد المقابل للاستقبال."
+				}
+			]
 		}
 	},
 	"narrow-intro": {
@@ -119,6 +126,141 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"arrival": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"lead": "Our office is on the second floor. Please book ahead.",
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"latitude": "53.7955",
+			"longitude": "-1.5400",
+			"title": "Northline Advisory",
+			"arrival": [
+				{
+					"id": "note-0",
+					"label": "Step-free entrance",
+					"detail": "Use the courtyard entrance. The lift is opposite reception."
+				},
+				{
+					"id": "note-1",
+					"label": "By rail",
+					"detail": "Leave by the south exit and follow the river to Saltmarket Row. The walk takes about ten minutes."
+				}
+			],
+			"caption": "Reception closes at 5 pm on weekdays.",
+			"actionLabel": "Ask about your visit",
+			"actionLink": {
+				"type": "email",
+				"target": "visits@example.com"
+			}
+		}
+	},
+	"arrival-max": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		},
+		"props": {
+			"lead": "How to find the office, the loading bay and the meeting rooms.",
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"latitude": "53.7955",
+			"longitude": "-1.5400",
+			"title": "Northline Advisory",
+			"arrival": [
+				{
+					"id": "note-0",
+					"label": "Step-free entrance",
+					"detail": "Use the courtyard entrance. The lift is opposite reception."
+				},
+				{
+					"id": "note-1",
+					"label": "By rail",
+					"detail": "Leave by the south exit and follow the river to Saltmarket Row. The walk takes about ten minutes."
+				},
+				{
+					"id": "note-2",
+					"label": "Parking",
+					"detail": "Ask for a visitor space when you book."
+				},
+				{
+					"id": "note-3",
+					"label": "Delivery entrance",
+					"detail": "The loading bay is on Mill Lane, behind the office."
+				},
+				{
+					"id": "note-4",
+					"label": "Bicycles",
+					"detail": "Racks are inside the gate, just to the left of the entrance."
+				},
+				{
+					"id": "note-5",
+					"label": "Meeting room",
+					"detail": "Take the lift to the second floor and turn left at the landing."
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550124"
+			}
+		}
+	},
+	"arrival-single": {
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "google",
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"title": "Northline Advisory",
+			"arrival": [
+				{
+					"id": "note-0",
+					"label": "Step-free entrance",
+					"detail": "Use the courtyard entrance. The lift is opposite reception."
+				}
+			]
+		}
+	},
+	"without-frame": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "Getting here",
+			"heading": "The courtyard entrance",
+			"arrival": [
+				{
+					"id": "note-0",
+					"label": "Step-free entrance",
+					"detail": "Use the courtyard entrance. The lift is opposite reception."
+				},
+				{
+					"id": "note-7",
+					"label": "Bus",
+					"detail": ""
+				}
+			],
+			"actionLabel": "Ask about your visit",
+			"actionLink": {
+				"type": "email",
+				"target": "visits@example.com"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"caption": "Unused caption",
+			"actionLabel": "Not linked"
 		}
 	}
 }
