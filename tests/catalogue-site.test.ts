@@ -4,7 +4,8 @@ import { chromium } from 'playwright';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogueIndex, CatalogueRelease, CatalogueTheme } from '@catalogue/catalogue-index';
 import { PUBLISHED_THEMES } from '@themes/index';
-import ratings from '../catalogue/ratings.json';
+import { readEditorial } from '../shared/catalogue';
+import editorial from '../catalogue/editorial.json';
 import { renderPage } from '../catalogue/site/page';
 import worker, { readIndex } from '../catalogue/site/worker';
 
@@ -79,23 +80,37 @@ describe('the catalogue home page', () => {
     expect(html).toContain('5.3 MB');
   });
 
-  it('gives each published theme one internal rating on the 0–10 scale', () => {
-    expect(Object.keys(ratings).sort()).toEqual(PUBLISHED_THEMES.map((theme) => theme.id).sort());
-    for (const [id, rating] of Object.entries(ratings)) {
-      expect(rating, id).toBeGreaterThanOrEqual(0);
-      expect(rating, id).toBeLessThanOrEqual(10);
-    }
+  it('gives each published theme, and no other, a rating on the 0–10 scale and a launch date that is an instant', () => {
+    expect(Object.keys(editorial).sort()).toEqual(PUBLISHED_THEMES.map((theme) => theme.id).sort());
+    expect(readEditorial(editorial)).toEqual(editorial);
+    const one = { rating: 8.9, launchedAt: '2026-12-12T04:32:15Z' };
+    expect(readEditorial({ foundation: { ...one, launchedAt: '2026-12-12T04:32:15.250Z' } }).foundation.launchedAt).toBe('2026-12-12T04:32:15.250Z');
+    expect(() => readEditorial({ foundation: { rating: 8.9 } })).toThrow(/foundation needs a launchedAt/);
+    expect(() => readEditorial({ foundation: { launchedAt: one.launchedAt } })).toThrow(/foundation needs a rating/);
+    expect(() => readEditorial({ foundation: { ...one, rating: 10.5 } })).toThrow(/rating from 0 to 10/);
+    expect(() => readEditorial({ foundation: { ...one, rating: '9' } })).toThrow(/rating from 0 to 10/);
+    for (const launchedAt of ['2026-02-30T00:00:00Z', '2026-12-12', '2026-12-12T04:32:15+01:00', '2026-12-12T04:32:15.1Z'])
+      expect(() => readEditorial({ foundation: { ...one, launchedAt } }), launchedAt).toThrow(/launchedAt that is an instant/);
+    expect(() => readEditorial({ foundation: { ...one, score: 1 } })).toThrow(/takes only rating and launchedAt/);
+    for (const rating of [0, 10]) expect(readEditorial({ foundation: { ...one, rating } }).foundation.rating).toBe(rating);
+    for (const rating of [-0.01, Number.NaN, Number.POSITIVE_INFINITY]) expect(() => readEditorial({ foundation: { ...one, rating } }), String(rating)).toThrow(/rating from 0 to 10/);
+    for (const id of ['1theme', 'Foundation', 'a'.repeat(41)]) expect(() => readEditorial({ [id]: one }), id).toThrow(/is not a theme ID/);
+    for (const entry of [null, 9, [one]]) expect(() => readEditorial({ foundation: entry })).toThrow(/foundation is not an object/);
+    for (const raw of [[], null, 'x']) expect(() => readEditorial(raw)).toThrow(/not an object/);
   });
 
-  it('sorts by unrounded rating without exposing scores or changing the index, leaving new themes in catalogue order', () => {
-    const ids = ['new-z', ...Object.keys(ratings).reverse(), 'new-a'];
-    const themes = ids.map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] }));
+  it('sorts by the index\'s unrounded rating without exposing scores, leaving unrated themes in catalogue order', () => {
+    // Not the authored scores: the order is the index's, a rated tie keeps catalogue order, and 0 is a rating.
+    const ratings: Record<string, number> = { low: 0, mid: 7.123457, tieA: 8.5, tieB: 8.5, near: 9.9, top: 9.987654 };
+    const ids = ['new-z', 'near', 'tieB', 'low', 'top', 'tieA', 'mid', 'new-a'];
+    const themes = ids.map((id) => theme({ id, name: id, releases: [release('1.0.0', id)], ...(id in ratings ? { rating: ratings[id] } : {}) }));
     const html = renderPage(index(themes));
     const cards = [...html.matchAll(/<li class="theme"[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
-    const rated = Object.entries(ratings).reverse().sort(([, a], [, b]) => b - a).map(([id]) => id);
-    expect(cards).toEqual([...rated, 'new-z', 'new-a']);
+    expect(cards).toEqual(['top', 'near', 'tieB', 'tieA', 'mid', 'low', 'new-z', 'new-a']);
     expect(themes.map((t) => t.id)).toEqual(ids);
-    expect(html).not.toMatch(/data-(rating|score)|"rating"/);
+    expect(html).not.toMatch(/data-(rating|score)|"rating"|&quot;rating/);
+    expect(html).not.toContain('9.987654');
+    expect(html).not.toContain('7.123457');
   });
 
   it('keeps the file and installation help when a release lacks pictures, and shows an empty catalogue without controls', () => {
