@@ -85,7 +85,7 @@
 			"label": "Ways to reach you",
 			"itemLabel": "Way",
 			"titleField": "label",
-			"max": 5,
+			"max": 6,
 			"description": "Shown under the introduction, beside the form: a phone number, an email address, where and when. One with no value is left out.",
 			"group": "Text",
 			"fields": {
@@ -577,6 +577,9 @@
 				},
 				"pass": {
 					"label": "Pass on a lanyard"
+				},
+				"letterbox": {
+					"label": "Note through a letterbox"
 				}
 			}
 		}

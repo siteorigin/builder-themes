@@ -736,7 +736,10 @@ export const CHARITY_KIT: SiteKit = siteKit(
           contacts: [
             { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
             { label: 'Phone', value: PHONE, link: { type: 'tel', target: '+15550134' } },
-            { label: 'Address', value: 'Millbrook Community Hall\n12 Cedar Lane', link: NO_LINK }
+            { label: 'Address', value: 'Millbrook Community Hall\n12 Cedar Lane', link: NO_LINK },
+            { label: 'Garden days', value: 'Saturdays, 10:00 to 13:00', link: NO_LINK },
+            { label: 'Shared table', value: 'Wednesdays, 12:00 to 14:00', link: NO_LINK },
+            { label: 'Repair workshop', value: 'Thursdays, 18:00 to 20:30', link: NO_LINK }
           ],
           fields: [
             ...WHO,
@@ -753,25 +756,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
           accessKey: '',
           formName: 'contact',
           submitLabel: 'Send message'
-        }, { variant: { tone: 'opening', layout: 'board' } }),
-        b.place(
-          'info.panel',
-          {
-            eyebrow: 'Find the hall',
-            heading: 'Visiting',
-            lead: 'All programmes take place at the hall.',
-            items: [
-              { label: 'Address', value: HALL, link: NO_LINK },
-              { label: 'Garden days', value: 'Saturdays, 10:00 to 13:00', link: NO_LINK },
-              { label: 'Shared table', value: 'Wednesdays, 12:00 to 14:00', link: NO_LINK },
-              { label: 'Repair workshop', value: 'Thursdays, 18:00 to 20:30', link: NO_LINK },
-              { label: 'Access', value: NOT_SET, link: NO_LINK }
-            ],
-            actionLabel: '',
-            actionLink: NO_LINK
-          },
-          { variant: { layout: 'beside' } }
-        )
+        }, { variant: { tone: 'opening', layout: 'letterbox' } })
       ])
     ],
     collections: [PROGRAMMES, STORIES, ROLES]

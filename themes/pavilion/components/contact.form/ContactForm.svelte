@@ -494,6 +494,10 @@
 					<path class="so-form__clip" d="M142 112h36v14h-9v24h-18v-24h-9Z" />
 				</svg>
 				<span class="so-form__slot" aria-hidden="true"></span>
+			{:else if variant_layout === 'letterbox'}
+				<!-- The inside of the front door, the note coming through its letterbox. -->
+				<span class="so-form__door" aria-hidden="true"><span class="so-form__glass"></span><span class="so-form__moulding"></span><span class="so-form__hinge"></span><span class="so-form__hinge so-form__hinge--low"></span><span class="so-form__handle"></span></span>
+				<span class="so-form__letterbox" aria-hidden="true"></span>
 			{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
@@ -1378,12 +1382,12 @@
 		border-radius: 1em;
 		background: var(--so-color-inverse);
 	}
-	.so-form__control:where(.so-form--layout-pass *) {
+	.so-form__control:where(.so-form--layout-pass *, .so-form--layout-letterbox *) {
 		padding-inline: 0.15em;
 		border-width: 0 0 2px;
 		border-radius: 0;
 	}
-	.so-form__control:where(.so-form--layout-pass select) {
+	.so-form__control:where(.so-form--layout-pass select, .so-form--layout-letterbox select) {
 		padding-inline-end: calc(var(--so-space-md) + 22px);
 	}
 	.so-form__control:where(.so-form--layout-pass .so-form__field:not(.so-form__field ~ *) > [type='text']) {
@@ -1413,6 +1417,138 @@
 		.so-form__panel:where(.so-form--layout-pass *) {
 			margin-block-start: 3rem;
 			padding-block-start: 7rem;
+		}
+	}
+
+	/*
+	 * Letterbox: the front door from inside, as tall as the section, and the form a note hanging out of its letterbox.
+	 * Under the words (a phone, a tablet) the door is as wide as the page; beside them it stands round the note.
+	 */
+	.so-form:where(.so-form--layout-letterbox) {
+		--form-door-aside: var(--so-container-gutter);
+		/* From the door's top to the note: its glass, then the letterbox. */
+		--form-door-top: 12rem;
+		/* How far the door runs past the section, which cuts it off, so it fills one of any height. */
+		--form-door-past: 200vh;
+		--form-door-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+		isolation: isolate;
+		overflow: clip;
+	}
+	.so-form__panel:where(.so-form--layout-letterbox *) {
+		position: relative;
+		margin-inline: var(--so-space-sm);
+		padding-block-start: var(--so-space-xl);
+		/* The room above the note is the panel's own, so it stands as tall as the words beside it. */
+		border: solid transparent;
+		border-width: var(--form-door-top) 0 0;
+		border-radius: 0;
+		background: padding-box linear-gradient(color-mix(in srgb, var(--so-color-text) 24%, var(--so-color-surface)), var(--so-color-surface) 1.25rem);
+	}
+	.so-form__door {
+		position: absolute;
+		z-index: -1;
+		inset-block: calc(-1 * var(--form-door-top)) calc(-1 * var(--form-door-past));
+		inset-inline: calc(-1 * var(--form-door-aside) - var(--so-space-sm));
+		border-block-start: var(--so-space-sm) solid var(--so-color-brand);
+		background: var(--so-color-accent);
+	}
+	/* The door's two raised panels, one above the letterbox's rail and one below. */
+	.so-form__moulding {
+		position: absolute;
+		inset: calc(var(--form-door-top) + 2rem) var(--so-space-sm) calc(var(--form-door-past) - var(--so-space-section) + var(--so-space-md));
+		border: 3px solid color-mix(in srgb, var(--form-door-ink) 34%, var(--so-color-accent));
+	}
+	.so-form__hinge,
+	.so-form__handle {
+		display: none;
+	}
+	/* Three panes of frosted glass, the light behind them. */
+	.so-form__glass {
+		position: absolute;
+		inset-block-start: var(--so-space-md);
+		inset-inline: calc(var(--form-door-aside) - var(--so-space-sm));
+		height: 4.75rem;
+		border: 3px solid var(--form-door-ink);
+		background:
+			linear-gradient(90deg, transparent calc(33.33% - 1.5px), var(--form-door-ink) 0 calc(33.33% + 1.5px), transparent 0 calc(66.67% - 1.5px), var(--form-door-ink) 0 calc(66.67% + 1.5px), transparent 0),
+			linear-gradient(115deg, transparent 42%, var(--so-color-surface) 0 50%, transparent 0 54%, var(--so-color-surface) 0 57%, transparent 0),
+			color-mix(in srgb, var(--so-color-brand) 22%, var(--so-color-surface));
+	}
+	/* The letterbox: its plate on the door, and the dark of the slot the note comes out of. */
+	.so-form__letterbox {
+		position: absolute;
+		inset-block-end: calc(100% - 0.5rem);
+		inset-inline: calc(-1 * var(--so-space-sm));
+		height: 4rem;
+		border: 3px solid var(--form-door-ink);
+		border-radius: var(--so-radius-sm);
+		background: linear-gradient(color-mix(in srgb, var(--so-color-surface) 88%, var(--form-door-ink)) 2.25rem, var(--form-door-ink) 2.25rem);
+	}
+	.so-form__panel:where(.so-form--layout-letterbox *)::after {
+		content: '';
+		position: absolute;
+		inset-block-start: -0.5rem;
+		inset-inline: 0;
+		height: 0.75rem;
+		background: color-mix(in srgb, var(--so-color-text) 24%, var(--so-color-surface));
+	}
+	@media (min-width: 1024px) {
+		.so-form:where(.so-form--layout-letterbox) {
+			--form-door-aside: calc(var(--so-space-2xl) + var(--so-space-sm));
+			--form-door-top: 9.5rem;
+		}
+		.so-form__panel:where(.so-form--layout-letterbox *) {
+			margin-inline: var(--form-door-aside);
+		}
+		.so-form__contact-label:where(.so-form--layout-letterbox *) {
+			flex-basis: 8.5rem;
+		}
+		.so-form__door {
+			inset-block-start: calc(-1 * var(--form-door-top) - var(--so-space-section) - var(--form-door-past));
+			inset-inline: calc(-1 * var(--form-door-aside));
+			border: var(--so-space-sm) solid var(--so-color-brand);
+			border-block-end: 0;
+		}
+		.so-form__glass {
+			inset-block-start: calc(var(--form-door-past) + var(--so-space-lg));
+			height: calc(var(--so-space-section) + var(--form-door-top) - 4rem - 2 * var(--so-space-lg) - var(--so-space-sm));
+		}
+		.so-form__moulding {
+			inset: calc(var(--form-door-past) + var(--so-space-section) + var(--form-door-top) + 1rem) var(--so-space-md) calc(var(--form-door-past) - var(--so-space-section) + var(--so-space-lg));
+		}
+		.so-form__handle {
+			position: absolute;
+			display: block;
+			inset-block-start: 50%;
+			inset-inline-start: var(--so-space-2xs);
+			width: 1.75rem;
+			height: 6rem;
+			border-radius: 1em;
+			background: radial-gradient(circle at 50% 1.6rem, color-mix(in srgb, var(--so-color-surface) 88%, var(--form-door-ink)) 0.62rem, transparent 0.66rem), var(--form-door-ink);
+		}
+		.so-form__hinge {
+			position: absolute;
+			display: block;
+			inset-block-start: calc(var(--form-door-past) + var(--so-space-section) + 3rem);
+			inset-inline-end: calc(-1 * var(--so-space-2xs));
+			width: 0.75rem;
+			height: 4rem;
+			background: var(--form-door-ink);
+		}
+		.so-form__hinge:where(.so-form__hinge--low) {
+			inset-block: auto calc(var(--form-door-past) - var(--so-space-section) + 5rem);
+		}
+	}
+	@media (forced-colors: active) {
+		.so-form__door,
+		.so-form__letterbox {
+			display: none;
+		}
+		.so-form__panel:where(.so-form--layout-letterbox *) {
+			border: 1px solid CanvasText;
+		}
+		.so-form__panel:where(.so-form--layout-letterbox *)::after {
+			content: none;
 		}
 	}
 </style>
