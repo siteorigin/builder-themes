@@ -86,7 +86,7 @@
 		{#if has(note) || has(primaryLabel)}
 			<div class={['lines__foot', so_o?.foot]}>
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['lines__note', so_o?.note]}>{note}</p>{/if}
-				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={variant_tone === 'inverse' ? 'light' : 'primary'} class={['lines__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
+				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['lines__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 			</div>
 		{/if}
 	</div>

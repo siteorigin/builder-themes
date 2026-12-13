@@ -43,9 +43,10 @@
 	const uid = $props.id();
 	const nameId = `so-crumbs:${uid}`;
 	/** Some things marked: the rest step back for them. */
-	const marked = $derived((items ?? []).some((item) => item?.bright === true));
+	const holdings = $derived((items ?? []).filter((item) => has(item?.text)));
+	const marked = $derived(holdings.some((item) => item.bright === true));
 	/** How long the words run, so an opening screen can fit them: the list on two lines, the sentence as large as its longest word allows. */
-	const thingsLength = $derived((items ?? []).reduce((sum, item) => sum + (item?.text ?? '').length + 1, 0) || 1);
+	const thingsLength = $derived(holdings.reduce((sum, item) => sum + item.text.length + 1, 0) || 1);
 	const headingLength = $derived((heading ?? '').length || 1);
 	const longestWord = $derived(Math.max(1, ...(heading ?? '').split(/\s+/).map((word) => word.length)));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
@@ -70,9 +71,13 @@
 			</nav>
 		{/if}
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['whole__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		{#if has(items)}
+		{#if holdings.length}
 			<ul role="list" class={['whole__things', so_o?.list]}>
-				{#each items as item (item.id)}<li class={['whole__thing', item.bright === true && 'whole__thing--bright']}><span data-so-text={so_text?.('items.text', item.id)}>{item.text}</span>{' '}</li>{/each}
+				{#each items as item (item.id)}
+					{#if has(item.text)}
+						<li class={['whole__thing', item.bright === true && 'whole__thing--bright']}><span data-so-text={so_text?.('items.text', item.id)}>{item.text}</span>{' '}</li>
+					{/if}
+				{/each}
 			</ul>
 		{/if}
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['whole__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
@@ -113,12 +118,12 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* Beside marked things the quiet ones step further back. */
+	/* Even the quiet items can be body size on a phone. Weight and colour together mark the selected ones. */
 	:where(.whole--marked.whole--tone-default) {
-		--whole-quiet: color-mix(in srgb, var(--so-color-brand) 56%, var(--so-color-background));
+		--whole-quiet: color-mix(in srgb, var(--so-color-brand) 76%, var(--so-color-background));
 	}
 	:where(.whole--marked.whole--tone-inverse) {
-		--whole-quiet: color-mix(in srgb, var(--so-color-accent) 46%, var(--so-color-inverse));
+		--whole-quiet: color-mix(in srgb, var(--so-color-accent) 76%, var(--so-color-inverse));
 	}
 	.whole__inner {
 		container-type: inline-size;
@@ -189,14 +194,19 @@
 	}
 	.whole__thing--bright {
 		color: var(--whole-bright);
+		font-weight: var(--so-text-button-weight);
 	}
 	.whole__heading {
 		color: var(--whole-bright);
 		font-family: var(--so-text-display-family);
-		font-size: min(17cqi, calc(425cqi / var(--whole-heading)), calc(222cqi / var(--whole-word)));
+		/* Long titles wrap at a readable size. A single compound must never shrink the page title to small print. */
+		font-size: max(var(--so-text-h3-size), min(17cqi, calc(425cqi / var(--whole-heading)), calc(222cqi / var(--whole-word))));
 		font-weight: var(--so-text-display-weight);
-		line-height: 0.94;
+		line-height: max(0.94em, calc(var(--so-text-h3-size) * var(--so-text-h3-line-height)));
 		letter-spacing: var(--so-text-display-tracking);
+	}
+	.whole__heading:where(:dir(rtl), :lang(ja), :lang(zh), :lang(ko)) {
+		line-height: 1.3;
 	}
 	.whole__foot {
 		display: flex;
@@ -215,7 +225,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		min-width: 0;
+		max-width: 100%;
 		gap: var(--so-space-sm) var(--so-space-lg);
+	}
+	/* The editor previews a label awaiting its link. The published page gets neither the button nor its gap. */
+	.whole__actions:where(:empty),
+	.whole__foot:where(:not(:has(p, a, button, span))) {
+		display: none;
 	}
 	@media (max-width: 559.98px) {
 		:where(.whole__actions) :global(.whole__action) {

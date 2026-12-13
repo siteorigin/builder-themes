@@ -65,7 +65,7 @@
 		{#if has(lead) || has(primaryLabel)}
 			<div class={['amended__foot', so_o?.foot]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['amended__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={variant_tone === 'inverse' ? 'light' : 'primary'} class={['amended__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
+				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['amended__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 			</div>
 		{/if}
 	</div>

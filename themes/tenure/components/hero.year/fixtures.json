@@ -27,7 +27,11 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
 		}
 	},
 	"long-words": {
@@ -46,7 +50,11 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
 		},
 		"variants": {
 			"tone": "muted"

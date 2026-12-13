@@ -106,7 +106,7 @@
 						{/each}
 					</ul>
 				{/if}
-				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={variant_tone === 'inverse' ? 'light' : 'primary'} class={['year__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
+				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['year__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 			</div>
 		{/if}
 	</div>

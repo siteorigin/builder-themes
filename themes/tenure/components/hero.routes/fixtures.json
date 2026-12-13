@@ -56,7 +56,15 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
 		}
 	},
 	"long-words": {
@@ -90,7 +98,11 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
 		},
 		"variants": {
 			"tone": "muted"
@@ -149,6 +161,14 @@
 			"image": {
 				"assetId": "@media:shoes-path",
 				"alt": ""
+			},
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
 			}
 		},
 		"variants": {
@@ -201,7 +221,15 @@
 				"assetId": "@media:shoes-path",
 				"alt": ""
 			},
-			"heading": "Wohin möchten Sie in den nächsten Jahren kommen?"
+			"heading": "Wohin möchten Sie in den nächsten Jahren kommen?",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
 		},
 		"variants": {
 			"layout": "path",

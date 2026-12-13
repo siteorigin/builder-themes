@@ -55,7 +55,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['ways__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['ways__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={variant_tone === 'inverse' ? 'light' : 'primary'} class={['ways__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
+						{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['ways__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 						{#if has(secondaryLabel)}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['ways__more', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>{/if}
 					</div>
 				{/if}

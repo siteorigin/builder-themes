@@ -152,7 +152,7 @@
 
 {#snippet reach()}
 	{#if reachable}
-		<div class={['intro-person__reach', so_o?.contact]}>
+		<div class={['intro-person__reach', !office && 'intro-person__reach--tone-inverse', so_o?.contact]}>
 			{#if has(contactLabel)}<svelte:element this={groupHeading} data-so-text={so_text?.('contactLabel')} class="so-visually-hidden">{contactLabel}</svelte:element>{/if}
 			<dl class="intro-person__contacts">
 				{#each contacts as row (row.id)}
@@ -171,9 +171,9 @@
 				{/each}
 			</dl>
 			{#if saves}
-				<a class={['so-btn', 'so-btn--light', 'intro-person__action', so_o?.action]} href={card} download={`${parts.join('-').toLowerCase()}.vcf`}><span data-so-text={so_text?.('saveLabel')}>{saveLabel}</span></a>
+				<a class={['so-btn', 'so-btn--primary', 'intro-person__action', so_o?.action]} href={card} download={`${parts.join('-').toLowerCase()}.vcf`}><span data-so-text={so_text?.('saveLabel')}>{saveLabel}</span></a>
 			{:else if has(primaryLabel) && has(primaryLink)}
-				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={office ? 'primary' : 'light'} class={['intro-person__action', so_o?.action]}>{primaryLabel}</SoLink>
+				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['intro-person__action', so_o?.action]}>{primaryLabel}</SoLink>
 			{/if}
 		</div>
 	{/if}

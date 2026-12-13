@@ -85,7 +85,7 @@
 			<div class={['jobs__foot', so_o?.foot]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['jobs__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['jobs__note', so_o?.note]}>{note}</p>{/if}
-				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={variant_tone === 'inverse' ? 'light' : 'primary'} class={['jobs__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
+				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['jobs__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 			</div>
 		{/if}
 	</div>

@@ -2,7 +2,19 @@
 	"actions": {
 		"props": {
 			"primaryLabel": "Request an introduction",
-			"secondaryLabel": "Our philosophy"
+			"secondaryLabel": "Our philosophy",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/philosophy"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
 		}
 	},
 	"long-words": {
@@ -18,11 +30,18 @@
 					"text": "Grundstücksverkehrsgenehmigungen."
 				}
 			],
-			"primaryLabel": "Erstgespräch vereinbaren"
+			"primaryLabel": "Erstgespräch vereinbaren",
+			"eyebrow": "Vermögensverwaltung",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"lead": "Wir kümmern uns um Ihre Anlagen und berichten Ihnen jedes Quartal."
 		},
 		"variants": {
 			"tone": "default"
-		}
+		},
+		"lang": "de"
 	},
 	"sentence-alone": {
 		"props": {
@@ -74,6 +93,183 @@
 		},
 		"variants": {
 			"layout": "page"
+		}
+	},
+	"one-holding": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": "A farm in two names."
+				}
+			],
+			"heading": "Who will run it next?",
+			"lead": "Bring everyone involved to a first meeting, at the farm or at the office."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"whole-file": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": "The company.",
+					"bright": false
+				},
+				{
+					"id": "item-2",
+					"text": "An old pension.",
+					"bright": true
+				},
+				{
+					"id": "item-3",
+					"text": "Two rentals.",
+					"bright": false
+				},
+				{
+					"id": "item-4",
+					"text": "The farmhouse.",
+					"bright": true
+				},
+				{
+					"id": "item-5",
+					"text": "A lease.",
+					"bright": false
+				},
+				{
+					"id": "item-6",
+					"text": "School fees.",
+					"bright": true
+				},
+				{
+					"id": "item-7",
+					"text": "An inheritance.",
+					"bright": false
+				},
+				{
+					"id": "item-8",
+					"text": "The loan.",
+					"bright": false
+				},
+				{
+					"id": "item-9",
+					"text": "An orchard.",
+					"bright": false
+				},
+				{
+					"id": "item-10",
+					"text": "A family trust.",
+					"bright": true
+				},
+				{
+					"id": "item-11",
+					"text": "A will.",
+					"bright": false
+				},
+				{
+					"id": "item-12",
+					"text": "A shared account.",
+					"bright": false
+				}
+			],
+			"heading": "Sorting out a lifetime of paperwork, from the papers in your desk to the accounts you can only see online",
+			"lead": "Make one list of who looks after each account, how to reach them and when to review it."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "page"
+		}
+	},
+	"empty-lines": {
+		"props": {
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "item-1",
+					"text": " ",
+					"bright": true
+				},
+				{
+					"id": "item-2",
+					"text": "The shares you inherited."
+				},
+				{
+					"id": "item-3",
+					"text": ""
+				}
+			],
+			"lead": "",
+			"primaryLabel": "Awaiting a destination",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مكتب العائلة",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "المنزل."
+				},
+				{
+					"id": "item-2",
+					"text": "حصة في الشركة.",
+					"bright": true
+				},
+				{
+					"id": "item-3",
+					"text": "مدخرات الأسرة."
+				},
+				{
+					"id": "item-4",
+					"text": "تكاليف الدراسة."
+				}
+			],
+			"heading": "مكتب واحد لشؤون العائلة",
+			"lead": "نرتّب معكم الأوراق ونراجع الحسابات في موعد تختارونه.",
+			"primaryLabel": "طلب لقاء أول",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "كيف نعمل",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "page"
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "ご家族の資産管理",
+			"heading": "将来のことを一緒に考えます。",
+			"lead": "最初のご相談では、今の暮らしと将来のご希望をお聞きします。",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "ご自宅。"
+				},
+				{
+					"id": "item-2",
+					"text": "毎月の生活費。"
+				},
+				{
+					"id": "item-3",
+					"text": "お子様の学費。"
+				}
+			]
 		}
 	}
 }
