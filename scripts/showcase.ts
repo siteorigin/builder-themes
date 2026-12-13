@@ -40,6 +40,7 @@ import { renderSiteIcons } from '@builder/main/project/image-variants';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
 import { sampleSiteName } from '../shared/sample-name';
+import { REVISION_FILE, themeTreeDigest, type ShowcaseStamp } from '../shared/run-state-tree';
 import { firstFixture, openingFixture, showcasePages, showcaseState } from './showcase-state';
 
 const root = process.cwd();
@@ -139,6 +140,10 @@ const state = STARTER
   ? createStarterState(STARTER, sampleSiteName(THEME, STARTER), true, THEME, VARIATION)
   : showcaseState({ site: THEME, packs: registered, fixture: (pack, id) => firstFixture(root, pack, id), opening: (pack, page) => openingFixture(root, pack, page), mix: MIX });
 writeProject(state, files, releases);
+// Which revision of the theme this site shows, for a new-theme gate packet: it refuses a preview serving another
+// (shared/run-state-tree.ts). Rewritten on every regeneration, so a --watch server keeps it current.
+const stamp: ShowcaseStamp = { theme: THEME, starter: STARTER ?? null, variation: VARIATION ?? null, tree: themeTreeDigest(root, THEME) };
+put(join(out, 'static', REVISION_FILE), JSON.stringify(stamp) + '\n');
 // The favicon and home-screen icons, drawn from the site's monogram as every save in the app draws them.
 setSiteIconRenderer(async (data, mime, icons, opts) => ({ ok: true, icons: await renderSiteIcons(data, mime, icons, opts) }));
 const made = await new SiteIconMaker().make(out, state, 60_000);
