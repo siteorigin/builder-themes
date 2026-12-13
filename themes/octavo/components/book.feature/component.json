@@ -684,7 +684,33 @@
 			"label": "Book cover and shadow",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"coverFocus": {
+					"css": "--book-focus",
+					"kind": "number",
+					"label": "Picture focus",
+					"description": "In the opening with the title in the picture, which part of the picture stays on show where the screen is too narrow for all of it: 0 is the start edge, 100 the end.",
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"default": 50,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Start"
+						},
+						{
+							"value": 50,
+							"label": "Middle"
+						},
+						{
+							"value": 100,
+							"label": "End"
+						}
+					]
+				}
+			}
 		},
 		"cover": {
 			"nodeId": "cover",
@@ -842,6 +868,9 @@
 				},
 				"jacket": {
 					"label": "Page opening, book on ink"
+				},
+				"landscape": {
+					"label": "Page opening, title in the picture"
 				}
 			}
 		},

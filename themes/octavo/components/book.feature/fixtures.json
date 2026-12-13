@@ -576,5 +576,20 @@
 				}
 			}
 		}
+	},
+	"landscape": {
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": []
+		},
+		"variants": {
+			"layout": "landscape"
+		}
 	}
 }

@@ -11,6 +11,9 @@
 	 * the masthead down, and its title is set like a title page beside it, very large in the reading face. The jacket's own
 	 * title and author can be typeset over the cover's artwork, so a picture with no lettering is still a book.
 	 *
+	 * Landscape is the cover opened out: a wide picture runs from edge to edge under the masthead with the title set in its
+	 * sky, as on the jacket, and the deck, the facts and the action stand on the page beneath it.
+	 *
 	 * A retailer with no link shows nothing, and with no retailer at all the whole group, its heading included, is
 	 * left out: no dead buy button, no heading over nothing. Awards, quotes and sales are never part of it.
 	 */
@@ -56,21 +59,22 @@
 	/** With no cover the entry stands on type alone, from the start edge: no empty frame holds the cover's place. */
 	const covered = $derived(has(cover));
 	const jacket = $derived(variant_layout === 'jacket');
+	const landscape = $derived(variant_layout === 'landscape' && covered);
 	/** A title page sets a short title as large as the column takes; a long one, or one with a long word, steps down. */
 	const shortTitle = $derived(String(heading ?? '').length <= 18 && String(heading ?? '').split(/\s+/).every((word) => [...word].length <= 7));
 	const longTitle = $derived(String(heading ?? '').length > 26 || String(heading ?? '').split(/\s+/).some((word) => [...word].length > 10));
 </script>
 
 <section
-	class={['book', 'so-section', `book--layout-${variant_layout}`, `book--tone-${variant_tone}`, covered && 'book--covered', jacket && `book--ink-${variant_ink}`, jacket && longTitle && 'book--long', jacket && shortTitle && 'book--short', so_o?.root, className]}
+	class={['book', 'so-section', `book--layout-${variant_layout}`, `book--tone-${variant_tone}`, covered && 'book--covered', jacket && `book--ink-${variant_ink}`, jacket && longTitle && 'book--long', jacket && shortTitle && 'book--short', landscape && 'book--wide', landscape && longTitle && 'book--long', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['book__inner', so_o?.container]}>
 		{#if covered}
 			<figure class={['book__figure', jacket ? so_o?.jacketField : so_o?.figure]}>
 				<div class={['book__jacket', so_o?.jacket]}>
-					<SoImage image={cover} fallbackAlt={heading} eager={jacket && so_eager} sizes={jacket ? '(min-width: 768px) 32vw, 60vw' : '(min-width: 768px) 25vw, 240px'} class={['book__cover', so_o?.cover]} />
-					{#if has(coverTitle) || has(coverAuthor)}
+					<SoImage image={cover} fallbackAlt={heading} eager={(jacket || landscape) && so_eager} sizes={landscape ? '(min-width: 768px) 100vw, 270vw' : jacket ? '(min-width: 768px) 32vw, 60vw' : '(min-width: 768px) 25vw, 240px'} class={['book__cover', so_o?.cover]} />
+					{#if !landscape && (has(coverTitle) || has(coverAuthor))}
 						<!-- The lettering on the jacket: part of the picture, so the title beside it is the one that is read out. -->
 						<div class="book__lettering" aria-hidden="true">
 							{#if has(coverTitle)}<span data-so-text={so_text?.('coverTitle')} class="book__lettering-title">{coverTitle}</span>{/if}
@@ -173,6 +177,7 @@
 
 	/* The jacket: the cover and the lettering set over it, sized against the cover itself. */
 	.book__jacket {
+		--book-focus: 50;
 		position: relative;
 		container-type: inline-size;
 	}
@@ -451,42 +456,42 @@
 	 * through :global().
 	 */
 	@media (max-width: 767.98px) {
-		:where(.book--covered:not(.book--layout-jacket)) .book__inner {
+		:where(.book--covered:not(.book--layout-jacket, .book--wide)) .book__inner {
 			display: grid;
 			grid-template-columns: minmax(5.5rem, 30%) minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			row-gap: 0;
 			align-items: start;
 		}
-		:where(.book--covered:not(.book--layout-jacket)) :is(.book__content, .book__head) {
+		:where(.book--covered:not(.book--layout-jacket, .book--wide)) :is(.book__content, .book__head) {
 			display: contents;
 		}
-		:where(.book--covered:not(.book--layout-jacket)) .book__eyebrow {
+		:where(.book--covered:not(.book--layout-jacket, .book--wide)) .book__eyebrow {
 			grid-column: 1 / -1;
 			grid-row: 1;
 			margin: 0 0 var(--so-space-xs);
 		}
-		:where(.book--covered:not(.book--layout-jacket)) .book__heading {
+		:where(.book--covered:not(.book--layout-jacket, .book--wide)) .book__heading {
 			grid-column: 1 / -1;
 			grid-row: 2;
 			text-wrap: balance;
 		}
-		.book__figure:where(.book--covered:not(.book--layout-jacket) .book__figure) {
+		.book__figure:where(.book--covered:not(.book--layout-jacket, .book--wide) .book__figure) {
 			grid-column: 1;
 			grid-row: 3;
 			max-width: none;
 			margin-block-start: var(--so-space-lg);
 		}
-		:where(.book--covered:not(.book--layout-jacket)) .book__subtitle {
+		:where(.book--covered:not(.book--layout-jacket, .book--wide)) .book__subtitle {
 			grid-column: 2;
 			grid-row: 3;
 			margin-block-start: var(--so-space-lg);
 		}
 		/* The Content's own gap and padding are the reading's here, where the two share no box. */
-		:where(.book--covered:not(.book--layout-jacket)) .book__content {
+		:where(.book--covered:not(.book--layout-jacket, .book--wide)) .book__content {
 			gap: var(--so-space-lg);
 		}
-		:where(.book--covered:not(.book--layout-jacket)) .book__reading {
+		:where(.book--covered:not(.book--layout-jacket, .book--wide)) .book__reading {
 			grid-column: 1 / -1;
 			display: flex;
 			flex-direction: column;
@@ -496,7 +501,7 @@
 			margin-block-start: var(--so-space-lg);
 			padding: inherit;
 		}
-		:where(.book:not(.book--layout-jacket)) .book__facts {
+		:where(.book:not(.book--layout-jacket, .book--wide)) .book__facts {
 			width: 100%;
 			max-width: none;
 		}
@@ -504,7 +509,7 @@
 
 	/* From a tablet up the cover and the text sit side by side on the site's grid, the cover on its share of it. */
 	@media (min-width: 768px) {
-		:where(.book--covered:not(.book--layout-jacket)) .book__inner {
+		:where(.book--covered:not(.book--layout-jacket, .book--wide)) .book__inner {
 			--book-columns: max(2, var(--so-grid-columns));
 			--book-span: round(max(1, min(var(--book-columns) - 1, var(--book-columns) * var(--book-split) / 12)), 1);
 			--book-line: calc(var(--book-span) + 1);
@@ -513,12 +518,12 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.book:not(.book--layout-jacket)) .book__figure {
+		:where(.book:not(.book--layout-jacket, .book--wide)) .book__figure {
 			grid-row: 1;
 			grid-column: 1 / var(--book-line);
 			max-width: none;
 		}
-		:where(.book:not(.book--layout-jacket)) .book__content {
+		:where(.book:not(.book--layout-jacket, .book--wide)) .book__content {
 			grid-row: 1;
 			grid-column: var(--book-line) / -1;
 		}
@@ -540,7 +545,7 @@
 	 * page's width instead of stopping two thirds across.
 	 */
 	@media (min-width: 72rem) {
-		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket)) .book__content:where(:has(> .book__reading > .book__facts)) {
+		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket, .book--wide)) .book__content:where(:has(> .book__reading > .book__facts)) {
 			/* The facts' columns: one more than the cover's share, but never so many that the title has under five. */
 			--book-facts-span: max(2, min(var(--book-span) + 1, var(--book-columns) - var(--book-span) - 5));
 			display: grid;
@@ -550,11 +555,11 @@
 			row-gap: var(--so-space-xl);
 		}
 		/* Every part but the facts, the description (the rich-text runtime's element) among them, keeps the middle columns. */
-		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket) .book__content:has(> .book__reading > .book__facts)) > .book__head,
-		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket) .book__content:has(> .book__reading > .book__facts) > .book__reading) > :global(*) {
+		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket, .book--wide) .book__content:has(> .book__reading > .book__facts)) > .book__head,
+		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket, .book--wide) .book__content:has(> .book__reading > .book__facts) > .book__reading) > :global(*) {
 			grid-column: 1 / calc(-1 - var(--book-facts-span));
 		}
-		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket) .book__reading) > .book__facts {
+		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket, .book--wide) .book__reading) > .book__facts {
 			grid-column: calc(-1 - var(--book-facts-span)) / -1;
 			grid-row: 1 / span 3;
 			max-width: none;
@@ -583,6 +588,104 @@
 	/* With no cover the words open the section, so they keep their own room under the masthead. */
 	@container (max-width: 41.99rem) {
 		.book__inner:where(.book--layout-jacket:not(.book--covered) .book__inner) {
+			padding-block-start: var(--so-space-lg);
+		}
+	}
+
+	/*
+	 * Landscape: the picture is the page's first rows, from edge to edge, and the kicker and the title stand in its sky in
+	 * the cover's own ink. Everything else takes the rows beneath it, on the page.
+	 */
+	.book:where(.book--wide) {
+		container-type: inline-size;
+		padding-block: 0 var(--so-space-section);
+	}
+	.book__inner:where(.book--wide .book__inner) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		gap: 0;
+	}
+	:is(.book__content, .book__head):where(.book--wide *) {
+		display: contents;
+	}
+	.book__figure:where(.book--wide .book__figure) {
+		grid-area: 1 / 1 / 4 / -1;
+		max-width: none;
+		margin-inline: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2)));
+	}
+	.book__jacket:where(.book--wide .book__jacket) {
+		container-type: normal;
+	}
+	:where(.book--wide .book__figure) :global(.book__cover) {
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		object-position: calc(var(--book-focus) * 1%) 100%;
+	}
+	.book__eyebrow:where(.book--wide .book__eyebrow) {
+		z-index: 1;
+		grid-area: 1 / 1 / auto / -1;
+		margin: 0;
+		padding-block: var(--so-space-md) var(--so-space-xs);
+		color: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.book__heading:where(.book--wide .book__heading) {
+		z-index: 1;
+		grid-area: 2 / 1 / auto / -1;
+		font-family: var(--so-font-body);
+		font-size: 21cqi;
+		line-height: 0.84;
+		font-weight: 500;
+		letter-spacing: calc(var(--so-text-display-tracking) * 1.4);
+		color: var(--so-color-on-cover-3, var(--so-color-inverse));
+		text-wrap: balance;
+	}
+	.book__heading:where(.book--wide.book--long .book__heading) {
+		font-size: 13cqi;
+		line-height: 0.92;
+	}
+	.book__subtitle:where(.book--wide .book__subtitle) {
+		max-width: 27em;
+		padding-block: var(--so-space-md);
+	}
+	.book__facts:where(.book--wide .book__facts) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-2xs) var(--so-space-md);
+		max-width: none;
+		border-block-start: 0;
+	}
+	.book__fact:where(.book--wide .book__fact) {
+		display: flex;
+		column-gap: var(--so-space-2xs);
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	.book__buy:where(.book--wide .book__buy) {
+		padding-block-start: var(--so-space-md);
+	}
+	@container (min-width: 42rem) {
+		.book__inner:where(.book--wide .book__inner) {
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.book--wide .book__figure) :global(.book__cover) {
+			aspect-ratio: 1536 / 755;
+			max-height: 56rem;
+		}
+		.book__heading:where(.book--wide .book__heading) {
+			font-size: min(calc(var(--so-text-display-size) * 3.6), 15.6cqi);
+			white-space: nowrap;
+		}
+		.book__heading:where(.book--wide.book--long .book__heading) {
+			font-size: min(calc(var(--so-text-display-size) * 2), 8cqi);
+			white-space: normal;
+		}
+		:is(.book__subtitle, .book__facts):where(.book--wide *) {
+			grid-column: 1;
+		}
+		.book__buy:where(.book--wide .book__buy) {
+			grid-area: 4 / 2 / span 2 / auto;
 			padding-block-start: var(--so-space-lg);
 		}
 	}

@@ -32,7 +32,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
   {
     id: 'author',
     name: 'Mara Linden',
-    description: 'For a novelist or nonfiction author: Home leads with the new book, an excerpt and the backlist, then a piece from the journal drawn across the page, the next reading and a newsletter signup. Includes a books catalogue with a page for each book, an events list, a journal blog, an About page and Contact.',
+    description: 'For a novelist or nonfiction author: Home opens on the new book’s cover painting with its title in the sky, then an excerpt and the backlist, then a piece from the journal drawn across the page, the next reading and a newsletter signup. Includes a books catalogue with a page for each book, an events list, a journal blog, an About page and Contact.',
     siteTypes: ['personal', 'publication'],
     tags: ['author', 'writer', 'novelist', 'books', 'book launch', 'readings', 'events', 'literary'],
     // The author's own look: salmon paper, burgundy ink and open columns.
@@ -45,10 +45,8 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           heading: 'The Salt Ledger',
           headingLevel: 'h1',
           subtitle: 'A quiet novel about a family that keeps the tide tables for a forgotten harbour, and the winter one of them stops.',
-          cover: sampleImage('cover-salt-ledger', 'Cover of The Salt Ledger: a tidal flat with a small red boat'),
-          // The artwork has no lettering, so the jacket's is typeset over it.
-          coverTitle: 'The Salt Ledger',
-          coverAuthor: 'Mara Linden',
+          // The painting on the jacket, opened out to the whole screen; its title is set in the sky as it is on the book.
+          cover: sampleImage('salt-ledger-wide', 'The painting on the cover of The Salt Ledger: a tidal river winding through a salt marsh, and a small red boat'),
           // The same facts, in the same words, as the book's own page (author-data.ts).
           facts: [
             { id: 'f1', label: 'Format', value: 'Hardback' },
@@ -61,7 +59,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           // The excerpt follows on this page, so the action goes to the catalogue, where this book leads.
           actionLabel: 'Browse the books',
           actionLink: collectionLink('books')
-        }, { variant: { layout: 'jacket' } }),
+        }, { variant: { layout: 'landscape' }, overrides: { jacket: { base: { 'var:coverFocus': 70 } } } }),
         b.place('content.text', {
           eyebrow: 'An excerpt',
           heading: 'From the first chapter',

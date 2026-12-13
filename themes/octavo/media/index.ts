@@ -44,6 +44,7 @@ export const OCTAVO_MEDIA: PackMediaSource[] = [
   picture('long-pencil', 'long-pencil.png', 'Long pencil', 'An illustration of one very long red pencil sharpened with a knife, lying flat, cut out to lie on any colour'),
   picture('three-places', 'three-places.png', 'Coast made of three places', 'An illustration of one coast with a breakwater and its light, a slipway with a red boat and an empty bench above the water, cut out to lie on any colour'),
   picture('eleven-floors', 'eleven-floors.jpg', 'Eleven floors at night', 'An illustration of an apartment building at night with one lit window on each of its eleven floors'),
+  picture('salt-ledger-wide', 'salt-ledger-wide.jpg', 'Tidal river, wide', 'An illustration of a tidal river winding through a salt marsh under an empty sky, with a small red boat'),
   picture('notebook-shelf', 'notebook-shelf.png', 'Shelf of notebooks', 'An illustration of a long shelf of old notebooks with a single green one pulled a little way out, cut out to lie on any colour'),
   picture('telephone', 'telephone.png', 'Telephone off the hook', 'An illustration of a red telephone with its receiver off the hook and its cord looped across the picture, cut out to lie on any colour'),
   picture('shelter-plan', 'shelter-plan.png', 'Bus shelter, as planned', 'A line drawing of a bus shelter with its bench dotted in, cut out to lie on any colour'),
