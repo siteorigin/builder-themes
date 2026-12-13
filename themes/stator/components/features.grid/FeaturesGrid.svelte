@@ -1,9 +1,7 @@
 <script>
 	/**
-	 * Services grid, plain: an eyebrow, a heading and supporting copy, then a list of cards, each with its own picture
-	 * or an icon, a title, a description and an optional link. Its layout options (two, three or four columns, or the
-	 * heading beside the cards) are modifier classes for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Numbered features share hairlines and subgrid rows, from the index to the optional link.
+	 * A last feature on its own fills the row. Beside a pinned heading the cells stay compact.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -16,6 +14,9 @@
 		headingLevel = 'h2',
 		lead = 'Taskline keeps a team’s plans, owners and reviews in one place, so nobody has to ask where something is.',
 		items,
+		numbered = true,
+		pictureFit = 'cover',
+		so_editing = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -27,8 +28,21 @@
 		class: className = ''
 	} = $props();
 
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const linked = (item) => has(item.linkLabel) && (so_editing || has(item.link));
+	const shown = (item) => so_editing || has(item.title) || has(item.description) || has(item.image) || linked(item);
+	const visible = $derived((items ?? []).filter(shown));
+	const count = $derived(visible.length);
+	const mixed = $derived(visible.some((item) => has(item.image)) && visible.some((item) => !has(item.image)));
+	// A short list uses only the columns it needs. With no introduction there is nothing to pin.
+	const layout = $derived.by(() => {
+		if (variant_layout === 'sticky-split' && hasIntro) return 'sticky-split';
+		if (variant_layout === 'two-columns' || count <= 2) return 'two-columns';
+		if (variant_layout === 'four-columns' && count >= 4) return 'four-columns';
+		return 'default';
+	});
+	const columns = $derived(layout === 'four-columns' ? 4 : layout === 'default' ? 3 : 2);
+	const closesRow = (item) => item === visible.at(-1) && count % columns === 1;
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -38,34 +52,36 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${layout}`, numbered && 'features--numbered', pictureFit === 'contain' && 'features--contain', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['features__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['features__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<div class={['features__title-column', so_o?.titleColumn]}><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element></div>
 				{/if}
 				{#if has(lead)}<div class={['features__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
+		{#if count}
+			<ul class={['features__grid', mixed && 'features__grid--mixed', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{:else}
-							<span class="features__mark"><SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} /></span>
-						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
-						{/if}
-					</li>
+					{#if shown(item)}
+						<li class={['features__card', has(item.image) && 'features__card--pictured', closesRow(item) && 'features__card--closing', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if has(item.image)}
+								<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							{:else if has(item.icon)}
+								<span class="features__mark"><SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} /></span>
+							{/if}
+							{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+							{#if linked(item)}
+								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -143,6 +159,13 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
+	.features__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
 	.features__lead {
 		max-width: 32em;
 		margin-block-start: var(--so-space-xs);
@@ -175,8 +198,14 @@
 		}
 	}
 
+	/* A lead without a heading starts at the same edge as the grid. */
+	:where(.features__intro:not(:has(.features__title-column))) .features__lead-column {
+		grid-column: 1 / -1;
+	}
+
 	/* The grid: one strong rule above, a hairline at the foot, hairlines between the cells. */
 	.features__grid {
+		--features-ratio: 1.6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		border-block-start: 1px solid var(--features-rule);
@@ -198,7 +227,7 @@
 		border-block-start: 0;
 	}
 	/* The index: the quiet technical voice. Alt text empty, so a screen reader hears the list's own order once. */
-	.features__card::before {
+	:where(.features--numbered) .features__card::before {
 		content: counter(feature, decimal-leading-zero);
 		content: counter(feature, decimal-leading-zero) / '';
 		align-self: center;
@@ -224,13 +253,23 @@
 		grid-column: 1 / -1;
 		grid-row: 2;
 		width: 100%;
-		aspect-ratio: 16 / 10;
+		height: auto;
+		aspect-ratio: var(--features-ratio);
 		align-self: stretch;
 		margin-block-start: var(--so-space-md);
 		border: 1px solid var(--features-line);
 		border-radius: var(--so-radius-md);
 		object-fit: cover;
 		object-position: top left;
+	}
+	:where(.features--contain .features__card) :global(.features__image) {
+		object-fit: contain;
+		object-position: center;
+		background-color: var(--so-color-surface);
+	}
+	/* Do not reserve an empty picture row above an icon in a mixed set. */
+	:where(.features__grid--mixed) .features__card:where(:not(.features__card--pictured)) {
+		grid-template-rows: auto auto auto 1fr auto;
 	}
 	.features__title {
 		grid-column: 1 / -1;
@@ -322,6 +361,19 @@
 		}
 	}
 
+	/* A short last row shares the end edge of the grid. With two of four
+	   features remaining, each can use half. Otherwise the last takes the space. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-default) .features__card:where(:nth-child(3n + 2):last-child),
+		:where(.features--layout-four-columns) .features__card:where(:nth-child(4n + 3):last-child, :nth-child(4n + 2):last-child) {
+			grid-column: span 2;
+			padding-inline-end: 0;
+		}
+		:where(.features--layout-four-columns) .features__card:where(:nth-child(4n + 1):nth-last-child(2)) {
+			grid-column: span 2;
+		}
+	}
+
 	/* Heading pinned beside the cards: the Container's split, on twelve tracks from tablet up. */
 	@media (min-width: 768px) {
 		:where(.features--layout-sticky-split) .features__inner {
@@ -356,6 +408,48 @@
 		}
 		:where(.features--layout-sticky-split) .features__card:where(:nth-child(2n + 1)) {
 			padding-inline-end: var(--so-space-lg);
+		}
+	}
+
+	/* Use a wide final cell as a short row with the explanation or picture beside the title. */
+	@media (min-width: 1024px) {
+		.features__card:where(.features__card--closing) {
+			grid-column: 1 / -1;
+			padding-inline-end: 0;
+		}
+		:where(.features:not(.features--layout-sticky-split)) .features__card--closing {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.features:not(.features--layout-sticky-split)) .features__card--closing:where(.features__card--pictured) {
+			grid-template-rows: 1fr auto auto auto 1fr;
+		}
+		:where(.features:not(.features--layout-sticky-split)) .features__card--closing:where(.features__card--pictured)::before {
+			align-self: end;
+		}
+		:where(.features:not(.features--layout-sticky-split) .features__card--closing.features__card--pictured) :global(.features__link) {
+			align-self: start;
+		}
+		:where(.features:not(.features--layout-sticky-split) .features__card--closing) .features__title,
+		:where(.features:not(.features--layout-sticky-split) .features__card--closing) :global(.features__link) {
+			grid-column: 1;
+		}
+		:where(.features:not(.features--layout-sticky-split) .features__card--closing) .features__text {
+			grid-column: 2;
+			grid-row: 3 / 6;
+			margin-block-start: var(--so-space-md);
+		}
+		:where(.features__card--closing) .features__mark { justify-self: end; }
+		:where(.features:not(.features--layout-sticky-split) .features__card--closing.features__card--pictured) .features__text {
+			grid-column: 1;
+			grid-row: 4;
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.features:not(.features--layout-sticky-split) .features__card--closing) :global(.features__image) {
+			grid-column: 2;
+			grid-row: 1 / 6;
+			margin-block-start: 0;
+			align-self: start;
 		}
 	}
 </style>
