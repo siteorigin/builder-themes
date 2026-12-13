@@ -270,7 +270,8 @@
 			],
 			"progressLabel": "Items collected before the studio visit",
 			"resetLabel": "Remove all the marks from this checklist",
-			"printLabel": "Print this page to take with you to the meeting"
+			"printLabel": "Print this page to take with you to the meeting",
+			"printOnly": false
 		}
 	},
 	"full-list": {
@@ -468,7 +469,8 @@
 			],
 			"progressLabel": "جاهز",
 			"resetLabel": "مسح العلامات",
-			"printLabel": "اطبع هذه الصفحة"
+			"printLabel": "اطبع هذه الصفحة",
+			"printOnly": false
 		}
 	},
 	"narrow": {
@@ -622,5 +624,32 @@
 				}
 			]
 		}
+	},
+	"whole-page": {
+		"props": {
+			"printLabel": "Print the page",
+			"printOnly": false
+		}
+	},
+	"two-lists": {
+		"props": {
+			"printLabel": "Print the checklist"
+		},
+		"after": [
+			{
+				"component": "content.checklist",
+				"props": {
+					"heading": "At the end of the visit",
+					"lead": "Decide when we’ll meet again.",
+					"items": [
+						{
+							"id": "time",
+							"title": "Write down a date",
+							"detail": "Check when the rest of the team can join us."
+						}
+					]
+				}
+			}
+		]
 	}
 }

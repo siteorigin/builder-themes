@@ -5,6 +5,7 @@
 	 * their labels. They still work before the count and print button arrive.
 	 * Nothing is stored or sent. Printing can leave a fresh set of boxes.
 	 */
+	import { flushSync } from 'svelte';
 	import { has } from '../runtime/util.js';
 
 	let {
@@ -16,7 +17,8 @@
 		note = '',
 		progressLabel = 'Ready',
 		resetLabel = 'Clear ticks',
-		printLabel = 'Print this page',
+		printLabel = 'Print',
+		printOnly = true,
 		printMarks = false,
 		variant_layout = 'split',
 		variant_mode = 'check',
@@ -47,10 +49,23 @@
 	let checked = $state([]);
 	const done = $derived(tasks.filter((item) => checked.includes(item.id)).length);
 	const tools = $derived(available && (has(printLabel) || (interactive && (has(progressLabel) || has(resetLabel)))));
+
+	// Apply the list view before the browser takes its print snapshot. The
+	// browser's own Print command still prints the whole page.
+	let printing = $state(false);
+	function printGuide() {
+		if (so_editing) return;
+		flushSync(() => (printing = printOnly));
+		window.print();
+	}
 </script>
+
+<svelte:window onafterprint={() => (printing = false)} />
 
 <section
 	class={['tasks', 'so-section', `tasks--layout-${variant_layout}`, `tasks--mode-${variant_mode}`, `tasks--tone-${variant_tone}`, !printMarks && 'tasks--fresh', so_o?.root, className]}
+	class:tasks--printing={printing}
+	data-print-list={printing || undefined}
 	hidden={empty && !so_editing} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['tasks__measure', so_o?.container]}>
@@ -83,7 +98,7 @@
 								<button type="button" class={['tasks__button', so_o?.reset]} data-so-text={so_text?.('resetLabel')} aria-disabled={done === 0} onclick={() => (checked = [])}>{resetLabel}</button>
 							{/if}
 							{#if has(printLabel)}
-								<button type="button" class={['tasks__button', so_o?.print]} data-so-text={so_text?.('printLabel')} onclick={() => !so_editing && window.print()}>{printLabel}</button>
+								<button type="button" class={['tasks__button', so_o?.print]} data-so-text={so_text?.('printLabel')} onclick={printGuide}>{printLabel}</button>
 							{/if}
 						</div>
 					{/if}
@@ -401,12 +416,40 @@
 		}
 	}
 	@media print {
+		/* Follow the selected list through any enclosing layout. Keep
+		   its notes and resources on the same sheet where possible. */
+		:global(:where(body, body *)):has(.tasks--printing) > :global(:where(:not([data-print-list], :has([data-print-list])))) {
+			display: none !important;
+		}
+		:global(:where(body *)):has(.tasks--printing) {
+			display: contents !important;
+		}
+		:global(:where(html, body)):has(.tasks--printing),
+		.tasks--printing {
+			color-scheme: light;
+			background: Canvas;
+			color: CanvasText;
+		}
+		.tasks--printing {
+			--tasks-quiet: CanvasText;
+			--tasks-line: color-mix(in srgb, CanvasText 30%, Canvas);
+			padding: 0;
+		}
+		.tasks__rows {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--so-space-lg);
+			break-inside: avoid;
+		}
 		.tasks__tools,
 		:where(.tasks--fresh) .tasks__square::after {
 			display: none;
 		}
-		.tasks__item {
+		.tasks__item,
+		.tasks__resources {
 			break-inside: avoid;
+		}
+		.tasks__item {
+			--tasks-padding: var(--so-space-sm);
 		}
 	}
 </style>

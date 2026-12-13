@@ -2,7 +2,7 @@
 	"componentId": "content.checklist",
 	"contractVersion": 1,
 	"name": "Preparation checklist",
-	"description": "Help clients get ready for a visit or sitting. They can tick tasks and print a copy of the page. The ticks stay on the page and are never submitted. A numbered list works as a reading guide.",
+	"description": "Help clients get ready for a visit or sitting. They can tick tasks and print the list on its own or with the page. The ticks stay in the browser. A numbered list works as a reading guide.",
 	"category": "content",
 	"tags": [
 		"checklist",
@@ -177,9 +177,16 @@
 		"printLabel": {
 			"type": "string",
 			"label": "Print button",
-			"default": "Print this page",
+			"default": "Print",
 			"maxLength": 48,
-			"description": "Opens the print dialog for the page. Clear to omit the button.",
+			"description": "Opens the print dialog. Clear to omit the button.",
+			"group": "Tools"
+		},
+		"printOnly": {
+			"type": "boolean",
+			"label": "Print just the list",
+			"default": true,
+			"description": "Leave the rest of the page out when visitors use the Print button here. The list includes its notes and resources.",
 			"group": "Tools"
 		},
 		"printMarks": {

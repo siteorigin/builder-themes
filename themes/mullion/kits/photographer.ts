@@ -198,8 +198,8 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'If you need a different pace',
           text: 'Tell Mira about seating, step-free access, breaks or a quieter place when you book. You can bring someone along.',
-          actionLabel: 'Talk through the session',
-          actionLink: pageLink('contact')
+          actionLabel: 'hello@mirafield.example',
+          actionLink: { type: 'email', target: 'hello@mirafield.example' }
         });
         const pair = b.place('media.sequel', {
           heading: 'Two portraits, a few frames apart',
@@ -222,7 +222,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             primaryLink: pageLink('services')
           }, { variant: { layout: 'media-start', width: 'full' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
           b.place('content.checklist', {
+            eyebrow: 'Before your portrait session',
             heading: 'A few things to think about',
+            printLabel: 'Print the checklist',
             lead: 'An hour in front of a camera can feel a long time. Bring something you like doing and Mira can start with that.',
             items: [
               { id: 'where', group: 'Before you meet', title: 'Choose a familiar place', detail: 'A kitchen table, the end of the pier, the bench where you work. Tell Mira what happens there on an ordinary day.' },
