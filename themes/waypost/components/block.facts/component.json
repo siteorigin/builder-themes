@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A short ruled list of facts, with optional links. Labels move above their values in a narrow column. Choose a two-column ledger or a grid to compare details.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -65,7 +65,8 @@
 					"label": "Label",
 					"default": "Label",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 110
 				},
 				"value": {
 					"type": "string",
@@ -126,12 +127,20 @@
 			"titleField": "label",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"emptyValue": {
+			"type": "string",
+			"label": "When a value is missing",
+			"default": "—",
+			"description": "Shown beside a label while its value is unknown.",
+			"maxLength": 60
 		}
 	},
 	"copyFields": [
 		"heading",
 		"items.label",
-		"items.value"
+		"items.value",
+		"emptyValue"
 	],
 	"outline": {
 		"root": {
@@ -191,7 +200,9 @@
 													"kind": "text",
 													"id": "md-none",
 													"tag": "span",
-													"text": "—",
+													"text": {
+														"$prop": "emptyValue"
+													},
 													"unless": {
 														"$item": "value"
 													}
@@ -233,7 +244,10 @@
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "label"
+									}
 								}
 							]
 						}
@@ -271,12 +285,37 @@
 			"nodeId": "row",
 			"label": "Fact",
 			"styleControls": [
-				"gridTemplate",
 				"paddingBlock",
 				"border",
 				"gap"
 			],
-			"list": "items"
+			"list": "items",
+			"variables": {
+				"labelWidth": {
+					"css": "--facts-label-width",
+					"kind": "number",
+					"label": "Label width",
+					"description": "Share of the row for the label when labels sit beside the values.",
+					"min": 22,
+					"max": 56,
+					"step": 2,
+					"default": 38,
+					"presets": [
+						{
+							"label": "Short labels",
+							"value": 26
+						},
+						{
+							"label": "Balanced",
+							"value": 38
+						},
+						{
+							"label": "Long labels",
+							"value": 50
+						}
+					]
+				}
+			}
 		},
 		"label": {
 			"nodeId": "label",
@@ -318,6 +357,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"plain": {
+					"label": "On the surrounding background"
 				}
 			}
 		},
@@ -338,5 +380,12 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"items.value": {
+			"has": [
+				"items.label"
+			]
+		}
+	}
 }
