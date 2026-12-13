@@ -1,25 +1,21 @@
 <script>
-	/**
-	 * Menu / price list: an eyebrow, a heading and supporting copy, then the items grouped under their course or
-	 * category, each with its name, its price, a short description and badges, and a note after them. Its options set the
-	 * tone, and whether the categories sit beside their items or the items run in two columns.
-	 *
-	 * Items that name the same category are listed together under it, in the order each is first named; items that name
-	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
-	 * Badges field.
-	 */
+	/** A ruled price list. Services can link to the full job, with each group always visible or opened by its name. */
+	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = '',
-		heading = 'Prices',
+		eyebrow = 'Plumbing',
+		heading = 'Common jobs',
 		headingLevel = 'h2',
-		lead = 'A sentence on how prices are set and what they include.',
+		lead = 'These starting prices cover the visit and labour. We quote for parts before fitting them.',
 		items,
+		leaders = true,
+		openFirst = true,
 		note = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -30,7 +26,7 @@
 	/** Each category's heading sits one level below the section's (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	/** A value's words, a number a collection's field gives among them. */
-	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	const words = (value) => ((typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
 	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
 	/**
@@ -50,11 +46,41 @@
 		}
 		return [plain, ...named].filter((g) => g.items.length);
 	});
+	const firstCategory = $derived(groups.find((group) => has(group.label)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// Digits and currency signs have no strong direction. Keep a range in the order it was entered.
+	const numeric = (value) => /\p{Nd}/u.test(value) && !/\p{L}/u.test(value);
 </script>
 
+{#snippet rows(group)}
+	<ul class="menu__items">
+		{#each group.items as item (item.id)}
+			<li class={['menu__item', so_o?.item]}>
+				{#if has(item.name)}
+					<p class={['menu__name', so_o?.name]}>
+						{#if has(item.link?.href)}
+							<SoLink link={item.link} data-so-text={so_text?.('items.name', item.id)} appearance="plain" class="menu__link">{item.name}</SoLink>
+						{:else}
+							<span data-so-text={so_text?.('items.name', item.id)}>{item.name}</span>
+						{/if}
+					</p>
+				{/if}
+				<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+				{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{#if numeric(item.price)}<bdo dir="ltr">{item.price}</bdo>{:else}{item.price}{/if}</bdi></p>{/if}
+				{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+				{#if has(badges(item.tags))}
+					<ul class="menu__badges">
+						{#each badges(item.tags) as badge, i (i)}<li class={['menu__badge', so_o?.badge]}><bdi>{badge}</bdi></li>{/each}
+					</ul>
+				{/if}
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
+{#if has(groups) || so_editing}
 <section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, !leaders && 'menu--plain', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
@@ -67,31 +93,29 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#each groups as group (group.key)}
-			<div class="menu__group">
-				{#if has(group.label)}
-					<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+		<div class="menu__groups">
+			{#each groups as group (group.key)}
+				{#if variant_layout === 'groups' && has(group.label)}
+					<details class="menu__fold" open={so_editing || (openFirst && firstCategory === group)}>
+						<summary class="menu__toggle">
+							<span class={['menu__category', so_o?.category]}>{group.label}</span>
+						</summary>
+						{@render rows(group)}
+					</details>
+				{:else}
+					<div class="menu__group">
+						{#if has(group.label)}
+							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+						{/if}
+						{@render rows(group)}
+					</div>
 				{/if}
-				<ul class="menu__items">
-					{#each group.items as item (item.id)}
-						<li class={['menu__item', so_o?.item]}>
-							{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-							<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-							{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
-							{#if has(badges(item.tags))}
-								<ul class="menu__badges">
-									{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-								</ul>
-							{/if}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		{/each}
+			{/each}
+		</div>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -103,7 +127,7 @@
 	:where(.menu--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.menu--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 
-	.menu { --menu-rule: var(--so-color-border); padding-block: var(--so-space-section); align-content: center; }
+	.menu { --menu-rule: var(--so-color-border); padding-block: var(--so-space-section); overflow-wrap: anywhere; container: prices / inline-size; align-content: center; }
 	.menu--tone-inverse { --menu-rule: color-mix(in srgb, currentColor 24%, transparent); }
 	.menu__inner {
 		--menu-category-split: 2;
@@ -141,16 +165,20 @@
 	.menu__lead { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
 	:where(.menu--tone-inverse) .menu__lead { color: color-mix(in srgb, currentColor 84%, transparent); }
 
+	.menu__groups { display: grid; gap: inherit; min-width: 0; }
+	:where(.menu--layout-groups) .menu__groups { gap: 0; }
+	:where(.menu--layout-groups) .menu__group:where(:has(+ .menu__fold)) { margin-block-end: var(--so-space-lg); }
 	.menu__group { display: grid; align-content: start; gap: var(--so-space-md); min-width: 0; }
 	.menu__category { align-self: start; padding-block-start: var(--so-space-md); }
 	.menu__items { margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--menu-rule); min-width: 0; }
 	.menu__item {
+		--menu-space: 100;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) fit-content(44%);
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-2xs);
-		padding-block: var(--so-space-md);
+		padding-block: calc(var(--so-space-md) * var(--menu-space) / 100);
 		border-block-start: 1px solid var(--menu-rule);
 	}
 	/* The name runs on into a dotted leader that ends at the price. */
@@ -171,8 +199,9 @@
 		border-block-end: 2px dotted color-mix(in srgb, currentColor 38%, transparent);
 	}
 	/* A service with no price has no leader to it. */
-	:where(.menu__item:not(:has(.menu__price))) .menu__name::after { display: none; }
+	:where(.menu--plain, .menu__item:not(:has(.menu__price))) .menu__name::after { display: none; }
 	.menu__price {
+		min-width: 0;
 		grid-column: 2;
 		grid-row: 1;
 		margin: 0;
@@ -190,6 +219,7 @@
 	:where(.menu--tone-inverse) .menu__description { color: color-mix(in srgb, currentColor 78%, transparent); }
 	.menu__badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--so-space-2xs) var(--so-space-xs); margin: 0; padding: 0; list-style: none; }
 	.menu__badge {
+		max-width: 100%;
 		padding: 0.1em var(--so-space-xs);
 		border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
 		border-radius: var(--so-radius-sm);
@@ -204,13 +234,13 @@
 	.menu__note { max-width: 40em; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); }
 	:where(.menu--tone-inverse) .menu__note { color: color-mix(in srgb, currentColor 78%, transparent); }
 
-	@media (min-width: 768px) {
+	@container prices (min-width: 768px) {
 		:where(.menu--layout-columns) .menu__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); border-block-end: 0; }
 		:where(.menu--layout-columns) .menu__item { border-block-end: 0; }
 		/* The last row of each column closes the list. */
 		:where(.menu--layout-columns) .menu__item:where(:nth-last-child(-n + 2)) { border-block-end: 1px solid var(--menu-rule); }
 	}
-	@media (min-width: 1024px) {
+	@container prices (min-width: 1024px) {
 		:where(.menu:not(.menu--layout-columns)) .menu__group {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -225,5 +255,17 @@
 		   keeps one start edge. */
 		:where(.menu:not(.menu--layout-columns) .menu__inner:has(.menu__category)) .menu__items:where(:only-child) { grid-column: calc(var(--menu-category-split) + 1) / -1; }
 	}
+	/* The linked job name owns a full-height hit area. Dots sit on the same baseline as plain names. */
+	:where(.menu__name) :global(.menu__link) { min-width: 0; min-height: 44px; align-content: center; margin-block: max(-0.4em, (1lh - 44px) / 2); text-decoration: underline; text-underline-offset: 0.2em; }
+	.menu__fold { border-block-start: 1px solid var(--menu-rule); }
+	.menu__fold:where(:last-of-type) { border-block-end: 1px solid var(--menu-rule); }
+	:where(.menu__fold) .menu__items { border-block-end: 0; }
+	.menu__toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--so-space-md); min-height: 48px; padding-block: var(--so-space-md); }
+	:where(.menu__toggle) .menu__category { padding: 0; align-self: center; }
+	.menu__toggle::after { content: ''; flex: none; width: 0.6em; height: 0.6em; margin-inline-end: var(--so-space-xs); border-inline-end: 2px solid; border-block-end: 2px solid; rotate: 45deg; }
+	.menu__toggle:where(:dir(rtl))::after { rotate: -45deg; }
+	:where(.menu__fold[open]) .menu__toggle::after { rotate: 225deg; }
+	:where(.menu__fold[open]) .menu__toggle:where(:dir(rtl))::after { rotate: 135deg; }
+	@media print { .menu__toggle::after { display: none; } }
 	@media (forced-colors: active) { .menu__eyebrow::before, .menu__category::before { background: Highlight; } }
 </style>

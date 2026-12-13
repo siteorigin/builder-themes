@@ -46,6 +46,8 @@
 	const named = (row) => has(row.feature) || has(row.detail);
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// Digits and currency signs have no strong direction. Keep a range in the order it was entered.
+	const numeric = (value) => /\p{Nd}/u.test(value) && !/\p{L}/u.test(value);
 </script>
 
 {#if has(plans) || so_editing}
@@ -71,7 +73,7 @@
 						<th scope="col" id={uid + '-' + plan.key} class={['compare__plan', plan.key === variant_highlight && 'compare__plan--highlight', so_o?.plan]}>
 							{#if plan.key === variant_highlight && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
 							{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
-							{#if has(plan.price)}<p dir="auto" class={['compare__price', so_o?.price]}>{plan.price}</p>{/if}
+							{#if has(plan.price)}<p dir="auto" class={['compare__price', so_o?.price]}>{#if numeric(plan.price)}<bdo dir="ltr">{plan.price}</bdo>{:else}{plan.price}{/if}</p>{/if}
 							{#if has(plan.period) && has(plan.price)}<p class="compare__period">{plan.period}</p>{/if}
 						</th>
 					{/each}

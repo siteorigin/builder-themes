@@ -37,6 +37,8 @@
 	const populated = (plan) => has(plan.name) || has(plan.description) || has(plan.price) || has(plan.priceNote) || has(plan.features) || linked(plan);
 	// Only the first marked package with an action takes the filled button.
 	const leadPlan = $derived(plans?.find((plan) => has(plan.badge) && linked(plan))?.id);
+	// Digits and currency signs have no strong direction. Keep a range in the order it was entered.
+	const numeric = (value) => /\p{Nd}/u.test(value) && !/\p{L}/u.test(value);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -75,7 +77,7 @@
 								<p class="pricing__price-row">
 									{#if has(plan.price)}
 										{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-										<span dir="auto" data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
+										<span dir="auto" data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{#if numeric(plan.price)}<bdo dir="ltr">{plan.price}</bdo>{:else}{plan.price}{/if}</span>
 										{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
 									{/if}
 									{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}

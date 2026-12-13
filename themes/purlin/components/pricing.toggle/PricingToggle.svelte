@@ -50,6 +50,8 @@
 	const populated = (plan) => has(plan.name) || has(plan.description) || has(plan.monthlyPrice) || has(plan.annualPrice) || has(plan.features) || linked(plan);
 	// Only the first marked package with an action takes the filled button.
 	const leadPlan = $derived(plans?.find((plan) => has(plan.badge) && linked(plan))?.id);
+	// Digits and currency signs have no strong direction. Keep a range in the order it was entered.
+	const numeric = (value) => /\p{Nd}/u.test(value) && !/\p{L}/u.test(value);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -58,7 +60,7 @@
 	{#if has(amount)}
 		{@const caption = period === 'monthly' ? (has(monthlyLabel) ? monthlyLabel : 'Monthly') : (has(annualLabel) ? annualLabel : 'Annual')}
 		<p class={['billing__price-row', has(other) && billing !== period && 'so-choice-off']}>
-			<span dir="auto" data-so-text={so_text?.(period === 'monthly' ? 'plans.monthlyPrice' : 'plans.annualPrice', planId)} class="billing__price">{amount}</span>
+			<span dir="auto" data-so-text={so_text?.(period === 'monthly' ? 'plans.monthlyPrice' : 'plans.annualPrice', planId)} class="billing__price">{#if numeric(amount)}<bdo dir="ltr">{amount}</bdo>{:else}{amount}{/if}</span>
 			<span data-so-text={so_text?.(period === 'monthly' ? 'plans.monthlyNote' : 'plans.annualNote', planId)} class="billing__price-note">{has(note) ? note : caption}</span>
 		</p>
 	{/if}
