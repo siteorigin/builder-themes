@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"name": "Framed picture hero",
+	"description": "Introduce a job with a large photograph, drawing or screenshot. Add a job label, a caption and links to the next step.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -15,21 +15,25 @@
 		"preview",
 		"demo",
 		"intro",
-		"landing"
+		"landing",
+		"job",
+		"project",
+		"plan",
+		"photograph"
 	],
 	"icon": "app-window",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Harbour Plumbing",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "Kitchen and bathroom plumbing",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +90,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "From fitting a new tap to moving a sink, we connect the pipes and check the joints.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -95,7 +99,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button on the page."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -110,7 +115,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "An optional second action with its own destination."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -128,24 +134,39 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A photo of the work or a plan. Give the picture a description of what matters to someone who cannot see it.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
-			"label": "Window title",
-			"default": "Window title",
-			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
+			"label": "Picture title",
+			"default": "Kitchen and bathroom fittings",
+			"description": "A label above the picture, such as the job or location. Clear it for a plain edge.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "frame",
+						"equals": "plain"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
-			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
+			"default": "",
+			"description": "A short note under the picture about the job or the detail to look for.",
+			"group": "Picture"
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
 			"group": "Picture",
-			"sampleDefault": true
+			"description": "Fit a plan, drawing or screenshot inside the frame without cropping the edges."
 		}
 	},
 	"copyFields": [
@@ -348,7 +369,37 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"scale": {
+					"css": "--hero-size",
+					"kind": "number",
+					"label": "Heading size",
+					"description": "Percentage of the display size at each screen width.",
+					"min": 75,
+					"max": 110,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Compact"
+						},
+						{
+							"value": 90,
+							"label": "Medium"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 110,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"lead": {
 			"nodeId": "lead",
@@ -426,10 +477,12 @@
 		},
 		"windowTitle": {
 			"nodeId": "windowTitle",
-			"label": "Window title bar",
+			"label": "Picture title",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"color",
+				"background"
 			]
 		},
 		"media": {
@@ -471,13 +524,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		},
@@ -490,7 +546,7 @@
 					"label": "Split introduction"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred introduction"
 				}
 			}
 		},
@@ -500,12 +556,29 @@
 			"default": "window",
 			"options": {
 				"window": {
-					"label": "Window"
+					"label": "With a title"
 				},
 				"plain": {
 					"label": "Plain"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"frameTitle": {
+			"variant": {
+				"frame": [
+					"window"
+				]
+			},
+			"has": [
+				"image"
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
 		}
 	}
 }
