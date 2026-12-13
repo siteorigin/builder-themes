@@ -593,6 +593,30 @@
 		justify-self: start;
 		margin-block-start: 0;
 	}
+	/* A phone: what a plan includes stands two to a row, and the sheet is set closer, so both prices are on its first
+	   screen. */
+	@media (max-width: 767.98px) {
+		.pricing:where(.pricing--layout-statement.pricing--tone-stage) {
+			padding-block-start: var(--so-space-xl);
+		}
+		.pricing__intro:where(.pricing--layout-statement *) {
+			margin-block-end: var(--so-space-lg);
+		}
+		.pricing__plan:where(.pricing--layout-statement *) {
+			row-gap: var(--so-space-md);
+			padding-block: var(--so-space-lg);
+		}
+		.pricing__plan:where(.pricing--layout-statement * + *) {
+			padding-block-start: var(--so-space-sm);
+		}
+		:where(.pricing__terms) :global(:where(.pricing__features) > .so-rich--check) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+			column-gap: var(--so-space-md);
+		}
+		:where(.pricing__terms) :global(:is(.pricing__features, .pricing__action)) {
+			justify-self: stretch;
+		}
+	}
 	@media (min-width: 1024px) {
 		.pricing__plans:where(.pricing--layout-statement *) { column-gap: var(--so-space-2xl); }
 		.pricing__plan:where(.pricing--layout-statement *) {

@@ -78,8 +78,7 @@
 	const worded = (line) => line.split(/(\b[a-z]+\b)/).map((text) => ({ text, state: STATES[text] }));
 
 	/** On the stage, a line the tool prints alone under its command (a blank line after it) is its verdict, set large;
-	 * what follows a middle dot qualifies it and stays small under it. The lines after are its evidence, beside it where
-	 * there is room. */
+	 * what follows a middle dot qualifies it and stays small under it. The lines after are its evidence, under it. */
 	const verdict = $derived.by(() => {
 		const text = String(output ?? '').split('\n');
 		const i = /^[$>] /.test(text[0]) ? 1 : 0;
@@ -110,6 +109,9 @@
 		const [before, ...after] = line[at].text.split(' · ');
 		return [[...line.slice(0, at), { text: before }], [{ text: after.join(' · ') }, ...line.slice(at + 1)]];
 	});
+
+	/** How many characters the verdict has: it is as large as its line allows. */
+	const verdictLength = $derived(halves[0].reduce((sum, part) => sum + part.text.length, 0));
 
 	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);
@@ -307,7 +309,7 @@
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
 						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
-							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{@render rows(lines.slice(0, verdict))}{#if verdict}{'\n'}{/if}<span class="install__verdict">{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{#if table}{#each table as row, i}<span class={['install__row', row.head && 'install__row--head']}>{@render parts(row.name)}<span class="install__between">{row.between}</span><span class="install__last">{@render parts(row.last)}</span>{#if i < table.length - 1}<span class="install__end">{'\n'}</span>{/if}</span>{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
+							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{#if verdict}<span class="install__asked">{@render rows(lines.slice(0, verdict))}{'\n'}</span>{/if}<span class="install__verdict" style:--verdict-length={verdictLength}>{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{#if table}{#each table as row, i}<span class={['install__row', row.head && 'install__row--head']}>{@render parts(row.name)}<span class="install__between">{row.between}</span><span class="install__last">{@render parts(row.last)}</span>{#if i < table.length - 1}<span class="install__end">{'\n'}</span>{/if}</span>{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
 						</div>
 					{:else}
 						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['install__media', so_o?.media]} />
@@ -888,8 +890,9 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 	/* The verdict: what the command found, the largest thing on the stage. */
 	.install__verdict {
-		font-size: 1.9em;
-		line-height: 1.25;
+		display: block;
+		font-size: clamp(var(--so-text-lead-size), 100cqi / (var(--verdict-length) * 0.6), calc(var(--so-text-display-size) * 2.6));
+		line-height: 1.15;
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
@@ -901,23 +904,32 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	.install__dot {
 		display: none;
 	}
-	/* A wide page: the verdict on one side of the stage, the table it is drawn from on the other, both large. A narrower
-	   one keeps the verdict above the table, since output never wraps; the verdict's column is never under its words, so a
-	   long one scrolls with the table and is not drawn over it. */
-	@media (min-width: 1280px) {
+	/* A wide page: the verdict runs the width of the stage, as large as its characters allow, with the table it is drawn
+	   from under it at the end and what qualifies it at the start of the same lines. Without those lines it is a page's
+	   width of one answer, read before anything else. */
+	@media (min-width: 1024px) {
 		.install__output:where(:has(> .install__evidence)) {
 			display: grid;
 			grid-template-columns: minmax(max-content, 1fr) auto;
 			column-gap: var(--so-space-xl);
 		}
-		.install__verdict:where(:has(~ *), .install__result > *) {
-			display: block;
-			margin-block: 0.15em 0.1em;
-			font-size: 2.2em;
+		.install__result:where(:has(~ .install__evidence)) {
+			display: contents;
+		}
+		.install__asked,
+		.install__verdict {
+			grid-column: 1 / -1;
+		}
+		.install__verdict {
+			margin-block: 0 var(--so-space-sm);
 			line-height: 1.1;
+		}
+		.install__aside {
+			margin-block-end: 0;
 		}
 		/* Room at the end for a solid mark's edge, which the panel would cut. */
 		.install__evidence {
+			grid-column: 2;
 			padding-inline-end: 0.3em;
 			line-height: 1.4;
 		}
@@ -950,10 +962,6 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 		.install__figure:where(.install--layout-stage *) {
 			order: 1;
 			padding-block: var(--so-space-lg);
-		}
-		.install__verdict {
-			font-size: 2.4em;
-			line-height: 1.15;
 		}
 		/* One column: a name to a line, as large as a name of 19 characters allows, and its state under it. */
 		.install__between,

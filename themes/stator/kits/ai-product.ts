@@ -294,7 +294,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Try it free, then choose a plan',
           headingLevel: 'h1',
-          lead: 'Both plans start with the same 7-day trial, with every feature. You choose a plan when it ends. Prices are samples.',
+          lead: 'Seven days with every feature, whichever you choose. Prices are samples.',
           plans: PLANS
         }, { variant: { tone: 'stage', layout: 'statement' } }),
         b.place('faq.list', { lead: '', eyebrow: '', heading: 'Questions about pricing', items: [

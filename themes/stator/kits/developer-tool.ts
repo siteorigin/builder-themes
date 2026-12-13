@@ -16,7 +16,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { contactForm, inSection } from './shared';
-import { CONFIG, DRY_RUN, GRAPH, REPOSITORY, STATUS, TIDY, configText, dryRunText, graphText, keepColumns, session, staleText, statusText, tidyText } from './branchkit-samples';
+import { CONFIG, DRY_RUN, GRAPH, PROTECTED, REPOSITORY, STATUS, TIDY, configText, dryRunText, graphText, keepColumns, session, staleText, statusText, tidyText } from './branchkit-samples';
 import { tok } from '@catalogue/dsl';
 import { paragraphs } from '../rich';
 
@@ -58,6 +58,45 @@ const FROM_EDGE = 'max(var(--so-container-gutter), (100vw - var(--so-container-c
 /** How much of the Changelog's width the versions take. */
 const VERSIONS = { base: '44%', phone: '40%' };
 
+/** Text as the terminal has it: monospaced, one line for each line written. */
+const typed = (size: string) => ({ textStyle: tok('text.display'), fontFamily: tok('font.mono'), customCss: `font-size: ${size}; line-height: 1.15; white-space: pre-line; overflow-wrap: break-word; justify-self: start; align-self: start; max-width: 100%` });
+
+/**
+ * The Docs' guides: each one the command it is about and the line of its output that answers, large, with the guide to
+ * read beside it. The rows are the Guides collection, newest first, so a guide appears here by itself; one with no
+ * answer is led by its title.
+ */
+function guideAnswers(b: ContentBuilder): string {
+  const query = { collectionId: 'guides', sort: [{ field: 'publishedAt', direction: 'desc' }] };
+  const row = b.el('guide-row', 'li', { name: 'Guide' }, [
+    b.el('guide-link', 'div', { name: 'Link', link: { $item: 'entryLink' } as never, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.xl') }, phone: { paddingBlock: tok('space.lg') }, 'base:hover': { background: tok('color.surface-alt') } } as never }, [
+      b.el('guide-columns', 'div', { name: 'Columns', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 8fr) minmax(0, 4fr)', columnGap: tok('space.2xl'), align: 'end', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { layout: 'stack', align: 'stretch', gap: tok('space.sm') }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.sm') } } }, [
+        b.el('guide-printed', 'div', { name: 'What it prints', styles: { base: { layout: 'stack', gap: tok('space.xs'), containerType: 'inline-size', minWidth: '0' } } }, [
+          b.text('guide-command', 'p', { $item: 'field.command' }, { name: 'Command', when: { $item: 'field.command' }, styles: { base: { textStyle: tok('text.lead'), fontFamily: tok('font.mono'), color: tok('color.brand'), customCss: 'justify-self: start; align-self: start; overflow-wrap: break-word; text-wrap: balance; max-width: 100%' }, phone: { textStyle: tok('text.small'), fontFamily: tok('font.mono') } } }),
+          b.text('guide-answer', 'p', { $item: 'field.answer' }, { name: 'Answer', when: { $item: 'field.answer' }, styles: typed('min(100cqi / 10, 4.25rem)') }),
+          b.text('guide-title-large', 'h3', { $item: 'title' }, { name: 'Title, with no answer', unless: { $item: 'field.answer' }, styles: { base: { textStyle: tok('text.h1') }, phone: { textStyle: tok('text.h2') } } })
+        ]),
+        b.el('guide-words', 'div', { name: 'What to read', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' } } }, [
+          b.text('guide-title', 'h3', { $item: 'title' }, { name: 'Title', when: { $item: 'field.answer' }, styles: { textStyle: tok('text.h4'), customCss: 'text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em' } }),
+          b.text('guide-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: '26rem' } })
+        ])
+      ])
+    ])
+  ]);
+  const nodes = b.nodes as Record<string, unknown>;
+  nodes['guide-rows'] = { id: 'guide-rows', kind: 'repeat', name: 'Guides', list: { $query: query }, children: [row] };
+  nodes['guide-none'] = { id: 'guide-none', kind: 'repeat', name: 'When there are none', list: { $query: { ...query, limit: 1 }, empty: 'The guides are still being written. The commands above are enough to start with.' }, children: [] };
+  return b.el('guides', 'section', { name: 'Guides', styles: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+    b.el('guides-top', 'div', { name: 'Title row', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+      b.el('guides-top-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.md'), maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+        b.text('guides-title', 'h2', 'Guides', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        b.el('guides-none', 'div', { name: 'When there are none', collapseEmpty: true, styles: { textStyle: tok('text.lead') } }, ['guide-none'])
+      ])
+    ]),
+    b.el('guides-list', 'ol', { name: 'Guides', collapseEmpty: true, styles: { base: { layout: 'stack', customCss: 'list-style: none; margin: 0; padding: 0' } } }, ['guide-rows'])
+  ]);
+}
+
 /**
  * The Changelog: the versions, large, down one unbroken strip of the stage, and what each brought beside them. The rows
  * are the Releases collection, newest first, each one link to its notes, so a release appears here by itself.
@@ -73,7 +112,12 @@ function versionColumn(b: ContentBuilder): string {
     base: { layout: 'stack', gap: tok('space.sm'), paddingInlineStart: tok('space.2xl'), paddingInlineEnd: FROM_EDGE, paddingBlock: tok(block) },
     phone: { gap: tok('space.xs'), paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('container.gutter'), paddingBlock: tok('space.md') }
   });
-  const subject = { base: { textStyle: tok('text.h1'), maxWidth: '16em', customCss: 'overflow-wrap: break-word; text-wrap: balance' }, phone: { textStyle: tok('text.h4') } };
+  const large = { base: { textStyle: tok('text.h1'), maxWidth: '16em', customCss: 'overflow-wrap: break-word; text-wrap: balance' }, phone: { textStyle: tok('text.h4') } };
+  const small = { base: { textStyle: tok('text.lead'), maxWidth: '32rem', customCss: 'overflow-wrap: break-word; text-wrap: pretty' }, phone: { textStyle: tok('text.small') } };
+  const named = (id: string, styles: Record<string, unknown>) => [
+    b.text(`${id}-subject`, 'h2', { $item: 'field.subject' }, { name: 'Subject', when: { $item: 'field.subject' }, styles }),
+    b.text(`${id}-title`, 'h2', { $item: 'title' }, { name: 'Title, with no subject', unless: { $item: 'field.subject' }, styles })
+  ];
   const release = b.el('release-row', 'li', { name: 'Release' }, [
     b.el('release-link', 'div', { name: 'Link', link: { $item: 'entryLink' } as never, styles: { ...row, 'base:hover': { background: tok('color.surface-alt') } } as never }, [
       b.el('release-version-cell', 'div', { name: 'Version column', styles: start('space.lg') }, [
@@ -82,10 +126,16 @@ function versionColumn(b: ContentBuilder): string {
         ])
       ]),
       b.el('release-words', 'div', { name: 'What it brought', styles: end('space.lg') }, [
-        b.text('release-subject', 'h2', { $item: 'field.subject' }, { name: 'Subject', when: { $item: 'field.subject' }, styles: subject }),
-        b.text('release-title', 'h2', { $item: 'title' }, { name: 'Title, with no subject', unless: { $item: 'field.subject' }, styles: subject }),
-        b.text('release-date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } }),
-        b.text('release-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '32rem' }, phone: { textStyle: tok('text.small') } } })
+        // What you can type since this version, as you type it. A release that added no command leads with its subject.
+        b.el('release-new', 'div', { name: 'With commands', when: { $item: 'field.commands' }, styles: { base: { layout: 'stack', gap: tok('space.md'), containerType: 'inline-size' }, phone: { gap: tok('space.sm') } } }, [
+          b.text('release-commands', 'p', { $item: 'field.commands' }, { name: 'Commands it added', styles: typed('min(100cqi / 8.6, 3.75rem)') }),
+          ...named('release-new', small)
+        ]),
+        b.el('release-plain', 'div', { name: 'With no commands', unless: { $item: 'field.commands' }, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+          ...named('release-plain', large),
+          b.text('release-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '32rem' }, phone: { textStyle: tok('text.small') } } })
+        ]),
+        b.text('release-date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } })
       ])
     ])
   ]);
@@ -317,7 +367,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
             ))
           ])
         ]),
-        b.place('blog.posts', { collection: GUIDES, heading: 'Guides', eyebrow: '', emptyText: 'The guides are still being written. The commands above are enough to start with.', count: 12, showDate: false, showAuthor: false, showCategories: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' } })
+        guideAnswers(b)
       ]),
       kitPage({ key: 'changelog', title: 'Changelog', route: '/changelog/', description: 'Release notes for {siteName}.' }, (b) => [
         versionColumn(b)
@@ -343,13 +393,13 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
     collections: [
       {
         key: 'guides',
-        settings: { name: 'Guides', singularName: 'Guide', route: '/guide/', kind: 'editorial', pages: { detail: true, archive: false }, fields: { requires: { type: 'string', label: 'Needs', default: '' }, command: { type: 'string', label: 'Command', default: '' }, output: { type: 'string', label: 'Output', default: '', multiline: true } }, taxonomies: { categories: { label: 'Topics', terms: { basics: { label: 'Basics' }, automation: { label: 'Automation' } } } } },
+        settings: { name: 'Guides', singularName: 'Guide', route: '/guide/', kind: 'editorial', pages: { detail: true, archive: false }, fields: { requires: { type: 'string', label: 'Needs', default: '' }, command: { type: 'string', label: 'Command', default: '' }, output: { type: 'string', label: 'Output', default: '', multiline: true }, answer: { type: 'string', label: 'Answer (the line of output the Docs page sets large)', default: '' } }, taxonomies: { categories: { label: 'Topics', terms: { basics: { label: 'Basics' }, automation: { label: 'Automation' } } } } },
         entryLayout: 'guide',
         // Lists show the newest first, so the dates set the reading order: the two basics, then automation.
         entries: [
-          { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-03-13', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.3.0 or newer', command: `$ ${DRY_RUN.command}`, output: dryRunText().join('\n') }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run`. Nothing is deleted, and a protected branch is listed as kept.', 'Here `release/2.4` is merged, so tidy would take it, but it matches `release/*` and stays.'].join('\n\n') },
-          { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-03-12', draft: false, excerpt: 'What ahead, behind and state mean, and what to do with each.', values: { requires: 'Version 0.3.0 or newer', command: `$ ${STATUS.command}`, output: statusText(false).join('\n') }, body: ['`branchkit status` prints a one-line verdict, then one row for each branch other than main, newest first.', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', 'A branch that is 0 ahead has nothing the main branch lacks: `fix/login-typo` and `chore/bump-deps` are merged, and `tidy` will delete them. `release/2.4` is merged too, but `protect` names it, so `tidy` keeps it.', '## State', 'Merged, protected, or while a branch is open, its checks: passing, pending or failing, as reported for its latest commit.', 'A branch that is ahead with failing checks, like `feat/csv-export`, needs work before it is merged. Tidy leaves it alone.'].join('\n\n') },
-          { title: 'Run it in continuous integration', terms: { categories: ['automation'] }, publishedAt: '2026-03-11', draft: false, excerpt: 'Fail a build when branches go stale, using the exit code.', values: { requires: 'Version 0.3.0 or newer', command: '$ branchkit status --stale 30 --exit-code', output: staleText().join('\n') }, body: ['In a pipeline, use the exit code rather than the table.', '## What it does', 'Exits with code 1 when a branch has had no commit for more than 30 days, so the build fails and names it. With none, it exits with 0 and the build goes on.', '## Choose the days', 'Change `30` to suit how long your branches live. These flags are examples: use the options your own tool has.'].join('\n\n') }
+          { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-03-13', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.3.0 or newer', command: `$ ${DRY_RUN.command}`, output: dryRunText().join('\n'), answer: `keep ${PROTECTED[0].name}` }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run`. Nothing is deleted, and a protected branch is listed as kept.', 'Here `release/2.4` is merged, so tidy would take it, but it matches `release/*` and stays.'].join('\n\n') },
+          { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-03-12', draft: false, excerpt: 'What ahead, behind and state mean, and what to do with each.', values: { requires: 'Version 0.3.0 or newer', command: `$ ${STATUS.command}`, output: statusText(false).join('\n'), answer: STATUS.summary.split(' · ')[0] }, body: ['`branchkit status` prints a one-line verdict, then one row for each branch other than main, newest first.', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', 'A branch that is 0 ahead has nothing the main branch lacks: `fix/login-typo` and `chore/bump-deps` are merged, and `tidy` will delete them. `release/2.4` is merged too, but `protect` names it, so `tidy` keeps it.', '## State', 'Merged, protected, or while a branch is open, its checks: passing, pending or failing, as reported for its latest commit.', 'A branch that is ahead with failing checks, like `feat/csv-export`, needs work before it is merged. Tidy leaves it alone.'].join('\n\n') },
+          { title: 'Run it in continuous integration', terms: { categories: ['automation'] }, publishedAt: '2026-03-11', draft: false, excerpt: 'Fail a build when branches go stale, using the exit code.', values: { requires: 'Version 0.3.0 or newer', command: '$ branchkit status --stale 30 --exit-code', output: staleText().join('\n'), answer: staleText().at(-1) }, body: ['In a pipeline, use the exit code rather than the table.', '## What it does', 'Exits with code 1 when a branch has had no commit for more than 30 days, so the build fails and names it. With none, it exits with 0 and the build goes on.', '## Choose the days', 'Change `30` to suit how long your branches live. These flags are examples: use the options your own tool has.'].join('\n\n') }
         ]
       },
       {
@@ -363,6 +413,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           fields: {
             version: { type: 'string', label: 'Version', default: '' },
             subject: { type: 'string', label: 'Subject (the title without the version)', default: '' },
+            commands: { type: 'string', label: 'Commands it added (one to a line)', default: '', multiline: true },
             kind: { type: 'string', label: 'Kind of change', default: '' },
             added: { type: 'list', label: 'Added', itemLabel: 'Change', titleField: 'text', fields: { text: { type: 'string', label: 'Change', required: true } } },
             changed: { type: 'list', label: 'Changed', itemLabel: 'Change', titleField: 'text', fields: { text: { type: 'string', label: 'Change', required: true } } },
@@ -372,9 +423,9 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         },
         entryLayout: 'patch',
         entries: [
-          { title: 'v0.3.0: A branch graph and a dry run for tidy', publishedAt: '2026-03-10', draft: false, excerpt: 'A new graph command, and tidy can now preview what it would delete.', values: { version: 'v0.3.0', subject: 'A branch graph and a dry run for tidy', kind: 'Features', added: changes('branchkit graph draws commits and branches in the terminal.', 'branchkit tidy --dry-run lists what would be deleted and changes nothing.', 'branchkit status --stale <days> marks branches with no recent commit, and --exit-code fails a pipeline when there are any.'), fixed: changes('Branch names with a slash are matched correctly by protect patterns.') }, body: UPDATE },
-          { title: 'v0.2.0: Protected branches', publishedAt: '2026-02-17', draft: false, excerpt: 'Name branches that tidy must never delete.', values: { version: 'v0.2.0', subject: 'Protected branches', kind: 'Features', added: changes('protect in .branchkit.toml names branches, with patterns, that are never deleted.', 'branchkit config prints the settings in effect and the file they came from.'), changed: changes('status sorts branches by the date of their last commit.') }, body: UPDATE },
-          { title: 'v0.1.0: First release', publishedAt: '2026-02-01', draft: false, excerpt: 'The status and tidy commands.', values: { version: 'v0.1.0', subject: 'First release', kind: 'First release', added: changes('branchkit status lists branches with how far each is ahead and behind.', 'branchkit tidy deletes branches that are merged.') }, body: 'You need git ' + REQUIRES.git + ', on ' + REQUIRES.systems + '.' }
+          { title: 'v0.3.0: A branch graph and a dry run for tidy', publishedAt: '2026-03-10', draft: false, excerpt: 'A new graph command, and tidy can now preview what it would delete.', values: { version: 'v0.3.0', subject: 'A branch graph and a dry run for tidy', commands: 'graph\ntidy --dry-run\nstatus --stale', kind: 'Features', added: changes('branchkit graph draws commits and branches in the terminal.', 'branchkit tidy --dry-run lists what would be deleted and changes nothing.', 'branchkit status --stale <days> marks branches with no recent commit, and --exit-code fails a pipeline when there are any.'), fixed: changes('Branch names with a slash are matched correctly by protect patterns.') }, body: UPDATE },
+          { title: 'v0.2.0: Protected branches', publishedAt: '2026-02-17', draft: false, excerpt: 'Name branches that tidy must never delete.', values: { version: 'v0.2.0', subject: 'Protected branches', commands: 'config', kind: 'Features', added: changes('protect in .branchkit.toml names branches, with patterns, that are never deleted.', 'branchkit config prints the settings in effect and the file they came from.'), changed: changes('status sorts branches by the date of their last commit.') }, body: UPDATE },
+          { title: 'v0.1.0: First release', publishedAt: '2026-02-01', draft: false, excerpt: 'The status and tidy commands.', values: { version: 'v0.1.0', subject: 'First release', commands: 'status\ntidy', kind: 'First release', added: changes('branchkit status lists branches with how far each is ahead and behind.', 'branchkit tidy deletes branches that are merged.') }, body: 'You need git ' + REQUIRES.git + ', on ' + REQUIRES.systems + '.' }
         ]
       }
     ]
