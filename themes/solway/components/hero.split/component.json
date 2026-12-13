@@ -575,6 +575,14 @@
 				"scale",
 				"transition"
 			]
+		},
+		"plateCopy": {
+			"nodeId": "plateCopy",
+			"label": "Copy on the visit card",
+			"styleControls": [
+				"gap",
+				"align"
+			]
 		}
 	},
 	"handles": [

@@ -41,16 +41,20 @@
 {#if has(before) || has(after) || has(title) || has(lead) || pictured || primary || secondary || so_editing}
 <section class={['sentence', 'so-section', `sentence--layout-${variant_layout}`, `sentence--tone-${variant_tone}`, pictured && 'sentence--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['sentence__inner', 'so-container', so_o?.container]}>
-		{#if has(before) || has(after)}
-			<svelte:element this={headingLevel} class={['sentence__heading', so_o?.heading]}>
-				{#if has(before)}<span data-so-text={so_text?.('before')} class="sentence__before">{before}</span>{/if}
-				{#if has(after)}<span data-so-text={so_text?.('after')} class="sentence__after">{after}</span>{/if}
-			</svelte:element>
-		{/if}
-		{#if pictured}
-			<!-- Lying, its height is the picture's own to drag; the hook comes last, so a click there finds it. -->
-			<div class={['sentence__figure', so_o?.figure, variant_layout === 'lying' && so_o?.lyingFigure]}>
-				<SoImage {image} eager={so_eager} {sizes} class={['sentence__picture', so_o?.picture]} />
+		{#if has(before) || has(after) || pictured}
+			<div class="sentence__lines">
+				{#if has(before) || has(after)}
+					<svelte:element this={headingLevel} class={['sentence__heading', so_o?.heading]}>
+						{#if has(before)}<span data-so-text={so_text?.('before')} class="sentence__before">{before}</span>{/if}
+						{#if has(after)}<span data-so-text={so_text?.('after')} class="sentence__after">{after}</span>{/if}
+					</svelte:element>
+				{/if}
+				{#if pictured}
+					<!-- Lying, its height is the picture's own to drag; the hook comes last, so a click there finds it. -->
+					<div class={['sentence__figure', so_o?.figure, variant_layout === 'lying' && so_o?.lyingFigure]}>
+						<SoImage {image} eager={so_eager} {sizes} class={['sentence__picture', so_o?.picture]} />
+					</div>
+				{/if}
 			</div>
 		{/if}
 		{#if has(title) || has(lead) || primary || secondary}
@@ -93,6 +97,16 @@
 	.sentence__inner {
 		position: relative;
 		display: grid;
+		row-gap: var(--so-space-md);
+	}
+	/* In the lying layout only the space above the footer belongs to the outer grid. Enlarging it should
+	   keep the picture and the two lines of the sentence together. */
+	.sentence__lines {
+		display: contents;
+	}
+	.sentence__lines:where(.sentence--layout-lying *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-md);
 	}
 	.sentence__heading {
@@ -218,7 +232,7 @@
 			align-self: start;
 			padding-block-start: var(--so-space-sm);
 		}
-		.sentence__inner:where(.sentence--layout-lying .sentence__inner) {
+		:is(.sentence__inner, .sentence__lines):where(.sentence--layout-lying *) {
 			row-gap: 0;
 		}
 		.sentence__figure:where(.sentence--layout-lying .sentence__figure) {

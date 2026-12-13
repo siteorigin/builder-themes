@@ -278,5 +278,38 @@
 			"layout": "lying",
 			"tone": "inverse"
 		}
+	},
+	"loose-footer": {
+		"variants": {
+			"layout": "lying",
+			"tone": "inverse"
+		},
+		"props": {
+			"before": "Resting counts",
+			"after": "as joining in.",
+			"title": "Yoga and Pilates at Linton Yard",
+			"lead": "Small classes where beginners are welcome.",
+			"image": {
+				"assetId": "@media:studio-rest",
+				"alt": "An older man in pale lilac lying at rest, seen from straight above"
+			},
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "How coaching works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "56px"
+				}
+			}
+		}
 	}
 }

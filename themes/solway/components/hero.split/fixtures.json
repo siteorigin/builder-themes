@@ -1447,5 +1447,33 @@
 				}
 			}
 		}
+	},
+	"plate-copy-gap": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "plate"
+		},
+		"overrides": {
+			"plateCopy": {
+				"base": {
+					"gap": "24px"
+				}
+			}
+		}
 	}
 }

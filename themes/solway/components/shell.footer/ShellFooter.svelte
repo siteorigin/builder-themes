@@ -308,7 +308,7 @@
 		padding-block: 0;
 		font-weight: var(--so-text-h3-weight);
 	}
-	:where(.footer__link[aria-current='page']) {
+	:where(.footer) :global(.footer__link:where([aria-current='page'])) {
 		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-underline-offset: 0.3em;

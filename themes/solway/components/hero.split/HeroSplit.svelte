@@ -128,7 +128,7 @@
 		{#if (!captioned && shownFacts.length) || acts}
 			<!-- The visit card: a light surface of its own (so-surface), whatever the section's tone. -->
 			<div class={['hero__card', carded && 'so-surface', so_o?.card]}>
-				{#if hasCopy && plated}<div class={['hero__content', so_o?.content]}>{@render words()}</div>{/if}
+				{#if hasCopy && plated}<div class={['hero__content', so_o?.plateCopy]}>{@render words()}</div>{/if}
 				{#if !captioned && shownFacts.length}
 					<ul role="list" class={['hero__facts', so_o?.facts]}>
 						{#each facts ?? [] as fact (fact.id)}
