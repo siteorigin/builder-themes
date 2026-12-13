@@ -55,6 +55,20 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
     b.place('blog.issues', { eyebrow: '' }),
     b.place('cta.banner', subscribe, muted)
   ]),
+  pattern({ id: 'reading-rooms', name: 'Reading rooms', description: 'A two-column directory of public reading copies and back issues, with an area filter.', category: 'content', tags: ['libraries', 'reading rooms', 'stockists', 'locations', 'directory'] }, (b) => [
+    b.place('content.stockists', {
+      heading: 'Read a copy here',
+      lead: 'These libraries and reading rooms keep a copy on the shelf. You can read it there without a library card.',
+      areaLabel: 'Area',
+      items: [
+        { name: 'The Lamplight Reading Room', area: 'Old Town', address: '4 Market Square', stock: 'Current issue at the desk' },
+        { name: 'City Library', area: 'Old Town', address: '9 Bell Street', stock: 'All issues in the local history room' },
+        { name: 'The Long Table Reading Room', area: 'North Hill', address: '38 Academy Road', stock: 'Current issue in the periodicals room' },
+        { name: 'Academy Library', area: 'North Hill', address: '2 College Lane', stock: 'Bound volumes at the reference desk' }
+      ],
+      note: 'Please leave the copy on the shelf for the next reader.'
+    }, { variant: { layout: 'columns' } })
+  ]),
   pattern({ id: 'seminars', name: 'Seminar dates', description: 'A compact calendar of talks, with speakers, venues, an access note and a single email link to request a seat.', category: 'content', tags: ['events', 'schedule', 'seminars', 'talks', 'readings', 'dates'] }, (b) => [
     b.place('content.schedule', {
       note: seminarNote,

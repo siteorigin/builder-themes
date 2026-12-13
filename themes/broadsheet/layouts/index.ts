@@ -6,7 +6,7 @@
  *
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name. The
  * rest are the pages a publication has: three front pages (an issue, a newsletter, a research group), the index, back
- * issues, the masthead, events, data, rates for sponsors, a subscription offer, a photo essay and a policy.
+ * issues, the masthead, stockists, events, data, rates for sponsors, a subscription offer, a photo essay and a policy.
  *
  * A front page has one lead (REVIEW.md D11): a statement hero with no kicker, a lead story carrying its section label,
  * or a newsletter's sign-up. Every later section opens once, with one line, a heading or a label, so a component that
@@ -118,6 +118,26 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'team', name: 'Masthead', description: 'A ruled line for each person under the page’s title, and how a piece goes from pitch to print.', category: 'team', tags: ['team', 'people', 'staff', 'masthead', 'contributors'] }, (b) => [
     b.place('team.grid', title, { variant: { layout: 'directory' } }),
     b.place('content.steps', { eyebrow: '' }, muted)
+  ]),
+  pageLayout({ id: 'stockists', name: 'Stockists', description: 'A searchable list of shops and reading rooms, with a form for booksellers to ask about carrying the next issue.', category: 'other', tags: ['stockists', 'shops', 'stores', 'bookshops', 'trade', 'retailers', 'locations'] }, (b) => [
+    b.place('content.stockists', { heading: '{pageTitle}', headingLevel: 'h1' }),
+    b.place('contact.form', {
+      eyebrow: '',
+      heading: 'Stock the quarterly',
+      lead: 'Tell us about your shop or reading room. We’ll send our trade terms and the date the next issue goes to press.',
+      endpoint: '',
+      accessKey: '',
+      formName: 'trade',
+      fields: [
+        { label: 'Shop or reading room', name: 'shop', type: 'text', required: true },
+        { label: 'Town or city', name: 'city', type: 'text', required: true },
+        { label: 'Email', name: 'email', type: 'email', required: true },
+        { label: 'What would you like to stock?', name: 'request', type: 'textarea', required: false }
+      ],
+      submitLabel: 'Ask for terms',
+      successMessage: 'Thank you. We’ll send our trade terms to the address you gave us.',
+      privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry. We ask before listing your shop or publishing its address.' }] }]
+    }, muted)
   ]),
   pageLayout({ id: 'events', name: 'Events', description: 'The programme, with dates, speakers, venues and an access note, followed by a form to request a seat.', category: 'other', tags: ['events', 'seminars', 'schedule', 'talks', 'readings', 'booking'] }, (b) => [
     b.place('content.schedule', { ...title, note: seminarNote }),

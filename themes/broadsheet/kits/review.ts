@@ -278,7 +278,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'default' } }),
         proofSection(b)
       ]),
-      kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}: online, in print or as a gift.' }, (b) => [
+      kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe online or in print, give a year of {siteName} or find a bookshop that stocks the current issue.' }, (b) => [
         // The page opens on the year itself, as it stands on a shelf: the last three covers, then the empty place the
         // next issue takes.
         b.place('layout.section', {}, {
@@ -319,6 +319,11 @@ export const REVIEW_KIT: SiteKit = siteKit(
             actionLink: SUBSCRIPTIONS_DESK
           }))
         }, { variant: { layout: 'lines' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h3') } } } }),
+        b.place('content.stockists', {
+          heading: 'Pick up a single issue',
+          lead: 'A copy costs $22 at the bookshop. Two reading rooms also keep the latest issue on the desk.',
+          searchLabel: 'Shop or street'
+        }, { anchor: 'stockists', overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } }),
         b.place('faq.list', {
           items: defaultItems('faq.list', 'items', (item) =>
             item.question === 'When will my first issue arrive?'
@@ -564,6 +569,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         links: [
           { label: 'Essays', link: collectionLink('essays'), column: '1' },
           { label: 'Issues', link: pageLink('issues'), column: '1' },
+          { label: 'Stockists', link: { ...pageLink('subscribe'), anchor: 'stockists' }, column: '1' },
           { label: 'About', link: pageLink('about'), column: '2' },
           { label: 'Subscribe', link: pageLink('subscribe'), column: '2' },
           { label: 'Letters', link: pageLink('letters'), column: '2' }
