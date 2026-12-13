@@ -93,6 +93,32 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"customInk": {
+			"type": "boolean",
+			"label": "Choose the pen colour",
+			"default": false,
+			"group": "Pen",
+			"description": "By default, the pen follows the tone of the section."
+		},
+		"ink": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Pen colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"group": "Pen",
+			"description": "Tints the line through the old phrase. A fine stroke in the text colour keeps the correction visible.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "customInk",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -189,7 +215,37 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"indent": {
+					"css": "--amended-indent",
+					"kind": "number",
+					"label": "Indent of the plain words",
+					"description": "How many of twelve columns to leave before the correction on wider screens. A title on its own starts at the page edge.",
+					"min": 0,
+					"max": 4,
+					"default": 3,
+					"step": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 2,
+							"label": "Small"
+						},
+						{
+							"value": 3,
+							"label": "Usual"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						}
+					]
+				}
+			}
 		},
 		"struck": {
 			"nodeId": "struck",
@@ -265,5 +321,137 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"amended",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"amended__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"amended__words"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"amended__struck"
+								],
+								"part": "struck",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"children": [
+									{
+										"tag": "del",
+										"classes": [
+											"amended__stroke"
+										],
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"amended__phrase"
+												],
+												"text": {
+													"prop": "struck"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "h1",
+								"classes": [
+									"amended__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"amended__foot"
+						],
+						"part": "foot",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"amended__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

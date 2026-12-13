@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Three things people ask us to write down",
+			"default": "What people ask us to write down",
 			"group": "Text",
 			"sampleDefault": true,
 			"description": "The page’s title, set quietly above the lines."
@@ -68,7 +68,7 @@
 			"type": "list",
 			"label": "Lines",
 			"itemLabel": "Line",
-			"description": "Three to six short sentences, or things to do.",
+			"description": "Up to six short sentences or steps, each with an optional name, explanation and link.",
 			"fields": {
 				"text": {
 					"type": "string",
@@ -136,7 +136,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "Many people need only one or two of these.",
+			"default": "We can start with the question that matters most to you.",
 			"group": "Text",
 			"sampleDefault": true,
 			"multiline": true,
@@ -156,6 +156,13 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"showDetails": {
+			"type": "boolean",
+			"label": "Show explanations",
+			"default": true,
+			"group": "Lines",
+			"description": "Keep the lines and names in place but put the short explanations away."
 		}
 	},
 	"copyFields": [
@@ -464,12 +471,170 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Every line alike"
+					"label": "Equal lines"
 				},
 				"settling": {
-					"label": "Each line smaller than the one before"
+					"label": "Decreasing type size"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.detail": {
+			"has": [
+				"showDetails"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"lines",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"lines__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "h1",
+						"classes": [
+							"lines__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"lines__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"lines__item"
+								],
+								"part": "item",
+								"each": "items",
+								"children": [
+									{
+										"tag": "h2",
+										"classes": [
+											"lines__line"
+										],
+										"part": "line",
+										"rules": {
+											"base": {
+												"textStyle": "text.display",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "text",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"lines__beside"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"lines__detail"
+												],
+												"part": "detail",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "detail"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"lines__foot"
+						],
+						"part": "foot",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"lines__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
