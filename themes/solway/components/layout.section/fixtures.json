@@ -553,7 +553,8 @@
 								"file": {
 									"type": "url",
 									"target": "https://example.com/f.pdf"
-								}
+								},
+								"paperNote": ""
 							}
 						]
 					}
@@ -623,7 +624,8 @@
 								"file": {
 									"type": "url",
 									"target": "https://example.com/f.pdf"
-								}
+								},
+								"paperNote": ""
 							}
 						]
 					}
@@ -693,7 +695,8 @@
 								"file": {
 									"type": "url",
 									"target": "https://example.com/f.pdf"
-								}
+								},
+								"paperNote": ""
 							}
 						]
 					}

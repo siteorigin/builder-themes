@@ -185,7 +185,8 @@
 								"file": {
 									"type": "url",
 									"target": "https://example.com/room.pdf"
-								}
+								},
+								"paperNote": ""
 							}
 						]
 					}
