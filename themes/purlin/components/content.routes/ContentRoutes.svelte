@@ -15,6 +15,9 @@
 	 * Ruled rows (the layout option) draws the same routes as hairline rows instead of panels, for a choice a visitor
 	 * makes at a glance (homes or workplaces): the tag, title and summary at the start, the signs and first step in the
 	 * middle, the action at the end edge. Its lead route is marked by its filled action alone.
+	 *
+	 * Calendars (the layout option) gives each route a month to itself with its days marked, for a choice of how often:
+	 * once, every week, now and then. The calendar is a drawing of what the summary says, so a screen reader skips it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -55,7 +58,10 @@
 	const isLead = (index) => variant_emphasis === 'lead' && index === 0 && shown.length > 1;
 	/** In ruled rows no route is a panel, so the lead's dark ground is the panels' alone. */
 	const rows = $derived(variant_layout === 'rows');
-	const isLeadPanel = (index) => !rows && isLead(index);
+	const months = $derived(variant_layout === 'months');
+	const isLeadPanel = (index) => !rows && !months && isLead(index);
+	/** The numbers in a route's days, such as "2, 9, 16". */
+	const marked = (days) => (String(days ?? '').match(/\d+/g) ?? []).map(Number);
 </script>
 
 <!-- With nothing to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
@@ -100,6 +106,12 @@
 							{/if}
 							<svelte:element this={routeLevel} data-so-text={so_text?.('routes.title', route.id)} class={['routes__title', so_o?.title, so_oi?.[route.id]?.title]}>{route.title}</svelte:element>
 							{#if has(route.summary)}<p data-so-text={so_text?.('routes.summary', route.id)} class={['routes__summary', so_o?.summary]}>{route.summary}</p>{/if}
+							{#if months}
+								{@const on = marked(route.days)}
+								<div class={['routes__month', so_o?.month]} aria-hidden="true">
+									{#each { length: 30 }, day (day)}<span class={['routes__day', on.includes(day + 1) && 'routes__day--on']}>{day + 1}</span>{/each}
+								</div>
+							{/if}
 							{#if has(route.signs)}
 								<div class="routes__signs">
 									{#if has(signsLabel)}<p data-so-text={so_text?.('signsLabel')} class="routes__label">{signsLabel}</p>{/if}
@@ -142,12 +154,17 @@
 	:where(.routes--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.routes--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.routes--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.routes--tone-brand) { background-color: var(--so-color-sign, var(--so-color-brand)); color: var(--so-color-on-sign, var(--so-color-on-brand)); --so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent)); }
 	:where(.routes) {
 		--routes-quiet: var(--so-color-muted);
 		--routes-ink: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.routes--tone-inverse) {
 		--routes-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--routes-ink: currentColor;
+	}
+	:where(.routes--tone-brand) {
+		--routes-quiet: color-mix(in srgb, currentColor 88%, transparent);
 		--routes-ink: currentColor;
 	}
 	.routes {
@@ -419,8 +436,42 @@
 		:where(.routes--layout-rows .routes__body:has(> .routes__signs)) > * { grid-column: 1; }
 		:where(.routes--layout-rows .routes__body) > .routes__signs { grid-column: 2; grid-row: 1 / span 4; margin-block-start: 0; }
 	}
+	/*
+	 * Calendars: a wall calendar's leaf for each route, bound along the top, with its days filled in. Three hang side by
+	 * side where they fit; between a phone and that, each leaf opens out with its month beside its words.
+	 */
+	.routes:where(.routes--layout-months) { padding-block: var(--so-space-xl) var(--so-space-section); }
+	.routes__intro:where(.routes--layout-months *) { max-inline-size: 60rem; }
+	:where(.routes--layout-months) .routes__heading:where(h1) { font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height); }
+	.routes__list:where(.routes--layout-months *) { gap: var(--so-space-lg) var(--so-grid-gutter); }
+	.routes__route:where(.routes--layout-months *) { position: relative; padding: var(--so-space-2xl) var(--so-space-md) var(--so-space-md); border: 0; border-radius: var(--so-radius-sm); background: var(--so-color-surface); color: var(--so-color-text); box-shadow: 0 0.2rem 0 color-mix(in srgb, black 12%, var(--so-color-surface)), 0 0.4rem 0 color-mix(in srgb, black 18%, var(--so-color-surface)), var(--so-shadow-md); }
+	.routes__route:where(.routes--layout-months *)::before { content: ''; position: absolute; inset-block-start: 1rem; inset-inline: var(--so-space-sm); block-size: 0.62rem; background: radial-gradient(circle, color-mix(in srgb, var(--so-color-text) 55%, var(--so-color-surface)) 0.28rem, transparent 0.31rem) 0 0 / 1.5rem 100% round; }
+	.routes__route:where(.routes--layout-months *)::after { content: ''; position: absolute; inset-block-start: -0.55rem; inset-inline: var(--so-space-sm); block-size: 1.9rem; background: linear-gradient(to right, transparent calc(50% - 0.09rem), var(--so-color-inverse) 0 calc(50% + 0.09rem), transparent 0) 0 0 / 1.5rem 100% round; }
+	.routes__title:where(.routes--layout-months *) { font-size: calc(1.5 * var(--so-text-h3-size)); line-height: 1.05; }
+	.routes__month { --routes-day: 90; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; margin-block-start: var(--so-space-md); border-block: 1px solid var(--route-rule); background: var(--so-color-surface); }
+	.routes__day { display: grid; align-content: start; aspect-ratio: 100 / var(--routes-day); padding: 0.35em 0.45em; box-shadow: 0 0 0 1px var(--route-rule); font-size: var(--so-text-small-size); font-variant-numeric: tabular-nums; line-height: 1; color: var(--route-quiet); }
+	.routes__day--on { position: relative; background: var(--so-color-accent); box-shadow: 0 0 0 2px var(--so-color-text); color: var(--so-color-on-accent, var(--so-color-text)); font-weight: var(--so-text-h3-weight); }
+	.routes__signs:where(.routes--layout-months *) { margin-block-start: var(--so-space-md); }
+	:where(.routes--layout-months .routes__signs) :global(.routes__checks > :where(:first-child)) { border-block-start: 0; }
+	@container routes (min-inline-size: 40rem) and (max-inline-size: 65.99rem) {
+		.routes__body:where(.routes--layout-months *) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--so-space-lg); }
+		:where(.routes--layout-months .routes__body) > * { grid-column: 1; }
+		:where(.routes--layout-months .routes__body) > .routes__month { grid-column: 2; grid-row: 1 / span 6; align-self: start; margin: 0; }
+	}
+	@container routes (min-inline-size: 66rem) {
+		.routes__route:where(.routes--layout-months *) { grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
+		.routes__body:where(.routes--layout-months *) { display: contents; }
+		:where(.routes--layout-months) .routes__tag { grid-row: 1; }
+		:where(.routes--layout-months) .routes__title { grid-row: 2; }
+		:where(.routes--layout-months) .routes__summary { grid-row: 3; }
+		:where(.routes--layout-months) .routes__month { grid-row: 4; align-self: start; }
+		:where(.routes--layout-months) .routes__signs { grid-row: 5; }
+		:where(.routes--layout-months) .routes__start { grid-row: 6; }
+		:where(.routes--layout-months) .routes__action { grid-row: 7; }
+	}
 	@media (forced-colors: active) {
 		.routes__eyebrow::before { background: Highlight; }
+		.routes__day--on { outline: 3px solid Highlight; }
 		:where(.routes--layout-rows) .routes__route::after { background: CanvasText; }
 		.routes__route { border: 1px solid CanvasText; }
 		.routes__key { border: 1px solid CanvasText; }

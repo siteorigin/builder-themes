@@ -39,7 +39,7 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	// These layouts run the photograph across the page; the others stand it beside the title from desktop up.
-	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered', 'signs'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
+	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered', 'signs', 'painted'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// The layouts that stand the words beside a picture, or beside the choices, share the width between two sides.
 	const split = $derived(
@@ -48,7 +48,7 @@
 			: has(image) && { default: 'end', framed: 'end', 'media-start': 'start', whole: 'whole' }[variant_layout]
 	);
 	// These two show the picture at its own shape.
-	const sizable = $derived(!['whole', 'across', 'signs', 'panels'].includes(variant_layout));
+	const sizable = $derived(!['whole', 'across', 'signs', 'panels', 'painted'].includes(variant_layout));
 	// The canvas also supplies a class for picking an unstyled part.
 	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 	// The breadcrumb's name and Home's, in the language of the page.
@@ -165,6 +165,7 @@
 		--intro-plate-lift: 0;
 		--intro-sign: 100;
 		--intro-tilt: 14;
+		--intro-paint: 52;
 		/* From the content's edge to the screen's: the page gutter, and whatever is left over on a wide screen. */
 		--intro-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		display: grid;
@@ -492,6 +493,36 @@
 		:where(.intro--layout-panels .intro__content) > * { grid-column: 1 / -1; }
 		:where(.intro--layout-panels .intro__content) > .intro__heading { grid-column: 1; font-size: calc(1.3 * var(--so-text-h1-size)); }
 		:where(.intro--layout-panels .intro__content) > .intro__lead { grid-column: 2; }
+	}
+	/*
+	 * Painted: the title and a short list, opening hours say, lettered straight on to a wall that fills the sign. The
+	 * picture's plain side fades into the sign's own ground under the words. On a phone the wall goes on below them.
+	 */
+	.intro:where(.intro--layout-painted) { overflow: clip; }
+	.intro__content:where(.intro--layout-painted *) { position: relative; z-index: 1; padding-block-end: var(--so-space-sm); }
+	.intro__figure:where(.intro--layout-painted *) { position: relative; order: 3; margin-inline: calc(-1 * var(--intro-edge)); height: auto; aspect-ratio: 5 / 4; }
+	.intro__figure:where(.intro--layout-painted *)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--so-color-sign, var(--so-color-brand)), transparent 30%); }
+	:where(.intro--layout-painted .intro__figure) :global(:is(picture, img)) { display: block; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border-radius: 0; object-fit: cover; object-position: 88% 50%; }
+	.intro__choices:where(.intro--layout-painted *, .intro--layout-painted :has(> :nth-child(n))) { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-sm); margin: 0; padding-block: var(--so-space-sm) var(--so-space-lg); padding-inline: 0; border: 0; background: none; color: inherit; }
+	.intro__choices:where(.intro--layout-painted *)::before { display: none; }
+	.intro__choice:where(.intro--layout-painted *, .intro--layout-painted :nth-child(n)) { min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+	.intro__choice-copy:where(.intro--layout-painted *, .intro--layout-painted :has(> :nth-child(3):last-child) *) { display: grid; grid-template-columns: minmax(7.5rem, 2fr) minmax(0, 3fr); align-items: baseline; gap: 0 var(--so-space-sm); margin: 0; padding: 0; }
+	.intro__choice-copy:where(.intro--layout-painted *, .intro--layout-painted .intro__choice:not(:has(a)) *)::before { display: none; }
+	:where(.intro--layout-painted .intro__choice) :global(.intro__choice-name) { grid-column: 1; font-size: var(--so-text-lead-size); }
+	.intro__choice-note:where(.intro--layout-painted *) { grid-column: 2; font-family: var(--so-text-h2-family); font-size: clamp(var(--so-text-h3-size), 8.6cqi, 1.1 * var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: 1.05; letter-spacing: var(--so-text-h2-tracking); text-transform: var(--so-text-h2-transform, none); font-stretch: var(--so-container-display-lettering, normal); font-variant-numeric: tabular-nums; color: inherit; }
+	/* On the narrowest phones the time goes under its day. */
+	@container (max-width: 23rem) {
+		.intro__choice-copy:where(.intro--layout-painted *, .intro--layout-painted :has(> :nth-child(3):last-child) *) { grid-template-columns: minmax(0, 1fr); }
+		.intro__choice-note:where(.intro--layout-painted *) { grid-column: 1; }
+	}
+	@media (min-width: 768px) {
+		.intro__inner:where(.intro--layout-painted *) { position: relative; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: min(46cqi, 44rem); padding-block: var(--so-space-xl); }
+		.intro__content:where(.intro--layout-painted *, .intro--layout-painted .intro__inner--pictured *) { grid-area: auto; width: calc(1% * var(--intro-paint)); max-width: none; padding-block: 0 var(--so-space-md); }
+		.intro__choices:where(.intro--layout-painted *, .intro--layout-painted :has(> :nth-child(n))) { grid-area: auto; width: calc(1% * var(--intro-paint)); padding-block: var(--so-space-sm) 0; }
+		.intro__figure:where(.intro--layout-painted *) { position: absolute; grid-area: auto; width: auto; height: auto; min-height: 0; inset-block: 0; inset-inline: calc(var(--so-container-gutter) - var(--intro-edge)); margin: 0; aspect-ratio: auto; }
+		.intro__figure:where(.intro--layout-painted *)::after { background: linear-gradient(to right, color-mix(in srgb, var(--so-color-sign, var(--so-color-brand)) 88%, transparent) calc(0.8% * var(--intro-paint)), transparent calc(1.15% * var(--intro-paint))); }
+		.intro__figure:where(.intro--layout-painted *):where(:dir(rtl))::after { transform: scaleX(-1); }
+		.intro__choice-note:where(.intro--layout-painted *) { font-size: clamp(var(--so-text-h3-size), 3.6cqi, 1.25 * var(--so-text-h2-size)); }
 	}
 	@media (forced-colors: active) { .intro__choice:where(:is(.intro--layout-signs, .intro--layout-panels) *) { border: 1px solid CanvasText; } }
 	@media (forced-colors: active) { .intro__eyebrow::before, .intro__choice-copy::before { background: Highlight; } }

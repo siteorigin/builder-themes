@@ -169,6 +169,12 @@
 					"label": "Note under the action",
 					"default": "",
 					"description": "A short line under the button, such as the hours the phone is answered."
+				},
+				"days": {
+					"type": "string",
+					"label": "Days marked",
+					"default": "",
+					"description": "The days filled in on its calendar, as numbers from 1 to 30, such as 2, 9, 16. Only the layout with calendars shows them."
 				}
 			},
 			"default": [
@@ -589,6 +595,25 @@
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"month": {
+			"styleControls": [
+				"maxWidth"
+			],
+			"nodeId": "month",
+			"label": "Calendar",
+			"variables": {
+				"dayHeight": {
+					"css": "--routes-day",
+					"kind": "number",
+					"label": "Day height",
+					"description": "How tall each day’s square is, as a percentage of its width.",
+					"min": 60,
+					"max": 110,
+					"step": 5,
+					"default": 90
+				}
+			}
 		}
 	},
 	"variantAxes": {
@@ -605,6 +630,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		},
@@ -631,6 +659,9 @@
 				},
 				"rows": {
 					"label": "Ruled rows"
+				},
+				"months": {
+					"label": "Calendars"
 				}
 			}
 		}

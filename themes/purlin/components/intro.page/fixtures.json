@@ -1418,5 +1418,239 @@
 				}
 			}
 		}
+	},
+	"painted": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "When we are open, and where the keys go when we are not.",
+			"image": {
+				"assetId": "@media:westside-keys",
+				"alt": "A hand posting a key into a steel box"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Monday to Friday",
+					"note": "7:30 to 17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Saturday",
+					"note": "8:00 to 12:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Sunday",
+					"note": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "painted"
+		}
+	},
+	"painted-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location, parking and opening hours",
+			"lead": "When we are open through the year, where to leave the car and where the keys go when nobody is here to take them.",
+			"image": {
+				"assetId": "@media:westside-keys",
+				"alt": "A hand posting a key into a steel box"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Monday to Friday",
+					"note": "7:30 to 17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Saturday",
+					"note": "8:00 to 12:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Sunday",
+					"note": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Public holidays and the week after Christmas",
+					"note": "By appointment",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "painted"
+		}
+	},
+	"painted-narrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "When we are open, and where the keys go when we are not.",
+			"image": {
+				"assetId": "@media:westside-keys",
+				"alt": "A hand posting a key into a steel box"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Monday to Friday",
+					"note": "7:30 to 17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Saturday",
+					"note": "8:00 to 12:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Sunday",
+					"note": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "painted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:paintedWidth": 42
+				}
+			}
+		}
+	},
+	"painted-wide": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "When we are open, and where the keys go when we are not.",
+			"image": {
+				"assetId": "@media:westside-keys",
+				"alt": "A hand posting a key into a steel box"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Monday to Friday",
+					"note": "7:30 to 17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Saturday",
+					"note": "8:00 to 12:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Sunday",
+					"note": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "painted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:paintedWidth": 62
+				}
+			}
+		}
+	},
+	"painted-plain": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "When we are open, and where the keys go when we are not.",
+			"choices": [
+				{
+					"id": "a",
+					"label": "Monday to Friday",
+					"note": "7:30 to 17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Saturday",
+					"note": "8:00 to 12:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Sunday",
+					"note": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "painted"
+		}
 	}
 }

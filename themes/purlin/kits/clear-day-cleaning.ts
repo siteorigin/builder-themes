@@ -185,26 +185,23 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'service-options', title: 'Service options', route: '/service-options/', description: 'One-off, regular and deep cleaning options, how often each runs and what it includes.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Service options',
-          heading: 'Pick how often we clean',
-          lead: 'Three ways to book, and what each one includes. We quote each property after you send the details.'
-        }, { variant: { layout: 'stacked' } }),
+        // A month for each way of booking, with the days we come filled in.
         b.place('content.routes', {
           eyebrow: '',
-          heading: '',
-          lead: '',
-          signsLabel: 'What you get',
+          heading: 'Pick how often we clean',
+          headingLevel: 'h1',
+          lead: 'Three ways to book, and what each one includes. We quote each property after you send the details.',
+          signsLabel: '',
           startLabel: '',
           jumpLinks: false,
           routes: [
-            { tag: 'Once', icon: 'sparkles', title: 'One-off clean', summary: 'One visit, when it needs doing.', signs: [{ type: 'check', items: [[{ text: 'The standard list' }], [{ text: 'A date agreed with you' }]] }], start: '', linkLabel: 'Ask for a one-off', link: pageLink('contact'), note: '' },
-            { tag: 'On a set day', icon: 'calendar', title: 'Regular clean', summary: 'Weekly, every two weeks or monthly.', signs: [{ type: 'check', items: [[{ text: 'The standard list, every visit' }], [{ text: 'The same day each time' }]] }], start: '', linkLabel: 'Ask for regular visits', link: pageLink('contact'), note: '' },
-            { tag: 'Top to bottom', icon: 'clipboard-list', title: 'Deep clean', summary: 'Once, or now and then between regular visits.', signs: [{ type: 'check', items: [[{ text: 'The standard list' }], [{ text: 'Oven and grout' }], [{ text: 'Skirting and window sills' }]] }], start: '', linkLabel: 'Ask for a deep clean', link: pageLink('contact'), note: '' }
+            { tag: '', days: '18', icon: 'sparkles', title: 'One-off clean', summary: 'One visit, when it needs doing.', signs: [{ type: 'check', items: [[{ text: 'The standard list' }], [{ text: 'A date agreed with you' }]] }], start: '', linkLabel: 'Ask for a one-off', link: pageLink('contact'), note: '' },
+            { tag: '', days: '2, 9, 16, 23, 30', icon: 'calendar', title: 'Regular clean', summary: 'Weekly, every two weeks or monthly.', signs: [{ type: 'check', items: [[{ text: 'The standard list, every visit' }], [{ text: 'The same day each time' }]] }], start: '', linkLabel: 'Ask for regular visits', link: pageLink('contact'), note: '' },
+            { tag: '', days: '12', icon: 'clipboard-list', title: 'Deep clean', summary: 'Once, or now and then between regular visits.', signs: [{ type: 'check', items: [[{ text: 'The standard list' }], [{ text: 'Oven and grout' }], [{ text: 'Skirting and window sills' }]] }], start: '', linkLabel: 'Ask for a deep clean', link: pageLink('contact'), note: '' }
           ]
-        }, { variant: { layout: 'rows', emphasis: 'equal' } }),
+        }, { variant: { tone: 'brand', layout: 'months', emphasis: 'equal' } }),
         b.place('content.media', {
-          eyebrow: 'Every clean',
+          eyebrow: '',
           heading: 'What is always included',
           body: ['These jobs are part of every option, at every property.'],
           points: points('Kitchen worktops, hob, sink and outside of appliances', 'Bathroom fittings and mirrors', 'Floors vacuumed and mopped', 'Reachable surfaces dusted', 'Bins emptied'),

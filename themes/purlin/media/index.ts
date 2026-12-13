@@ -81,6 +81,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('westside-tech', 'Mechanic hands', 'A mechanic\'s hands in black gloves checking a car engine with a torch, shallow focus, no face'),
   photo('westside-lift', 'Car on lift', 'Underside of a car raised on a lift, exhaust and suspension visible, workshop light'),
   photo('westside-tools', 'Tools', 'A wall board of neatly hung spanners and sockets in a workshop, shadow outlines behind'),
+  photo('westside-keys', 'Posting the keys', 'A hand posting a car key in an envelope into a steel drop box on a red workshop wall'),
   photo('westside-reception', 'Reception', 'A small garage reception counter with a key rack, a plain clipboard and a kettle, window light'),
   photo('westside-brakes', 'Brakes', 'A close view of a car wheel hub with new brake disc and caliper before reassembly'),
   photo('westside-engine', 'Engine bay', 'An open car engine bay, clean, with a service oil dipstick pulled and a rag beside, daylight'),

@@ -287,44 +287,30 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           description: 'Where {siteName} is, when it is open, and how to leave your keys.'
         },
         (b) => [
+          // The hours lettered on the workshop's own wall, beside the box the keys go in when it is closed.
           b.place('intro.page', {
-            eyebrow: 'Find us',
+            eyebrow: '',
             heading: 'Location and hours',
-            lead: 'Where the workshop is, when it is open and how to leave the car.',
+            lead: '14 Foundry Lane, Westside. When we are closed, the keys go in the box by the front door.',
+            image: sampleImage('westside-keys'),
             choices: [
-              { label: '14 Foundry Lane', note: 'Westside', link: { type: 'none', target: '' } },
-              { label: 'Key drop box', note: 'At the front door, for when we are closed', link: { type: 'none', target: '' } },
-              { label: PHONE, note: 'Call the desk', link: PHONE_LINK }
+              { label: 'Monday to Friday', note: '7:30 to 17:30', link: { type: 'none', target: '' } },
+              { label: 'Saturday', note: '8:00 to 12:00', link: { type: 'none', target: '' } },
+              { label: 'Sunday and public holidays', note: 'Closed', link: { type: 'none', target: '' } }
             ]
-          }, { variant: { layout: 'board' } }),
-          b.place(
-            'layout.split',
-            {},
-            {
-              slots: {
-                primary: [
-                  b.place('contact.details', {
-                    eyebrow: '',
-                    heading: 'Reach the workshop',
-                    lead: 'Call, email or come in during opening hours.',
-                    items: [detail('map-pin', 'Address', '14 Foundry Lane, Westside'), detail('phone', 'Telephone', PHONE, PHONE_LINK), detail('mail', 'Email', EMAIL, EMAIL_LINK)],
-                    actionLabel: 'Request a booking',
-                    actionLink: pageLink('contact')
-                  })
-                ],
-                secondary: [
-                  b.place('block.facts', {
-                    heading: 'Opening hours',
-                    items: [fact('Monday to Friday', '7:30 to 17:30'), fact('Saturday', '8:00 to 12:00'), fact('Sunday', 'Closed'), fact('Public holidays', 'Closed')]
-                  })
-                ]
-              }
-            }
-          ),
+          }, { variant: { layout: 'painted' } }),
+          b.place('contact.details', {
+            eyebrow: '',
+            heading: 'Reach the workshop',
+            lead: 'Call, email or come in during opening hours.',
+            items: [detail('map-pin', 'Address', '14 Foundry Lane, Westside'), detail('phone', 'Telephone', PHONE, PHONE_LINK), detail('mail', 'Email', EMAIL, EMAIL_LINK)],
+            actionLabel: 'Request a booking',
+            actionLink: pageLink('contact')
+          }),
           b.place(
             'content.media',
             {
-              eyebrow: 'Dropping off',
+              eyebrow: '',
               heading: 'Leaving and collecting the car',
               body: [
                 'During opening hours, park on the forecourt and come to reception.',
