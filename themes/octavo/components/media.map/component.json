@@ -23,13 +23,14 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
-			"default": ""
+			"label": "Kicker",
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Find us"
+			"default": ""
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,7 +66,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "",
 			"multiline": true
 		},
@@ -112,12 +113,40 @@
 			"default": "",
 			"maxLength": 200,
 			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 300
+		},
+		"mapShape": {
+			"type": "enum",
+			"label": "Map shape",
+			"default": "standard",
+			"options": [
+				{
+					"value": "standard",
+					"label": "Standard (16:10)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (2:1)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				}
+			],
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"title",
+		"caption"
 	],
 	"parts": {
 		"root": {
@@ -174,7 +203,7 @@
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -191,7 +220,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Lead",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -206,6 +235,15 @@
 			"nodeId": "frame",
 			"label": "Map frame",
 			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -241,6 +279,167 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside"
+				},
+				"stack": {
+					"label": "Reading column"
+				},
+				"wide": {
+					"label": "Full column"
+				}
+			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"map-section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"map-section__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"map-section__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"map-section__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"map-section__main"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"map-section__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

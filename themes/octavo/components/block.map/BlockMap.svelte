@@ -20,7 +20,9 @@
 		longitude = '',
 		title = '',
 		caption = '',
+		mapShape = 'standard',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -33,16 +35,21 @@
 	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
 </script>
 
-<figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-</figure>
+{#if !empty || so_editing}
+	<figure class={['map-block', `map-block--tone-${variant_tone}`, `map-block--shape-${mapShape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+	</figure>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.map-block) {
 		--map-block-muted: var(--so-color-muted);
 	}
 	.map-block {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -132,9 +139,11 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .map-block--empty {
-		display: none !important;
+
+	.map-block:where(.map-block--shape-wide) :global(.so-map__frame)::before {
+		aspect-ratio: 2;
+	}
+	.map-block:where(.map-block--shape-square) :global(.so-map__frame)::before {
+		aspect-ratio: 1;
 	}
 </style>
