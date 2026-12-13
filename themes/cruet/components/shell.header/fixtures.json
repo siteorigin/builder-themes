@@ -646,7 +646,8 @@
 				"type": "url",
 				"target": "https://example.com/reserve"
 			}
-		}
+		},
+		"lang": "ja"
 	},
 	"centered": {
 		"props": {
@@ -912,6 +913,582 @@
 				"base": {
 					"maxWidth": "640px"
 				}
+			}
+		}
+	},
+	"with-phone": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lunch"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dinner"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"showSearch": true,
+			"phoneLabel": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			}
+		}
+	},
+	"phone-centered": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lunch"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dinner"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"showSearch": true,
+			"arrangement": "centered",
+			"phoneLabel": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			}
+		}
+	},
+	"without-destinations": {
+		"props": {
+			"siteName": "",
+			"links": [
+				{
+					"id": "n1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			],
+			"ctaLabel": "Order ahead",
+			"phoneLabel": "+1 555 0142"
+		}
+	},
+	"phone-rtl": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مطبخ الميناء",
+			"phoneLabel": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			},
+			"showSearch": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "قائمة الطعام",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menu"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "العشاء",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dinner"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "العنوان والساعات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "طلب طاولة",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"full-navigation": {
+		"props": {
+			"siteName": "Juniper Table Restaurant, Bar and Private Dining Rooms at the Old Mill on Alder Lane",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Service 1",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Menu 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Hours 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Directions 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-3"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Service 2",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-4"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Menu 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-5"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Hours 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-6"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "Directions 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-7"
+					}
+				},
+				{
+					"id": "n9",
+					"label": "Service 3",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-8"
+					}
+				},
+				{
+					"id": "n10",
+					"label": "Menu 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-9"
+					}
+				},
+				{
+					"id": "n11",
+					"label": "Hours 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-10"
+					}
+				},
+				{
+					"id": "n12",
+					"label": "Directions 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-11"
+					}
+				},
+				{
+					"id": "n13",
+					"label": "Service 4",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-12"
+					}
+				},
+				{
+					"id": "n14",
+					"label": "Menu 4",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-13"
+					}
+				},
+				{
+					"id": "n15",
+					"label": "Hours 4",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-14"
+					}
+				},
+				{
+					"id": "n16",
+					"label": "Directions 4",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-15"
+					}
+				},
+				{
+					"id": "n17",
+					"label": "Service 5",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-16"
+					}
+				},
+				{
+					"id": "n18",
+					"label": "Menu 5",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-17"
+					}
+				},
+				{
+					"id": "n19",
+					"label": "Hours 5",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-18"
+					}
+				},
+				{
+					"id": "n20",
+					"label": "Directions 5",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-19"
+					}
+				},
+				{
+					"id": "n21",
+					"label": "Service 6",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-20"
+					}
+				},
+				{
+					"id": "n22",
+					"label": "Menu 6",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-21"
+					}
+				},
+				{
+					"id": "n23",
+					"label": "Hours 6",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-22"
+					}
+				},
+				{
+					"id": "n24",
+					"label": "Directions 6",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-23"
+					}
+				},
+				{
+					"id": "n25",
+					"label": "Service 7",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-24"
+					}
+				},
+				{
+					"id": "n26",
+					"label": "Menu 7",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-25"
+					}
+				},
+				{
+					"id": "n27",
+					"label": "Hours 7",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-26"
+					}
+				},
+				{
+					"id": "n28",
+					"label": "Directions 7",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-27"
+					}
+				},
+				{
+					"id": "n29",
+					"label": "Service 8",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-28"
+					}
+				},
+				{
+					"id": "n30",
+					"label": "Menu 8",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-29"
+					}
+				},
+				{
+					"id": "n31",
+					"label": "Hours 8",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-30"
+					}
+				},
+				{
+					"id": "n32",
+					"label": "Directions 8",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-31"
+					}
+				},
+				{
+					"id": "n33",
+					"label": "Service 9",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-32"
+					}
+				},
+				{
+					"id": "n34",
+					"label": "Menu 9",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-33"
+					}
+				},
+				{
+					"id": "n35",
+					"label": "Hours 9",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-34"
+					}
+				},
+				{
+					"id": "n36",
+					"label": "Directions 9",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-35"
+					}
+				},
+				{
+					"id": "n37",
+					"label": "Service 10",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-36"
+					}
+				},
+				{
+					"id": "n38",
+					"label": "Menu 10",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-37"
+					}
+				},
+				{
+					"id": "n39",
+					"label": "Hours 10",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-38"
+					}
+				},
+				{
+					"id": "n40",
+					"label": "Directions 10",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-39"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table for the evening",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"showSearch": true,
+			"phoneLabel": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
 			}
 		}
 	}
