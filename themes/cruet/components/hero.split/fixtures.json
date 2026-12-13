@@ -89,6 +89,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"eyebrow": "夜の営業",
 			"heading": "市場の食材で仕立てる季節のお料理",
@@ -420,7 +421,7 @@
 					}
 				}
 			],
-			"image": { "assetId": "@media:tray-service", "alt": "A sample picture" }
+			"image": { "assetId": "@media:tray-service", "alt": "A server in a green apron carrying a round tray of canapés at a garden party" }
 		},
 		"variants": {
 			"layout": "serving"
@@ -507,7 +508,7 @@
 			],
 			"image": {
 				"assetId": "@media:linen-table",
-				"alt": "A sample picture"
+				"alt": "Hands passing a platter of roasted vegetables across a linen-covered table, seen from above, with salad, bread and white flowers"
 			}
 		},
 		"variants": {
@@ -760,7 +761,7 @@
 			],
 			"image": {
 				"assetId": "@media:linen-table",
-				"alt": "A sample picture"
+				"alt": "Hands passing a platter of roasted vegetables across a linen-covered table, seen from above, with salad, bread and white flowers"
 			}
 		},
 		"variants": {
@@ -813,7 +814,7 @@
 			],
 			"image": {
 				"assetId": "@media:linen-table",
-				"alt": "A sample picture"
+				"alt": "Hands passing a platter of roasted vegetables across a linen-covered table, seen from above, with salad, bread and white flowers"
 			}
 		},
 		"variants": {
@@ -939,7 +940,7 @@
 			],
 			"image": {
 				"assetId": "@media:tray-service",
-				"alt": "A sample picture"
+				"alt": "A server in a green apron carrying a round tray of canapés at a garden party"
 			}
 		},
 		"variants": {
@@ -977,7 +978,7 @@
 			],
 			"image": {
 				"assetId": "@media:feast-table",
-				"alt": "A sample picture"
+				"alt": "A dark green tablecloth seen from above, ringed with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, two guests’ hands reaching in"
 			},
 			"banquetBackdrop": "cloth"
 		},
@@ -1004,7 +1005,7 @@
 			],
 			"image": {
 				"assetId": "@media:feast-table",
-				"alt": "A sample picture"
+				"alt": "A dark green tablecloth seen from above, ringed with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, two guests’ hands reaching in"
 			},
 			"banquetBackdrop": "cloth"
 		},
@@ -1065,7 +1066,7 @@
 			],
 			"image": {
 				"assetId": "@media:feast-table",
-				"alt": "A sample picture"
+				"alt": "A dark green tablecloth seen from above, ringed with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, two guests’ hands reaching in"
 			},
 			"phoneImage": {
 				"assetId": "@media:upright-table",
@@ -1688,7 +1689,7 @@
 			],
 			"image": {
 				"assetId": "@media:tray-service",
-				"alt": "A sample picture"
+				"alt": "A server in a green apron carrying a round tray of canapés at a garden party"
 			},
 			"dishName": "معكرونة بالطماطم والريحان",
 			"dishPrice": "٢٢ ر.س",
@@ -1739,6 +1740,17 @@
 				"base": {
 					"var:photoReach": 78
 				}
+			}
+		}
+	},
+	"words-without-strip": {
+		"props": {
+			"facts": [],
+			"headingEntrance": "words",
+			"heading": "A table at the end of the lane",
+			"image": {
+				"assetId": "@media:dining-room",
+				"alt": "Wooden tables set with linen napkins and olive branches beside a tall window in warm afternoon light"
 			}
 		}
 	}

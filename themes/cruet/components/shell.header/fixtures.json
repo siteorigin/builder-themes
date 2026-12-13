@@ -1491,5 +1491,39 @@
 				"target": "+15550142"
 			}
 		}
+	},
+	"logo-alone": {
+		"props": {
+			"logo": {
+				"assetId": "@media:sourdough",
+				"alt": "Juniper Table"
+			},
+			"logoSize": "large",
+			"showSiteName": false,
+			"links": [],
+			"ctaLabel": "Order ahead",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.org/orders"
+			}
+		}
+	},
+	"small-logo": {
+		"props": {
+			"logo": {
+				"assetId": "@media:sourdough",
+				"alt": "Juniper Table"
+			},
+			"logoSize": "small",
+			"surface": "inverse",
+			"showSiteName": true,
+			"links": []
+		}
+	},
+	"logo-missing": {
+		"props": {
+			"showSiteName": false,
+			"links": []
+		}
 	}
 }

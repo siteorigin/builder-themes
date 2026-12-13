@@ -18,6 +18,7 @@
 		}
 	},
 	"compact-rtl": {
+		"lang": "ar",
 		"props": {
 			"foldLabel": "التصنيف والتصفية"
 		},

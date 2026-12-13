@@ -26,6 +26,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"eyebrow": "メニュー",
 			"heading": "今週のお料理",
@@ -91,7 +92,7 @@
 			"lead": "A bakery that wanted to be the one on the corner.",
 			"image": {
 				"assetId": "@media:oven-loaves",
-				"alt": "A sample picture"
+				"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
 			}
 		},
 		"variants": {
@@ -135,7 +136,7 @@
 			],
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			}
 		},
 		"variants": {
@@ -150,7 +151,7 @@
 			"lead": "A neighbourhood restaurant.",
 			"image": {
 				"assetId": "@media:table-evening",
-				"alt": "A sample picture"
+				"alt": "A table for two laid with linen, wine glasses, bread and a candle beside a dark window"
 			}
 		},
 		"variants": {
@@ -194,7 +195,7 @@
 			],
 			"image": {
 				"assetId": "@media:private-room",
-				"alt": "A sample picture"
+				"alt": "A long wooden table laid for ten in a small private dining room"
 			}
 		},
 		"variants": {
@@ -238,7 +239,7 @@
 			],
 			"image": {
 				"assetId": "@media:private-room",
-				"alt": "A sample picture"
+				"alt": "A long wooden table laid for ten in a small private dining room"
 			}
 		},
 		"variants": {
@@ -322,7 +323,7 @@
 			],
 			"image": {
 				"assetId": "@media:truck-cook",
-				"alt": "A sample picture"
+				"alt": "A cook turning charred flatbreads with tongs on a smoking flat-top inside a food truck"
 			}
 		},
 		"variants": {
@@ -465,7 +466,7 @@
 			],
 			"image": {
 				"assetId": "@media:street-dish",
-				"alt": "A sample picture"
+				"alt": "A charred flatbread wrap with pickled onions, crisp potatoes and a lime wedge in a paper tray"
 			}
 		},
 		"variants": {
@@ -509,7 +510,7 @@
 			],
 			"image": {
 				"assetId": "@media:private-room",
-				"alt": "A sample picture"
+				"alt": "A long wooden table laid for ten in a small private dining room"
 			}
 		},
 		"variants": {
@@ -602,7 +603,7 @@
 			],
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			}
 		},
 		"variants": {
@@ -653,7 +654,7 @@
 			],
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			}
 		},
 		"variants": {
@@ -675,7 +676,7 @@
 			"lead": "A neighbourhood restaurant.",
 			"image": {
 				"assetId": "@media:table-evening",
-				"alt": "A sample picture"
+				"alt": "A table for two laid with linen, wine glasses, bread and a candle beside a dark window"
 			}
 		},
 		"variants": {
@@ -697,7 +698,7 @@
 			"lead": "A neighbourhood restaurant.",
 			"image": {
 				"assetId": "@media:table-evening",
-				"alt": "A sample picture"
+				"alt": "A table for two laid with linen, wine glasses, bread and a candle beside a dark window"
 			}
 		},
 		"variants": {
@@ -748,7 +749,7 @@
 			],
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			}
 		},
 		"variants": {
@@ -905,7 +906,7 @@
 			],
 			"image": {
 				"assetId": "@media:private-room",
-				"alt": "A sample picture"
+				"alt": "A long wooden table laid for ten in a small private dining room"
 			}
 		},
 		"variants": {
@@ -1017,7 +1018,7 @@
 			],
 			"image": {
 				"assetId": "@media:truck-cook",
-				"alt": "A sample picture"
+				"alt": "A cook turning charred flatbreads with tongs on a smoking flat-top inside a food truck"
 			}
 		},
 		"variants": {
@@ -1073,7 +1074,7 @@
 			],
 			"image": {
 				"assetId": "@media:truck-cook",
-				"alt": "A sample picture"
+				"alt": "A cook turning charred flatbreads with tongs on a smoking flat-top inside a food truck"
 			}
 		},
 		"variants": {
@@ -1124,7 +1125,7 @@
 			],
 			"image": {
 				"assetId": "@media:truck-cook",
-				"alt": "A sample picture"
+				"alt": "A cook turning charred flatbreads with tongs on a smoking flat-top inside a food truck"
 			}
 		},
 		"variants": {
@@ -1167,7 +1168,7 @@
 			],
 			"image": {
 				"assetId": "@media:truck-cook",
-				"alt": "A sample picture"
+				"alt": "A cook turning charred flatbreads with tongs on a smoking flat-top inside a food truck"
 			}
 		},
 		"variants": {
@@ -1412,7 +1413,7 @@
 			],
 			"image": {
 				"assetId": "@media:pulled-out-chair",
-				"alt": "A sample picture"
+				"alt": "Friends talking along the far side of a long table in a small room, and one empty chair pulled out on the near side"
 			}
 		},
 		"variants": {
@@ -1642,7 +1643,7 @@
 			],
 			"image": {
 				"assetId": "@media:truck-cook",
-				"alt": "A sample picture"
+				"alt": "A cook turning charred flatbreads with tongs on a smoking flat-top inside a food truck"
 			}
 		},
 		"variants": {
@@ -1760,7 +1761,7 @@
 			"lead": "",
 			"image": {
 				"assetId": "@media:truck-cook",
-				"alt": "A sample picture"
+				"alt": "A cook turning charred flatbreads with tongs on a smoking flat-top inside a food truck"
 			}
 		},
 		"variants": {
@@ -1976,7 +1977,7 @@
 			"showBreadcrumbs": true,
 			"image": {
 				"assetId": "@media:pulled-out-chair",
-				"alt": "A sample picture"
+				"alt": "Friends talking along the far side of a long table in a small room, and one empty chair pulled out on the near side"
 			},
 			"links": [
 				{
@@ -2010,7 +2011,7 @@
 			"showBreadcrumbs": true,
 			"image": {
 				"assetId": "@media:private-room",
-				"alt": "A sample picture"
+				"alt": "A long wooden table laid for ten in a small private dining room"
 			},
 			"chairPicture": "above",
 			"facts": [
@@ -2056,7 +2057,7 @@
 			"showBreadcrumbs": true,
 			"image": {
 				"assetId": "@media:private-room",
-				"alt": "A sample picture"
+				"alt": "A long wooden table laid for ten in a small private dining room"
 			}
 		},
 		"variants": {

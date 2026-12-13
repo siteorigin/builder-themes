@@ -173,6 +173,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"eyebrow": "厨房から",
 			"heading": "夕食のために整えた長いテーブル",
@@ -639,6 +640,16 @@
 			},
 			"caption": "طاولة العشاء في المساء",
 			"highlightFacts": true
+		}
+	},
+	"no-strip": {
+		"props": {
+			"facts": [],
+			"image": {
+				"assetId": "@media:bakery-counter",
+				"alt": "A glass counter of croissants, buns and sourdough loaves in morning light"
+			},
+			"heading": "A counter full of bread"
 		}
 	}
 }

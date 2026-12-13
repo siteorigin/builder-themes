@@ -61,6 +61,7 @@
 		}
 	},
 	"walk-rtl": {
+		"lang": "ar",
 		"props": {
 			"provider": "google",
 			"address": "السوق القديم، ٢٢ شارع الميناء",

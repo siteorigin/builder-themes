@@ -43,5 +43,14 @@
 		"variants": {
 			"thumbnails": "below"
 		}
+	},
+	"thumbnails-rtl": {
+		"props": {
+			"showThumbnails": true
+		},
+		"variants": {
+			"thumbnails": "beside"
+		},
+		"lang": "ar"
 	}
 }

@@ -62,6 +62,7 @@
 		}
 	},
 	"offline-rtl": {
+		"lang": "ar",
 		"props": {
 			"eyebrow": "المخبز",
 			"heading": "طلبات نهاية الأسبوع",
@@ -140,6 +141,7 @@
 		}
 	},
 	"order-rtl": {
+		"lang": "ar",
 		"props": {
 			"eyebrow": "كل سبت",
 			"heading": "خبز ومعجنات",
@@ -174,6 +176,7 @@
 		}
 	},
 	"suggested-rtl": {
+		"lang": "ar",
 		"props": {
 			"heading": "ابحث في المخبز",
 			"label": "اسم الخبز",
@@ -193,6 +196,14 @@
 			"label": " ",
 			"buttonLabel": " ",
 			"clearLabel": " "
+		}
+	},
+	"no-badges": {
+		"props": {
+			"showBadge": false
+		},
+		"variants": {
+			"layout": "suggestions"
 		}
 	}
 }

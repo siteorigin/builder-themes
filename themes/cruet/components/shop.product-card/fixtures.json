@@ -41,6 +41,7 @@
 		}
 	},
 	"offline-rtl": {
+		"lang": "ar",
 		"props": {
 			"unavailableMessage": "نستقبل الطلبات في المخبز من السابعة صباحاً."
 		},
@@ -102,6 +103,7 @@
 		}
 	},
 	"order-rtl": {
+		"lang": "ar",
 		"props": {
 			"quickAdd": true,
 			"quickAddLabel": "أضف إلى السلة"

@@ -668,7 +668,7 @@
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -741,7 +741,7 @@
 			"headingLevel": "h1",
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -840,7 +840,7 @@
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -1329,7 +1329,7 @@
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -1523,7 +1523,7 @@
 			},
 			"image": {
 				"assetId": "@media:truck-side",
-				"alt": "A sample picture"
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
 			}
 		},
 		"variants": {
@@ -1711,7 +1711,7 @@
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -1917,7 +1917,7 @@
 			},
 			"image": {
 				"assetId": "@media:truck-side",
-				"alt": "A sample picture"
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
 			}
 		},
 		"variants": {
@@ -2055,7 +2055,7 @@
 			},
 			"image": {
 				"assetId": "@media:truck-side",
-				"alt": "A sample picture"
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
 			}
 		},
 		"variants": {
@@ -2126,7 +2126,7 @@
 			},
 			"image": {
 				"assetId": "@media:truck-side",
-				"alt": "A sample picture"
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
 			}
 		}
 	},
@@ -2193,11 +2193,11 @@
 			},
 			"vehicle": {
 				"assetId": "@media:truck-side",
-				"alt": "A sample picture"
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			}
 		}
 	},
@@ -2336,7 +2336,7 @@
 			},
 			"image": {
 				"assetId": "@media:truck-side",
-				"alt": "A sample picture"
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
 			},
 			"linkLabel": "Menu",
 			"link": {
@@ -2601,7 +2601,7 @@
 			},
 			"image": {
 				"assetId": "@media:truck-side",
-				"alt": "A sample picture"
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
 			}
 		},
 		"variants": {

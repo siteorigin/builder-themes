@@ -26,6 +26,7 @@
 		}
 	},
 	"order-rtl": {
+		"lang": "ar",
 		"props": {
 			"quantityLabel": "عدد الصناديق",
 			"buttonLabel": "أضف إلى السلة"

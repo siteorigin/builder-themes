@@ -788,5 +788,55 @@
 		"variants": {
 			"layout": "index"
 		}
+	},
+	"titles-only": {
+		"props": {
+			"showPictures": false,
+			"showDescriptions": false,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"title": "Lunch and dinner",
+					"description": "Our everyday menu, with what is in season marked.",
+					"image": {
+						"assetId": "@media:dish-fish",
+						"alt": "White fish with braised greens and lemon"
+					},
+					"group": "Menus"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"title": "Sunday set menu",
+					"description": "Three courses, shared at the table, from noon.",
+					"image": {
+						"assetId": "@media:table-bread",
+						"alt": "Bread, olives and a glass of red wine"
+					},
+					"group": "Menus"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"title": "Drinks and wine",
+					"description": "Short and changing, mostly from small growers.",
+					"image": {
+						"assetId": "@media:table-evening",
+						"alt": "Wine glasses and a candle on a linen cloth"
+					},
+					"group": "Menus"
+				}
+			]
+		}
 	}
 }

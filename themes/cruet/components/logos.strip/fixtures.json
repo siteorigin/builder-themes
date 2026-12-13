@@ -166,6 +166,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"heading": "お世話になっている生産者",
 			"logos": [

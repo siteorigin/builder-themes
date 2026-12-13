@@ -524,7 +524,7 @@
 					"icon": "soup",
 					"image": {
 						"assetId": "@media:dish-pasta",
-						"alt": "A plate of food"
+						"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
 					},
 					"title": "Saffron fish stew",
 					"description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.",
@@ -539,7 +539,7 @@
 					"icon": "salad",
 					"image": {
 						"assetId": "@media:sourdough",
-						"alt": "A plate of food"
+						"alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"
 					},
 					"title": "Roasted squash salad",
 					"description": "Squash, pickled shallot, toasted seeds and a sharp yoghurt dressing.",
@@ -554,7 +554,7 @@
 					"icon": "utensils",
 					"image": {
 						"assetId": "@media:dish-fish",
-						"alt": "A plate of food"
+						"alt": "A crisp-skinned white fish fillet on braised greens with a lemon wedge"
 					},
 					"title": "Red wine short rib",
 					"description": "Eight slow hours in the oven, served over soft polenta.",
@@ -804,6 +804,47 @@
 				{"id": "entry-1", "icon": "utensils", "title": "معكرونة طازجة", "description": "مع صلصة الطماطم", "price": "١٤ ر.س", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.com/menu"}},
 				{"id": "entry-2", "icon": "utensils", "title": "قرع مشوي", "description": "مع الزبدة والمريمية", "price": "١١ ر.س", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.com/menu"}}
 			]
+		}
+	},
+	"pair-of-plates": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-0",
+					"icon": "utensils",
+					"title": "Pan-roasted fish",
+					"description": "Lemon and braised greens.",
+					"price": "Market price",
+					"image": {
+						"assetId": "@media:dish-fish",
+						"alt": "Crisp-skinned fish with greens and lemon"
+					},
+					"linkLabel": "View menu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menu"
+					}
+				},
+				{
+					"id": "entry-1",
+					"icon": "utensils",
+					"title": "Hand-rolled pasta",
+					"description": "Tomato and wild fennel.",
+					"price": "£14",
+					"image": {
+						"assetId": "@media:dish-pasta",
+						"alt": "Ribbons of pasta in a tomato sauce"
+					},
+					"linkLabel": "View menu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menu"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
 		}
 	}
 }

@@ -249,5 +249,25 @@
 		"variants": {
 			"layout": "grid"
 		}
+	},
+	"standard-single": {
+		"props": {
+			"count": 1,
+			"showDate": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "standard"
+		}
+	},
+	"picture-first": {
+		"props": {
+			"count": 3,
+			"showReadMore": true,
+			"imageShape": "1/1"
+		},
+		"variants": {
+			"layout": "image-left"
+		}
 	}
 }

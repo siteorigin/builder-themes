@@ -1021,5 +1021,26 @@
 			},
 			"streetPhoto": true
 		}
+	},
+	"nested-facts": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"phone": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			},
+			"addressLabel": "Get directions",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"headingLevel": "h3",
+			"labelLevel": "h4"
+		}
 	}
 }

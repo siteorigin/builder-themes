@@ -83,6 +83,7 @@
 		}
 	},
 	"rtl": {
+		"lang": "ar",
 		"props": {
 			"heading": "زورونا أو اتصلوا بنا",
 			"eyebrow": "",

@@ -93,6 +93,7 @@
 		"variants": {}
 	},
 	"open-rtl": {
+		"lang": "ar",
 		"props": {
 			"url": "https://example.com/reservations",
 			"title": "طاولة لشخصين",

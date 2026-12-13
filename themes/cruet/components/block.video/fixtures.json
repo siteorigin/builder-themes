@@ -123,6 +123,7 @@
 		}
 	},
 	"film-rtl": {
+		"lang": "ar",
 		"props": {
 			"url": {
 				"url": "https://vimeo.com/123456789"
@@ -170,6 +171,23 @@
 			"url": {
 				"url": ""
 			}
+		}
+	},
+	"muted-loop": {
+		"props": {
+			"url": {
+				"url": "https://example.org/loaves.mp4"
+			},
+			"poster": {
+				"assetId": "@media:oven-loaves",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "The oven at first light",
+			"playback": "loop"
+		},
+		"variants": {
+			"shape": "square"
 		}
 	}
 }

@@ -188,6 +188,7 @@
 		}
 	},
 	"film-rtl": {
+		"lang": "ar",
 		"props": {
 			"url": {
 				"url": "https://vimeo.com/123456789"

@@ -166,6 +166,7 @@
 		}
 	},
 	"listen-rtl": {
+		"lang": "ar",
 		"props": {
 			"audio": {
 				"url": "https://example.org/first-bake.mp3"

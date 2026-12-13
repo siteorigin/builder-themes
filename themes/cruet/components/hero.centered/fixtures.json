@@ -73,6 +73,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"eyebrow": "本日のランチ",
 			"heading": "市場の食材で仕立てる日替わりのお昼ごはん",
@@ -205,6 +206,22 @@
 			"lead": "",
 			"note": "",
 			"price": "A picnic for two, £25 including a bottle of pear juice and two slices of cake."
+		}
+	},
+	"soft-opening": {
+		"props": {
+			"eyebrow": "Saturday only",
+			"heading": "Join us for lunch",
+			"lead": "Eggs your way, a short pastry list and coffee that keeps coming.",
+			"note": "",
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }

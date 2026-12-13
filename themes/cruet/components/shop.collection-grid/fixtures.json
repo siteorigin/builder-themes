@@ -35,6 +35,7 @@
 		}
 	},
 	"offline-rtl": {
+		"lang": "ar",
 		"props": {
 			"eyebrow": "المخبز",
 			"heading": "طلبات نهاية الأسبوع",
@@ -102,6 +103,7 @@
 		}
 	},
 	"order-rtl": {
+		"lang": "ar",
 		"props": {
 			"eyebrow": "كل سبت",
 			"heading": "خبز ومعجنات",
@@ -207,6 +209,20 @@
 			"eyebrow": "",
 			"lead": "",
 			"collections": []
+		}
+	},
+	"one-selection": {
+		"props": {
+			"collections": [
+				{
+					"collection": {
+						"kind": "collection",
+						"connectionId": "demo",
+						"id": "gid://shopify/Collection/1002",
+						"handle": "loaves-2"
+					}
+				}
+			]
 		}
 	}
 }

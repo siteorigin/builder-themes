@@ -322,6 +322,7 @@
 		}
 	},
 	"listen-rtl": {
+		"lang": "ar",
 		"props": {
 			"eyebrow": "صوت المخبز",
 			"heading": "قبل الفجر",

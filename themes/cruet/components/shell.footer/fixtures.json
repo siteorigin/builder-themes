@@ -1155,6 +1155,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"siteName": "ジュニパー・テーブル",
 			"tagline": "季節の小皿と長いテーブル、小さなワインリスト。オープンキッチンでお待ちしています。",
@@ -3848,6 +3849,35 @@
 					}
 				}
 			]
+		}
+	},
+	"logo-only": {
+		"props": {
+			"showLogo": true,
+			"showSiteName": false,
+			"logo": {
+				"assetId": "@media:sourdough",
+				"alt": "Juniper Table"
+			}
+		}
+	},
+	"logo-and-name": {
+		"props": {
+			"showLogo": true,
+			"showSiteName": true,
+			"logo": {
+				"assetId": "@media:sourdough",
+				"alt": "Juniper Table"
+			}
+		},
+		"variants": {
+			"tone": "light"
+		}
+	},
+	"no-logo-or-name": {
+		"props": {
+			"showLogo": true,
+			"showSiteName": false
 		}
 	}
 }

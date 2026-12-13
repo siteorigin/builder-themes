@@ -1620,5 +1620,81 @@
 			],
 			"submitLabel": "أرسل الرسالة"
 		}
+	},
+	"table-request": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to reply to your enquiry. "
+						},
+						{
+							"text": "Privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"submitLabel": "Send table request",
+			"successMessage": "Your message has reached the kitchen.",
+			"errorMessage": "We couldn’t send your request. Please try again or call the kitchen.",
+			"eyebrow": "Dinner service",
+			"heading": "Request a table",
+			"lead": "We’ll reply by email to confirm a time.",
+			"fields": [
+				{
+					"id": "name",
+					"name": "name",
+					"type": "text",
+					"label": "Your name",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "email",
+					"name": "email",
+					"type": "email",
+					"label": "Email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "guests",
+					"name": "guests",
+					"type": "number",
+					"label": "Guests",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "day",
+					"name": "day",
+					"type": "date",
+					"label": "Preferred date",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "hour",
+					"name": "hour",
+					"type": "time",
+					"label": "Time",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "reservation"
+		}
 	}
 }

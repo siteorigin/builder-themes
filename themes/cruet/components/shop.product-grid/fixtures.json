@@ -53,6 +53,7 @@
 		}
 	},
 	"offline-rtl": {
+		"lang": "ar",
 		"props": {
 			"eyebrow": "المخبز",
 			"heading": "طلبات نهاية الأسبوع",
@@ -132,6 +133,7 @@
 		}
 	},
 	"order-rtl": {
+		"lang": "ar",
 		"props": {
 			"eyebrow": "كل سبت",
 			"heading": "خبز ومعجنات",
@@ -404,6 +406,25 @@
 					}
 				}
 			]
+		}
+	},
+	"one-selection": {
+		"props": {
+			"source": "manual",
+			"products": [
+				{
+					"product": {
+						"kind": "product",
+						"connectionId": "demo",
+						"id": "gid://shopify/Product/1002",
+						"handle": "box-2"
+					}
+				}
+			],
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"showBadge": false
 		}
 	}
 }

@@ -111,6 +111,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"eyebrow": "貸切のご予約",
 			"heading": "次の食事会は、長いテーブルで",

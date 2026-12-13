@@ -332,6 +332,7 @@
 		}
 	},
 	"rtl": {
+		"lang": "ar",
 		"props": {
 			"heading": "فطيرة الدجاج",
 			"eyebrow": "من الشواية",
@@ -354,6 +355,7 @@
 		}
 	},
 	"card-rtl": {
+		"lang": "ar",
 		"props": {
 			"heading": "فطيرة الدجاج",
 			"eyebrow": "من الشواية",
