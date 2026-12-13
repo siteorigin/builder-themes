@@ -8,6 +8,9 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
 
+/** A short answer or form notice, as a single paragraph in the text editor. */
+export const paragraph = (text: string) => [{ type: 'p', spans: [{ text }] }];
+
 /**
  * One of a project's pictures: a sample picture and the caption shown under it. A row whose picture is not wanted (a
  * site made without sample pictures) keeps its caption and shows no picture, which the gallery leaves out.
@@ -79,8 +82,8 @@ export const statusValue = (label: string) => label.toLowerCase().replace(/[^a-z
  */
 export const OVER_RULED_LIST = { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } };
 
-/** A link in a kit's navigation: its label and where it goes. */
-export type NavLink = [label: string, link: { type: string; target: string }];
+/** A guide can sit under the previous page in the header. The footer lists each page directly. */
+export type NavLink = [label: string, link: { type: string; target: string }, placement?: 'sub'];
 
 /**
  * A kit's header and footer: the same few links in the same order, one text action in the header that names the
@@ -91,12 +94,12 @@ export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type
   header: (b: ContentBuilder) => string[];
   footer: (b: ContentBuilder) => string[];
 } {
-  const links = o.nav.map(([label, link], i) => ({ id: `nav-${i + 1}`, label, link }));
+  const links = o.nav.map(([label, link, placement], i) => ({ id: `nav-${i + 1}`, label, link, sub: placement === 'sub' }));
   // The header's enquiry already leads to Contact, so the header does not name that page twice; the footer does.
   // A kit whose opening has its action right under the header keeps the plain link there instead.
   const top = o.plainHeader ? links : links.filter((l) => l.link.target !== o.actionLink.target);
   return {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.plainHeader ? '' : o.action, ctaLink: o.plainHeader ? NO_LINK : o.actionLink, links: top.map((l) => ({ ...l, sub: false })) })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.plainHeader ? '' : o.action, ctaLink: o.plainHeader ? NO_LINK : o.actionLink, links: top })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
@@ -104,7 +107,7 @@ export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type
         prompt: o.prompt,
         promptLabel: o.action,
         promptLink: o.actionLink,
-        links: links.map((l) => ({ ...l, column: '1' })),
+        links: links.map(({ id, label, link }) => ({ id, label, link, column: '1' })),
         contact: [{ id: 'footer-mail', label: o.email, link: { type: 'email', target: o.email } }],
         copyright: '© {year} {siteName}.'
       }, { variant: { layout: 'minimal' } })
