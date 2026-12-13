@@ -549,7 +549,7 @@
 <style>
 	/* The card: the same white surface with a hairline as the other blocks, soft as a tint, dark as the dark ground. */
 	.so-form {
-		padding: var(--so-space-lg);
+		padding: clamp(var(--so-space-md), 7cqi, var(--so-space-xl));
 		border: 1px solid color-mix(in srgb, var(--so-color-border) 85%, transparent);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
@@ -564,11 +564,6 @@
 		border-color: transparent;
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-	}
-	@media (min-width: 768px) {
-		.so-form {
-			padding: var(--so-space-xl);
-		}
 	}
 	.so-form__inner {
 		container: signup / inline-size;
