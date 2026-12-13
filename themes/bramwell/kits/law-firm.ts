@@ -55,9 +55,10 @@ function namesLeftOut(b: ContentBuilder): string[] {
   const bar = (id: string, text: string) =>
     b.text(id, 'span', text, { name: 'Left out', styles: { background: tok('color.inverse'), color: tok('color.inverse'), customCss: 'display: inline-block; max-width: 100%; overflow: hidden; vertical-align: -0.12em; height: 0.92em; white-space: nowrap; line-height: 1' } });
   return [
-    b.el('message', 'section', { name: 'A first message', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
-      b.el('message-column', 'div', { name: 'A first message', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-        b.el('message-words', 'p', { name: 'An example', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(2.375rem, 7.4vw, 5.9rem); line-height: 1.16; text-wrap: pretty' } } }, [
+    b.el('message', 'section', { name: 'A first message', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.xl') } } }, [
+      b.el('message-column', 'div', { name: 'A first message', styles: { base: { layout: 'stack', gap: tok('space.sm'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+        b.text('message-label', 'p', 'An example of a first message, with the name and address left out', { name: 'What this is', styles: { base: { textStyle: tok('text.body'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
+        b.el('message-words', 'p', { name: 'An example', styles: { base: { textStyle: tok('text.h2'), customCss: 'font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.2; text-wrap: pretty' }, desktop: { columnSpan: '8' } } }, [
           words('message-1', 'My landlord'),
           bar('message-name', '(name withheld)'),
           words('message-2', 'wants me out of'),
@@ -334,7 +335,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           submitLabel: 'Send to the firm',
           whatNext: 'We reply by email.',
           privacyNotice: ['The firm uses what you send only to reply to you. Nothing on this site is legal advice.']
-        }),
+        }, { overrides: { root: { desktop: { paddingBlock: tok('space.2xl') } } } }),
         ...theDoor(b)
       ]),
       kitPage({ key: 'legal-notice', title: 'Legal notice', route: '/legal-notice/', description: 'General information about this website: it is not legal advice and contact through it creates no lawyer-client relationship.', inMenu: false }, (b) => [
