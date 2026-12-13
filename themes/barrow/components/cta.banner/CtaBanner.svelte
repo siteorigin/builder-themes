@@ -261,6 +261,8 @@
 	:where(.cta__actions) :global(.cta__secondary) {
 		width: 100%;
 		max-width: 100%;
+	}
+	:where(.cta__actions) :global(.cta__secondary) {
 		min-height: 44px;
 	}
 	:where(.cta--tone-inverse .cta__actions) :global(.cta__primary) {

@@ -1,26 +1,28 @@
 <script>
 	/**
-	 * Split hero: Barrow's shop front. A campaign picture that runs to the screen's edge, its copy and one way into the
-	 * shop, and, where the owner adds them, the products themselves in the Products slot. Four arrangements: the picture
-	 * last or first beside the copy; on stage, the copy set on the picture's own calm side, over the section's ground
-	 * fading into it; and a product wall, the slot's shelf in the picture's place, with the picture under the copy. As a campaign band it leaves room on the first screen for a product shelf placed right under it; it can
-	 * fill the first screen instead. On a phone the picture always comes first, then the copy, then the products.
+	 * The campaign and its products share a single band. The split may carry a label on the
+	 * photograph. On stage the words own the picture, and with tall bays the shelf owns it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Workwear',
-		heading = 'Cotton workwear and wool layers, made to last',
+		eyebrow = 'New in',
+		heading = 'Work shirts and wool layers',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A twill overshirt, a merino crew and the trousers that go with them, each shown with its price, sizes and fabric.',
+		lead = 'An overshirt in cotton twill, a fine merino crew and straight-leg trousers.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: '' },
+		image = { assetId: null, alt: '' },
+		phoneOrder = 'picture',
+		wholePicture = false,
+		mat = 'var(--so-color-surface-alt)',
+		pictureLabel = '',
+		pictureLink = null,
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		variant_height = 'default',
@@ -35,12 +37,12 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
-	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
-	// yet is left out of the published site, so it does not count.
-	// Barrow keeps one button in its opening: a second route beside the primary is a text link, so the way into the shop
-	// is the only thing that reads as a button.
-	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'text' : 'primary');
+	const primary = $derived(has(primaryLabel) && has(primaryLink));
+	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const hasActions = $derived(primary || secondary);
+	// A second route is a text link. When it is the only route it takes the button's place.
+	const secondaryAppearance = $derived(primary ? 'text' : 'primary');
+	const ticket = $derived(image?.src && variant_layout !== 'stage' && variant_layout !== 'bays' && has(pictureLabel) && has(pictureLink));
 	// What stands beside the copy from desktop up: the wall's shelf where it has one, else the picture.
 	const shelfBeside = $derived(variant_layout === 'wall' && !!slot_products);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
@@ -53,7 +55,9 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--height-${variant_height}`,
-		!has(image) && 'hero--no-picture',
+		`hero--phone-${phoneOrder}`,
+		!image?.src && 'hero--no-picture',
+		!hasContent && 'hero--no-copy',
 		so_o?.root,
 		className
 	]}
@@ -74,10 +78,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if primary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
+						{#if secondary}
 							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
@@ -85,10 +89,13 @@
 			</div>
 		{/if}
 		{#if slot_products}<div class={['hero__products', shelfBeside && so_o?.companionColumn, so_o?.products]}>{@render slot_products()}</div>{/if}
-		<figure class={['hero__figure', shelfBeside ? so_o?.wallPicture : so_o?.companionColumn, so_o?.figure]}>
-			<!-- The browser picks the picture's size from how wide it shows: the whole width stacked and on stage, else its
-			     share of it. Written out plain, so the page's head can ask for the same picture first. -->
+		<figure class={['hero__figure', shelfBeside ? so_o?.wallPicture : so_o?.companionColumn, so_o?.figure]} style:--hero-mat={wholePicture ? mat : undefined} style:--hero-fit={wholePicture ? 'contain' : undefined}>
 			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			{#if ticket}
+				<figcaption class="hero__caption">
+					<SoLink link={pictureLink} appearance="text" class={['hero__ticket', so_o?.ticket]} data-so-text={so_text?.('pictureLabel')}>{pictureLabel}</SoLink>
+				</figcaption>
+			{/if}
 		</figure>
 	</div>
 </section>
@@ -96,6 +103,9 @@
 <style>
 	/* The panel's ground and ink, which the stage's fade is drawn in as well. */
 	.hero {
+		container: storefront / inline-size;
+		overflow-wrap: anywhere;
+		min-width: 0;
 		--hero-ground: var(--so-color-background);
 		padding: 0;
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
@@ -119,7 +129,7 @@
 	.hero__inner {
 		--hero-split: 5;
 		--hero-wall-tablet-split: 5;
-		--hero-edge: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+		--hero-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -131,7 +141,15 @@
 	}
 
 	/* The Copy part: as wide as its place, whatever the container aligns, until a maximum width narrows it. */
+	/* Grid honours the minimum height of the picture link inside a preferred aspect ratio. */
+	.hero__inner:where(:has(.hero__caption)) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+
 	.hero__content {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -190,6 +208,8 @@
 
 	/* Stacked full width on a phone; from tablet up, a row. */
 	.hero__actions {
+		min-width: 0;
+		max-width: 100%;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
@@ -200,21 +220,23 @@
 	:where(.hero__actions) :global(.hero__primary),
 	:where(.hero__actions) :global(.hero__secondary) {
 		width: 100%;
+		max-width: 100%;
 	}
 
 	/* The Image container part: its width, height and aspect ratio are the picture's, which fills it and runs to the
 	   screen's edge, square and flat. On stage, how far in it starts and how much of the ground's fade
-	   lies over it are the owner's to set, 100 being as drawn.
-	   So is the picture's place on a phone's Product wall: before the products at 0, after them at 1. */
+	   lies over it are the owner's to set, 100 being as drawn. */
 	.hero__figure {
 		--hero-stage-inset: 100;
 		--hero-stage-fade: 100;
-		--hero-picture-last: 0;
+		position: relative;
+		min-width: 0;
+		overflow: hidden;
 		order: -1;
 		width: 100%;
 		max-width: 100%;
 		aspect-ratio: 5 / 3;
-		object-fit: cover;
+		object-fit: var(--hero-fit, cover);
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
@@ -225,7 +247,42 @@
 		object-position: inherit;
 	}
 	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
-		background: color-mix(in srgb, currentColor 4%, transparent);
+		background: var(--hero-mat, color-mix(in srgb, currentColor 4%, transparent));
+	}
+	/* Leave room for the picture link to wrap when the visitor enlarges the text. */
+	.hero__figure:where(:has(.hero__caption)) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow: clip;
+	}
+	:where(.hero__figure:has(.hero__caption)) :global(.hero__media) {
+		position: absolute;
+		inset: 0;
+	}
+	.hero__caption {
+		position: relative;
+		align-self: end;
+		justify-self: end;
+		margin-inline-end: max(var(--so-space-sm), var(--so-space-campaign-inset, 0px));
+		margin-block: var(--so-space-sm);
+		max-width: min(22rem, calc(100% - 2 * var(--so-container-gutter)));
+	}
+	:where(.hero__caption) :global(.hero__ticket) {
+		--so-btn-fg: var(--so-color-text);
+		--so-surface-ink: initial;
+		max-width: 100%;
+		min-height: 44px;
+		padding: var(--so-space-sm);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		border-radius: var(--so-radius-md);
+		text-align: start;
+	}
+	:where(.hero__caption) :global(.hero__ticket:where(:focus-visible)) {
+		outline-color: currentColor;
+		outline-offset: -4px;
 	}
 	/* The Products slot: what is placed there sits flush under the copy, on the panel's own ground. */
 	.hero__products {
@@ -242,18 +299,12 @@
 		padding-block: var(--so-space-xl) var(--so-space-sm);
 	}
 	.hero__figure:where(.hero--layout-wall *) {
-		order: calc(var(--hero-picture-last) * 2);
+		order: 0;
 		aspect-ratio: 16 / 9;
 	}
 	.hero__products:where(.hero--layout-wall *) {
 		order: 1;
 		margin-block-start: calc(-1 * var(--so-space-md));
-	}
-	/* After the products on a phone, the picture closes the same gap they do. */
-	@media (max-width: 767.98px) {
-		.hero__figure:where(.hero--layout-wall *) {
-			margin-block-start: calc(-1 * var(--so-space-md) * var(--hero-picture-last));
-		}
 	}
 
 	/* Over tall bays: the title runs across the band, and under it the products stand in their bays. The opening's own
@@ -275,7 +326,7 @@
 		display: none;
 	}
 
-	@media (min-width: 768px) {
+	@container storefront (min-width: 768px) {
 		.hero__content:where(.hero--layout-bays *) {
 			flex-flow: row wrap;
 			align-items: center;
@@ -294,7 +345,7 @@
 		}
 	}
 
-	@media (min-width: 768px) {
+	@container storefront (min-width: 768px) {
 		.hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -313,7 +364,7 @@
 
 	/* On stage: one picture across the whole band, the copy on its start side over the section's own ground, which fades
 	   out before the picture's subject. The ground stays near solid behind the words, so they read on any photograph. */
-	@media (min-width: 768px) {
+	@container storefront (min-width: 768px) {
 		.hero__inner:where(.hero--layout-stage *) {
 			min-height: 26rem;
 			justify-content: center;
@@ -353,15 +404,16 @@
 				var(--hero-fade),
 				var(--hero-ground) 0%,
 				color-mix(in srgb, var(--hero-ground) 90%, transparent) 8%,
-				color-mix(in srgb, var(--hero-ground) 84%, transparent) 30%,
-				color-mix(in srgb, var(--hero-ground) 52%, transparent) 46%,
-				transparent 66%
+				color-mix(in srgb, var(--hero-ground) 90%, transparent) 46%,
+				transparent 68%
 			);
 			opacity: calc(var(--hero-stage-fade) / 100);
 			pointer-events: none;
 		}
 		.hero__figure:where(.hero--layout-stage.hero--height-default:has(.hero__content) *)::after {
-			background: linear-gradient(var(--hero-fade), var(--hero-ground) 0%, color-mix(in srgb, var(--hero-ground) 80%, transparent) 20%, color-mix(in srgb, var(--hero-ground) 74%, transparent) 25%, transparent 44%);
+			/* A reduced inset puts more of the photograph under the copy. Keep the ground behind it. */
+			--hero-stop: clamp(20%, calc(49% - 0.16% * var(--hero-stage-inset)), 49%);
+			background: linear-gradient(var(--hero-fade), var(--hero-ground), color-mix(in srgb, var(--hero-ground) 92%, transparent) var(--hero-stop), transparent calc(var(--hero-stop) + 22%));
 		}
 		.hero__figure:where(.hero--layout-stage:has(.hero__content) *):where(:dir(rtl))::after {
 			--hero-fade: to left;
@@ -369,6 +421,7 @@
 		/* The products follow the copy here; from desktop they sit on the picture's foot. */
 		.hero__products:where(.hero--layout-stage *) {
 			position: relative;
+			max-width: calc(100% - 2 * var(--hero-edge));
 			z-index: 1;
 			width: fit-content;
 			margin-block: calc(-1 * var(--so-space-2xl)) var(--so-space-xl);
@@ -377,21 +430,18 @@
 	}
 
 	/* A tablet's copy takes more of the band, so the ground holds further across before it gives way to the picture. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	@container storefront (min-width: 768px) and (max-width: 1023.98px) {
 		.hero__content:where(.hero--layout-stage *) {
 			width: 39%;
 		}
 		.hero__heading:where(.hero--layout-stage *) {
 			font-size: calc(var(--so-text-h1-size) * 0.9);
 		}
-		.hero__figure:where(.hero--layout-stage.hero--height-default:has(.hero__content) *)::after {
-			background: linear-gradient(var(--hero-fade), var(--hero-ground) 0%, color-mix(in srgb, var(--hero-ground) 82%, transparent) 30%, color-mix(in srgb, var(--hero-ground) 74%, transparent) 36%, transparent 58%);
-		}
 	}
 
 	/* From desktop the copy and the picture share the width across whole columns, the copy's share of twelve scaled to the
 	   site's column count and rounded once: the picture fills the band's height to the screen's edge. */
-	@media (min-width: 1024px) {
+	@container storefront (min-width: 1024px) {
 		/* A campaign band: never so tall that a six-product shelf placed under it leaves the first screen. */
 		.hero__inner {
 			--hero-columns: max(2, var(--so-grid-columns));
@@ -402,13 +452,13 @@
 			grid-template-rows: minmax(0, 1fr);
 			align-items: center;
 			gap: 0;
-			min-height: clamp(24rem, min(31.6vw, calc(100svh - 8.4rem - 20.84vw)), 44rem);
+			min-height: clamp(24rem, min(31.6cqi, calc(100svh - 8.4rem - 20.84cqi)), 44rem);
 		}
 		.hero__inner:where(.hero--height-screen *) {
-			min-height: clamp(32rem, min(57.4vw, calc(100svh - 4.0625rem)), 60rem);
+			min-height: clamp(32rem, min(57.4cqi, calc(100svh - 4.0625rem)), 60rem);
 		}
 		.hero__inner:where(.hero--height-story *) {
-			min-height: clamp(28rem, 41vw, 38rem);
+			min-height: clamp(28rem, 41cqi, 38rem);
 		}
 		.hero__content {
 			grid-row: 1;
@@ -518,7 +568,7 @@
 		}
 		.hero__content:where(.hero--layout-stage.hero--height-screen *) {
 			align-self: start;
-			padding-block-start: clamp(3rem, 6vw, 6rem);
+			padding-block-start: clamp(3rem, 6cqi, 6rem);
 		}
 		.hero__figure:where(.hero--layout-stage *) {
 			grid-column: 1 / -1;
@@ -526,7 +576,7 @@
 	}
 
 	/* A whole first screen with products keeps its halves on a tablet: the copy over the products, the picture beside both. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	@container storefront (min-width: 768px) and (max-width: 1023.98px) {
 		.hero__inner:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen *):where(:has(.hero__products > :global(*))) {
 			/* Six columns the owner's split falls on, the two in the middle narrower: five and six twelfths are both half the
 			   screen, and each column has a width, so the divider has lines to stand on. */
@@ -598,6 +648,63 @@
 		}
 	}
 
+	/* The mobile order affects only the picture. Keep the introduction before the merchandise. */
+	@container storefront (max-width: 767.98px) {
+		:where(.hero--phone-picture) .hero__figure {
+			order: -1;
+		}
+		:where(.hero--phone-title, .hero--phone-products) .hero__content {
+			padding-block: var(--so-space-xl) var(--so-space-sm);
+		}
+		:where(.hero--phone-title) .hero__figure {
+			order: 0;
+		}
+		:where(.hero--phone-title) .hero__products {
+			order: 1;
+		}
+		:where(.hero--phone-products) .hero__figure {
+			order: 2;
+		}
+		:where(.hero--phone-products.hero--layout-wall .hero__inner:has(.hero__products > :global(*))) .hero__figure {
+			margin-block-start: calc(-1 * var(--so-space-md));
+		}
+	}
+	/* A product wall made of instructions has no second row of merchandise. */
+	@container storefront (min-width: 1024px) {
+		:where(.hero--layout-wall) .hero__products:where(:has(> :global(.facts))) {
+			align-content: center;
+			padding-block: var(--so-space-xl);
+		}
+		:where(.hero--layout-wall) .hero__inner:where(:has(.hero__products > :global(.facts))) {
+			grid-template-rows: auto minmax(14rem, 1fr);
+		}
+	}
+
+	:global(:where(html:not([data-so-editing]))) .hero__products:where(:not(:has(> :global(*)))) {
+		display: none;
+	}
+	/* With the words gone, a wall uses the full height on both sides. A picture
+	   without merchandise stands alone at the width of the page. */
+	@container storefront (min-width: 1024px) {
+		:where(.hero--no-copy:is(.hero--layout-wall, .hero--layout-default, .hero--layout-media-start)) .hero__inner {
+			grid-template-rows: minmax(0, 1fr);
+		}
+		:where(.hero--no-copy:is(.hero--layout-wall, .hero--layout-default, .hero--layout-media-start)) .hero__figure,
+		:where(.hero--no-copy:is(.hero--layout-wall, .hero--layout-default, .hero--layout-media-start)) .hero__products {
+			grid-row: 1;
+		}
+	}
+	@container storefront (min-width: 48rem) {
+		:where(.hero--no-copy) .hero__inner:where(:not(:has(.hero__products > :global(*)))) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto;
+		}
+		:where(.hero--no-copy .hero__inner:not(:has(.hero__products > :global(*)))) .hero__figure {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+	}
 	/* No picture yet: in the editor the frame stays, to be filled; on the published site the band is the copy alone, with
 	   a section's room above it. With neither copy, products nor a picture there is nothing to show. */
 	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__figure {
@@ -606,7 +713,9 @@
 	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__content {
 		grid-column: 1 / -1;
 		padding-block: var(--so-space-section);
-		padding-inline-start: var(--hero-edge);
+		padding-inline: var(--hero-edge);
+		width: 100%;
+		box-sizing: border-box;
 	}
 	/* The words start on the page's own edge whichever side the picture was to stand, and any products follow at full
 	   width, so no half of the band is left empty. */
@@ -619,7 +728,9 @@
 		min-height: 0;
 	}
 	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products {
-		margin-block: 0;
+		width: 100%;
+		max-width: 100%;
+		margin: 0;
 	}
 	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products:where(:has(> :global(.facts))) {
 		max-width: 56rem;
@@ -628,11 +739,11 @@
 		padding-block: var(--so-space-xl) var(--so-space-lg);
 	}
 	/* The wall keeps its two sides from desktop: the words beside the products, over both rows. */
-	@media (min-width: 1024px) {
-		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall) .hero__inner:where(:has(.hero__products > :global(*))) {
+	@container storefront (min-width: 1024px) {
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall:not(.hero--no-copy)) .hero__inner:where(:has(.hero__products > :global(*))) {
 			display: grid;
 		}
-		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall .hero__inner:has(.hero__products > :global(*))) .hero__content {
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall:not(.hero--no-copy) .hero__inner:has(.hero__products > :global(*))) .hero__content {
 			grid-row: 1 / -1;
 			grid-column: 1 / var(--hero-line);
 		}
