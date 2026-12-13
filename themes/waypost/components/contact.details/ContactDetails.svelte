@@ -18,6 +18,7 @@
 		actionLink = null,
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -25,6 +26,8 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const actionShown = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 </script>
 
 <section
@@ -32,7 +35,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
+		{#if has(eyebrow) || has(heading) || has(lead) || actionShown}
 			<div class={['contact__content', so_o?.content]}>
 				{#if has(eyebrow) || has(heading) || has(lead)}
 					<div class={['contact__intro', so_o?.intro]}>
@@ -43,7 +46,7 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(actionLabel)}
+				{#if actionShown}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>

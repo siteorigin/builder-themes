@@ -21,5 +21,10 @@
 		"props": {
 			"text": ""
 		}
+	},
+	"unfinished-action": {
+		"props": {
+			"actionLabel": "Ask about dates"
+		}
 	}
 }

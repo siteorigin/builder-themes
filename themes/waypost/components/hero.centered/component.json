@@ -124,10 +124,9 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "A request is not a confirmed booking.",
+			"default": "",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
-			"group": "Actions",
-			"sampleDefault": true
+			"group": "Actions"
 		}
 	},
 	"copyFields": [

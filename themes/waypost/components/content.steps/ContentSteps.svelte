@@ -20,6 +20,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -37,6 +38,8 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+
+	const actionShown = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -57,10 +60,10 @@
 				</div>
 			</div>
 		{/if}
-		{#if has(steps) || has(actionLabel)}
+		{#if has(steps) || actionShown}
 			<div class={[
 				'steps__steps-column',
-				has(steps) && has(actionLabel) && 'steps__steps-column--with-action',
+				has(steps) && actionShown && 'steps__steps-column--with-action',
 				variant_layout === 'split' && has(steps) && so_o?.stepsColumn
 			]}>
 				{#if has(steps)}
@@ -81,7 +84,7 @@
 						{/each}
 					</ol>
 				{/if}
-				{#if has(actionLabel)}
+				{#if actionShown}
 					<div class="steps__foot">
 						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 					</div>

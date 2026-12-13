@@ -18,6 +18,7 @@
 		actionLink = null,
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -47,6 +48,8 @@
 		}
 		return runs;
 	});
+
+	const actionShown = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 </script>
 
 <section
@@ -63,7 +66,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(days) || has(actionLabel)}
+		{#if has(days) || actionShown}
 			<div class={['schedule__body', so_o?.days]}>
 				{#each days as day (day.id)}
 					<div class={['schedule__day', !has(day.label) && 'schedule__day--bare', so_o?.dayGroup]}>
@@ -83,7 +86,7 @@
 						</ol>
 					</div>
 				{/each}
-				{#if has(actionLabel)}
+				{#if actionShown}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>

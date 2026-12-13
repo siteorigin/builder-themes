@@ -230,5 +230,21 @@
 				}
 			}
 		}
+	},
+	"unfinished-actions": {
+		"props": {
+			"primaryLabel": "Ask about dates",
+			"secondaryLabel": "Check the rooms"
+		}
+	},
+	"secondary-only": {
+		"props": {
+			"primaryLabel": "Ask about dates",
+			"secondaryLabel": "View the rooms and compare the nightly rates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
 	}
 }

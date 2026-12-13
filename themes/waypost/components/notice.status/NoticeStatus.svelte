@@ -29,6 +29,7 @@
 		variant_tone = 'default',
 		variant_emphasis = 'statement',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -53,8 +54,9 @@
 		const words = String(label ?? '').trim();
 		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
+	const linked = $derived(has(linkLabel) && (has(link) || so_editing));
 	const shown = $derived(
-		figure ? has(label) || has(text) : decision ? has(label) || has(text) || has(linkLabel) : has(label) || has(text) || has(updated) || has(linkLabel)
+		has(label) || has(text) || (!figure && linked) || (!figure && !decision && has(updated))
 	);
 </script>
 
@@ -73,7 +75,7 @@
 					{#if has(updated)}<span data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</span>{/if}
 				</p>
 			{/if}
-			{#if has(linkLabel)}
+			{#if linked}
 				<div class={['notice__act', so_o?.actionGroup]}>
 					<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="primary" class={['notice__action', so_o?.link]}>{linkLabel}</SoLink>
 					{#if has(note)}<p data-so-text={so_text?.('note')} class={['notice__note', so_o?.note]}>{note}</p>{/if}
@@ -101,10 +103,10 @@
 					</p>
 				{/if}
 			{:else if has(text)}<p data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</p>{/if}
-			{#if !figure && (has(updated) || has(linkLabel))}
+			{#if !figure && (has(updated) || linked)}
 				<div class="notice__meta">
 					{#if has(updated)}<p data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</p>{/if}
-					{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="plain" class={['notice__link', so_o?.link]}>{linkLabel}</SoLink>{/if}
+					{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="plain" class={['notice__link', so_o?.link]}>{linkLabel}</SoLink>{/if}
 				</div>
 			{/if}
 		</div>

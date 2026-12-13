@@ -26,6 +26,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -36,7 +37,8 @@
 	} = $props();
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const hasFeaturedCopy = $derived(has(featured?.title) || has(featured?.description) || has(featured?.linkLabel));
+	const featuredLink = $derived(has(featured?.linkLabel) && (has(featured?.link) || so_editing));
+	const hasFeaturedCopy = $derived(has(featured?.title) || has(featured?.description) || featuredLink);
 	const hasFeaturedSplit = $derived(hasFeaturedCopy && has(featured?.image));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -71,7 +73,7 @@
 					]}>
 						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
 						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
-						{#if has(featured?.linkLabel)}
+						{#if featuredLink}
 							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 						{/if}
 					</div>

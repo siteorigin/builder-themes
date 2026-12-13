@@ -20,6 +20,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -29,38 +30,45 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// Edit keeps an unfinished button selectable. A visitor gets no empty action row.
+	const primaryShown = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondaryShown = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primaryShown || secondaryShown);
 </script>
 
-<section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['cta__inner', so_o?.container]}>
-		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
-			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-			{#if hasCopy}
-				<div class={['cta__copy', so_o?.content]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			{/if}
-			{#if hasActions}
-				<div class={['cta__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
-					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
+{#if hasCopy || hasActions || so_editing}
+	<section
+		class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['cta__inner', so_o?.container]}>
+			<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+				{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+				{#if hasCopy}
+					<div class={['cta__copy', so_o?.content]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if hasActions}
+					<div class={['cta__actions', so_o?.actions]}>
+						{#if primaryShown}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if secondaryShown}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primaryShown ? 'text' : 'primary'} class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
 		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* The band is the panel: it runs the section's full width and keeps its content on the page's content edge. The
@@ -119,7 +127,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 44rem;
+		max-width: var(--so-container-reading);
 		min-width: 0;
 	}
 	.cta__eyebrow {
@@ -139,9 +147,11 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
+	.cta__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
+	}
 	.cta__lead {
-		max-width: 34em;
-		margin-block-start: var(--so-space-md);
+		max-width: 32em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -155,11 +165,16 @@
 		align-items: stretch;
 		gap: var(--so-space-md);
 	}
-	/* A phone's button spans the band, under the thumb. */
+	@media (max-width: 767.98px) {
+		:where(.cta__actions) :global(.cta__action),
+		:where(.cta__actions) :global(.cta__link) {
+			inline-size: 100%;
+		}
+	}
 	:where(.cta__actions) :global(.cta__action) {
 		justify-content: center;
 	}
-	:where(.cta__actions) :global(.cta__link) {
+	:where(.cta__actions) :global(.cta__link:where(.so-btn--text)) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -172,7 +187,7 @@
 			flex-wrap: wrap;
 			align-items: center;
 		}
-		:where(.cta__actions) :global(.cta__link) {
+		:where(.cta__actions) :global(.cta__link:where(.so-btn--text)) {
 			justify-content: flex-start;
 		}
 	}
@@ -185,7 +200,10 @@
 			gap: var(--so-space-3xl);
 		}
 		:where(.cta--layout-default) .cta__actions {
-			flex: none;
+			/* Long labels can wrap without squeezing the heading into a column of letters. */
+			flex: 0 1 auto;
+			min-inline-size: 0;
+			max-inline-size: 42%;
 			justify-content: flex-end;
 		}
 	}

@@ -29,6 +29,7 @@
 		caption = '',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -53,7 +54,10 @@
 	const name = (home, i) => (has(home.name) ? home.name : `Home ${i + 1}`);
 	/** Four names share a row; more, or a long one, take rows of fewer. */
 	const across = $derived(drawn.some((home) => String(home.name ?? '').length > 16) ? 2 : drawn.length > 4 ? 3 : drawn.length);
-	const hasText = $derived(has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note));
+	// Edit keeps an unfinished button selectable. A visitor gets no empty action row.
+	const primaryShown = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondaryShown = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasText = $derived(has(lead) || primaryShown || secondaryShown || has(note));
 </script>
 
 <section
@@ -76,6 +80,7 @@
 					{#each homes as home (home.id)}
 						{#if drawn.includes(home)}
 							{@const i = drawn.indexOf(home)}
+							{@const linked = has(home.linkLabel) && (has(home.link) || so_editing)}
 							<div
 								class={['plans__home', drawn.length > 1 && open !== home.id && 'so-state-off']}
 								id={panelId(home)}
@@ -86,10 +91,10 @@
 								<div class="plans__drawing" style:--plans-width={`${(width(home) / widest) * 100}%`}>
 									<SoImage image={home.plan} eager={so_eager && open === home.id} sizes="(min-width: 768px) 46vw, 100vw" class={['plans__plan', so_o?.plan, so_oi?.[home.id]?.plan]} />
 								</div>
-								{#if has(home.text) || has(home.linkLabel)}
+								{#if has(home.text) || linked}
 									<div class={['plans__about', so_o?.about]}>
 										{#if has(home.text)}<p data-so-text={so_text?.('homes.text', home.id)} class={['plans__words', so_o?.words]}>{home.text}</p>{/if}
-										{#if has(home.linkLabel)}
+										{#if linked}
 											<SoLink data-so-text={so_text?.('homes.linkLabel', home.id)} link={home.link} appearance="text" class={['plans__link', so_o?.link]}>{home.linkLabel}</SoLink>
 										{/if}
 									</div>
@@ -125,10 +130,10 @@
 		{#if hasText}
 			<div class={['plans__text', so_o?.text]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['plans__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
+				{#if primaryShown || secondaryShown}
 					<div class={['plans__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['plans__primary', so_o?.primary]}>{primaryLabel}</SoLink>{/if}
-						{#if has(secondaryLabel)}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['plans__secondary', so_o?.secondary]}>{secondaryLabel}</SoLink>{/if}
+						{#if primaryShown}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['plans__primary', so_o?.primary]}>{primaryLabel}</SoLink>{/if}
+						{#if secondaryShown}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primaryShown ? 'text' : 'primary'} class={['plans__secondary', so_o?.secondary]}>{secondaryLabel}</SoLink>{/if}
 					</div>
 				{/if}
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['plans__note', so_o?.note]}>{note}</p>{/if}

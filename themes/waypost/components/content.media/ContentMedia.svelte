@@ -33,6 +33,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -45,6 +46,9 @@
 	// The Programme layout is words only, so it draws no picture even when one is set.
 	const pictured = $derived(has(image) && variant_layout !== 'programme');
 	const pictureLast = $derived(variant_layout === 'media-end' || variant_layout === 'wording');
+
+	const actionShown = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const linkShown = $derived(has(linkLabel) && (has(link) || so_editing));
 </script>
 
 {#snippet picture()}
@@ -79,12 +83,12 @@
 					{/each}
 				</ul>
 			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
+			{#if actionShown || linkShown}
 				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
+					{#if actionShown}
 						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
 					{/if}
-					{#if has(linkLabel)}
+					{#if linkShown}
 						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
 					{/if}
 				</div>

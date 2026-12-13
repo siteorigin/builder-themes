@@ -34,7 +34,16 @@
 					"label": "Illustrative"
 				}
 			],
-			"description": "Says in words where the information comes from. The mark beside it is solid, hollow or dashed to match."
+			"description": "Says in words where the information comes from. The mark beside it is solid, hollow or dashed to match.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "emphasis",
+						"equals": "decision"
+					}
+				}
+			]
 		},
 		"label": {
 			"type": "string",
@@ -52,15 +61,24 @@
 		},
 		"updated": {
 			"type": "string",
-			"label": "Updated line",
+			"label": "Update or price basis",
 			"default": "",
-			"description": "Shown only when you write one, such as: Updated 4 December. Leave it empty rather than guess."
+			"description": "Give the date of a statement, or the unit beside a price. Leave this blank if you do not know."
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "Shown only when it has a label."
+			"description": "Set a destination as well. The decision layout shows this as the main button.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "emphasis",
+						"equals": "figure"
+					}
+				}
+			]
 		},
 		"link": {
 			"type": "link",
@@ -68,13 +86,31 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "emphasis",
+						"equals": "figure"
+					}
+				}
+			]
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the action",
 			"default": "",
-			"description": "Decision emphasis only. One honest line under the action, such as: A request is not a confirmed booking."
+			"description": "One line under the button explaining what happens next.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "emphasis",
+						"equals": "decision"
+					}
+				}
+			]
 		},
 		"statusKind": {
 			"type": "enum",
@@ -87,7 +123,7 @@
 				},
 				{
 					"value": "open",
-					"label": "Can be had (a solid mark)"
+					"label": "Available (solid mark)"
 				},
 				{
 					"value": "pending",
@@ -102,7 +138,16 @@
 					"label": "A stage, such as under construction (no mark)"
 				}
 			],
-			"description": "Decision emphasis only. What the status (the label) says about whether the place can be had, marked as Listing cards marks it. The words are always shown too."
+			"description": "Choose a mark to accompany the label. For a translated label, select the status here.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "emphasis",
+						"equals": "decision"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [

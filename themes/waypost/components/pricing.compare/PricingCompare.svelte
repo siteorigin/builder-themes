@@ -30,6 +30,7 @@
 		variant_tone = 'default',
 		variant_highlight = 'none',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -47,7 +48,8 @@
 			has(planFour?.name) && { ...planFour, key: 'four' }
 		].filter(Boolean)
 	);
-	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
+	const hasAction = (plan) => has(plan.actionLabel) && (has(plan.actionLink) || so_editing);
+	const actions = $derived(plans.some(hasAction));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** What names the scrolling region: the section's heading, else the plans it compares. */
 	const regionName = $derived(has(heading) ? heading : plans.map((plan) => plan.name).filter(has).join(', '));
@@ -112,7 +114,7 @@
 							<td class="compare__corner"></td>
 							{#each plans as plan (plan.key)}
 								<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__cell--highlight']}>
-									{#if has(plan.actionLabel)}
+									{#if hasAction(plan)}
 										<SoLink link={plan.actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
 									{/if}
 								</td>

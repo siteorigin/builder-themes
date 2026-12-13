@@ -265,5 +265,16 @@
 				}
 			}
 		}
+	},
+	"decision-unlinked": {
+		"variants": {
+			"emphasis": "decision"
+		},
+		"props": {
+			"label": "Under offer",
+			"text": "",
+			"note": "Only with the action",
+			"linkLabel": "Request a viewing"
+		}
 	}
 }

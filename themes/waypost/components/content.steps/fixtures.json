@@ -233,5 +233,10 @@
 				}
 			}
 		}
+	},
+	"unfinished-action": {
+		"props": {
+			"actionLabel": "Ask about dates"
+		}
 	}
 }
