@@ -179,5 +179,255 @@
       ]
     },
     "variants": {}
-  }
+  },
+  "field": {
+    "variants": { "tone": "default", "panel": "field", "layout": "image-left" },
+    "props": {
+      "eyebrow": "The journal",
+      "heading": "On the first run",
+      "lead": "Notes from the studio, starting with a bag that could go straight from the printer to the counter.",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ],
+      "showReadMore": true,
+      "readMoreLabel": "See the identity",
+      "showAuthor": false,
+      "imageShape": "auto"
+    }
+  },
+  "flush-right": {
+    "variants": { "layout": "image-right", "panel": "accent" },
+    "props": {
+      "eyebrow": "The journal",
+      "heading": "On the first run",
+      "lead": "Notes from the studio, starting with a bag that could go straight from the printer to the counter.",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ],
+      "imageShape": "1/1",
+      "showExcerpt": false,
+      "showDate": false
+    },
+    "overrides": { "card": { "base": { "var:pictureShare": 4, "var:overlap": 0 } } }
+  },
+  "ink-cover": {
+    "variants": { "layout": "standard", "panel": "inverse" },
+    "props": {
+      "eyebrow": "The journal",
+      "heading": "On the first run",
+      "lead": "Notes from the studio, starting with a bag that could go straight from the printer to the counter.",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ],
+      "imageShape": "16/9",
+      "showCategories": false,
+      "showAuthor": false,
+      "showReadMore": true
+    }
+  },
+  "no-image": {
+    "variants": { "layout": "text", "panel": "paper", "tone": "inverse" },
+    "props": {
+      "eyebrow": "The journal",
+      "heading": "On the first run",
+      "lead": "Notes from the studio, starting with a bag that could go straight from the printer to the counter.",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ],
+      "showReadMore": true,
+      "showExcerpt": false,
+      "showAuthor": false
+    }
+  },
+  "half-step": {
+    "variants": { "layout": "image-left", "panel": "field", "tone": "muted" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ],
+      "imageShape": "3/4",
+      "showReadMore": true
+    },
+    "overrides": { "card": { "base": { "var:pictureShare": 5, "var:overlap": 50 } } }
+  },
+  "max-picture": {
+    "variants": { "layout": "image-right", "panel": "accent" },
+    "props": {
+      "eyebrow": "The journal",
+      "heading": "On the first run",
+      "lead": "Notes from the studio, starting with a bag that could go straight from the printer to the counter.",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "DesigningForIndependentBakeriesAndFoodCooperatives",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "IndependentBakeriesAndCafes",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ],
+      "imageShape": "3/2",
+      "showReadMore": true,
+      "readMoreLabel": "Read the full interview and see the test prints"
+    },
+    "overrides": { "card": { "base": { "var:pictureShare": 8, "var:overlap": 125 } } }
+  },
+  "rtl": {
+    "variants": { "layout": "image-left", "panel": "field" },
+    "props": {
+      "eyebrow": "",
+      "heading": "من الاستوديو",
+      "lead": "",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "من أول تجربة إلى كيس الخبز",
+          "date": "2026-11-18",
+          "dateLabel": "١٨ نوفمبر ٢٠٢٦",
+          "byline": "مريم حسن",
+          "excerpt": "كيف تحوّل ختم بلون واحد وكيس ورقي إلى علامة نعرفها عند الفجر.",
+          "category": "الهوية البصرية",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ],
+      "imageShape": "4/3",
+      "showReadMore": true,
+      "readMoreLabel": "المزيد"
+    },
+    "lang": "ar"
+  },
+  "rtl-right": {
+    "lang": "ar",
+    "variants": { "layout": "image-right", "panel": "inverse" },
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "من أول تجربة إلى كيس الخبز",
+          "date": "2026-11-18",
+          "dateLabel": "١٨ نوفمبر ٢٠٢٦",
+          "byline": "مريم حسن",
+          "excerpt": "كيف تحوّل ختم بلون واحد وكيس ورقي إلى علامة نعرفها عند الفجر.",
+          "category": "الهوية البصرية",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ]
+    }
+  },
+  "just-title": {
+    "variants": { "layout": "standard" },
+    "props": {
+      "showAuthor": false,
+      "showReadMore": false,
+      "showExcerpt": false,
+      "showCategories": false,
+      "showDate": false,
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ]
+    }
+  },
+  "linkless": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "none", "target": "" },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ]
+    }
+  },
+  "untitled": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        }
+      ]
+    }
+  },
+  "empty": { "props": { "items": [] } }
 }

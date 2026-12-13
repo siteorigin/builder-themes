@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "Lead with one project or journal entry, its title set on a sheet of colour over the picture. Pin an entry or follow the latest in a collection, category or tag. Drafts and the current entry stay out.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -101,6 +101,95 @@
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
 			"group": "Entries shown"
 		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				}
+			],
+			"description": "A wide cover by default, or a 4:3 picture beside the title on a larger screen.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Read more",
+			"default": false,
+			"description": "Put a short label beside the arrow where space allows. The whole entry links to its page.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "Read more",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 60
+		},
 		"items": {
 			"type": "list",
 			"label": "Featured entry",
@@ -164,7 +253,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"readMoreLabel"
 	],
 	"outline": {
 		"root": {
@@ -230,6 +320,9 @@
 													"tag": "p",
 													"text": {
 														"$item": "category"
+													},
+													"when": {
+														"$prop": "showCategories"
 													}
 												},
 												{
@@ -254,6 +347,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "dateLabel"
+															},
+															"when": {
+																"$prop": "showDate"
 															}
 														},
 														{
@@ -262,6 +358,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "byline"
+															},
+															"when": {
+																"$prop": "showAuthor"
 															}
 														}
 													]
@@ -272,6 +371,9 @@
 													"tag": "p",
 													"text": {
 														"$item": "excerpt"
+													},
+													"when": {
+														"$prop": "showExcerpt"
 													}
 												}
 											]
@@ -351,7 +453,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the image-left layout, from tablet up; the text takes the rest.",
+					"description": "How many of twelve columns the picture takes when it sits beside the title. The words take the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -370,6 +472,30 @@
 							"label": "Wide picture"
 						}
 					]
+				},
+				"overlap": {
+					"css": "--featured-overlap",
+					"kind": "number",
+					"label": "Overlap",
+					"description": "How far the panel crosses the picture edge, as a percentage of one step.",
+					"min": 0,
+					"max": 125,
+					"default": 100,
+					"step": 5,
+					"presets": [
+						{
+							"label": "Flush",
+							"value": 0
+						},
+						{
+							"label": "Half",
+							"value": 50
+						},
+						{
+							"label": "One step",
+							"value": 100
+						}
+					]
 				}
 			}
 		},
@@ -378,6 +504,8 @@
 			"label": "Featured image",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
+				"objectFit",
 				"radius",
 				"scale",
 				"transition",
@@ -436,6 +564,14 @@
 			"nodeId": "words",
 			"label": "Text beside the picture",
 			"styleControls": []
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -478,9 +614,37 @@
 					"label": "Image left"
 				},
 				"standard": {
-					"label": "Standard"
+					"label": "Wide cover"
+				},
+				"image-right": {
+					"label": "Image right"
+				},
+				"text": {
+					"label": "Text only"
+				}
+			}
+		},
+		"panel": {
+			"label": "Title panel",
+			"prop": "variant_panel",
+			"default": "field",
+			"options": {
+				"field": {
+					"label": "Solid field"
+				},
+				"inverse": {
+					"label": "Ink"
+				},
+				"accent": {
+					"label": "Accent"
+				},
+				"paper": {
+					"label": "Paper"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Featured entry: one project shown very large. A wide picture with its title set big on a solid violet field that
-	 * overlaps the picture's edge (to its side in Image left, over its foot in Standard), a meta line above the
-	 * title. The Builder fills `items` with that one entry from the collection, category and tag chosen, or with the
-	 * entry `entry` pins; the component only draws it.
-	 */
+	/** One live entry. A single link wraps the picture and the sheet without losing the title in the page outline. */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -21,6 +16,15 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
+		variant_panel = 'field',
+		imageShape = 'auto',
+		showCategories = true,
+		showAuthor = true,
+		showDate = true,
+		showExcerpt = true,
+		showReadMore = false,
+		readMoreLabel = 'Read more',
+		so_eager = false,
 		so_text,
 		so_editing,
 		so_o = undefined,
@@ -31,15 +35,19 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)).slice(0, 1));
+	const titleLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
+	const beside = $derived(variant_layout === 'image-left' || variant_layout === 'image-right');
+	const shape = $derived(['16/9', '3/2', '4/3', '1/1', '3/4'].includes(imageShape) ? imageShape : undefined);
+	const more = $derived(showReadMore && has(readMoreLabel));
 	/** One article with a picture: the only case with a single line between the two to drag. */
-	const lone = $derived(entries.length === 1 && has(entries[0].image));
+	const lone = $derived(beside && entries.length === 1 && has(entries[0].image));
 </script>
 
 <!-- With no entry to feature (on the page of a collection's only entry, the feed leaves that entry out) and no words of
      its own, the band leaves the published page rather than publishing an empty padded strip. -->
 {#if entries.length > 0 || hasIntro || so_editing === true}
-<section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, `featured-post--panel-${variant_panel}`, beside && 'featured-post--beside', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['featured-post__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['featured-post__intro', so_o?.intro]}>
@@ -51,23 +59,34 @@
 			</div>
 		{/if}
 		{#each entries as item (item.id)}
-			<article class={['featured-post__card', so_o?.card]}>
-				{#if has(item.image)}
-					<SoImage image={item.image} sizes={variant_layout === 'image-left' ? '(min-width: 1280px) 584px, (min-width: 768px) 45vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage, lone && so_o?.picture]} />
-				{/if}
-				<div class={['featured-post__body', so_o?.cardBody, lone && so_o?.words]}>
-					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
-					{#if has(item.dateLabel) || has(item.byline)}
-						<p class={['featured-post__meta', so_o?.cardMeta]}>
-							{#if has(item.dateLabel)}
-								<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+			{@const pictured = has(item.image) && variant_layout !== 'text'}
+			<article>
+				<SoLink link={item.pageLink} card="div" aria-label={item.title} class="featured-post__link">
+					<div class={['featured-post__card', pictured && 'featured-post__card--pictured', so_o?.card]} style:--featured-shape={shape}>
+						{#if pictured}
+							<div class={['featured-post__frame', lone && so_o?.picture]}>
+								<SoImage
+									image={item.image} eager={so_eager} class={['featured-post__image', so_o?.cardImage]}
+									sizes={beside ? '(min-width: 1280px) 780px, (min-width: 1024px) 60vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'}
+								/>
+							</div>
+						{/if}
+						<div class={['featured-post__body', so_o?.cardBody, lone && so_o?.words]}>
+							{#if showCategories && has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+							<svelte:element this={titleLevel} class={['featured-post__title', /\S{24}/u.test(item.title) && 'featured-post__title--long', so_o?.cardTitle]}>{item.title}</svelte:element>
+							{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
+								<p class={['featured-post__meta', so_o?.cardMeta]}>
+									{#if showDate && has(item.dateLabel)}
+										<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+									{/if}
+									{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
+								</p>
 							{/if}
-							{#if has(item.byline)}<span>{item.byline}</span>{/if}
-						</p>
-					{/if}
-					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-				</div>
+							{#if showExcerpt && has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+							{#if more}<p class={['featured-post__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</p>{/if}
+						</div>
+					</div>
+				</SoLink>
 			</article>
 		{/each}
 	</div>
@@ -76,6 +95,7 @@
 
 <style>
 	.featured-post {
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -108,7 +128,7 @@
 	.featured-post__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -140,53 +160,64 @@
 	}
 	:where(.featured-post--tone-inverse) .featured-post__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.8;
 	}
 
-	/* The Card part: the picture, and the text on its violet field laid over the picture's edge. Its split is how many
-	   of twelve columns the picture takes beside the text in the image-left layout. */
 	.featured-post__card {
-		--featured-split: 7;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xl);
+		isolation: isolate;
+		--featured-split: 7;
+		--featured-overlap: 100;
+		--featured-ground: var(--so-color-field, var(--so-color-brand));
+		--featured-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--featured-step: calc(var(--so-space-2xl) * var(--featured-overlap) / 100);
+		min-width: 0;
 	}
-	:where(.featured-post__card) :global(.featured-post__image) {
+	:where(.featured-post--panel-inverse) .featured-post__card {
+		--featured-ground: var(--so-color-inverse);
+		--featured-ink: var(--so-color-on-inverse);
+	}
+	:where(.featured-post--panel-accent) .featured-post__card {
+		--featured-ground: var(--so-color-accent);
+		--featured-ink: var(--so-color-inverse);
+	}
+	:where(.featured-post--panel-paper) .featured-post__card {
+		--featured-ground: var(--so-color-surface);
+		--featured-ink: var(--so-color-text);
+	}
+	.featured-post__frame {
+		min-width: 0;
+		overflow: clip;
+	}
+	:where(.featured-post__frame) :global(.featured-post__image) {
 		width: 100%;
-		aspect-ratio: 16/10;
+		aspect-ratio: var(--featured-shape, 16 / 10);
 		object-fit: cover;
 		border-radius: 0;
 	}
-
-	/* The field behind the text is the body's own pseudo-element, so it can run past the body's box over the picture
-	   without moving the box the split is read from. It is the page's one solid field: the colours drawn on it follow it. */
 	.featured-post__body {
-		--so-surface-ink: var(--so-color-on-brand);
-		--so-surface-ink-text: var(--so-color-brand-strong);
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
-		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		position: relative;
-		isolation: isolate;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-sm);
-		row-gap: var(--so-space-sm);
+		gap: var(--so-space-sm);
+		min-width: 0;
 		padding: var(--so-space-xl);
-		color: var(--so-color-on-brand);
-		/* Stacked, the field hangs over the foot of the picture, stepped in from its start edge. */
-		margin-block-start: calc(var(--so-space-2xl) * -1);
-		width: calc(100% - var(--so-space-xl));
+		background: var(--featured-ground);
+		color: var(--featured-ink);
+	}
+	/* The sheet steps onto the foot of the picture. A title with no picture has the full width. */
+	:where(.featured-post__card--pictured) .featured-post__body {
+		margin-block-start: calc(var(--featured-step) * -0.5);
 		margin-inline-start: auto;
+		width: calc(100% - var(--so-space-lg));
 	}
-	.featured-post__body::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: var(--so-color-brand);
+	@media (max-width: 479.98px) {
+		.featured-post__body {
+			padding: var(--so-space-lg);
+		}
 	}
+
 	.featured-post__body > * {
 		min-width: 0;
 	}
@@ -200,18 +231,13 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	/* On the brand panel in the panel's own ink: the accent is not paired with the brand on every theme's site. */
-	.featured-post__category {
-		color: var(--so-color-on-brand);
-	}
 	.featured-post__meta {
 		display: flex;
 		flex-wrap: wrap;
-		column-gap: var(--so-space-md);
+		column-gap: var(--so-space-sm);
 		font-variant-numeric: tabular-nums;
-		opacity: 0.86;
 	}
-	:where(.featured-post__body) :global(.featured-post__title) {
+	.featured-post__title {
 		flex: 1 0 100%;
 		color: inherit;
 		font-family: var(--so-text-h2-family);
@@ -221,7 +247,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.featured-post__text {
 		flex: 1 0 100%;
@@ -232,102 +258,79 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		opacity: 0.9;
 	}
-	/* An entry with no picture is the field alone, under a heavy rule, with nothing to overlap. */
-	.featured-post__body:where(.featured-post__card:not(:has(.featured-post__image)) > *) {
-		margin-block-start: 0;
-		width: 100%;
+	.featured-post__more {
+		display: block;
+		flex-basis: 100%;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-
+	.featured-post__more::after {
+		content: '→';
+		margin-inline-start: var(--so-space-xs);
+	}
+	.featured-post__more:where(:dir(rtl))::after {
+		content: '←';
+	}
 	@media (hover: hover) {
-		:where(.featured-post__card:hover) :global(a.featured-post__title) {
+		:where(.featured-post__card:hover) .featured-post__title {
 			text-decoration: underline;
-			text-decoration-thickness: 2px;
+			text-decoration-thickness: 0.055em;
 			text-underline-offset: 0.12em;
 		}
 	}
 
-	/*
-	 * Standard: from tablets up the picture runs the full width and the field overlaps its foot, eight columns wide,
-	 * its title in display type.
-	 */
 	@media (min-width: 768px) {
-		:where(.featured-post--layout-standard) .featured-post__body {
+		:where(.featured-post--layout-standard .featured-post__card--pictured) .featured-post__body {
 			width: 66.667%;
-			margin-block-start: calc(var(--so-space-2xl) * -1);
 		}
-		.featured-post__body:where(.featured-post--layout-standard .featured-post__card:not(:has(.featured-post__image)) > *) {
-			width: 100%;
-		}
-		:where(.featured-post--layout-standard .featured-post__body) :global(.featured-post__title) {
+		:where(.featured-post--layout-standard, .featured-post--layout-text) .featured-post__title {
+			font-family: var(--so-text-h1-family);
 			font-size: var(--so-text-h1-size);
 			line-height: var(--so-text-h1-line-height);
+			font-weight: var(--so-text-h1-weight);
 			letter-spacing: var(--so-text-h1-tracking);
+			text-transform: var(--so-text-h1-transform, none);
 		}
-	}
-
-	/*
-	 * Image left: side by side from tablets up, the picture on the left whichever way the text runs, and the field
-	 * running its own padding's width over the picture's edge. An entry without a picture has its text across the
-	 * whole card.
-	 */
-	@media (min-width: 768px) {
-		:where(.featured-post--layout-image-left) .featured-post__card {
-			flex-direction: row;
-			align-items: end;
-			column-gap: 0;
-		}
-		:where(.featured-post--layout-image-left) .featured-post__card:where(:dir(rtl)) {
-			flex-direction: row-reverse;
-		}
-	
-		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image) {
-			flex: 0 0 calc(100% * var(--featured-split) / 12);
-			min-width: 0;
-			aspect-ratio: 4/3;
-		}
-		:where(.featured-post--layout-image-left) .featured-post__body {
-			flex: 1 1 0;
-			width: auto;
-			min-width: 0;
-			margin: 0;
-			padding: var(--so-space-xl);
-			align-content: end;
-		}
-		/* In Image left the picture stays on the left in both reading directions. */
-		:where(.featured-post--layout-image-left) .featured-post__body:where(:not(:only-child):dir(ltr))::before {
-			inset-inline-start: calc(var(--so-space-2xl) * -1);
-		}
-		:where(.featured-post--layout-image-left) .featured-post__body:where(:not(:only-child):dir(rtl))::before {
-			inset-inline-end: calc(var(--so-space-2xl) * -1);
+		:where(.featured-post--beside .featured-post__card--pictured) .featured-post__body {
+			width: 75%;
 		}
 	}
 	@media (min-width: 1024px) {
-		.featured-post__lead {
-			margin-block-start: var(--so-space-xl);
+		/* Left and right refer to the picture on the page, independent of the language. Keep
+		   both boxes on their split. Only the panel colour reaches across the join. */
+		:where(.featured-post--beside) .featured-post__card--pictured {
+			flex-direction: row;
+			align-items: end;
+		}
+		:where(.featured-post--layout-image-left:dir(rtl), .featured-post--layout-image-right:dir(ltr)) .featured-post__card--pictured {
+			flex-direction: row-reverse;
+		}
+		:where(.featured-post--beside) .featured-post__frame {
+			flex: 0 0 calc(100% * var(--featured-split) / 12);
+		}
+		:where(.featured-post--beside .featured-post__frame) :global(.featured-post__image) {
+			aspect-ratio: var(--featured-shape, 4 / 3);
+		}
+		:where(.featured-post--beside .featured-post__card--pictured) .featured-post__body {
+			flex: 1 1 0;
+			width: auto;
+			margin: 0;
+			box-shadow: calc(-1 * var(--featured-step)) 0 var(--featured-ground);
+		}
+		:where(.featured-post--layout-image-right .featured-post__card--pictured) .featured-post__body {
+			box-shadow: var(--featured-step) 0 var(--featured-ground);
 		}
 	}
-
-	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
-	@media (max-width: 767.98px) {
-		:where(.featured-post__body) :global(a.featured-post__title) {
-			display: block;
-			min-height: 44px;
-			align-content: center;
-		}
-	}
-	/* Wherever a finger can tap, the whole card follows its title's link; under a mouse alone its picture and text stay their own. */
-	@media (any-pointer: coarse) {
-		.featured-post__card {
-			position: relative;
-			isolation: isolate;
-		}
-		:where(.featured-post__card) :global(a.featured-post__title:where(.so-stretched-link))::after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			z-index: 1;
-		}
+	/* Long unbroken names stay legible even at the widest picture setting. */
+	.featured-post__title:where(.featured-post__title--long) {
+		font-size: var(--so-text-h3-size);
+		letter-spacing: var(--so-text-h3-tracking);
+		line-height: var(--so-text-h3-line-height);
 	}
 </style>
