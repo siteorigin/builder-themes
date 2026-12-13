@@ -4,6 +4,7 @@
  * explains how a site visit works and names the four areas it covers in words. Projects and seasonal notes are
  * collections: the notes can be deleted and the rest of the site stands without them.
  */
+import { gardenSeasons } from '../sections';
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
@@ -171,12 +172,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           heading: 'A garden looked after all year',
           headingLevel: 'h1',
           lead: 'Pick the jobs you need. We set the visits around them and the season.',
-          steps: [
-            { icon: 'sprout', title: 'Spring', description: 'Beds weeded and mulched, edges cut, the first mow.' },
-            { icon: 'sun', title: 'Summer', description: 'Regular mowing and edging, deadheading, and hedges cut once the birds have left.' },
-            { icon: 'leaf', title: 'Autumn', description: 'Leaves cleared, the lawn fed, bulbs and shrubs planted.' },
-            { icon: 'snowflake', title: 'Winter', description: 'Shrubs and fruit pruned, clippings taken away, paths and walls looked over.' }
-          ]
+          steps: gardenSeasons
         }, { variant: { tone: 'default', layout: 'espalier' } }),
         b.place('pricing.plans', {
           eyebrow: 'Options',

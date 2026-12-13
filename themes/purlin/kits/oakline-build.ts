@@ -7,6 +7,7 @@
  * number, the hours are invented, and there are no prices, licences, insurance claims, response times or guarantees.
  * Before and after pictures are shown as two labelled pictures, never as a slider.
  */
+import { extensionStages } from '../sections';
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -190,12 +191,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'How a project runs',
           lead: 'Four stages, so you know what comes next and what we need from you.',
-          steps: [
-            { title: 'First conversation', description: 'You describe the project. We ask about the house, the timing and how you live in it.', image: sampleImage('oakline-build-1') },
-            { title: 'Site visit and quote', description: 'We measure up, look at what is there and write the scope and cost down.', image: sampleImage('oakline-build-2') },
-            { title: 'The build', description: 'We agree a start date, set up the site and keep you updated as each stage finishes.', image: sampleImage('oakline-build-3') },
-            { title: 'Handover', description: 'We walk through the finished work with you and put right what needs it.', image: sampleImage('oakline-build-4') }
-          ],
+          steps: extensionStages,
           headingLevel: 'h1'
         }, { variant: { tone: 'inverse', layout: 'built' } }),
         b.place('block.facts', {
