@@ -27,12 +27,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Listen"
+			"default": "Listen",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +72,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"title": {
 			"type": "string",
@@ -117,7 +120,23 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Show the transcript expanded",
+			"default": false,
+			"group": "Transcript",
+			"description": "A transcript without a recording is always open to start with."
 		}
 	},
 	"copyFields": [
@@ -294,6 +313,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Introduction beside"
+				},
+				"stacked": {
+					"label": "Introduction above"
 				}
 			}
 		}

@@ -1,12 +1,5 @@
 <script>
-	/**
-	 * Embed: content from another site and an optional caption, in a figure with nothing around it for the
-	 * column, slot or design it is placed in.
-	 *
-	 * The site's runtime EmbedFrame does the framing: it accepts only an HTTPS address, sandboxes the content at the
-	 * chosen size and, unless the placement turns click-to-load off, loads it only once a visitor presses Show. With no
-	 * address it can use, nothing shows.
-	 */
+	/** An outside frame measured against its own column. Only a supported address can make a frame on the page. */
 	import { has } from '../runtime/util.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 	import { parseEmbedUrl } from '../runtime/embed.js';
@@ -32,7 +25,7 @@
 </script>
 
 <figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
+	<EmbedFrame {url} title={has(title) ? title : caption} {size} {height} {clickToLoad} class={so_o?.frame} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -50,10 +43,15 @@
 	.embed-block--tone-card { border: 1px solid var(--so-color-border); }
 	.embed-block--tone-inverse { border: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
 	:where(.embed-block) :global(.so-embed__frame) { border-radius: var(--so-radius-sm); }
-	.embed-block__caption { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: color-mix(in srgb, currentColor 78%, transparent); }
+	.embed-block__caption { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: color-mix(in srgb, currentColor 80%, transparent); }
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .embed-block--empty {
 		display: none !important;
+	}
+	:where(.embed-block) :global(.so-embed__icon) { border-radius: var(--so-radius-sm); }
+	:where(.embed-block--tone-inverse) :global(.so-embed__icon) {
+		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, var(--so-color-inverse));
 	}
 </style>

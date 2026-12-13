@@ -72,7 +72,23 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Show the transcript expanded",
+			"default": false,
+			"group": "Transcript",
+			"description": "A transcript without a recording is always open to start with."
 		}
 	},
 	"copyFields": [
