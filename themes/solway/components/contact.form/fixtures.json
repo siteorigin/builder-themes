@@ -2205,5 +2205,236 @@
 			"layout": "centered"
 		},
 		"lang": "ar"
+	},
+	"offline-suggestions-short": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "m",
+					"title": "Foundations",
+					"before": "Monday",
+					"after": "9:00 am"
+				},
+				{
+					"id": "t",
+					"title": "Slow flow",
+					"before": "Tuesday",
+					"after": "6:00 pm"
+				},
+				{
+					"id": "x",
+					"title": "Please suggest a class"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place",
+			"offlinePhone": "01632 960 418",
+			"offlineEmail": "hello@studio.example",
+			"privacyNotice": "We use your details to reply about class times."
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "questions"
+		}
+	},
+	"offline-suggestions-six": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "m",
+					"title": "Foundations",
+					"before": "Monday",
+					"after": "9:00 am"
+				},
+				{
+					"id": "t",
+					"title": "Slow flow",
+					"before": "Tuesday",
+					"after": "6:00 pm"
+				},
+				{
+					"id": "x",
+					"title": "Please suggest a class"
+				},
+				{
+					"id": "s0",
+					"title": "The complete introduction to mat Pilates"
+				},
+				{
+					"id": "s1",
+					"title": "AReallyLongSuggestionWithoutSpacesAtAllForWrappingInAListOfChoicesOnPhones"
+				},
+				{
+					"id": "s2",
+					"title": "Early morning practice"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place",
+			"offlinePhone": "01632 960 418",
+			"offlineEmail": "hello@studio.example",
+			"privacyNotice": "We use your details to reply about class times."
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "questions"
+		}
+	},
+	"offline-suggestions-seven": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "m",
+					"title": "Foundations",
+					"before": "Monday",
+					"after": "9:00 am"
+				},
+				{
+					"id": "t",
+					"title": "Slow flow",
+					"before": "Tuesday",
+					"after": "6:00 pm"
+				},
+				{
+					"id": "x",
+					"title": "Please suggest a class"
+				},
+				{
+					"id": "s0",
+					"title": "The complete introduction to mat Pilates"
+				},
+				{
+					"id": "s1",
+					"title": "AReallyLongSuggestionWithoutSpacesAtAllForWrappingInAListOfChoicesOnPhones"
+				},
+				{
+					"id": "s2",
+					"title": "Early morning practice"
+				},
+				{
+					"id": "s3",
+					"title": "Friday morning flow"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place",
+			"offlinePhone": "01632 960 418",
+			"offlineEmail": "hello@studio.example",
+			"privacyNotice": "We use your details to reply about class times."
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "questions"
+		}
+	},
+	"offline-suggestions-empty": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place",
+			"offlinePhone": "01632 960 418",
+			"offlineEmail": "hello@studio.example",
+			"privacyNotice": "We use your details to reply about class times."
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "questions"
+		}
 	}
 }

@@ -560,8 +560,11 @@
 				{#each asked as field (field.id)}
 					<li class="so-form__ask">
 						<p class={['so-form__label', 'so-form__label--ask', so_o?.label]}>{field.label}</p>
-						{#if ['choice', 'checkboxes', 'select'].includes(field.type)}
-							<ul class="so-form__answers">{#each choicesOf(field) as choice (choice.key)}<li>{choice.label}</li>{/each}</ul>
+						{#if ['choice', 'checkboxes', 'select'].includes(field.type) && choicesOf(field).length}
+							<ul class="so-form__answers" role="list">{#each choicesOf(field) as choice (choice.key)}<li>{choice.label}</li>{/each}</ul>
+						{:else if suggested >= 0 && fields[suggested] === field && answers.length && answers.length <= 6}
+							<!-- Keep a short list of names to hand while calling. Leave long timetables on their own page. -->
+							<ul class="so-form__answers" role="list">{#each answers as answer (answer)}<li>{answer}</li>{/each}</ul>
 						{/if}
 						{#if hintOf(field)}<p class="so-form__hint">{hintOf(field)}</p>{/if}
 					</li>
@@ -1120,6 +1123,10 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		list-style: none;
+	}
+	:where(.so-form__answers) li {
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.so-form__form:where(.so-form--layout-questions *) {
 		gap: var(--so-space-xl);

@@ -493,54 +493,57 @@ export const SALON_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} for an appointment.' }, (b) => [
-        b.place('contact.form', {
-          privacyNotice: 'We use your answers to match you with a stylist and get in touch about a time.',
-          offlinePhone: SALON_PHONE,
-          offlineEmail: SALON_EMAIL,
-          offlineMessage: 'Please call or email us about your hair while the form is unavailable.',
-          eyebrow: '',
-          heading: 'Tell us about your hair',
-          headingLevel: 'h1',
-          lead: 'These are the things we ask first, so we can find you the right person and enough time. Nothing is booked until we reply.',
-          fields: [
-            { id: 'f-7', label: 'What is your hair like now?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A few words about length, texture and any colour in the last year.' },
-            {
-              id: 'f-4',
-              label: 'What would you like done?',
-              name: 'service',
-              type: 'choice',
-              required: false,
-              options: [
-                { id: 'c-1', label: 'A cut', value: 'cut' },
-                { id: 'c-2', label: 'Colour', value: 'colour' },
-                { id: 'c-3', label: 'A blow-dry or occasion hair', value: 'styling' },
-                { id: 'c-4', label: 'A children’s cut', value: 'childrens-cut' },
-                { id: 'c-5', label: 'Not sure yet', value: 'not-sure' }
-              ]
-            },
-            {
-              id: 'f-5',
-              label: 'Who would you like to see?',
-              name: 'stylist',
-              type: 'choice',
-              required: false,
-              options: [
-                { id: 's-2', label: 'Marisol', value: 'marisol' },
-                { id: 's-3', label: 'Tom', value: 'tom' },
-                { id: 's-4', label: 'Nia', value: 'nia' },
-                { id: 's-1', label: 'Whoever is free', value: 'no-preference' }
-              ]
-            },
-            { id: 'f-6', label: 'When could you come in?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'Saturday mornings, say, or any Thursday evening.' },
-            { id: 'f-1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
-            { id: 'f-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
-            { id: 'f-3', label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' }
-          ],
-          submitLabel: 'Send request',
-          successMessage: 'Thank you. We have your request and will reply to agree a time with you.',
-          errorMessage: `Your request did not send. Please call ${SALON_PHONE} or email ${SALON_EMAIL} instead.`,
-          note: 'Please leave out payment details. You can bring a picture to show your stylist on the day.'
-        }, { variant: { tone: 'opening', layout: 'questions' }, anchor: 'request' }),
+        connect(
+          b,
+          b.place('contact.form', {
+            privacyNotice: 'We use your answers to match you with a stylist and get in touch about a time.',
+            offlinePhone: SALON_PHONE,
+            offlineEmail: SALON_EMAIL,
+            offlineMessage: 'Please call or email us about your hair while the form is unavailable.',
+            eyebrow: '',
+            heading: 'Tell us about your hair',
+            headingLevel: 'h1',
+            lead: 'These are the things we ask first, so we can find you the right person and enough time. Nothing is booked until we reply.',
+            showSuggestions: true,
+            suggestFor: 'stylist',
+            suggestions: [{ title: 'Marisol Reyes' }, { title: 'Tom Ashby' }, { title: 'Nia Okafor' }],
+            fields: [
+              { id: 'f-7', label: 'What is your hair like now?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A few words about length, texture and any colour in the last year.' },
+              {
+                id: 'f-4',
+                label: 'What would you like done?',
+                name: 'service',
+                type: 'choice',
+                required: false,
+                options: [
+                  { id: 'c-1', label: 'A cut', value: 'cut' },
+                  { id: 'c-2', label: 'Colour', value: 'colour' },
+                  { id: 'c-3', label: 'A blow-dry or occasion hair', value: 'styling' },
+                  { id: 'c-4', label: 'A children’s cut', value: 'childrens-cut' },
+                  { id: 'c-5', label: 'Not sure yet', value: 'not-sure' }
+                ]
+              },
+              {
+                id: 'f-5',
+                label: 'Who would you like to see?',
+                name: 'stylist',
+                type: 'text',
+                required: false,
+                hint: 'A name if you have one in mind. Leave this open and we’ll suggest someone.'
+              },
+              { id: 'f-6', label: 'When could you come in?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'Saturday mornings, say, or any Thursday evening.' },
+              { id: 'f-1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+              { id: 'f-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+              { id: 'f-3', label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' }
+            ],
+            submitLabel: 'Send request',
+            successMessage: 'Thank you. We have your request and will reply to agree a time with you.',
+            errorMessage: `Your request did not send. Please call ${SALON_PHONE} or email ${SALON_EMAIL} instead.`,
+            note: 'Please leave out payment details. You can bring a picture to show your stylist on the day.'
+          }, { variant: { tone: 'opening', layout: 'questions' }, anchor: 'request' }),
+          'suggestions',
+          { query: { collectionId: 'stylists', sort: [{ field: 'entryOrder' }] }, fields: { title: 'title' } }
+        ),
         b.place(
           'contact.details',
           {

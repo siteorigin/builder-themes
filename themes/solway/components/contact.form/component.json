@@ -330,7 +330,7 @@
 			"titleField": "title",
 			"min": 0,
 			"max": 80,
-			"description": "Type answers or connect a collection. Each suggestion joins the three parts with a dot. Blank answers and repeats are left out.",
+			"description": "Type answers or connect a collection. Each suggestion joins the three parts with a dot. Blank answers and repeats are left out. When the form is unavailable, Questions also shows lists of up to six answers beside the phone or email.",
 			"group": "Suggested answers",
 			"rules": [
 				{
