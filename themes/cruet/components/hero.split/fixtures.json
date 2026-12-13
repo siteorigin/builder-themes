@@ -1156,5 +1156,170 @@
 			"layout": "banquet",
 			"tone": "inverse"
 		}
+	},
+	"fork-across": {
+		"props": {
+			"image": {
+				"assetId": "@media:forkful",
+				"alt": "A fork wound with broad ribbons of pappardelle in tomato and fennel ragù, two of them hanging loose"
+			},
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta and harbour fish",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "forkful"
+		}
+	},
+	"fork-across-long-no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta, harbour fish and whatever the market brought in this morning",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "forkful"
+		}
+	},
+	"fork-across-long": {
+		"props": {
+			"image": {
+				"assetId": "@media:forkful",
+				"alt": "A fork wound with broad ribbons of pappardelle in tomato and fennel ragù, two of them hanging loose"
+			},
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta, harbour fish and whatever the market brought in this morning",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Call",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "forkful"
+		}
 	}
 }

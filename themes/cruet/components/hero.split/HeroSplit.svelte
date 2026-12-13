@@ -16,6 +16,9 @@
 	 * - The `menu` layout is a printed menu laid open beside the dish: the picture runs large to the window's edge, and
 	 *   the words are a page of their own inside a keyline, centred over the double rule, with the dish's price set as
 	 *   large as a heading at the end of its dotted line.
+	 * - The `forkful` layout brings a fork in from the window's end edge with the dish wound round it, and sets the heading
+	 *   in the clear space under its handle, the dish and its price on the line below. Its picture is a cut-out three times as
+	 *   wide as tall, the food in its first third and nothing under the handle.
 	 * - With a dish, the one in the picture is set between the heading and the text as the menu sets it: its name, a
 	 *   dotted leader and its price, the supporting text reading as its description.
 	 * - With facts (the hours, the address, a phone number) every layout closes on the service strip: one ruled band
@@ -70,7 +73,7 @@
 	const wordedPrice = $derived(has(dishPrice) && (String(dishPrice).trim().length > 12 || !/\p{N}/u.test(String(dishPrice))));
 	const worded = $derived(headed || has(lead) || (actioned && !stripped) || has(note) || has(serviceLinks));
 	/** The picture comes before the copy: beside it at the start, above it on a phone. */
-	const pictureFirst = $derived(['media-start', 'serving', 'tablecloth', 'banquet', 'menu'].includes(variant_layout));
+	const pictureFirst = $derived(['media-start', 'serving', 'tablecloth', 'banquet', 'menu', 'forkful'].includes(variant_layout));
 	/** The letters in the heading's longest word, so the menu page can set it whole inside its frame. A script written
 	 *  without spaces breaks anywhere, so the count stops at 18. */
 	const longest = $derived(Math.min(18, Math.max(10, ...String(heading ?? '').split(/[\s-]+/).map((word) => word.length))));
@@ -1113,6 +1116,76 @@
 			inline-size: 100%;
 			min-block-size: 3.25rem;
 			font-size: var(--so-text-h3-size);
+		}
+	}
+
+	/* The forkful: the fork across the opening from the window's end edge, the words in the clear space under its handle. */
+	.hero:where(.hero--layout-forkful.hero--picture) {
+		padding-block-start: var(--so-space-sm);
+		overflow-x: clip;
+	}
+	.hero__container:where(.hero--layout-forkful.hero--picture *) {
+		--fork-wide: 225vw;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xs);
+		padding-block-end: var(--so-space-lg);
+	}
+	:where(.hero--layout-forkful) .hero__figure {
+		inline-size: var(--fork-wide);
+		margin: 0;
+		margin-inline-start: calc(-4vw - var(--so-container-gutter));
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		aspect-ratio: 3 / 1;
+	}
+	:where(.hero--layout-forkful .hero__figure) :global(.hero__media) {
+		border-radius: 0;
+		outline: 0;
+		object-fit: contain;
+	}
+	:where(.hero--layout-forkful.hero--picture) .hero__content {
+		position: relative;
+	}
+	:where(.hero--layout-forkful.hero--picture) .hero__heading {
+		max-width: 11em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: 1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	.hero__heading:where(.hero--layout-forkful.hero--picture *)::after {
+		content: none;
+	}
+	:where(.hero--layout-forkful.hero--picture) .hero__dish {
+		margin-block-start: var(--so-space-md);
+	}
+	@media (min-width: 768px) {
+		.hero__container:where(.hero--layout-forkful.hero--picture *) {
+			--fork-wide: 100vw;
+			container-type: inline-size;
+			max-width: none;
+			padding-inline: 0;
+			row-gap: 0;
+		}
+		:where(.hero--layout-forkful) .hero__figure {
+			grid-area: 1 / 1;
+			align-self: start;
+			margin-inline: 0;
+		}
+		:where(.hero--layout-forkful.hero--picture) .hero__content {
+			/* A third of the picture's height is above the foot of the handle; the words begin just under it. */
+			grid-area: 1 / 1;
+			align-self: start;
+			margin-block-start: calc(var(--fork-wide) / 3 * 0.37);
+			padding-inline: 33vw max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+		}
+		:where(.hero--layout-forkful.hero--picture) .hero__heading {
+			max-width: none;
+			font-size: min(calc(var(--so-text-display-size) * 1.1), 6.6cqi);
 		}
 	}
 

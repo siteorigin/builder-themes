@@ -716,6 +716,9 @@
 				"menu": {
 					"label": "Framed menu page beside the picture"
 				},
+				"forkful": {
+					"label": "Forkful (words under the fork)"
+				},
 				"banquet": {
 					"label": "Laid table (words on the bare middle of the picture)"
 				}

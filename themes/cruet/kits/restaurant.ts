@@ -83,8 +83,8 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
             { label: 'Find us', text: '14 Juniper Lane', link: pageLink('visit') },
             { label: 'Call', text: PHONE.phone, link: PHONE.phoneLink }
           ],
-          image: sampleImage('pasta-finish', 'Wide ribbons of pappardelle in tomato sauce as a hand scatters torn basil over them')
-        }, { variant: { layout: 'menu' } }),
+          image: sampleImage('forkful', 'A fork wound with broad ribbons of pappardelle in tomato and fennel ragù, two of them hanging loose')
+        }, { variant: { layout: 'forkful' } }),
         // 2. The menus and the plates we are known for, in one: a few dishes from each menu as the menu sets them, with
         //    their prices, the way into each full menu and a plate beside them.
         b.place('pricing.menu', {
