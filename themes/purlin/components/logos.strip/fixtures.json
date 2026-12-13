@@ -88,5 +88,514 @@
 		"props": {
 			"logos": []
 		}
+	},
+	"grid": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-0",
+					"name": "Harbour Timber",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-1",
+					"name": "Quay Tile",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Eastside Stone",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Pine & Mill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "North Dock Paint",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Old Mill Joinery and Building Supplies",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Millbrook Kitchens",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"name": "Riverway Hardware",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"name": "Southbank Oak",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"name": "Fairway Tools",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"name": "Waterline",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"name": "Timber & Tile",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"max-ticker": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-0",
+					"name": "Harbour Timber",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-1",
+					"name": "Quay Tile",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Eastside Stone",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Pine & Mill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "North Dock Paint",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Old Mill Joinery and Building Supplies",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Millbrook Kitchens",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"name": "Riverway Hardware",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"name": "Southbank Oak",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"name": "Fairway Tools",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"name": "Waterline",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"name": "Timber & Tile",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"direction": "end",
+			"speed": "slow"
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "inverse"
+		}
+	},
+	"one-ticker": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-0",
+					"name": "Harbour Timber",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "default"
+		}
+	},
+	"image-strip": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-0",
+					"logo": {
+						"assetId": "@media:oakline-plan-extension",
+						"alt": ""
+					},
+					"name": "Oakline"
+				},
+				{
+					"id": "row-1",
+					"logo": {
+						"assetId": "@media:northwind-dial",
+						"alt": ""
+					},
+					"name": "Northwind"
+				},
+				{
+					"id": "row-2",
+					"logo": {
+						"assetId": "@media:harbour-house",
+						"alt": ""
+					},
+					"name": "Harbour"
+				},
+				{
+					"id": "row-3",
+					"logo": {
+						"assetId": "@media:westside-raised",
+						"alt": ""
+					},
+					"name": "Westside"
+				},
+				{
+					"id": "row-4",
+					"logo": {
+						"assetId": "@media:fieldline-ground",
+						"alt": ""
+					},
+					"name": "Fieldline"
+				}
+			],
+			"showNames": true,
+			"heading": "Sample marks on paper"
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "inverse"
+		}
+	},
+	"image-grid": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-1",
+					"logo": {
+						"assetId": "@media:northwind-dial",
+						"alt": ""
+					},
+					"name": "Northwind"
+				},
+				{
+					"id": "row-2",
+					"logo": {
+						"assetId": "@media:harbour-house",
+						"alt": ""
+					},
+					"name": "Harbour"
+				},
+				{
+					"id": "row-3",
+					"logo": {
+						"assetId": "@media:westside-raised",
+						"alt": ""
+					},
+					"name": "Westside"
+				},
+				{
+					"id": "row-4",
+					"logo": {
+						"assetId": "@media:fieldline-ground",
+						"alt": ""
+					},
+					"name": "Fieldline"
+				}
+			],
+			"showNames": true,
+			"plates": "clear"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"without-names": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-0",
+					"logo": {
+						"assetId": "@media:oakline-plan-extension",
+						"alt": "Oakline"
+					},
+					"name": ""
+				},
+				{
+					"id": "row-1",
+					"logo": {
+						"assetId": "@media:northwind-dial",
+						"alt": "Northwind"
+					},
+					"name": ""
+				},
+				{
+					"id": "row-2",
+					"logo": {
+						"assetId": "@media:harbour-house",
+						"alt": "Harbour"
+					},
+					"name": ""
+				},
+				{
+					"id": "row-3",
+					"logo": {
+						"assetId": "@media:westside-raised",
+						"alt": "Westside"
+					},
+					"name": ""
+				},
+				{
+					"id": "row-4",
+					"logo": {
+						"assetId": "@media:fieldline-ground",
+						"alt": "Fieldline"
+					},
+					"name": ""
+				}
+			],
+			"plates": "paper"
+		},
+		"variants": {
+			"layout": "wrap",
+			"tone": "muted"
+		}
+	},
+	"mixed": {
+		"props": {
+			"logos": [
+				{
+					"id": "row-5",
+					"name": "Old Mill Joinery and Building Supplies",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Millbrook Kitchens",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"name": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-0",
+					"logo": {
+						"assetId": "@media:oakline-plan-extension",
+						"alt": ""
+					},
+					"name": "Oakline"
+				},
+				{
+					"id": "row-1",
+					"logo": {
+						"assetId": "@media:northwind-dial",
+						"alt": ""
+					},
+					"name": "Northwind"
+				}
+			],
+			"plates": "clear",
+			"heading": ""
+		},
+		"variants": {
+			"layout": "wrap",
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "المواد والموردون",
+			"logos": [
+				{
+					"id": "row-0",
+					"name": "أخشاب الميناء",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-1",
+					"name": "بلاط الرصيف",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "الأحجار الطبيعية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "العدد والأدوات",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "شركة النهر للدهان",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "الأبواب والنوافذ الكبيرة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "المواد والمعدات المنزلية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted"
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"logos": []
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "ticker"
+		}
 	}
 }

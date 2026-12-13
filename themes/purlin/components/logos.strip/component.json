@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. Logos without an image show the name as a wordmark.",
+	"description": "A ruled strip of company names, logos or both. Wrap the row, set names in a grid or let a long row move with a pause button. Use only names and logos you have permission to show.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -20,8 +20,9 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Names we work with",
-			"sampleDefault": true
+			"default": "Materials and suppliers",
+			"sampleDefault": true,
+			"maxLength": 120
 		},
 		"logos": {
 			"type": "list",
@@ -32,7 +33,9 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Company",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 126,
+					"description": "The wordmark when there is no logo. Also gives a logo with no description its accessible name."
 				},
 				"logo": {
 					"type": "image",
@@ -46,7 +49,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Harbour Timber",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +57,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Quay Tile",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,7 +65,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Eastside Stone",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +73,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Pine & Mill",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -78,7 +81,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "North Dock Paint",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -102,6 +105,15 @@
 					"value": "standard",
 					"label": "Standard"
 				}
+			],
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					},
+					"effect": "show"
+				}
 			]
 		},
 		"direction": {
@@ -117,11 +129,47 @@
 					"value": "end",
 					"label": "Toward the end"
 				}
+			],
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					},
+					"effect": "show"
+				}
 			]
+		},
+		"showNames": {
+			"type": "boolean",
+			"label": "Show names under logos",
+			"default": false,
+			"group": "Options"
+		},
+		"plates": {
+			"type": "enum",
+			"label": "Logo background",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Paper on dark sections"
+				},
+				{
+					"value": "paper",
+					"label": "Always paper"
+				},
+				{
+					"value": "clear",
+					"label": "Use the section colour"
+				}
+			],
+			"group": "Options"
 		}
 	},
 	"copyFields": [
 		"heading",
+		"logos.name",
 		"logos.logo"
 	],
 	"outline": {
@@ -257,6 +305,9 @@
 				},
 				"ticker": {
 					"label": "Ticker"
+				},
+				"grid": {
+					"label": "Ruled grid"
 				}
 			}
 		}
