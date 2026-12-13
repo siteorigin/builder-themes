@@ -40,7 +40,7 @@ import { renderSiteIcons } from '@builder/main/project/image-variants';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
 import { sampleSiteName } from '../shared/sample-name';
-import { REVISION_FILE, newestChange, rendererDigest, themeTreeDigest, type ShowcaseStamp } from '../shared/run-state-tree';
+import { REVISION_FILE, newestChange, rendererDigest, rendererNewestChange, themeTreeDigest, type ShowcaseStamp } from '../shared/run-state-tree';
 import { firstFixture, openingFixture, showcasePages, showcaseState } from './showcase-state';
 
 const root = process.cwd();
@@ -152,7 +152,7 @@ const stamp: ShowcaseStamp = {
   starter: STARTER ?? null,
   variation: VARIATION ?? null,
   tree: treeAfter === treeBefore && newestChange(root, THEME) < performance.timeOrigin ? treeAfter : 'changed while generating',
-  renderer: rendererDigest(root),
+  renderer: rendererNewestChange(root, MIX ?? []) < performance.timeOrigin ? rendererDigest(root, MIX ?? []) : 'changed while generating',
   mix: MIX ?? null,
   kits: (releases.find((r) => r.pack.id === THEME)!.pack.siteKits ?? []).map((k) => k.id),
 };

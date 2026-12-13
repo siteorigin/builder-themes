@@ -213,11 +213,15 @@ export function dirtyPaths(root: string): string[] {
 export function committedPathsSince(root: string, since: string): string[] {
   const names = (args: string[]) => git(root, args).split(/[\0\n]/).filter(Boolean);
   // The remote base branches: a commit one of them has came from the base, not from the run.
-  const bases = names(['for-each-ref', '--format=%(refname)', 'refs/remotes']).filter((r) => /\/(develop|main|master|HEAD)$/.test(r));
+  const bases = names(['for-each-ref', '--format=%(refname)', 'refs/remotes']).filter((r) => /^refs\/remotes\/[^/]+\/(develop|main|master|HEAD)$/.test(r));
   const paths = names(['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
   for (const merge of names(['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`])) {
     paths.push(...names(['diff-tree', '--cc', '--no-commit-id', '--name-only', '-z', '-r', merge]));
     paths.push(...names(['log', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${merge}^1..${merge}`, '--not', ...bases]));
+    // A merge inside what it brought in (a topic that merged the base) counts for what it resolved too.
+    for (const inner of names(['log', '--merges', '--format=%H', `${merge}^1..${merge}`, '--not', ...bases])) {
+      paths.push(...names(['diff-tree', '--cc', '--no-commit-id', '--name-only', '-z', '-r', inner]));
+    }
   }
   return [...new Set(paths)];
 }
@@ -372,7 +376,6 @@ export async function checkPreviews(
   if (!inputs.previews.length) failures.push(`previews.json lists no live preview; Gate ${gate} shows the real pages`);
   const served = new Set<string>();
   const kits = new Set<string>();
-  let renderer: string | undefined;
   for (const p of inputs.previews) {
     const stamp = await fetchStamp(p.url);
     if (typeof stamp === 'string') {
@@ -384,7 +387,7 @@ export async function checkPreviews(
     const was = expected?.find((e) => e.url === p.url);
     if (stamp.theme !== state.theme) failures.push(`${p.url} serves ${stamp.theme}, not ${state.theme}`);
     else if (stamp.tree !== inputs.tree) failures.push(`${p.url} serves another revision of ${state.theme}: rebuild it or run it with --watch`);
-    else if (stamp.renderer !== (renderer ??= rendererDigest(root))) failures.push(`${p.url} was drawn by another Builder or shared helpers than this checkout has: restart it`);
+    else if (stamp.renderer !== rendererDigest(root, stamp.mix ?? [])) failures.push(`${p.url} was drawn by another Builder or shared helpers than this checkout has: restart it`);
     else if (expected && (!was || JSON.stringify(was) !== JSON.stringify(id))) failures.push(`${p.url} serves another site than the packet showed`);
     else served.add(id.starter ?? 'showcase');
     for (const k of stamp.kits ?? []) kits.add(k);

@@ -6,7 +6,7 @@
  * shows changes, at the same commit or not.
  */
 import { execFileSync, spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -235,11 +235,19 @@ describe('a new-theme run, held to its steps', () => {
     write('.tmp/scratch-only/note.txt', 'scratch\n');
     expect(denied(bash('rsync -a --delete .tmp/scratch-only/ .tmp/new-theme/'))).toBe(true);
     expect(denied(bash('rsync -a .tmp/scratch-only/ .tmp/new-theme/'))).toBe(false);
-    // A copy counts for the files it writes, not for everything already beside them.
-    write(`.tmp/copy/${T}/BRIEF.md`, '# Quill\n');
-    expect(denied(bash('cp -R .tmp/copy/quill themes/'))).toBe(false);
+    // A copy into a folder above the run's files is refused only when a source would land on one of them.
+    write(`.tmp/copy/${T}/pool.json`, '{}\n');
+    expect(denied(bash('cp -R .tmp/copy/quill .tmp/new-theme/'))).toBe(false);
+    write(`.tmp/copy/${T}/state.json`, '{}\n');
+    expect(denied(bash('cp -R .tmp/copy/quill .tmp/new-theme/'))).toBe(true);
+    expect(denied(bash('rsync -a --delete .tmp/scratch-only/ .tmp/new-theme/quill/packets/'))).toBe(true);
+    // A folder copied into the theme is left to the Git checks at next and the packet, which refuse it.
     write(`.tmp/copy/${T}/tokens.ts`, 'export const T = 2;\n');
-    expect(denied(bash('cp -R .tmp/copy/quill themes/'))).toBe(true);
+    expect(denied(bash('cp -R .tmp/copy/quill themes/'))).toBe(false);
+    // A link named like the marker replaces it whatever it points to.
+    symlinkSync(join(dir, '.tmp/copy'), join(dir, '.tmp/active'));
+    expect(denied(bash('mv .tmp/active .tmp/new-theme/'))).toBe(true);
+    rmSync(join(dir, '.tmp/active'));
     // A session working elsewhere still meets the run of the checkout it edits.
     expect(denied(hook({ hook_event_name: 'PreToolUse', tool_name: 'Edit', cwd: tmpdir(), tool_input: { file_path: join(dir, `themes/${T}/tokens.ts`) } }))).toBe(true);
   });
@@ -267,10 +275,15 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('git commit -m both'))).toBe(true);
     // Reverting files counts for the files it reverts: here the step's own, and one it may not change.
     expect(denied(bash(`git restore themes/${T}/BRIEF.md`))).toBe(false);
-    expect(denied(bash('git checkout -- docs'))).toBe(true);
-    expect(denied(bash('git checkout HEAD -- docs/THEMES.md'))).toBe(true);
-    expect(denied(bash('git restore -s HEAD docs/THEMES.md'))).toBe(true);
-    expect(denied(bash('cd docs && git restore --source=HEAD -- THEMES.md'))).toBe(true);
+    expect(denied(bash('git checkout -- docs'))).toBe(false);
+    // The run's own files take effect at once: no revert of them from elsewhere, and nothing that sweeps them away.
+    expect(denied(bash('git checkout 0123abc -- scripts/run-state-hook.ts'))).toBe(true);
+    expect(denied(bash('git restore -s0123abc scripts/run-state-hook.ts'))).toBe(true);
+    expect(denied(bash('cd scripts && git restore --source=0123abc -- run-state-hook.ts'))).toBe(true);
+    expect(denied(bash('git restore scripts/run-state-hook.ts'))).toBe(false);
+    expect(denied(bash('git clean -fdx'))).toBe(true);
+    expect(denied(bash('git clean -fd docs'))).toBe(false);
+    expect(denied(bash('git reset --hard'))).toBe(false);
     sh('git', ['reset', '-q']);
     sh('git', ['checkout', '--', 'docs/THEMES.md', `themes/${T}/BRIEF.md`]);
     rmSync(join(dir, `themes/${T}/tokens.ts`));
@@ -557,11 +570,13 @@ describe('a new-theme run, held to its steps', () => {
     expect(out).toMatch(new RegExp(`themes/${T}/tokens\\.ts (is outside what step|carries the theme's values)`));
     // Pushing the run branch, or the topic, doesn't hide the topic's edits.
     sh('git', ['update-ref', 'refs/remotes/origin/topic', 'topic']);
+    sh('git', ['update-ref', 'refs/remotes/origin/feature/main', 'topic']);
     sh('git', ['update-ref', `refs/remotes/origin/${branch}`, 'HEAD']);
     out = cli('packet', T).out;
     expect(out).toMatch(new RegExp(`themes/${T}/tokens\\.ts (is outside what step|carries the theme's values)`));
     sh('git', ['update-ref', '-d', `refs/remotes/origin/${branch}`]);
     sh('git', ['update-ref', '-d', 'refs/remotes/origin/topic']);
+    sh('git', ['update-ref', '-d', 'refs/remotes/origin/feature/main']);
     sh('git', ['reset', '-q', '--hard', start]);
   });
 });

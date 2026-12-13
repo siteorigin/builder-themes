@@ -53,31 +53,52 @@ export function themeTreeDigest(root: string, theme: string): string {
   return hash.digest('hex');
 }
 
+/** The files outside the theme that draw a showcase or kit preview of it: `shared/` and the showcase scripts. */
+function rendererFiles(root: string): string[] {
+  const files: string[] = [];
+  if (existsSync(join(root, 'shared'))) {
+    const inShared: string[] = [];
+    walk(join(root, 'shared'), '', inShared);
+    files.push(...inShared.map((f) => `shared/${f}`));
+  }
+  if (existsSync(join(root, 'scripts'))) {
+    files.push(...readdirSync(join(root, 'scripts')).filter((f) => /^showcase[\w.-]*\.ts$/.test(f)).map((f) => `scripts/${f}`));
+  }
+  return files.sort();
+}
+
 /**
  * A digest of what renders a theme besides its own files: the Builder submodule's checked-out commit (its generator,
- * runtime and templates) and every file under `shared/`. A preview drawn before either moved no longer shows the theme
- * as it renders now, even when the theme itself is unchanged.
+ * runtime and templates), every file under `shared/`, the showcase scripts, and the trees of the themes a Mixed page
+ * draws from. A preview drawn before any of them moved no longer shows the theme as it renders now.
  */
-export function rendererDigest(root: string): string {
+export function rendererDigest(root: string, mix: string[] = []): string {
   const hash = createHash('sha256');
   let builder = 'none';
   if (existsSync(join(root, 'builder', '.git'))) {
     try {
-      builder = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: join(root, 'builder'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      builder = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: join(root, 'builder'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefined } }).trim();
     } catch {
       builder = 'unreadable';
     }
   }
   hash.update(`builder ${builder}\0`);
-  const files: string[] = [];
-  if (existsSync(join(root, 'shared'))) walk(join(root, 'shared'), '', files);
-  for (const f of files.sort()) {
+  for (const f of rendererFiles(root)) {
     hash.update(f);
     hash.update('\0');
-    hash.update(readFileSync(join(root, 'shared', f)));
+    hash.update(readFileSync(join(root, f)));
     hash.update('\0');
   }
+  for (const theme of [...mix].sort()) hash.update(`mix ${theme} ${existsSync(join(root, 'themes', theme)) ? themeTreeDigest(root, theme) : 'missing'}\0`);
   return hash.digest('hex');
+}
+
+/** When a file the renderer reads (see `rendererDigest`) last changed, in milliseconds since the epoch. */
+export function rendererNewestChange(root: string, mix: string[] = []): number {
+  let newest = 0;
+  for (const f of rendererFiles(root)) newest = Math.max(newest, statSync(join(root, f)).mtimeMs);
+  for (const theme of mix) if (existsSync(join(root, 'themes', theme))) newest = Math.max(newest, newestChange(root, theme));
+  return newest;
 }
 
 /**
