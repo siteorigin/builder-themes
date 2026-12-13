@@ -107,6 +107,10 @@ describe('a text button’s arrow', () => {
           expect(await page.$eval(`#${link}`, (el) => el.matches(':hover'))).toBe(true);
           const h = (await strips(page, link)).underline;
           if (!(await shot(page, h, 'ghost')).equals(await shot(page, h, 'ghost no-line'))) problems.push(`${name}, hovered: the underline runs past the words`);
+          // Still there under the pointer, just after the last word and off it.
+          const { arrow, words } = await strips(page, link);
+          if ((await shot(page, arrow, 'no-line')).equals(await shot(page, arrow, 'no-line gone'))) problems.push(`${name}, hovered: the arrow is not just after the last word`);
+          if (!(await shot(page, words, 'no-line')).equals(await shot(page, words, 'no-line gone'))) problems.push(`${name}, hovered: the arrow draws over the words`);
           await page.mouse.move(399, 7999);
         }
         for (const w of SWEPT) {

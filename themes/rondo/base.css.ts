@@ -379,9 +379,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 [dir='rtl'] .so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *))::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
 /* A phone number or address takes its own direction (above), which in right-to-left text can run against the
-   arrow's: there it has none, and none of its room. */
-a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:dir(rtl) { --so-btn-arrow-room: 0px; }
-a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:dir(rtl)::after { content: none; }
+   arrow's: there it has none, and none of its room. Matched by the dir attribute, which sets the direction, as a
+   site's build keeps it (it rewrites :dir() as a list of languages). */
+[dir='rtl'] a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *)) { --so-btn-arrow-room: 0px; }
+[dir='rtl'] a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *))::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-field-action))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-field-action))); --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, color-mix(in srgb, var(--so-color-field-action) 88%, var(--so-color-field)))); }
 @media (hover: hover) { :is(a, button).so-btn--light:where(:not(:disabled, [aria-disabled='true'])):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); } }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled
