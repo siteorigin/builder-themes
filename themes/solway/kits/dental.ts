@@ -422,6 +422,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'clear-clinic',
     tags: ['dentist', 'dental', 'dental practice', 'dental clinic', 'new patients', 'check-ups', 'hygienist', 'family dentist', 'fees'],
+    sampleSiteName: 'Parkside Dental',
     siteDescription: '{siteName} is an independent dental practice in Linden Green offering check-ups, hygiene visits and dental care for adults and children.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Check-ups and dental care for adults and children at {siteName}, Linden Green.' }, (b) => [

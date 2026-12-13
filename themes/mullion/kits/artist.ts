@@ -55,6 +55,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
     variation: 'ochre',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['artist', 'illustrator', 'illustration', 'printmaker', 'painter', 'art portfolio', 'commissions', 'artwork'],
+    sampleSiteName: 'Rowan Vale',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Layered gouache and linocut work about shorelines, gardens and weather.' }, (b) => [

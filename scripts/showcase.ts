@@ -39,6 +39,7 @@ import { SiteIconMaker, setSiteIconRenderer } from '@builder/main/project/site-i
 import { renderSiteIcons } from '@builder/main/project/image-variants';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
+import { sampleSiteName } from '../shared/sample-name';
 import { firstFixture, openingFixture, showcasePages, showcaseState } from './showcase-state';
 
 const root = process.cwd();
@@ -135,7 +136,7 @@ const registered = releases.map((r) => r.pack);
 registerPacks(registered);
 const { files } = releases.find((r) => r.pack.id === THEME)!;
 const state = STARTER
-  ? createStarterState(STARTER, 'Studio', true, THEME, VARIATION)
+  ? createStarterState(STARTER, sampleSiteName(THEME, STARTER), true, THEME, VARIATION)
   : showcaseState({ site: THEME, packs: registered, fixture: (pack, id) => firstFixture(root, pack, id), opening: (pack, page) => openingFixture(root, pack, page), mix: MIX });
 writeProject(state, files, releases);
 // The favicon and home-screen icons, drawn from the site's monogram as every save in the app draws them.

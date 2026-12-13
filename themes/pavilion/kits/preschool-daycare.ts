@@ -78,6 +78,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
     siteTypes: ['business', 'community'],
     tags: ['preschool', 'daycare', 'nursery', 'childcare', 'kindergarten', 'early years', 'parents', 'school visits'],
     variation: 'learning',
+    sampleSiteName: 'Little Oaks Early Learning',
     siteDescription:
       '{siteName} is an early learning and childcare setting. See the age groups, the typical day, the team and how admissions work, then arrange a visit.',
     pages: [

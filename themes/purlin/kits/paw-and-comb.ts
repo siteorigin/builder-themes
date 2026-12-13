@@ -83,6 +83,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
     description: 'A dog grooming salon’s website: it opens on a large half-groomed dog, then the salon’s hours, a services list, packages quoted by size and coat, a photo gallery, preparation FAQs and an appointment request form.',
     siteTypes: ['business'],
     tags: ['dog groomer', 'dog grooming', 'pet grooming', 'grooming salon', 'pets', 'packages', 'price list', 'gallery', 'appointments'],
+    sampleSiteName: 'Paw & Comb',
     siteDescription: DESCRIPTION,
     variation: 'neighbourhood',
     pages: [

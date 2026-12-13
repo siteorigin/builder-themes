@@ -199,6 +199,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
     siteTypes: ['community', 'business'],
     tags: ['conference', 'forum', 'summit', 'event schedule', 'agenda', 'speakers', 'venue', 'registration'],
     variation: 'civic',
+    sampleSiteName: 'Common Ground Forum',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: two days of sessions on running shared places, in Alder Bridge.' }, (b) => [

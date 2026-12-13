@@ -164,6 +164,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
     description: 'For a literary magazine or quarterly of long essays: Home opens on the lead essay over a drawing of a bridge, with the current issue below, then essays filed by department and issue, back issues, the masthead, subscription rates, a letters form and search. Comes with a sample shop of back issues, print subscriptions and a tote.',
     tags: ['magazine', 'literary magazine', 'quarterly', 'essays', 'long-form', 'journal', 'subscriptions', 'back issues', 'literary', 'review'],
     siteTypes: ['publication'],
+    sampleSiteName: 'The Lantern Review',
     siteDescription: '{siteName} is a quarterly of long essays about cities: the people who run them, mend them and keep them open late.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

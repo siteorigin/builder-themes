@@ -82,6 +82,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'evergreen',
     tags: ['financial adviser', 'financial advisor', 'financial planner', 'financial planning', 'retirement planning', 'ifa', 'money guides', 'professional services'],
+    sampleSiteName: 'Westmere Planning',
     siteDescription: '{siteName} is a financial planning practice for individuals, families and owner-managed businesses. General information, not personal advice.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: financial planning for retirement, family changes and owner-managed businesses, set out so you can decide.' }, (b) => {

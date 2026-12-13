@@ -40,6 +40,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
     tags: ['podcast', 'interview podcast', 'show notes', 'transcripts', 'episodes', 'guests', 'host'],
     // The show's own look: aubergine-black, apricot and the episode's art at poster size.
     variation: 'evening',
+    sampleSiteName: 'The Open Notebook',
     siteDescription: '{siteName}: conversations about how people keep their notes.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

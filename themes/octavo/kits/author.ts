@@ -37,6 +37,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
     tags: ['author', 'writer', 'novelist', 'books', 'book launch', 'readings', 'events', 'literary'],
     // The author's own look: salmon paper, burgundy ink and open columns.
     variation: 'paper',
+    sampleSiteName: 'Mara Linden',
     siteDescription: '{siteName}: novels and essays, with news of readings and a journal of short pieces.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

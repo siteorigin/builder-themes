@@ -67,6 +67,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
     variation: 'forecourt',
     siteTypes: ['business'],
     tags: ['garage', 'auto repair', 'mechanic', 'car servicing', 'brakes', 'tyres', 'workshop', 'opening hours', 'booking request'],
+    sampleSiteName: 'Westside Workshop',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage(

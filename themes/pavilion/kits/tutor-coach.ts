@@ -114,6 +114,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
     siteTypes: ['business', 'personal'],
     tags: ['tutor', 'tutoring', 'private lessons', 'maths tutor', 'reading', 'study skills', 'coach', 'online lessons'],
     variation: 'quiet',
+    sampleSiteName: 'Clear Path Learning',
     siteDescription: '{siteName} is an independent tutor offering one-to-one, small-group and online lessons in maths, reading and writing, and study skills.',
     pages: [
       kitPage(

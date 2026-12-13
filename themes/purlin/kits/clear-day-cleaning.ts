@@ -47,6 +47,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
     description: 'A residential and commercial cleaning service’s website: it opens on a soapy window wiped with one yellow stroke, then checklists of what each clean covers, a page of service options, service areas and a quote request form.',
     siteTypes: ['business'],
     tags: ['cleaning service', 'house cleaning', 'office cleaning', 'commercial cleaning', 'deep clean', 'move-out cleaning', 'domestic cleaner', 'checklist', 'quote form'],
+    sampleSiteName: 'Clear Day Cleaning',
     siteDescription: '{siteName} cleans homes and small workplaces in Brightwater, Old Mill, Cranmore and Seaview.',
     variation: 'daylight',
     pages: [

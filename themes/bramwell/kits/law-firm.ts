@@ -146,6 +146,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'paper',
     tags: ['law firm', 'lawyer', 'solicitor', 'attorney', 'legal services', 'practice areas', 'wills and estates', 'property law', 'employment law'],
+    sampleSiteName: 'Alder Practice',
     siteDescription: '{siteName} is a small law firm acting for individuals, families and owner-run businesses on property, employment, estates and business agreements.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: legal advice on property, employment, estates and business agreements, from three solicitors you can name.' }, (b) => {

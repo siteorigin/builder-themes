@@ -56,6 +56,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
     variation: 'hedgerow',
     siteTypes: ['business'],
     tags: ['landscaper', 'landscaping', 'garden design', 'gardener', 'lawn care', 'patios', 'garden maintenance', 'portfolio', 'blog'],
+    sampleSiteName: 'Fieldline Gardens',
     siteDescription: '{siteName} designs, builds and looks after gardens in Meadowvale, Corbin Heath, Alder Bank and Southfield.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: garden design, building and upkeep in Meadowvale, Corbin Heath, Alder Bank and Southfield.', inMenu: false }, (b) => [

@@ -438,6 +438,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'charcoal',
     tags: ['engineering', 'manufacturing', 'machine shop', 'cnc machining', 'fabrication', 'sheet metal', 'contract manufacturing', 'industrial', 'b2b'],
+    sampleSiteName: 'Stonebridge Engineering',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Machined and fabricated parts for equipment builders: CNC machining, sheet-metal fabrication, assembly, and inspection.' }, (b) => {

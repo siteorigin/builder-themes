@@ -534,6 +534,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
     siteTypes: ['community'],
     tags: ['church', 'faith', 'congregation', 'community centre', 'neighbourhood', 'events calendar', 'small groups', 'volunteers'],
     variation: 'gather',
+    sampleSiteName: 'Cedar Community',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a weekly gathering, small groups and events. Everyone is welcome.' }, (b) => [

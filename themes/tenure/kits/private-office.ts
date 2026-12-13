@@ -148,6 +148,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['wealth manager', 'wealth management', 'private office', 'family office', 'investment manager', 'portfolio management', 'trustees', 'private client', 'blog'],
     variation: 'graphite',
+    sampleSiteName: 'Calder Private Office',
     siteDescription: '{siteName} is a private office looking after the investments, planning and family affairs of a small number of households.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a private office for families whose affairs have grown more than one person can keep track of.' }, (b) => {

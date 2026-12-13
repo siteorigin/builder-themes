@@ -119,6 +119,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['insurance broker', 'life insurance', 'income protection', 'critical illness', 'business protection', 'key person insurance', 'mortgage protection', 'claims', 'insurance'],
     variation: 'spruce',
+    sampleSiteName: 'Fairwater Cover',
     siteDescription: '{siteName} is an independent insurance broker arranging life, income and business protection for families and owner-managed businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: protection for families and businesses, arranged and explained by a broker you can call.' }, (b) => {

@@ -192,6 +192,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
     tags: ['newsletter', 'email newsletter', 'weekly', 'writer', 'blog', 'personal blog', 'sponsorship', 'gardening'],
     variation: 'newsprint',
     siteTypes: ['publication', 'personal'],
+    sampleSiteName: 'Fennel & Frost',
     siteDescription: '{siteName} is a weekly letter about gardening and the weather, written from one garden and sent every Friday morning.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

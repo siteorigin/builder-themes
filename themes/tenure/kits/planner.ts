@@ -124,6 +124,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'claret',
     tags: ['financial planner', 'financial adviser', 'financial advisor', 'retirement planning', 'pensions', 'investments', 'independent advice', 'fee schedule', 'adviser profiles', 'blog'],
+    sampleSiteName: 'Harrow & Lane Planning',
     siteDescription: '{siteName} is an independent financial planning firm for families, people approaching retirement and business owners.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: independent financial planning, from a named planner who stays with you.' }, (b) => {

@@ -40,6 +40,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'track-day',
     tags: ['personal trainer', 'fitness coach', 'strength training', 'online coaching', 'outdoor training', 'programmes', 'gym', 'fitness'],
+    sampleSiteName: 'Steady Strength',
     siteDescription:
       '{siteName} is a personal training and coaching practice in Calder Bridge: one-to-one strength coaching in a private studio, outdoors or online, with programmes written around your week.',
     pages: [

@@ -98,6 +98,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
       'For a small service business, written as an interior design studio: Home opens on a card model of a room across the whole page, follows one corner of it from card to the finished kitchen and gives a price list, About shows the team at work round the model, and Contact gives the address, what to bring and an FAQ.',
     siteTypes: ['business'],
     tags: ['small business', 'services', 'interior design', 'architect', 'home renovation', 'decorator', 'consultancy', 'local business', 'agency', 'team'],
+    sampleSiteName: 'Millbrook Interiors',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

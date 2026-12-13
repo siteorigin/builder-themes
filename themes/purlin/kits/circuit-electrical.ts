@@ -66,6 +66,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
     variation: 'workshop',
     siteTypes: ['business'],
     tags: ['electrician', 'electrical contractor', 'rewiring', 'lighting', 'consumer unit', 'residential', 'commercial', 'trades', 'quote form'],
+    sampleSiteName: 'Circuit & Co',
     siteDescription: '{siteName}: electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.' }, (b) => [

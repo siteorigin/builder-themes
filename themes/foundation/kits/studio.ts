@@ -158,6 +158,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
       'A portfolio for a design or architecture practice: Home opens on one corner of a room by day and by night, a Work page tells one house through a day, growing darker as it goes, a Process page takes one room through four hours, About sets the team round a table under a lamp, and Contact has a consultation enquiry form.',
     siteTypes: ['portfolio', 'business'],
     tags: ['portfolio', 'design studio', 'interior design', 'architect', 'architecture', 'photography', 'creative agency', 'project gallery', 'case studies', 'consultation'],
+    sampleSiteName: 'Hollis & Wren',
     siteDescription: '{siteName} is a design studio. See the work, how we go about it, and how to start a project.',
     // The blue outside the window as the lamps come on: between the kit's day and its night.
     variation: 'dusk',

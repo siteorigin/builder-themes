@@ -222,6 +222,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'slate',
     tags: ['it services', 'managed it', 'msp', 'it support', 'tech support', 'cloud migration', 'backup and recovery', 'technology consulting'],
+    sampleSiteName: 'Northpoint Technology',
     siteDescription: '{siteName} provides managed IT support, infrastructure and technology projects for small and mid-sized businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides managed IT support, network and cloud projects and technology planning for growing businesses.' }, (b) => [

@@ -186,6 +186,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
     description: 'For an independent estate agent: it opens on the whole town with a price on each home for sale in it, then the areas and properties with guide price, status (available, under offer, sold) and floorplans, a selling guide, the agents and a viewing request page.',
     siteTypes: ['business'],
     tags: ['estate agent', 'real estate', 'realtor', 'property for sale', 'homes for sale', 'property listings', 'valuation', 'floorplans'],
+    sampleSiteName: 'Harbour & Hill Property',
     siteDescription: '{siteName} is an independent estate agent for the harbour, the hill and the village. See the properties and book a viewing.',
     variation: 'city',
     pages: [
