@@ -372,5 +372,460 @@
 		"props": {
 			"heading": "The next issue, by email"
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"fields": [],
+			"privacyNotice": [],
+			"submitLabel": ""
+		}
+	},
+	"no-visible-fields": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "f-hidden",
+					"type": "hidden",
+					"name": "hidden",
+					"required": false,
+					"label": "Source",
+					"value": "programme"
+				}
+			],
+			"submitLabel": "Send"
+		}
+	},
+	"untitled-fields": {
+		"props": {
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"label": " "
+				},
+				{
+					"id": "f-text",
+					"type": "text",
+					"name": "text",
+					"required": false,
+					"label": "",
+					"placeholder": "A first name"
+				},
+				{
+					"id": "f-checkbox",
+					"type": "checkbox",
+					"name": "checkbox",
+					"required": false,
+					"label": "",
+					"hint": "Remind me before the reading"
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"submitLabel": "   ",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your details to reply about the reading. We won’t add you to a mailing list."
+						}
+					]
+				}
+			]
+		}
+	},
+	"full-form": {
+		"props": {
+			"eyebrow": "From our reading room, by post or email, on the last Thursday of each month",
+			"heading": "An evening at the reading room",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"label": "Email address"
+				},
+				{
+					"id": "f-text",
+					"type": "text",
+					"name": "text",
+					"required": false,
+					"label": "Name"
+				},
+				{
+					"id": "f-tel",
+					"type": "tel",
+					"name": "tel",
+					"required": false,
+					"label": "Telephone"
+				},
+				{
+					"id": "f-url",
+					"type": "url",
+					"name": "url",
+					"required": false,
+					"label": "Your site"
+				},
+				{
+					"id": "f-number",
+					"type": "number",
+					"name": "number",
+					"required": false,
+					"label": "Number of guests"
+				},
+				{
+					"id": "f-date",
+					"type": "date",
+					"name": "date",
+					"required": false,
+					"label": "Reading date"
+				},
+				{
+					"id": "f-time",
+					"type": "time",
+					"name": "time",
+					"required": false,
+					"label": "Starting time"
+				},
+				{
+					"id": "field-1",
+					"label": "A single choice",
+					"name": "single-choice",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "multiple-choice",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-3",
+					"label": "A dropdown",
+					"name": "dropdown",
+					"type": "select",
+					"required": false,
+					"placeholder": "Pick one",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "f-file",
+					"type": "file",
+					"name": "file",
+					"required": false,
+					"label": "An excerpt",
+					"accept": ".txt,.pdf",
+					"hint": "Text or PDF"
+				},
+				{
+					"id": "f-textarea",
+					"type": "textarea",
+					"name": "textarea",
+					"required": false,
+					"label": "Which passages should we read aloud?"
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"submitLabel": "Send me the monthly programme and a reminder before each reading",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your details to reply about the reading. We won’t add you to a mailing list."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "card"
+		}
+	},
+	"netlify": {
+		"props": {
+			"provider": "netlify",
+			"formName": "programme",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"label": "Email address"
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "multiple-choice",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "f-hidden",
+					"type": "hidden",
+					"name": "hidden",
+					"required": false,
+					"label": "Source",
+					"value": "reading"
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your details to reply about the reading. We won’t add you to a mailing list."
+						}
+					]
+				}
+			]
+		}
+	},
+	"web3forms-setup": {
+		"props": {
+			"provider": "web3forms",
+			"accessKey": ""
+		}
+	},
+	"unbroken": {
+		"props": {
+			"eyebrow": "NotesFromTheReadingRoomAndTheLibrary",
+			"heading": "VeryLongTitleAboutReadingAndListeningWithChildrenInTheReadingRoom",
+			"lead": "NewsletterFromThePublicLibraryAndMembersOfTheReadingRoom",
+			"submitLabel": "SignMeUpForTheNewsletterAndReadingList",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"label": "EmailAddressThatReceivesTheNewsletter"
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"frame": "card"
+		}
+	},
+	"card-dark-section": {
+		"props": {
+			"eyebrow": "Reading diary",
+			"heading": "A book for every month",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"label": "Email address"
+				},
+				{
+					"id": "field-1",
+					"label": "A single choice",
+					"name": "single-choice",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-5",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		},
+		"variants": {
+			"frame": "card",
+			"tone": "inverse"
+		}
+	},
+	"card-rtl": {
+		"lang": "ar",
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "مفيد أيام الجمعة",
+			"lead": "رسالة قصيرة كل جمعة: ثلاثة أشياء تستحق المعرفة عن التصميم اليومي والأماكن.",
+			"submitLabel": "اشترك",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم عنوانك لإرسال هذه النشرة فقط."
+						}
+					]
+				}
+			],
+			"eyebrow": "من غرفة القراءة"
+		},
+		"variants": {
+			"frame": "card"
+		}
+	},
+	"long-action": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"submitLabel": "Send me the monthly programme and a reminder before each reading"
+		},
+		"variants": {
+			"frame": "coupon"
+		},
+		"overrides": {
+			"inner": {
+				"base": {
+					"var:couponShare": 7
+				}
+			}
+		}
+	},
+	"coupon-without-title": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"frame": "coupon"
+		}
+	},
+	"standalone-hint": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"label": "Email address",
+					"hint": "Use the address where you want to receive the letter."
+				}
+			],
+			"successMessage": "You’re on the list.",
+			"errorMessage": "We could not add you. Try again."
+		}
+	},
+	"consent": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"label": "Email address"
+				},
+				{
+					"id": "confirm",
+					"name": "confirm",
+					"type": "checkbox",
+					"label": "Send me an email before each reading.",
+					"required": true
+				}
+			]
+		}
 	}
 }
