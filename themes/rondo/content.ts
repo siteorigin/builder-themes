@@ -1,7 +1,7 @@
 /**
  * Rondo's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
- * style variations, collection layouts and the sample pictures they show, each kind in its own folder. All empty to
- * start with; docs/CONTENT.md says how each is written.
+ * style variations, collection layouts and the sample pictures they show, each kind in its own folder.
+ * work.ts supplies the sample sections used by both layouts and patterns.
  */
 import type { PackMediaSource } from '@catalogue/pack';
 import type { ThemeContent } from '@catalogue/content';

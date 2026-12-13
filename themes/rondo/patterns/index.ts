@@ -1,12 +1,13 @@
 /**
  * Rondo's patterns: one or a few of its sections arranged for a purpose, offered in Insert beside its components,
  * grouped by component category. Each gives only what differs from the components' own defaults. Their buttons carry a
- * label with a natural page, or the portfolio's `projects` collection (a site without it gets neither), and no pattern
- * shows proof of any kind.
+ * label with a natural page, or the portfolio's `projects` collection (a site without it gets neither). All names and projects are fictional.
  */
 import type { Pattern } from '@catalogue/content';
 import { collectionLink, pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
+import { enquiryNotice, signupNotice } from '../work';
+import { OPENINGS, WORK_PATTERNS } from './studio';
 
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
@@ -20,6 +21,7 @@ const mediaLinks = { actionLabel: 'Start a project', actionLink: pageLink('conta
 
 export const RONDO_PATTERNS: Pattern[] = [
   // Openings.
+  ...OPENINGS,
   pattern({ id: 'statement-hero', name: 'Statement hero', description: 'A large heading with a standfirst stepped in beneath it and a picture offset on a solid field.', category: 'hero', tags: ['hero', 'statement', 'opening', 'studio'] }, (b) => [
     b.place('hero.split', { ...heroLinks, image: sampleImage('fs-kettle-cover') })
   ]),
@@ -48,7 +50,7 @@ export const RONDO_PATTERNS: Pattern[] = [
     b.place('blog.posts', { collection: PROJECTS, heading: 'Selected work', eyebrow: 'Work', count: 6 }, { variant: { layout: 'text' } }),
     b.place('cta.banner', ctaLinks, muted)
   ]),
-  pattern({ id: 'selected-work-grid', name: 'Selected work grid', description: 'The latest projects under a heavy rule, each numbered and titled above its cover, the covers stepping down a row at a time.', category: 'content', tags: ['work', 'projects', 'portfolio', 'grid', 'covers'] }, (b) => [
+  pattern({ id: 'selected-work-grid', name: 'Selected work grid', description: 'A live project list with stepped covers. Choose a collection with published entries, or use Project register to enter the work by hand.', category: 'content', tags: ['work', 'projects', 'portfolio', 'grid', 'covers'] }, (b) => [
     b.place('blog.posts', { collection: PROJECTS, heading: 'Selected work', eyebrow: 'Work', count: 4 }, { variant: { layout: 'grid' } })
   ]),
   pattern({ id: 'questions-and-call', name: 'Questions and a call to action', description: 'The questions people ask, then a band for the ones that are left.', category: 'content', tags: ['faq', 'questions', 'cta'] }, (b) => [
@@ -67,19 +69,21 @@ export const RONDO_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'brief-and-form', name: 'Brief form with the direct route', description: 'A brief form, with the email, reply time and next step on a solid field beside it.', category: 'conversion', tags: ['contact', 'form', 'brief', 'enquiry'] }, (b) => [
     // Not connected to any form service until the author connects it; the email beside it is the way in until then.
-    b.place('contact.form', { endpoint: '', accessKey: '' })
+    b.place('contact.form', { endpoint: '', accessKey: '', privacyNotice: enquiryNotice })
   ]),
   pattern({ id: 'contact-close', name: 'Contact close', description: 'The ways to reach you set large on a dark band, to end a page.', category: 'conversion', tags: ['contact', 'email', 'phone', 'closing'] }, (b) => [b.place('contact.details', { actionLabel: '' }, dark)]),
   pattern({ id: 'closing-call', name: 'Closing call to action', description: 'A solid brand-colour call to action, to end a page.', category: 'conversion', tags: ['cta', 'banner', 'closing'] }, (b) => [b.place('cta.banner', ctaLinks)]),
+
+  ...WORK_PATTERNS,
 
   // Media.
   pattern({ id: 'gallery-and-index', name: 'Gallery and project index', description: 'A mixed-ratio gallery of work, then the projects as a ruled index.', category: 'media', tags: ['gallery', 'portfolio', 'work'] }, (b) => [
     b.place('media.gallery', {
       images: [
-        { image: sampleImage('fs-kettle-cover'), caption: 'Packaging and stationery', action: 'image' },
+        { image: sampleImage('fs-kettle-cover'), caption: 'Bread bags and a cake box', action: 'image' },
         { image: sampleImage('fs-marrow-detail'), caption: 'Wayfinding signs', action: 'image' },
-        { image: sampleImage('fs-lowtide-detail'), caption: 'Shopfront mark', action: 'image' },
-        { image: sampleImage('fs-process'), caption: 'Process boards', action: 'image' }
+        { image: sampleImage('fs-lowtide-detail'), caption: 'A bicycle workshop sign', action: 'image' },
+        { image: sampleImage('fs-process'), caption: 'Sketches and colour tests', action: 'image' }
       ]
     }),
     b.place('blog.posts', { collection: PROJECTS, heading: 'All projects', eyebrow: '', count: 6 }, { variant: { layout: 'text' } })
@@ -93,7 +97,7 @@ export const RONDO_PATTERNS: Pattern[] = [
   }),
   pattern({ id: 'signup-section', name: 'Newsletter sign-up', description: 'A sign-up form in a section of its own, at reading width.', category: 'layout', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => {
     // Not connected to any form service until the author connects it.
-    const signup = b.place('block.signup', { endpoint: '', accessKey: '' });
+    const signup = b.place('block.signup', { headingLevel: 'h2', endpoint: '', accessKey: '', privacyNotice: signupNotice });
     return [b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [signup] } })];
   })
 ];
