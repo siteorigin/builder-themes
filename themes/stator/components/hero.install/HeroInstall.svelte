@@ -947,8 +947,8 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 
 	/* The short gap that stands in for the middle columns on a phone. */
-	/* On a phone the stage comes straight after the words, so what the tool found is on the first screen; the command and
-	   the actions follow it, sharing a row while their labels fit. */
+	/* On a phone the actions follow the words, sharing a row while their labels fit, and the stage comes straight after, so
+	   the first step and what the tool found are both on the first screen; the command follows. */
 	@media (max-width: 767.98px) {
 		.install:where(.install--layout-stage.install--has-figure) {
 			padding-block-end: var(--so-space-section);
@@ -960,7 +960,7 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 			row-gap: var(--so-space-lg);
 		}
 		.install__figure:where(.install--layout-stage *) {
-			order: 1;
+			order: 2;
 			padding-block: var(--so-space-lg);
 		}
 		/* One column: a name to a line, as large as a name of 19 characters allows, and its state under it. */
@@ -982,10 +982,10 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 			font-size: 0.68em;
 		}
 		.install__try:where(.install--layout-stage.install--has-figure *) {
-			order: 2;
+			order: 3;
 		}
 		.install__actions:where(.install--layout-stage.install--has-figure *) {
-			order: 3;
+			order: 1;
 			flex-flow: row wrap;
 		}
 		:where(.install--layout-stage.install--has-figure .install__actions) :global(.install__action) {

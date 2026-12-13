@@ -458,13 +458,13 @@
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 	}
-	/* A 38-column transcript at 0.6em per character. Below that measure keep the type legible
-	   and scroll the output alone. */
+	/* A 38-column transcript at 0.6em per character fits a 360px phone whole. Below that keep the type legible and scroll
+	   the output alone. */
 	:where(.codeblock__result) .codeblock__output {
 		padding: 0;
 		border: 0;
 		color: inherit;
-		font-size: clamp(calc(var(--so-text-small-size) * 0.93), 100cqi / 23, calc(var(--so-text-lead-size) * 1.05));
+		font-size: clamp(calc(var(--so-text-small-size) * 0.85), 100cqi / 23, calc(var(--so-text-lead-size) * 1.05));
 		line-height: 1.4;
 		font-variant-numeric: tabular-nums;
 		font-variant-ligatures: none;
