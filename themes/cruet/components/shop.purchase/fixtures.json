@@ -1,13 +1,34 @@
 {
 	"own-labels": {
 		"props": {
-			"quantityLabel": "A quantity label",
-			"buttonLabel": "A button label"
+			"quantityLabel": "Number of boxes",
+			"buttonLabel": "Add to basket"
 		}
 	},
 	"no-quantity": {
 		"props": {
 			"showQuantity": false
+		}
+	},
+	"stacked": {
+		"props": {
+			"quantityLabel": "Number of weekend bread boxes",
+			"buttonLabel": "Add to my order for Saturday morning collection"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"blank": {
+		"props": {
+			"quantityLabel": " ",
+			"buttonLabel": " "
+		}
+	},
+	"order-rtl": {
+		"props": {
+			"quantityLabel": "عدد الصناديق",
+			"buttonLabel": "أضف إلى السلة"
 		}
 	}
 }

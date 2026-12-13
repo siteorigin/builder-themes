@@ -3,7 +3,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to basket"
 		}
 	},
 	"dropdowns-and-no-extras": {
@@ -20,7 +20,7 @@
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A sentence of your own after the built-in controls, such as how an order is sent."
+					"text": "Collect at the side door opposite the flower stall."
 				}
 			]
 		}
@@ -63,7 +63,7 @@
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add to basket"
 					}
 				}
 			]
@@ -71,10 +71,10 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more",
+			"loadingMessage": "Checking the bakery shelf…",
+			"emptyMessage": "We no longer bake this loaf.",
+			"errorMessage": "We couldn’t load this item from the bakery.",
+			"retryLabel": "Check again",
 			"headingLevel": "h2"
 		}
 	},
@@ -104,6 +104,177 @@
 		},
 		"variants": {
 			"tone": "muted"
+		}
+	},
+	"tall-print": {
+		"props": {
+			"pictureShape": "portrait",
+			"thumbnailPosition": "beside",
+			"showVendor": true,
+			"note": "Collect at the side door on Saturday between 8 am and noon. Order by midday on Thursday.",
+			"quantityLabel": "Number of boxes"
+		},
+		"variants": {
+			"layout": "reversed",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 4
+				}
+			}
+		}
+	},
+	"wide-print": {
+		"props": {
+			"pictureShape": "wide",
+			"descriptionFirst": true,
+			"optionStyle": "dropdowns",
+			"quantityLabel": "Number of parcels",
+			"buttonLabel": "Add to my order for collection on Saturday morning"
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"square-print": {
+		"props": {
+			"pictureShape": "square",
+			"thumbnailPosition": "beside",
+			"optionStyle": "dropdowns",
+			"showCompareAt": false,
+			"showVendor": true
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 8
+				}
+			}
+		}
+	},
+	"whole-print": {
+		"props": {
+			"pictureShape": "whole",
+			"showThumbnails": false,
+			"descriptionFirst": true,
+			"buttonLabel": " ",
+			"quantityLabel": " ",
+			"note": " "
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"small-column": {
+		"props": {
+			"pictureShape": "portrait",
+			"thumbnailPosition": "beside",
+			"note": "Collect at the side door on Saturday between 8 am and noon. Order by midday on Thursday.",
+			"showVendor": true
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "450px"
+				}
+			}
+		}
+	},
+	"order-rtl": {
+		"props": {
+			"note": "اطلب قبل يوم الخميس للاستلام صباح السبت من الباب الجانبي للمخبز.",
+			"quantityLabel": "عدد الصناديق",
+			"buttonLabel": "أضف إلى السلة",
+			"optionStyle": "swatches"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "reversed"
+		}
+	},
+	"dark-blocks": {
+		"props": {
+			"note": "Collect at the side door on Saturday between 8 am and noon. Order by midday on Thursday."
+		},
+		"variants": {
+			"content": "blocks",
+			"tone": "inverse",
+			"layout": "reversed"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"props": {
+						"pictureShape": "whole"
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"label": "Saturday box"
+					},
+					"variants": {
+						"layout": "line"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "swatches"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add the whole box to my order for Saturday morning collection",
+						"quantityLabel": "Number of boxes"
+					},
+					"variants": {
+						"layout": "stacked"
+					}
+				}
+			]
+		}
+	},
+	"simple-blocks": {
+		"props": {
+			"showDescription": false
+		},
+		"variants": {
+			"content": "blocks"
+		},
+		"slots": {
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"showCompareAt": false
+					},
+					"variants": {
+						"layout": "line"
+					}
+				},
+				{
+					"component": "shop.variant-selector"
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": " ",
+						"quantityLabel": " ",
+						"showQuantity": false
+					}
+				}
+			]
 		}
 	}
 }

@@ -23,14 +23,25 @@
 		"quantityLabel": {
 			"type": "string",
 			"label": "Quantity label",
+			"maxLength": 80,
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Screen reader label for the number of items. Leave blank to use the site’s visitor text.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showQuantity",
+						"equals": false
+					}
+				}
+			]
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 80
 		}
 	},
 	"parts": {
@@ -82,6 +93,21 @@
 				"textStyle",
 				"color"
 			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "inline",
+			"options": {
+				"inline": {
+					"label": "In a row"
+				},
+				"stacked": {
+					"label": "Stacked"
+				}
+			}
 		}
 	}
 }

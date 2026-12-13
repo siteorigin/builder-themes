@@ -11,5 +11,37 @@
 		"variants": {
 			"thumbnails": "beside"
 		}
+	},
+	"square": {
+		"props": {
+			"pictureShape": "square"
+		},
+		"variants": {
+			"thumbnails": "below"
+		}
+	},
+	"wide": {
+		"props": {
+			"pictureShape": "wide"
+		},
+		"variants": {
+			"thumbnails": "below"
+		}
+	},
+	"portrait": {
+		"props": {
+			"pictureShape": "portrait"
+		},
+		"variants": {
+			"thumbnails": "beside"
+		}
+	},
+	"whole": {
+		"props": {
+			"pictureShape": "whole"
+		},
+		"variants": {
+			"thumbnails": "below"
+		}
 	}
 }

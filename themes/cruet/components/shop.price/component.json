@@ -2,7 +2,7 @@
 	"componentId": "shop.price",
 	"contractVersion": 1,
 	"name": "Product price",
-	"description": "The price of the options chosen in the Product details section around it, with the regular price struck through on sale.",
+	"description": "Show the price of the selected item, on its own or on a menu line with a dotted rule to the price.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -18,6 +18,22 @@
 			"type": "boolean",
 			"label": "Show the regular price on sale",
 			"default": true
+		},
+		"label": {
+			"type": "string",
+			"label": "Price label",
+			"maxLength": 80,
+			"default": "",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "line"
+					}
+				}
+			],
+			"description": "For example, “Box of four”. Leave blank to use the site’s word for price."
 		}
 	},
 	"parts": {
@@ -35,6 +51,44 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Price label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "plain",
+			"options": {
+				"plain": {
+					"label": "Plain price"
+				},
+				"line": {
+					"label": "Menu line"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"label": {
+			"variant": {
+				"layout": [
+					"line"
+				]
+			},
+			"parts": [
+				[
+					"root",
+					"label"
+				]
 			]
 		}
 	}
