@@ -1,31 +1,46 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"eyebrow": "Supply and installation",
+			"heading": "Replacement parts and fittings for older machines that are still in service",
+			"lead": "Check the reference on the original part before you order. For parts that no longer carry a reference, we can work from a photograph and a few measurements. The drawing for each range shows the dimensions that matter.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Put this item in my order",
+			"label": "Name, catalogue reference or part of the order code printed on the drawing",
+			"searchLabel": "Search the workshop catalogue",
+			"placeholder": "Type a product reference or part of a name",
+			"imageShape": "landscape"
 		}
 	},
 	"own-labels": {
 		"props": {
-			"label": "A search box label",
-			"placeholder": "A placeholder"
+			"label": "Product name or reference",
+			"placeholder": "Flanged hub",
+			"searchLabel": "Find parts"
 		}
 	},
 	"cards-in-full": {
+		"variants": {
+			"tone": "default",
+			"layout": "results"
+		},
 		"props": {
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
-			"pageSize": 4
+			"quickAddLabel": "Add to order",
+			"pageSize": 4,
+			"imageShape": "square"
 		}
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Checking stock…",
+			"emptyMessage": "Try the product name or the code on the drawing.",
+			"errorMessage": "We couldn’t reach the shop. Please try again in a moment.",
+			"retryLabel": "Check again"
 		}
 	},
 	"no-heading": {
@@ -33,5 +48,107 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"quick-search": {
+		"variants": {
+			"tone": "muted",
+			"layout": "suggestions"
+		},
+		"props": {
+			"eyebrow": "Trade counter",
+			"heading": "Look up a part",
+			"lead": "Search by the name on the drawing or use the catalogue to check the size.",
+			"label": "Product name or reference",
+			"placeholder": "Flanged hub",
+			"searchLabel": "Find parts",
+			"browseLabel": "Browse all the ranges",
+			"browseLink": {
+				"type": "url",
+				"target": "https://example.com/ranges"
+			}
+		}
+	},
+	"suggestions-only": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "suggestions"
+		},
+		"props": {
+			"label": "Product name or reference",
+			"placeholder": "Flanged hub",
+			"searchLabel": "Find parts",
+			"showThumbnails": false,
+			"showPrice": false,
+			"showCount": false
+		}
+	},
+	"limit": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"label": "Product name or reference",
+			"placeholder": "Flanged hub",
+			"searchLabel": "Find parts",
+			"pageSize": 1,
+			"imageShape": "portrait",
+			"fitImage": false
+		}
+	},
+	"text-only": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "",
+			"browseLabel": "Browse all the ranges",
+			"browseLink": {
+				"type": "url",
+				"target": "https://example.com/ranges"
+			},
+			"imageShape": "none",
+			"pageSize": 48
+		}
+	},
+	"no-link": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"browseLabel": "Unlinked label",
+			"browseLink": {
+				"type": "none",
+				"target": ""
+			},
+			"searchLabel": "   ",
+			"label": "   "
+		}
+	},
+	"rtl": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "suggestions"
+		},
+		"props": {
+			"eyebrow": "كتالوج المنتجات",
+			"heading": "القطع والخدمات المتاحة",
+			"lead": "اختر المجموعة المناسبة أو اتصل بنا لمناقشة احتياجاتك.",
+			"browseLabel": "تصفح المجموعة",
+			"browseLink": {
+				"type": "url",
+				"target": "https://example.com/ranges"
+			},
+			"label": "اسم المنتج أو رقمه",
+			"placeholder": "رقم المنتج",
+			"searchLabel": "بحث"
+		},
+		"lang": "ar"
 	}
 }
