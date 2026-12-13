@@ -4,7 +4,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label"
+			"quickAddLabel": "Add to basket"
 		}
 	},
 	"featured-in-full": {
@@ -12,7 +12,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"headingLevel": "h2"
 		},
 		"variants": {
@@ -26,10 +26,88 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Looking on the shelves…",
+			"emptyMessage": "We haven’t found anything to match. Try a shorter name.",
+			"errorMessage": "We couldn’t reach the shop. Try again or ask us at the studio.",
+			"retryLabel": "Try the shop again"
+		}
+	},
+	"visit": {
+		"props": {
+			"headingLevel": "h2",
+			"quickAdd": true
+		},
+		"variants": {
+			"picture": "square",
+			"tone": "opening",
+			"layout": "visit"
+		}
+	},
+	"rtl": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"showVendor": false
+		},
+		"variants": {
+			"layout": "visit",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add to my order to collect from the studio before class"
+		},
+		"variants": {
+			"layout": "visit",
+			"tone": "muted",
+			"picture": "fit"
+		}
+	},
+	"empty": {
+		"props": {
+			"quickAddLabel": "",
+			"emptyMessage": "",
+			"loadingMessage": "",
+			"errorMessage": "",
+			"retryLabel": "",
+			"quickAdd": true
+		},
+		"variants": {
+			"layout": "visit",
+			"picture": "none",
+			"tone": "opening"
+		}
+	},
+	"without-photo": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"picture": "none",
+			"tone": "inverse",
+			"layout": "featured"
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"quickAdd": true
+		},
+		"variants": {
+			"layout": "featured",
+			"picture": "square"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"gap": "28px",
+					"paddingBlock": "28px",
+					"paddingInline": "24px"
+				}
+			}
 		}
 	}
 }
