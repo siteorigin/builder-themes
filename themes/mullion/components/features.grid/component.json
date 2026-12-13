@@ -438,8 +438,7 @@
 				"background",
 				"width",
 				"height"
-			],
-			"list": "items"
+			]
 		},
 		"cardLink": {
 			"nodeId": "cardLink",

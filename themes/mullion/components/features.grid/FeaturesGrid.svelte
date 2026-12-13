@@ -87,7 +87,7 @@
 								<SoImage image={item.image} sizes={variant_fit === 'contain' ? sizes : cropped(item.image, 3 / 2, sizes)} class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							</div>
 						{:else if showIcons && has(item.icon)}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon, so_oi?.[item.id]?.cardIcon]} />
+							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						{/if}
 						{#if has(item.title)}
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
