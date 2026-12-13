@@ -86,5 +86,68 @@
       "initials": "佐",
       "disclosure": "これは見本の推薦文です。お客様ご本人の言葉に、許可を得て差し替えてください。"
     }
-  }
+  },
+  "tall-portrait": {
+    "variants": { "size": "featured", "tone": "default", "portrait": "tall" },
+    "props": {
+      "quote": "We used to bring six files to every print run. Now there’s one sheet taped to the press and we can match the colour by eye.",
+      "name": "Sample client",
+      "role": "Print workshop",
+      "initials": "SC",
+      "disclosure": "Sample quotation. Use a client’s own words with their permission.",
+      "portrait": { "assetId": "@media:fs-person-1", "alt": "Portrait of Maya Lindqvist, creative director" },
+      "sourceLabel": "Read the project story",
+      "sourceLink": { "type": "url", "target": "https://example.com/projects/identity" }
+    }
+  },
+  "without-mark": {
+    "variants": { "size": "default", "tone": "inverse", "portrait": "square" },
+    "props": {
+      "quote": "We used to bring six files to every print run. Now there’s one sheet taped to the press and we can match the colour by eye.",
+      "name": "Sample client",
+      "role": "Print workshop",
+      "initials": "NSW",
+      "disclosure": "Sample quotation. Use a client’s own words with their permission.",
+      "showMark": false
+    }
+  },
+  "quote-alone": {
+    "props": {
+      "quote": "We used to bring six files to every print run. Now there’s one sheet taped to the press and we can match the colour by eye.",
+      "name": "",
+      "role": "",
+      "initials": "",
+      "disclosure": "",
+      "sourceLabel": "Source",
+      "sourceLink": { "type": "none", "target": "" }
+    }
+  },
+  "empty": { "props": { "quote": "" } },
+  "long-credit": {
+    "variants": { "size": "featured", "tone": "muted", "portrait": "tall" },
+    "props": {
+      "quote": "We used to bring six files to every print run. Now there’s one sheet taped to the press and we can match the colour by eye.",
+      "name": "WerkplaatsVoorTypografieEnBoekdrukkunst",
+      "role": "Independent artist and printmaker",
+      "initials": "AWOP",
+      "disclosure": "Sample quotation. Use a client’s own words with their permission.",
+      "sourceLabel": "View all the sheets from this edition",
+      "sourceLink": { "type": "url", "target": "https://example.com/print" }
+    }
+  },
+  "large-face": {
+    "variants": { "portrait": "tall", "tone": "muted" },
+    "props": {
+      "quote": "We used to bring six files to every print run. Now there’s one sheet taped to the press and we can match the colour by eye.",
+      "name": "Sample client",
+      "role": "Print workshop",
+      "initials": "SC",
+      "disclosure": "Sample quotation. Use a client’s own words with their permission.",
+      "portrait": { "assetId": "@media:fs-person-1", "alt": "Portrait of Maya Lindqvist, creative director" },
+      "sourceLabel": "Read the project story",
+      "sourceLink": { "type": "url", "target": "https://example.com/projects/identity" }
+    },
+    "overrides": { "attribution": { "base": { "var:faceSize": 96 } } }
+  },
+  "small-face": { "props": { "initials": "FW" }, "overrides": { "attribution": { "base": { "var:faceSize": 36 } } } }
 }

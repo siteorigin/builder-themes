@@ -2,7 +2,7 @@
 	"componentId": "block.stat",
 	"contractVersion": 1,
 	"name": "Stat card",
-	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One figure under a heavy rule. Lead with the value or its label, pick out the number in colour and link its footnote to a source.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -20,26 +20,40 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "6–10",
+			"default": "12",
 			"sampleDefault": true
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": "weeks"
+			"default": "sheets",
+			"maxLength": 42
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "Sample figure: first call to launch",
+			"default": "Paper for each workshop place",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Illustrative only. Replace it with a timeline you can stand behind.",
+			"default": "Six for proofing and six for the final run.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"sourceLink": {
+			"type": "link",
+			"label": "Source link",
+			"description": "Turn the footnote into a link to the source or supporting material.",
+			"default": null
+		},
+		"emphasis": {
+			"type": "boolean",
+			"label": "Colour the value",
+			"default": false,
+			"description": "Use the brand colour on paper and the accent on a dark card.",
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -137,7 +151,33 @@
 			"label": "Figure and label",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"scale": {
+					"css": "--stat-scale",
+					"kind": "number",
+					"label": "Number size",
+					"description": "Scale the number as a percentage of the site figure size. Longer numbers shrink to fit the column.",
+					"min": 60,
+					"max": 125,
+					"default": 100,
+					"step": 5,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"value": {
 			"nodeId": "value",
@@ -190,6 +230,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "First line",
+			"prop": "variant_layout",
+			"default": "value",
+			"options": {
+				"value": {
+					"label": "Number"
+				},
+				"label": {
+					"label": "Label"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -203,5 +256,12 @@
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"unit": {
+			"has": [
+				"value"
+			]
+		}
+	}
 }

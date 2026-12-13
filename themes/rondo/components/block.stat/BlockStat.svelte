@@ -1,18 +1,18 @@
 <script>
-	/**
-	 * Stat: one figure in display type under a heavy ink rule, its unit beside it in the label face, what it counts below
-	 * it and a footnote at the foot saying where the number comes from. No card chrome on paper; the muted and dark tones
-	 * are solid fields. The label comes first in the source, so a screen reader hears what is counted before the number;
-	 * the figure is moved above it on screen.
-	 */
+	/** Read the label first even when the number leads visually. A lone value or label needs no description list. */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		value = '6–10',
-		unit = 'weeks',
-		label = 'Sample figure: first call to launch',
-		footnote = 'Illustrative only. Replace it with a timeline you can stand behind.',
+		value = '12',
+		unit = 'sheets',
+		label = 'Paper for each workshop place',
+		footnote = 'Six for proofing and six for the final run.',
 		variant_tone = 'default',
+		sourceLink = null,
+		emphasis = false,
+		variant_layout = 'value',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -20,18 +20,32 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const paired = $derived(has(value) && has(label));
+	const run = $derived(Math.max(4, ...String(value ?? '').split(/\s+/).map((part) => [...part].length)));
 </script>
 
-<div class={['stat', variant_tone !== 'default' && `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<dl class={['stat__figure', so_o?.figure]}>
-		{#if has(label)}<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>{/if}
-		<dd class="stat__reading">
-			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
-			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-		</dd>
-	</dl>
+<div class={['stat', emphasis && 'stat--emphasis', variant_layout === 'label' && 'stat--label', variant_tone !== 'default' && `stat--tone-${variant_tone}`, so_o?.root, className]}
+	hidden={!has(label) && !has(value) && !has(footnote) && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if has(value) || has(label)}
+		<svelte:element this={paired ? 'dl' : 'div'} class={['stat__figure', so_o?.figure]}>
+			{#if has(label)}
+				<svelte:element this={paired ? 'dt' : 'p'} data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</svelte:element>
+			{/if}
+			{#if has(value)}
+				<svelte:element this={paired ? 'dd' : 'p'} class="stat__reading">
+					<span data-so-text={so_text?.('value')} style:--stat-run={run} class={['stat__value', run > 14 && 'stat__value--long', so_o?.value]}>{value}</span>
+					{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
+				</svelte:element>
+			{/if}
+		</svelte:element>
+	{/if}
 	{#if has(footnote)}
-		<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>
+		<p class={['stat__footnote', so_o?.footnote]}>
+			<SoLink link={sourceLink} appearance="plain" class="stat__source">
+				<span data-so-text={so_text?.('footnote')} class="stat__note">{footnote}</span>
+			</SoLink>
+		</p>
 	{/if}
 </div>
 
@@ -62,7 +76,12 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.stat:where([hidden]) {
+		display: none;
+	}
 	.stat__figure {
+		--stat-scale: 100;
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -75,14 +94,29 @@
 		column-gap: var(--so-space-xs);
 		order: -1;
 	}
+	:where(.stat--label) .stat__reading {
+		order: 0;
+	}
+	:where(.stat--emphasis) .stat__value {
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.stat--emphasis.stat--tone-inverse) .stat__value {
+		color: var(--so-color-accent);
+	}
 	.stat__value {
+		min-width: 0;
+		unicode-bidi: plaintext;
 		font-family: var(--so-text-stat-family);
-		font-size: var(--so-text-stat-size);
+		font-size: clamp(var(--so-text-body-size), min(25cqi, 100cqi / (var(--stat-run, 4) * 0.62)), var(--so-text-stat-size) * var(--stat-scale) / 100);
 		line-height: var(--so-text-stat-line-height);
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 		text-transform: var(--so-text-stat-transform, none);
 		font-variant-numeric: tabular-nums;
+	}
+	.stat__value:where(.stat__value--long) {
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.stat__unit {
 		color: var(--so-surface-ink, var(--so-color-muted));
@@ -120,5 +154,17 @@
 	:where(.stat--tone-inverse) .stat__unit,
 	:where(.stat--tone-inverse) .stat__footnote {
 		color: var(--so-color-on-inverse);
+	}
+	:where(.stat__footnote) :global(.stat__source:where(a)) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+		max-inline-size: 100%;
+		color: inherit;
+	}
+	:where(:global(a.stat__source)) .stat__note {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 </style>
