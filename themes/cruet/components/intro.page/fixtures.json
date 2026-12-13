@@ -1224,24 +1224,8 @@
 			"heading": "We reply when we’re parked",
 			"lead": "The truck moves, so there is no address to visit.",
 			"facts": [
-				{
-					"id": "a",
-					"label": "Phone",
-					"text": "+1 555 0188",
-					"link": {
-						"type": "tel",
-						"target": "+15550188"
-					}
-				},
-				{
-					"id": "b",
-					"label": "Email",
-					"text": "hello.there@a-rather-long-example-address.com",
-					"link": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				}
+				{"id": "a", "label": "Phone", "text": "+1 555 0188", "link": {"type": "tel", "target": "+15550188"}},
+				{"id": "b", "label": "Email", "text": "hello.there@a-rather-long-example-address.com", "link": {"type": "email", "target": "hello.there@a-rather-long-example-address.com"}}
 			],
 			"links": [
 				{
@@ -1478,6 +1462,993 @@
 		"variants": {
 			"layout": "chair",
 			"tone": "page"
+		}
+	},
+	"full-list": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"facts": [
+				{
+					"label": "Monday",
+					"text": "Closed",
+					"id": "w0",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Tuesday",
+					"text": "Noon to 3 pm",
+					"id": "w1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Wednesday and Thursday",
+					"text": "Noon to 3 pm and 5 pm to 10 pm",
+					"id": "w2",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Friday",
+					"text": "Noon to 3 pm and 5 pm to 11 pm",
+					"id": "w3",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Saturday brunch",
+					"text": "9 am to 2 pm",
+					"id": "w4",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Kitchen",
+					"text": "Last orders thirty minutes before closing. Please tell the kitchen when you book if you have a train to catch.",
+					"id": "w5",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"links": [
+				{"id": "j1", "linkLabel": "Dinner", "link": {"type": "url", "target": "https://example.com/menus#dinner"}},
+				{"id": "j2", "linkLabel": "Weekend lunch", "link": {"type": "url", "target": "https://example.com/menus#lunch"}},
+				{"id": "j3", "linkLabel": "Sunday roast for the table", "link": {"type": "url", "target": "https://example.com/menus#sunday"}},
+				{"id": "j4", "linkLabel": "Drinks and the wine list", "link": {"type": "url", "target": "https://example.com/menus#drinks"}},
+				{"id": "n0", "linkLabel": "Vegetarian and vegan dishes", "link": {"type": "url", "target": "https://example.org/greens"}},
+				{"id": "n1", "linkLabel": "Puddings", "link": {"type": "url", "target": "https://example.org/sweets"}},
+				{"id": "n2", "linkLabel": "Little plates for younger guests", "link": {"type": "url", "target": "https://example.org/small"}},
+				{"id": "n3", "linkLabel": "Directions from the market", "link": {"type": "url", "target": "https://example.org/market"}}
+			]
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "page"
+		}
+	},
+	"poster-week": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"facts": [
+				{
+					"label": "Monday",
+					"text": "Closed",
+					"id": "w0",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Tuesday",
+					"text": "Noon to 3 pm",
+					"id": "w1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Wednesday and Thursday",
+					"text": "Noon to 3 pm and 5 pm to 10 pm",
+					"id": "w2",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Friday",
+					"text": "Noon to 3 pm and 5 pm to 11 pm",
+					"id": "w3",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Saturday brunch",
+					"text": "9 am to 2 pm",
+					"id": "w4",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Kitchen",
+					"text": "Last orders thirty minutes before closing. Please tell the kitchen when you book if you have a train to catch.",
+					"id": "w5",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:truck-cook",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "brand"
+		}
+	},
+	"one-fact": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"facts": [
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			]
+		}
+	},
+	"board-facts-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"facts": [
+				{
+					"label": "Monday",
+					"text": "Closed",
+					"id": "w0",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Tuesday",
+					"text": "Noon to 3 pm",
+					"id": "w1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Wednesday and Thursday",
+					"text": "Noon to 3 pm and 5 pm to 10 pm",
+					"id": "w2",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Friday",
+					"text": "Noon to 3 pm and 5 pm to 11 pm",
+					"id": "w3",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Saturday brunch",
+					"text": "9 am to 2 pm",
+					"id": "w4",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Kitchen",
+					"text": "Last orders thirty minutes before closing. Please tell the kitchen when you book if you have a train to catch.",
+					"id": "w5",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "inverse"
+		}
+	},
+	"photo-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:truck-cook",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "poster"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"facts": [
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "  ",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"links": [
+				{
+					"id": "j1",
+					"linkLabel": "Dinner",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "j2",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#lunch"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rear"
+		}
+	},
+	"one-jump": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"links": [
+				{
+					"id": "j1",
+					"linkLabel": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#dinner"
+					}
+				}
+			]
+		}
+	},
+	"partial-details": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"facts": [
+				{
+					"id": "f3",
+					"label": "",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"links": [
+				{
+					"id": "j1",
+					"linkLabel": "Dinner",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "j2",
+					"linkLabel": "Weekend lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#lunch"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "picture",
+			"tone": "brand"
+		}
+	},
+	"overlong-name": {
+		"props": {
+			"heading": "TheMidwinterKitchenAndSupperClub",
+			"eyebrow": "A collaboration",
+			"lead": "Open on Thursdays only."
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "muted"
+		}
+	},
+	"poster-head": {
+		"props": {
+			"heading": "Supper",
+			"eyebrow": "The winter menu",
+			"lead": "Tomorrow at seven."
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "default"
+		}
+	},
+	"hatch-head": {
+		"props": {
+			"heading": "Lunch",
+			"eyebrow": "Five days a week",
+			"showBreadcrumbs": true,
+			"lead": "From eleven to three."
+		},
+		"variants": {
+			"layout": "hatch",
+			"tone": "page"
+		}
+	},
+	"rear-labelled": {
+		"props": {
+			"eyebrow": "",
+			"heading": "We reply when we’re parked",
+			"lead": "The truck moves, so there is no address to visit.",
+			"facts": [
+				{
+					"id": "f3",
+					"label": "Office",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "a",
+					"label": "Truck",
+					"text": "+1 555 0188",
+					"link": {
+						"type": "tel",
+						"target": "+15550188"
+					}
+				}
+			],
+			"links": [
+				{
+					"id": "a",
+					"linkLabel": "This week’s stops",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"linkLabel": "Hire the truck",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			],
+			"showBreadcrumbs": true,
+			"showTruckLabels": true
+		},
+		"variants": {
+			"layout": "rear",
+			"tone": "muted"
+		}
+	},
+	"chair-menu": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"image": {
+				"assetId": "@media:pulled-out-chair",
+				"alt": "A sample picture"
+			},
+			"links": [
+				{
+					"id": "j2",
+					"linkLabel": "Weekend lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#lunch"
+					}
+				},
+				{
+					"id": "j1",
+					"linkLabel": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#dinner"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "chair",
+			"tone": "page"
+		}
+	},
+	"chair-regular-photo": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A sample picture"
+			},
+			"chairPicture": "above",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "chair",
+			"tone": "inverse"
+		}
+	},
+	"chair-replacement": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "chair",
+			"tone": "muted"
+		}
+	},
+	"mirror-title": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"image": {
+				"assetId": "@media:wing-mirror",
+				"alt": "A party seen in the truck's wing mirror"
+			}
+		},
+		"variants": {
+			"layout": "mirror",
+			"tone": "brand"
+		}
+	},
+	"truck-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الطعام",
+			"heading": "أمسية مع الأصدقاء",
+			"lead": "قائمة قصيرة تتغير مع السوق.",
+			"facts": [
+				{
+					"id": "f3",
+					"label": "الهاتف",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "f1",
+					"label": "العشاء",
+					"text": "من الثلاثاء إلى الأحد بعد الخامسة مساءً",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"showBreadcrumbs": true,
+			"links": [
+				{
+					"id": "a",
+					"linkLabel": "قائمة العشاء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/menu"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rear",
+			"tone": "default"
+		}
+	},
+	"corner-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "١٤",
+			"heading": "سوق السمك",
+			"lead": "قائمة قصيرة تتغير مع السوق.",
+			"facts": [
+				{
+					"id": "f3",
+					"label": "الهاتف",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "f1",
+					"label": "العشاء",
+					"text": "من الثلاثاء إلى الأحد بعد الخامسة مساءً",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:street-corner",
+				"alt": "The corner of a red building"
+			},
+			"showBreadcrumbs": true,
+			"links": [
+				{
+					"id": "a",
+					"linkLabel": "قائمة العشاء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/menu"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "corner",
+			"tone": "brand"
+		}
+	},
+	"corner-hours": {
+		"props": {
+			"eyebrow": "482B",
+			"heading": "Via della Ghiacciaia",
+			"lead": "",
+			"facts": [
+				{
+					"label": "Monday",
+					"text": "Closed",
+					"id": "w0",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Tuesday",
+					"text": "Noon to 3 pm",
+					"id": "w1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Wednesday and Thursday",
+					"text": "Noon to 3 pm and 5 pm to 10 pm",
+					"id": "w2",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Friday",
+					"text": "Noon to 3 pm and 5 pm to 11 pm",
+					"id": "w3",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Saturday brunch",
+					"text": "9 am to 2 pm",
+					"id": "w4",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "Kitchen",
+					"text": "Last orders thirty minutes before closing. Please tell the kitchen when you book if you have a train to catch.",
+					"id": "w5",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"links": [],
+			"image": {
+				"assetId": "@media:street-corner",
+				"alt": "The corner of a red building"
+			},
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "corner",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:wallSplit": 40
+				}
+			}
+		}
+	},
+	"kitchen-links": {
+		"props": {
+			"heading": "Supper in the courtyard",
+			"lead": "One table under the fig tree for up to ten people.",
+			"eyebrow": "The dining room",
+			"showBreadcrumbs": true,
+			"links": [
+				{
+					"id": "j1",
+					"linkLabel": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#dinner"
+					}
+				},
+				{
+					"id": "j2",
+					"linkLabel": "Weekend lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#lunch"
+					}
+				},
+				{
+					"id": "j3",
+					"linkLabel": "Sunday roast for the table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#sunday"
+					}
+				},
+				{
+					"id": "j4",
+					"linkLabel": "Drinks and the wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#drinks"
+					}
+				},
+				{
+					"id": "n0",
+					"linkLabel": "Vegetarian and vegan dishes",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/greens"
+					}
+				},
+				{
+					"id": "n1",
+					"linkLabel": "Puddings",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/sweets"
+					}
+				},
+				{
+					"id": "n2",
+					"linkLabel": "Little plates for younger guests",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/small"
+					}
+				},
+				{
+					"id": "n3",
+					"linkLabel": "Directions from the market",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/market"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:wing-mirror",
+				"alt": "A party seen in the truck's wing mirror"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		}
+	},
+	"rear-many-links": {
+		"props": {
+			"eyebrow": "",
+			"heading": "We reply when we’re parked",
+			"lead": "The truck moves, so there is no address to visit.",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Phone",
+					"text": "+1 555 0188",
+					"link": {
+						"type": "tel",
+						"target": "+15550188"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Email",
+					"text": "hello.there@a-rather-long-example-address.com",
+					"link": {
+						"type": "email",
+						"target": "hello.there@a-rather-long-example-address.com"
+					}
+				}
+			],
+			"links": [
+				{
+					"id": "j1",
+					"linkLabel": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#dinner"
+					}
+				},
+				{
+					"id": "j2",
+					"linkLabel": "Weekend lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#lunch"
+					}
+				},
+				{
+					"id": "j3",
+					"linkLabel": "Sunday roast for the table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#sunday"
+					}
+				},
+				{
+					"id": "j4",
+					"linkLabel": "Drinks and the wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#drinks"
+					}
+				},
+				{
+					"id": "n0",
+					"linkLabel": "Vegetarian and vegan dishes",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/greens"
+					}
+				},
+				{
+					"id": "n1",
+					"linkLabel": "Puddings",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/sweets"
+					}
+				},
+				{
+					"id": "n2",
+					"linkLabel": "Little plates for younger guests",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/small"
+					}
+				},
+				{
+					"id": "n3",
+					"linkLabel": "Directions from the market",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/market"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rear",
+			"tone": "default"
 		}
 	}
 }
