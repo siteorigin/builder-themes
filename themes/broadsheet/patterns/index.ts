@@ -6,7 +6,7 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
-import { letterNotice, signupSection } from '../layouts';
+import { letterNotice, seminarNote, signupSection } from '../layouts';
 
 const muted = { variant: { tone: 'muted' } };
 /** The subscription notice's button, to the site's Subscribe page. */
@@ -54,6 +54,13 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   pattern({ id: 'back-issues', name: 'Back issues', description: 'Every issue with its number, date and contents, then a notice to subscribe for the next.', category: 'content', tags: ['issues', 'archive', 'back issues', 'contents'] }, (b) => [
     b.place('blog.issues', { eyebrow: '' }),
     b.place('cta.banner', subscribe, muted)
+  ]),
+  pattern({ id: 'seminars', name: 'Seminar dates', description: 'A compact calendar of talks, with speakers, venues, an access note and a single email link to request a seat.', category: 'content', tags: ['events', 'schedule', 'seminars', 'talks', 'readings', 'dates'] }, (b) => [
+    b.place('content.schedule', {
+      note: seminarNote,
+      actionLabel: 'Request a seat by email',
+      actionLink: { type: 'email', target: 'lab@example.com' }
+    }, { variant: { layout: 'index' } })
   ]),
   pattern({ id: 'table-and-method', name: 'Table and method', description: 'A plain table with its source, then a short note on how the figures were counted.', category: 'content', tags: ['data', 'table', 'figures', 'method', 'research'] }, (b) => [
     b.place('data.table', { eyebrow: '' }),

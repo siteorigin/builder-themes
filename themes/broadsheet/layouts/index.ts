@@ -6,7 +6,7 @@
  *
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name. The
  * rest are the pages a publication has: three front pages (an issue, a newsletter, a research group), the index, back
- * issues, the masthead, data, rates for sponsors, a subscription offer, a photo essay and a policy.
+ * issues, the masthead, events, data, rates for sponsors, a subscription offer, a photo essay and a policy.
  *
  * A front page has one lead (REVIEW.md D11): a statement hero with no kicker, a lead story carrying its section label,
  * or a newsletter's sign-up. Every later section opens once, with one line, a heading or a label, so a component that
@@ -17,6 +17,7 @@ import type { PageLayout } from '@catalogue/content';
 import type { ResponsiveStyles } from '@shared/types';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { defaultItems } from '../defaults';
 
 /** The page's title, given to the section the page opens with, so the page starts on its own business. */
 const title = { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1' };
@@ -49,6 +50,15 @@ export const signupSection = (b: ContentBuilder, props: Record<string, unknown> 
   });
   return b.place('layout.section', {}, { variant: { width: opts.width ?? 'reading', ...(opts.tone ? { tone: opts.tone } : {}), ...(opts.spacing ? { spacing: opts.spacing } : {}) }, slots: { content: [signup] }, ...(opts.overrides ? { overrides: opts.overrides } : {}), ...(opts.anchor ? { anchor: opts.anchor } : {}) });
 };
+
+export const seminarNote = 'Admission is free. The doors open at 17:30. For step-free access, use the elevator in the courtyard.';
+
+/** One choice for each talk in the sample programme. The form stays unconnected until the organiser sets it up. */
+const seminarChoices = defaultItems('content.schedule', 'items', () => ({})).map(({ title, date }, i) => ({
+  id: `seminar-${i + 1}`,
+  label: String(title),
+  value: String(date)
+}));
 
 export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // The page starters the Builder asks every theme for by name.
@@ -108,6 +118,26 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'team', name: 'Masthead', description: 'A ruled line for each person under the page’s title, and how a piece goes from pitch to print.', category: 'team', tags: ['team', 'people', 'staff', 'masthead', 'contributors'] }, (b) => [
     b.place('team.grid', title, { variant: { layout: 'directory' } }),
     b.place('content.steps', { eyebrow: '' }, muted)
+  ]),
+  pageLayout({ id: 'events', name: 'Events', description: 'The programme, with dates, speakers, venues and an access note, followed by a form to request a seat.', category: 'other', tags: ['events', 'seminars', 'schedule', 'talks', 'readings', 'booking'] }, (b) => [
+    b.place('content.schedule', { ...title, note: seminarNote }),
+    b.place('contact.form', {
+      eyebrow: '',
+      heading: 'Request a seat',
+      lead: 'Choose a talk and tell us where to send your confirmation. We keep the first row for anyone who needs it.',
+      endpoint: '',
+      accessKey: '',
+      formName: 'seminars',
+      fields: [
+        { label: 'Talk', name: 'talk', type: 'select', required: true, placeholder: 'Choose a talk', options: seminarChoices },
+        { label: 'Name', name: 'name', type: 'text', required: true },
+        { label: 'Email', name: 'email', type: 'email', required: true },
+        { label: 'Seating requests', name: 'seating', type: 'textarea', required: false }
+      ],
+      submitLabel: 'Request a seat',
+      successMessage: 'We’ve received your request. We’ll email you to confirm your seat.',
+      privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to arrange your visit and contact you about this talk. We delete the guest list after the event.' }] }]
+    }, muted)
   ]),
   pageLayout({ id: 'data', name: 'Data', description: 'The page’s title, one figure printed large beside its bars, a table with its source in the margin, the totals as an index, and a note on method.', category: 'other', tags: ['data', 'tables', 'figures', 'research', 'sources'] }, (b) => [
     intro(b, { lead: 'Every table carries its source. Reuse any of them, with credit.' }, { layout: 'across', tone: 'default' }),

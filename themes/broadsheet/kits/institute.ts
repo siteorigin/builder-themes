@@ -3,7 +3,7 @@
  * (Harbour Policy Lab in the theme's brief). Home is a front page: a statement hero with no kicker over the
  * rent figures it speaks of, then the recent reports as an index (each entry no larger than the section's heading, its
  * subject in its meta line), how the work is done on the soft ground, and a sign-up (REVIEW.md D11, D12). Reports is a
- * collection whose entries carry their tables in the text; People is a ruled directory over the figures of who decides and who pays; Data sets the tables behind the
+ * collection whose entries carry their tables in the text; People shows the staff, who pays for their work and their seminars. Data sets the tables behind the
  * reports with their sources in the margin; Contact sets its addresses as large as headlines over a form,
  * and Search starts from a word or from a figure.
  */
@@ -13,7 +13,7 @@ import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
-import { signupSection } from '../layouts';
+import { seminarNote, signupSection } from '../layouts';
 
 const REPORTS = '@collection:reports';
 /** The questions the reports tagged with a word answer, beside the word: one word, and the different things it leads to. */
@@ -294,7 +294,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           { anchor: 'signup', width: 'default' }
         )
       ]),
-      kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName}.' }, (b) => [
+      kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName} and the dates of their open seminars.' }, (b) => [
         // The staff by what hangs on each one's hook: five pictures along one rail, each over a sentence.
         b.place('team.grid', {
           eyebrow: '',
@@ -312,7 +312,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         // Then one of them by the question they last answered.
         researcherSection(b),
         // Who pays and who decides: the Institute's independence as a bill.
-        billSection(b)
+        billSection(b),
+        b.place('content.schedule', {
+          note: seminarNote,
+          actionLabel: 'Request a seat by email',
+          actionLink: { type: 'email', target: 'lab@example.com' }
+        }, { anchor: 'seminars' })
       ]),
       kitPage({ key: 'data', title: 'Data', route: '/data/', description: 'The tables behind the reports of {siteName}, with their sources.' }, (b) => [
         // The first table drawn: ten years turned the order of its rows upside down.
@@ -544,6 +549,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           { label: 'Reports', link: collectionLink('reports'), column: '1' },
           { label: 'Data', link: pageLink('data'), column: '1' },
           { label: 'People', link: pageLink('people'), column: '1' },
+          { label: 'Seminars', link: { ...pageLink('people'), anchor: 'seminars' }, column: '1' },
           { label: 'Contact', link: pageLink('contact'), column: '1' }
         ],
         contact: [
