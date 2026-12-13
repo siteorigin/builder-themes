@@ -26,7 +26,7 @@ const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is a command line tool that shows which git branches are ahead, behind or safe to delete, and deletes the merged ones you have not protected.';
 const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
-const stage = { variant: { tone: 'default' } };
+const stage = { variant: { tone: 'stage', frame: 'panel' } };
 
 const COMMANDS = [
   { label: 'npm', command: 'npm install -g branchkit-example' },

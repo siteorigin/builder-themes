@@ -21,7 +21,7 @@ const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} turns a short brief into a structured first draft that you review, edit and make your own.';
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
-const stage = { variant: { tone: 'default' } };
+const stage = { variant: { tone: 'stage', frame: 'panel' } };
 
 /** Where every Start free trial action goes: the product's own sign-up. A placeholder on a reserved example domain until
  * the owner sets theirs. Actions that open the plans say so ("See plans"). */

@@ -168,7 +168,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
         ]
       }
     }),
-    b.place('cta.banner', { eyebrow: '', heading: 'Not covered here?', lead: 'Write to us and a person will answer.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' })
+    b.place('cta.banner', { eyebrow: '', heading: 'Not covered here?', lead: 'Write to us and a person will answer.', primaryLabel: 'Contact us', primaryLink: pageLink('contact') }, { variant: { tone: 'stage', frame: 'band' } })
   ]),
   pageLayout({ id: 'landing', name: 'Waitlist page', description: 'A focused page for one offer: the product, how it works, a short list of questions and a waitlist signup. No shared menu.', category: 'landing', tags: ['landing', 'waitlist', 'launch', 'signup', 'early access'], showHeader: false }, (b) => [
     b.place('hero.screenshot', { primaryLabel: 'Join the waitlist', primaryLink: { type: 'anchor', target: 'join' }, secondaryLabel: '', image: sampleImage('taskline-hero'), imagePhone: sampleImage('taskline-hero-phone'), frameTitle: '' }),

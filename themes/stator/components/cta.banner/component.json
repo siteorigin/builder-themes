@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "Close the page with a heading, a next step and up to two links. Choose an inset panel or a full-width product stage. Place the second link beside the button or under the copy.",
+	"description": "Close a page with a next step. Choose an inset panel or an edge-to-edge band, then its colour and alignment. Add a short note about a trial, a cost or what happens after the click.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -75,7 +75,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 80
 		},
 		"primaryLink": {
 			"type": "link",
@@ -91,7 +92,8 @@
 			"label": "Text link label",
 			"default": "",
 			"description": "A quieter second action, shown as a text link with an arrow.",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 80
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -118,6 +120,14 @@
 			],
 			"description": "Where the second action stands.",
 			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"description": "A practical detail under the actions, or under the text if there are no actions.",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 160
 		},
 		"stageRings": {
 			"type": "enum",
@@ -146,20 +156,20 @@
 						"axis": "tone",
 						"equals": "stage"
 					}
-				},
-				{
-					"effect": "show",
-					"when": {
-						"axis": "tone",
-						"equals": "default"
-					}
 				}
 			],
 			"conditionalDefaults": [
 				{
 					"when": {
-						"axis": "tone",
-						"equals": "stage"
+						"axis": "layout",
+						"equals": "centered"
+					},
+					"value": "center"
+				},
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "band"
 					},
 					"value": "center"
 				}
@@ -171,7 +181,8 @@
 		"heading",
 		"lead",
 		"primaryLabel",
-		"secondaryLabel"
+		"secondaryLabel",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -240,6 +251,17 @@
 							"when": {
 								"$prop": "secondaryLabel"
 							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
 						}
 					]
 				}
@@ -276,7 +298,33 @@
 				"paddingInline",
 				"minHeight",
 				"gap"
-			]
+			],
+			"variables": {
+				"actionWidth": {
+					"kind": "number",
+					"css": "--cta-action-width",
+					"label": "Maximum action width",
+					"description": "The most space the buttons and note can take beside the copy on a wide, start-aligned panel, as a percentage.",
+					"min": 32,
+					"max": 56,
+					"default": 44,
+					"step": 2,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 34
+						},
+						{
+							"label": "Balanced",
+							"value": 44
+						},
+						{
+							"label": "Wide",
+							"value": 54
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
@@ -354,22 +402,31 @@
 				"transitionDuration",
 				"transitionEasing"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "inverse",
+			"default": "stage",
 			"options": {
 				"default": {
-					"label": "Product stage panel"
+					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft background"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
 				},
 				"stage": {
 					"label": "Product stage"
@@ -381,11 +438,24 @@
 			"prop": "variant_layout",
 			"default": "start",
 			"options": {
-				"default": {
-					"label": "Centred"
-				},
 				"start": {
 					"label": "Start-aligned"
+				},
+				"centered": {
+					"label": "Centred"
+				}
+			}
+		},
+		"frame": {
+			"label": "Width",
+			"prop": "variant_frame",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Inset panel"
+				},
+				"band": {
+					"label": "Full width"
 				}
 			}
 		}

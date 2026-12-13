@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * A closing panel with a next step. The product stage can also fill the band. With two links, keep the
-	 * second beside the button or under the copy.
+	 * A closing panel or a full-width band in any tone. With two links, keep the
+	 * second beside the button or under the copy. Keep a practical note with the actions.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -16,9 +16,11 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		secondaryPlace = 'beside',
+		note = '',
 		stageRings = 'end',
 		so_editing,
-		variant_tone = 'inverse',
+		variant_tone = 'stage',
+		variant_frame = 'panel',
 		variant_layout = 'start',
 		so_text,
 		so_o = undefined,
@@ -32,16 +34,27 @@
 	const primary = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
 	const secondary = $derived(has(secondaryLabel) && (so_editing || has(secondaryLink)));
 	const underCopy = $derived(secondaryPlace === 'copy' && secondary);
-	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || underCopy);
 	const hasActions = $derived(primary || (secondary && !underCopy));
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || underCopy || (has(note) && !hasActions));
 </script>
 
 {#snippet second()}
 	<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={underCopy ? 'link' : 'text'} class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
 {/snippet}
 
+{#snippet smallPrint()}
+	<p class={['cta__note', so_o?.note]} data-so-text={so_text?.('note')}>{note}</p>
+{/snippet}
+
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	class={[
+		'cta', 'so-section',
+		`cta--tone-${variant_tone}`,
+		`cta--layout-${variant_layout}`,
+		`cta--frame-${variant_frame}`,
+		!so_editing && !hasCopy && !hasActions && 'cta--empty',
+		so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
@@ -55,16 +68,20 @@
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 					{#if underCopy}<p class="cta__second">{@render second()}</p>{/if}
+					{#if has(note) && !hasActions}{@render smallPrint()}{/if}
 				</div>
 			{/if}
 			{#if hasActions}
-				<div class={['cta__actions', so_o?.actions]}>
-					{#if primary}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
-					{/if}
-					{#if secondary && !underCopy}
-						{@render second()}
-					{/if}
+				<div class="cta__next">
+					<div class={['cta__actions', so_o?.actions]}>
+						{#if primary}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if secondary && !underCopy}
+							{@render second()}
+						{/if}
+					</div>
+					{#if has(note)}{@render smallPrint()}{/if}
 				</div>
 			{/if}
 		</div>
@@ -80,11 +97,17 @@
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 	}
+	.cta--empty { display: none; }
 	.cta__inner {
+		width: 100%;
 		min-width: 0;
+		margin-inline: auto;
 	}
 	.cta__panel {
+		--cta-action-width: 44;
 		position: relative;
+		align-content: center;
+		overflow-wrap: anywhere;
 		isolation: isolate;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -95,12 +118,12 @@
 		background-color: var(--cta-ground);
 		color: var(--cta-ink);
 	}
-	:where(.cta--tone-default, .cta--tone-stage) {
+	:where(.cta--tone-stage) {
 		--cta-ground: var(--so-color-stage, var(--so-color-brand));
 		--cta-ink: var(--so-color-on-stage, var(--so-color-on-brand));
 		--cta-line: transparent;
 	}
-	:where(.cta--tone-default, .cta--tone-stage) .cta__panel {
+	:where(.cta--tone-stage) .cta__panel {
 		--so-surface-link: var(--cta-ink);
 		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
@@ -108,7 +131,7 @@
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
-	:where(.cta--tone-default, .cta--tone-stage) .cta__panel:where(:not(.cta__panel--rings-off)) {
+	:where(.cta--tone-stage) .cta__panel:where(:not(.cta__panel--rings-off)) {
 		background-image: repeating-radial-gradient(
 			circle at var(--cta-rings, 82%) 130%,
 			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
@@ -120,6 +143,14 @@
 	}
 	.cta__panel--rings-center {
 		--cta-rings: 50%;
+	}
+	:where(.cta--tone-default) {
+		--cta-ground: var(--so-color-surface);
+		--cta-ink: var(--so-color-text);
+		--cta-line: var(--so-color-border);
+	}
+	:where(.cta--tone-default.cta--frame-band) {
+		--cta-ground: var(--so-color-background);
 	}
 	:where(.cta--tone-muted) {
 		--cta-ground: var(--so-color-surface-alt);
@@ -149,7 +180,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	/* On the product stage the small eyebrow takes the fill's full ink (a softened ink falls under 4.5:1). */
-	:where(.cta--tone-default, .cta--tone-stage) .cta__eyebrow {
+	:where(.cta--tone-stage) .cta__eyebrow {
 		color: var(--cta-ink);
 	}
 	:where(.cta--tone-inverse) .cta__eyebrow::before {
@@ -178,6 +209,18 @@
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
+	.cta__next {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.cta__note {
+		margin: 0;
+		max-width: 36ch;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
 	.cta__actions {
 		min-width: 0;
 		display: flex;
@@ -203,6 +246,11 @@
 	}
 
 	@media (max-width: 479.98px) {
+		.cta__next {
+			width: 100%;
+			text-align: center;
+		}
+		:where(.cta__next) .cta__note { margin-inline: auto; }
 		:where(.cta__actions) > :global(.cta__action) {
 			width: 100%;
 		}
@@ -230,20 +278,24 @@
 		}
 		/* Long labels wrap within their share. With no action the copy gets the whole measure. */
 		:where(.cta--layout-start) .cta__panel--paired {
-			grid-template-columns: minmax(0, 1fr) fit-content(44%);
+			grid-template-columns: minmax(0, 1fr) fit-content(calc(var(--cta-action-width) * 1%));
 			align-items: center;
 			column-gap: var(--so-space-3xl);
+		}
+		:where(.cta--layout-start .cta__panel--paired) .cta__next {
+			align-items: flex-end;
+			text-align: end;
 		}
 		:where(.cta--layout-start .cta__panel--paired) .cta__actions {
 			justify-content: flex-end;
 		}
 	}
 
-	/* The original panel keeps its inset. The full stage runs to both edges of the section. */
-	.cta:where(.cta--tone-stage) {
+	/* The band runs to both edges. The copy stays on the content grid. */
+	.cta:where(.cta--frame-band) {
 		padding: 0;
 	}
-	:where(.cta--tone-stage) .cta__panel {
+	:where(.cta--frame-band) .cta__panel {
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		border: 0;
@@ -251,14 +303,19 @@
 	}
 
 	/* Centred: a short column, the actions beneath it. */
-	:where(.cta--layout-default) .cta__panel {
+	:where(.cta--layout-centered) .cta__panel {
 		justify-items: center;
 		text-align: center;
 	}
-	:where(.cta--layout-default) .cta__lead {
+	:where(.cta--layout-centered) .cta__note,
+	:where(.cta--layout-centered) .cta__lead {
 		margin-inline: auto;
 	}
-	:where(.cta--layout-default) .cta__actions {
+	:where(.cta--layout-centered) .cta__next {
+		align-items: center;
+	}
+	:where(.cta--layout-centered) .cta__actions {
+		width: 100%;
 		justify-content: center;
 	}
 </style>
