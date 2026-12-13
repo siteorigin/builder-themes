@@ -1,4 +1,128 @@
 {
+	"workshop-fees": {
+		"props": {
+			"eyebrow": "At the hall",
+			"lead": "We supply tools and materials. Bring a project from home or start one here.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One session of your choice"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Time to try a project"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a visit",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-2",
+					"name": "Full term",
+					"price": "£65",
+					"period": "per term",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place each week"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Room to leave work in progress"
+									}
+								],
+								[
+									{
+										"text": "A review at the end of term"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a term",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-3",
+					"name": "Group booking",
+					"price": "£110",
+					"period": "per group",
+					"description": "Choose a project for your school, club or team.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session for your group"
+									}
+								],
+								[
+									{
+										"text": "A choice of projects"
+									}
+								],
+								[
+									{
+										"text": "Materials agreed in advance"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request a group quote",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "From",
+					"priceNote": "Up to twelve people"
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -259,11 +383,9 @@
 				{
 					"id": "item-1",
 					"name": "Single session",
-					"pricePrefix": "",
-					"price": "Set a fee",
-					"period": "per session",
-					"priceNote": "",
-					"description": "Who this option suits and what it covers.",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
 					"badge": "",
 					"features": [
 						{
@@ -271,29 +393,32 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a visit",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				}
-			]
+			],
+			"lead": "We supply tools and materials. Bring a project from home or start one here."
 		}
 	},
 	"empty": {
@@ -309,9 +434,9 @@
 				{
 					"id": "item-1",
 					"name": "Single session",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
 					"badge": "",
 					"features": [
 						{
@@ -319,69 +444,74 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a visit",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-2",
 					"name": "Full term",
-					"price": "Set a fee",
+					"price": "£65",
 					"period": "per term",
-					"description": "Who this option suits and what it covers.",
-					"badge": "Suggested",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place each week"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Room to leave work in progress"
 									}
 								],
 								[
 									{
-										"text": "A fourth thing it includes"
+										"text": "A review at the end of term"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a term",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				}
-			]
+			],
+			"lead": "We supply tools and materials. Bring a project from home or start one here."
 		}
 	},
 	"four-plans": {
@@ -390,9 +520,9 @@
 				{
 					"id": "item-1",
 					"name": "Single session",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
 					"badge": "",
 					"features": [
 						{
@@ -400,74 +530,78 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a visit",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-2",
 					"name": "Full term",
-					"price": "Set a fee",
+					"price": "£65",
 					"period": "per term",
-					"description": "Who this option suits and what it covers.",
-					"badge": "",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place each week"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Room to leave work in progress"
 									}
 								],
 								[
 									{
-										"text": "A fourth thing it includes"
+										"text": "A review at the end of term"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a term",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-3",
 					"name": "Group booking",
-					"price": "Ask us",
-					"period": "",
-					"description": "Who this option suits and what it covers.",
+					"price": "£110",
+					"period": "per group",
+					"description": "Choose a project for your school, club or team.",
 					"badge": "",
 					"features": [
 						{
@@ -475,34 +609,36 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A session for your group"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "A choice of projects"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Materials agreed in advance"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Request a group quote",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "From",
+					"priceNote": "Up to twelve people"
 				},
 				{
 					"id": "item-4",
-					"name": "Sponsored place",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"name": "Evening class",
+					"price": "£15",
+					"period": "one evening",
+					"description": "Ask about this option when we plan your dates.",
 					"badge": "",
 					"features": [
 						{
@@ -510,29 +646,32 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about evening class",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				}
-			]
+			],
+			"lead": "We supply tools and materials. Bring a project from home or start one here."
 		}
 	},
 	"five-plans": {
@@ -543,9 +682,9 @@
 				{
 					"id": "item-1",
 					"name": "Single session",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
 					"badge": "",
 					"features": [
 						{
@@ -553,74 +692,78 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a visit",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-2",
 					"name": "Full term",
-					"price": "Set a fee",
+					"price": "£65",
 					"period": "per term",
-					"description": "Who this option suits and what it covers.",
-					"badge": "Most chosen",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place each week"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Room to leave work in progress"
 									}
 								],
 								[
 									{
-										"text": "A fourth thing it includes"
+										"text": "A review at the end of term"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a term",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-3",
 					"name": "Group booking",
-					"price": "Ask us",
-					"period": "",
-					"description": "Who this option suits and what it covers.",
+					"price": "£110",
+					"period": "per group",
+					"description": "Choose a project for your school, club or team.",
 					"badge": "",
 					"features": [
 						{
@@ -628,34 +771,36 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A session for your group"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "A choice of projects"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Materials agreed in advance"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Request a group quote",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "From",
+					"priceNote": "Up to twelve people"
 				},
 				{
 					"id": "item-4",
-					"name": "Sponsored place",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"name": "Evening class",
+					"price": "£15",
+					"period": "one evening",
+					"description": "Ask about this option when we plan your dates.",
 					"badge": "",
 					"features": [
 						{
@@ -663,78 +808,87 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about evening class",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-5",
-					"name": "Family pass",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
-					"badge": "",
+					"name": "Saturday pass",
+					"price": "£50",
+					"period": "per pass",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "Evenings",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place each week"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Room to leave work in progress"
+									}
+								],
+								[
+									{
+										"text": "A review at the end of term"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about saturday pass",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				}
-			]
+			],
+			"lead": "We supply tools and materials. Bring a project from home or start one here."
 		}
 	},
 	"seven-plans-two-badges": {
 		"props": {
 			"eyebrow": "Fees",
 			"heading": "Seven ways to book",
-			"lead": "Two plans carry a badge: only the first is drawn as the one to point at.",
 			"plans": [
 				{
 					"id": "item-1",
 					"name": "Single session",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
 					"badge": "",
 					"features": [
 						{
@@ -742,74 +896,78 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a visit",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-2",
 					"name": "Full term",
-					"price": "Set a fee",
+					"price": "£65",
 					"period": "per term",
-					"description": "Who this option suits and what it covers.",
-					"badge": "Most chosen",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place each week"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Room to leave work in progress"
 									}
 								],
 								[
 									{
-										"text": "A fourth thing it includes"
+										"text": "A review at the end of term"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a term",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-3",
 					"name": "Group booking",
-					"price": "Ask us",
-					"period": "",
-					"description": "Who this option suits and what it covers.",
+					"price": "£110",
+					"period": "per group",
+					"description": "Choose a project for your school, club or team.",
 					"badge": "",
 					"features": [
 						{
@@ -817,34 +975,36 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A session for your group"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "A choice of projects"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Materials agreed in advance"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Request a group quote",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "From",
+					"priceNote": "Up to twelve people"
 				},
 				{
 					"id": "item-4",
-					"name": "Sponsored place",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"name": "Evening class",
+					"price": "£15",
+					"period": "one evening",
+					"description": "Ask about this option when we plan your dates.",
 					"badge": "",
 					"features": [
 						{
@@ -852,69 +1012,78 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about evening class",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-5",
-					"name": "Family pass",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
-					"badge": "New this term",
+					"name": "Saturday pass",
+					"price": "£50",
+					"period": "per pass",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "Evenings",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place each week"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Room to leave work in progress"
+									}
+								],
+								[
+									{
+										"text": "A review at the end of term"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about saturday pass",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-6",
-					"name": "Concession",
-					"price": "Set a fee",
-					"period": "per term",
-					"description": "Who this option suits and what it covers.",
+					"name": "Short course",
+					"price": "£70",
+					"period": "per person",
+					"description": "Ask about this option when we plan your dates.",
 					"badge": "",
 					"features": [
 						{
@@ -922,39 +1091,36 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A session for your group"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "A choice of projects"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
-									}
-								],
-								[
-									{
-										"text": "A fourth thing it includes"
+										"text": "Materials agreed in advance"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about short course",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-7",
-					"name": "Term and a half",
-					"price": "Ask us",
-					"period": "",
-					"description": "Who this option suits and what it covers.",
+					"name": "Shared project",
+					"price": "£135",
+					"period": "per group",
+					"description": "Ask about this option when we plan your dates.",
 					"badge": "",
 					"features": [
 						{
@@ -962,27 +1128,29 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about shared project",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				}
 			]
 		}
@@ -1001,9 +1169,9 @@
 				{
 					"id": "item-1",
 					"name": "Single session",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
 					"badge": "",
 					"features": [
 						{
@@ -1011,69 +1179,74 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a visit",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-2",
 					"name": "Full term",
-					"price": "Set a fee",
+					"price": "£65",
 					"period": "per term",
-					"description": "Who this option suits and what it covers.",
-					"badge": "Suggested",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place each week"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Room to leave work in progress"
 									}
 								],
 								[
 									{
-										"text": "A fourth thing it includes"
+										"text": "A review at the end of term"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a term",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				}
-			]
+			],
+			"lead": "We supply tools and materials. Bring a project from home or start one here."
 		},
 		"overrides": {
 			"grid": {
@@ -1089,11 +1262,9 @@
 				{
 					"id": "item-1",
 					"name": "Single session",
-					"pricePrefix": "",
-					"price": "Set a fee",
-					"period": "per session",
-					"priceNote": "",
-					"description": "Who this option suits and what it covers.",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
 					"badge": "",
 					"features": [
 						{
@@ -1101,34 +1272,657 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a visit",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				}
-			]
+			],
+			"lead": "We supply tools and materials. Bring a project from home or start one here."
 		},
 		"overrides": {
 			"grid": {
 				"base": {
 					"maxWidth": "44rem"
+				}
+			}
+		}
+	},
+	"at-capacity": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One session of your choice"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Time to try a project"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a visit",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-2",
+					"name": "Full term",
+					"price": "£65",
+					"period": "per term",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place each week"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Room to leave work in progress"
+									}
+								],
+								[
+									{
+										"text": "A review at the end of term"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a term",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-3",
+					"name": "Group booking",
+					"price": "£110",
+					"period": "per group",
+					"description": "Choose a project for your school, club or team.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session for your group"
+									}
+								],
+								[
+									{
+										"text": "A choice of projects"
+									}
+								],
+								[
+									{
+										"text": "Materials agreed in advance"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request a group quote",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "From",
+					"priceNote": "Up to twelve people"
+				},
+				{
+					"id": "item-4",
+					"name": "Evening class",
+					"price": "£15",
+					"period": "one evening",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One session of your choice"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Time to try a project"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about evening class",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-5",
+					"name": "Saturday pass",
+					"price": "£50",
+					"period": "per pass",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "Evenings",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place each week"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Room to leave work in progress"
+									}
+								],
+								[
+									{
+										"text": "A review at the end of term"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about saturday pass",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-6",
+					"name": "Short course",
+					"price": "£70",
+					"period": "per person",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session for your group"
+									}
+								],
+								[
+									{
+										"text": "A choice of projects"
+									}
+								],
+								[
+									{
+										"text": "Materials agreed in advance"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about short course",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-7",
+					"name": "Shared project",
+					"price": "£135",
+					"period": "per group",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One session of your choice"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Time to try a project"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about shared project",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-8",
+					"name": "Schools",
+					"price": "£340",
+					"period": "per term",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place each week"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Room to leave work in progress"
+									}
+								],
+								[
+									{
+										"text": "A review at the end of term"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about schools",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"emphasis": "tint"
+		}
+	},
+	"label-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One session of your choice"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Time to try a project"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a visit",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-2",
+					"name": "Full term",
+					"price": "£65",
+					"period": "per term",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place each week"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Room to leave work in progress"
+									}
+								],
+								[
+									{
+										"text": "A review at the end of term"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a term",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-3",
+					"name": "Group booking",
+					"price": "£110",
+					"period": "per group",
+					"description": "Choose a project for your school, club or team.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session for your group"
+									}
+								],
+								[
+									{
+										"text": "A choice of projects"
+									}
+								],
+								[
+									{
+										"text": "Materials agreed in advance"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request a group quote",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "From",
+					"priceNote": "Up to twelve people"
+				}
+			]
+		},
+		"variants": {
+			"emphasis": "label",
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"no-link": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"price": "£7",
+					"period": "one visit",
+					"description": "Come to one workshop before deciding whether to join the term.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One session of your choice"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Time to try a project"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a visit",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "item-2",
+					"name": "",
+					"price": "£65",
+					"period": "per term",
+					"description": "",
+					"badge": "Weekly place",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "",
+					"priceNote": ""
+				},
+				{
+					"id": "blank",
+					"name": "",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"actionLabel": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "رسوم الورشة",
+			"lead": "اختر الوقت المناسب لك للانضمام إلينا في القاعة.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "فردي",
+					"description": "استخدم الأدوات المشتركة في الورشة.",
+					"badge": "",
+					"actionLabel": "طلب موعد",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"price": "£7",
+					"pricePrefix": "",
+					"period": "للجلسة"
+				},
+				{
+					"id": "item-2",
+					"name": "عائلي",
+					"description": "استخدم الأدوات المشتركة في الورشة.",
+					"badge": "العائلة كلها",
+					"actionLabel": "اسأل عن العائلة",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"price": "£65",
+					"pricePrefix": "",
+					"period": "للجلسة"
+				},
+				{
+					"id": "item-3",
+					"name": "للمجموعات",
+					"description": "استخدم الأدوات المشتركة في الورشة.",
+					"badge": "",
+					"actionLabel": "اسأل عن المجموعات",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"price": "£110",
+					"pricePrefix": "من",
+					"period": "للجلسة"
+				}
+			]
+		}
+	},
+	"no-amount": {
+		"props": {
+			"lead": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"price": "",
+					"period": "stale period",
+					"description": "Come to one workshop before deciding whether to join the term.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One session of your choice"
+									}
+								],
+								[
+									{
+										"text": "Tools and materials"
+									}
+								],
+								[
+									{
+										"text": "Time to try a project"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a visit",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"pricePrefix": "stale prefix",
+					"priceNote": "Ask for an estimate after the first visit."
+				}
+			]
+		}
+	},
+	"narrow-board": {
+		"overrides": {
+			"grid": {
+				"base": {
+					"maxWidth": "30rem"
 				}
 			}
 		}

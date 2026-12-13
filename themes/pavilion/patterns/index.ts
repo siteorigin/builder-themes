@@ -7,7 +7,7 @@
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
-import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, START_STEPS, VOLUNTEER_STEPS, faq, planWords } from '../layouts/samples';
+import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, START_STEPS, VOLUNTEER_STEPS, faq, feeQuestions } from '../layouts/samples';
 
 const muted = { variant: { tone: 'muted' } };
 /** How a page ends above the dark footer: the closing call to action as a full-width band in the look's closing color. */
@@ -208,16 +208,13 @@ export const PAVILION_PATTERNS: Pattern[] = [
     return [b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [signup] } })];
   }),
 
-  pattern({ id: 'fees-and-questions', name: 'Fees and questions', description: 'The options side by side with what each costs, then the questions people ask about fees.', category: 'conversion', tags: ['fees', 'pricing', 'membership', 'tickets', 'faq'] }, (b) => [
+  pattern({ id: 'fees-and-questions', name: 'Fees and questions', description: 'The options side by side with what each includes, then the questions people ask about fees.', category: 'conversion', tags: ['fees', 'pricing', 'membership', 'tickets', 'faq'] }, (b) => [
     // The plans' buttons start as an email to an example address: they go to Contact.
-    b.place('pricing.plans', { lead: 'Ask for a fee and we will explain what it covers.', plans: defaultItems('pricing.plans', 'plans', (_plan, i) => ({ ...planWords(i), actionLink: pageLink('contact') })) }),
+    b.place('pricing.plans', { plans: defaultItems('pricing.plans', 'plans', () => ({ actionLink: pageLink('contact') })) }),
     b.place('faq.list', {
       lead: '',
       heading: 'Questions about fees',
-      items: faq(
-        ['Is there help with the cost?', 'Yes. Tell us what you can manage and we will agree a fee that works. You do not need to explain why.'],
-        ['How do I pay?', 'By card or bank transfer at the start of each month. If a payment is missed we write to you before doing anything else.']
-      )
+      items: feeQuestions()
     }, muted)
   ]),
 

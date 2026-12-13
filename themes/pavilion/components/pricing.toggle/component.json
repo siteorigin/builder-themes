@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
-	"name": "Pricing with billing switch",
-	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan marked. There is no checkout.",
+	"name": "Fees with billing switch",
+	"description": "Show monthly and annual fees side by side or let visitors switch between them. Each plan keeps its billing terms, benefits and enquiry link together.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -28,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Membership and fees",
+			"default": "Workshop membership",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose how often to pay. Add your own amounts and a way to enquire.",
+			"default": "Choose how often to pay for workshop access. Ask the team for the current membership rates.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -78,14 +78,16 @@
 			"label": "Monthly button",
 			"default": "Monthly",
 			"group": "Billing switch",
-			"maxLength": 72
+			"maxLength": 72,
+			"description": "Name the first period, including when it is shown alone."
 		},
 		"annualLabel": {
 			"type": "string",
 			"label": "Annual button",
 			"default": "Annual",
 			"group": "Billing switch",
-			"maxLength": 72
+			"maxLength": 72,
+			"description": "Name the second period. Keep this distinct from the first."
 		},
 		"switchLabel": {
 			"type": "string",
@@ -93,7 +95,23 @@
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
 			"group": "Billing switch",
-			"maxLength": 72
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
 		},
 		"plans": {
 			"type": "list",
@@ -116,55 +134,49 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan.",
+					"description": "A short label such as Weekly place. Only the first badged plan gets a different background.",
 					"maxLength": 56
 				},
 				"monthlyPrice": {
 					"type": "string",
 					"label": "Monthly price",
 					"default": "",
-					"maxLength": 48
+					"maxLength": 48,
+					"description": "Show the price or what it buys. If only one period is available, leave the other blank."
 				},
 				"monthlyNote": {
 					"type": "string",
 					"label": "Monthly billing note",
-					"default": "per month"
+					"default": "",
+					"description": "Optional billing terms shown with this amount."
 				},
 				"annualPrice": {
 					"type": "string",
 					"label": "Annual price",
 					"default": "",
-					"maxLength": 48
+					"maxLength": 48,
+					"description": "Show the price or what it buys. If only one period is available, leave the other blank."
 				},
 				"annualNote": {
 					"type": "string",
 					"label": "Annual billing note",
-					"default": "per year"
+					"default": "",
+					"description": "Optional billing terms shown with this amount."
 				},
 				"features": {
 					"type": "richtext",
 					"label": "Features",
-					"default": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "A feature"
-									}
-								]
-							]
-						}
-					],
+					"default": [],
 					"plainAs": "check",
 					"codeForm": "blocks",
-					"sampleDefault": true
+					"description": "Add one inclusion per line. Leave empty for a short offer."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
 					"default": "",
-					"maxLength": 72
+					"maxLength": 72,
+					"description": "Add a label and a destination for the enquiry button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -179,134 +191,191 @@
 				{
 					"id": "item-1",
 					"name": "Individual",
-					"description": "Who this option suits and what it covers.",
+					"description": "For one person using the workshop at the hall.",
 					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"monthlyPrice": "4 visits",
+					"annualPrice": "48 visits",
+					"monthlyNote": "per person",
+					"annualNote": "to use over the year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place at induction"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of shared tools"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Project storage"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about joining",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-2",
 					"name": "Household",
-					"description": "Who this option suits and what it covers.",
-					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "8 visits",
+					"annualPrice": "96 visits",
+					"monthlyNote": "to share with your household",
+					"annualNote": "shared between members",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "Induction together"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of shared tools"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
-									}
-								],
-								[
-									{
-										"text": "A fourth thing it includes"
+										"text": "A shared project shelf"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about sharing",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-3",
 					"name": "Group",
-					"description": "Who this option suits and what it covers.",
+					"description": "Arrange a regular session for your club or team.",
 					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"monthlyPrice": "1 session",
+					"annualPrice": "12 sessions",
+					"monthlyNote": "for the whole group",
+					"annualNote": "for the whole group",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A group introduction"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of the workshop"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "A project chosen together"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about groups",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				}
 			],
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"initialPeriod": {
+			"type": "enum",
+			"label": "Open on",
+			"default": "monthly",
+			"options": [
+				{
+					"value": "monthly",
+					"label": "Monthly"
+				},
+				{
+					"value": "annual",
+					"label": "Annual"
+				}
+			],
+			"description": "First billing period visitors see. A plan with just one price always shows that price.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"monthlyLabel",
+		"annualLabel",
 		"plans.name",
+		"plans.badge",
 		"plans.description",
+		"plans.monthlyPrice",
+		"plans.monthlyNote",
+		"plans.annualPrice",
+		"plans.annualNote",
 		"plans.features",
 		"plans.actionLabel"
 	],
+	"shownWhen": {
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
+		},
+		"plans.monthlyNote": {
+			"has": [
+				"plans.monthlyPrice"
+			]
+		},
+		"plans.annualNote": {
+			"has": [
+				"plans.annualPrice"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -359,7 +428,7 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-name",
+											"id": "planName",
 											"tag": "h3",
 											"text": {
 												"$item": "name"
@@ -368,15 +437,15 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-badge",
-											"tag": "span",
+											"id": "badge",
+											"tag": "p",
 											"text": {
 												"$item": "badge"
 											}
 										},
 										{
 											"kind": "text",
-											"id": "md-description",
+											"id": "description",
 											"tag": "p",
 											"text": {
 												"$item": "description"
@@ -387,6 +456,14 @@
 											"id": "md-monthly",
 											"tag": "p",
 											"children": [
+												{
+													"kind": "text",
+													"id": "md-monthly-label",
+													"tag": "span",
+													"text": {
+														"$prop": "monthlyLabel"
+													}
+												},
 												{
 													"kind": "text",
 													"id": "md-monthly-price",
@@ -403,13 +480,24 @@
 														"$item": "monthlyNote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "monthlyPrice"
+											}
 										},
 										{
 											"kind": "element",
 											"id": "md-annual",
 											"tag": "p",
 											"children": [
+												{
+													"kind": "text",
+													"id": "md-annual-label",
+													"tag": "span",
+													"text": {
+														"$prop": "annualLabel"
+													}
+												},
 												{
 													"kind": "text",
 													"id": "md-annual-price",
@@ -426,7 +514,10 @@
 														"$item": "annualNote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "annualPrice"
+											}
 										},
 										{
 											"kind": "rich",
@@ -437,7 +528,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-action",
+											"id": "action",
 											"link": {
 												"$item": "actionLink"
 											},
@@ -484,6 +575,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -526,12 +625,10 @@
 			"nodeId": "grid",
 			"label": "Grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"columnGap"
+				"maxWidth",
+				"background",
+				"border",
+				"radius"
 			]
 		},
 		"plan": {
@@ -539,18 +636,48 @@
 			"label": "Plan card",
 			"styleControls": [
 				"background",
-				"border",
-				"radius",
-				"shadow",
+				"color",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"gap"
+			],
+			"list": "plans"
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "plans"
 		},
@@ -558,6 +685,13 @@
 			"nodeId": "action",
 			"label": "Plan button",
 			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
@@ -572,13 +706,45 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "columns",
+			"options": {
+				"columns": {
+					"label": "Joined columns"
+				},
+				"rows": {
+					"label": "Wide rows"
+				},
+				"both": {
+					"label": "Both periods together"
+				}
+			}
+		},
+		"emphasis": {
+			"label": "First badged plan",
+			"prop": "variant_emphasis",
+			"default": "brand",
+			"options": {
+				"brand": {
+					"label": "Brand colour"
+				},
+				"tint": {
+					"label": "Soft tint"
+				},
+				"label": {
+					"label": "Label only"
 				}
 			}
 		}

@@ -14,7 +14,7 @@ import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
-import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, SPEAKERS, START_STEPS, VOLUNTEER_STEPS, faq, planWords } from './samples';
+import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, SPEAKERS, START_STEPS, VOLUNTEER_STEPS, faq, feeQuestions } from './samples';
 
 
 /** A page's own title over its introduction. */
@@ -28,7 +28,7 @@ const band = { variant: { layout: 'band' } };
 const closing = (props: Record<string, unknown> = {}) => ({ primaryLink: pageLink('contact'), secondaryLabel: '', ...props });
 
 /** The plans' buttons, which start as an email to an example address, go to Contact. */
-const plans = () => ({ plans: defaultItems('pricing.plans', 'plans', (_plan, i) => ({ ...planWords(i), actionLink: pageLink('contact') })) });
+const plans = () => ({ plans: defaultItems('pricing.plans', 'plans', () => ({ actionLink: pageLink('contact') })) });
 
 export const PAVILION_LAYOUTS: PageLayout[] = [
   // The page starters every theme offers by these IDs (shared/builder-requirements.ts).
@@ -81,14 +81,10 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       accessKey: ''
     }, muted)
   ]),
-  pageLayout({ id: 'pricing', name: 'Fees', description: 'An introduction, the options side by side with what each costs, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'costs', 'plans', 'membership', 'tickets'] }, (b) => [
-    intro(b, { lead: 'What each option costs and what it includes.' }),
-    b.place('pricing.plans', { eyebrow: '', lead: 'Ask for a fee and we will explain what it covers.', ...plans() }),
-    b.place('faq.list', { lead: '', eyebrow: '', heading: 'Questions about fees', items: faq(
-      ['Is there help with the cost?', 'Yes. Tell us what you can manage and we will agree a fee that works. You do not need to explain why.'],
-      ['How do I pay?', 'By card or bank transfer at the start of each month. If a payment is missed we write to you before doing anything else.'],
-      ['Can I change my mind?', 'Yes. Tell us a week ahead and we refund the sessions you have not used.']
-    ) }, muted)
+  pageLayout({ id: 'pricing', name: 'Fees', description: 'An introduction, the options side by side with what each includes, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'costs', 'plans', 'membership', 'tickets'] }, (b) => [
+    intro(b, { lead: 'Workshop sessions for individuals and groups. Tell us the dates you have in mind and we’ll confirm the fee.' }),
+    b.place('pricing.plans', { eyebrow: '', heading: 'Ways to book', lead: '', ...plans() }),
+    b.place('faq.list', { lead: '', eyebrow: '', heading: 'Questions about fees', items: feeQuestions() }, muted)
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and the questions people ask, in a list.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
     intro(b, { lead: 'Short answers to what people ask first.' }),
