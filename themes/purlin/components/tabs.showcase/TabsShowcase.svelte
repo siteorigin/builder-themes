@@ -150,11 +150,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	.tabs__eyebrow::before { content: ''; flex: 0 1 auto;
-		min-width: 0;
-		min-inline-size: min(44px, 100%);
-		text-align: start;
-		white-space: normal; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.tabs__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.tabs__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -183,7 +179,10 @@
 	}
 	.tabs__list { display: flex; flex-wrap: wrap; min-width: 0; align-items: stretch; border-block-end: 1px solid var(--tabs-rule, var(--so-color-border)); scrollbar-width: thin; column-gap: var(--so-space-sm); }
 	:where(.tabs__list) :global(.tabs__tab) {
-		flex: none;
+		flex: 0 1 auto;
+		min-inline-size: min(44px, 100%);
+		text-align: start;
+		white-space: normal;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-xs);
