@@ -146,7 +146,8 @@
 					"drawing": "bread"
 				}
 			]
-		}
+		},
+		"lang": "ar"
 	},
 	"split-heading-narrow-word": {
 		"props": {
@@ -364,6 +365,292 @@
 				"base": {
 					"width": "120px"
 				}
+			}
+		}
+	},
+	"repair": {
+		"variants": {
+			"tone": "page"
+		},
+		"props": {
+			"eyebrow": "Thursday evenings",
+			"heading": "Repair workshop",
+			"lead": "Bring one item to the hall between 6 and 8.30 pm. A volunteer will take a look with you.",
+			"activities": [
+				{
+					"id": "task-0",
+					"text": "Inspect the fault together",
+					"drawing": "lens"
+				},
+				{
+					"id": "task-1",
+					"text": "Learn to check a plug",
+					"drawing": "plug"
+				},
+				{
+					"id": "task-2",
+					"text": "Mend a puncture",
+					"drawing": "bicycle"
+				},
+				{
+					"id": "task-3",
+					"text": "Ask for advice",
+					"drawing": "speech"
+				}
+			],
+			"actionLabel": "Ask what to bring",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
+	"garden": {
+		"variants": {
+			"tone": "brand"
+		},
+		"props": {
+			"eyebrow": "On the allotment",
+			"heading": "Saturday garden",
+			"lead": "We meet by the tool shed on Saturdays at 10 am. Wear shoes you can get muddy.",
+			"activities": [
+				{
+					"id": "grow-0",
+					"text": "Plant seedlings",
+					"drawing": "seedling"
+				},
+				{
+					"id": "grow-1",
+					"text": "Water the beds",
+					"drawing": "water"
+				},
+				{
+					"id": "grow-2",
+					"text": "Gather leaves",
+					"drawing": "leaves"
+				},
+				{
+					"id": "grow-3",
+					"text": "Pick carrots to take home",
+					"drawing": "carrot"
+				}
+			]
+		}
+	},
+	"words-only": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"actionLabel": "Tell us you are coming",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing soup and bread at a long table in the hall"
+			},
+			"backLabel": "All programmes",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			},
+			"showDrawings": false,
+			"activities": [
+				{
+					"id": "item-1",
+					"text": "Cooking together in the morning",
+					"drawing": "pot"
+				},
+				{
+					"id": "item-2",
+					"text": "Setting the tables",
+					"drawing": "plate"
+				},
+				{
+					"id": "item-3",
+					"text": "Eating together",
+					"drawing": "bread"
+				},
+				{
+					"id": "item-4",
+					"text": "Clearing up as a team",
+					"drawing": "bubbles"
+				},
+				{
+					"id": "blank",
+					"text": "",
+					"drawing": "pot"
+				}
+			]
+		}
+	},
+	"many-activities": {
+		"props": {
+			"heading": "Help at the hall",
+			"eyebrow": "Volunteering",
+			"lead": "Come for the morning or choose a single job.",
+			"actionLabel": "Tell us you are coming",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing soup and bread at a long table in the hall"
+			},
+			"backLabel": "All programmes",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			},
+			"activities": [
+				{
+					"id": "grow-0",
+					"text": "Plant seedlings",
+					"drawing": "seedling"
+				},
+				{
+					"id": "grow-1",
+					"text": "Water the beds",
+					"drawing": "water"
+				},
+				{
+					"id": "grow-2",
+					"text": "Gather leaves",
+					"drawing": "leaves"
+				},
+				{
+					"id": "grow-3",
+					"text": "Pick carrots to take home",
+					"drawing": "carrot"
+				},
+				{
+					"id": "task-0",
+					"text": "Inspect the fault together",
+					"drawing": "lens"
+				},
+				{
+					"id": "task-1",
+					"text": "Learn to check a plug",
+					"drawing": "plug"
+				},
+				{
+					"id": "task-2",
+					"text": "Mend a puncture",
+					"drawing": "bicycle"
+				},
+				{
+					"id": "task-3",
+					"text": "Ask for advice",
+					"drawing": "speech"
+				},
+				{
+					"id": "item-1",
+					"text": "Cooking together in the morning",
+					"drawing": "pot"
+				},
+				{
+					"id": "item-2",
+					"text": "Setting the tables",
+					"drawing": "plate"
+				},
+				{
+					"id": "item-3",
+					"text": "Eating together",
+					"drawing": "bread"
+				},
+				{
+					"id": "item-4",
+					"text": "Clearing up as a team",
+					"drawing": "bubbles"
+				}
+			]
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"activities": [],
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing soup and bread at a long table in the hall"
+			},
+			"actionLabel": "Ask",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"picture-narrow": {
+		"props": {
+			"actionLabel": "Tell us you are coming",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing soup and bread at a long table in the hall"
+			},
+			"backLabel": "All programmes",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"overrides": {
+			"board": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"picture-wide": {
+		"props": {
+			"actionLabel": "Tell us you are coming",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing soup and bread at a long table in the hall"
+			},
+			"backLabel": "All programmes",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"overrides": {
+			"board": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"backLabel": "Programmes",
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"activities": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Ask",
+			"actionLink": {
+				"type": "none",
+				"target": ""
 			}
 		}
 	}

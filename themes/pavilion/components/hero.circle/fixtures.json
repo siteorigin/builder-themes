@@ -33,23 +33,23 @@
 	},
 	"lunch": {
 		"props": {
-			"heading": "Friendship lunch",
-			"schedule": "Thursdays, 12:00 pm to 1:30 pm",
-			"place": "Hall and kitchen, Cedar Hall",
+			"heading": "Shared table",
+			"schedule": "Wednesdays, noon to 2 pm",
+			"place": "Millbrook Community Hall, 12 Cedar Lane",
 			"arrangement": "lunch",
-			"actionLabel": "Ask about this group",
+			"actionLabel": "Ask about Wednesday lunch",
 			"actionLink": {
 				"type": "url",
 				"target": "https://example.com/contact"
 			},
-			"invitation": "Please ask first so we can plan the meal."
+			"invitation": "Come from 10 am if you would like to cook."
 		}
 	},
 	"facing": {
 		"props": {
 			"heading": "Weekly gathering",
 			"schedule": "Every Sunday, 10:30 am to 11:45 am",
-			"place": "Cedar Hall, 12 Cedar Lane, main hall",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, main hall",
 			"arrangement": "facing",
 			"invitation": "Everyone is welcome."
 		}
@@ -58,7 +58,7 @@
 		"props": {
 			"heading": "Midweek shared meal",
 			"schedule": "Every Wednesday, 6:30 pm to 8:00 pm",
-			"place": "Cedar Hall, 12 Cedar Lane, hall and kitchen",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, hall and kitchen",
 			"arrangement": "supper",
 			"invitation": "There’s no need to bring anything."
 		}
@@ -92,9 +92,10 @@
 			},
 			"heading": "حلقة الحوار",
 			"schedule": "الاثنين الأول والثالث من كل شهر، من السابعة والنصف إلى التاسعة مساءً",
-			"place": "الغرفة الهادئة في قاعة الأرز",
+			"place": "الغرفة الهادئة في قاعة ميلبروك",
 			"invitation": "يمكنك الاستماع أولاً."
-		}
+		},
+		"lang": "ar"
 	},
 	"every-control": {
 		"props": {
@@ -142,6 +143,83 @@
 					"maxWidth": "480px",
 					"aspectRatio": "1 / 1"
 				}
+			}
+		}
+	},
+	"muted-supper": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"backLabel": "All groups",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/groups"
+			},
+			"actionLabel": "Ask about this group",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing bread at a long table"
+			},
+			"heading": "Midweek shared meal",
+			"schedule": "Every Wednesday, 6:30 pm to 8:00 pm",
+			"place": "Millbrook Community Hall, 12 Cedar Lane, hall and kitchen",
+			"arrangement": "supper",
+			"invitation": "There’s no need to bring anything."
+		}
+	},
+	"light-mat": {
+		"variants": {
+			"tone": "surface"
+		},
+		"props": {
+			"heading": "Saturday story time",
+			"schedule": "Saturdays at 10 am",
+			"place": "Children’s library",
+			"arrangement": "mat",
+			"invitation": "Bring a book to share with the group.",
+			"actionLabel": "Ask about this group",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"schedule": "",
+			"place": "",
+			"invitation": "",
+			"image": {
+				"assetId": "@media:community-faith-circle",
+				"alt": "Chairs gathered around a low table in the quiet room"
+			},
+			"actionLabel": "Join",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"schedule": "",
+			"place": "",
+			"invitation": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Join",
+			"actionLink": {
+				"type": "none",
+				"target": ""
 			}
 		}
 	}

@@ -79,7 +79,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Purpose",
-			"default": "A regular meal where anyone in the neighbourhood can sit down with others.",
+			"default": "Pull up a chair at Millbrook Community Hall every Wednesday from noon to 2 pm. Join the kitchen team from 10 am if you like.",
 			"group": "Text",
 			"sampleDefault": true,
 			"multiline": true
@@ -92,6 +92,13 @@
 				"alt": ""
 			},
 			"group": "Media"
+		},
+		"showDrawings": {
+			"type": "boolean",
+			"label": "Show drawings",
+			"default": true,
+			"description": "Keep the individual drawing choices when showing a board of words alone.",
+			"group": "Activities"
 		},
 		"activities": {
 			"type": "list",
@@ -187,13 +194,15 @@
 					"drawing": "bubbles"
 				}
 			],
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Choose an illustration for each activity, or leave it as text only. Blank activities are skipped."
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Label",
 			"default": "",
-			"group": "Invitation"
+			"group": "Invitation",
+			"description": "Label the highlighted last tile and add a destination to show it."
 		},
 		"actionLink": {
 			"type": "link",
@@ -214,6 +223,34 @@
 		"activities.text",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"backLabel": {
+			"has": [
+				"backLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"back"
+				]
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -241,7 +278,7 @@
 									},
 									"appearance": "plain",
 									"when": {
-										"$prop": "backLabel"
+										"$prop": "backLink"
 									}
 								},
 								{
@@ -361,7 +398,7 @@
 									},
 									"appearance": "plain",
 									"when": {
-										"$prop": "actionLabel"
+										"$prop": "actionLink"
 									}
 								}
 							]
@@ -518,7 +555,9 @@
 				"objectPosition",
 				"parallax",
 				"scale",
-				"transition"
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"cell": {
@@ -578,6 +617,75 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				},
+				"page": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A shared meal with a route to the organiser",
+			"props": {
+				"actionLabel": "Ask about Wednesday lunch",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			}
+		},
+		{
+			"description": "An illustrated workshop board",
+			"variants": {
+				"tone": "page"
+			},
+			"props": {
+				"eyebrow": "Thursday evenings",
+				"heading": "Repair workshop",
+				"lead": "Bring one item to the hall between 6 and 8.30 pm. A volunteer will take a look with you.",
+				"activities": [
+					{
+						"id": "task-0",
+						"text": "Inspect the fault together",
+						"drawing": "lens"
+					},
+					{
+						"id": "task-1",
+						"text": "Learn to check a plug",
+						"drawing": "plug"
+					},
+					{
+						"id": "task-2",
+						"text": "Mend a puncture",
+						"drawing": "bicycle"
+					},
+					{
+						"id": "task-3",
+						"text": "Ask for advice",
+						"drawing": "speech"
+					}
+				],
+				"actionLabel": "Ask what to bring",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			}
+		}
+	]
 }

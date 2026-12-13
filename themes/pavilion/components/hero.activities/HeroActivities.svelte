@@ -11,11 +11,13 @@
 		eyebrow = 'Eating together',
 		heading = 'Shared table',
 		headingLevel = 'h1',
-		lead = 'A regular meal where anyone in the neighbourhood can sit down with others.',
+		lead = 'Pull up a chair at Millbrook Community Hall every Wednesday from noon to 2 pm. Join the kitchen team from 10 am if you like.',
 		image = { src: null, alt: '' },
+		showDrawings = true,
 		activities,
 		actionLabel = '',
 		actionLink = null,
+		variant_tone = 'inverse',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -73,7 +75,7 @@
 
 {#if intro || pictured || count || so_editing}
 <section
-	class={['hero', 'activities', 'so-section', so_o?.root, className]}
+	class={['hero', 'activities', 'so-section', `activities--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['activities__inner', so_o?.container]}>
@@ -125,7 +127,7 @@
 						{#each activities as item (item.id)}
 							{#if has(item.text) || so_editing}
 								<li class={['activities__cell', so_o?.cell, so_oi?.[item.id]?.cell]}>
-									{#if has(item.drawing) && item.drawing !== 'none'}<div class={['activities__drawing', so_o?.drawing, so_oi?.[item.id]?.drawing]}>{@render drawing(item.drawing)}</div>{/if}
+									{#if showDrawings && has(item.drawing) && item.drawing !== 'none'}<div class={['activities__drawing', so_o?.drawing, so_oi?.[item.id]?.drawing]}>{@render drawing(item.drawing)}</div>{/if}
 									<p class={['activities__text', so_o?.activity, so_oi?.[item.id]?.activity]} data-so-text={so_text?.('activities.text', item.id)}>{item.text}</p>
 								</li>
 							{/if}
@@ -153,6 +155,17 @@
 		overflow-wrap: anywhere;
 		color: var(--so-color-on-inverse);
 		background: var(--so-color-inverse);
+	}
+	.activities:where(.activities--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.activities:where(.activities--tone-page, .activities--tone-muted) {
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.activities:where(.activities--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
 	.activities__inner {
 		max-inline-size: var(--so-container-content);
@@ -183,15 +196,23 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-xs);
+		min-inline-size: min(100%, 44px);
+		max-inline-size: 100%;
 		min-block-size: 44px;
 		color: inherit;
 	}
 	.activities__category {
 		color: var(--so-color-accent);
 	}
+	:where(.activities--tone-brand) .activities__category {
+		color: var(--so-color-on-brand);
+	}
+	:where(.activities--tone-page, .activities--tone-muted) .activities__category {
+		color: var(--so-color-brand);
+	}
 	.activities__category:where(:not(:first-child)) {
 		padding-inline-start: var(--so-space-xs);
-		border-inline-start: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 35%, transparent);
+		border-inline-start: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 	}
 	.activities__title,
 	.activities__purpose {
@@ -239,13 +260,16 @@
 	.activities__figure {
 		grid-column: 1 / -1;
 		place-self: stretch;
-		position: relative;
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		aspect-ratio: 12 / 7;
 		overflow: hidden;
 	}
 	:where(.activities__figure) :global(.activities__image) {
-		position: absolute;
-		inset: 0;
+		/* The frame controls the crop even if the original photograph is very tall. */
+		contain: size;
+		min-inline-size: 0;
+		min-block-size: 0;
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: cover;
