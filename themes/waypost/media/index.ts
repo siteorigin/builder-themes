@@ -13,6 +13,7 @@ const picture = (id: string, file: string, name: string, alt: string): PackMedia
 
 export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('alder-chair', 'alder-chair.jpg', 'A chair made level', 'An old wooden chair on a sloping floor, made level with small stacks of books under two of its legs'),
+  picture('alder-sheets', 'alder-sheets.jpg', 'Washing day', 'White sheets blowing on a long line behind the house, with a pair of boots below one sheet and two hands pegging it at the top'),
   picture('alder-hero', 'alder-hero.jpg', 'Alder House exterior', 'A long gabled stone country house across a lawn at dusk, its windows lit, with hydrangeas along the front'),
   picture('alder-garden', 'alder-garden.jpg', 'Walled garden', 'The walled garden at Alder House with clipped hedges, a gravel path and the house behind'),
   picture('alder-lounge', 'alder-lounge.jpg', 'Lounge', 'A quiet lounge with a wood stove, linen sofas and tall windows over the valley'),
@@ -69,6 +70,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('ot-guide-1', 'ot-guide-1.jpg', 'Portrait of Maren Holt', 'An outdoor guide in a green fleece, smiling slightly, with hills behind'),
   picture('ot-guide-2', 'ot-guide-2.jpg', 'Portrait of Idris Vane', 'An outdoor guide in a navy jacket, standing on a coast path'),
   picture('ot-meeting', 'ot-meeting.jpg', 'Meeting point', 'A wooden bench beside a stone wall where a coast path begins'),
+  picture('hh-town', 'hh-town.jpg', 'The town from the water', 'A harbour town seen from the water, climbing from a stone quay and fishing boats to large houses among trees on the hill'),
   picture('hh-office', 'hh-office.jpg', 'The office on Quay Street', 'A stone office by the harbour with six homes in its window, and an agent with a mug of tea and a bunch of keys leaning in the blue doorway'),
   picture('hh-hero', 'hh-hero.jpg', 'Street to the harbour', 'A cobbled street of white and stone cottages with painted doors, running down to fishing boats in a harbour'),
   picture('hh-area-harbour', 'hh-area-harbour.jpg', 'The harbour', 'Boats moored in a small harbour with a row of terraced houses behind'),

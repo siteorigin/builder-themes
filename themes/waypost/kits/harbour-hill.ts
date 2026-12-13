@@ -22,7 +22,8 @@ const ID = {
   quayCottage: 'en_hhquaycottage',
   hillsideVilla: 'en_hhhillsidevilla',
   millHouse: 'en_hhmillhouse',
-  orchardHouse: 'en_hhorchardhouse'
+  orchardHouse: 'en_hhorchardhouse',
+  harbourApartment: 'en_hhharbourapartment'
 };
 
 const PROPERTIES = [
@@ -82,6 +83,7 @@ const PROPERTIES = [
     {
       title: 'Harbour Apartment',
       slug: 'harbour-apartment',
+      entryId: ID.harbourApartment,
       particulars: [
         ['', 'Open-plan living room'],
         ['', 'Balcony over the harbour'],
@@ -178,39 +180,34 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
   {
     id: 'harbour-hill',
     name: 'Harbour & Hill Property',
-    description: 'For an independent estate agent: it leads with one home for sale and an index of others, then the areas and properties with guide price, status (available, under offer, sold) and floorplans, a selling guide, the agents and a viewing request page.',
+    description: 'For an independent estate agent: it opens on the whole town with a price on each home for sale in it, then the areas and properties with guide price, status (available, under offer, sold) and floorplans, a selling guide, the agents and a viewing request page.',
     siteTypes: ['business'],
     tags: ['estate agent', 'real estate', 'realtor', 'property for sale', 'homes for sale', 'property listings', 'valuation', 'floorplans'],
     siteDescription: '{siteName} is an independent estate agent for the harbour, the hill and the village. See the properties and book a viewing.',
     variation: 'city',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // An agent's window: one remarkable house large, its price on a plate at its foot, and the other homes a narrow index.
-        b.place(
-          'hero.panorama',
-          {
-            eyebrow: 'Independent estate agents',
-            heading: 'Homes by the harbour and hill',
-            headingLevel: 'h1',
-            lead: 'A few at a time, on streets we know.',
-            image: sampleImage('hh-p4-1'),
-            primaryLabel: 'See all six properties',
-            primaryLink: pageLink('properties'),
-            secondaryLabel: 'Ask for a valuation',
-            secondaryLink: pageLink('book'),
-            note: 'Guide prices are illustrative.',
-            // The home in the picture first, then three more, each a link to its page; the full list is one press away.
-            routesLabel: '',
-            routes: [
-              { id: 'r3', label: 'Mill House', text: '£1,150,000 · 5 beds', image: NO_PICTURE, linkLabel: '', link: entryLink(ID.millHouse) },
-              { id: 'r2', label: 'Hillside Villa', text: '£925,000 · 4 beds', image: NO_PICTURE, linkLabel: '', link: entryLink(ID.hillsideVilla) },
-              { id: 'r4', label: 'Orchard House', text: '£780,000 · 3 beds', image: NO_PICTURE, linkLabel: '', link: entryLink(ID.orchardHouse) },
-              { id: 'r1', label: 'Quay Cottage', text: '£395,000 · 2 beds', image: NO_PICTURE, linkLabel: '', link: entryLink(ID.quayCottage) }
-            ]
-          },
-          { variant: { layout: 'homes' } }
-        ),
-        // Through the door of the house in the opening: its one great room, as large as the page allows.
+        // The town they sell, whole, and a price on each home for sale in it: where a house is, before what it is.
+        b.place('hero.town', {
+          heading: 'Homes by the harbour and hill',
+          headingLevel: 'h1',
+          lead: 'A few at a time, on streets we know.',
+          primaryLabel: 'See all six properties',
+          primaryLink: pageLink('properties'),
+          secondaryLabel: 'Ask for a valuation',
+          secondaryLink: pageLink('book'),
+          image: sampleImage('hh-town'),
+          homes: [
+            { id: 'r1', name: 'Quay Cottage', price: '£395,000', link: entryLink(ID.quayCottage), across: 40.4, down: 61, away: false },
+            { id: 'r5', name: 'Harbour Apartment', price: '£340,000', link: entryLink(ID.harbourApartment), across: 62, down: 57, away: false },
+            { id: 'r2', name: 'Hillside Villa', price: '£925,000', link: entryLink(ID.hillsideVilla), across: 74, down: 37, away: false },
+            { id: 'r4', name: 'Orchard House', price: '£780,000', link: entryLink(ID.orchardHouse), across: 87, down: 18.5, away: false },
+            { id: 'r3', name: 'Mill House', price: '£1,150,000', link: entryLink(ID.millHouse), across: 50, down: 50, away: true }
+          ],
+          awayLabel: 'And inland, in the village:',
+          note: 'Guide prices are illustrative.'
+        }),
+        // Through the door of the home that is not in the picture: its one great room, as large as the page allows.
         b.place('hero.split', {
           eyebrow: 'Inside Mill House', heading: 'One room, two floors high', headingLevel: 'h2',
           lead: 'The mill keeps its beams and its tall windows. Below them are a stone fireplace and a stove; above, a gallery of books.',

@@ -197,7 +197,8 @@
 	.cutaway__room:where(.cutaway__walk--drawn *) {
 		padding-inline: var(--so-space-sm) var(--so-space-sm);
 	}
-	/* On a phone the house is two and a half windows wide, so the next room always shows at the edge. */
+	/* On a phone the house is a little over two windows wide: the first room, then a slice of the next with its whole name
+	   under it, whose words keep to a narrow column so they are read in the slice too. */
 	@media (max-width: 767.98px) {
 		.cutaway__walk:where(.cutaway__walk--drawn) {
 			margin-inline: calc(-1 * var(--so-container-gutter));
@@ -210,8 +211,16 @@
 			outline-offset: -2px;
 		}
 		.cutaway__house:where(.cutaway__walk--drawn > *) {
-			inline-size: max(250vw, 56rem);
+			inline-size: 224vw;
 			padding-inline: var(--so-space-2xs);
+		}
+		.cutaway__text:where(.cutaway__walk--drawn *) {
+			font-family: var(--so-text-small-family);
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+		.cutaway__text:where(.cutaway__walk--drawn .cutaway__room:not(:first-child) *) {
+			max-inline-size: 6.5em;
 		}
 		:where(.cutaway__actions) > :global(*) {
 			flex: 1 1 auto;

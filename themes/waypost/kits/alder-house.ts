@@ -245,7 +245,11 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Tell us which, and when', lead: 'Say what you would like to do when you ask about your dates. We will tell you what is on.', primaryLabel: 'Ask about experiences', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of the house, the garden and the rooms at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Gallery', heading: 'The house and its garden', headingLevel: 'h1', lead: '', showBreadcrumbs: false }),
+        // The house opens its own gallery, from the side the guests seldom see.
+        b.place('hero.panorama', {
+          eyebrow: '', heading: 'The back of the house, on a Monday', headingLevel: 'h1', lead: 'The front is below, with the garden and the rooms.',
+          image: sampleImage('alder-sheets'), primaryLabel: '', primaryLink: { type: 'none', target: '' }, secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, note: '', facts: []
+        }, { variant: { layout: 'inside' } }),
         b.place('media.gallery', {
           eyebrow: '', heading: '', lead: '',
           images: [
