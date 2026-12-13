@@ -11,6 +11,7 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from './parts';
 import { centeredHome, landingPage, productHome, studioHome } from './homes';
 import { aboutPage, contactPage, letterPage, policyPage, portfolioPage, pricingPage, processPage, questionsPage, servicesPage, teamPage, visitPage } from './pages';
+import { firstVisit, serviceDetail } from './guides';
 import { tok } from '@catalogue/dsl';
 
 /** A page's own title over its introduction, with nothing else said yet. */
@@ -42,6 +43,10 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'What you do, right across the page, then your introduction, services and people in columns like a front page.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => studioHome(b)),
   pageLayout({ id: 'home-centered', name: 'Home: centred', description: 'The things a visitor might say about their own trouble, centered and very large, each one a way in, then how it starts.', category: 'home', tags: ['home', 'landing', 'centred', 'bold'] }, (b) => centeredHome(b)),
   pageLayout({ id: 'home-product', name: 'Home: product', description: 'Something you sell as its own order sheet: what is in it on one side, the price and the button on a tear-off stub.', category: 'home', tags: ['home', 'product', 'software', 'app', 'saas'] }, (b) => productHome(b)),
+
+  // Individual services and appointments.
+  pageLayout({ id: 'service-detail', name: 'Single service', description: 'An estimate with a tear-off price, a timetable of decisions and questions about the fee.', category: 'services', tags: ['service', 'package', 'design', 'project', 'quote', 'estimate', 'deliverables'] }, serviceDetail),
+  pageLayout({ id: 'first-visit', name: 'Before a visit', description: 'A checklist people can print or use on a phone, with the fee, the time to set aside and how to arrange a call.', category: 'services', tags: ['appointment', 'visit', 'preparation', 'packing list', 'checklist', 'consultation'] }, firstVisit),
 
   // Other kinds of page.
   pageLayout({ id: 'landing', name: 'Landing page', description: 'One offer and no menu: the case for it down the page, with the price and the button staying beside it all the way.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => landingPage(b)),
