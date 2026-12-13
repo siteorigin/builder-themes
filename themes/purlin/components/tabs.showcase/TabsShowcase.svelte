@@ -292,7 +292,10 @@
 		--tabs-plate: var(--so-color-surface);
 		--tabs-legend: var(--so-color-text);
 		--so-surface-ink: var(--tabs-legend);
+		--so-surface-ink-text: var(--tabs-plate);
 		--so-surface-ink-hover: var(--tabs-legend);
+		--so-surface-ink-secondary: var(--tabs-legend);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, var(--tabs-legend) 64%, transparent);
 		flex: 1 1 var(--tabs-basis);
 		container: switch / inline-size;
 		max-inline-size: 100%;
