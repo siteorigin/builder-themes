@@ -394,7 +394,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [{ label: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }],
         copyright: '© {year} {siteName}.'
-      }, { variant: { tone: 'dark' } })
+      }, { variant: { tone: 'inverse' } })
     ]
   }
 );

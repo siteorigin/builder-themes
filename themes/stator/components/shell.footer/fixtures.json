@@ -162,49 +162,6 @@
 			]
 		}
 	},
-	"light": {
-		"variants": {
-			"tone": "light"
-		},
-		"props": {
-			"links": [
-				{
-					"id": "l1",
-					"label": "About",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/about"
-					}
-				},
-				{
-					"id": "l2",
-					"label": "Services",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services"
-					}
-				},
-				{
-					"id": "l3",
-					"label": "Contact",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				}
-			],
-			"legal": [
-				{
-					"id": "p1",
-					"label": "Privacy",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/privacy"
-					}
-				}
-			]
-		}
-	},
 	"one-row": {
 		"variants": {
 			"layout": "minimal"
@@ -403,172 +360,6 @@
 			"social": []
 		}
 	},
-	"dark": {
-		"props": {
-			"linksHeading": "Pages",
-			"links2Heading": "More pages",
-			"links3Heading": "Help",
-			"links4Heading": "Policies",
-			"links": [
-				{
-					"id": "l1",
-					"label": "About",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/about"
-					},
-					"column": "1"
-				},
-				{
-					"id": "l2",
-					"label": "Services",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services"
-					},
-					"column": "1"
-				},
-				{
-					"id": "l3",
-					"label": "Work",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/work"
-					},
-					"column": "1"
-				},
-				{
-					"id": "l4",
-					"label": "News",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/news"
-					},
-					"column": "2"
-				},
-				{
-					"id": "l5",
-					"label": "Events",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/events"
-					},
-					"column": "2"
-				},
-				{
-					"id": "l6",
-					"label": "Questions",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/questions"
-					},
-					"column": "3"
-				},
-				{
-					"id": "l7",
-					"label": "Contact",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					},
-					"column": "3"
-				},
-				{
-					"id": "l8",
-					"label": "Accessibility",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/accessibility"
-					},
-					"column": "4"
-				}
-			],
-			"contact": [
-				{
-					"id": "c1",
-					"label": "hello@example.com",
-					"link": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "c2",
-					"label": "+1 555 0134",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				},
-				{
-					"id": "c3",
-					"label": "Street address, Town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			],
-			"legal": [
-				{
-					"id": "p1",
-					"label": "Privacy",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/privacy"
-					}
-				},
-				{
-					"id": "p2",
-					"label": "Terms",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/terms"
-					}
-				},
-				{
-					"id": "p3",
-					"label": "Cookies",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/cookies"
-					}
-				}
-			],
-			"social": [
-				{
-					"id": "s1",
-					"icon": "instagram",
-					"label": "Site name on Instagram",
-					"link": {
-						"type": "url",
-						"target": "https://www.instagram.com/"
-					}
-				},
-				{
-					"id": "s2",
-					"icon": "facebook",
-					"label": "Site name on Facebook",
-					"link": {
-						"type": "url",
-						"target": "https://www.facebook.com/"
-					}
-				},
-				{
-					"id": "s3",
-					"icon": "linkedin",
-					"label": "Site name on LinkedIn",
-					"link": {
-						"type": "url",
-						"target": "https://www.linkedin.com/"
-					}
-				}
-			]
-		},
-		"variants": {
-			"tone": "dark"
-		}
-	},
 	"with-newsletter": {
 		"props": {
 			"linksHeading": "Pages",
@@ -734,12 +525,27 @@
 		"slots": {
 			"newsletter": [
 				{
-					"component": "block.signup"
+					"component": "block.signup",
+					"props": {
+						"eyebrow": "Release notes",
+						"heading": "Keep up with Taskline",
+						"lead": "One email when a new version is ready.",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your address for release notes. Unsubscribe in any email."
+									}
+								]
+							}
+						]
+					}
 				}
 			]
 		},
 		"variants": {
-			"tone": "light"
+			"tone": "muted"
 		}
 	},
 	"handles-set": {
@@ -907,12 +713,27 @@
 		"slots": {
 			"newsletter": [
 				{
-					"component": "block.signup"
+					"component": "block.signup",
+					"props": {
+						"eyebrow": "Release notes",
+						"heading": "Keep up with Taskline",
+						"lead": "One email when a new version is ready.",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your address for release notes. Unsubscribe in any email."
+									}
+								]
+							}
+						]
+					}
 				}
 			]
 		},
 		"variants": {
-			"tone": "light"
+			"tone": "muted"
 		},
 		"overrides": {
 			"root": {
@@ -965,6 +786,2280 @@
 					}
 				}
 			}
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Help",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Site name on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Site name on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"directory": {
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		},
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Visit the documentation and contact our team",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Site name on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Site name on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"foldOnPhones": true
+		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Help",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Site name on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Site name on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"foldOnPhones": true,
+			"showInitial": false
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"eyebrow": "Release notes",
+						"heading": "Keep up with Taskline",
+						"lead": "One email when a new version is ready.",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your address for release notes. Unsubscribe in any email."
+									}
+								]
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"stage-row": {
+		"variants": {
+			"tone": "stage",
+			"layout": "minimal"
+		},
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:trailnote-garlic",
+				"alt": "Wild garlic"
+			},
+			"siteName": "Trailnote",
+			"showSiteName": false
+		}
+	},
+	"all-lists-full": {
+		"props": {
+			"linksHeading": "Product and plans",
+			"links2Heading": "Reference",
+			"links3Heading": "Using Taskline",
+			"links4Heading": "Workspace administration",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Planning weekly projects 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "Task boards and timeline 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "Assigning a team 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p3",
+					"label": "Requests for review 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p4",
+					"label": "Import from a spreadsheet 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p5",
+					"label": "Exports and backups 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p6",
+					"label": "Keyboard shortcuts 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p7",
+					"label": "Alerts and permissions 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p8",
+					"label": "Planning weekly projects 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-8"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p9",
+					"label": "Task boards and timeline 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-9"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p10",
+					"label": "Assigning a team 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p11",
+					"label": "Requests for review 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p12",
+					"label": "Import from a spreadsheet 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p13",
+					"label": "Exports and backups 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p14",
+					"label": "Keyboard shortcuts 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p15",
+					"label": "Alerts and permissions 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p16",
+					"label": "Planning weekly projects 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-16"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p17",
+					"label": "Task boards and timeline 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-17"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p18",
+					"label": "Assigning a team 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-18"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p19",
+					"label": "Requests for review 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-19"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p20",
+					"label": "Import from a spreadsheet 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p21",
+					"label": "Exports and backups 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p22",
+					"label": "Keyboard shortcuts 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p23",
+					"label": "Alerts and permissions 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p24",
+					"label": "Planning weekly projects 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-24"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p25",
+					"label": "Task boards and timeline 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-25"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p26",
+					"label": "Assigning a team 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-26"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p27",
+					"label": "Requests for review 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-27"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p28",
+					"label": "Import from a spreadsheet 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-28"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p29",
+					"label": "Exports and backups 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-29"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p30",
+					"label": "Keyboard shortcuts 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p31",
+					"label": "Alerts and permissions 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-31"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c0",
+					"label": "Office 1  ·  9:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c1",
+					"label": "Office 2  ·  10:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Office 3  ·  11:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Office 4  ·  12:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Office 5  ·  13:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Office 6  ·  14:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"label": "Office 7  ·  15:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c7",
+					"label": "Office 8  ·  16:00–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Locations",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Posting rules",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "Legal notices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s0",
+					"icon": "instagram",
+					"label": "Team 1 on instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-0"
+					}
+				},
+				{
+					"id": "s1",
+					"icon": "facebook",
+					"label": "Team 1 on facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-1"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "linkedin",
+					"label": "Team 1 on linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-2"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "instagram",
+					"label": "Team 2 on instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-3"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "facebook",
+					"label": "Team 2 on facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-4"
+					}
+				},
+				{
+					"id": "s5",
+					"icon": "linkedin",
+					"label": "Team 2 on linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-5"
+					}
+				},
+				{
+					"id": "s6",
+					"icon": "instagram",
+					"label": "Team 3 on instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-6"
+					}
+				},
+				{
+					"id": "s7",
+					"icon": "facebook",
+					"label": "Team 3 on facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-7"
+					}
+				},
+				{
+					"id": "s8",
+					"icon": "linkedin",
+					"label": "Team 3 on linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-8"
+					}
+				},
+				{
+					"id": "s9",
+					"icon": "instagram",
+					"label": "Team 4 on instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-9"
+					}
+				},
+				{
+					"id": "s10",
+					"icon": "facebook",
+					"label": "Team 4 on facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-10"
+					}
+				},
+				{
+					"id": "s11",
+					"icon": "linkedin",
+					"label": "Team 4 on linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-11"
+					}
+				}
+			],
+			"foldOnPhones": true
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"eyebrow": "Release notes",
+						"heading": "Keep up with Taskline",
+						"lead": "One email when a new version is ready.",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your address for release notes. Unsubscribe in any email."
+									}
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 125
+				}
+			}
+		}
+	},
+	"long-directory": {
+		"variants": {
+			"tone": "muted",
+			"layout": "directory"
+		},
+		"props": {
+			"linksHeading": "Product and plans",
+			"links2Heading": "Reference",
+			"links3Heading": "Using Taskline",
+			"links4Heading": "Workspace administration",
+			"links": [
+				{
+					"id": "p0",
+					"label": "AEuropeanEnterpriseConfigurationManualWithVeryLongWords",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p1",
+					"label": "Task boards and timeline 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "Assigning a team 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p3",
+					"label": "Requests for review 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p4",
+					"label": "Import from a spreadsheet 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p5",
+					"label": "Exports and backups 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p6",
+					"label": "Keyboard shortcuts 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p7",
+					"label": "Alerts and permissions 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p8",
+					"label": "Planning weekly projects 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-8"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p9",
+					"label": "Task boards and timeline 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-9"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p10",
+					"label": "Assigning a team 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p11",
+					"label": "Requests for review 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p12",
+					"label": "Import from a spreadsheet 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p13",
+					"label": "Exports and backups 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p14",
+					"label": "Keyboard shortcuts 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p15",
+					"label": "Alerts and permissions 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p16",
+					"label": "Planning weekly projects 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-16"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p17",
+					"label": "Task boards and timeline 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-17"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p18",
+					"label": "Assigning a team 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-18"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p19",
+					"label": "Requests for review 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-19"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p20",
+					"label": "Import from a spreadsheet 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p21",
+					"label": "Exports and backups 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p22",
+					"label": "Keyboard shortcuts 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p23",
+					"label": "Alerts and permissions 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p24",
+					"label": "Planning weekly projects 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-24"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p25",
+					"label": "Task boards and timeline 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-25"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p26",
+					"label": "Assigning a team 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-26"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p27",
+					"label": "Requests for review 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-27"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p28",
+					"label": "Import from a spreadsheet 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-28"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p29",
+					"label": "Exports and backups 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-29"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p30",
+					"label": "Keyboard shortcuts 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p31",
+					"label": "Alerts and permissions 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-31"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c",
+					"label": "internationalpublicationrequests@manydifferentteams.example",
+					"link": {
+						"type": "email",
+						"target": "internationalpublicationrequests@manydifferentteams.example"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Locations",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Posting rules",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "Legal notices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s0",
+					"icon": "instagram",
+					"label": "Team 1 on instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-0"
+					}
+				},
+				{
+					"id": "s1",
+					"icon": "facebook",
+					"label": "Team 1 on facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-1"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "linkedin",
+					"label": "Team 1 on linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-2"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "instagram",
+					"label": "Team 2 on instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-3"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "facebook",
+					"label": "Team 2 on facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-4"
+					}
+				},
+				{
+					"id": "s5",
+					"icon": "linkedin",
+					"label": "Team 2 on linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-5"
+					}
+				},
+				{
+					"id": "s6",
+					"icon": "instagram",
+					"label": "Team 3 on instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-6"
+					}
+				},
+				{
+					"id": "s7",
+					"icon": "facebook",
+					"label": "Team 3 on facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-7"
+					}
+				},
+				{
+					"id": "s8",
+					"icon": "linkedin",
+					"label": "Team 3 on linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-8"
+					}
+				},
+				{
+					"id": "s9",
+					"icon": "instagram",
+					"label": "Team 4 on instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-9"
+					}
+				},
+				{
+					"id": "s10",
+					"icon": "facebook",
+					"label": "Team 4 on facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-10"
+					}
+				},
+				{
+					"id": "s11",
+					"icon": "linkedin",
+					"label": "Team 4 on linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile-11"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 75
+				}
+			}
+		}
+	},
+	"fourth-only": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Setting up a workspace with an external identity provider",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [],
+			"legal": [],
+			"social": [],
+			"siteName": "",
+			"copyright": "",
+			"links4Heading": "Read the docs"
+		}
+	},
+	"unlinked-pages": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [
+				{
+					"id": "l",
+					"label": "Not available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"label": "   ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c",
+					"label": "South entrance, 17 West Street",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p",
+					"label": "Draft",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"siteName": "Taskline",
+			"copyright": ""
+		}
+	},
+	"no-headings": {
+		"props": {
+			"linksHeading": "",
+			"links2Heading": "",
+			"links3Heading": "",
+			"links4Heading": "",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Site name on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Site name on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"contactHeading": "",
+			"foldOnPhones": true
+		}
+	},
+	"logo-and-name": {
+		"props": {
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				}
+			],
+			"siteName": "The Trailnote field guide",
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:trailnote-map",
+				"alt": "Trailnote"
+			}
+		}
+	},
+	"only-small-print": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [],
+			"siteName": "",
+			"copyright": "© 2026 Taskline."
+		}
+	},
+	"only-form": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [],
+			"legal": [],
+			"social": [],
+			"siteName": "",
+			"copyright": ""
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"eyebrow": "Release notes",
+						"heading": "Keep up with Taskline",
+						"lead": "One email when a new version is ready.",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your address for release notes. Unsubscribe in any email."
+									}
+								]
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [],
+			"legal": [],
+			"social": [],
+			"siteName": "",
+			"copyright": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مسار",
+			"tagline": "كل مشروع في مكان واحد من التخطيط إلى التسليم.",
+			"linksHeading": "المنتج",
+			"links2Heading": "المساعدة",
+			"links3Heading": "الشركة",
+			"contactHeading": "تواصل معنا",
+			"links": [
+				{
+					"id": "p0",
+					"label": "التخطيط",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "الأسعار",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "البدء مع مسار",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p3",
+					"label": "الدليل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p4",
+					"label": "عن مسار",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p5",
+					"label": "فريق العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"column": "3"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "كل يوم من التاسعة حتى الخامسة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "خصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "الإشعارات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					}
+				}
+			],
+			"copyright": "© 2026 مسار."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl-directory": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مسار",
+			"tagline": "كل مشروع في مكان واحد من التخطيط إلى التسليم.",
+			"linksHeading": "المنتج",
+			"links2Heading": "المساعدة",
+			"links3Heading": "الشركة",
+			"contactHeading": "تواصل معنا",
+			"links": [
+				{
+					"id": "p0",
+					"label": "التخطيط",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "الأسعار",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "البدء مع مسار",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p3",
+					"label": "الدليل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p4",
+					"label": "عن مسار",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p5",
+					"label": "فريق العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"column": "3"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "كل يوم من التاسعة حتى الخامسة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "خصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "الإشعارات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					}
+				}
+			],
+			"copyright": "© 2026 مسار.",
+			"foldOnPhones": true
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "directory"
 		}
 	}
 }

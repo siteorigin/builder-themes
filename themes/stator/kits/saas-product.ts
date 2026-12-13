@@ -430,7 +430,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [{ label: 'sales@taskline.example', link: { type: 'email', target: 'sales@taskline.example' } }],
         copyright: '© {year} {siteName}.'
-      }, { variant: { tone: 'dark' } })
+      }, { variant: { tone: 'inverse' } })
     ]
   }
 );
