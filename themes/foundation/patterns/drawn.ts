@@ -74,7 +74,7 @@ const FOLDS = [
 /** The stages on the folds of one long sheet, which catch the light on one side and not on the other. */
 export function concertina(b: ContentBuilder): string[] {
   const light = 'var(--so-color-accent)';
-  const shade = 'color-mix(in srgb, var(--so-color-accent) 82%, var(--so-color-inverse))';
+  const shade = 'color-mix(in srgb, var(--so-color-accent) 90%, var(--so-color-inverse))';
   // Each fold's two sloping edges are cut by the page's own colour, up on one fold and down on the next.
   const page = 'var(--so-color-background)';
   const cut = (paint: string, up: boolean) => `linear-gradient(to ${up ? 'bottom right' : 'bottom left'}, ${page} 50%, transparent 50.4%) 0 0 / 100% 2.5rem no-repeat, linear-gradient(to ${up ? 'top left' : 'top right'}, ${page} 50%, transparent 50.4%) 0 100% / 100% 2.5rem no-repeat, ${paint}`;
