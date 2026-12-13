@@ -1,0 +1,303 @@
+{
+  "empty": {
+    "props": { "heading": "", "eyebrow": "", "lead": "" }
+  },
+  "empty-with-text": {
+    "props": {
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "connected": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    }
+  },
+  "with-title": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "",
+      "eyebrow": "",
+      "lead": ""
+    }
+  },
+  "no-title": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-copy": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "heading": "From a room on paper to a place where you can settle into a chair and read for hours",
+      "eyebrow": "Studio tour",
+      "lead": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "unbroken": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    }
+  },
+  "inverse": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "كيف نعمل في الاستوديو",
+      "heading": "نرحب بزيارتكم",
+      "eyebrow": "الاستوديو",
+      "lead": "يمكنكم الدخول من الباب الأخضر بجانب المكتبة."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "narrow": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    },
+    "variants": { "tone": "muted" },
+    "overrides": { "container": { "base": { "maxWidth": "18rem" } } }
+  },
+  "narrow-frame": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    },
+    "overrides": { "player": { "base": { "maxWidth": "20rem" } } }
+  },
+  "youtube-short": {
+    "props": {
+      "url": { "url": "https://youtu.be/example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    }
+  },
+  "vimeo": {
+    "props": {
+      "url": { "url": "https://vimeo.com/123456789" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "poster": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    }
+  },
+  "poster-only": {
+    "props": {
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    }
+  },
+  "portrait-poster": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "missing-poster": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": null, "alt": "" }
+    }
+  },
+  "invalid": {
+    "props": {
+      "url": { "url": "https://example.com/not-a-film" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil."
+    }
+  },
+  "video-file": {
+    "props": {
+      "url": { "url": "https://example.com/room.mp4" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    }
+  },
+  "muted-loop": {
+    "props": {
+      "url": { "url": "https://example.com/bench.webm" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "playback": "loop",
+      "poster": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+    }
+  },
+  "untitled-file": {
+    "props": {
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "url": { "url": "https://example.com/room.mp4" }
+    }
+  },
+  "reading": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    },
+    "variants": { "layout": "reading" }
+  },
+  "centered": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+      "inset": true
+    },
+    "variants": { "layout": "centered", "tone": "muted" }
+  },
+  "split": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    },
+    "variants": { "layout": "split" }
+  },
+  "media-first": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+      "align": "start",
+      "inset": true
+    },
+    "variants": { "layout": "media-first", "tone": "inverse" }
+  },
+  "media-only": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "",
+      "eyebrow": "",
+      "lead": ""
+    },
+    "variants": { "layout": "media-first" }
+  },
+  "intro-least": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+      "align": "end"
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "container": { "base": { "var:introShare": 3 } } }
+  },
+  "intro-most": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "heading": "From a room on paper to a place where you can settle into a chair and read for hours",
+      "eyebrow": "Studio tour",
+      "lead": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches."
+    },
+    "variants": { "layout": "media-first" },
+    "overrides": { "container": { "base": { "var:introShare": 6 } } }
+  },
+  "rtl-split": {
+    "lang": "ar",
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "كيف نعمل في الاستوديو",
+      "heading": "نرحب بزيارتكم",
+      "eyebrow": "الاستوديو",
+      "lead": "يمكنكم الدخول من الباب الأخضر بجانب المكتبة."
+    },
+    "variants": { "layout": "media-first" }
+  },
+  "tight": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "heading": "Two minutes in the workshop",
+      "eyebrow": "Studio tour",
+      "lead": "Watch the table take shape, from a chalk outline on the floor to the last coat of oil.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+      "inset": true
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "container": { "base": { "maxWidth": "20rem" } } }
+  }
+}

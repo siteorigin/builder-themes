@@ -468,5 +468,541 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "steps": [], "lead": "", "eyebrow": "", "heading": "" },
+    "variants": { "layout": "default", "tone": "default" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "blank-rows": {
+    "props": {
+      "steps": [
+        {
+          "title": "",
+          "description": "",
+          "linkLabel": "",
+          "image": { "assetId": null, "alt": "" },
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "title": "",
+          "description": "",
+          "linkLabel": "",
+          "image": { "assetId": null, "alt": "" },
+          "link": { "type": "none", "target": "" }
+        }
+      ],
+      "lead": "",
+      "eyebrow": "",
+      "heading": ""
+    },
+    "variants": { "layout": "default", "tone": "default" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "blank-first": {
+    "props": {
+      "steps": [
+        {
+          "title": "",
+          "description": "",
+          "linkLabel": "",
+          "image": { "assetId": null, "alt": "" },
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "See the plans",
+          "link": { "type": "url", "target": "https://example.com/review-2" }
+        },
+        { "title": "Title without detail", "description": "", "image": { "assetId": null, "alt": "" } },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" }
+        }
+      ]
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "one": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" }
+        }
+      ],
+      "heading": "What is on the drawing board",
+      "lead": "",
+      "startStep": 8
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "one-inline": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "url", "target": "https://example.com/review-1" }
+        }
+      ],
+      "lead": "",
+      "numbered": true
+    },
+    "variants": { "layout": "inline", "tone": "inverse" }
+  },
+  "links": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "url", "target": "https://example.com/review-1" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "See the plans",
+          "link": { "type": "url", "target": "https://example.com/review-2" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "linkLabel": "Read the handover checklist",
+          "link": { "type": "url", "target": "https://example.com/review-3" }
+        }
+      ],
+      "numbered": true,
+      "startStep": 2
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "third": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "url", "target": "https://example.com/review-1" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "See the plans",
+          "link": { "type": "url", "target": "https://example.com/review-2" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "linkLabel": "Read the handover checklist",
+          "link": { "type": "url", "target": "https://example.com/review-3" }
+        }
+      ],
+      "startStep": 8,
+      "stickyPicture": false,
+      "imageShape": "original"
+    },
+    "variants": { "layout": "media-first", "tone": "muted" }
+  },
+  "pictures-only": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" }
+        },
+        {
+          "title": "Design the details",
+          "description": "",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" }
+        }
+      ],
+      "imageShape": "portrait",
+      "lead": "",
+      "eyebrow": "",
+      "heading": ""
+    },
+    "variants": { "layout": "inline", "tone": "inverse" }
+  },
+  "inline": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "url", "target": "https://example.com/review-1" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "See the plans",
+          "link": { "type": "url", "target": "https://example.com/review-2" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "linkLabel": "Read the handover checklist",
+          "link": { "type": "url", "target": "https://example.com/review-3" }
+        }
+      ],
+      "numbered": true,
+      "imageShape": "wide",
+      "startStep": 2
+    },
+    "variants": { "layout": "inline", "tone": "default" }
+  },
+  "expanded": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "url", "target": "https://example.com/review-1" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "See the plans",
+          "link": { "type": "url", "target": "https://example.com/review-2" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "linkLabel": "Read the handover checklist",
+          "link": { "type": "url", "target": "https://example.com/review-3" }
+        }
+      ],
+      "numbered": true,
+      "imageShape": "wide"
+    },
+    "variants": { "layout": "expanded", "tone": "muted" }
+  },
+  "missing-picture": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" }
+        }
+      ],
+      "startStep": 2
+    },
+    "variants": { "layout": "media-first", "tone": "default" }
+  },
+  "partial": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" }
+        }
+      ]
+    },
+    "variants": { "layout": "default", "tone": "inverse" }
+  },
+  "only-title": {
+    "props": {
+      "steps": [
+        {
+          "title": "A place to start",
+          "description": "",
+          "linkLabel": "",
+          "image": { "assetId": null, "alt": "" },
+          "link": { "type": "none", "target": "" }
+        }
+      ],
+      "lead": "",
+      "eyebrow": "",
+      "heading": "Where we start"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "unlinked": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "See the plans",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "linkLabel": "Read the handover checklist",
+          "link": { "type": "none", "target": "" }
+        }
+      ],
+      "numbered": true
+    },
+    "variants": { "layout": "default", "tone": "inverse" }
+  },
+  "portrait": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" }
+        }
+      ],
+      "imageShape": "portrait"
+    },
+    "variants": { "layout": "media-first", "tone": "default" }
+  },
+  "max": {
+    "props": {
+      "steps": [
+        {
+          "title": "Set a budget",
+          "description": "Keep enough aside for unexpected work.",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+        },
+        {
+          "title": "Walk the site",
+          "description": "Mark any features that should stay.",
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+        },
+        {
+          "title": "Draw the layout",
+          "description": "Trace your route from room to room.",
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" }
+        },
+        {
+          "title": "Price the work",
+          "description": "Check how long each quote is valid.",
+          "image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+        },
+        {
+          "title": "Choose materials",
+          "description": "Look at samples in daylight and under a lamp.",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+        },
+        {
+          "title": "Check the first fit",
+          "description": "Make sure you can reach the switches.",
+          "image": { "assetId": "@media:bedroom", "alt": "A quiet bedroom with soft morning light" }
+        },
+        {
+          "title": "Fit the lights",
+          "description": "Work from the reading chair out.",
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+        },
+        {
+          "title": "Inspect the finishes",
+          "description": "Walk the rooms with the finished drawings.",
+          "image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+        }
+      ],
+      "startStep": 8,
+      "numbered": true,
+      "imageShape": "square"
+    },
+    "variants": { "layout": "default", "tone": "muted" }
+  },
+  "narrow": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "url", "target": "https://example.com/review-1" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "See the plans",
+          "link": { "type": "url", "target": "https://example.com/review-2" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "linkLabel": "Read the handover checklist",
+          "link": { "type": "url", "target": "https://example.com/review-3" }
+        }
+      ]
+    },
+    "variants": { "layout": "default", "tone": "default" },
+    "overrides": { "container": { "base": { "maxWidth": "38rem" } } }
+  },
+  "no-intro": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "url", "target": "https://example.com/review-1" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "See the plans",
+          "link": { "type": "url", "target": "https://example.com/review-2" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "linkLabel": "Read the handover checklist",
+          "link": { "type": "url", "target": "https://example.com/review-3" }
+        }
+      ],
+      "lead": "",
+      "eyebrow": "",
+      "heading": ""
+    },
+    "variants": { "layout": "media-first", "tone": "inverse" }
+  },
+  "rtl-steps": {
+    "lang": "ar",
+    "props": {
+      "steps": [
+        {
+          "title": "نخطط معًا",
+          "description": "نتجول في الغرف معك، ونتفق على الأولويات والميزانية، ونضع جدولًا زمنيًا يفهمه الجميع.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "link": { "type": "url", "target": "https://example.com/contact" },
+          "linkLabel": "حجز موعد"
+        },
+        {
+          "title": "نصمم التفاصيل",
+          "description": "تتشكل المخططات والمواد والتشطيبات عبر مراجعات قليلة مركزة.",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "link": { "type": "url", "target": "https://example.com/contact" },
+          "linkLabel": "حجز موعد"
+        },
+        {
+          "title": "نبني ونسلّم",
+          "description": "يبني الحرفيون بينما نبقيك على اطلاع، ثم نطلعك على كل تفصيل مكتمل.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "link": { "type": "url", "target": "https://example.com/contact" },
+          "linkLabel": "حجز موعد"
+        }
+      ],
+      "numbered": true,
+      "startStep": 3,
+      "heading": "دليل المشروع",
+      "eyebrow": "",
+      "lead": ""
+    },
+    "variants": { "layout": "media-first", "tone": "inverse" }
+  },
+  "long-words": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:studio", "alt": "Drawings and material samples spread across a studio table" },
+          "linkLabel": "Arrange a visit",
+          "link": { "type": "url", "target": "https://example.com/review-1" }
+        },
+        {
+          "title": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+          "description": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets and a stone worktop" },
+          "linkLabel": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+          "link": { "type": "url", "target": "https://example.com/review-2" }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": { "assetId": "@media:dining", "alt": "A finished dining room beside a tall window" },
+          "linkLabel": "Read the handover checklist",
+          "link": { "type": "url", "target": "https://example.com/review-3" }
+        }
+      ],
+      "numbered": true,
+      "startStep": 2
+    },
+    "variants": { "layout": "default", "tone": "default" }
   }
 }

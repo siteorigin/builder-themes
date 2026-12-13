@@ -21,8 +21,13 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		imageShape = 'portrait',
+		imageFit = 'cover',
+		framed = false,
+		align = 'center',
 		variant_tone = 'default',
 		variant_layout = 'card',
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -33,33 +38,54 @@
 	const card = productCard(() => ({ product }));
 </script>
 
-<section
-	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['product-feature__inner', so_o?.container]}>
-		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if card.value}
-			<ShopCard
-				product={card.value}
-				heading={headingLevel}
-				featured={variant_layout === 'featured'}
-				sample={card.sampled}
-				{showVendor}
-				{showBadge}
-				quickAddOn={quickAdd}
-				{quickAddLabel}
-				cardClass={so_o?.card}
-				imageClass={so_o?.cardImage}
-				titleClass={so_o?.cardTitle}
-				vendorClass={so_o?.cardVendor}
-				priceClass={so_o?.cardPrice}
-				badgeClass={so_o?.cardBadge}
-				actionClass={so_o?.cardAction}
+{#if so_editing || card.status !== 'idle'}
+	<section
+		class={[
+			'product-feature',
+			'so-section',
+			`product-feature--tone-${variant_tone}`,
+			`product-feature--layout-${variant_layout}`,
+			`product-feature--shape-${imageShape}`,
+			`product-feature--fit-${imageFit}`,
+			`product-feature--align-${align}`,
+			framed && 'product-feature--framed',
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['product-feature__inner', so_o?.container]}>
+			<ShopNote
+				status={card.status}
+				sampled={card.unreached}
+				retry={card.retry}
+				loadingMessage={loadingMessage?.trim()}
+				emptyMessage={emptyMessage?.trim()}
+				errorMessage={errorMessage?.trim()}
+				retryLabel={retryLabel?.trim()}
 			/>
-		{/if}
-	</div>
-</section>
+			{#if card.value}
+				<ShopCard
+					product={card.value}
+					heading={headingLevel}
+					featured={variant_layout !== 'card'}
+					sample={card.sampled}
+					{showVendor}
+					{showBadge}
+					quickAddOn={quickAdd}
+					quickAddLabel={quickAddLabel?.trim()}
+					cardClass={[framed && 'so-surface', so_o?.card]}
+					imageClass={so_o?.cardImage}
+					titleClass={so_o?.cardTitle}
+					vendorClass={so_o?.cardVendor}
+					priceClass={so_o?.cardPrice}
+					badgeClass={so_o?.cardBadge}
+					actionClass={so_o?.cardAction}
+				/>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	/*

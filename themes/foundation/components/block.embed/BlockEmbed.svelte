@@ -17,6 +17,8 @@
 		height = 480,
 		clickToLoad = true,
 		caption = '',
+		captionAlign = 'start',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -30,8 +32,22 @@
 	const empty = $derived(!parseEmbedUrl(url));
 </script>
 
-<figure class={['so-embed-block', `so-embed-block--tone-${variant_tone}`, empty && `so-embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
+<figure
+	class={[
+		'so-embed-block',
+		`so-embed-block--tone-${variant_tone}`,
+		size === 'fixed' && 'so-embed-block--fixed',
+		`so-embed-block--layout-${variant_layout}`,
+		`so-embed-block--align-${captionAlign}`,
+		empty && `so-embed-block--empty`,
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
+	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['so-embed-block__object', so_o?.frame]} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['so-embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -60,8 +76,36 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	:where(.so-embed-block) :global(.so-embed-block__object) {
+		margin-inline: auto;
+	}
+	.so-embed-block:where(.so-embed-block--layout-beside:has(> .so-embed-block__caption)) {
+		flex-flow: row wrap;
+		gap: var(--so-space-lg);
+	}
+	:where(.so-embed-block--layout-beside:has(> .so-embed-block__caption)) :global(.so-embed-block__object) {
+		flex: 3 1 min(100%, 24rem);
+	}
+	:where(.so-embed-block--layout-beside) .so-embed-block__caption {
+		flex: 1 1 min(100%, 12rem);
+		min-width: 0;
+	}
+	:where(.so-embed-block--layout-above) .so-embed-block__caption {
+		order: -1;
+	}
+	:where(.so-embed-block--align-center) .so-embed-block__caption {
+		text-align: center;
+		margin-inline: auto;
+	}
+	:where(.so-embed-block--align-end) .so-embed-block__caption {
+		text-align: end;
+		margin-inline-start: auto;
+	}
 	.so-embed-block__caption {
+		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
 		line-height: var(--so-text-small-line-height);
 		color: inherit;
 		opacity: 0.78;
@@ -70,5 +114,20 @@
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .so-embed-block--empty {
 		display: none !important;
+	}
+
+	/* A fixed height needs the minimum height of the prompt. A ratio needs
+	   an automatic minimum and a non-scrolling frame so it can grow taller.
+	   The iframe still gets exactly the dimensions chosen by the author. */
+	.so-embed-block:where(.so-embed-block--fixed) {
+		--prompt-minimum: min-content;
+	}
+	.so-embed-block :global(div:where(:has(> button, > div:only-child))) {
+		container-type: inline-size;
+		min-height: var(--prompt-minimum, auto);
+		overflow: clip;
+	}
+	.so-embed-block :global(button) {
+		min-height: min-content;
 	}
 </style>

@@ -15,7 +15,12 @@
 		heading = 'A heading for this section',
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
-		items,
+		items = [],
+		visual = 'default',
+		imageShape = 'default',
+		linkStyle = 'text',
+		so_editing = false,
+		so_eager = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -29,6 +34,8 @@
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const pictures = $derived(visual === 'default' || visual === 'marks' || visual === 'pictures');
+	const icons = $derived(visual === 'default' || visual === 'icons');
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -38,7 +45,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
@@ -63,19 +70,34 @@
 		{/if}
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
-					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{:else}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
-						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
-						{/if}
-					</li>
+				{#each items as item, i (item.id)}
+					{#if so_editing || has(item.title) || has(item.description) || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link))}
+						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if pictures && has(item.image)}
+								<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
+									<SoImage
+										image={item.image}
+										eager={so_eager && i === 0}
+										sizes={visual === 'marks' ? 'auto, 10rem' : 'auto, (min-width: 768px) 50vw, 100vw'}
+										class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
+									/>
+								</div>
+							{:else if icons && has(item.icon)}
+								<div class="features__mark">
+									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+								</div>
+							{/if}
+							{#if has(item.title)}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+							{/if}
+							{#if has(item.description)}
+								<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+							{/if}
+							{#if has(item.linkLabel) && (has(item.link) || so_editing)}
+								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={linkStyle} class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

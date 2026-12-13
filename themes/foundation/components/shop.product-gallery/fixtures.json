@@ -1,0 +1,44 @@
+{
+  "no-thumbnails": {
+    "props": { "showThumbnails": false }
+  },
+  "beside-rtl": {
+    "lang": "ar",
+    "props": {},
+    "variants": { "thumbnails": "beside" }
+  },
+  "no-thumbnails-beside": {
+    "props": { "showThumbnails": false },
+    "variants": { "thumbnails": "beside" }
+  },
+  "portrait": {
+    "props": {},
+    "overrides": { "image": { "base": { "aspectRatio": "3/4" } } }
+  },
+  "wide": {
+    "props": {},
+    "overrides": { "image": { "base": { "aspectRatio": "16/9" } } }
+  },
+  "small-thumbnails": {
+    "props": {},
+    "overrides": { "thumbnail": { "base": { "width": "44px", "height": "44px" } } }
+  },
+  "aspect-portrait": {
+    "props": { "imageShape": "portrait" },
+    "variants": { "thumbnails": "beside" }
+  },
+  "aspect-landscape": {
+    "props": { "imageShape": "landscape", "imageFit": "contain" }
+  },
+  "aspect-wide": {
+    "props": { "imageShape": "wide", "imageFit": "cover" }
+  },
+  "uncropped": {
+    "props": { "imageShape": "original" },
+    "variants": { "thumbnails": "beside" }
+  },
+  "contain": {
+    "props": { "imageFit": "contain" },
+    "variants": { "thumbnails": "beside" }
+  }
+}

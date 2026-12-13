@@ -1,0 +1,582 @@
+{
+	"compact": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"outcomeStyle": "line"
+		},
+		"variants": { "layout": "compact" }
+	},
+	"numbered": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"numbered": true,
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "url", "target": "https://example.com/contact" }
+		},
+		"variants": { "tone": "muted" }
+	},
+	"inverse": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "url", "target": "https://example.com/contact" },
+			"actionStyle": "secondary"
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"repeat-names": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"repeatLabels": true,
+			"eyebrow": "Before you book",
+			"lead": "From a pencil drawing to the last hook on the wall."
+		}
+	},
+	"stacked": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"outcomeStyle": "plain",
+			"actionStyle": "text",
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "url", "target": "https://example.com/contact" }
+		},
+		"variants": { "layout": "stacked", "tone": "inverse" }
+	},
+	"one": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				}
+			]
+		}
+	},
+	"twelve": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "s0"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "s1"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "s2"
+				},
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "s3"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "s4"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "s5"
+				},
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "s6"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "s7"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "s8"
+				},
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "s9"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "s10"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "s11"
+				}
+			],
+			"numbered": true
+		},
+		"variants": { "layout": "compact" }
+	},
+	"no-intro": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-titles": {
+		"props": {
+			"stages": [
+				{
+					"title": "",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			]
+		}
+	},
+	"no-names": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"firstLabel": "",
+			"secondLabel": ""
+		}
+	},
+	"second-name": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"firstLabel": ""
+		}
+	},
+	"no-result": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "",
+					"id": "stage-3"
+				}
+			]
+		}
+	},
+	"one-side": {
+		"props": {
+			"stages": [
+				{ "id": "stage-1", "title": "The day before", "first": "Clear the windowsill.", "second": "", "outcome": "" },
+				{
+					"id": "stage-2",
+					"title": "On site",
+					"first": "",
+					"second": "We fit the shutters.",
+					"outcome": "Light at the turn of a handle"
+				}
+			]
+		}
+	},
+	"result-only": {
+		"props": { "stages": [ { "id": "stage-1", "title": "", "first": "", "second": "", "outcome": "A drawing ready for the joiner" } ] }
+	},
+	"partial": {
+		"props": {
+			"stages": [
+				{ "id": "stage-1", "title": "First visit", "first": "", "second": "", "outcome": "" },
+				{ "id": "stage-2", "title": "", "first": "", "second": "", "outcome": "" },
+				{ "id": "stage-3", "title": "", "first": "Choose the room.", "second": "We bring timber samples.", "outcome": "" }
+			]
+		}
+	},
+	"empty": {
+		"props": { "stages": [], "eyebrow": "", "heading": "", "lead": "" },
+		"after": [
+			{
+				"component": "intro.page",
+				"props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+				"variants": { "tone": "default" }
+			}
+		]
+	},
+	"blank-stage": {
+		"props": {
+			"stages": [ { "id": "stage-1", "title": "", "first": "", "second": "", "outcome": "" } ],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"after": [
+			{
+				"component": "intro.page",
+				"props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+				"variants": { "tone": "default" }
+			}
+		]
+	},
+	"heading-only": {
+		"props": { "stages": [] }
+	},
+	"no-destination": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"actionLabel": "Book a visit",
+			"actionLink": { "type": "none", "target": "" }
+		}
+	},
+	"long": {
+		"props": {
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Let’s walk through the house and map out where everything needs to go before ordering the timber",
+					"first": "Measure the wall behind the bed, the arch over the door and the distance to the window. \nTake three photos at the time of day when the light falls on the wall.",
+					"second": "We draw the doors open and closed to check the hinges and mark the position of the desk under the window.",
+					"outcome": "A set of drawings with measurements and a final list of materials for the workshop"
+				}
+			],
+			"firstLabel": "The team working in the room",
+			"secondLabel": "The people making the furniture",
+			"actionLabel": "Set a date for everyone to walk through the space together",
+			"actionLink": { "type": "url", "target": "https://example.com/contact" }
+		},
+		"variants": { "tone": "muted" }
+	},
+	"unbroken": {
+		"props": {
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Northwestcourtyardworkshopseries",
+					"first": "Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5",
+					"second": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"outcome": "StudioWindowFittingsStudioWindowFittingsStudioWindowFittingsStudioWindowFittings"
+				}
+			],
+			"firstLabel": "Externalconsultants",
+			"secondLabel": "Theworkshop"
+		}
+	},
+	"reading-order": {
+		"lang": "ar",
+		"props": {
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "في الأستوديو",
+					"first": "أحضر رسماً للبيت وقائمة بالأثاث.",
+					"second": "نضع مخططاً للغرفة معاً.",
+					"outcome": "رسم يمكنك أخذه معك"
+				}
+			],
+			"firstLabel": "أنت",
+			"secondLabel": "نحن",
+			"heading": "كيف نعمل",
+			"numbered": true
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "最初の打ち合わせ",
+					"first": "間取り図と家具のリストを持参してください。",
+					"second": "部屋のレイアウトを二通り考えます。",
+					"outcome": "お持ち帰りいただけるスケッチ"
+				}
+			],
+			"firstLabel": "お客様",
+			"secondLabel": "私たち",
+			"heading": "作業の流れ"
+		}
+	},
+	"large-print": {
+		"props": {
+			"stages": [
+				{
+					"title": "At the table",
+					"first": "Bring a plan of the house and a list of the things you want to keep.",
+					"second": "We try two ways to lay out the room on tracing paper.",
+					"outcome": "A sketch to take home",
+					"id": "stage-1"
+				},
+				{
+					"title": "Back in the room",
+					"first": "Mark out the new layout with masking tape. Try it with all the doors open.",
+					"second": "We turn your notes into a measured plan and a list of materials.",
+					"outcome": "A drawing for the joiner",
+					"id": "stage-2"
+				},
+				{
+					"title": "On site",
+					"first": "Choose a date for the fitting and clear the room.",
+					"second": "We check the fit with the joiner and show you how to care for the timber.",
+					"outcome": "A room ready to use",
+					"id": "stage-3"
+				}
+			],
+			"numbered": true,
+			"outcomeStyle": "line"
+		},
+		"overrides": { "first": { "base": { "textStyle": { "token": "text.h3" } } } }
+	}
+}

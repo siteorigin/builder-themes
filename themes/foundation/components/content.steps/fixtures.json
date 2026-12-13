@@ -362,7 +362,7 @@
     "overrides": {
       "container": {
         "base": {
-          "var:headingShare": 5
+          "var:headingShare": 7
         }
       }
     }
@@ -441,5 +441,714 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "steps": [], "lead": "", "eyebrow": "", "heading": "" },
+    "variants": { "layout": "default", "tone": "default" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "blank-steps": {
+    "props": {
+      "steps": [
+        { "timing": "", "title": "", "description": "", "linkLabel": "", "icon": "check", "link": { "type": "none", "target": "" } },
+        { "timing": "", "title": "", "description": "", "linkLabel": "", "icon": "check", "link": { "type": "none", "target": "" } }
+      ],
+      "lead": "",
+      "eyebrow": "",
+      "heading": ""
+    },
+    "variants": { "layout": "default", "tone": "default" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "single": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        }
+      ],
+      "heading": "A place to start",
+      "lead": ""
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "one-split": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        }
+      ],
+      "heading": "Drawings to keep",
+      "lead": ""
+    },
+    "variants": { "layout": "split", "tone": "default" }
+  },
+  "two": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        }
+      ],
+      "markerStyle": "number"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "timeline": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ],
+      "actionLabel": "Get in touch",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "actionStyle": "secondary"
+    },
+    "variants": { "layout": "timeline", "tone": "muted" }
+  },
+  "timed": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ],
+      "actionLabel": "Meet the designers",
+      "actionLink": { "type": "url", "target": "https://example.com/team" },
+      "actionStyle": "text"
+    },
+    "variants": { "layout": "split", "tone": "default" }
+  },
+  "linked-cards": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ]
+    },
+    "variants": { "layout": "cards", "tone": "inverse" }
+  },
+  "plain-cards": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ],
+      "markerStyle": "none"
+    },
+    "variants": { "layout": "cards", "tone": "muted" }
+  },
+  "narrow-column": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ]
+    },
+    "variants": { "layout": "default", "tone": "default" },
+    "overrides": { "container": { "base": { "maxWidth": "24rem" } } }
+  },
+  "narrow-split": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ]
+    },
+    "variants": { "layout": "split", "tone": "muted" },
+    "overrides": { "container": { "base": { "maxWidth": "32rem" } } }
+  },
+  "maximum-links": {
+    "props": {
+      "steps": [
+        {
+          "icon": "ruler",
+          "title": "Measure",
+          "description": "Every wall, pipe and socket.",
+          "linkLabel": "Read about measure",
+          "link": { "type": "url", "target": "https://example.com/read/0" }
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Design",
+          "description": "Two layouts drawn to scale.",
+          "linkLabel": "Read about design",
+          "link": { "type": "url", "target": "https://example.com/read/1" }
+        },
+        {
+          "icon": "palette",
+          "title": "Choose finishes",
+          "description": "Doors, worktops and handles.",
+          "linkLabel": "Read about choose finishes",
+          "link": { "type": "url", "target": "https://example.com/read/2" }
+        },
+        {
+          "icon": "truck",
+          "title": "Deliver",
+          "description": "Units arrive the week before.",
+          "linkLabel": "Read about deliver",
+          "link": { "type": "url", "target": "https://example.com/read/3" }
+        },
+        {
+          "icon": "hammer",
+          "title": "Fit",
+          "description": "Five to eight working days.",
+          "linkLabel": "Read about fit",
+          "link": { "type": "url", "target": "https://example.com/read/4" }
+        },
+        {
+          "icon": "sparkles",
+          "title": "Hand over",
+          "description": "Cleaned, tested and signed off.",
+          "linkLabel": "Read about hand over",
+          "link": { "type": "url", "target": "https://example.com/read/5" }
+        }
+      ],
+      "heading": "A kitchen in six steps",
+      "lead": ""
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "no-icons": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ],
+      "markerStyle": "none"
+    },
+    "variants": { "layout": "split", "tone": "default" }
+  },
+  "no-intro": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "url", "target": "https://example.com/steps/1" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "lead": ""
+    },
+    "variants": { "layout": "split", "tone": "inverse" }
+  },
+  "mixed": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        { "timing": "", "title": "", "description": "", "linkLabel": "", "icon": "check", "link": { "type": "none", "target": "" } },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "url", "target": "https://example.com/steps/2" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "url", "target": "https://example.com/steps/3" }
+        }
+      ]
+    },
+    "variants": { "layout": "default", "tone": "muted" }
+  },
+  "unlinked": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "15 minutes",
+          "linkLabel": "Book the call",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "Two hours",
+          "linkLabel": "Plan your visit",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "Six to ten weeks",
+          "linkLabel": "See a set of drawings",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "By arrangement",
+          "linkLabel": "Meet the team",
+          "link": { "type": "none", "target": "" }
+        }
+      ],
+      "actionLabel": "Call us",
+      "actionLink": { "type": "none", "target": "" }
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "cta-alone": {
+    "props": {
+      "steps": [],
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "actionLabel": "Choose a time",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "unbroken": {
+    "props": {
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "ArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrangeArrange",
+          "description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+          "timing": "AppointmentAppointmentAppointmentAppointmentAppointmentAppointmentAppointment",
+          "linkLabel": "ReadMoreReadMoreReadMoreReadMoreReadMoreReadMoreReadMoreReadMoreReadMoreReadMore",
+          "link": { "type": "url", "target": "https://example.com/steps/0" }
+        },
+        {
+          "id": "item-2",
+          "icon": "ruler",
+          "title": "A visit to your home",
+          "description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+          "timing": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and drawings",
+          "description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+          "timing": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-4",
+          "icon": "house",
+          "title": "Build and handover",
+          "description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+          "timing": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "variants": { "layout": "split", "tone": "inverse" },
+    "overrides": { "container": { "base": { "var:headingShare": 7 } } }
+  },
+  "rtl-timeline": {
+    "lang": "ar",
+    "props": {
+      "steps": [
+        {
+          "icon": "phone",
+          "title": "مكالمة قصيرة",
+          "description": "ربع ساعة على الهاتف عن غرفك وموعدك وميزانيتك التقريبية.",
+          "timing": "١٢:٣٠–١٣:٣٠"
+        },
+        {
+          "icon": "ruler",
+          "title": "زيارة إلى منزلك",
+          "description": "ساعتان برسوم ثابتة: نقيس ونستمع ونترك لك قائمة مكتوبة بالأولويات.",
+          "timing": "١٢:٣٠–١٣:٣٠"
+        },
+        {
+          "icon": "pen-tool",
+          "title": "التصميم والرسومات",
+          "description": "من ستة إلى عشرة أسابيع من المخططات والتشطيبات والمراجعات المركزة.",
+          "timing": "١٢:٣٠–١٣:٣٠"
+        },
+        {
+          "icon": "house",
+          "title": "التنفيذ والتسليم",
+          "description": "ندير الحرفيين ونرسل إليك تحديثًا قصيرًا كل أسبوع حتى التسليم.",
+          "timing": "١٢:٣٠–١٣:٣٠"
+        }
+      ],
+      "heading": "برنامج الزيارة",
+      "eyebrow": "",
+      "lead": ""
+    },
+    "variants": { "layout": "timeline", "tone": "inverse" }
+  },
+  "six-cards": {
+    "props": {
+      "steps": [
+        { "icon": "ruler", "title": "Measure", "description": "Every wall, pipe and socket." },
+        { "icon": "pen-tool", "title": "Design", "description": "Two layouts drawn to scale." },
+        { "icon": "palette", "title": "Choose finishes", "description": "Doors, worktops and handles." },
+        { "icon": "truck", "title": "Deliver", "description": "Units arrive the week before." },
+        { "icon": "hammer", "title": "Fit", "description": "Five to eight working days." },
+        { "icon": "sparkles", "title": "Hand over", "description": "Cleaned, tested and signed off." }
+      ],
+      "heading": "Fitting the kitchen",
+      "lead": "",
+      "markerStyle": "icon"
+    },
+    "variants": { "layout": "cards", "tone": "default" }
+  },
+  "five-cards": {
+    "props": {
+      "steps": [
+        { "icon": "ruler", "title": "Measure", "description": "Every wall, pipe and socket." },
+        { "icon": "pen-tool", "title": "Design", "description": "Two layouts drawn to scale." },
+        { "icon": "palette", "title": "Choose finishes", "description": "Doors, worktops and handles." },
+        { "icon": "truck", "title": "Deliver", "description": "Units arrive the week before." },
+        { "icon": "hammer", "title": "Fit", "description": "Five to eight working days." }
+      ],
+      "heading": "Getting the room ready",
+      "lead": ""
+    },
+    "variants": { "layout": "cards" }
   }
 }

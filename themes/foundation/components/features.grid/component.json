@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-color logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"description": "Services and benefits in open columns, ruled rows or beside a pinned heading. Use icons, a shared photo crop, small logos or type on its own.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -18,13 +18,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "What we do"
+			"default": "What we do",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Services shaped around your project",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,7 +65,8 @@
 			"label": "Supporting text",
 			"default": "Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"items": {
 			"type": "list",
@@ -82,25 +85,29 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-color logo, app icon or thumbnail shown in place of the icon. A landscape picture (from 4:3 to 5:2, like most photos and screenshots) runs across the card; a portrait, a square, a logo or a wordmark shows as a small mark."
+					"description": "A photograph normally fills the column. Choose Small marks for logos or artwork that should keep its whole shape."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
 					"default": "Service",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 150
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Describe what this service includes and who it is for.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 600
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 80,
+					"description": "Name the page or action. The link appears once it has a label and destination."
 				},
 				"link": {
 					"type": "link",
@@ -206,6 +213,104 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"visual": {
+			"type": "enum",
+			"label": "Card pictures",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Picture or icon"
+				},
+				{
+					"value": "pictures",
+					"label": "Pictures only"
+				},
+				{
+					"value": "marks",
+					"label": "Small marks"
+				},
+				{
+					"value": "icons",
+					"label": "Icons only"
+				},
+				{
+					"value": "none",
+					"label": "Text only"
+				}
+			],
+			"description": "Picture or icon uses the icon wherever a picture is missing. Small marks fit the whole picture at a common height."
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Landscape 4∶3"
+				},
+				{
+					"value": "wide",
+					"label": "Wide 16∶9"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait 4∶5"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "visual",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "visual",
+						"equals": "pictures"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					},
+					"value": "square"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": "square"
+				}
+			]
+		},
+		"linkStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -319,7 +424,7 @@
 												},
 												{
 													"kind": "link",
-													"id": "md-link",
+													"id": "cardLink",
 													"link": {
 														"$item": "link"
 													},
@@ -364,7 +469,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the Heading pinned beside cards layout, from tablet up; the cards take the rest.",
+					"description": "Width out of twelve columns for a pinned heading or the start of a ruled row. A single service also uses these proportions.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -507,7 +612,12 @@
 			"nodeId": "cardImage",
 			"label": "Card picture",
 			"styleControls": [
-				"height"
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -520,6 +630,23 @@
 				"width",
 				"height"
 			]
+		},
+		"cardFrame": {
+			"nodeId": "cardFrame",
+			"label": "Card picture frame",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Card action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -582,6 +709,9 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"ledger": {
+					"label": "Ruled list"
 				}
 			}
 		}
@@ -593,29 +723,6 @@
 			"so-section"
 		],
 		"part": "root",
-		"rules": {
-			"base": {
-				"background": {
-					"token": "color.background"
-				},
-				"color": {
-					"token": "color.text"
-				}
-			},
-			"tone-muted": {
-				"background": {
-					"token": "color.surface-alt"
-				}
-			},
-			"tone-inverse": {
-				"background": {
-					"token": "color.inverse"
-				},
-				"color": {
-					"token": "color.on-inverse"
-				}
-			}
-		},
 		"children": [
 			{
 				"tag": "div",
@@ -630,76 +737,102 @@
 							"features__intro"
 						],
 						"part": "intro",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"features__intro-split"
+								],
+								"part": "introSplit",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"features__intro-title"
+										],
+										"part": "introHeading",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"features__eyebrow"
+												],
+												"text": {
+													"prop": "eyebrow"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												}
+											},
+											{
+												"tag": "h2",
+												"classes": [
+													"features__heading"
+												],
+												"part": "heading",
+												"text": {
+													"prop": "heading",
+													"tagProp": "headingLevel"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.h2"
+													}
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"features__intro-copy"
+										],
+										"part": "introCopy",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"features__lead"
+												],
+												"part": "lead",
+												"text": {
+													"prop": "lead"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.lead",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												}
+											}
+										]
+									}
+								]
+							}
+						],
 						"rules": {
 							"layout-sticky-split@tablet": {
 								"position": "sticky",
 								"top": "calc(var(--so-header-offset, 4.5rem) + 1.5rem)"
 							}
-						},
-						"children": [
-							{
-								"tag": "p",
-								"classes": [
-									"features__eyebrow"
-								],
-								"rules": {
-									"base": {
-										"textStyle": "text.eyebrow",
-										"color": {
-											"token": "color.brand"
-										}
-									},
-									"tone-inverse": {
-										"color": {
-											"token": "color.accent"
-										}
-									}
-								},
-								"text": {
-									"prop": "eyebrow"
-								}
-							},
-							{
-								"tag": "h2",
-								"classes": [
-									"features__heading"
-								],
-								"part": "heading",
-								"rules": {
-									"base": {
-										"textStyle": "text.h2"
-									}
-								},
-								"text": {
-									"prop": "heading",
-									"tagProp": "headingLevel"
-								}
-							},
-							{
-								"tag": "p",
-								"classes": [
-									"features__lead"
-								],
-								"part": "lead",
-								"rules": {
-									"base": {
-										"textStyle": "text.lead",
-										"color": {
-											"token": "color.muted"
-										}
-									},
-									"tone-inverse": {
-										"color": {
-											"token": "color.on-inverse"
-										},
-										"opacity": 0.78
-									}
-								},
-								"text": {
-									"prop": "lead"
-								}
-							}
-						]
+						}
 					},
 					{
 						"tag": "ul",
@@ -722,14 +855,14 @@
 											"features__title"
 										],
 										"part": "cardTitle",
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										},
 										"rules": {
 											"base": {
 												"textStyle": "text.h3"
 											}
-										},
-										"text": {
-											"field": "title",
-											"itemHeading": true
 										}
 									},
 									{
@@ -738,6 +871,9 @@
 											"features__text"
 										],
 										"part": "cardText",
+										"text": {
+											"field": "description"
+										},
 										"rules": {
 											"base": {
 												"color": {
@@ -747,12 +883,8 @@
 											"tone-inverse": {
 												"color": {
 													"token": "color.on-inverse"
-												},
-												"opacity": 0.78
+												}
 											}
-										},
-										"text": {
-											"field": "description"
 										}
 									}
 								]
@@ -761,7 +893,30 @@
 					}
 				]
 			}
-		]
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
 	},
 	"examples": [
 		{
@@ -789,5 +944,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }

@@ -28,7 +28,8 @@
 			"default": {
 				"assetId": null,
 				"alt": ""
-			}
+			},
+			"description": "If the logo stands alone, use the words on it as its alternative text. Beside a visible site name the logo is decorative."
 		},
 		"showSiteName": {
 			"type": "boolean",
@@ -85,7 +86,8 @@
 			"default": [],
 			"max": 40,
 			"maxTopLevel": 10,
-			"titleField": "label"
+			"titleField": "label",
+			"description": "Give each page a short, distinct label. A link can sit under the one above it. The header switches to a menu button when the row fills up."
 		},
 		"ctaLabel": {
 			"type": "string",
@@ -100,7 +102,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Action"
+			"group": "Action",
+			"description": "Choose a destination for the action. The button appears once you have given it both a label and a link."
 		},
 		"ctaStyle": {
 			"type": "enum",
@@ -146,7 +149,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Notice"
+			"group": "Notice",
+			"description": "A notice can stand alone. To add a link after the message, supply both a label and a destination."
 		},
 		"noticeEndDate": {
 			"type": "string",
@@ -182,7 +186,8 @@
 		"sticky": {
 			"type": "boolean",
 			"label": "Stick to top while scrolling",
-			"default": true
+			"default": true,
+			"description": "Keep the navigation in reach as visitors read. The notice scrolls away with the page."
 		}
 	},
 	"parts": {

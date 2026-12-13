@@ -11,6 +11,7 @@
 
 	let {
 		showCompareAt = true,
+		variant_size = 'body',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -19,7 +20,7 @@
 	const shop = productAround();
 </script>
 
-<div class={['product-price', so_o?.root, className]} id={so_id}>
+<div class={['product-price', `product-price--size-${variant_size}`, so_o?.root, className]} id={so_id}>
 	{#if shop}
 		<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} {showCompareAt} compareClass={so_o?.compare} />
 	{:else}

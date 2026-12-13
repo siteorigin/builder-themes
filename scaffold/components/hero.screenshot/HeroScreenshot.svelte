@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Screenshot hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in a
+	 * Showcase hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in a
 	 * frame with a caption under it. The window frame shows the frame's title above the picture; the plain frame leaves
 	 * it out. Its layout and frame options are modifier classes for the theme to design. It keeps the
 	 * contract and carries no design: redesign it in the theme's own language.
@@ -22,6 +22,8 @@
 		image = { src: null, alt: '' },
 		frameTitle = 'Window title',
 		caption = 'A caption that says what the picture shows.',
+		imageCrop = 'adaptive',
+		captionPosition = 'auto',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -42,6 +44,8 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		`hero--crop-${imageCrop}`,
+		`hero--caption-${captionPosition}`,
 		so_o?.root,
 		className
 	]}

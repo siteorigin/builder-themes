@@ -1,0 +1,46 @@
+{
+  "rtl": {
+    "lang": "ar",
+    "props": {}
+  },
+  "dropdowns-rtl": {
+    "lang": "ar",
+    "props": {},
+    "variants": { "presentation": "dropdowns" }
+  },
+  "swatches-rtl": {
+    "lang": "ar",
+    "props": {},
+    "variants": { "presentation": "swatches" }
+  },
+  "narrow": {
+    "props": {},
+    "overrides": { "root": { "base": { "paddingInline": { "token": "space.lg" } } } }
+  },
+  "large": {
+    "props": {},
+    "overrides": { "option": { "base": { "textStyle": { "token": "text.lead" } } } }
+  },
+  "panel": {
+    "props": {},
+    "variants": { "presentation": "swatches" },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": { "token": "space.lg" },
+          "paddingInline": { "token": "space.lg" },
+          "background": { "token": "color.surface-alt" }
+        }
+      }
+    }
+  },
+  "stacked-swatches": {
+    "props": {},
+    "variants": { "presentation": "swatches", "layout": "stacked" }
+  },
+  "stacked-rtl": {
+    "lang": "ar",
+    "props": {},
+    "variants": { "layout": "stacked" }
+  }
+}

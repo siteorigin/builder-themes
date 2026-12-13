@@ -1,0 +1,93 @@
+{
+	"empty": {
+		"props": { "points": [], "eyebrow": "", "heading": "", "lead": "" },
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"one": {
+		"props": {
+			"points": [
+				{
+					"title": "First point",
+					"text": "A sentence with the details.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-1"
+				}
+			]
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"maximum": {
+		"props": {
+			"points": [
+				{ "title": "Opening 1", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 2", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 3", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 4", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 5", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 6", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 7", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 8", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 9", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 10", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 11", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 12", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 13", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 14", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 15", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } },
+				{ "title": "Opening 16", "text": "More detail about this point.", "linkLabel": "", "link": { "type": "none", "target": "" } }
+			]
+		},
+		"variants": { "layout": "columns", "tone": "default" }
+	},
+	"ruled": {
+		"props": {
+			"points": [
+				{
+					"title": "First point",
+					"text": "A sentence with the details.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-1"
+				},
+				{
+					"title": "Second point",
+					"text": "A little more detail about this point.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" },
+					"id": "point-2"
+				}
+			],
+			"numbered": true,
+			"showRules": true,
+			"ruleStyle": "strong"
+		},
+		"variants": { "layout": "ledger", "tone": "inverse" }
+	},
+	"link": {
+		"props": {
+			"points": [
+				{
+					"title": "An opening phrase",
+					"text": "and more details.",
+					"linkLabel": "Read more",
+					"link": { "type": "url", "target": "https://example.com/contact" }
+				}
+			]
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"long-copy": {
+		"props": {
+			"points": [
+				{
+					"title": "This is a long opening phrase",
+					"text": "with more than one line of detail that should wrap beside the opening words on a phone or in a narrow column.",
+					"linkLabel": "",
+					"link": { "type": "none", "target": "" }
+				}
+			]
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	}
+}

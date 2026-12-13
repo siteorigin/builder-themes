@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Contact",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Send us a message",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,10 +68,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us which rooms you are planning and roughly when, and we will reply within two working days.",
+			"default": "Which rooms are you working on? Tell us what you’d like to change and when you hope to start.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"fields": {
 			"type": "list",
@@ -80,7 +83,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Field",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Give each field a short question or label. A checkbox needs the exact statement visitors will agree to."
 				},
 				"name": {
 					"type": "string",
@@ -208,7 +212,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
+					"description": "Add a note below the answer, such as “Include the area code”. For uploads, describe the kinds and sizes of files your service accepts."
 				},
 				"value": {
 					"type": "string",
@@ -254,6 +258,66 @@
 			"max": 12,
 			"titleField": "label"
 		},
+		"fieldStyle": {
+			"type": "enum",
+			"label": "Field edges",
+			"default": "boxed",
+			"options": [
+				{
+					"value": "boxed",
+					"label": "Box"
+				},
+				{
+					"value": "underline",
+					"label": "Underline"
+				}
+			],
+			"group": "Display"
+		},
+		"pairFields": {
+			"type": "boolean",
+			"label": "Pair short fields when they fit",
+			"default": true,
+			"group": "Display"
+		},
+		"messageRows": {
+			"type": "number",
+			"label": "Lines in long answers",
+			"group": "Display",
+			"default": 5,
+			"min": 2,
+			"max": 12,
+			"step": 1
+		},
+		"buttonAlign": {
+			"type": "enum",
+			"label": "Button position",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "start",
+					"label": "Start"
+				},
+				{
+					"value": "center",
+					"label": "Centre"
+				},
+				{
+					"value": "end",
+					"label": "End"
+				},
+				{
+					"value": "fill",
+					"label": "Full width"
+				}
+			],
+			"group": "Display",
+			"description": "Automatic follows the introduction’s alignment. On small screens the button fills the form."
+		},
 		"provider": {
 			"type": "enum",
 			"label": "Form service",
@@ -279,14 +343,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -301,14 +383,24 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 96
 		},
 		"successMessage": {
 			"type": "string",
@@ -331,7 +423,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Tell visitors how you will use their answers. You can include a link to your privacy policy. This appears above the button.",
 			"group": "Messages"
 		},
 		"redirect": {
@@ -495,6 +587,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -525,6 +626,28 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Text beside form"
+				},
+				"form-first": {
+					"label": "Form beside text"
+				},
+				"stacked": {
+					"label": "Stacked"
+				},
+				"centered": {
+					"label": "Centred introduction"
+				},
+				"wide": {
+					"label": "Wide stack"
 				}
 			}
 		}

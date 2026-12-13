@@ -1,0 +1,333 @@
+{
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "" }
+  },
+  "empty-intro": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    }
+  },
+  "page-title": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "headingLevel": "h1"
+    }
+  },
+  "with-intro": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "one-item": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "count": 1 }
+  },
+  "no-title": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    }
+  },
+  "no-image": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Making room",
+      "heading": "How to read a floor plan, arrange a room and find space for a chair you promised yourself years ago",
+      "lead": "We start the week with one drawing on the table. Here are four things we learned when we took those drawings to the houses and walked the routes we had marked out on paper."
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "دفتر الملاحظات",
+      "heading": "كيف نسكن الغرف الصغيرة",
+      "lead": "ملاحظات من الغرف التي نعمل فيها ومن طاولة الرسم."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": { "heading": "工房で書いたこと", "eyebrow": "日記" }
+  },
+  "narrow": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "overrides": { "container": { "base": { "maxWidth": "20rem" } } }
+  },
+  "narrow-inverse": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "variants": { "tone": "inverse" },
+    "overrides": { "container": { "base": { "maxWidth": "24rem" } } }
+  },
+  "filtered-empty": {
+    "props": { "category": "Studio visits" }
+  },
+  "filtered": {
+    "props": { "category": "Planning", "tag": "reading", "heading": "Reading corners" }
+  },
+  "max-items": {
+    "props": { "count": 24, "columns": "4", "showReadMore": true }
+  },
+  "card-pair": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "columns": "2",
+      "count": 2
+    },
+    "variants": { "tone": "muted" }
+  },
+  "two-items": {
+    "props": { "count": 2 }
+  },
+  "four-items": {
+    "props": { "count": 4 }
+  },
+  "five-items": {
+    "props": { "count": 5 }
+  },
+  "six-items": {
+    "props": { "count": 6, "columns": "4" }
+  },
+  "eight-items": {
+    "props": { "count": 8, "columns": "4", "showReadMore": true },
+    "variants": { "tone": "inverse" }
+  },
+  "featured-grid": {
+    "props": { "count": 4 },
+    "variants": { "layout": "featured" }
+  },
+  "eight-featured": {
+    "props": { "count": 8, "columns": "2" },
+    "variants": { "layout": "featured" }
+  },
+  "eight-index": {
+    "props": { "count": 8, "columns": "4" },
+    "variants": { "layout": "featured" }
+  },
+  "spread": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "headingLevel": "h1",
+      "count": 4
+    },
+    "variants": { "layout": "featured" }
+  },
+  "spread-big": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "headingLevel": "h1",
+      "count": 4
+    },
+    "variants": { "layout": "featured" },
+    "overrides": { "spread": { "base": { "var:featuredShare": 8 } } }
+  },
+  "spread-two": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "headingLevel": "h1",
+      "count": 2
+    },
+    "variants": { "layout": "featured" }
+  },
+  "spread-one": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "headingLevel": "h1",
+      "count": 1
+    },
+    "variants": { "layout": "featured" }
+  },
+  "spread-rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "دفتر الملاحظات",
+      "heading": "كيف نسكن الغرف الصغيرة",
+      "lead": "ملاحظات من الغرف التي نعمل فيها ومن طاولة الرسم.",
+      "headingLevel": "h1",
+      "count": 4
+    },
+    "variants": { "layout": "featured" }
+  },
+  "no-image-spread": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "headingLevel": "h1",
+      "count": 4
+    },
+    "variants": { "layout": "featured" }
+  },
+  "long-spread": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "headingLevel": "h1",
+      "count": 4
+    },
+    "variants": { "layout": "featured", "tone": "inverse" }
+  },
+  "long-alternating": {
+    "props": {
+      "eyebrow": "Making room",
+      "heading": "How to read a floor plan, arrange a room and find space for a chair you promised yourself years ago",
+      "lead": "We start the week with one drawing on the table. Here are four things we learned when we took those drawings to the houses and walked the routes we had marked out on paper.",
+      "showReadMore": true,
+      "readMoreLabel": "Continue with this room and find all the drawings"
+    },
+    "variants": { "layout": "alternating" }
+  },
+  "alternating": {
+    "props": { "count": 6, "showExcerpt": false },
+    "variants": { "layout": "alternating" }
+  },
+  "masonry-four": {
+    "props": { "count": 9, "columns": "4" },
+    "variants": { "layout": "masonry" }
+  },
+  "masonry-two": {
+    "props": { "count": 5, "columns": "2" },
+    "variants": { "layout": "masonry", "tone": "inverse" }
+  },
+  "text-only": {
+    "props": { "showReadMore": true, "showCategories": false },
+    "variants": { "layout": "text" }
+  },
+  "no-metadata": {
+    "props": { "showExcerpt": false, "showDate": false, "showCategories": false, "showAuthor": false }
+  },
+  "empty-label": {
+    "props": { "showReadMore": true, "readMoreLabel": "" }
+  },
+  "date-only": {
+    "props": { "showExcerpt": false, "showAuthor": false, "showCategories": false },
+    "variants": { "layout": "image-left" }
+  },
+  "byline-only": {
+    "props": { "showDate": false, "showCategories": false },
+    "variants": { "layout": "image-right", "tone": "muted" }
+  },
+  "wide": {
+    "props": { "imageShape": "16/9" }
+  },
+  "portrait": {
+    "props": { "imageShape": "3/4" }
+  },
+  "classic": {
+    "props": { "imageShape": "4/3" }
+  },
+  "square": {
+    "props": { "imageShape": "1/1" }
+  },
+  "landscape": {
+    "props": { "imageShape": "3/2" },
+    "variants": { "layout": "standard" }
+  },
+  "empty-page": {
+    "props": { "heading": "From the workshop", "headingLevel": "h1" },
+    "variants": { "tone": "muted" }
+  },
+  "empty-category": {
+    "props": {
+      "heading": "Light studies",
+      "category": "Light",
+      "showEmpty": true,
+      "emptyMessage": "Our next notes on light and shadow will appear here."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "empty-no-message": {
+    "props": { "heading": "Journal", "showEmpty": true, "emptyMessage": "" }
+  },
+  "empty-rtl": {
+    "lang": "ar",
+    "props": { "heading": "المجلة", "showEmpty": true, "emptyMessage": "لا توجد مقالات هنا حتى الآن." }
+  },
+  "empty-without-intro": {
+    "props": { "heading": "", "lead": "", "eyebrow": "", "showEmpty": true }
+  },
+  "uncropped": {
+    "props": { "imageShape": "original" }
+  },
+  "index": {
+    "props": { "count": 4 },
+    "variants": { "layout": "index" }
+  },
+  "index-type": {
+    "props": { "count": 4, "showReadMore": true, "thumbnails": false },
+    "variants": { "layout": "index", "tone": "muted" }
+  },
+  "eight-dates": {
+    "props": { "count": 8, "showAuthor": false, "showExcerpt": true, "imageShape": "16/9" },
+    "variants": { "layout": "index" }
+  },
+  "index-no-meta": {
+    "props": { "showAuthor": false, "showDate": false, "imageShape": "3/4" },
+    "variants": { "layout": "index" }
+  },
+  "long-index": {
+    "props": { "showExcerpt": true, "showReadMore": true },
+    "variants": { "layout": "index", "tone": "inverse" }
+  },
+  "rtl-index": {
+    "lang": "ar",
+    "props": { "heading": "كيف نسكن الغرف الصغيرة" },
+    "variants": { "layout": "index", "tone": "inverse" }
+  },
+  "eight-square": {
+    "props": { "count": 8, "imageShape": "1/1" },
+    "variants": { "layout": "featured" }
+  },
+  "narrow-index": {
+    "props": {},
+    "variants": { "layout": "index" },
+    "overrides": { "container": { "base": { "maxWidth": "16rem" } } }
+  },
+  "index-one": {
+    "props": { "count": 1, "showAuthor": false, "showCategories": false },
+    "variants": { "layout": "index" }
+  },
+  "five-four": {
+    "props": { "columns": "4", "count": 5 }
+  },
+  "grid-pair-last": {
+    "props": { "columns": "2", "count": 3 }
+  },
+  "tiny-index": {
+    "props": { "count": 2 },
+    "variants": { "layout": "index" },
+    "overrides": { "container": { "base": { "maxWidth": "14rem" } } }
+  }
+}

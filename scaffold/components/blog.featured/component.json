@@ -28,12 +28,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,7 +73,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
 		},
 		"collection": {
 			"type": "string",
@@ -159,12 +162,153 @@
 			"titleField": "title",
 			"min": 0,
 			"feed": "entries"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			],
+			"description": "Crop the image or leave it in its own proportions. Layout default is landscape beside the text and wide above it.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Read more",
+			"default": false,
+			"description": "A cue under the excerpt, part of the same link as the title.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "Read more",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 80
+		},
+		"framed": {
+			"type": "boolean",
+			"label": "Coloured surround",
+			"default": true,
+			"group": "Layout options",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					},
+					"value": false
+				}
+			]
+		},
+		"showEmpty": {
+			"type": "boolean",
+			"label": "Keep section when empty",
+			"default": false,
+			"group": "Entries shown",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "headingLevel",
+						"equals": "h1"
+					},
+					"value": true
+				}
+			]
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Empty message",
+			"default": "There are no posts here yet.",
+			"group": "Entries shown",
+			"multiline": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEmpty",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 300
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"emptyMessage"
 	],
 	"outline": {
 		"root": {
@@ -345,14 +489,14 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the Image left layout, from tablet up; the text takes the rest.",
+					"description": "The picture’s share of the space beside the text. The title keeps enough space to read.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
 					"default": 6,
 					"presets": [
 						{
-							"value": 5,
+							"value": 4,
 							"label": "Wide text"
 						},
 						{
@@ -360,7 +504,7 @@
 							"label": "Equal"
 						},
 						{
-							"value": 7,
+							"value": 8,
 							"label": "Wide picture"
 						}
 					]
@@ -420,6 +564,23 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Empty message",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -461,8 +622,14 @@
 				"image-left": {
 					"label": "Image left"
 				},
+				"image-right": {
+					"label": "Image right"
+				},
 				"standard": {
-					"label": "Standard"
+					"label": "Image above"
+				},
+				"text": {
+					"label": "Text only"
 				}
 			}
 		}

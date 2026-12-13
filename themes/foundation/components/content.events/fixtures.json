@@ -1,0 +1,1550 @@
+{
+	"empty": {
+		"props": { "heading": "", "eyebrow": "", "lead": "", "events": [] }
+	},
+	"no-events": {
+		"props": { "events": [] }
+	},
+	"blank-row": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"events": [
+				{
+					"id": "event-1",
+					"date": "Next week",
+					"time": "",
+					"title": "",
+					"group": "Orphaned category",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"events": [
+				{
+					"id": "june-0",
+					"date": "1 June",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "june-1",
+					"date": "2 June",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "june-2",
+					"date": "3 June",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				},
+				{
+					"id": "june-3",
+					"date": "4 June",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "june-4",
+					"date": "5 June",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "june-5",
+					"date": "6 June",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				},
+				{
+					"id": "june-6",
+					"date": "7 June",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "june-7",
+					"date": "8 June",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "june-8",
+					"date": "9 June",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				},
+				{
+					"id": "june-9",
+					"date": "10 June",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "june-10",
+					"date": "11 June",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "june-11",
+					"date": "12 June",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				},
+				{
+					"id": "june-12",
+					"date": "13 June",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "june-13",
+					"date": "14 June",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "june-14",
+					"date": "15 June",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				},
+				{
+					"id": "june-15",
+					"date": "16 June",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "june-16",
+					"date": "17 June",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "june-17",
+					"date": "18 June",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				},
+				{
+					"id": "june-18",
+					"date": "19 June",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "june-19",
+					"date": "20 June",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "june-20",
+					"date": "21 June",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				},
+				{
+					"id": "june-21",
+					"date": "22 June",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "june-22",
+					"date": "23 June",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "june-23",
+					"date": "24 June",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		},
+		"variants": { "layout": "posters" }
+	},
+	"no-images": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		},
+		"variants": { "layout": "posters", "tone": "muted" }
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		}
+	},
+	"no-dates": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "",
+					"time": "",
+					"title": "Drop in for a coffee",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "event-2",
+					"date": "",
+					"time": "",
+					"title": "Bring a plan",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "Ask us first",
+					"actionLink": { "type": "email", "target": "studio@example.com" }
+				}
+			]
+		}
+	},
+	"some-dates": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "",
+					"time": "Every morning",
+					"title": "Draw a chair",
+					"group": "",
+					"place": "Online",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "event-3",
+					"date": "Every Friday",
+					"time": "",
+					"title": "Ask about the model",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"only-title": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "",
+					"time": "",
+					"title": "Plan a room in card",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			],
+			"heading": "",
+			"eyebrow": "",
+			"lead": ""
+		},
+		"variants": { "layout": "compact" }
+	},
+	"no-links": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				}
+			]
+		}
+	},
+	"photos": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		}
+	},
+	"compact": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		},
+		"variants": { "layout": "compact", "tone": "muted" }
+	},
+	"landscape": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			],
+			"imageShape": "landscape"
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"portrait": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			],
+			"imageShape": "portrait"
+		},
+		"variants": { "layout": "posters" }
+	},
+	"poster": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		},
+		"variants": { "layout": "posters", "tone": "inverse" }
+	},
+	"poster-pair": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				}
+			]
+		},
+		"variants": { "layout": "posters" }
+	},
+	"missing-second": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		},
+		"variants": { "layout": "posters" }
+	},
+	"no-filter": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			],
+			"showFilters": false
+		},
+		"variants": { "layout": "posters" }
+	},
+	"no-pictures": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			],
+			"showImages": false
+		}
+	},
+	"one-category": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		}
+	},
+	"blank-category": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				},
+				{
+					"id": "event-4",
+					"date": "Every night",
+					"time": "",
+					"title": "Evening walk",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"whitespace": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": " Open studio  ",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "   ",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "The last weekend of every other month from March through to September",
+					"time": "11:30am to half past two in the afternoon (local time)",
+					"title": "How to read a floor plan before you put a single mark on the paper",
+					"group": "DrawingAndRoomPlanningForFamiliesAndFirstTimeBuyers",
+					"place": "The reading room above the old tea shop, at the bottom of the hill opposite the old post office",
+					"summary": "Bring a drawing of the house, however rough it is. We will work out which details you need to show, how to draw a door that opens and where to write a measurement so that you can read it.",
+					"cost": "The fee includes all materials and a light lunch.",
+					"image": {
+						"assetId": "@media:plan-floor",
+						"alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+					},
+					"actionLabel": "Ask about bringing a drawing to the next workshop",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "MakeASmallScaleModelOfYourDiningTableBeforeMovingItToTheOtherSideOfTheRoom",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				}
+			]
+		}
+	},
+	"long-poster": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "The last weekend of every other month from March through to September",
+					"time": "11:30am to half past two in the afternoon (local time)",
+					"title": "How to read a floor plan before you put a single mark on the paper",
+					"group": "DrawingAndRoomPlanningForFamiliesAndFirstTimeBuyers",
+					"place": "The reading room above the old tea shop, at the bottom of the hill opposite the old post office",
+					"summary": "Bring a drawing of the house, however rough it is. We will work out which details you need to show, how to draw a door that opens and where to write a measurement so that you can read it.",
+					"cost": "The fee includes all materials and a light lunch.",
+					"image": {
+						"assetId": "@media:plan-floor",
+						"alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+					},
+					"actionLabel": "Ask about bringing a drawing to the next workshop",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "MakeASmallScaleModelOfYourDiningTableBeforeMovingItToTheOtherSideOfTheRoom",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				}
+			]
+		},
+		"variants": { "layout": "posters", "tone": "inverse" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "السبت الأول",
+					"time": "١٠:٠٠ – ١٢:٠٠",
+					"title": "ورشة الضوء",
+					"group": "ورش",
+					"place": "القاعة",
+					"summary": "اختر مكان المصباح في مخطط الغرفة.",
+					"cost": "الدخول مجاني",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "سجّل الآن",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"id": "event-2",
+					"date": "الخميس",
+					"time": "٣ مساءً",
+					"title": "جولة في الاستوديو",
+					"group": "جولات",
+					"place": "الاستوديو",
+					"summary": "تعرف على مواد جديدة.",
+					"cost": "",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "احجز مكانك",
+					"actionLink": { "type": "email", "target": "studio@example.com" }
+				}
+			],
+			"heading": "أنشطة الشهر",
+			"lead": "",
+			"eyebrow": "مواعيد"
+		}
+	},
+	"rtl-poster": {
+		"lang": "ar",
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "السبت الأول",
+					"time": "١٠:٠٠ – ١٢:٠٠",
+					"title": "ورشة الضوء",
+					"group": "ورش",
+					"place": "القاعة",
+					"summary": "اختر مكان المصباح في مخطط الغرفة.",
+					"cost": "الدخول مجاني",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "سجّل الآن",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"id": "event-2",
+					"date": "الخميس",
+					"time": "٣ مساءً",
+					"title": "جولة في الاستوديو",
+					"group": "جولات",
+					"place": "الاستوديو",
+					"summary": "تعرف على مواد جديدة.",
+					"cost": "",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "احجز مكانك",
+					"actionLink": { "type": "email", "target": "studio@example.com" }
+				}
+			],
+			"heading": "أنشطة الشهر",
+			"lead": "",
+			"eyebrow": "مواعيد"
+		},
+		"variants": { "layout": "posters", "tone": "inverse" }
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "毎週土曜日",
+					"time": "午前１０時",
+					"title": "照明を選ぶ",
+					"group": "見学",
+					"place": "工房",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "event-2",
+					"date": "金曜日",
+					"time": "午後４時",
+					"title": "椅子を描く",
+					"group": "体験",
+					"place": "ギャラリー",
+					"summary": "",
+					"cost": "",
+					"image": { "assetId": null, "alt": "" },
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			],
+			"eyebrow": "",
+			"heading": "今月の予定",
+			"lead": ""
+		}
+	},
+	"narrow": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			]
+		},
+		"overrides": { "container": { "base": { "maxWidth": "20rem" } } }
+	},
+	"square-edges": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "First Saturday",
+					"time": "10am – noon",
+					"title": "The sample table",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "Bring a tile or a paint swatch and try it with the timber and cloth on the table.",
+					"cost": "Free",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"actionLabel": "Visit the table",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-0" }
+				},
+				{
+					"id": "event-2",
+					"date": "Second Tuesday",
+					"time": "6 – 8pm",
+					"title": "Plan a room in card",
+					"group": "Workshop",
+					"place": "Drawing room",
+					"summary": "Make a model of one room. We supply the card, rulers and tape. Bring the measurements.",
+					"cost": "$35",
+					"image": {
+						"assetId": "@media:model",
+						"alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+					},
+					"actionLabel": "Book a place",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-1" }
+				},
+				{
+					"id": "event-3",
+					"date": "Last Friday",
+					"time": "At dusk",
+					"title": "After the lights go on",
+					"group": "Open studio",
+					"place": "Workshop",
+					"summary": "See how the same colour looks by a desk lamp and under a pendant.",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					},
+					"actionLabel": "Join the walk",
+					"actionLink": { "type": "url", "target": "https://example.com/workshop-2" }
+				}
+			],
+			"imageShape": "square"
+		},
+		"variants": { "layout": "posters" },
+		"overrides": { "frame": { "base": { "radius": "0px" } } }
+	}
+}

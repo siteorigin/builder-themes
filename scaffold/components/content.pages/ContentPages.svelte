@@ -21,6 +21,14 @@
 		headingLevel = 'h2',
 		lead = '',
 		items = [],
+		showImages = true,
+		imageShape = 'default',
+		showGroup = false,
+		showFilters = true,
+		showCounts = false,
+		wholeCard = true,
+		so_editing = false,
+		so_eager = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -37,10 +45,11 @@
 
 	// The category filter, shown once the cards name two categories or more.
 	let chosen = $state(null);
-	const categories = $derived(filterCategories(cards, 'group'));
+	const categories = $derived(showFilters ? filterCategories(cards, 'group') : []);
+	const count = (key) => cards.filter((item) => filterKey(item.group) === key).length;
 	const filtering = $derived(categories.length > 1);
 	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
-	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
+	const shown = $derived(active === null ? cards.length : count(active));
 	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
 	function remember(bar) {
 		return rememberSearch(bar, {
@@ -62,7 +71,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]}
+	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, `page-list--shape-${imageShape}`, wholeCard && !so_editing && 'page-list--whole', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['page-list__inner', so_o?.container]}>
@@ -77,9 +86,15 @@
 		{/if}
 		{#if filtering}
 			<div class={['page-list__filter', 'so-filter', so_o?.filters]} role="group" aria-label={text().filterLabel} {@attach remember}>
-				<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
+				<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>
+					<span>{text().filterAll}</span>
+					{#if showCounts}<span class="page-list__count" aria-hidden="true">{cards.length}</span>{/if}
+				</button>
 				{#each categories as category (category.key)}
-					<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
+					<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>
+						<span>{category.label}</span>
+						{#if showCounts}<span class="page-list__count" aria-hidden="true">{count(category.key)}</span>{/if}
+					</button>
 				{/each}
 				<p class="so-visually-hidden" role="status">{fill(shown === 1 ? text().filterOne : text().filterMany, { count: shown })}</p>
 			</div>
@@ -88,12 +103,15 @@
 			<ul class={['page-list__cards', so_o?.grid]}>
 				{#each items as item (item.id)}
 					{#if has(item.pageLink) && has(item.title)}
-						<li class={['page-list__card', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
-							{#if has(item.image)}
-								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						<li class={['page-list__card', so_o?.card, so_oi?.[item.id]?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+							{#if showImages && has(item.image)}
+								<div class={['page-list__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
+									<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								</div>
 							{/if}
-							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+							{#if showGroup && has(item.group)}<p class={['page-list__group', so_o?.cardGroup, so_oi?.[item.id]?.cardGroup]}>{item.group}</p>{/if}
+							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</SoLink>
+							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						</li>
 					{/if}
 				{/each}

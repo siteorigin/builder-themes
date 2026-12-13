@@ -154,5 +154,19 @@
 				{ "id": "field-3", "label": "الرسالة", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
 			]
 		}
+	},
+	"centered": {
+		"props": { "fieldStyle": "underline" },
+		"variants": { "layout": "centered" }
+	},
+	"stacked": {
+		"props": { "pairFields": false, "buttonAlign": "fill", "messageRows": 3 },
+		"variants": { "layout": "stacked" }
+	},
+	"form-first": {
+		"variants": { "layout": "form-first" }
+	},
+	"wide": {
+		"variants": { "layout": "wide" }
 	}
 }

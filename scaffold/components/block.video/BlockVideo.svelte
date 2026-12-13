@@ -18,6 +18,8 @@
 		poster = { src: null, alt: '' },
 		playback = 'controls',
 		caption = '',
+		captionAlign = 'start',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -28,11 +30,27 @@
 	} = $props();
 
 	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
-	const empty = $derived(!parseVideoUrl(url));
+	const source = $derived(parseVideoUrl(url));
+	const empty = $derived(!source);
+	// A file has no host to name it. Use the visible text when its title is blank.
+	const playerTitle = $derived(source?.provider === 'file' && !has(title) ? caption : title);
 </script>
 
-<figure class={['video-block', `video-block--tone-${variant_tone}`, empty && `video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
+<figure
+	class={[
+		'video-block',
+		`video-block--tone-${variant_tone}`,
+		`video-block--layout-${variant_layout}`,
+		`video-block--align-${captionAlign}`,
+		empty && `video-block--empty`,
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
+	<VideoPlayer {url} title={playerTitle} {poster} {playback} class={['video-block__object', so_o?.player]} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 

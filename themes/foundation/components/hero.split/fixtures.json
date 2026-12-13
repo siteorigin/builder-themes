@@ -440,5 +440,633 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "primaryLabel": "", "secondaryLabel": "", "image": { "assetId": null, "alt": "" } }
+  },
+  "unlinked": {
+    "props": {
+      "eyebrow": "",
+      "heading": "An afternoon in the studio",
+      "lead": "",
+      "primaryLabel": "Arrange a visit",
+      "secondaryLabel": "Find the studio",
+      "image": { "assetId": null, "alt": "" },
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "unlinked-first": {
+    "props": {
+      "primaryLabel": "Book online",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Ask for an appointment",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "second-action-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "View the room plans",
+      "image": { "assetId": null, "alt": "" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/plans" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "actions-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Visit us",
+      "secondaryLabel": "Explore the gallery",
+      "image": { "assetId": null, "alt": "" },
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "words-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "The October workshop",
+      "lead": "Bring a drawing or a photograph. We’ll work through the plan together and send you home with a sketch.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-labels": {
+    "props": {
+      "heading": "Book a first visit",
+      "primaryLabel": "Choose a time for a first conversation in the studio",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See what happens after we’ve measured the room",
+      "secondaryLink": { "type": "url", "target": "https://example.com/steps" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "quiet": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "Come to the workshop on Thursday for an open evening.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "default" }
+  },
+  "image-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      }
+    },
+    "variants": { "tone": "default" }
+  },
+  "portrait": {
+    "props": {
+      "image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" },
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "no-image": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "default" }
+  },
+  "muted-actions": {
+    "props": {
+      "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "rtl-muted": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مساحات هادئة ومدروسة للحياة اليومية",
+      "lead": "نصمّم منازل وأماكن عمل صغيرة مريحة للعيش والعمل، بخطط واضحة ومواد صادقة ومن دون مفاجآت.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "heading-entrance": {
+    "props": {
+      "heading": "Colour, cloth and a quiet corner",
+      "headingEntrance": "words",
+      "image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+    }
+  },
+  "no-image-media-start": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "inverse", "layout": "media-start" }
+  },
+  "image-only-start": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": "@media:bedroom", "alt": "A quiet bedroom with soft morning light" }
+    },
+    "variants": { "layout": "media-start" }
+  },
+  "rtl-picture-first": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مساحات هادئة ومدروسة للحياة اليومية",
+      "lead": "نصمّم منازل وأماكن عمل صغيرة مريحة للعيش والعمل، بخطط واضحة ومواد صادقة ومن دون مفاجآت.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": "@media:hero", "alt": "غرفة معيشة مشرقة بأثاث من خشب البلوط" }
+    },
+    "variants": { "tone": "inverse", "layout": "media-start" }
+  },
+  "long-word": {
+    "lang": "de",
+    "props": {
+      "heading": "Sommerausstellungseröffnung",
+      "lead": "Die Ausstellung bleibt bis zum letzten Sonntag im September geöffnet.",
+      "image": { "assetId": "@media:door", "alt": "A dark green front door standing ajar at dusk, warm light on the steps" }
+    },
+    "variants": { "layout": "media-start" }
+  },
+  "two-heroes": {
+    "props": {
+      "heading": "The house in the morning",
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      }
+    },
+    "after": [
+      {
+        "component": "hero.split",
+        "props": {
+          "eyebrow": "After sunset",
+          "heading": "The same corner, twelve hours later",
+          "image": {
+            "assetId": "@media:corner-night",
+            "alt": "The same table and chair at night, under one lit globe lamp, with a glass of wine"
+          }
+        },
+        "variants": { "layout": "media-start" }
+      }
+    ]
+  },
+  "landscape-inset": {
+    "props": {
+      "primaryLabel": "Bring your plan",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Meet the practice",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:model",
+        "alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+      },
+      "heading": "Where will the morning light fall?",
+      "lead": "Before we draw a line we cut a window in a sheet of card. Hold it where the sun comes in.",
+      "pictureFormat": "inset"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "landscape-first": {
+    "props": {
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays",
+      "heading": "Secondhand books on every wall, a quiet reading room and coffee that's better than it needs to be",
+      "lead": "Browse the shelves of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
+      "primaryLabel": "Search the catalogue online",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "Sell us your books",
+      "secondaryLink": { "type": "url", "target": "https://example.com/register" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+      "pictureFormat": "inset"
+    },
+    "variants": { "layout": "media-start", "tone": "inverse" }
+  },
+  "portrait-inset": {
+    "props": {
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      },
+      "heading": "A table by the window",
+      "eyebrow": "Millbrook, east room",
+      "lead": "A round table gives two people a seat in the sun, with room for the back door to swing open.",
+      "primaryLabel": "Book a visit",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "pictureFormat": "portrait"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "portrait-first": {
+    "props": {
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      },
+      "heading": "A table by the window",
+      "eyebrow": "Millbrook, east room",
+      "lead": "A round table gives two people a seat in the sun, with room for the back door to swing open.",
+      "primaryLabel": "Book a visit",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "pictureFormat": "portrait"
+    },
+    "variants": { "layout": "media-start", "tone": "muted" }
+  },
+  "uncropped": {
+    "props": {
+      "primaryLabel": "Bring your plan",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Meet the practice",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:model",
+        "alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+      },
+      "heading": "Where will the morning light fall?",
+      "lead": "Before we draw a line we cut a window in a sheet of card. Hold it where the sun comes in.",
+      "pictureFormat": "natural"
+    },
+    "variants": { "layout": "media-start", "tone": "muted" }
+  },
+  "uncropped-tall": {
+    "props": {
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      },
+      "heading": "A table by the window",
+      "eyebrow": "Millbrook, east room",
+      "lead": "A round table gives two people a seat in the sun, with room for the back door to swing open.",
+      "primaryLabel": "Book a visit",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "pictureFormat": "natural"
+    },
+    "variants": { "layout": "default", "tone": "inverse" }
+  },
+  "words-first-phone": {
+    "props": {
+      "primaryLabel": "Bring your plan",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Meet the practice",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:model",
+        "alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+      },
+      "heading": "Where will the morning light fall?",
+      "lead": "Before we draw a line we cut a window in a sheet of card. Hold it where the sun comes in.",
+      "pictureFormat": "edge"
+    },
+    "variants": { "layout": "wide-start", "tone": "default" }
+  },
+  "inset-wide-start": {
+    "props": {
+      "primaryLabel": "Bring your plan",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Meet the practice",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:model",
+        "alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+      },
+      "heading": "Where will the morning light fall?",
+      "lead": "Before we draw a line we cut a window in a sheet of card. Hold it where the sun comes in.",
+      "pictureFormat": "inset"
+    },
+    "variants": { "layout": "wide-start", "tone": "muted" }
+  },
+  "portrait-wide-start": {
+    "props": {
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      },
+      "heading": "A table by the window",
+      "eyebrow": "Millbrook, east room",
+      "lead": "A round table gives two people a seat in the sun, with room for the back door to swing open.",
+      "primaryLabel": "Book a visit",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "pictureFormat": "portrait"
+    },
+    "variants": { "layout": "wide-start", "tone": "default" }
+  },
+  "original-wide-start": {
+    "props": {
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      },
+      "heading": "A table by the window",
+      "eyebrow": "Millbrook, east room",
+      "lead": "A round table gives two people a seat in the sun, with room for the back door to swing open.",
+      "primaryLabel": "Book a visit",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "pictureFormat": "natural"
+    },
+    "variants": { "layout": "wide-start", "tone": "muted" }
+  },
+  "panorama": {
+    "props": {
+      "primaryLabel": "Bring your plan",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Meet the practice",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:model",
+        "alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+      },
+      "heading": "Where will the morning light fall?",
+      "lead": "Before we draw a line we cut a window in a sheet of card. Hold it where the sun comes in.",
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "panorama-first": {
+    "props": {
+      "primaryLabel": "Bring your plan",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Meet the practice",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:model",
+        "alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+      },
+      "heading": "Where will the morning light fall?",
+      "lead": "Before we draw a line we cut a window in a sheet of card. Hold it where the sun comes in.",
+      "eyebrow": "",
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "media-start", "tone": "inverse" }
+  },
+  "panorama-wide-start": {
+    "props": {
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays",
+      "heading": "Secondhand books on every wall, a quiet reading room and coffee that's better than it needs to be",
+      "lead": "Browse the shelves of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
+      "primaryLabel": "Search the catalogue online",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "Sell us your books",
+      "secondaryLink": { "type": "url", "target": "https://example.com/register" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "wide-start", "tone": "muted" }
+  },
+  "panorama-long-actions": {
+    "props": {
+      "heading": "Book a first visit",
+      "primaryLabel": "Choose a time for a first conversation in the studio",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See what happens after we’ve measured the room",
+      "secondaryLink": { "type": "url", "target": "https://example.com/steps" },
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "",
+      "lead": "Bring a rough sketch.",
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "media-start", "tone": "muted" }
+  },
+  "panorama-no-copy": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "media-start", "tone": "muted" }
+  },
+  "panorama-no-picture": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "image": { "assetId": null, "alt": "" },
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "media-start", "tone": "inverse" }
+  },
+  "panorama-no-lead": {
+    "props": {
+      "primaryLabel": "Bring your plan",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Meet the practice",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:model",
+        "alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+      },
+      "heading": "Where will the morning light fall?",
+      "lead": "",
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "media-start", "tone": "default" }
+  },
+  "panorama-no-heading": {
+    "props": {
+      "primaryLabel": "Bring your plan",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Meet the practice",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:model",
+        "alt": "A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size"
+      },
+      "heading": "",
+      "lead": "Before we draw a line we cut a window in a sheet of card. Hold it where the sun comes in.",
+      "eyebrow": "",
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "portrait-no-picture": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "image": { "assetId": null, "alt": "" },
+      "pictureFormat": "portrait"
+    },
+    "variants": { "layout": "media-start", "tone": "default" }
+  },
+  "portrait-image-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "pictureFormat": "portrait"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "portrait-long": {
+    "props": {
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays",
+      "heading": "Secondhand books on every wall, a quiet reading room and coffee that's better than it needs to be",
+      "lead": "Browse the shelves of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
+      "primaryLabel": "Search the catalogue online",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "Sell us your books",
+      "secondaryLink": { "type": "url", "target": "https://example.com/register" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+      "pictureFormat": "portrait"
+    },
+    "variants": { "layout": "media-start", "tone": "muted" },
+    "overrides": { "container": { "base": { "var:copyShare": 4 } } }
+  },
+  "rtl-portrait": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مساحات هادئة ومدروسة للحياة اليومية",
+      "lead": "نصمّم منازل وأماكن عمل صغيرة مريحة للعيش والعمل، بخطط واضحة ومواد صادقة ومن دون مفاجآت.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:corner-night",
+        "alt": "The same table and chair at night, under one lit globe lamp, with a glass of wine"
+      },
+      "pictureFormat": "portrait"
+    },
+    "variants": { "layout": "media-start", "tone": "inverse" }
+  },
+  "rtl-panorama": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مساحات هادئة ومدروسة للحياة اليومية",
+      "lead": "نصمّم منازل وأماكن عمل صغيرة مريحة للعيش والعمل، بخطط واضحة ومواد صادقة ومن دون مفاجآت.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": {
+        "assetId": "@media:four-lights",
+        "alt": "One green window seat in four strips: at dawn, at midday, in late sun and after dark under a lamp"
+      },
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "media-start", "tone": "default" }
+  },
+  "custom-inset": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": "@media:hero", "alt": "A bright living room with oak furniture and linen curtains" },
+      "pictureFormat": "inset"
+    },
+    "variants": { "layout": "media-start", "tone": "muted" },
+    "overrides": {
+      "root": { "base": { "paddingBlock": "4rem", "minHeight": "34rem" } },
+      "container": { "base": { "maxWidth": "62rem", "rowGap": "1.75rem" } },
+      "content": { "base": { "gap": "1.75rem", "paddingBlock": "1.25rem", "paddingInline": "1.25rem" } },
+      "heading": { "base": { "maxWidth": "36rem" } },
+      "lead": { "base": { "maxWidth": "26rem" } },
+      "actions": { "base": { "gap": "1.75rem" } },
+      "action": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "secondaryAction": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "figure": { "base": { "aspectRatio": "4/3", "marginBlockStart": "0.75rem" } }
+    }
+  },
+  "custom-panorama": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": "@media:hero", "alt": "A bright living room with oak furniture and linen curtains" },
+      "pictureFormat": "panorama"
+    },
+    "variants": { "layout": "media-start", "tone": "inverse" },
+    "overrides": {
+      "root": { "base": { "paddingBlock": "4rem", "minHeight": "34rem" } },
+      "container": { "base": { "maxWidth": "62rem", "rowGap": "1.75rem" } },
+      "content": { "base": { "gap": "1.75rem", "paddingBlock": "1.25rem", "paddingInline": "1.25rem" } },
+      "heading": { "base": { "maxWidth": "36rem" } },
+      "lead": { "base": { "maxWidth": "26rem" } },
+      "actions": { "base": { "gap": "1.75rem" } },
+      "action": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "secondaryAction": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "figure": { "base": { "aspectRatio": "4/3", "marginBlockStart": "0.75rem" } }
+    }
+  },
+  "every-column": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": "@media:hero", "alt": "A bright living room with oak furniture and linen curtains" },
+      "pictureFormat": "edge"
+    },
+    "variants": { "layout": "default", "tone": "default" },
+    "overrides": { "container": { "base": { "var:copyShare": 8 } } }
   }
 }

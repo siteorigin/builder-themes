@@ -1,0 +1,129 @@
+{
+  "empty": {
+    "props": { "product": null }
+  },
+  "no-image": {
+    "props": {
+      "product": { "kind": "product", "connectionId": "sample-studio", "handle": "studio-3", "id": "gid://shopify/Product/site-studio-3" },
+      "quickAdd": true,
+      "quickAddLabel": "Add to my basket",
+      "showVendor": true
+    }
+  },
+  "missing": {
+    "props": {
+      "product": { "kind": "product", "connectionId": "sample-studio", "handle": "studio-99", "id": "gid://shopify/Product/site-studio-99" },
+      "emptyMessage": "There’s nothing to show in this selection.",
+      "errorMessage": "We couldn’t reach the shop. Please try again.",
+      "loadingMessage": "Checking what’s available…",
+      "retryLabel": "Check the shop again"
+    }
+  },
+  "title": {
+    "props": { "headingLevel": "h1", "showVendor": true },
+    "variants": { "layout": "featured" }
+  },
+  "small-title": {
+    "props": { "headingLevel": "h6" }
+  },
+  "quick-add": {
+    "props": { "quickAdd": true, "quickAddLabel": "Add to my basket", "showVendor": true }
+  },
+  "quick-add-rtl": {
+    "lang": "ar",
+    "props": {
+      "quickAdd": true,
+      "quickAddLabel": "أضف إلى السلة",
+      "showVendor": true,
+      "emptyMessage": "لا توجد نتائج هنا حتى الآن",
+      "loadingMessage": "نبحث في المتجر…",
+      "errorMessage": "تعذر الاتصال بالمتجر",
+      "retryLabel": "أعد المحاولة"
+    },
+    "variants": { "tone": "inverse", "layout": "featured" }
+  },
+  "no-badges": {
+    "props": { "showBadge": false }
+  },
+  "narrow": {
+    "props": { "quickAdd": true, "quickAddLabel": "Add to my basket", "showVendor": true },
+    "variants": { "layout": "featured" },
+    "overrides": { "container": { "base": { "maxWidth": "19rem" } } }
+  },
+  "narrow-inverse": {
+    "props": { "quickAdd": true, "quickAddLabel": "Add to my basket", "showVendor": true },
+    "variants": { "tone": "inverse" },
+    "overrides": { "container": { "base": { "maxWidth": "19rem" } } }
+  },
+  "long-labels": {
+    "props": { "quickAdd": true, "quickAddLabel": "Add this piece to my shopping basket", "showVendor": true },
+    "variants": { "layout": "featured", "tone": "muted" }
+  },
+  "stack": {
+    "props": {
+      "product": { "kind": "product", "connectionId": "sample-studio", "handle": "studio-1", "id": "gid://shopify/Product/site-studio-1" }
+    },
+    "after": [
+      {
+        "component": "shop.product-card",
+        "props": {
+          "product": { "kind": "product", "connectionId": "sample-studio", "handle": "studio-2", "id": "gid://shopify/Product/site-studio-2" }
+        },
+        "variants": { "tone": "inverse", "layout": "featured" }
+      }
+    ]
+  },
+  "shape-square": {
+    "props": { "quickAdd": true, "showVendor": true, "imageShape": "square" }
+  },
+  "shape-wide": {
+    "props": { "imageShape": "wide" }
+  },
+  "shape-landscape": {
+    "props": { "imageShape": "landscape", "imageFit": "contain" }
+  },
+  "uncropped": {
+    "props": { "imageShape": "original" }
+  },
+  "contain": {
+    "props": { "imageFit": "contain" },
+    "variants": { "tone": "muted" }
+  },
+  "aspect-override": {
+    "props": { "imageShape": "landscape" },
+    "overrides": { "cardImage": { "base": { "aspectRatio": "1/1" } } }
+  },
+  "first": {
+    "props": { "align": "start" }
+  },
+  "last": {
+    "props": { "align": "end", "framed": true, "quickAdd": true },
+    "variants": { "tone": "inverse" }
+  },
+  "featured": {
+    "props": { "imageShape": "square", "quickAdd": true, "showVendor": true },
+    "variants": { "layout": "featured" }
+  },
+  "plain": {
+    "props": { "framed": false, "imageShape": "wide" },
+    "variants": { "layout": "featured", "tone": "muted" }
+  },
+  "reversed": {
+    "props": { "framed": true, "imageShape": "landscape", "quickAdd": true },
+    "variants": { "layout": "reversed", "tone": "inverse" }
+  },
+  "reversed-rtl": {
+    "lang": "ar",
+    "props": { "imageShape": "landscape", "showVendor": true, "framed": false },
+    "variants": { "layout": "reversed" }
+  },
+  "without-picture": {
+    "props": {
+      "product": { "kind": "product", "connectionId": "sample-studio", "handle": "studio-3", "id": "gid://shopify/Product/site-studio-3" },
+      "quickAdd": true,
+      "quickAddLabel": "Add to my basket",
+      "showVendor": true
+    },
+    "variants": { "layout": "reversed" }
+  }
+}

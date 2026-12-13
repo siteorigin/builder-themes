@@ -192,5 +192,17 @@
 			"lead": "",
 			"people": []
 		}
+	},
+	"directory": {
+		"props": { "portraitShape": "round" },
+		"variants": { "layout": "directory" }
+	},
+	"four": {
+		"props": { "portraitShape": "square" },
+		"variants": { "layout": "four-columns" }
+	},
+	"two": {
+		"props": { "portraitShape": "original" },
+		"variants": { "layout": "two-columns" }
 	}
 }

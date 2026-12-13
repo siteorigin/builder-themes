@@ -27,10 +27,14 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		imageShape = 'portrait',
+		imageFit = 'cover',
+		filterPosition = 'side',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		slot_filters = undefined,
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -43,33 +47,71 @@
 	const cardLevel = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
 </script>
 
-<section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['product-grid__inner', so_o?.container]}>
-		{#if has(heading) || has(lead)}
-			<div class={['product-grid__intro', so_o?.intro]}>
-				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<div class={['product-grid__body', slot_filters && grid.canSort && 'product-grid__body--filtered']}>
-			{#if slot_filters && grid.canSort}<div class={['product-grid__filters', so_o?.filters]}>{@render slot_filters()}</div>{/if}
-			<div class="product-grid__main">
-				<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-				{#if grid.products.length}
-					<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
-						{#each grid.products as product (product.id)}
-							<li><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>
-						{/each}
-					</ul>
-				{/if}
-				{#if grid.hasMore}
-					<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>{moreLabel || text().browseMore}</button>
-					<p class="product-grid__status" role="status">{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}</p>
-				{/if}
+{#if so_editing || grid.status !== 'idle'}
+	<section
+		class={[
+			'product-grid',
+			'so-section',
+			`product-grid--tone-${variant_tone}`,
+			`product-grid--layout-${variant_layout}`,
+			`product-grid--shape-${imageShape}`,
+			`product-grid--fit-${imageFit}`,
+			`product-grid--filters-${filterPosition}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
+		<div class={['product-grid__inner', so_o?.container]}>
+			{#if has(heading) || has(lead)}
+				<div class={['product-grid__intro', so_o?.intro]}>
+					{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			<div class={['product-grid__body', slot_filters && grid.canSort && 'product-grid__body--filtered']}>
+				{#if slot_filters && grid.canSort}<div class={['product-grid__filters', so_o?.filters]}>{@render slot_filters()}</div>{/if}
+				<div class="product-grid__main">
+					<ShopNote
+						status={grid.status} empty={!grid.products.length}
+						sampled={grid.unreached}
+						retry={grid.retry}
+						loadingMessage={loadingMessage?.trim()}
+						emptyMessage={emptyMessage?.trim()}
+						errorMessage={errorMessage?.trim()}
+						retryLabel={retryLabel?.trim()}
+					/>
+					{#if grid.products.length}
+						<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+							{#each grid.products as product (product.id)}
+								<li>
+									<ShopCard
+										{product} heading={cardLevel}
+										sample={grid.sampled} {showVendor} {showBadge}
+										quickAddOn={quickAdd} quickAddLabel={quickAddLabel?.trim()}
+										cardClass={so_o?.card}
+										imageClass={so_o?.cardImage}
+										titleClass={so_o?.cardTitle}
+										vendorClass={so_o?.cardVendor}
+										priceClass={so_o?.cardPrice}
+										badgeClass={so_o?.cardBadge}
+										actionClass={so_o?.cardAction}
+									/>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if grid.hasMore}
+						<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>{has(moreLabel) ? moreLabel : text().browseMore}</button>
+						<p class="product-grid__status" role="status">{grid.more === 'loading' ? loadingMessage?.trim() || text().browseLoading : grid.more === 'error' ? errorMessage?.trim() || text().browseFailed : ''}</p>
+					{/if}
+				</div>
 			</div>
 		</div>
-	</div>
-</section>
+	</section>
+{/if}
 
 <style>
 	.product-grid {
@@ -88,6 +130,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.product-grid__inner {
+		container: shop / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -99,7 +142,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: var(--so-container-reading);
 	}
 	.product-grid__heading {
 		font-family: var(--so-text-h2-family);
@@ -122,29 +165,42 @@
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
+
 	.product-grid__grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--so-space-md);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	@media (min-width: 768px) {
-		.product-grid__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			column-gap: var(--so-space-lg);
-		}
-		:where(.product-grid--layout-two-columns) .product-grid__grid {
+	.product-grid__grid:where(:has(> :only-child)) {
+		max-width: 26rem;
+	}
+	@container shelf (min-width: 20rem) {
+		.product-grid__grid:where(:has(> :nth-child(2))) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 1024px) {
-		:where(.product-grid--layout-four-columns) .product-grid__grid {
+	@container shelf (min-width: 42rem) {
+		:where(.product-grid:not(.product-grid--layout-two-columns)) .product-grid__grid:where(:has(> :nth-child(3))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+	}
+
+	@container shelf (min-width: 56rem) {
+		:where(.product-grid--layout-four-columns) .product-grid__grid:where(:has(> :nth-child(4))) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
+	:where(.product-grid--layout-list) .product-grid__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+		max-width: none;
+	}
 	.product-grid__main {
+		container: shelf / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -165,17 +221,140 @@
 	.product-grid__filters {
 		max-width: 100%;
 	}
-	@media (min-width: 1024px) {
-		.product-grid__body:where(.product-grid__body--filtered) {
+	.product-grid__status:where(:empty),
+	.product-grid__filters:where(:not(:has(:global(.shop-filters > *)))) {
+		display: none;
+	}
+	@container shop (min-width: 58rem) {
+		:where(.product-grid--filters-side) .product-grid__body:where(.product-grid__body--filtered) {
 			display: flex;
 		}
 		.product-grid__main:where(.product-grid__body--filtered *) {
 			flex: 1 1 0;
 		}
-		.product-grid__filters {
+		:where(.product-grid--filters-side) .product-grid__filters {
 			flex: none;
 			width: 15rem;
 			min-width: 0;
+		}
+	}
+
+	/* The runtime and this component each have a scoped class. Keep
+	   the rules here local so a style set on the part still wins. */
+	@scope (.product-grid) {
+		:scope:where(.product-grid--shape-square) :global(:where(.shop-card__image)) {
+			aspect-ratio: 1;
+		}
+		:scope:where(.product-grid--shape-landscape) :global(:where(.shop-card__image)) {
+			aspect-ratio: 4 / 3;
+		}
+		:scope:where(.product-grid--shape-portrait) :global(:where(.shop-card__image)) {
+			aspect-ratio: 4 / 5;
+		}
+		:scope:where(.product-grid--shape-wide) :global(:where(.shop-card__image)) {
+			aspect-ratio: 16 / 9;
+		}
+		:scope:where(.product-grid--shape-original) :global(:where(.shop-card__image)) {
+			aspect-ratio: auto;
+		}
+		:scope:where(.product-grid--fit-contain) :global(:where(.shop-card__image)) {
+			object-fit: contain;
+		}
+
+		:scope :global(:where(.shop-card)) {
+			position: relative;
+			isolation: isolate;
+			height: 100%;
+			overflow-wrap: anywhere;
+		}
+		:scope :global(:where(.shop-card__body)) {
+			flex-grow: 1;
+		}
+		:scope :global(:where(.shop-card__title, .shop-price, .shop-card__vendor, .shop-card__add)) {
+			max-width: 100%;
+		}
+		:scope :global(:where(.shop-card__badge)) {
+			max-width: calc(100% - 2 * var(--so-space-xs));
+		}
+		/* Keep the sale or sold-out label even without a picture. */
+		:scope :global(:where(.shop-card__frame:not(:has(img, .shop-card__badge)), div.shop-card__image)) {
+			display: none;
+		}
+		:scope :global(:where(.shop-card__frame:not(:has(img)) .shop-card__badge)) {
+			position: static;
+			display: inline-block;
+		}
+		:scope :global(:where(.shop-card__link)) {
+			display: block;
+			align-content: center;
+		}
+		/* One keyboard stop for the title and its picture. The optional
+		   purchase action has a separate target above this one. */
+		:scope :global(:where(.shop-card__link))::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+		}
+		:scope :global(:where(.shop-card__add)) {
+			position: relative;
+			z-index: 2;
+			white-space: normal;
+		}
+		@media (max-width: 767.98px) {
+			:scope :global(:where(.shop-card__link)) {
+				min-height: 44px;
+			}
+		}
+		@media (hover: hover) {
+			:scope :global(:where(.shop-card:hover .shop-card__link)) {
+				text-decoration: underline;
+				text-underline-offset: 0.18em;
+			}
+		}
+		:scope :global(:where(.shop-card__add)) {
+			margin-block-start: auto;
+		}
+		:scope :global(:where(.shop-card__body:has(.shop-card__add) .shop-price)) {
+			padding-block-end: var(--so-space-xs);
+		}
+		/* A text card keeps its place among the photographs. */
+		:scope:where(:not(.product-grid--layout-list)) :global(:where(.shop-card:not(:has(img)))) {
+			padding: min(8%, var(--so-space-xl));
+			background: color-mix(in srgb, currentColor 5%, transparent);
+			border-radius: var(--so-radius-frame, var(--so-radius-lg));
+			justify-content: center;
+		}
+		:scope:where(:not(.product-grid--layout-list)) :global(:where(.shop-card:not(:has(img)) .shop-card__body)) {
+			flex-grow: 0;
+		}
+		:scope:where(:not(.product-grid--layout-list)) :global(:where(.shop-card:not(:has(img)) .shop-card__title)) {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			letter-spacing: var(--so-text-h3-tracking);
+		}
+
+		:scope:where(.product-grid--layout-list) :global(:where(.shop-card)) {
+			border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+			padding-block-start: var(--so-space-lg);
+		}
+		:scope:where(.product-grid--layout-list) :global(:where(.shop-card__image)) {
+			max-width: 13rem;
+		}
+		@container shelf (min-width: 23rem) {
+			:scope:where(.product-grid--layout-list) :global(:where(.shop-card:has(img))) {
+				display: grid;
+				grid-template-columns: min(32%, 13rem) minmax(0, 1fr);
+				gap: var(--so-space-lg);
+				align-items: center;
+			}
+			:scope:where(.product-grid--layout-list) :global(:where(.shop-card__title)) {
+				font-family: var(--so-text-h3-family);
+				font-size: var(--so-text-h3-size);
+				line-height: var(--so-text-h3-line-height);
+				letter-spacing: var(--so-text-h3-tracking);
+			}
 		}
 	}
 </style>

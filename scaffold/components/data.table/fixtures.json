@@ -594,5 +594,31 @@
 				"rows": []
 			}
 		}
+	},
+	"split": {
+		"props": { "tableStyle": "grid" },
+		"variants": { "layout": "split" }
+	},
+	"reading": {
+		"props": { "highlightLast": true, "density": "compact" },
+		"variants": { "layout": "reading" }
+	},
+	"centered": {
+		"props": { "tableStyle": "striped", "density": "relaxed" },
+		"variants": { "layout": "centered" }
+	},
+	"short": {
+		"props": {
+			"caption": "Sizes",
+			"rowHeaders": true,
+			"shortLabels": true,
+			"table": {
+				"columns": [ { "id": "code", "label": "Code" }, { "id": "size", "label": "Size" } ],
+				"rows": [
+					{ "id": "s", "cells": { "code": [ { "text": "S" } ], "size": [ { "text": "Small" } ] } },
+					{ "id": "m", "cells": { "code": [ { "text": "M" } ], "size": [ { "text": "Medium" } ] } }
+				]
+			}
+		}
 	}
 }

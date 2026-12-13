@@ -1,0 +1,40 @@
+{
+  "empty": {
+    "props": { "showFilters": false, "showSort": false }
+  },
+  "no-sort": {
+    "props": { "showSort": false }
+  },
+  "no-filters": {
+    "props": { "showFilters": false }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": { "showSort": true, "showFilters": true }
+  },
+  "large": {
+    "props": {},
+    "overrides": { "option": { "base": { "textStyle": { "token": "text.lead" }, "minHeight": "56px" } } }
+  },
+  "panel": {
+    "props": {},
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": { "token": "space.md" },
+          "paddingInline": { "token": "space.md" },
+          "background": { "token": "color.surface-alt" }
+        }
+      }
+    }
+  },
+  "horizontal": {
+    "props": { "showSort": true, "showFilters": true },
+    "variants": { "layout": "row" }
+  },
+  "row-rtl": {
+    "lang": "ar",
+    "props": {},
+    "variants": { "layout": "row" }
+  }
+}

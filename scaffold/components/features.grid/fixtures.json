@@ -153,5 +153,21 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"columns": {
+		"props": { "visual": "pictures", "imageShape": "wide", "linkStyle": "secondary" },
+		"variants": { "layout": "four-columns" }
+	},
+	"ledger": {
+		"props": { "visual": "marks" },
+		"variants": { "layout": "ledger" }
+	},
+	"type-only": {
+		"props": { "visual": "none" },
+		"variants": { "tone": "muted" }
+	},
+	"icons": {
+		"props": { "visual": "icons" },
+		"variants": { "layout": "sticky-split" }
 	}
 }

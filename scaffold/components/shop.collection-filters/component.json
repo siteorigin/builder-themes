@@ -93,5 +93,20 @@
 				"minHeight"
 			]
 		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Stack groups"
+				},
+				"row": {
+					"label": "Side by side"
+				}
+			}
+		}
 	}
 }

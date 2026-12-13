@@ -398,7 +398,7 @@
     "props": {
       "eyebrow": "Our rooms",
       "heading": "Pictures in place of icons",
-      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "lead": "Photographs share one crop. Where a card has no picture, it keeps its icon.",
       "items": [
         {
           "id": "c1",
@@ -446,7 +446,8 @@
   },
   "marks": {
     "props": {
-      "heading": "A portrait stands as a mark",
+      "visual": "marks",
+      "heading": "Who can help you",
       "lead": "",
       "items": [
         {
@@ -624,7 +625,7 @@
     "props": {
       "eyebrow": "Our rooms",
       "heading": "Pictures in place of icons",
-      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "lead": "Photographs share one crop. Where a card has no picture, it keeps its icon.",
       "items": [
         {
           "id": "c1",
@@ -720,7 +721,7 @@
       },
       "cardImage": {
         "base": {
-          "height": "12rem"
+          "aspectRatio": "5/3"
         }
       },
       "cardIcon": {
@@ -730,5 +731,858 @@
         }
       }
     }
+  },
+  "ledger": {
+    "props": {
+      "items": [
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-1" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Space planning",
+          "description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
+          "linkLabel": "Read about space planning",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        },
+        {
+          "id": "task3",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "Materials, color and lighting chosen with you over focused reviews, then set out in one schedule.",
+          "linkLabel": "Read about interior design",
+          "link": { "type": "url", "target": "https://example.com/read-3" }
+        },
+        {
+          "id": "task4",
+          "icon": "house",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Kitchens and bathrooms",
+          "description": "Joinery, tiling and fittings drawn to the millimeter and priced by the trades we work with.",
+          "linkLabel": "Read about kitchens and bathrooms",
+          "link": { "type": "url", "target": "https://example.com/read-4" }
+        }
+      ]
+    },
+    "variants": { "layout": "ledger", "tone": "muted" }
+  },
+  "empty": {
+    "props": { "heading": "", "lead": "", "eyebrow": "", "items": [] },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "no-intro": {
+    "props": {
+      "heading": "",
+      "lead": "",
+      "eyebrow": "",
+      "headingLevel": "h1",
+      "visual": "none",
+      "items": [
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-1" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Space planning",
+          "description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
+          "linkLabel": "Read about space planning",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        },
+        {
+          "id": "task3",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "Materials, color and lighting chosen with you over focused reviews, then set out in one schedule.",
+          "linkLabel": "Read about interior design",
+          "link": { "type": "url", "target": "https://example.com/read-3" }
+        }
+      ]
+    }
+  },
+  "two": {
+    "props": {
+      "items": [
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-1" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Space planning",
+          "description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
+          "linkLabel": "Read about space planning",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        }
+      ]
+    }
+  },
+  "four-text": {
+    "props": {
+      "visual": "none",
+      "items": [
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-1" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Space planning",
+          "description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
+          "linkLabel": "Read about space planning",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        },
+        {
+          "id": "task3",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "Materials, color and lighting chosen with you over focused reviews, then set out in one schedule.",
+          "linkLabel": "Read about interior design",
+          "link": { "type": "url", "target": "https://example.com/read-3" }
+        },
+        {
+          "id": "task4",
+          "icon": "house",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Kitchens and bathrooms",
+          "description": "Joinery, tiling and fittings drawn to the millimeter and priced by the trades we work with.",
+          "linkLabel": "Read about kitchens and bathrooms",
+          "link": { "type": "url", "target": "https://example.com/read-4" }
+        }
+      ]
+    },
+    "variants": { "layout": "four-columns", "tone": "inverse" }
+  },
+  "one-photo": {
+    "props": {
+      "linkStyle": "secondary",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    }
+  },
+  "one-pinned": {
+    "props": {
+      "items": [
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+          "title": "Kitchens",
+          "description": "Joinery, tiling and fittings drawn to the millimetre.",
+          "linkLabel": "See kitchens",
+          "link": { "type": "url", "target": "https://example.com/kitchens" }
+        }
+      ]
+    },
+    "variants": { "layout": "sticky-split" }
+  },
+  "one-title": {
+    "props": { "visual": "none", "items": [ { "title": "Space planning", "description": "" } ] },
+    "variants": { "layout": "ledger" }
+  },
+  "all-shapes": {
+    "props": {
+      "visual": "pictures",
+      "imageShape": "wide",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+          "title": "Meet the designer",
+          "description": "Hannah takes the first call and draws the plans for the joiner.",
+          "linkLabel": "Meet Hannah",
+          "link": { "type": "url", "target": "https://example.com/hannah" }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Interior design",
+          "description": "Materials, colour and lighting chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": {
+            "assetId": "@media:green-kitchen",
+            "alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+          }
+        }
+      ]
+    }
+  },
+  "squares": {
+    "props": {
+      "visual": "pictures",
+      "linkStyle": "secondary",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+          "title": "Meet the designer",
+          "description": "Hannah takes the first call and draws the plans for the joiner.",
+          "linkLabel": "Meet Hannah",
+          "link": { "type": "url", "target": "https://example.com/hannah" }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Interior design",
+          "description": "Materials, colour and lighting chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": {
+            "assetId": "@media:green-kitchen",
+            "alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+          }
+        }
+      ]
+    },
+    "variants": { "layout": "ledger", "tone": "inverse" }
+  },
+  "portrait": {
+    "props": {
+      "visual": "pictures",
+      "imageShape": "portrait",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+          "title": "Meet the designer",
+          "description": "Hannah takes the first call and draws the plans for the joiner.",
+          "linkLabel": "Meet Hannah",
+          "link": { "type": "url", "target": "https://example.com/hannah" }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Interior design",
+          "description": "Materials, colour and lighting chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": {
+            "assetId": "@media:green-kitchen",
+            "alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+          }
+        }
+      ]
+    }
+  },
+  "icon-only": {
+    "props": {
+      "visual": "icons",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+          "title": "Meet the designer",
+          "description": "Hannah takes the first call and draws the plans for the joiner.",
+          "linkLabel": "Meet Hannah",
+          "link": { "type": "url", "target": "https://example.com/hannah" }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Interior design",
+          "description": "Materials, colour and lighting chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": {
+            "assetId": "@media:green-kitchen",
+            "alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+          }
+        }
+      ]
+    },
+    "variants": { "layout": "two-columns" }
+  },
+  "missing-images": {
+    "props": {
+      "visual": "pictures",
+      "imageShape": "square",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:studio", "alt": "Material samples on a studio table" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:kitchen", "alt": "A kitchen with timber cabinets" },
+          "title": "Kitchens",
+          "description": "Joinery, tiling and fittings drawn to the millimetre.",
+          "linkLabel": "See kitchens",
+          "link": { "type": "url", "target": "https://example.com/kitchens" }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Interior design",
+          "description": "Materials, colour and lighting chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "variants": { "tone": "muted" }
+  },
+  "unlinked": {
+    "props": {
+      "visual": "none",
+      "items": [
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Space planning",
+          "description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
+          "linkLabel": "  ",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        },
+        {
+          "id": "task3",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "Materials, color and lighting chosen with you over focused reviews, then set out in one schedule.",
+          "linkLabel": "Read about interior design",
+          "link": { "type": "url", "target": "https://example.com/read-3" }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "items": [
+        {
+          "title": "",
+          "description": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-1" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Space planning",
+          "description": "",
+          "linkLabel": "Read about space planning",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        },
+        {
+          "id": "task3",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "",
+          "linkLabel": "",
+          "link": { "type": "url", "target": "https://example.com/read-3" }
+        }
+      ]
+    }
+  },
+  "empty-rows": {
+    "props": {
+      "heading": "",
+      "lead": "",
+      "eyebrow": "",
+      "items": [
+        {
+          "title": "",
+          "description": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "title": "",
+          "description": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        }
+      ]
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "long-ledger": {
+    "props": {
+      "linkStyle": "secondary",
+      "items": [
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-1" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "NW1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1",
+          "description": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+          "linkLabel": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        },
+        {
+          "id": "task3",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "Materials, color and lighting chosen with you over focused reviews, then set out in one schedule.",
+          "linkLabel": "Read about interior design",
+          "link": { "type": "url", "target": "https://example.com/read-3" }
+        },
+        {
+          "id": "task4",
+          "icon": "house",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Kitchens and bathrooms",
+          "description": "Joinery, tiling and fittings drawn to the millimeter and priced by the trades we work with.",
+          "linkLabel": "Read about kitchens and bathrooms",
+          "link": { "type": "url", "target": "https://example.com/read-4" }
+        }
+      ]
+    },
+    "variants": { "layout": "ledger" }
+  },
+  "long-words": {
+    "props": {
+      "items": [
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-1" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "NW1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1NY1",
+          "description": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+          "linkLabel": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        },
+        {
+          "id": "task3",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "Materials, color and lighting chosen with you over focused reviews, then set out in one schedule.",
+          "linkLabel": "Read about interior design",
+          "link": { "type": "url", "target": "https://example.com/read-3" }
+        },
+        {
+          "id": "task4",
+          "icon": "house",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Kitchens and bathrooms",
+          "description": "Joinery, tiling and fittings drawn to the millimeter and priced by the trades we work with.",
+          "linkLabel": "Read about kitchens and bathrooms",
+          "link": { "type": "url", "target": "https://example.com/read-4" }
+        }
+      ]
+    },
+    "variants": { "layout": "four-columns" }
+  },
+  "maximum": {
+    "props": {
+      "linkStyle": "secondary",
+      "items": [
+        {
+          "id": "task1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-1" }
+        },
+        {
+          "id": "task2",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Space planning",
+          "description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
+          "linkLabel": "Read about space planning",
+          "link": { "type": "url", "target": "https://example.com/read-2" }
+        },
+        {
+          "id": "task3",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "Materials, color and lighting chosen with you over focused reviews, then set out in one schedule.",
+          "linkLabel": "Read about interior design",
+          "link": { "type": "url", "target": "https://example.com/read-3" }
+        },
+        {
+          "id": "task4",
+          "icon": "house",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Kitchens and bathrooms",
+          "description": "Joinery, tiling and fittings drawn to the millimeter and priced by the trades we work with.",
+          "linkLabel": "Read about kitchens and bathrooms",
+          "link": { "type": "url", "target": "https://example.com/read-4" }
+        },
+        {
+          "id": "task5",
+          "icon": "sofa",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Sourcing",
+          "description": "Furniture, fabrics and lamps ordered at trade prices, with every delivery tracked for you.",
+          "linkLabel": "Read about sourcing",
+          "link": { "type": "url", "target": "https://example.com/read-5" }
+        },
+        {
+          "id": "task6",
+          "icon": "hammer",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Project management",
+          "description": "We coordinate the builders and makers and send you a short update every week until handover.",
+          "linkLabel": "Read about project management",
+          "link": { "type": "url", "target": "https://example.com/read-6" }
+        },
+        {
+          "id": "task7",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+          "linkLabel": "Read about design consultation",
+          "link": { "type": "url", "target": "https://example.com/read-7" }
+        },
+        {
+          "id": "task8",
+          "icon": "ruler",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Space planning",
+          "description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
+          "linkLabel": "Read about space planning",
+          "link": { "type": "url", "target": "https://example.com/read-8" }
+        },
+        {
+          "id": "task9",
+          "icon": "pen-tool",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Interior design",
+          "description": "Materials, color and lighting chosen with you over focused reviews, then set out in one schedule.",
+          "linkLabel": "Read about interior design",
+          "link": { "type": "url", "target": "https://example.com/read-9" }
+        },
+        {
+          "id": "task10",
+          "icon": "house",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Kitchens and bathrooms",
+          "description": "Joinery, tiling and fittings drawn to the millimeter and priced by the trades we work with.",
+          "linkLabel": "Read about kitchens and bathrooms",
+          "link": { "type": "url", "target": "https://example.com/read-10" }
+        },
+        {
+          "id": "task11",
+          "icon": "sofa",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Sourcing",
+          "description": "Furniture, fabrics and lamps ordered at trade prices, with every delivery tracked for you.",
+          "linkLabel": "Read about sourcing",
+          "link": { "type": "url", "target": "https://example.com/read-11" }
+        },
+        {
+          "id": "task12",
+          "icon": "hammer",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Project management",
+          "description": "We coordinate the builders and makers and send you a short update every week until handover.",
+          "linkLabel": "Read about project management",
+          "link": { "type": "url", "target": "https://example.com/read-12" }
+        }
+      ]
+    },
+    "variants": { "layout": "four-columns" }
+  },
+  "picture-rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "خدماتنا",
+      "eyebrow": "",
+      "lead": "",
+      "items": [
+        {
+          "icon": "compass",
+          "title": "استشارة التصميم",
+          "description": "زيارة لمدة ساعتين إلى منزلك. نمر على كل غرفة معك ونترك لك قائمة مكتوبة بالأولويات.",
+          "linkLabel": "احجز استشارة",
+          "link": { "type": "url", "target": "https://example.com/consult" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+        },
+        {
+          "icon": "ruler",
+          "title": "تخطيط المساحات",
+          "description": "رسومات بالمقاسات وتوزيع للأثاث، لترى كيف تعمل الغرفة قبل نقل أي شيء.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" }
+        },
+        {
+          "icon": "pen-tool",
+          "title": "التصميم الداخلي",
+          "description": "المواد والألوان والإضاءة نختارها معك في مراجعات مركزة، ثم نجمعها في جدول واحد.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": {
+            "assetId": "@media:green-kitchen",
+            "alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+          }
+        }
+      ]
+    },
+    "variants": { "layout": "ledger", "tone": "inverse" }
+  },
+  "wide-set": {
+    "props": {
+      "visual": "pictures",
+      "imageShape": "wide",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+          "title": "Meet the designer",
+          "description": "Hannah takes the first call and draws the plans for the joiner.",
+          "linkLabel": "Meet Hannah",
+          "link": { "type": "url", "target": "https://example.com/hannah" }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Interior design",
+          "description": "Materials, colour and lighting chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" },
+          "image": {
+            "assetId": "@media:green-kitchen",
+            "alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+          }
+        }
+      ]
+    },
+    "variants": { "layout": "two-columns" },
+    "overrides": { "cardFrame": { "base": { "radius": "0px" } } }
+  },
+  "narrow-marks": {
+    "props": {
+      "visual": "marks",
+      "items": [
+        {
+          "id": "m1",
+          "icon": "users",
+          "image": { "assetId": "@media:person-1", "alt": "Hannah Wells" },
+          "title": "Hannah Wells",
+          "description": "Founder and lead designer.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "m2",
+          "icon": "users",
+          "image": { "assetId": "@media:person-2", "alt": "Marcus Lee" },
+          "title": "Marcus Lee",
+          "description": "Project manager.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "m3",
+          "icon": "sofa",
+          "title": "Sourcing",
+          "description": "Furniture, fabrics and lamps at trade prices.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "variants": { "layout": "sticky-split", "tone": "muted" },
+    "overrides": { "container": { "base": { "maxWidth": "45rem" } } }
+  },
+  "ledger-thin": {
+    "props": {
+      "items": [
+        {
+          "title": "First visit",
+          "description": "An afternoon at the studio with your photographs and a plan.",
+          "link": { "type": "url", "target": "https://example.com/contact" },
+          "linkLabel": "Book a visit",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+        },
+        {
+          "title": "Open evening",
+          "description": "Bring one question about the light in your room.",
+          "link": { "type": "url", "target": "https://example.com/contact" },
+          "linkLabel": "Book a visit",
+          "image": {
+            "assetId": "@media:lamp-on",
+            "alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+          }
+        }
+      ]
+    },
+    "variants": { "layout": "ledger" },
+    "overrides": { "container": { "base": { "var:headingShare": 3 } } }
+  },
+  "ledger-even": {
+    "props": {
+      "items": [
+        {
+          "title": "First visit",
+          "description": "An afternoon at the studio with your photographs and a plan.",
+          "link": { "type": "url", "target": "https://example.com/contact" },
+          "linkLabel": "Book a visit",
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+        },
+        {
+          "title": "Open evening",
+          "description": "Bring one question about the light in your room.",
+          "link": { "type": "url", "target": "https://example.com/contact" },
+          "linkLabel": "Book a visit",
+          "image": {
+            "assetId": "@media:lamp-on",
+            "alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+          }
+        }
+      ]
+    },
+    "variants": { "layout": "ledger" },
+    "overrides": { "container": { "base": { "var:headingShare": 7 } } }
   }
 }

@@ -788,5 +788,331 @@
 				}
 			}
 		}
+	},
+	"links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Visit your home",
+					"price": "$350",
+					"description": "Two hours together, then a written list of priorities.",
+					"actionLabel": "What to bring",
+					"actionLink": { "type": "url", "target": "https://example.com/visit" }
+				},
+				{
+					"id": "item-2",
+					"name": "Design one room",
+					"price": "From $1,900",
+					"tags": "Design, Materials",
+					"actionLabel": "See the three weeks",
+					"actionLink": { "type": "url", "target": "https://example.com/room" }
+				},
+				{ "id": "item-3", "name": "Draw the whole house", "price": "By quote" }
+			],
+			"priceStyle": "display"
+		},
+		"variants": { "tone": "muted" }
+	},
+	"large-dark": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Visit your home",
+					"price": "$350",
+					"description": "Two hours together, then a written list of priorities.",
+					"actionLabel": "What to bring",
+					"actionLink": { "type": "url", "target": "https://example.com/visit" }
+				},
+				{
+					"id": "item-2",
+					"name": "Design one room",
+					"price": "From $1,900",
+					"tags": "Design, Materials",
+					"actionLabel": "See the three weeks",
+					"actionLink": { "type": "url", "target": "https://example.com/room" }
+				},
+				{ "id": "item-3", "name": "Draw the whole house", "price": "By quote" }
+			],
+			"priceStyle": "display",
+			"leader": "none"
+		},
+		"variants": { "tone": "inverse", "layout": "reading" }
+	},
+	"no-leaders": {
+		"props": { "leader": "none" },
+		"variants": { "layout": "columns" }
+	},
+	"tight": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Breakfast",
+					"name": "Porridge with stewed pears",
+					"price": "$9",
+					"description": "Oats, cinnamon and toasted hazelnuts.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "item-2",
+					"category": "Breakfast",
+					"name": "Eggs on sourdough",
+					"price": "$12",
+					"description": "Two free-range eggs, poached or scrambled, with cultured butter.",
+					"tags": "V"
+				},
+				{
+					"id": "item-3",
+					"category": "Breakfast",
+					"name": "Mushrooms on toast",
+					"price": "$14",
+					"description": "Field mushrooms, thyme and soft cheese.",
+					"tags": "V, GF on request"
+				},
+				{
+					"id": "item-4",
+					"category": "Lunch",
+					"name": "Soup of the day",
+					"price": "$11",
+					"description": "With seeded bread.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "item-5",
+					"category": "Lunch",
+					"name": "Roast chicken salad",
+					"price": "$16",
+					"description": "Fennel, orange and almonds.",
+					"tags": "GF"
+				},
+				{
+					"id": "item-6",
+					"category": "Lunch",
+					"name": "Baked potato",
+					"price": "$10",
+					"description": "Slaw and a filling from the board.",
+					"tags": "GF"
+				},
+				{ "id": "item-7", "category": "Drinks", "name": "Flat white", "price": "$5" },
+				{ "id": "item-8", "category": "Drinks", "name": "Pot of tea", "price": "$4.50", "description": "For one or two." },
+				{ "id": "item-9", "category": "Drinks", "name": "Fresh orange juice", "price": "$6", "tags": "Vegan" }
+			],
+			"leader": "solid",
+			"priceStyle": "compact"
+		},
+		"variants": { "layout": "reading" }
+	},
+	"full": {
+		"props": {
+			"heading": "Café boards",
+			"lead": "",
+			"items": [
+				{ "id": "item-1", "category": "Board 1", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-2", "category": "Board 1", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-3", "category": "Board 1", "name": "Toast with farm butter", "price": "£5.00" },
+				{ "id": "item-4", "category": "Board 1", "name": "Tea and a slice of lemon cake", "price": "£6.00" },
+				{ "id": "item-5", "category": "Board 1", "name": "Tea and a slice of lemon cake", "price": "£7.00" },
+				{ "id": "item-6", "category": "Board 1", "name": "Toast with farm butter", "price": "£8.00" },
+				{ "id": "item-7", "category": "Board 1", "name": "Tea and a slice of lemon cake", "price": "£9.00" },
+				{ "id": "item-8", "category": "Board 1", "name": "Tea and a slice of lemon cake", "price": "£2.00" },
+				{ "id": "item-9", "category": "Board 1", "name": "Toast with farm butter", "price": "£3.00" },
+				{ "id": "item-10", "category": "Board 1", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-11", "category": "Board 2", "name": "Tea and a slice of lemon cake", "price": "£5.00" },
+				{ "id": "item-12", "category": "Board 2", "name": "Toast with farm butter", "price": "£6.00" },
+				{ "id": "item-13", "category": "Board 2", "name": "Tea and a slice of lemon cake", "price": "£7.00" },
+				{ "id": "item-14", "category": "Board 2", "name": "Tea and a slice of lemon cake", "price": "£8.00" },
+				{ "id": "item-15", "category": "Board 2", "name": "Toast with farm butter", "price": "£9.00" },
+				{ "id": "item-16", "category": "Board 2", "name": "Tea and a slice of lemon cake", "price": "£2.00" },
+				{ "id": "item-17", "category": "Board 2", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-18", "category": "Board 2", "name": "Toast with farm butter", "price": "£4.00" },
+				{ "id": "item-19", "category": "Board 2", "name": "Tea and a slice of lemon cake", "price": "£5.00" },
+				{ "id": "item-20", "category": "Board 2", "name": "Tea and a slice of lemon cake", "price": "£6.00" },
+				{ "id": "item-21", "category": "Board 3", "name": "Toast with farm butter", "price": "£7.00" },
+				{ "id": "item-22", "category": "Board 3", "name": "Tea and a slice of lemon cake", "price": "£8.00" },
+				{ "id": "item-23", "category": "Board 3", "name": "Tea and a slice of lemon cake", "price": "£9.00" },
+				{ "id": "item-24", "category": "Board 3", "name": "Toast with farm butter", "price": "£2.00" },
+				{ "id": "item-25", "category": "Board 3", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-26", "category": "Board 3", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-27", "category": "Board 3", "name": "Toast with farm butter", "price": "£5.00" },
+				{ "id": "item-28", "category": "Board 3", "name": "Tea and a slice of lemon cake", "price": "£6.00" },
+				{ "id": "item-29", "category": "Board 3", "name": "Tea and a slice of lemon cake", "price": "£7.00" },
+				{ "id": "item-30", "category": "Board 3", "name": "Toast with farm butter", "price": "£8.00" },
+				{ "id": "item-31", "category": "Board 4", "name": "Tea and a slice of lemon cake", "price": "£9.00" },
+				{ "id": "item-32", "category": "Board 4", "name": "Tea and a slice of lemon cake", "price": "£2.00" },
+				{ "id": "item-33", "category": "Board 4", "name": "Toast with farm butter", "price": "£3.00" },
+				{ "id": "item-34", "category": "Board 4", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-35", "category": "Board 4", "name": "Tea and a slice of lemon cake", "price": "£5.00" },
+				{ "id": "item-36", "category": "Board 4", "name": "Toast with farm butter", "price": "£6.00" },
+				{ "id": "item-37", "category": "Board 4", "name": "Tea and a slice of lemon cake", "price": "£7.00" },
+				{ "id": "item-38", "category": "Board 4", "name": "Tea and a slice of lemon cake", "price": "£8.00" },
+				{ "id": "item-39", "category": "Board 4", "name": "Toast with farm butter", "price": "£9.00" },
+				{ "id": "item-40", "category": "Board 4", "name": "Tea and a slice of lemon cake", "price": "£2.00" },
+				{ "id": "item-41", "category": "Board 5", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-42", "category": "Board 5", "name": "Toast with farm butter", "price": "£4.00" },
+				{ "id": "item-43", "category": "Board 5", "name": "Tea and a slice of lemon cake", "price": "£5.00" },
+				{ "id": "item-44", "category": "Board 5", "name": "Tea and a slice of lemon cake", "price": "£6.00" },
+				{ "id": "item-45", "category": "Board 5", "name": "Toast with farm butter", "price": "£7.00" },
+				{ "id": "item-46", "category": "Board 5", "name": "Tea and a slice of lemon cake", "price": "£8.00" },
+				{ "id": "item-47", "category": "Board 5", "name": "Tea and a slice of lemon cake", "price": "£9.00" },
+				{ "id": "item-48", "category": "Board 5", "name": "Toast with farm butter", "price": "£2.00" },
+				{ "id": "item-49", "category": "Board 5", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-50", "category": "Board 5", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-51", "category": "Board 6", "name": "Toast with farm butter", "price": "£5.00" },
+				{ "id": "item-52", "category": "Board 6", "name": "Tea and a slice of lemon cake", "price": "£6.00" },
+				{ "id": "item-53", "category": "Board 6", "name": "Tea and a slice of lemon cake", "price": "£7.00" },
+				{ "id": "item-54", "category": "Board 6", "name": "Toast with farm butter", "price": "£8.00" },
+				{ "id": "item-55", "category": "Board 6", "name": "Tea and a slice of lemon cake", "price": "£9.00" },
+				{ "id": "item-56", "category": "Board 6", "name": "Tea and a slice of lemon cake", "price": "£2.00" },
+				{ "id": "item-57", "category": "Board 6", "name": "Toast with farm butter", "price": "£3.00" },
+				{ "id": "item-58", "category": "Board 6", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-59", "category": "Board 6", "name": "Tea and a slice of lemon cake", "price": "£5.00" },
+				{ "id": "item-60", "category": "Board 6", "name": "Toast with farm butter", "price": "£6.00" },
+				{ "id": "item-61", "category": "Board 7", "name": "Tea and a slice of lemon cake", "price": "£7.00" },
+				{ "id": "item-62", "category": "Board 7", "name": "Tea and a slice of lemon cake", "price": "£8.00" },
+				{ "id": "item-63", "category": "Board 7", "name": "Toast with farm butter", "price": "£9.00" },
+				{ "id": "item-64", "category": "Board 7", "name": "Tea and a slice of lemon cake", "price": "£2.00" },
+				{ "id": "item-65", "category": "Board 7", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-66", "category": "Board 7", "name": "Toast with farm butter", "price": "£4.00" },
+				{ "id": "item-67", "category": "Board 7", "name": "Tea and a slice of lemon cake", "price": "£5.00" },
+				{ "id": "item-68", "category": "Board 7", "name": "Tea and a slice of lemon cake", "price": "£6.00" },
+				{ "id": "item-69", "category": "Board 7", "name": "Toast with farm butter", "price": "£7.00" },
+				{ "id": "item-70", "category": "Board 7", "name": "Tea and a slice of lemon cake", "price": "£8.00" },
+				{ "id": "item-71", "category": "Board 8", "name": "Tea and a slice of lemon cake", "price": "£9.00" },
+				{ "id": "item-72", "category": "Board 8", "name": "Toast with farm butter", "price": "£2.00" },
+				{ "id": "item-73", "category": "Board 8", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-74", "category": "Board 8", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-75", "category": "Board 8", "name": "Toast with farm butter", "price": "£5.00" },
+				{ "id": "item-76", "category": "Board 8", "name": "Tea and a slice of lemon cake", "price": "£6.00" },
+				{ "id": "item-77", "category": "Board 8", "name": "Tea and a slice of lemon cake", "price": "£7.00" },
+				{ "id": "item-78", "category": "Board 8", "name": "Toast with farm butter", "price": "£8.00" },
+				{ "id": "item-79", "category": "Board 8", "name": "Tea and a slice of lemon cake", "price": "£9.00" },
+				{ "id": "item-80", "category": "Board 8", "name": "Tea and a slice of lemon cake", "price": "£2.00" },
+				{ "id": "item-81", "category": "Board 9", "name": "Toast with farm butter", "price": "£3.00" },
+				{ "id": "item-82", "category": "Board 9", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-83", "category": "Board 9", "name": "Tea and a slice of lemon cake", "price": "£5.00" },
+				{ "id": "item-84", "category": "Board 9", "name": "Toast with farm butter", "price": "£6.00" },
+				{ "id": "item-85", "category": "Board 9", "name": "Tea and a slice of lemon cake", "price": "£7.00" },
+				{ "id": "item-86", "category": "Board 9", "name": "Tea and a slice of lemon cake", "price": "£8.00" },
+				{ "id": "item-87", "category": "Board 9", "name": "Toast with farm butter", "price": "£9.00" },
+				{ "id": "item-88", "category": "Board 9", "name": "Tea and a slice of lemon cake", "price": "£2.00" },
+				{ "id": "item-89", "category": "Board 9", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-90", "category": "Board 9", "name": "Toast with farm butter", "price": "£4.00" },
+				{ "id": "item-91", "category": "Board 10", "name": "Tea and a slice of lemon cake", "price": "£5.00" },
+				{ "id": "item-92", "category": "Board 10", "name": "Tea and a slice of lemon cake", "price": "£6.00" },
+				{ "id": "item-93", "category": "Board 10", "name": "Toast with farm butter", "price": "£7.00" },
+				{ "id": "item-94", "category": "Board 10", "name": "Tea and a slice of lemon cake", "price": "£8.00" },
+				{ "id": "item-95", "category": "Board 10", "name": "Tea and a slice of lemon cake", "price": "£9.00" },
+				{ "id": "item-96", "category": "Board 10", "name": "Toast with farm butter", "price": "£2.00" },
+				{ "id": "item-97", "category": "Board 10", "name": "Tea and a slice of lemon cake", "price": "£3.00" },
+				{ "id": "item-98", "category": "Board 10", "name": "Tea and a slice of lemon cake", "price": "£4.00" },
+				{ "id": "item-99", "category": "Board 10", "name": "Toast with farm butter", "price": "£5.00" },
+				{ "id": "item-100", "category": "Board 10", "name": "Tea and a slice of lemon cake", "price": "£6.00" }
+			],
+			"priceStyle": "compact"
+		},
+		"variants": { "layout": "columns" }
+	},
+	"no-destination": {
+		"props": {
+			"items": [
+				{ "id": "item-1", "name": "Day visit", "price": "$75", "actionLabel": "Book a visit" },
+				{
+					"id": "item-2",
+					"name": "Course materials",
+					"price": "Included",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				}
+			]
+		}
+	},
+	"price-only": {
+		"props": {
+			"items": [
+				{ "id": "item-1", "name": "Deposit due" },
+				{ "id": "item-2", "name": "", "price": "$40, with the balance on arrival" },
+				{ "id": "item-3", "name": "", "description": "Please get in touch to reschedule." },
+				{ "id": "item-4", "name": "", "tags": "Refundable" }
+			]
+		},
+		"variants": { "layout": "reading" }
+	},
+	"no-content": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "note": "", "items": [ { "id": "item-1", "category": "Unpriced", "name": "  " } ] },
+		"variants": { "tone": "muted" },
+		"after": [
+			{
+				"component": "intro.page",
+				"props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+				"variants": { "tone": "default" }
+			}
+		]
+	},
+	"no-title": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{ "id": "item-1", "category": "Drinks", "name": "Tea", "price": "£3" },
+				{ "id": "item-2", "category": "Dessert", "name": "Cake", "price": "£4" }
+			]
+		}
+	},
+	"note-only": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "note": "Ask about the soup of the day.", "items": [] },
+		"variants": { "layout": "reading" }
+	},
+	"long-link": {
+		"props": {
+			"priceStyle": "display",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Exterior",
+					"name": "Survey",
+					"price": "From $1,360.00",
+					"tags": "Survey and design consultation, Written quote, Drawings",
+					"actionLabel": "Check availability for an appointment in the next six weeks",
+					"actionLink": { "type": "url", "target": "https://example.com/dates" }
+				}
+			]
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الأسعار",
+			"heading": "وجبات اليوم",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "الفطور",
+					"name": "خبز طازج",
+					"price": "$6",
+					"tags": "فطور، خبز",
+					"actionLabel": "اطلب الآن",
+					"actionLink": { "type": "url", "target": "https://example.com/order" }
+				},
+				{ "id": "item-2", "category": "الفطور", "name": "كوب من الشاي", "price": "$3.50" },
+				{ "id": "item-3", "category": "المشروبات", "name": "قهوة مع الحليب", "price": "$4–$6" }
+			],
+			"note": "متوفر يومياً."
+		},
+		"variants": { "tone": "muted", "layout": "reading" }
+	},
+	"mixed-digits": {
+		"props": {
+			"items": [
+				{ "id": "item-1", "category": "Dessert", "name": "Crème brûlée", "price": "€12,00" },
+				{ "id": "item-2", "category": "Small plates", "name": "مقبلات", "price": "£6–£12" },
+				{ "id": "item-3", "category": "Small plates", "name": "Toasted oats", "price": "3,50 €" }
+			]
+		},
+		"variants": { "layout": "columns" }
 	}
 }

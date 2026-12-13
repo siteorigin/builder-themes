@@ -13,6 +13,7 @@
 		showQuantity = true,
 		quantityLabel = '',
 		buttonLabel = '',
+		variant_layout = 'inline',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -21,9 +22,9 @@
 	const shop = productAround();
 </script>
 
-<div class={['product-purchase', so_o?.root, className]} id={so_id}>
+<div class={['product-purchase', `product-purchase--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
 	{#if shop}
-		<ShopPurchase {showQuantity} {quantityLabel} {buttonLabel} rootClass={so_o?.purchase} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
+		<ShopPurchase {showQuantity} quantityLabel={quantityLabel?.trim()} buttonLabel={buttonLabel?.trim()} rootClass={so_o?.purchase} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
 	{:else}
 		<ShopHint needs="Product details" />
 	{/if}

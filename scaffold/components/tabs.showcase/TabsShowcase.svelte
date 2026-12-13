@@ -1,13 +1,5 @@
 <script>
-	/**
-	 * Tabbed showcase, plain: an eyebrow, a heading and supporting copy, then a list of tabs over their panels, each
-	 * panel a heading, rich text, an optional action and a picture. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 *
-	 * The tabs follow the WAI-ARIA tabs pattern: the first is open until the visitor chooses another, the arrow keys,
-	 * Home and End move between them, and a closed panel takes so-state-off rather than leaving the page, so it still
-	 * prints and still shows without scripts.
-	 */
+	/** Each panel keeps its place in print. Only sets with two or more panels need a tab list. */
 	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -21,6 +13,14 @@
 		lead = 'A sentence or two that introduces this section and says who it is for.',
 		tabIcons = true,
 		tabs,
+		startTab = 1,
+		tabListLabel = '',
+		actionStyle = 'text',
+		imageShape = 'landscape',
+		frameStyle = 'site',
+		so_editing = false,
+		so_oi,
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -32,74 +32,118 @@
 	} = $props();
 
 	const uid = $props.id();
-	/** Each panel's heading sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each tab's heading sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 
-	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
+	// Skip choices with just a label or a destination. Keep unfinished panels available while editing.
+	const panels = $derived(tabs.filter((tab) => so_editing || has(tab.heading) || has(tab.copy) || has(tab.image) ||
+		(has(tab.actionLabel) && has(tab.actionLink))));
+	const switching = $derived(panels.length > 1);
+	let ready = $state(false);
+	$effect(() => {
+		ready = true;
+	});
 	let chosen = $state(null);
-	const open = $derived(activeItem(tabs, chosen, 0));
-
+	const open = $derived(activeItem(panels, chosen, Math.max(0, startTab - 1)));
 	const tabId = (tab) => `${uid}-tab-${itemKey(tab.id)}`;
 	const panelId = (tab) => `${uid}-panel-${itemKey(tab.id)}`;
-	const label = (tab, i) => (has(tab.label) ? tab.label : `Tab ${i + 1}`);
+	const label = (tab, i) => has(tab.label) ? tab.label : has(tab.heading) ? tab.heading : String(i + 1);
+
 </script>
 
-<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section
+	class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, `tabs--layout-${variant_layout}`, so_o?.root, className]}
+	data-shape={imageShape}
+	data-frame={frameStyle}
+	hidden={!so_editing && !hasIntro && !panels.length}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
 	<div class={['tabs__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if hasIntro}
 			<div class={['tabs__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tabs__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<!-- With no tabs there is no tab list to name, only the section's own words. -->
-		{#if has(tabs)}
-			<div class={['tabs__showcase', so_o?.showcase]}>
-				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
-					{#each tabs as tab, i (tab.id)}
-						<SoLink
-							appearance="plain"
-							so_control
-							class={['tabs__tab', so_o?.tab]}
-							role="tab"
-							id={tabId(tab)}
-							aria-selected={open === tab.id}
-							aria-controls={panelId(tab)}
-							tabindex={open === tab.id ? 0 : -1}
-							onclick={() => (chosen = tab.id)}
-							onkeydown={tabKey}
-						>
-							{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
-						</SoLink>
-					{/each}
-				</div>
-				<div class={['tabs__panels', so_o?.panels]}>
-					{#each tabs as tab, i (tab.id)}
-						<!-- data-tab-label names the panel where every panel shows at once (in print). -->
+		{#if panels.length}
+			<div class={['tabs__showcase', switching && 'tabs__showcase--set', so_o?.showcase]}>
+				{#if switching}
+					<div class="tabs__rail">
 						<div
-							class={['tabs__panel', so_o?.panel, open !== tab.id && 'so-state-off']}
-							id={panelId(tab)}
-							role="tabpanel"
-							aria-labelledby={tabId(tab)}
-							tabindex="0"
-							data-tab-label={label(tab, i)}
+							class={['tabs__list', 'so-tablist', so_o?.list]}
+							role="tablist"
+							aria-label={has(tabListLabel) ? tabListLabel : has(heading) ? heading : label(panels[0], 0)}
+							aria-orientation="horizontal"
 						>
-							<div class="tabs__content">
-								{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-								{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelCopy]} />{/if}
-								{#if has(tab.actionLabel)}
-									<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+							{#each tabs as tab, i (tab.id)}
+								{#if panels.some((panel) => panel.id === tab.id)}
+									<SoLink
+										appearance="plain"
+										so_control
+										class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
+										role="tab"
+										id={tabId(tab)}
+										aria-selected={open === tab.id}
+										aria-controls={panelId(tab)}
+										tabindex={open === tab.id ? 0 : -1}
+										disabled={!ready}
+										onclick={() => (chosen = tab.id)}
+										onkeydown={tabKey}
+									>
+										{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}
+										<span class="tabs__label" data-so-text={so_text?.('tabs.label', tab.id)}>{label(tab, i)}</span>
+									</SoLink>
+								{/if}
+							{/each}
+						</div>
+					</div>
+				{/if}
+				<div class={['tabs__panels', so_o?.panels]}>
+					{#each tabs as tab (tab.id)}
+						{#if panels.some((panel) => panel.id === tab.id)}
+							<!-- svelte-ignore a11y_no_noninteractive_tabindex (Only a tabpanel is a focus stop.) -->
+							<div
+								class={['tabs__panel', so_o?.panel, so_oi?.[tab.id]?.panel, !has(tab.image) && 'tabs__panel--text', switching && open !== tab.id && 'so-state-off']}
+								id={panelId(tab)}
+								role={switching ? 'tabpanel' : undefined}
+								aria-labelledby={switching ? tabId(tab) : undefined}
+								tabindex={switching && ready ? 0 : undefined}
+								data-tab-label={has(tab.label) && tab.label !== tab.heading ? tab.label : undefined}
+							>
+								{#if has(tab.heading) || has(tab.copy) || (has(tab.actionLabel) && (has(tab.actionLink) || so_editing)) || (!switching && has(tab.label))}
+									<div class="tabs__content">
+										{#if !switching && has(tab.label) && tab.label !== tab.heading}
+											<p class="tabs__eyebrow">{tab.label}</p>
+										{/if}
+										{#if has(tab.heading)}
+											<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.panelHeading, so_oi?.[tab.id]?.panelHeading]}>{tab.heading}</svelte:element>
+										{/if}
+										{#if has(tab.copy)}
+											<div class={['tabs__copy', so_o?.panelCopy, so_oi?.[tab.id]?.panelCopy]}>
+												<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} />
+											</div>
+										{/if}
+										{#if has(tab.actionLabel) && (has(tab.actionLink) || so_editing)}
+											<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance={actionStyle} class={['tabs__action', so_o?.panelAction, so_oi?.[tab.id]?.panelAction]}>{tab.actionLabel}</SoLink>
+										{/if}
+									</div>
+								{/if}
+								{#if has(tab.image)}
+									<figure class="tabs__frame">
+										<div class={['tabs__surround', frameStyle !== 'plain' && 'tabs__surround--mat', so_o?.frame, so_oi?.[tab.id]?.frame]}>
+											<SoImage image={tab.image} eager={so_eager && open === tab.id} sizes="auto, 100vw" class={['tabs__image', so_o?.image, so_oi?.[tab.id]?.image]} />
+										</div>
+										{#if has(tab.caption)}
+											<figcaption data-so-text={so_text?.('tabs.caption', tab.id)} class={['tabs__caption', so_o?.caption, so_oi?.[tab.id]?.caption]}>{tab.caption}</figcaption>
+										{/if}
+									</figure>
 								{/if}
 							</div>
-							{#if has(tab.image)}
-								<figure class={['tabs__frame', so_o?.frame]}>
-									<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
-								</figure>
-							{/if}
-						</div>
+						{/if}
 					{/each}
 				</div>
 			</div>
@@ -134,7 +178,10 @@
 		--tabs-split: 5;
 	}
 	@media (min-width: 768px) {
-		:where(.tabs__panel) {
+		:where(.tabs--layout-media-first .tabs__content) {
+			order: 1;
+		}
+		:where(.tabs--layout-default .tabs__panel, .tabs--layout-media-first .tabs__panel) {
 			display: flex;
 		}
 		:where(.tabs__panel > .tabs__content) {

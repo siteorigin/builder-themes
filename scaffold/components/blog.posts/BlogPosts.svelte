@@ -6,8 +6,8 @@
 	 * classes for the theme to design; Text only shows no pictures. It keeps the contract and carries no design:
 	 * redesign it in the theme's own language.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
+	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, with
+	 * an optional message when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
 	 * hidden from screen readers, which hear the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -24,6 +24,7 @@
 		tag = '',
 		count = 3,
 		columns = '3',
+		thumbnails = true,
 		imageShape = 'auto',
 		showExcerpt = true,
 		showDate = true,
@@ -31,10 +32,13 @@
 		showCategories = true,
 		showReadMore = false,
 		readMoreLabel = 'Read more',
+		showEmpty = false,
+		emptyMessage = 'There are no posts here yet.',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'grid',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -42,10 +46,13 @@
 		class: className = ''
 	} = $props();
 
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const entries = $derived((items ?? []).filter((item) => has(item?.pageLink) && has(item.title)));
+	const empty = $derived(!entries.length && showEmpty);
+	const shown = $derived(so_editing || entries.length || (empty && (hasIntro || has(emptyMessage))));
 	// The featured layout sets the newest entry apart, beside the others.
 	const apart = $derived(variant_layout === 'featured' && entries.length > 1);
-	const pictured = $derived(variant_layout !== 'text');
+	const pictured = $derived(variant_layout !== 'text' && (variant_layout !== 'index' || thumbnails));
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
@@ -82,37 +89,42 @@
 	</ul>
 {/snippet}
 
-<section
-	class={[
-		'posts',
-		'so-section',
-		`posts--tone-${variant_tone}`,
-		`posts--layout-${variant_layout}`,
-		`posts--columns-${columns}`,
-		`posts--shape-${String(imageShape).replace('/', '-')}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['posts__inner', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if entries.length > 0}
-			{#if apart}
-				<div class={['posts__spread', so_o?.spread]}>
-					<div class={['posts__lead-story', so_o?.leadStory]}>{@render card(entries[0])}</div>
-					<div class={['posts__index-side', so_o?.indexSide]}>{@render list(entries.slice(1))}</div>
-				</div>
-			{:else}
-				{@render list(entries)}
+{#if shown}
+	<section
+		class={[
+			'posts',
+			'so-section',
+			`posts--tone-${variant_tone}`,
+			`posts--layout-${variant_layout}`,
+			`posts--columns-${columns}`,
+			`posts--shape-${String(imageShape).replace('/', '-')}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['posts__inner', so_o?.container]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
-		{/if}
-	</div>
-</section>
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if entries.length > 0}
+				{#if apart}
+					<div class={['posts__spread', so_o?.spread]}>
+						<div class={['posts__lead-story', so_o?.leadStory]}>{@render card(entries[0])}</div>
+						<div class={['posts__index-side', so_o?.indexSide]}>{@render list(entries.slice(1))}</div>
+					</div>
+				{:else}
+					{@render list(entries)}
+				{/if}
+			{/if}
+			{#if empty && has(emptyMessage)}
+				<p data-so-text={so_text?.('emptyMessage')} class={['posts__notice', so_o?.notice]}>{emptyMessage}</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	/*

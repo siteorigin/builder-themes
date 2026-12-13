@@ -54,5 +54,20 @@
 			"eyebrow": "",
 			"heading": ""
 		}
+	},
+	"letter": {
+		"props": {
+			"opening": "Hello,",
+			"signature": "The authors",
+			"actionLabel": "Write to us",
+			"actionLink": { "type": "email", "target": "info@example.com" }
+		},
+		"variants": { "tone": "card", "layout": "letter" }
+	},
+	"reading": {
+		"variants": { "layout": "reading" }
+	},
+	"pinned": {
+		"variants": { "layout": "pinned" }
 	}
 }

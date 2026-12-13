@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A large framed image beside a heading, text, an optional list of check-marked points and up to two actions. The image side can be swapped.",
+	"description": "Copy and a picture side by side, or a wide picture above or below. Set a crop and a credit, add points with checks, numbers or dashes, then a button and a text link. Without a picture the title and text share the row.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -21,14 +21,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Our approach",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Good projects start with listening",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -87,6 +89,30 @@
 			"codeForm": "blocks",
 			"sampleDefault": true
 		},
+		"marker": {
+			"type": "enum",
+			"label": "Point style",
+			"default": "check",
+			"options": [
+				{
+					"value": "check",
+					"label": "Check marks"
+				},
+				{
+					"value": "number",
+					"label": "Numbers"
+				},
+				{
+					"value": "line",
+					"label": "Dashes"
+				},
+				{
+					"value": "none",
+					"label": "Plain"
+				}
+			],
+			"group": "Text"
+		},
 		"points": {
 			"type": "list",
 			"label": "Points",
@@ -96,7 +122,8 @@
 					"type": "string",
 					"label": "Point",
 					"default": "A short detail worth checking off",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 260
 				}
 			},
 			"default": [
@@ -125,13 +152,122 @@
 				"assetId": null,
 				"alt": "Two people reviewing plans at a table"
 			},
-			"group": "Media"
+			"group": "Picture"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 320,
+			"group": "Picture",
+			"description": "A credit or detail below the image. Hidden until you choose a picture."
+		},
+		"pictureFormat": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Landscape 4∶3"
+				},
+				{
+					"value": "wide",
+					"label": "Wide 16∶9"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait 4∶5"
+				},
+				{
+					"value": "natural",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Picture",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stack"
+					},
+					"value": "wide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stack-end"
+					},
+					"value": "wide"
+				}
+			]
+		},
+		"pictureFrame": {
+			"type": "enum",
+			"label": "Picture surround",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Theme setting"
+				},
+				{
+					"value": "wide",
+					"label": "Wide mount"
+				},
+				{
+					"value": "plain",
+					"label": "Plain"
+				}
+			],
+			"group": "Picture"
+		},
+		"mobileOrder": {
+			"type": "enum",
+			"label": "When stacked",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Keep layout order"
+				},
+				{
+					"value": "first",
+					"label": "Picture first"
+				},
+				{
+					"value": "last",
+					"label": "Picture last"
+				}
+			],
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-end"
+					}
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -146,7 +282,8 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"link": {
 			"type": "link",
@@ -155,6 +292,22 @@
 				"type": "none",
 				"target": ""
 			},
+			"group": "Actions"
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Button style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Solid"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline"
+				}
+			],
 			"group": "Actions"
 		}
 	},
@@ -165,7 +318,8 @@
 		"image",
 		"points.text",
 		"actionLabel",
-		"linkLabel"
+		"linkLabel",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -228,7 +382,7 @@
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-point-text",
+															"id": "pointText",
 															"tag": "span",
 															"text": {
 																"$item": "text"
@@ -274,6 +428,21 @@
 											}
 										}
 									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "frame",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									}
 								}
 							]
 						}
@@ -399,7 +568,12 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"objectPosition",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -432,6 +606,24 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"pointText": {
+			"nodeId": "pointText",
+			"label": "Point text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "points"
 		}
 	},
 	"handles": [
@@ -475,6 +667,12 @@
 				},
 				"media-end": {
 					"label": "Image last"
+				},
+				"stack": {
+					"label": "Large picture above"
+				},
+				"stack-end": {
+					"label": "Large picture below"
 				}
 			}
 		}
@@ -501,5 +699,8 @@
 				"linkLabel": "See this week’s bakes"
 			}
 		}
+	],
+	"clippedPictures": [
+		"media"
 	]
 }

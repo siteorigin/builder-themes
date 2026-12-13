@@ -13,6 +13,9 @@
 		caption = '',
 		table,
 		rowHeaders = false,
+		shortLabels = false,
+		tableStyle = 'default',
+		highlightLast = false,
 		variant_density = 'default',
 		so_o = undefined,
 		so_id = undefined,
@@ -22,6 +25,14 @@
 	} = $props();
 </script>
 
-<div class={['table-block', `table-block--density-${variant_density}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+<div class={[
+	'table-block',
+	`table-block--density-${variant_density}`,
+	`table-block--style-${tableStyle}`,
+	shortLabels && rowHeaders && table?.columns?.length > 1 && 'table-block--short',
+	highlightLast && 'table-block--total',
+	so_o?.root,
+	className
+]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.columnHead} cellClass={so_o?.cell} />
 </div>

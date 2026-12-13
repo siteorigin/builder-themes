@@ -20,5 +20,13 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"portrait-first": {
+		"props": { "pictureFormat": "portrait" },
+		"variants": { "layout": "media-start" }
+	},
+	"panorama": {
+		"props": { "pictureFormat": "panorama" },
+		"variants": { "layout": "wide-start" }
 	}
 }

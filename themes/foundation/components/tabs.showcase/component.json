@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image beside a heading, rich text and an optional action.",
+	"description": "Compare services, courses or project phases with tabs. Give each panel its own words, picture, credit and link. Arrange the choices across the page or as an index beside the panels.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -21,14 +21,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "How we work",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "From first sketch to finished room",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,13 +71,15 @@
 			"default": "Every project moves through the same three stages. Choose one to see what it involves.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"tabIcons": {
 			"type": "boolean",
 			"label": "Show tab icons",
 			"default": true,
-			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given.",
+			"group": "Tabs"
 		},
 		"tabs": {
 			"type": "list",
@@ -88,7 +92,8 @@
 					"type": "string",
 					"label": "Tab label",
 					"default": "Tab",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 75
 				},
 				"icon": {
 					"type": "icon",
@@ -100,7 +105,8 @@
 					"type": "string",
 					"label": "Heading",
 					"default": "What this tab covers",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 160
 				},
 				"copy": {
 					"type": "richtext",
@@ -121,7 +127,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -138,6 +145,12 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Picture caption",
+					"default": "",
+					"maxLength": 240
 				}
 			},
 			"default": [
@@ -171,7 +184,8 @@
 					"image": {
 						"assetId": null,
 						"alt": "Sketches and material samples spread across a desk"
-					}
+					},
+					"caption": ""
 				},
 				{
 					"id": "item-2",
@@ -196,7 +210,8 @@
 					"image": {
 						"assetId": null,
 						"alt": "A carpenter fitting a kitchen cabinet"
-					}
+					},
+					"caption": ""
 				},
 				{
 					"id": "item-3",
@@ -208,7 +223,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+									"text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it."
 								}
 							]
 						}
@@ -221,12 +236,115 @@
 					"image": {
 						"assetId": null,
 						"alt": "A finished living room in afternoon light"
-					}
+					},
+					"caption": ""
 				}
 			],
-			"min": 2,
+			"min": 1,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"startTab": {
+			"type": "number",
+			"label": "Open first",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"group": "Tabs",
+			"description": "Tab number to show first. A number beyond the list opens the last panel."
+		},
+		"tabListLabel": {
+			"type": "string",
+			"label": "Accessible name",
+			"default": "",
+			"maxLength": 90,
+			"group": "Tabs",
+			"description": "Leave empty to use the heading or the first tab name."
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "primary",
+					"label": "Solid"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline"
+				}
+			],
+			"group": "Display"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "original",
+					"label": "Original"
+				}
+			],
+			"group": "Pictures",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "wide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": "wide"
+				}
+			]
+		},
+		"frameStyle": {
+			"type": "enum",
+			"label": "Picture surround",
+			"default": "site",
+			"options": [
+				{
+					"value": "site",
+					"label": "Site setting"
+				},
+				{
+					"value": "inset",
+					"label": "Inset"
+				},
+				{
+					"value": "plain",
+					"label": "None"
+				}
+			],
+			"group": "Pictures"
 		}
 	},
 	"copyFields": [
@@ -237,7 +355,8 @@
 		"tabs.heading",
 		"tabs.copy",
 		"tabs.actionLabel",
-		"tabs.image"
+		"tabs.image",
+		"tabs.caption"
 	],
 	"outline": {
 		"root": {
@@ -303,7 +422,7 @@
 											"children": [
 												{
 													"kind": "element",
-													"id": "md-tab",
+													"id": "tab",
 													"tag": "dt",
 													"children": [
 														{
@@ -331,7 +450,7 @@
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-heading",
+															"id": "panelHeading",
 															"tag": "h3",
 															"text": {
 																"$item": "heading"
@@ -350,7 +469,7 @@
 														},
 														{
 															"kind": "link",
-															"id": "md-action",
+															"id": "panelAction",
 															"link": {
 																"$item": "actionLink"
 															},
@@ -360,6 +479,17 @@
 															"appearance": "text",
 															"when": {
 																"$item": "actionLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "caption",
+															"tag": "figcaption",
+															"text": {
+																"$item": "caption"
+															},
+															"when": {
+																"$item": "image"
 															}
 														}
 													]
@@ -441,7 +571,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "tabs"
 		},
 		"panels": {
 			"nodeId": "panels",
@@ -488,7 +619,8 @@
 			"label": "Panel",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "tabs"
 		},
 		"panelCopy": {
 			"nodeId": "panelCopy",
@@ -496,7 +628,8 @@
 			"styleControls": [
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -508,7 +641,8 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
@@ -516,7 +650,37 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius"
-			]
+			],
+			"list": "tabs"
+		},
+		"panelHeading": {
+			"nodeId": "panelHeading",
+			"label": "Panel heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "tabs"
+		},
+		"panelAction": {
+			"nodeId": "panelAction",
+			"label": "Panel action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -535,7 +699,38 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Text first"
+				},
+				"media-first": {
+					"label": "Picture first"
+				},
+				"stacked": {
+					"label": "Picture above"
+				},
+				"index": {
+					"label": "Tabs at the side"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"tabs.caption": {
+			"has": [
+				"tabs.image"
+			]
+		},
+		"tabs.actionLabel": {
+			"has": [
+				"tabs.actionLink"
+			]
+		}
+	}
 }

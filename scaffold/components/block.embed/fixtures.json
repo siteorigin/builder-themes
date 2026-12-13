@@ -19,5 +19,12 @@
 			"size": "fixed",
 			"height": 320
 		}
+	},
+	"caption-above": {
+		"props": { "captionAlign": "center" },
+		"variants": { "layout": "above" }
+	},
+	"caption-beside": {
+		"variants": { "layout": "beside" }
 	}
 }

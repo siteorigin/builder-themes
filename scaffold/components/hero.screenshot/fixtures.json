@@ -23,5 +23,13 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"picture-first": {
+		"props": { "captionPosition": "below", "imageCrop": "natural" },
+		"variants": { "frame": "edge", "layout": "below" }
+	},
+	"stacked": {
+		"props": { "captionPosition": "above", "imageCrop": "square" },
+		"variants": { "layout": "stacked" }
 	}
 }

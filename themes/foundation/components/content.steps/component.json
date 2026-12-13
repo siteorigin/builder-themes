@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "\"How it works\" steps in order, each with an icon, a title and a short description, in a row joined by a hairline from desktop and a column on phones, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "Walk through a process with icons or numbers. Pair it with a heading, follow a timeline, or arrange the steps in cards. Add a time and a next action to any step.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -20,14 +20,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "How it works",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "What happens after you get in touch",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +70,8 @@
 			"default": "Four steps from a first call to a finished room. The call is free, and each stage after it has a fixed fee, agreed before it starts.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"steps": {
 			"type": "list",
@@ -84,14 +87,37 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Step",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 165
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Say what happens at this step and what the client gets from it.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 650
+				},
+				"timing": {
+					"type": "string",
+					"label": "Time or stage",
+					"default": "",
+					"maxLength": 80,
+					"description": "A date, an estimate or the name of a stage. Leave empty to omit."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -99,37 +125,62 @@
 					"id": "item-1",
 					"icon": "phone",
 					"title": "A short call",
-					"description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget."
+					"description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget.",
+					"timing": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"icon": "ruler",
 					"title": "A visit to your home",
-					"description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities."
+					"description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities.",
+					"timing": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"icon": "pen-tool",
 					"title": "Design and drawings",
-					"description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price."
+					"description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price.",
+					"timing": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"icon": "house",
 					"title": "Build and handover",
-					"description": "We manage the trades, send a short update every week and walk you through the finished rooms."
+					"description": "We manage the trades, send a short update every week and walk you through the finished rooms.",
+					"timing": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 2,
+			"min": 1,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -139,6 +190,62 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"markerStyle": {
+			"type": "enum",
+			"label": "Step markers",
+			"default": "icon",
+			"options": [
+				{
+					"value": "icon",
+					"label": "Icons"
+				},
+				{
+					"value": "number",
+					"label": "Numbers"
+				},
+				{
+					"value": "none",
+					"label": "No markers"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "timeline"
+					},
+					"value": "number"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "cards"
+					},
+					"value": "number"
+				}
+			]
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Button style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Solid"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline"
+				},
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				}
+			],
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -147,7 +254,9 @@
 		"lead",
 		"steps.title",
 		"steps.description",
-		"actionLabel"
+		"actionLabel",
+		"steps.timing",
+		"steps.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -229,10 +338,32 @@
 												},
 												{
 													"kind": "text",
+													"id": "timing",
+													"tag": "p",
+													"text": {
+														"$item": "timing"
+													}
+												},
+												{
+													"kind": "text",
 													"id": "stepText",
 													"tag": "p",
 													"text": {
 														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "stepLink",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
 													}
 												}
 											]
@@ -281,19 +412,27 @@
 					"css": "--steps-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of ten columns the heading takes beside the steps in the Split layout, from desktop up; the steps take the rest.",
+					"description": "Heading columns out of twelve in the split layout.",
 					"min": 3,
-					"max": 5,
+					"max": 7,
 					"step": 1,
-					"default": 4,
+					"default": 5,
 					"presets": [
 						{
-							"value": 3,
+							"value": 4,
 							"label": "Wide steps"
 						},
 						{
 							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
 							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
 						}
 					]
 				}
@@ -390,6 +529,24 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"timing": {
+			"nodeId": "timing",
+			"label": "Time or stage",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -402,8 +559,8 @@
 				"introSide",
 				"list"
 			],
-			"of": 10,
-			"sizing": "space"
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {
@@ -433,6 +590,12 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"timeline": {
+					"label": "Vertical timeline"
+				},
+				"cards": {
+					"label": "Cards"
 				}
 			}
 		}

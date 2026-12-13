@@ -33,5 +33,13 @@
 			"lead": "A sentence or two that introduces this section.",
 			"url": ""
 		}
+	},
+	"split": {
+		"props": { "inset": true },
+		"variants": { "layout": "split" }
+	},
+	"media-first": {
+		"props": { "align": "end" },
+		"variants": { "layout": "media-first" }
 	}
 }

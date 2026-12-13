@@ -12,6 +12,7 @@
 	let {
 		showSort = true,
 		showFilters = true,
+		variant_layout = 'stacked',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -20,7 +21,7 @@
 	const grid = gridAround();
 </script>
 
-<div class={['collection-filters', so_o?.root, className]} id={so_id}>
+<div class={['collection-filters', `collection-filters--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
 	{#if grid?.canSort}
 		<ShopFilters {showSort} {showFilters} rootClass={so_o?.filters} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} sortClass={so_o?.sort} clearClass={so_o?.clear} />
 	{:else}

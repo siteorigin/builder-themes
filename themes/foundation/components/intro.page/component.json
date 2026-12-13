@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "An inner page title with an optional breadcrumb trail, description and rule. Set up a reading column or place the title and introduction side by side.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -18,13 +18,17 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "About us"
+			"default": "About us",
+			"maxLength": 100,
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A small team with a long view",
-			"sampleDefault": true
+			"default": "Meet the people who plan your rooms",
+			"sampleDefault": true,
+			"maxLength": 180,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,20 +60,104 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "Learn how we work, what we value and the people behind every project.",
+			"default": "The designer who measures your kitchen also draws the plans and meets the joiner on site.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520,
+			"group": "Text"
+		},
+		"titleSize": {
+			"type": "enum",
+			"label": "Title size",
+			"default": "regular",
+			"options": [
+				{
+					"value": "compact",
+					"label": "Compact"
+				},
+				{
+					"value": "regular",
+					"label": "Page title"
+				},
+				{
+					"value": "large",
+					"label": "Display"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "centered"
+					},
+					"value": "large"
+				}
+			],
+			"description": "Controls the size on the page. The heading level sets its place in the document.",
+			"group": "Display"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Reveal the title word by word. It appears in full for people who prefer reduced motion.",
+			"group": "Display"
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Show the path from Home through the parent pages, for example Home / Projects / Mill House. Home itself has no trail.",
+			"group": "Display"
+		},
+		"showRule": {
+			"type": "boolean",
+			"label": "Rule below the introduction",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					},
+					"value": true
+				}
+			],
+			"group": "Display"
+		},
+		"ruleColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Rule colour",
+			"group": "Display",
+			"default": {
+				"token": "color.accent"
+			},
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showRule",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -94,33 +182,47 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
+									"kind": "element",
+									"id": "title",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
+									"kind": "element",
+									"id": "description",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -136,7 +238,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color"
 			]
 		},
 		"container": {
@@ -151,8 +254,38 @@
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--intro-share",
+					"kind": "number",
+					"label": "Title width",
+					"description": "Columns for the title beside a description on a wide screen. The title takes all the space when there is no description.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide description"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						},
+						{
+							"value": 8,
+							"label": "Widest title"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -179,6 +312,27 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title group",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description column",
+			"styleControls": [
+				"paddingInline"
+			]
+		},
+		"breadcrumb": {
+			"nodeId": "breadcrumb",
+			"label": "Breadcrumbs",
+			"styleControls": [
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -197,6 +351,39 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "At the start"
+				},
+				"centered": {
+					"label": "Centred"
+				},
+				"reading": {
+					"label": "Reading column"
+				},
+				"split": {
+					"label": "Title beside description"
+				}
+			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Title and description",
+			"part": "content",
+			"variable": "titleShare",
+			"between": [
+				"title",
+				"description"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	]
 }
