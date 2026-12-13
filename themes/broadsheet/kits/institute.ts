@@ -404,7 +404,14 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method {siteName} has published. Search by a word, a place or a figure you remember.', placeholder: 'A title, a place or a figure' }),
+        b.place('site.search', {
+          eyebrow: '',
+          heading: 'Search the reports',
+          headingLevel: 'h1',
+          lead: 'Every report, data note and method {siteName} has published. Search by a word, a place or a figure you remember.',
+          placeholder: 'A title, a place or a figure',
+          suggestions: [{ term: 'Rents' }, { term: 'Shift work' }, { term: 'Ferry fares' }]
+        }),
         // What a search is for, shown before one is made: the same word, and the two reports it can mean.
         b.el('words', 'section', { name: 'One word, two reports', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
           b.el('words-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.3xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.2xl') } } }, [

@@ -525,8 +525,8 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'site-search-collection',
     componentId: 'site.search',
     keywords: ['search', 'find', 'look up', 'lookup', 'archive', 'directory', 'pages'],
-    description: 'A search box visitors use to find a page by its name or the words on it',
-    props: { heading: 'Search the collection', lead: 'Every object page, by name, place or maker.', label: 'Search the collection', placeholder: 'For example: tide clock' }
+    description: 'Find a page by name or by the words on it. Suggest short searches drawn from the site’s titles or subjects',
+    props: { heading: 'Search the collection', lead: 'Every object page, by name, place or maker.', label: 'Search the collection', placeholder: 'A name, place or maker', suggestions: [{ term: 'Tide clock' }, { term: 'Compass' }] }
   },
   {
     id: 'shop-product-grid-new',

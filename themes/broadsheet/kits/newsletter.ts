@@ -277,7 +277,14 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the letters', headingLevel: 'h1', lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.', placeholder: 'A plant, a month or a line' }),
+        b.place('site.search', {
+          eyebrow: '',
+          heading: 'Search the letters',
+          headingLevel: 'h1',
+          lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.',
+          placeholder: 'A plant, a month or a line',
+          suggestions: [{ term: 'Frost' }, { term: 'Garlic' }, { term: 'November' }]
+        }),
         weatherSection(b)
       ])
     ],

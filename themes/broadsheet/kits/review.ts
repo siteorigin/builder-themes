@@ -340,7 +340,14 @@ export const REVIEW_KIT: SiteKit = siteKit(
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: '', placeholder: 'A title, a writer or a line' }, { overrides: { root: { base: { paddingBlock: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h3') } }, form: { base: { maxWidth: 'none' } } } }),
+        b.place('site.search', {
+          eyebrow: '',
+          heading: 'Search the Review',
+          headingLevel: 'h1',
+          lead: '',
+          placeholder: 'A title, a writer or a line',
+          suggestions: [{ term: 'River' }, { term: 'Nine Bridges' }, { term: 'Reading Rooms' }]
+        }, { overrides: { root: { base: { paddingBlock: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h3') } }, form: { base: { maxWidth: 'none' } } } }),
         indexSection(b)
       ])
     ],
