@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
-	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"name": "Compare fees",
+	"description": "Compare up to four named offers on one ruled board. A phone groups the answers by feature so people can read across all the options without scrolling sideways.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "What each option includes. Add your own amounts and a way to enquire.",
+			"default": "Compare a visit to the workshop with a whole term or a session for your group.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -86,43 +86,44 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Set a fee",
+					"default": "Per visit",
 					"sampleDefault": true,
 					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per session",
-					"sampleDefault": true,
+					"default": "",
 					"maxLength": 64
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": "",
-					"maxLength": 72
+					"default": "Ask about a visit",
+					"maxLength": 72,
+					"sampleDefault": true,
+					"description": "Add a destination to show the button."
 				},
 				"actionLink": {
 					"type": "link",
 					"label": "Action link",
 					"default": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@openhands.example"
 					}
 				}
 			},
 			"default": {
 				"name": "Single session",
-				"price": "Set a fee",
-				"period": "per session",
-				"actionLabel": "",
+				"price": "Per visit",
+				"period": "",
+				"actionLabel": "Ask about a visit",
 				"actionLink": {
-					"type": "none",
-					"target": ""
+					"type": "email",
+					"target": "hello@openhands.example"
 				}
 			},
-			"description": "Always shown.",
+			"description": "Enter a name to show this plan. Clearing it hides the plan and its answers.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -138,42 +139,44 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Set a fee",
+					"default": "Per term",
 					"sampleDefault": true,
 					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per session",
+					"default": "",
 					"maxLength": 64
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": "",
-					"maxLength": 72
+					"default": "Ask about a term",
+					"maxLength": 72,
+					"sampleDefault": true,
+					"description": "Add a destination to show the button."
 				},
 				"actionLink": {
 					"type": "link",
 					"label": "Action link",
 					"default": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@openhands.example"
 					}
 				}
 			},
 			"default": {
 				"name": "Full term",
-				"price": "Set a fee",
-				"period": "per term",
-				"actionLabel": "",
+				"price": "Per term",
+				"period": "",
+				"actionLabel": "Ask about a term",
 				"actionLink": {
-					"type": "none",
-					"target": ""
+					"type": "email",
+					"target": "hello@openhands.example"
 				}
 			},
-			"description": "Always shown.",
+			"description": "Enter a name to show this plan. Clearing it hides the plan and its answers.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -189,41 +192,44 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom",
-					"maxLength": 48
+					"default": "By quote",
+					"maxLength": 48,
+					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per session",
+					"default": "",
 					"maxLength": 64
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": "",
-					"maxLength": 72
+					"default": "Request a group quote",
+					"maxLength": 72,
+					"sampleDefault": true,
+					"description": "Add a destination to show the button."
 				},
 				"actionLink": {
 					"type": "link",
 					"label": "Action link",
 					"default": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@openhands.example"
 					}
 				}
 			},
 			"default": {
 				"name": "Group booking",
-				"price": "Ask us",
+				"price": "By quote",
 				"period": "",
-				"actionLabel": "",
+				"actionLabel": "Request a group quote",
 				"actionLink": {
-					"type": "none",
-					"target": ""
+					"type": "email",
+					"target": "hello@openhands.example"
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Enter a name to show this plan. Clearing it hides the plan and its answers.",
 			"group": "Plans"
 		},
 		"planFour": {
@@ -251,7 +257,8 @@
 					"type": "string",
 					"label": "Action label",
 					"default": "",
-					"maxLength": 72
+					"maxLength": 72,
+					"description": "Add a destination to show the button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -272,7 +279,7 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Enter a name to show this plan. Clearing it hides the plan and its answers.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
@@ -281,7 +288,46 @@
 			"default": "",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
 			"group": "Plans",
-			"maxLength": 72
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "highlight",
+						"equals": "one"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "highlight",
+						"equals": "two"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "highlight",
+						"equals": "three"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "highlight",
+						"equals": "four"
+					}
+				}
+			]
+		},
+		"featuresLabel": {
+			"type": "string",
+			"label": "First column heading",
+			"default": "What’s included",
+			"sampleDefault": true,
+			"description": "Names the feature column on wider boards.",
+			"maxLength": 72,
+			"group": "Labels"
 		},
 		"features": {
 			"type": "list",
@@ -291,9 +337,8 @@
 				"feature": {
 					"type": "string",
 					"label": "Feature",
-					"default": "A feature",
-					"required": true,
-					"sampleDefault": true
+					"default": "",
+					"required": true
 				},
 				"detail": {
 					"type": "string",
@@ -303,7 +348,7 @@
 				"one": {
 					"type": "enum",
 					"label": "First plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -327,7 +372,7 @@
 				"two": {
 					"type": "enum",
 					"label": "Second plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -351,7 +396,7 @@
 				"three": {
 					"type": "enum",
 					"label": "Third plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -400,20 +445,20 @@
 			"default": [
 				{
 					"id": "item-1",
-					"feature": "What this option includes",
-					"detail": "A short line on what this feature covers",
-					"one": "included",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"feature": "Workshop visits",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-2",
-					"feature": "Another thing it includes",
+					"feature": "Shared tools",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -426,72 +471,33 @@
 				},
 				{
 					"id": "item-3",
-					"feature": "A third thing it includes",
-					"detail": "",
-					"one": "excluded",
+					"feature": "Materials",
+					"detail": "For a project agreed in advance.",
+					"one": "included",
 					"oneNote": "",
 					"two": "included",
 					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-4",
-					"feature": "Fourth feature",
+					"feature": "Space to store a project",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "included",
 					"twoNote": "",
-					"three": "included",
+					"three": "excluded",
 					"threeNote": "",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-5",
-					"feature": "Fifth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "text",
-					"twoNote": "A note",
-					"three": "text",
-					"threeNote": "A note",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-6",
-					"feature": "Sixth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-7",
-					"feature": "Seventh feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "A note",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-8",
-					"feature": "Eighth feature",
+					"feature": "Choose your own date",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -505,26 +511,43 @@
 			],
 			"max": 30,
 			"titleField": "feature",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Features run down the board. A check means included, a dash means not included. Select Note only to enter a different answer."
+		},
+		"useWords": {
+			"type": "boolean",
+			"label": "Show words with symbols",
+			"default": false,
+			"description": "Write out what a check and a dash mean beside each symbol.",
+			"group": "Labels",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stack"
+					},
+					"value": true
+				}
+			]
 		},
 		"includedLabel": {
 			"type": "string",
 			"label": "Included, for screen readers",
 			"default": "Included",
-			"description": "What screen readers say for a check.",
+			"description": "Text for a check mark. Always read aloud.",
 			"group": "Labels"
 		},
 		"excludedLabel": {
 			"type": "string",
 			"label": "Not included, for screen readers",
 			"default": "Not included",
-			"description": "What screen readers say for a dash.",
+			"description": "Text for a dash. Always read aloud.",
 			"group": "Labels"
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the fees leave out.",
+			"default": "Tell us which dates suit you and how many people are coming so we can confirm a fee.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
@@ -535,8 +558,180 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"highlightLabel",
+		"featuresLabel",
+		"features.feature",
+		"features.detail",
+		"features.oneNote",
+		"features.twoNote",
+		"features.threeNote",
+		"features.fourNote",
 		"note"
 	],
+	"shownWhen": {
+		"highlightLabel": [
+			{
+				"variant": {
+					"highlight": [
+						"one"
+					]
+				},
+				"has": [
+					"planOne.name"
+				]
+			},
+			{
+				"variant": {
+					"highlight": [
+						"two"
+					]
+				},
+				"has": [
+					"planTwo.name"
+				]
+			},
+			{
+				"variant": {
+					"highlight": [
+						"three"
+					]
+				},
+				"has": [
+					"planThree.name"
+				]
+			},
+			{
+				"variant": {
+					"highlight": [
+						"four"
+					]
+				},
+				"has": [
+					"planFour.name"
+				]
+			}
+		],
+		"planOne.price": {
+			"has": [
+				"planOne.name"
+			]
+		},
+		"planOne.period": {
+			"has": [
+				"planOne.name",
+				"planOne.price"
+			]
+		},
+		"planOne.actionLabel": {
+			"has": [
+				"planOne.name"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"action"
+				]
+			]
+		},
+		"features.oneNote": {
+			"has": [
+				"planOne.name",
+				"features.feature"
+			]
+		},
+		"planTwo.price": {
+			"has": [
+				"planTwo.name"
+			]
+		},
+		"planTwo.period": {
+			"has": [
+				"planTwo.name",
+				"planTwo.price"
+			]
+		},
+		"planTwo.actionLabel": {
+			"has": [
+				"planTwo.name"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"action"
+				]
+			]
+		},
+		"features.twoNote": {
+			"has": [
+				"planTwo.name",
+				"features.feature"
+			]
+		},
+		"planThree.price": {
+			"has": [
+				"planThree.name"
+			]
+		},
+		"planThree.period": {
+			"has": [
+				"planThree.name",
+				"planThree.price"
+			]
+		},
+		"planThree.actionLabel": {
+			"has": [
+				"planThree.name"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"action"
+				]
+			]
+		},
+		"features.threeNote": {
+			"has": [
+				"planThree.name",
+				"features.feature"
+			]
+		},
+		"planFour.price": {
+			"has": [
+				"planFour.name"
+			]
+		},
+		"planFour.period": {
+			"has": [
+				"planFour.name",
+				"planFour.price"
+			]
+		},
+		"planFour.actionLabel": {
+			"has": [
+				"planFour.name"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"action"
+				]
+			]
+		},
+		"features.fourNote": {
+			"has": [
+				"planFour.name",
+				"features.feature"
+			]
+		}
+	},
 	"outline": {
 		"buttonsOnly": true,
 		"root": {
@@ -571,7 +766,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -595,7 +794,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -684,6 +887,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -702,11 +913,38 @@
 				"maxWidth"
 			]
 		},
+		"board": {
+			"nodeId": "board",
+			"label": "Comparison board",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		},
+		"flag": {
+			"nodeId": "flag",
+			"label": "Highlight label",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"radius"
+			]
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"plans": {
 			"nodeId": "plans",
 			"label": "Plans row",
 			"styleControls": [
-				"background"
+				"background",
+				"color"
 			]
 		},
 		"plan": {
@@ -731,7 +969,8 @@
 			"label": "Value cell",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"background"
 			]
 		},
 		"price": {
@@ -746,6 +985,13 @@
 			"nodeId": "action",
 			"label": "Plan button",
 			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
@@ -768,7 +1014,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -797,6 +1043,19 @@
 				},
 				"four": {
 					"label": "Fourth plan"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "table",
+			"options": {
+				"table": {
+					"label": "Table when it fits"
+				},
+				"stack": {
+					"label": "Group by feature"
 				}
 			}
 		}

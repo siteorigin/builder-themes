@@ -1,12 +1,7 @@
 <script>
 	/**
-	 * Fees compared: an intro, then one ruled panel holding a table with a column for each plan (its name, price and
-	 * period, the label of the plan to point at above them) and a row for each feature, each cell a check, a dash or a
-	 * short note, the plans' actions under them, and a note after the panel. The panel scrolls sideways on a phone with
-	 * the feature names kept in view. Its options are the tone and which plan is pointed at.
-	 *
-	 * The third and fourth plans each show only while they have a name. A check or a dash is an icon named for screen readers with the
-	 * Included and Not included labels.
+	 * A single table in reading order. On a narrow board each feature heads a group and the plan
+	 * name repeats beside its answer. A cleared plan drops its own answers, never a neighbour's.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -16,18 +11,22 @@
 		eyebrow = '',
 		heading = 'Compare fees',
 		headingLevel = 'h2',
-		lead = 'What each option includes. Add your own amounts and a way to enquire.',
-		planOne = { name: 'Plan one', price: '$20', period: 'per month', actionLabel: '', actionLink: null },
-		planTwo = { name: 'Plan two', price: '$40', period: 'per month', actionLabel: '', actionLink: null },
-		planThree = { name: 'Plan three', price: 'Custom', period: 'per month', actionLabel: '', actionLink: null },
-		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: null },
+		lead = 'Compare a visit to the workshop with a whole term or a session for your group.',
+		planOne = { name: 'Single session', price: 'Per visit', period: '', actionLabel: 'Ask about a visit', actionLink: { type: 'email', target: 'hello@openhands.example' } },
+		planTwo = { name: 'Full term', price: 'Per term', period: '', actionLabel: 'Ask about a term', actionLink: { type: 'email', target: 'hello@openhands.example' } },
+		planThree = { name: 'Group booking', price: 'By quote', period: '', actionLabel: 'Request a group quote', actionLink: { type: 'email', target: 'hello@openhands.example' } },
+		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: { type: 'none', target: '' } },
 		highlightLabel = '',
+		featuresLabel = 'What’s included',
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'A short note on what the fees leave out.',
+		note = 'Tell us which dates suit you and how many people are coming so we can confirm a fee.',
 		variant_tone = 'default',
-		variant_highlight = 'two',
+		variant_highlight = 'none',
+		variant_layout = 'table',
+		useWords = false,
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -37,91 +36,162 @@
 		class: className = ''
 	} = $props();
 
-	/** The plans compared, each with the key its features' values go by (`one`, and `oneNote` for its note). */
-	const plans = $derived(
-		[
-			{ ...planOne, key: 'one' },
-			{ ...planTwo, key: 'two' },
-			has(planThree?.name) && { ...planThree, key: 'three' },
-			has(planFour?.name) && { ...planFour, key: 'four' }
-		].filter(Boolean)
-	);
-	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
+	const plans = $derived([
+		{ ...planOne, key: 'one' },
+		{ ...planTwo, key: 'two' },
+		{ ...planThree, key: 'three' },
+		{ ...planFour, key: 'four' }
+	].filter((plan) => has(plan.name)));
+	const linked = (plan) => has(plan.actionLabel) && has(plan.actionLink);
+	const actions = $derived(plans.some(linked));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const shown = $derived(hasIntro || plans.length > 0 || has(note) || !!so_editing);
+	const yes = $derived(has(includedLabel) ? includedLabel : 'Included');
+	const no = $derived(has(excludedLabel) ? excludedLabel : 'Not included');
 </script>
 
+{#if shown}
 <section
-	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, so_o?.root, className]}
+	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['compare__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['compare__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['compare__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="compare__scroll" role="region" aria-label={has(heading) ? heading.trim() : 'Plan comparison'} tabindex="0">
-		<table class="compare__table">
-			<thead>
-				<tr class={['compare__plans', so_o?.plans]}>
-					<td></td>
-					{#each plans as plan (plan.key)}
-						<th scope="col" class={['compare__plan', so_o?.plan]}>
-							{#if plan.key === variant_highlight && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
-							{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
-							{#if has(plan.price)}<p class={['compare__price', so_o?.price]}>{plan.price}</p>{/if}
-							{#if has(plan.period)}<p class="compare__period">{plan.period}</p>{/if}
-						</th>
-					{/each}
-				</tr>
-			</thead>
-			{#if has(features)}
-				<tbody>
-					{#each features as row (row.id)}
-						<tr class="compare__row">
-							<th scope="row" class="compare__feature">
-								<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
-								{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
+		{#if plans.length}
+			<div class={['compare__board', 'so-surface', so_o?.board]}>
+				<table class="compare__table" aria-label={has(heading) ? heading : undefined}>
+					<thead>
+						<tr class={['compare__plans', so_o?.plans]}>
+							<th scope="col" class="compare__corner">
+								{#if has(featuresLabel)}<span data-so-text={so_text?.('featuresLabel')}>{featuresLabel}</span>{/if}
 							</th>
 							{#each plans as plan (plan.key)}
-								{@const value = row[plan.key]}
-								{@const valueNote = row[`${plan.key}Note`]}
-								<td class={['compare__cell', so_o?.cell]}>
-									{#if value === 'included'}
-										<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
-									{:else if value === 'excluded'}
-										<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : 'Not included'} class="compare__no" />
+								<th scope="col" class={['compare__plan', plan.key === variant_highlight && 'compare__marked', so_o?.plan]}>
+									{#if plan.key === variant_highlight && has(highlightLabel)}
+										<p data-so-text={so_text?.('highlightLabel')} class={['compare__flag', so_o?.flag]}>{highlightLabel}</p>
 									{/if}
-									{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
-								</td>
+									<p class={['compare__plan-name', so_o?.planName]}>
+										{#if plan.key === 'one'}
+											<span data-so-text={so_text?.('planOne.name')}>{plan.name}</span>
+										{:else if plan.key === 'two'}
+											<span data-so-text={so_text?.('planTwo.name')}>{plan.name}</span>
+										{:else if plan.key === 'three'}
+											<span data-so-text={so_text?.('planThree.name')}>{plan.name}</span>
+										{:else}
+											<span data-so-text={so_text?.('planFour.name')}>{plan.name}</span>
+										{/if}
+									</p>
+									{#if has(plan.price)}
+										<p class={['compare__price', so_o?.price]}>
+											{#if plan.key === 'one'}
+												<bdi data-so-text={so_text?.('planOne.price')}>{plan.price}</bdi>
+											{:else if plan.key === 'two'}
+												<bdi data-so-text={so_text?.('planTwo.price')}>{plan.price}</bdi>
+											{:else if plan.key === 'three'}
+												<bdi data-so-text={so_text?.('planThree.price')}>{plan.price}</bdi>
+											{:else}
+												<bdi data-so-text={so_text?.('planFour.price')}>{plan.price}</bdi>
+											{/if}
+										</p>
+										{#if has(plan.period)}
+											<p class="compare__period">
+												{#if plan.key === 'one'}
+													<span data-so-text={so_text?.('planOne.period')}>{plan.period}</span>
+												{:else if plan.key === 'two'}
+													<span data-so-text={so_text?.('planTwo.period')}>{plan.period}</span>
+												{:else if plan.key === 'three'}
+													<span data-so-text={so_text?.('planThree.period')}>{plan.period}</span>
+												{:else}
+													<span data-so-text={so_text?.('planFour.period')}>{plan.period}</span>
+												{/if}
+											</p>
+										{/if}
+									{/if}
+								</th>
 							{/each}
 						</tr>
-					{/each}
-				</tbody>
-			{/if}
-			{#if actions}
-				<tfoot>
-					<tr class="compare__actions">
-						<td></td>
-						{#each plans as plan (plan.key)}
-							<td class="compare__action-cell">
-								{#if has(plan.actionLabel)}
-									<SoLink link={plan.actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
+					</thead>
+					{#if features?.some((row) => has(row.feature))}
+						<tbody>
+							{#each features as row (row.id)}
+								{#if has(row.feature)}
+									<tr class="compare__row">
+										<th scope="row" class="compare__feature">
+											<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
+											{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
+										</th>
+										{#each plans as plan (plan.key)}
+											{@const value = row[plan.key]}
+											{@const answer = row[`${plan.key}Note`]}
+											<td class={['compare__cell', plan.key === variant_highlight && 'compare__marked', so_o?.cell]}>
+												<span class="compare__repeat" aria-hidden="true">{plan.name}</span>
+												<div class="compare__value">
+													{#if value === 'included'}
+														<SoIcon name="check" label={useWords ? '' : yes} class="compare__yes" />
+														{#if useWords}<span>{yes}</span>{/if}
+													{:else if value === 'excluded'}
+														<SoIcon name="minus" label={useWords ? '' : no} class="compare__no" />
+														{#if useWords}<span>{no}</span>{/if}
+													{/if}
+													{#if has(answer)}
+														{#if plan.key === 'one'}
+															<span class="compare__value-note" data-so-text={so_text?.('features.oneNote', row.id)}>{answer}</span>
+														{:else if plan.key === 'two'}
+															<span class="compare__value-note" data-so-text={so_text?.('features.twoNote', row.id)}>{answer}</span>
+														{:else if plan.key === 'three'}
+															<span class="compare__value-note" data-so-text={so_text?.('features.threeNote', row.id)}>{answer}</span>
+														{:else}
+															<span class="compare__value-note" data-so-text={so_text?.('features.fourNote', row.id)}>{answer}</span>
+														{/if}
+													{/if}
+												</div>
+											</td>
+										{/each}
+									</tr>
 								{/if}
-							</td>
-						{/each}
-					</tr>
-				</tfoot>
-			{/if}
-		</table>
-		</div>
+							{/each}
+						</tbody>
+					{/if}
+					{#if actions}
+						<tfoot>
+							<tr class="compare__actions">
+								<td class="compare__corner"></td>
+								{#each plans as plan (plan.key)}
+									<td class={['compare__action-cell', !linked(plan) && 'compare__empty', plan.key === variant_highlight && 'compare__marked']}>
+										{#if linked(plan)}
+											<span class="compare__repeat" aria-hidden="true">{plan.name}</span>
+											<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>
+												{#if plan.key === 'one'}
+													<span data-so-text={so_text?.('planOne.actionLabel')}>{plan.actionLabel}</span>
+												{:else if plan.key === 'two'}
+													<span data-so-text={so_text?.('planTwo.actionLabel')}>{plan.actionLabel}</span>
+												{:else if plan.key === 'three'}
+													<span data-so-text={so_text?.('planThree.actionLabel')}>{plan.actionLabel}</span>
+												{:else}
+													<span data-so-text={so_text?.('planFour.actionLabel')}>{plan.actionLabel}</span>
+												{/if}
+											</SoLink>
+										{/if}
+									</td>
+								{/each}
+							</tr>
+						</tfoot>
+					{/if}
+				</table>
+			</div>
+		{/if}
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* The section: the theme's ground, one inner column at the content width, the intro above it. */
@@ -141,6 +211,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.compare__inner {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -153,6 +224,9 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		max-width: var(--so-container-reading);
+	}
+	.compare__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
 	}
 	.compare__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -178,93 +252,69 @@
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
 	}
 	:where(.compare--tone-inverse) .compare__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+		color: var(--so-color-on-inverse);
+		opacity: 0.86;
 	}
 
-	/*
-	 * One ruled panel: the table on a white surface and a hairline, scrolling sideways inside it where it is wider than
-	 * the screen, the feature names pinned at the start so a value is never read without its row.
-	 */
-	.compare__scroll {
-		--compare-tint: color-mix(in srgb, var(--so-color-brand) 5%, var(--so-color-surface));
-		overflow-x: auto;
-		overscroll-behavior-inline: contain;
+	:where(.compare--layout-stack) .compare__inner {
+		max-width: min(48rem, var(--so-container-reading));
+	}
+	.compare__board {
+		overflow: hidden;
 		border: var(--so-border-default);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
 	.compare__table {
 		width: 100%;
-		min-width: 40rem;
 		border-collapse: separate;
 		border-spacing: 0;
+		table-layout: fixed;
 		font-variant-numeric: tabular-nums;
 	}
 	.compare__plan,
 	.compare__feature,
 	.compare__cell,
-	.compare__action-cell,
-	.compare__table :where(thead, tfoot) td {
-		padding: var(--so-space-md) var(--so-space-lg);
-		background: var(--so-color-surface);
-		border-block-end: var(--so-border-default);
-		text-align: start;
+	.compare__action-cell {
 		vertical-align: middle;
+		font-weight: inherit;
+		text-align: center;
+		padding: var(--so-space-md);
+		border-inline-start: var(--so-border-default);
 	}
-	:where(.compare__table) :where(tbody tr:last-child) > * {
-		border-block-end: 0;
+	.compare__plans {
+		background: var(--so-color-surface-alt);
 	}
 	.compare__plan {
 		vertical-align: bottom;
-		font-weight: inherit;
-		text-align: center;
+		padding-block: var(--so-space-lg);
+	}
+	.compare__feature,
+	.compare__cell,
+	.compare__action-cell,
+	:where(.compare__actions) .compare__corner {
+		border-block-start: var(--so-border-default);
 	}
 	.compare__feature {
-		position: sticky;
-		inset-inline-start: 0;
-		z-index: 1;
-		width: 30%;
-		min-width: 11rem;
-		max-width: 16rem;
-		border-inline-end: var(--so-border-default);
-		font-weight: inherit;
+		text-align: start;
+		border-inline-start: 0;
 	}
-	:where(.compare__table :is(thead, tfoot) td:first-child) {
-		position: sticky;
-		inset-inline-start: 0;
-		z-index: 1;
-		border-inline-end: var(--so-border-default);
+	.compare__marked {
+		background: color-mix(in srgb, var(--so-color-brand) 8%, var(--so-color-surface));
+		color: var(--so-color-text);
 	}
-	.compare__cell,
-	.compare__action-cell {
-		text-align: center;
+	.compare__plan:where(.compare__marked) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
 	}
-	:where(.compare--highlight-one) .compare__plan:where(:nth-child(2)),
-	:where(.compare--highlight-one) .compare__cell:where(:nth-child(2)),
-	:where(.compare--highlight-one) .compare__action-cell:where(:nth-child(2)) {
-		background: var(--compare-tint);
-	}
-	:where(.compare--highlight-two) .compare__plan:where(:nth-child(3)),
-	:where(.compare--highlight-two) .compare__cell:where(:nth-child(3)),
-	:where(.compare--highlight-two) .compare__action-cell:where(:nth-child(3)) {
-		background: var(--compare-tint);
-	}
-	:where(.compare--highlight-three) .compare__plan:where(:nth-child(4)),
-	:where(.compare--highlight-three) .compare__cell:where(:nth-child(4)),
-	:where(.compare--highlight-three) .compare__action-cell:where(:nth-child(4)) {
-		background: var(--compare-tint);
-	}
-	:where(.compare--highlight-four) .compare__plan:where(:nth-child(5)),
-	:where(.compare--highlight-four) .compare__cell:where(:nth-child(5)),
-	:where(.compare--highlight-four) .compare__action-cell:where(:nth-child(5)) {
-		background: var(--compare-tint);
+	.compare__repeat {
+		display: none;
 	}
 	.compare__flag {
 		display: inline-block;
@@ -282,7 +332,7 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.compare__price {
@@ -293,6 +343,7 @@
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 	}
+	.compare__value,
 	.compare__period,
 	.compare__detail,
 	.compare__value-note {
@@ -301,8 +352,17 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
 	}
+	:where(.compare__marked) .compare__period {
+		color: inherit;
+	}
+	:where(.compare__plans) .compare__corner {
+		padding: var(--so-space-md);
+		font-weight: var(--so-text-eyebrow-weight);
+		vertical-align: bottom;
+		text-align: start;
+	}
 	.compare__feature-name {
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 	}
 	/* A check or a dash, then its note under it when it has one. */
 	:where(.compare__cell) :global(.compare__yes) {
@@ -315,8 +375,16 @@
 		vertical-align: middle;
 		color: var(--so-color-muted);
 	}
+	.compare__value {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-2xs) var(--so-space-xs);
+		justify-content: center;
+		align-items: center;
+		color: var(--so-color-text);
+	}
 	.compare__value-note {
-		display: block;
+		flex-basis: 100%;
 	}
 	.compare__note {
 		max-width: var(--so-container-reading);
@@ -326,27 +394,67 @@
 		color: var(--so-color-muted);
 	}
 	:where(.compare--tone-inverse) .compare__note {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+		color: var(--so-color-on-inverse);
+		opacity: 0.86;
 	}
-	/* On a phone the feature names take a narrow, pinned column, and each plan keeps a readable width beside it. */
-	@media (max-width: 599.98px) {
-		.compare__table {
-			min-width: 28rem;
-		}
-		.compare__feature {
-			width: 8.5rem;
-			min-width: 8.5rem;
-			max-width: 8.5rem;
+	/* The header spans the board and each answer has a short visible reminder of its
+	   column. The real column and row headings stay in the table for assistive technology. */
+	@container (max-width: 55rem) {
+		.compare__table,
+		.compare__table :where(thead, tbody, tfoot, tr) {
+			display: block;
 		}
 		.compare__plan,
-		.compare__feature,
 		.compare__cell,
-		.compare__action-cell,
-		.compare__table :where(thead, tfoot) td {
-			padding-inline: var(--so-space-sm);
+		.compare__action-cell {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			text-align: end;
+			border-inline-start: 0;
+			align-items: center;
 		}
-		.compare__plan {
-			min-width: 8.5rem;
+		.compare__corner {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.compare__empty {
+			display: none;
+		}
+		.compare__plan:where(:not(:nth-child(2))) {
+			border-block-start: var(--so-border-default);
+		}
+		.compare__flag {
+			grid-column: 1 / -1;
+			justify-self: start;
+		}
+		.compare__plan-name,
+		.compare__repeat {
+			text-align: start;
+		}
+		.compare__price {
+			margin-block-start: 0;
+		}
+		.compare__period {
+			grid-column: 2;
+		}
+		.compare__feature {
+			display: block;
+			background: var(--so-color-surface-alt);
+		}
+		.compare__repeat {
+			display: block;
+			font-size: var(--so-text-small-size);
+		}
+		.compare__value {
+			justify-content: flex-end;
+		}
+		.compare__action-cell {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+			row-gap: var(--so-space-xs);
 		}
 	}
 </style>
