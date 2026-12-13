@@ -232,6 +232,11 @@
 	   right-to-left page. A long unspaced name breaks where it must, hyphenated where the page's language allows. */
 	.collection-grid__title {
 		display: flex;
+		/* Keep the name and its description close while the link itself fills a finger's height. */
+		--hit-space: max(0px, (44px - 1lh) / 2);
+		min-height: 44px;
+		padding-block: var(--hit-space);
+		margin-block: calc(-1 * var(--hit-space));
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--so-space-xs);
@@ -437,6 +442,11 @@
 		aspect-ratio: 4 / 5;
 		border-radius: var(--so-radius-picture, 0px);
 		background: var(--so-color-picture-mat, var(--so-color-surface-alt));
+	}
+	/* The picture ground stays pale in Cool goods, including on a dark band. A missing picture
+	   takes the shop's dark ink on that mat, never the band's pale text. */
+	.collection-grid__initial:where(.collection-grid--layout-board *) {
+		color: var(--so-color-inverse);
 	}
 	.collection-grid__text:where(.collection-grid--layout-board *) {
 		min-height: 0;

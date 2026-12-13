@@ -1,8 +1,7 @@
-/* Started from Foundation's contrast.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
 import type { ContrastPair } from '@shared/contrast';
 
 /**
- * The colours Foundation's stylesheet and components set against each other, checked against base.css.ts:
+ * The colours Barrow draws together, checked against base.css.ts:
  * a primary button is Text on brand on Brand (Brand (strong) on hover); a light button, used on brand
  * panels, reverses them and hovers to a mix of the two; brand-coloured links and text buttons sit straight
  * on the page, cards and alternate sections; text sits on the same three; dark sections set Text on dark
@@ -40,6 +39,14 @@ export const BARROW_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  // A transparent product card reads on the page. Prices follow its text until a look or an owner
+  // gives them their own colour. The Builder skips currentColor and starts measuring on that first edit.
+  { id: 'product-title', use: 'Product names and quick add buttons on product cards', fg: 'color.text', bg: 'color.product-card', state: 'rest', group: 'text' },
+  { id: 'product-meta', use: 'Vendors and regular prices on product cards', fg: 'color.muted', bg: 'color.product-card', state: 'rest', group: 'muted' },
+  { id: 'product-price', use: 'Prices on product cards', fg: 'color.price', bg: 'color.product-card', state: 'rest', group: 'price' },
+  { id: 'product-focus', use: 'Keyboard focus on product cards', fg: 'color.focus', bg: 'color.product-card', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'product-badge', use: 'Sale and sold-out labels', fg: 'color.background', bg: 'color.text', state: 'rest', group: 'badge', fixable: false },
+  { id: 'picture-initial', use: 'Category initials on the picture ground', fg: 'color.inverse', bg: 'color.picture-mat', state: 'rest', group: 'picture-initial', fixable: false },
   // The campaign panel, a ground of Barrow's own: an opening's words, its eyebrow and the header's links stand on it.
   { id: 'text-campaign', use: 'Text on campaign panels', fg: 'color.text', bg: 'color.campaign', state: 'rest', group: 'text' },
   { id: 'brand-text-campaign', use: 'Brand-colored text on campaign panels', fg: 'color.brand', bg: 'color.campaign', state: 'rest', group: 'brand-text', fixable: false },

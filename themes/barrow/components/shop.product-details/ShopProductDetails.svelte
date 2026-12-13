@@ -448,8 +448,9 @@
 	:where(.product-details__step) :global(.product-details__step-link) {
 		display: inline-block;
 		min-inline-size: 44px;
-		padding: 12px 8px;
-		margin: -12px -8px;
+		min-block-size: 44px;
+		padding: var(--so-space-sm) var(--so-space-xs);
+		margin: calc(-1 * var(--so-space-sm)) calc(-1 * var(--so-space-xs));
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-color: transparent;
@@ -485,8 +486,10 @@
 		/* A link inside a sentence, beside the controls: its target reaches past the words to 44 px tall, the
 		   room given back around it so the line keeps its height. */
 		display: inline-block;
-		padding-block: calc((44px - 1lh) / 2);
-		margin-block: calc((1lh - 44px) / 2);
+		min-height: 44px;
+		max-width: 100%;
+		padding-block: max(0px, (44px - 1lh) / 2);
+		margin-block: min(0px, (1lh - 44px) / 2);
 		color: var(--so-color-text);
 		font-weight: var(--so-text-h3-weight);
 	}
