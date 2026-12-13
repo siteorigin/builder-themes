@@ -34,6 +34,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
+			"maxLength": 144,
 			"default": "A fixed fee, agreed first",
 			"sampleDefault": true
 		},
@@ -72,11 +73,13 @@
 		"badge": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 72,
 			"default": ""
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
+			"maxLength": 540,
 			"default": "We agree on the work, timing and cost in writing before we begin.",
 			"multiline": true,
 			"sampleDefault": true
@@ -84,6 +87,7 @@
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
+			"maxLength": 90,
 			"default": ""
 		},
 		"link": {

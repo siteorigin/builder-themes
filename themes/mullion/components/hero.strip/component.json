@@ -53,11 +53,13 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 300,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Mira Field",
 			"group": "Text",
 			"sampleDefault": true
@@ -98,6 +100,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true,
 			"group": "Text"

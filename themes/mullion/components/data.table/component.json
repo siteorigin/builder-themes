@@ -23,11 +23,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Print sizes and prices",
 			"sampleDefault": true
 		},
@@ -66,12 +68,14 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 300,
 			"default": "Archival prints, signed and numbered",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
 			"sampleDefault": true

@@ -21,12 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Search this site",
 			"group": "Text"
 		},
@@ -66,6 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Find a page by its title, or by words you remember from it.",
 			"multiline": true,
 			"group": "Text"
@@ -73,6 +76,7 @@
 		"label": {
 			"type": "string",
 			"label": "Search box label",
+			"maxLength": 150,
 			"default": "",
 			"description": "Name the box or use the site’s search label.",
 			"group": "Search box"
@@ -103,6 +107,7 @@
 		"emptyMessage": {
 			"type": "string",
 			"label": "Message for an empty search",
+			"maxLength": 280,
 			"default": "",
 			"multiline": true,
 			"description": "Shown when someone submits a blank search. Leave blank for the site’s wording.",
@@ -111,6 +116,7 @@
 		"noResultsMessage": {
 			"type": "string",
 			"label": "Advice when nothing matches",
+			"maxLength": 280,
 			"default": "",
 			"multiline": true,
 			"description": "Suggest another term or use the site’s advice.",

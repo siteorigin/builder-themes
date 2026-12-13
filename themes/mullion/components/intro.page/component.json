@@ -21,11 +21,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Projects",
 			"sampleDefault": true
 		},
@@ -64,6 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
+			"maxLength": 440,
 			"default": "Houses, extensions and interiors, each with the drawings and photographs that describe it.",
 			"multiline": true,
 			"sampleDefault": true

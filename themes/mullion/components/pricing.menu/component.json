@@ -28,11 +28,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Price list",
 			"sampleDefault": true
 		},
@@ -71,6 +73,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Prices include editing, a private gallery and a licence for personal use. Commercial licensing is quoted with the commission.",
 			"multiline": true,
 			"sampleDefault": true
@@ -104,12 +107,14 @@
 				"category": {
 					"type": "string",
 					"label": "Category",
+					"maxLength": 110,
 					"default": "",
 					"description": "Use the same name to group items. Items without a category come first."
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Item name",
 					"required": true,
 					"sampleDefault": true
@@ -117,18 +122,21 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
+					"maxLength": 88,
 					"default": "",
 					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},
 				"tags": {
 					"type": "string",
 					"label": "Short labels",
+					"maxLength": 160,
 					"default": "",
 					"description": "Separate labels with commas, for example “45 min, In the studio”."
 				}
@@ -206,6 +214,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
+			"maxLength": 440,
 			"default": "Prices are in US dollars and exclude travel beyond 40 km.",
 			"multiline": true,
 			"description": "Explain what a price covers, when it applies or how to request a quote.",

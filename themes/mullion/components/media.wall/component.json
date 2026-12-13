@@ -20,6 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Wading Birds, Low Tide",
 			"sampleDefault": true
 		},
@@ -65,12 +66,14 @@
 				"label": {
 					"type": "string",
 					"label": "What it tells",
+					"maxLength": 150,
 					"default": "",
 					"description": "A term such as Medium or Size. Screen readers announce it even when the label shows only the values."
 				},
 				"value": {
 					"type": "string",
 					"label": "Line",
+					"maxLength": 240,
 					"default": "",
 					"multiline": true
 				}
@@ -148,6 +151,7 @@
 		"scaleNote": {
 			"type": "string",
 			"label": "Note on the size",
+			"maxLength": 180,
 			"default": "",
 			"description": "The size of the furniture for comparison. Shown only with both pictures and both dimensions of the work.",
 			"group": "Scale"
@@ -155,6 +159,7 @@
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
+			"maxLength": 90,
 			"default": ""
 		},
 		"link": {

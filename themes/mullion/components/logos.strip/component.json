@@ -20,6 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Worked with",
 			"sampleDefault": true
 		},
@@ -31,6 +32,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Name",
 					"sampleDefault": true,
 					"description": "The wordmark shown without an image. The same name describes the logo when its alternative text is blank."

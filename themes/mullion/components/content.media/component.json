@@ -20,12 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "A visit to the studio",
 			"group": "Text",
 			"sampleDefault": true
@@ -103,6 +105,7 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
+					"maxLength": 300,
 					"default": "Look at framing samples",
 					"sampleDefault": true
 				}
@@ -139,6 +142,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 300,
 			"default": "",
 			"description": "A short note under the picture, for its title, place or date. Hidden without a picture.",
 			"group": "Media"
@@ -146,6 +150,7 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
+			"maxLength": 90,
 			"default": "",
 			"group": "Actions"
 		},
@@ -161,6 +166,7 @@
 		"linkLabel": {
 			"type": "string",
 			"label": "Text link label",
+			"maxLength": 90,
 			"default": "",
 			"group": "Actions"
 		},

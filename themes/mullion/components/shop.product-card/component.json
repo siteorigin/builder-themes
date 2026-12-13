@@ -130,6 +130,7 @@
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
+			"maxLength": 280,
 			"default": "",
 			"group": "Messages",
 			"description": "Leave blank to use the site’s wording."
@@ -137,6 +138,7 @@
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
+			"maxLength": 120,
 			"default": "",
 			"group": "Messages",
 			"description": "Leave blank to use the site’s wording."
@@ -144,6 +146,7 @@
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
+			"maxLength": 280,
 			"default": "",
 			"group": "Messages",
 			"description": "Leave blank to use the site’s wording."

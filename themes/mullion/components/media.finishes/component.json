@@ -20,6 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Red Galley",
 			"sampleDefault": true
 		},
@@ -58,6 +59,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -79,6 +81,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": ""
 				},
 				"share": {
@@ -139,6 +142,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
+			"maxLength": 440,
 			"default": "",
 			"description": "A quiet line under the finishes, such as the place, the year and who designed it."
 		}

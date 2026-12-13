@@ -20,12 +20,14 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
+			"maxLength": 56,
 			"default": "2",
 			"sampleDefault": true
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
+			"maxLength": 32,
 			"default": "weeks",
 			"sampleDefault": true,
 			"description": "Appears alongside the figure, for example “m²” or “weeks”."
@@ -33,12 +35,14 @@
 		"label": {
 			"type": "string",
 			"label": "Label",
+			"maxLength": 150,
 			"default": "From first visit to written proposal",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
+			"maxLength": 240,
 			"default": "Measured across our last eight commissions.",
 			"multiline": true,
 			"sampleDefault": true

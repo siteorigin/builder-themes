@@ -18,12 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Services",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "What we do",
 			"sampleDefault": true
 		},
@@ -62,6 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Small, considered projects for people who want to work with the person who designs them.",
 			"multiline": true,
 			"sampleDefault": true
@@ -88,12 +91,14 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
+					"maxLength": 144,
 					"default": "Site visit",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "A first visit to see the site, sketch a plan and agree what to do next.",
 					"multiline": true,
 					"sampleDefault": true
@@ -101,6 +106,7 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"link": {

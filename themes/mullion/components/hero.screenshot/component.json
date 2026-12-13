@@ -22,6 +22,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Residential architecture",
 			"group": "Text",
 			"sampleDefault": true
@@ -29,6 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "A house for a corner plot, drawn to the last joint",
 			"group": "Text",
 			"sampleDefault": true
@@ -86,6 +88,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Plans, sections and a model, made with the family who will live in it.",
 			"multiline": true,
 			"group": "Text",
@@ -94,6 +97,7 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
+			"maxLength": 90,
 			"default": "",
 			"group": "Actions",
 			"description": "The button appears when it has both a label and a destination."
@@ -110,6 +114,7 @@
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
+			"maxLength": 90,
 			"default": "",
 			"group": "Actions",
 			"description": "The button appears when it has both a label and a destination."
@@ -136,6 +141,7 @@
 		"frameTitle": {
 			"type": "string",
 			"label": "Picture title",
+			"maxLength": 120,
 			"default": "",
 			"description": "Name the drawing or view in the line above it.",
 			"group": "Picture",
@@ -152,6 +158,7 @@
 		"captionTitle": {
 			"type": "string",
 			"label": "Work title",
+			"maxLength": 144,
 			"default": "",
 			"description": "The name of the pictured work, at the start of its caption.",
 			"group": "Picture"
@@ -169,6 +176,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 300,
 			"default": "Corner House (concept). The south elevation, drawn at dusk.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",

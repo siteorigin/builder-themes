@@ -21,11 +21,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Questions",
 			"sampleDefault": true
 		},
@@ -64,6 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "For questions about your own project, write to the studio.",
 			"multiline": true,
 			"sampleDefault": true
@@ -76,6 +79,7 @@
 				"question": {
 					"type": "string",
 					"label": "Heading",
+					"maxLength": 280,
 					"default": "May I bring someone with me?",
 					"required": true,
 					"sampleDefault": true
@@ -271,6 +275,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Picture caption",
+			"maxLength": 300,
 			"default": "",
 			"description": "Shown under the picture.",
 			"group": "Picture",

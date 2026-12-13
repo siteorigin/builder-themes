@@ -17,11 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Sessions and commissions",
 			"sampleDefault": true
 		},
@@ -60,6 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "We agree the fee in writing before the day. It covers the shoot, editing and a private online gallery.",
 			"multiline": true,
 			"sampleDefault": true
@@ -97,42 +100,49 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Plan",
 					"sampleDefault": true
 				},
 				"pricePrefix": {
 					"type": "string",
 					"label": "Before the price",
+					"maxLength": 60,
 					"default": "",
 					"description": "A word before the amount, such as From, for a price that starts there."
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
+					"maxLength": 88,
 					"default": "",
 					"description": "The fee or a phrase, such as “By quotation”. With no fee, the words before it and the period are left out."
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
+					"maxLength": 96,
 					"default": "",
 					"description": "What the price covers, such as per month or one visit."
 				},
 				"priceNote": {
 					"type": "string",
 					"label": "Price note",
+					"maxLength": 160,
 					"default": "",
 					"description": "A short qualifier after the period, such as plus GST or billed yearly."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},
 				"badge": {
 					"type": "string",
 					"label": "Badge",
+					"maxLength": 72,
 					"default": "",
 					"description": "A short label above a plan you want to point out. Its action uses a filled button."
 				},
@@ -146,6 +156,7 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {

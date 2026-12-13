@@ -68,6 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Tell us about the place and the timing. We reply within two working days.",
 			"multiline": true,
 			"group": "Text",

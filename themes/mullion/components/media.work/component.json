@@ -43,12 +43,14 @@
 		"unit": {
 			"type": "string",
 			"label": "Unit",
+			"maxLength": 18,
 			"default": "cm",
 			"description": "Unit shown on the label. Use the same unit for the work and the wall width."
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Wading Birds, Low Tide",
 			"sampleDefault": true
 		},
@@ -87,6 +89,7 @@
 		"series": {
 			"type": "string",
 			"label": "Series",
+			"maxLength": 144,
 			"default": ""
 		},
 		"link": {

@@ -69,6 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Tell me what you have in mind, where it is and roughly when. I reply within two working days.",
 			"multiline": true,
 			"group": "Text",

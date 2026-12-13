@@ -21,12 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Retainers for regular work",
 			"group": "Text",
 			"sampleDefault": true
@@ -67,6 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Regular photography for shops, studios and restaurants. Compare the fee for one month with the cost of booking a year in advance.",
 			"multiline": true,
 			"group": "Text",
@@ -75,12 +78,14 @@
 		"monthlyLabel": {
 			"type": "string",
 			"label": "First period",
+			"maxLength": 72,
 			"default": "Monthly",
 			"group": "Billing switch"
 		},
 		"annualLabel": {
 			"type": "string",
 			"label": "Second period",
+			"maxLength": 72,
 			"default": "Annual",
 			"group": "Billing switch"
 		},
@@ -112,6 +117,7 @@
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
+			"maxLength": 100,
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
 			"group": "Billing switch",
@@ -133,40 +139,47 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Plan",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},
 				"badge": {
 					"type": "string",
 					"label": "Badge",
+					"maxLength": 72,
 					"default": "",
 					"description": "A short label above a plan you want to point out. Its action uses a filled button."
 				},
 				"monthlyPrice": {
 					"type": "string",
 					"label": "First price",
+					"maxLength": 88,
 					"default": ""
 				},
 				"monthlyNote": {
 					"type": "string",
 					"label": "First price note",
+					"maxLength": 160,
 					"default": "",
 					"description": "What this price covers. If the price is empty, you can leave a note on its own, such as “Day rate only”."
 				},
 				"annualPrice": {
 					"type": "string",
 					"label": "Second price",
+					"maxLength": 88,
 					"default": ""
 				},
 				"annualNote": {
 					"type": "string",
 					"label": "Second price note",
+					"maxLength": 160,
 					"default": "",
 					"description": "What this price covers. If the price is empty, you can leave a note on its own, such as “Day rate only”."
 				},
@@ -180,6 +193,7 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {

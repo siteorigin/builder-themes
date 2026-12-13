@@ -18,6 +18,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Recent project",
 			"group": "Text",
 			"sampleDefault": true
@@ -25,6 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Corner House, a family home opened to its garden",
 			"group": "Text",
 			"sampleDefault": true
@@ -82,6 +84,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "A brick terrace with a timber garden room added to the south.",
 			"multiline": true,
 			"group": "Text",
@@ -90,6 +93,7 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
+			"maxLength": 90,
 			"default": "",
 			"group": "Actions",
 			"description": "The button appears when it has both a label and a destination."
@@ -106,6 +110,7 @@
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
+			"maxLength": 90,
 			"default": "",
 			"group": "Actions",
 			"description": "The button appears when it has both a label and a destination."
@@ -131,6 +136,7 @@
 		"captionTitle": {
 			"type": "string",
 			"label": "Work title",
+			"maxLength": 144,
 			"default": "",
 			"description": "The name of the pictured work, at the start of its caption.",
 			"group": "Media"
@@ -148,6 +154,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 300,
 			"default": "Corner House, garden elevation.",
 			"description": "Shown under the picture: what it shows, where and when.",
 			"group": "Media",
@@ -183,6 +190,7 @@
 		"detailCaption": {
 			"type": "string",
 			"label": "Second caption",
+			"maxLength": 300,
 			"default": "",
 			"description": "Shown under the second picture, with Picture last or Picture first.",
 			"group": "Media",

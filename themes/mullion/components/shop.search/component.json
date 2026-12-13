@@ -17,6 +17,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Search the shop"
 		},
 		"headingLevel": {
@@ -54,6 +55,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -68,6 +70,7 @@
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
+			"maxLength": 120,
 			"default": "",
 			"group": "Search"
 		},
@@ -186,6 +189,7 @@
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
+			"maxLength": 280,
 			"default": "",
 			"group": "Messages",
 			"description": "Leave blank to use the site’s wording."
@@ -193,6 +197,7 @@
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
+			"maxLength": 120,
 			"default": "",
 			"group": "Messages",
 			"description": "Leave blank to use the site’s wording."
@@ -200,6 +205,7 @@
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
+			"maxLength": 280,
 			"default": "",
 			"group": "Messages",
 			"description": "Leave blank to use the site’s wording."

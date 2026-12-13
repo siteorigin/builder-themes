@@ -37,11 +37,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Selected work"
 		},
 		"headingLevel": {
@@ -79,6 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -258,6 +261,7 @@
 		"readMoreLabel": {
 			"type": "string",
 			"label": "Read more wording",
+			"maxLength": 90,
 			"default": "Read more",
 			"group": "Each entry shows",
 			"rules": [
@@ -273,6 +277,7 @@
 		"linkLabel": {
 			"type": "string",
 			"label": "Text link label",
+			"maxLength": 90,
 			"default": "",
 			"description": "A text link after the entries, such as “All projects”. Empty: no link.",
 			"group": "Actions"

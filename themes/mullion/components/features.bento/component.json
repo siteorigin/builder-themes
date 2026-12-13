@@ -22,6 +22,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Selected work",
 			"group": "Text",
 			"sampleDefault": true
@@ -29,6 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Recent projects",
 			"group": "Text",
 			"sampleDefault": true
@@ -69,6 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Houses, workrooms and a pavilion, each drawn around the way the light falls on the site.",
 			"multiline": true,
 			"group": "Text",
@@ -81,12 +84,14 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
+					"maxLength": 144,
 					"default": "The long house, Suffolk",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "A timber-clad house low in a meadow, with deep eaves and a single long room that opens to the south. Built 2025.",
 					"multiline": true,
 					"sampleDefault": true
@@ -102,6 +107,7 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"link": {
@@ -136,12 +142,14 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
+					"maxLength": 144,
 					"default": "Studio in a yard",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "A timber workshop above a narrow lane, Leeds, 2025.",
 					"multiline": true,
 					"sampleDefault": true
@@ -157,6 +165,7 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"link": {

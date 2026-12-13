@@ -20,12 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Studio",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "The people behind the work",
 			"sampleDefault": true
 		},
@@ -64,6 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "The people at the first meeting are the ones who see the work through.",
 			"multiline": true,
 			"sampleDefault": true
@@ -126,6 +129,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Alex Marsh",
 					"required": true,
 					"sampleDefault": true
@@ -133,11 +137,13 @@
 				"role": {
 					"type": "string",
 					"label": "Role",
+					"maxLength": 140,
 					"default": ""
 				},
 				"bio": {
 					"type": "string",
 					"label": "Bio",
+					"maxLength": 720,
 					"default": "",
 					"multiline": true
 				},

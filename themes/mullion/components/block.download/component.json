@@ -20,6 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Downloads"
 		},
 		"headingLevel": {
@@ -62,6 +63,7 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 144,
 					"default": "File name",
 					"required": true,
 					"sampleDefault": true,
@@ -70,9 +72,9 @@
 				"format": {
 					"type": "string",
 					"label": "Format",
+					"maxLength": 48,
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP.",
-					"maxLength": 32
+					"description": "The file’s format, such as PDF, DOCX or ZIP."
 				},
 				"size": {
 					"type": "string",
@@ -84,6 +86,7 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},

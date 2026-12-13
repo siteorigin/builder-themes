@@ -69,6 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "A few times a year I send a new photograph and a note about the sitting.",
 			"multiline": true,
 			"group": "Text",

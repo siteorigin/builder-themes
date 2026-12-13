@@ -25,6 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Start a conversation",
 			"group": "Text",
 			"sampleDefault": true
@@ -65,6 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Email is best. I reply within two working days, and I am happy to talk a project through before you commit to anything.",
 			"multiline": true,
 			"group": "Text",

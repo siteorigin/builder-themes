@@ -17,12 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Terms",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "What to expect",
 			"sampleDefault": true
 		},
@@ -61,6 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -72,6 +75,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
+					"maxLength": 56,
 					"default": "1",
 					"sampleDefault": true,
 					"description": "A single figure, range or short term."
@@ -79,18 +83,21 @@
 				"unit": {
 					"type": "string",
 					"label": "Unit",
+					"maxLength": 32,
 					"default": "",
 					"description": "A unit or short word, such as mm or weeks. Keep it separate from the value so it can sit in smaller type."
 				},
 				"label": {
 					"type": "string",
 					"label": "Label",
+					"maxLength": 150,
 					"default": "What this figure is",
 					"sampleDefault": true
 				},
 				"context": {
 					"type": "string",
 					"label": "Context",
+					"maxLength": 200,
 					"default": "",
 					"description": "Optional detail under the label, such as when the estimate starts."
 				}
@@ -132,6 +139,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
+			"maxLength": 440,
 			"default": "These timings are for one project. We agree a schedule for larger commissions before work begins.",
 			"multiline": true,
 			"sampleDefault": true

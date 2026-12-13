@@ -18,6 +18,7 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
+			"maxLength": 960,
 			"default": "We used to turn on a light at lunchtime. Now the winter sun gets all the way to the back of the kitchen.",
 			"multiline": true,
 			"sampleDefault": true,
@@ -26,12 +27,14 @@
 		"name": {
 			"type": "string",
 			"label": "Name",
+			"maxLength": 140,
 			"default": "Client name",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
+			"maxLength": 140,
 			"default": "Courtyard extension",
 			"sampleDefault": true
 		},
@@ -54,6 +57,7 @@
 		"sourceLabel": {
 			"type": "string",
 			"label": "Source link label",
+			"maxLength": 90,
 			"default": "",
 			"description": "Name the source and link to the review, interview or case study."
 		},
@@ -68,6 +72,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
+			"maxLength": 380,
 			"default": "Sample quote. Replace with an approved client quote before publishing.",
 			"multiline": true,
 			"sampleDefault": true

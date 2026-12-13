@@ -19,12 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 80,
 			"default": "Approach",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "How a project begins",
 			"sampleDefault": true
 		},
