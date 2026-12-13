@@ -2,7 +2,7 @@
 	"componentId": "contact.areas",
 	"contractVersion": 1,
 	"name": "Service areas",
-	"description": "The places a local business works in, as a ruled list a visitor can check without a map: each area with a line on what is covered there, the base marked, the phone and hours beside them, and what to do if your place is not listed.",
+	"description": "A service area directory with a base, local notes, hours and a phone number. Show a compact list, a compass diagram or an illustrated board.",
 	"category": "conversion",
 	"tags": [
 		"service areas",
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Find your town or suburb below. If you are close to one of them, ask.",
+			"default": "Choose your area or send us your postcode to check coverage.",
 			"group": "Text",
 			"multiline": true,
 			"sampleDefault": true
@@ -105,17 +105,17 @@
 					"id": "fact-1",
 					"icon": "phone",
 					"label": "Phone",
-					"value": "+1 555 0134",
+					"value": "(555) 010-0142",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+15550100142"
 					}
 				},
 				{
 					"id": "fact-2",
 					"icon": "clock",
 					"label": "Hours",
-					"value": "Mon to Fri, 8:00 to 17:00",
+					"value": "Mon–Fri, 7:30–17:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -139,7 +139,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Action"
+			"group": "Action",
+			"description": "Choose where the button leads. Without a destination the button stays off the published page."
 		},
 		"baseLabel": {
 			"type": "string",
@@ -214,7 +215,7 @@
 							"label": "North-west"
 						}
 					],
-					"description": "Which way the place lies from your base. The Wiring map layout draws it there; the other layouts do not show it."
+					"description": "Where to place this area on the map or chart. Each direction holds one place. Automatic and repeated directions take the next free position."
 				},
 				"link": {
 					"type": "link",
@@ -234,7 +235,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"direction": "auto"
 				},
 				{
 					"id": "area-2",
@@ -244,7 +246,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"direction": "west"
 				},
 				{
 					"id": "area-3",
@@ -254,7 +257,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"direction": "east"
 				},
 				{
 					"id": "area-4",
@@ -264,12 +268,14 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"direction": "north"
 				}
 			],
 			"max": 12,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Add up to twelve places. The map and chart show two to nine places, with the first base at the centre. Other counts use the area board."
 		},
 		"edgeHeading": {
 			"type": "string",
@@ -280,7 +286,7 @@
 		"edgeText": {
 			"type": "string",
 			"label": "Edge text",
-			"default": "Tell us where you are. If it is a short way from the areas above we will usually say yes, and if not we will say so.",
+			"default": "Let us know the nearest town and what you need done.",
 			"group": "Areas",
 			"multiline": true,
 			"sampleDefault": true
@@ -298,7 +304,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Areas"
+			"group": "Areas",
+			"description": "Choose a contact page, phone number or email address for visitors outside the listed areas."
 		}
 	},
 	"copyFields": [
@@ -588,21 +595,49 @@
 					"css": "--areas-field",
 					"kind": "number",
 					"label": "Field height",
-					"description": "How tall each field is at least, in rem, from a tablet up; a phone's are a little lower. Only the layout with fields has it.",
+					"description": "Minimum height of each field in rem on larger screens. The fields grow with their text.",
 					"min": 10,
 					"max": 24,
 					"step": 1,
-					"default": 15
+					"default": 15,
+					"presets": [
+						{
+							"value": 10,
+							"label": "Low"
+						},
+						{
+							"value": 15,
+							"label": "Regular"
+						},
+						{
+							"value": 24,
+							"label": "Tall"
+						}
+					]
 				},
 				"wipeHeight": {
 					"css": "--areas-wipe",
 					"kind": "number",
 					"label": "Stroke height",
-					"description": "How tall each wiped stroke is at least, in rem, from a tablet up; a phone’s are a little lower. Only the layout wiped through soap has it.",
+					"description": "Minimum height of a squeegee stroke in rem on larger screens. Long place names get more room.",
 					"min": 6,
 					"max": 14,
 					"step": 1,
-					"default": 8
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Low"
+						},
+						{
+							"value": 8,
+							"label": "Regular"
+						},
+						{
+							"value": 14,
+							"label": "Tall"
+						}
+					]
 				}
 			}
 		},

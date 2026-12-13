@@ -1925,5 +1925,1153 @@
 				}
 			}
 		}
+	},
+	"linked-places": {
+		"props": {
+			"heading": "Where we work",
+			"headingLevel": "h1",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/area0"
+					},
+					"direction": "auto"
+				},
+				{
+					"id": "area-2",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/area1"
+					},
+					"direction": "west"
+				},
+				{
+					"id": "area-3",
+					"name": "Eastside",
+					"base": false,
+					"note": "The newer estates and the shops along the east road.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/area2"
+					},
+					"direction": "east"
+				},
+				{
+					"id": "area-4",
+					"name": "North Quay",
+					"base": false,
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/area3"
+					},
+					"direction": "north"
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact3",
+					"icon": "mail",
+					"label": "Email",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					},
+					"value": "hello@harbourplumbing.example"
+				},
+				{
+					"id": "fact4",
+					"icon": "map-pin",
+					"label": "Base",
+					"value": "Harbour Bay, near the quay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/locations"
+					}
+				}
+			],
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"edgeLinkLabel": "Check your postcode",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "inverse"
+		}
+	},
+	"chart-long": {
+		"props": {
+			"heading": "Working along the coast and inland",
+			"headingLevel": "h1",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"note": "Our depot is a short walk from the seafront.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "Station Road and the Old Town",
+					"note": "The cottages above the harbour wall and the shops on either side of Station Road.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "Eastern waterfront estates",
+					"note": "Houses, flats and gardens, out to the ring road.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "The terrace at North Quay",
+					"note": "Please tell us which entrance to use.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "Millbrook-on-the-Estuary",
+					"note": "Include the building name and house number.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "Marina and yacht club",
+					"note": "Give us a call if a permit is needed.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "South East Harbour Cottages",
+					"note": "Please say if the house is on the canal side.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "SouthwestHarbourRetailPark",
+					"note": "The whole estate.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "Northwest market garden allotments",
+					"note": "",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					}
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact3",
+					"icon": "mail",
+					"label": "Email",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					},
+					"value": "hello@harbourplumbing.example"
+				},
+				{
+					"id": "fact4",
+					"icon": "map-pin",
+					"label": "Base",
+					"value": "Harbour Bay, near the quay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/locations"
+					}
+				}
+			],
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"edgeLinkLabel": "Check your postcode",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "chart",
+			"tone": "brand"
+		}
+	},
+	"chart-overflow": {
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Twelve places, one team",
+			"lead": "Find your town or village below. If you are close to one of them, ask.",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Northfield",
+					"base": true,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "Elm Park",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "Lakeside",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "Hartley",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "Kingsford",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "Westmere",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "Old Quarry",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "Stonebridge",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "Ashby Cross",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-10",
+					"name": "Fenwick",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-11",
+					"name": "Long Lane",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-12",
+					"name": "Marsh End",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"facts": []
+		},
+		"variants": {
+			"layout": "chart",
+			"tone": "accent"
+		}
+	},
+	"map-long": {
+		"props": {
+			"heading": "Working along the coast and inland",
+			"headingLevel": "h1",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"note": "Our depot is a short walk from the seafront.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "Station Road and the Old Town",
+					"note": "The cottages above the harbour wall and the shops on either side of Station Road.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "Eastern waterfront estates",
+					"note": "Houses, flats and gardens, out to the ring road.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "The terrace at North Quay",
+					"note": "Please tell us which entrance to use.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "Millbrook-on-the-Estuary",
+					"note": "Include the building name and house number.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "Marina and yacht club",
+					"note": "Give us a call if a permit is needed.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "South East Harbour Cottages",
+					"note": "Please say if the house is on the canal side.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "SouthwestHarbourRetailPark",
+					"note": "The whole estate.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "Northwest market garden allotments",
+					"note": "",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					}
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact3",
+					"icon": "mail",
+					"label": "Email",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					},
+					"value": "hello@harbourplumbing.example"
+				},
+				{
+					"id": "fact4",
+					"icon": "map-pin",
+					"label": "Base",
+					"value": "Harbour Bay, near the quay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/locations"
+					}
+				}
+			],
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"edgeLinkLabel": "Check your postcode",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "default"
+		}
+	},
+	"map-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "muted"
+		}
+	},
+	"chart-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "chart",
+			"tone": "accent"
+		}
+	},
+	"fields-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "fields",
+			"tone": "brand"
+		}
+	},
+	"wiped-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نطاق خدماتنا",
+			"headingLevel": "h1",
+			"lead": "اختر المنطقة للاطلاع على تفاصيل الخدمات.",
+			"baseLabel": "مقرنا",
+			"edgeHeading": "منطقة أخرى؟",
+			"edgeText": "اتصل بنا لنسأل عن موقعك.",
+			"edgeLinkLabel": "اتصل بنا",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "٠١٠ ١٤٢",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "الميناء",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "auto",
+					"base": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town0"
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "المرتفعات الشمالية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town1"
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "الساحل الشرقي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town2"
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "المدينة القديمة",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town3"
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "السوق الغربي",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town4"
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "الحدائق",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town5"
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "الميدان",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-east",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town6"
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "التلال الغربية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "south-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town7"
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "القرية",
+					"note": "خدمات للمنازل والمتاجر.",
+					"direction": "north-west",
+					"base": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/town8"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wiped",
+			"tone": "inverse"
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"heading": "Where we work",
+			"lead": "",
+			"facts": [],
+			"areas": [],
+			"edgeHeading": "",
+			"edgeText": "",
+			"edgeLinkLabel": "See the service areas",
+			"edgeLink": {
+				"type": "none",
+				"target": ""
+			},
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "strip",
+			"tone": "brand"
+		}
+	},
+	"map-one": {
+		"props": {
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "auto"
+				}
+			],
+			"facts": [],
+			"edgeHeading": "",
+			"edgeText": ""
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "muted"
+		}
 	}
 }
