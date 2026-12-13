@@ -190,8 +190,9 @@ describe('verified.mjs, on the verify job\'s result', () => {
     expect(run.out).toContain(`ok    beta 2.1.0: beta-2.1.0.sopack, ${beta.archive.bytes} bytes, sha256 ${beta.archive.sha256}, manifest ${beta.manifestDigest}, ${KEY}`);
     expect(run.out).toContain(`verified from sopack-release artifact 1234, sha256 ${'e'.repeat(64)}`);
     expect(run.status).toBe(0);
-    // Catalogue matches the releases it downloaded instead of the copies.
-    expect(verified(dir, a, ['--releases', a.dir]).status).toBe(0);
+    // Catalogue matches the releases it downloaded instead of the copies, with no preflight to hold the plan to.
+    const catalogue = node('verified.mjs', [dir, '--commit', COMMIT, '--builder', BUILDER, '--key-id', KEY, '--releases', a.dir]);
+    expect(catalogue.status, catalogue.out).toBe(0);
   });
 
   it('refuses a failed verification, another plan, or releases that are not the ones verified', () => {
@@ -237,6 +238,8 @@ describe('verified.mjs, on the verify job\'s result', () => {
         (dir) => edit(dir, (r) => (r.releases[0].archive.bytes += 1)),
         'alpha 1.0.0: its release.json is not the one verified'
       ],
+      ['not a boolean', (dir) => edit(dir, (r) => (r.releases[0].alreadyPublished = 'false')), 'verification.json is not a verify.mjs result'],
+      ['marked already published', (dir) => edit(dir, (r) => (r.releases[0].alreadyPublished = true)), 'alpha 1.0.0: marked already published'],
       ['releases not a folder', (dir, a) => ['--releases', join(a.dir, 'alpha', 'release.json')], 'is not a folder of releases'],
       ['missing row', (dir) => edit(dir, (r) => r.releases.pop()), 'beta 2.1.0: neither released nor skipped'],
       ['repeated row', (dir) => edit(dir, (r) => r.releases.push(r.releases[0])), 'listed more than once'],

@@ -164,6 +164,11 @@ Tell the user the run's URL, the commit, and the themes and versions it is relea
 
 ## 4. Wait
 
+For `--resume <run-id>` and `--publish <run-id>`, first see whose the `.tmp/release/` files are: if
+`.tmp/release/run` already names that run, its preflight files are this run's. Otherwise they belong to another
+release (or there are none): note that, then write the given ID to `.tmp/release/run`, which steps 4 to 7 all read, so
+they wait on, verify, publish and check the same run.
+
 ```bash
 bash .claude/skills/release/scripts/wait-run.sh "$(cat .tmp/release/run)"     # in the background, with an exit file
 ```
@@ -210,12 +215,10 @@ planned theme is released or skipped once, and each `release.json` beside it is 
 theme, the version, archive, size, SHA-256, manifest digest and key ID, and the `sopack-release` artifact's ID and
 SHA-256 the Catalogue workflow will publish. A `FAIL` means the release is not to be published: report it.
 
-For `--resume <run-id>` and `--publish <run-id>`, first write that ID to `.tmp/release/run`: steps 5 to 7 all read the
-run from there, so they verify, publish and check the same run. If `.tmp/release/commit` is not that run's `headSha`
-(`gh run view <run-id> -R siteorigin/builder-themes --json headSha`), the other preflight files are another release's:
-run `verified.mjs` with the run's own commit, its Builder pin (`git rev-parse <commit>:builder`) and the environment's
-key ID (`gh variable get SOPACK_RELEASE_KEY_ID --env theme-release`), without `--published` and `--catalogue`, and say
-that the comparison with a preflight was not made.
+For a `--resume` or `--publish` whose preflight files belonged to another release (step 4), run `verified.mjs` with
+the run's own commit (`gh run view <run-id> -R siteorigin/builder-themes --json headSha`), its Builder pin (`git
+rev-parse <commit>:builder`) and the environment's key ID (`gh variable get SOPACK_RELEASE_KEY_ID --env
+theme-release`), without `--published` and `--catalogue`, and say that the comparison with a preflight was not made.
 
 `verify.mjs` still checks a downloaded artifact by hand (`gh run download <run-id> -n sopack-release`, then its usage
 line), for a run whose verification needs looking at more closely; a release never needs it.

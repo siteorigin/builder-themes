@@ -66,7 +66,7 @@ if (
   !isObject(result.plan.catalogue) ||
   !rows(result.releases) ||
   !rows(result.skipped) ||
-  !result.releases.every((r) => isObject(r.archive)) ||
+  !result.releases.every((r) => isObject(r.archive) && typeof r.alreadyPublished === 'boolean') ||
   !Array.isArray(result.lines)
 ) {
   if (result) fail('verification.json is not a verify.mjs result');
@@ -130,7 +130,7 @@ for (const r of releases) {
   // A version the catalogue already listed must be the release it listed (a version is published once).
   const listed = t ? plan.catalogue[key(t)] : undefined;
   if (listed && r.manifestDigest !== listed) problems.push(`the catalogue snapshot lists it as manifest ${listed}, not ${r.manifestDigest}`);
-  if (Boolean(listed) !== (r.alreadyPublished === true)) problems.push(`marked ${r.alreadyPublished ? '' : 'not '}already published, which the catalogue snapshot does not say`);
+  if (Boolean(listed) !== r.alreadyPublished) problems.push(`marked ${r.alreadyPublished ? '' : 'not '}already published, which the catalogue snapshot does not say`);
   const file = join(recordsDir, r.id, 'release.json');
   const record = folders.includes(r.id) ? read(file) : null;
   if (!record) problems.push(`no release.json in ${recordsDir}`);
