@@ -2,7 +2,7 @@
 	"componentId": "media.before-after",
 	"contractVersion": 1,
 	"name": "Before and after",
-	"description": "Show what changed on one job. Use two labelled pictures, or move a divider across shots from the same viewpoint. Each picture has its own caption, crop and alternative text. A lone photo fills the frame.",
+	"description": "Show what changed on one job. Use two labelled pictures, or move a divider across shots from the same viewpoint. Each picture has its own caption, crop and alternative text. A lone photo fills the frame. Without pictures, two completed notes appear together.",
 	"category": "media",
 	"tags": [
 		"before and after",

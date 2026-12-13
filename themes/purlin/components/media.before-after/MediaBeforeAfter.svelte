@@ -34,6 +34,8 @@
 
 	const uid = $props.id();
 	const both = $derived(has(before) && has(after));
+	// The two descriptions can still tell the story when a site starts without sample pictures.
+	const notes = $derived(!so_editing && !has(before) && !has(after) && has(beforeNote) && has(afterNote));
 	const reveal = $derived(both && variant_layout === 'reveal');
 	const zoom = $derived(openPhotos && variant_layout === 'pair');
 	const first = $derived(has(beforeLabel) ? beforeLabel : 'Before');
@@ -45,7 +47,17 @@
 	const position = $derived(moved ?? (Number.isFinite(start) ? Math.min(100, Math.max(0, Math.round(start))) : 50));
 </script>
 
-{#if so_editing || has(before) || has(after)}
+{#snippet beforeKey()}
+		{#if has(beforeLabel)}<span class={['compare__label', so_o?.label]} data-so-text={so_text?.('beforeLabel')}>{beforeLabel}</span>{/if}
+		{#if has(beforeNote)}<span class={['compare__caption', so_o?.caption]} data-so-text={so_text?.('beforeNote')}>{beforeNote}</span>{/if}
+{/snippet}
+
+{#snippet afterKey()}
+		{#if has(afterLabel)}<span class={['compare__label', so_o?.label]} data-so-text={so_text?.('afterLabel')}>{afterLabel}</span>{/if}
+		{#if has(afterNote)}<span class={['compare__caption', so_o?.caption]} data-so-text={so_text?.('afterNote')}>{afterNote}</span>{/if}
+{/snippet}
+
+{#if so_editing || has(before) || has(after) || notes}
 <section
 	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -61,7 +73,9 @@
 			</div>
 		{/if}
 		<div class={['compare__board', reveal && 'compare__board--reveal', so_o?.board]} style:--compare-position={position + '%'}>
-			{#if so_editing || has(before)}
+			{#if notes}
+				<div class="compare__key compare__key--first">{@render beforeKey()}</div>
+			{:else if so_editing || has(before)}
 				<figure class="compare__shot">
 					<div class="compare__view compare__view--first">
 						<SoAction mode={zoom && has(before) && !before?.decorative ? 'image' : 'none'} image={before} group={[uid, 'work']}>
@@ -71,14 +85,13 @@
 						</SoAction>
 					</div>
 					{#if has(beforeLabel) || has(beforeNote)}
-						<figcaption class="compare__key compare__key--first">
-							{#if has(beforeLabel)}<span class={['compare__label', so_o?.label]} data-so-text={so_text?.('beforeLabel')}>{beforeLabel}</span>{/if}
-							{#if has(beforeNote)}<span class={['compare__caption', so_o?.caption]} data-so-text={so_text?.('beforeNote')}>{beforeNote}</span>{/if}
-						</figcaption>
+						<figcaption class="compare__key compare__key--first">{@render beforeKey()}</figcaption>
 					{/if}
 				</figure>
 			{/if}
-			{#if so_editing || has(after)}
+			{#if notes}
+				<div class="compare__key compare__key--last">{@render afterKey()}</div>
+			{:else if so_editing || has(after)}
 				<figure class="compare__shot">
 					<div class="compare__view compare__view--last">
 						<SoAction mode={zoom && has(after) && !after?.decorative ? 'image' : 'none'} image={after} group={[uid, 'work']}>
@@ -88,10 +101,7 @@
 						</SoAction>
 					</div>
 					{#if has(afterLabel) || has(afterNote)}
-						<figcaption class="compare__key compare__key--last">
-							{#if has(afterLabel)}<span class={['compare__label', so_o?.label]} data-so-text={so_text?.('afterLabel')}>{afterLabel}</span>{/if}
-							{#if has(afterNote)}<span class={['compare__caption', so_o?.caption]} data-so-text={so_text?.('afterNote')}>{afterNote}</span>{/if}
-						</figcaption>
+						<figcaption class="compare__key compare__key--last">{@render afterKey()}</figcaption>
 					{/if}
 				</figure>
 			{/if}

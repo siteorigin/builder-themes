@@ -225,9 +225,39 @@
 	},
 	"empty": {
 		"props": {
-			"heading": "",
-			"beforeNote": "Earlier",
-			"afterNote": "Later"
+			"heading": ""
+		}
+	},
+	"notes-only": {
+		"props": {
+			"heading": "A kitchen renovation",
+			"beforeNote": "The cupboards were worn and the floor was lifting.",
+			"afterNote": "Oak units, a new worktop and a level floor.",
+			"actionLabel": "Read about the work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/projects/kitchen"
+			}
+		}
+	},
+	"notes-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "reveal",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "المطبخ",
+			"beforeLabel": "قبل",
+			"beforeNote": "خزائن قديمة وأرضية متآكلة",
+			"afterLabel": "بعد",
+			"afterNote": "خزائن من خشب البلوط وبلاط جديد"
+		}
+	},
+	"lone-note": {
+		"props": {
+			"heading": "A new bedroom",
+			"afterNote": "New floor and rooflight"
 		}
 	}
 }
