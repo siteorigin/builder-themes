@@ -13,6 +13,10 @@
 		headingLevel = 'h2',
 		lead = 'If yours is not here, email the studio and we will reply within two working days.',
 		items,
+		singleOpen = false,
+		showNumbers = true,
+		variant_display = 'closed',
+		so_editing = false,
 		structuredData = true,
 		variant_tone = 'default',
 		variant_opening = 'rail',
@@ -25,10 +29,19 @@
 		class: className = ''
 	} = $props();
 
+	// Native name groups belong to this section alone, even with several FAQs on a page.
+	const group = $props.id();
+	const exclusive = $derived(singleOpen && (variant_display === 'closed' || variant_display === 'first'));
+	const hasAnswer = (item) => Array.isArray(item.answer)
+		? item.answer.some((block) => block?.spans ? block.spans.some((span) => has(span.text)) : has(block))
+		: has(item.answer);
+	const rows = $derived((items ?? []).filter((item) => has(item.question) || hasAnswer(item) || so_editing === true));
+	const first = $derived(rows.find((item) => has(item.question) && hasAnswer(item)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--opening-${variant_opening}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--opening-${variant_opening}`, !showNumbers && 'faq--unnumbered', so_o?.root, className]}
+	hidden={!hasIntro && !rows.length && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['faq__intro', so_o?.intro]}>
@@ -39,18 +52,30 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if rows.length}
 			<div class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-							<span class="faq__mark" aria-hidden="true"></span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
+					{@const toggle = variant_display !== 'list' && has(item.question) && hasAnswer(item)}
+					{@const expanded = variant_display === 'all' || (variant_display === 'first' && item === first)}
+					<svelte:element
+						this={toggle ? 'details' : 'div'}
+						hidden={!rows.includes(item)}
+						name={toggle && exclusive ? group : undefined}
+						open={toggle && expanded ? true : undefined}
+						class={['faq__item', !toggle && 'faq__item--static', so_o?.item, so_oi?.[item.id]?.item]}
+					>
+						{#if has(item.question) || so_editing === true}
+							<svelte:element this={toggle ? 'summary' : 'div'} class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+								{#if toggle}<span class="faq__mark" aria-hidden="true"></span>{/if}
+							</svelte:element>
+						{/if}
+						{#if hasAnswer(item) || so_editing === true}
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						{/if}
+					</svelte:element>
 				{/each}
 			</div>
 		{/if}
@@ -112,7 +137,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.faq__lead {
 		margin-block-start: var(--so-space-xs);
@@ -126,7 +151,6 @@
 	}
 	:where(.faq--tone-inverse) .faq__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.8;
 	}
 
 	/* Ruled rows: a heavy rule opens the list and a hairline closes each row. */
@@ -146,6 +170,8 @@
 		gap: var(--so-space-lg);
 		padding-block: var(--so-space-lg);
 		cursor: pointer;
+		min-height: 44px;
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		list-style: none;
 	}
 	.faq__summary::-webkit-details-marker {
@@ -161,12 +187,12 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		/* Its first line centred on the square marker beside it (which is taller than a line). */
 		padding-block-start: max(0px, calc((2.5rem - 1lh) / 2));
 	}
 
-	/* The eyebrow: a short line in the display face over the heading. */
+	/* Square plus and minus marks sit level with the first line. */
 	.faq__mark {
 		position: relative;
 		flex: none;
@@ -184,10 +210,10 @@
 	}
 	.faq__mark::before {
 		width: 1rem;
-		height: 2px;
+		height: var(--so-space-rule, 2px);
 	}
 	.faq__mark::after {
-		width: 2px;
+		width: var(--so-space-rule, 2px);
 		height: 1rem;
 	}
 	:where(.faq__item[open]) .faq__mark {
@@ -253,7 +279,6 @@
 	}
 	:where(.faq--tone-inverse) .faq__answer {
 		color: var(--so-color-on-inverse);
-		opacity: 0.86;
 	}
 
 	@media (min-width: 768px) {
@@ -300,7 +325,7 @@
 		/* Alone, it keeps a measure of its own. */
 		.faq__intro:where(:only-child) {
 			position: static;
-			max-width: 760px;
+			max-width: var(--so-container-reading);
 		}
 		.faq__list {
 			grid-column: 2;
@@ -367,6 +392,52 @@
 		:where(.faq--opening-stepped, .faq--opening-inset) .faq__intro {
 			position: static;
 			padding-inline-end: 0;
+		}
+	}
+
+	.faq:where([hidden]),
+	.faq__item:where([hidden]) {
+		display: none;
+	}
+	:where(.faq__item--static) .faq__summary {
+		cursor: auto;
+		justify-content: start;
+	}
+	:where(.faq__item--static:has(.faq__answer)) .faq__summary {
+		padding-block-end: var(--so-space-xs);
+	}
+	.faq__answer:where(:only-child) {
+		margin-block-start: var(--so-space-lg);
+		margin-inline-start: 0;
+	}
+	:where(.faq--unnumbered) .faq__summary::before {
+		display: none;
+	}
+	:where(.faq--unnumbered) .faq__answer {
+		margin-inline-start: 0;
+	}
+	.faq__summary:where(:focus-visible) {
+		outline: var(--so-space-rule, 2px) solid currentColor;
+		outline-offset: var(--so-space-2xs);
+	}
+	@media (forced-colors: active) {
+		.faq__mark::before,
+		.faq__mark::after {
+			forced-color-adjust: none;
+			background: ButtonText;
+		}
+	}
+	@media print {
+		.faq__item::details-content {
+			display: block;
+			content-visibility: visible;
+		}
+		.faq__mark {
+			display: none;
+		}
+		.faq__summary {
+			justify-content: start;
+			break-after: avoid;
 		}
 	}
 </style>

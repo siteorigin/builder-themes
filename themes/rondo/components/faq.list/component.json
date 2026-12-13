@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. The section heading sits beside the rows on wide screens.",
+	"description": "Ruled questions with formatted answers. Let visitors open one or several at a time, start with the first answer visible, or show a syllabus as a plain reading list.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -179,6 +179,36 @@
 			"label": "Include in FAQ structured data",
 			"default": true,
 			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+		},
+		"singleOpen": {
+			"type": "boolean",
+			"label": "Open one at a time",
+			"default": false,
+			"group": "Layout",
+			"description": "Opening another answer closes the previous one in browsers that support grouped disclosures.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "display",
+						"equals": "all"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "display",
+						"equals": "list"
+					}
+				}
+			]
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the rows",
+			"default": true,
+			"group": "Layout",
+			"description": "Add a two-digit index on tablets and larger screens."
 		}
 	},
 	"copyFields": [
@@ -447,6 +477,25 @@
 				},
 				"inset": {
 					"label": "Above the questions, from half-way"
+				}
+			}
+		},
+		"display": {
+			"label": "Answers",
+			"prop": "variant_display",
+			"default": "closed",
+			"options": {
+				"closed": {
+					"label": "Start closed"
+				},
+				"first": {
+					"label": "Open the first"
+				},
+				"all": {
+					"label": "Start all open"
+				},
+				"list": {
+					"label": "Always visible"
 				}
 			}
 		}
