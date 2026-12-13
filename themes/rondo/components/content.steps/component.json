@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "\"How it works\" steps drawn as a stair: one line along each step that drops to the next, each with an icon or a picture, a title and a short description, and an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "A flight of up to eight steps. Give each step a time, an icon or a picture, or let the numbers lead. A ruled index can hold the introduction beside longer processes.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four steps from a first call to a launched site. Each has a fixed fee, agreed before it starts.",
+			"default": "From the first call to the day you publish. We agree a fee before each stage starts.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -84,7 +84,14 @@
 					"type": "image",
 					"label": "Image",
 					"default": null,
-					"description": "Shown on the step in place of its icon. Heading beside numbered steps shows neither."
+					"description": "A portrait crop above the step. Select Pictures and icons in the stair layout to show it."
+				},
+				"timing": {
+					"type": "string",
+					"label": "Timing",
+					"default": "",
+					"description": "Optional, for example “Week 2” or “10:00–11:00”.",
+					"maxLength": 60
 				},
 				"title": {
 					"type": "string",
@@ -123,19 +130,20 @@
 					"id": "item-4",
 					"icon": "app-window",
 					"title": "Launch and handover",
-					"description": "We test, launch and send a short update every week, then walk you through running it yourself."
+					"description": "We test the site together and publish it. You leave with the source files and a recording of the handover."
 				}
 			],
-			"max": 6,
+			"max": 8,
 			"titleField": "title",
-			"min": 2,
+			"min": 1,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -145,12 +153,42 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"markerStyle": {
+			"type": "enum",
+			"label": "Step markers",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Pictures and icons"
+				},
+				{
+					"value": "numbers",
+					"label": "Numbers"
+				},
+				{
+					"value": "none",
+					"label": "Text only"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			],
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"steps.timing",
 		"steps.title",
 		"steps.description",
 		"actionLabel"
@@ -217,6 +255,14 @@
 											"id": "md-step-item",
 											"tag": "li",
 											"children": [
+												{
+													"kind": "text",
+													"id": "timing",
+													"tag": "p",
+													"text": {
+														"$item": "timing"
+													}
+												},
 												{
 													"kind": "text",
 													"id": "stepTitle",
@@ -393,7 +439,11 @@
 			"styleControls": [
 				"aspectRatio",
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "steps"
 		},
@@ -434,6 +484,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"timing": {
+			"nodeId": "timing",
+			"label": "Timing",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -535,5 +594,8 @@
 				]
 			]
 		}
-	}
+	},
+	"clippedPictures": [
+		"stepImage"
+	]
 }

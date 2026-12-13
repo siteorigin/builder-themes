@@ -1,8 +1,8 @@
 <script>
 	/**
 	 * Process steps, drawn as the stair they are: one unbroken line that runs along each step and drops to the next, the
-	 * title and description standing under its tread, with a picture there when a step has one. Four at most to a flight
-	 * (five or six steps go three and three). On a phone the stair runs down the page, each step a little further in.
+	 * title and description standing under its tread, with a picture there when a step has one. Up to five in a flight.
+	 * On a phone the steps hang from one rail, with pictures alternating across the page.
 	 * The split layout is a ruled index instead: a heavy rule opens it and hairlines part the stages, each a count beside
 	 * its title with the description under it (no icon or picture); from desktop the heading holds its column while the
 	 * stages scroll past it, and the button follows the last stage.
@@ -16,8 +16,10 @@
 		eyebrow = 'How it works',
 		heading = 'What happens after you get in touch',
 		headingLevel = 'h2',
-		lead = 'Four steps from a first call to a launched site. Each has a fixed fee, agreed before it starts.',
-		steps,
+		lead = 'From the first call to the day you publish. We agree a fee before each stage starts.',
+		steps = [],
+		markerStyle = 'auto',
+		so_editing = false,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -32,6 +34,10 @@
 		class: className = ''
 	} = $props();
 
+	const pictures = $derived(variant_layout !== 'split' && markerStyle === 'auto');
+	const filled = (step) => has(step.title) || has(step.description) || has(step.timing) || (pictures && has(step.image));
+	const rows = $derived(steps.filter((step) => filled(step) || so_editing === true));
+	const flight = $derived(rows.length <= 5 ? rows.length : rows.length === 6 ? 3 : 4);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/**
 	 * Each step's title sits one level below the section's heading (Heading 6 at most); with no heading shown, they
@@ -47,6 +53,7 @@
 
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--opening-${variant_opening}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!hasIntro && !rows.length && !(has(actionLabel) && has(actionLink)) && so_editing !== true}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['steps__inner', so_o?.container]}>
@@ -59,19 +66,37 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(steps)}
-			<ol class={['steps__list', so_o?.list]}>
+		{#if rows.length}
+			<ol data-flight={flight} class={['steps__list', so_o?.list]}>
 				{#each steps as step (step.id)}
-					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
-						<div class="steps__track">
-							{#if has(step.image) && variant_layout !== 'split'}
-								<SoImage image={step.image} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" fallbackAlt="" class={['steps__picture', so_o?.stepImage, so_oi?.[step.id]?.stepImage]} />
-							{:else}
-							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} class="steps__icon" /></div>
-							{/if}
-						</div>
+					{@const index = rows.indexOf(step)}
+					{@const pictured = pictures && has(step.image)}
+					{@const icon = pictures && has(step.icon)}
+					<li hidden={index < 0} data-place={index % flight} class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+						{#if pictured}
+							<div class="steps__track">
+								<SoImage image={step.image} sizes="(min-width: 1024px) 32vw, 50vw" fallbackAlt="" class={['steps__picture', so_o?.stepImage, so_oi?.[step.id]?.stepImage]} />
+							</div>
+						{:else if variant_layout === 'split' || markerStyle !== 'none'}
+							<div aria-hidden="true" class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
+								{#if icon}
+									<SoIcon name={step.icon} class="steps__icon" />
+								{:else}
+									<span class="steps__number">{String(index + 1).padStart(2, '0')}</span>
+								{/if}
+							</div>
+						{/if}
 						<div class="steps__body">
-							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+							{#if has(step.title) || has(step.timing)}
+								<div class="steps__label">
+									{#if has(step.timing)}
+										<p data-so-text={so_text?.('steps.timing', step.id)} class={['steps__timing', so_o?.timing, so_oi?.[step.id]?.timing]}>{@render prose(step.timing)}</p>
+									{/if}
+									{#if has(step.title)}
+										<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+									{/if}
+								</div>
+							{/if}
 							{#if has(step.description)}
 								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 							{/if}
@@ -117,12 +142,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: var(--so-container-reading);
 	}
 	.steps__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -141,7 +165,7 @@
 	}
 	.steps__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
+		max-width: 38.75rem;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -152,7 +176,6 @@
 	}
 	:where(.steps--tone-inverse) .steps__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* The stair: each step is a tread (a rule over its content), joined to the one before by a riser. */
@@ -162,14 +185,14 @@
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
-		counter-reset: steps;
+		overflow-wrap: anywhere;
 	}
 	.steps__step {
 		--steps-line: calc(var(--so-space-rule, 2px) + 1px);
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-width: 0;
 		padding-block: var(--so-space-md) var(--so-space-xl);
 		padding-inline-start: var(--so-space-md);
@@ -183,7 +206,7 @@
 		inset-inline-start: 0;
 		border-inline-start: var(--steps-line) solid currentColor;
 	}
-	.steps__step:where(.steps--layout-default *):where(:last-child)::before {
+	.steps__step:where(.steps--layout-default *):where(:nth-last-child(1 of :not([hidden])))::before {
 		display: none;
 	}
 	@media (max-width: 767.98px) {
@@ -199,18 +222,19 @@
 			inline-size: var(--so-space-2xl);
 			border-block-start: var(--steps-line) solid currentColor;
 		}
-		.steps__step:where(.steps--layout-default *):where(:last-child) {
+		.steps__step:where(.steps--layout-default *):where(:nth-last-child(1 of :not([hidden]))) {
 			padding-block-end: 0;
 		}
 	}
 	.steps__track {
-		display: flex;
-		align-items: center;
+		overflow: clip;
+		align-self: start;
+		width: 100%;
 	}
 	.steps__marker {
 		display: flex;
 		align-items: center;
-		min-height: 1lh;
+		min-height: 1.2em;
 		font-size: calc(var(--so-text-body-size) * 1.55);
 		color: var(--so-color-brand);
 	}
@@ -229,7 +253,18 @@
 		flex-grow: 1;
 		min-width: 0;
 	}
-	/* Level with the middle of the marker. */
+	.steps__timing,
+	.steps__number {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	.steps__timing:where(:not(:only-child)) {
+		margin-block-end: var(--so-space-xs);
+	}
 	.steps__title {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -258,7 +293,7 @@
 			width: 100%;
 		}
 	}
-	/* From a tablet the flight runs across the page, two treads to a flight there and four at most from desktop: each step
+	/* From a tablet the flight runs across the page, two treads to a flight there and up to five from desktop: each step
 	   starts where the one before it ends, a rise lower, and its riser climbs back up to that tread. */
 	@media (min-width: 768px) {
 		:where(.steps--layout-default) .steps__list {
@@ -277,13 +312,63 @@
 			block-size: calc(var(--steps-rise) + var(--steps-line));
 		}
 	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.steps__step:where(.steps--layout-default *):where(:nth-child(even)) {
+	@media (min-width: 768px) {
+		:where(.steps--layout-default) .steps__inner {
+			container: process / inline-size;
+		}
+		:where(.steps--layout-default) .steps__list:where([data-flight='1']) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.steps__list[data-flight='1']) .steps__track {
+			max-width: 20rem;
+		}
+	}
+	/* Count only filled steps. On a tablet each new pair starts at the top of its own flight. */
+	@container process (width < 54rem) {
+		.steps__step:where(:nth-child(even of :not([hidden]))) {
 			--steps-at: 1;
 			padding-inline-start: var(--so-space-md);
 		}
-		.steps__step:where(.steps--layout-default *):where(:nth-child(even))::before {
+		.steps__step:where(:nth-child(even of :not([hidden])))::before {
 			display: block;
+		}
+	}
+	@container process (min-width: 54rem) {
+		.steps__list {
+			--steps-rise: calc(var(--so-space-2xl) * var(--steps-rise-scale) / 100);
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.steps__list:where([data-flight='2']) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.steps__list:where([data-flight='4']) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.steps__list:where([data-flight='5']) {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+		.steps__step:where([data-place='1']) {
+			--steps-at: 1;
+		}
+		.steps__step:where([data-place='2']) {
+			--steps-at: 2;
+		}
+		.steps__step:where([data-place='3']) {
+			--steps-at: 3;
+		}
+		.steps__step:where([data-place='4']) {
+			--steps-at: 4;
+		}
+		.steps__step:where(:not([data-place='0'])) {
+			padding-inline-start: var(--so-space-md);
+		}
+		.steps__step:where(:not([data-place='0']))::before {
+			display: block;
+		}
+	}
+	@container process (54rem <= width < 66rem) {
+		:where(.steps__list[data-flight='5']) .steps__step {
+			padding-inline: var(--so-space-xs);
 		}
 	}
 
@@ -291,40 +376,6 @@
 		.steps__lead {
 			margin-block-start: var(--so-space-md);
 		}
-
-		/* Up to five treads in one flight; six steps or more run three to a flight. */
-		:where(.steps--layout-default) .steps__list {
-			--steps-rise: calc(var(--so-space-2xl) * var(--steps-rise-scale) / 100);
-			grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-			grid-auto-flow: column;
-		}
-		.steps__list:where(.steps--layout-default .steps__list:has(> :nth-child(6))) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			grid-auto-flow: row;
-		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(2)),
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :nth-child(3n + 2)) {
-			--steps-at: 1;
-		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(3)),
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :nth-child(3n)) {
-			--steps-at: 2;
-		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(4)) {
-			--steps-at: 3;
-		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :nth-child(5)) {
-			--steps-at: 4;
-		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :not(:first-child)),
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :not(:nth-child(3n + 1))) {
-			padding-inline-start: var(--so-space-md);
-		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(6))) > :not(:first-child))::before,
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(6)) > :not(:nth-child(3n + 1)))::before {
-			display: block;
-		}
-
 		/* Split: the heading rail takes the columns before the half-way line, kept clear of it, and holds still
 		   under the header while the stages scroll past; the stages run down from the half-way column Rondo's stepped
 		   openings share, the button under the last. */
@@ -350,6 +401,10 @@
 			grid-column: var(--steps-rail-line) / -1;
 			margin-block-start: var(--so-space-xl);
 		}
+		.steps__list:where(:first-child),
+		:where(.steps__inner:not(:has(.steps__intro))) :global(.steps__action) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	/* Split, at every width: a ruled index. A heavy rule opens it, a hairline parts each stage from the next, and each
@@ -362,27 +417,20 @@
 		display: grid;
 		grid-template-columns: 2.5rem minmax(0, 1fr);
 		align-items: baseline;
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
 		border-block-start: 0;
 	}
-	:where(.steps--layout-split) .steps__step:where(:not(:last-child)) {
+	:where(.steps--layout-split) .steps__step:where(:not(:nth-last-child(1 of :not([hidden])))) {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 	}
 	:where(.steps--layout-split) .steps__marker {
 		width: auto;
 		min-height: 0;
 	}
-	:where(.steps--layout-split) .steps__marker::before {
-		counter-increment: steps;
-		content: counter(steps);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-	}
-	:where(.steps--layout-split .steps__marker) :global(.steps__icon) {
+	.steps__step:where([hidden]),
+	.steps:where([hidden]),
+	.steps__body:where(:empty) {
 		display: none;
 	}
 	@media print {
@@ -439,7 +487,7 @@
 			grid-column: var(--steps-half) / -1;
 			align-self: start;
 			margin-block-start: 0;
-			padding-block-start: 0.35em;
+			padding-block-start: var(--so-space-xs);
 		}
 		/* With no eyebrow the pair takes the first row. */
 		.steps__heading:where(.steps--opening-split .steps__intro:where(.steps:not(.steps--layout-split) *):has(> .steps__heading + .steps__lead):not(:has(> .steps__eyebrow)) > *),
@@ -473,31 +521,33 @@
 		.steps__step:where(.steps--layout-default *):where(:has(:global(.steps__picture))) {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-space-sm);
+			column-gap: var(--so-space-md);
 			row-gap: 0;
 			padding-block-end: var(--so-space-lg);
 			padding-inline-start: var(--so-space-md);
 		}
-		.steps__step:where(.steps--layout-default *):where(:has(:global(.steps__picture))):where(:last-child) {
+		.steps__step:where(.steps--layout-default *):where(:has(:global(.steps__picture))):where(:nth-last-child(1 of :not([hidden]))) {
 			padding-block-end: 0;
 		}
 		:where(.steps--layout-default .steps__step:has(:global(.steps__picture))) .steps__body {
 			display: contents;
 		}
-		.steps__track:where(.steps--layout-default .steps__step:has(:global(.steps__picture)):nth-child(even) *) {
+		.steps__track:where(.steps--layout-default .steps__step:has(:global(.steps__picture)):nth-child(even of :not([hidden])) *) {
 			order: 1;
 		}
-		.steps__title:where(.steps--layout-default .steps__step:has(:global(.steps__picture)) *) {
+		:where(.steps__step:has(:global(.steps__picture))) .steps__label {
 			align-self: end;
+		}
+		.steps__title:where(.steps--layout-default .steps__step:has(:global(.steps__picture)) *) {
 			font-size: calc(var(--so-text-h2-size) * 0.82);
 			line-height: 1.04;
 			text-wrap: balance;
-			overflow-wrap: break-word;
+			overflow-wrap: anywhere;
 		}
 		.steps__text:where(.steps--layout-default .steps__step:has(:global(.steps__picture)) *) {
 			grid-column: 1 / -1;
 			order: 2;
-			margin-block-start: var(--so-space-sm);
+			margin-block-start: var(--so-space-md);
 		}
 	}
 </style>

@@ -493,5 +493,158 @@
         }
       }
     }
-  }
+  },
+  "one": {
+    "props": {
+      "eyebrow": "On request",
+      "heading": "A studio visit",
+      "lead": "",
+      "steps": [
+        {
+          "id": "visit",
+          "title": "Come by with the first proofs",
+          "timing": "Friday · 10:00–11:00",
+          "description": "Bring a print at the final size. We’ll compare it with two paper stocks in daylight.",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" }
+        }
+      ]
+    },
+    "variants": { "layout": "default", "tone": "default", "opening": "inset" }
+  },
+  "timeline": {
+    "props": {
+      "steps": [
+        { "icon": "calendar", "title": "Call", "description": "Twenty minutes to hear what you need.", "id": "phase0", "timing": "Week 1" },
+        {
+          "icon": "clipboard-list",
+          "title": "Brief",
+          "description": "One page, agreed before anything is drawn.",
+          "id": "phase1",
+          "timing": "Week 2"
+        },
+        { "icon": "pen-tool", "title": "Sketch", "description": "Three directions on paper.", "id": "phase2", "timing": "Week 3" },
+        { "icon": "palette", "title": "Refine", "description": "One direction, in colour.", "id": "phase3", "timing": "Week 4" },
+        { "icon": "type", "title": "Set", "description": "Type, layout and the small print.", "id": "phase4", "timing": "Week 5" },
+        { "icon": "ruler", "title": "Proof", "description": "A printed proof on the real stock.", "id": "phase5", "timing": "Week 6" },
+        { "icon": "truck", "title": "Deliver", "description": "Files and prints, handed over together.", "id": "phase6", "timing": "Week 7" },
+        {
+          "icon": "calendar",
+          "title": "Check-in",
+          "description": "A quick call a month later to see what needs adjusting.",
+          "id": "phase7",
+          "timing": "One month later"
+        }
+      ],
+      "heading": "Eight weeks to launch",
+      "lead": "Every Friday, a review and a decision.",
+      "markerStyle": "numbers",
+      "actionLabel": "Request a start date",
+      "actionLink": { "type": "url", "target": "https://example.com/start" }
+    },
+    "variants": { "opening": "stepped", "tone": "muted" },
+    "overrides": { "list": { "base": { "var:stepRise": 150 } } }
+  },
+  "no-marks": {
+    "props": {
+      "markerStyle": "none",
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "phone",
+          "title": "A short call",
+          "description": "Fifteen minutes on the phone about your business, your timing and a rough budget."
+        },
+        {
+          "id": "item-2",
+          "icon": "palette",
+          "title": "A workshop",
+          "description": "Half a day at a fixed fee. We listen, look at what you have and leave you a written brief."
+        },
+        {
+          "id": "item-3",
+          "icon": "pen-tool",
+          "title": "Design and build",
+          "description": "Six to ten weeks of identity, layouts and focused reviews, ending in files and a site you can edit."
+        },
+        {
+          "id": "item-4",
+          "icon": "app-window",
+          "title": "Launch and handover",
+          "description": "We test the site together and publish it. You leave with the source files and a recording of the handover."
+        }
+      ]
+    },
+    "variants": { "tone": "inverse", "opening": "split" },
+    "overrides": { "list": { "base": { "var:stepRise": 0 } } }
+  },
+  "partial": {
+    "props": {
+      "steps": [
+        { "icon": "calendar", "title": "Call", "description": "Twenty minutes to hear what you need.", "id": "phase0", "timing": "Week 1" },
+        { "id": "missing", "title": "", "description": "", "icon": "" },
+        { "id": "next", "title": "", "description": "We test the ink on the paper you chose.", "icon": "", "timing": "Day two" },
+        { "icon": "pen-tool", "title": "Sketch", "description": "Three directions on paper.", "id": "phase2", "timing": "Week 3" },
+        { "icon": "type", "title": "Set", "description": "Type, layout and the small print.", "id": "phase4", "timing": "Week 5" }
+      ],
+      "actionLabel": "Send a note",
+      "actionLink": { "type": "none", "target": "" }
+    },
+    "variants": { "opening": "inset" }
+  },
+  "split-rtl": {
+    "lang": "ar",
+    "dir": "rtl",
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "steps": [
+        { "id": "one", "title": "البداية", "timing": "اليوم الأول · 10:00–11:00", "description": "نلتقي ونستعرض نماذج من العمل." },
+        { "id": "two", "title": "اختيار الورق", "timing": "اليوم الثاني", "description": "نختار اللون ونراجع عينة الطباعة." }
+      ]
+    },
+    "variants": { "layout": "split", "tone": "inverse" }
+  },
+  "pictures-and-dates": {
+    "props": {
+      "lead": "",
+      "heading": "A date for every decision",
+      "steps": [
+        {
+          "id": "item-1",
+          "icon": "circle-check",
+          "image": { "assetId": "@media:gd-planning", "alt": "First call" },
+          "title": "First call",
+          "description": "We trace the day from the first arrival to the last dance.",
+          "timing": "On booking"
+        },
+        {
+          "id": "item-2",
+          "icon": "circle-check",
+          "image": { "assetId": "@media:gd-townhall-portrait", "alt": "Paper and proposal" },
+          "title": "Paper and proposal",
+          "description": "Choose a palette, a budget and the people who’ll bring them together.",
+          "timing": "Six months before"
+        },
+        {
+          "id": "item-3",
+          "icon": "circle-check",
+          "image": { "assetId": "@media:gd-orchard-portrait", "alt": "Table and flowers" },
+          "title": "Table and flowers",
+          "description": "See a place setting in daylight, with the menu and flowers in place.",
+          "timing": "Four weeks before"
+        },
+        {
+          "id": "item-4",
+          "icon": "circle-check",
+          "image": { "assetId": "@media:gd-courtyard", "alt": "The day itself" },
+          "title": "The day itself",
+          "description": "We take the keys, meet the caterer and check the room before you walk in.",
+          "timing": "On the day"
+        }
+      ]
+    },
+    "variants": { "opening": "stepped" }
+  },
+  "cleared": { "props": { "heading": "", "lead": "", "eyebrow": "", "steps": [], "actionLabel": "No link", "actionLink": null } }
 }
