@@ -2,7 +2,7 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Testimonials",
-	"description": "Notes from guests, regulars or clients with a name, where they were and an optional portrait, set on one ruled paper panel at an ordinary reading size. One note can be set large.",
+	"description": "Guest notes on a single sheet of ruled paper. Arrange them in a grid, in pairs or one per row, with optional photographs and links to the original reviews.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -18,13 +18,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Notes from our guest book",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,19 +58,21 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample notes: replace them with your guests’ own words, used with their permission.",
+			"default": "Sample entries for the guest book. Replace them with your guests’ own words, shared with permission.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"items": {
 			"type": "list",
-			"label": "Testimonials",
-			"itemLabel": "Testimonial",
+			"label": "Guest notes",
+			"itemLabel": "Note",
 			"fields": {
 				"quote": {
 					"type": "string",
@@ -93,7 +97,16 @@
 					"type": "string",
 					"label": "Source",
 					"default": "",
-					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy."
+					"description": "Where and when the guest left the note, such as “Guest book, May 2026”."
+				},
+				"sourceLink": {
+					"type": "link",
+					"label": "Source link",
+					"description": "Link the source to the original review. Leave it empty for plain text.",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				"portrait": {
 					"type": "image",
@@ -105,9 +118,9 @@
 				},
 				"featured": {
 					"type": "boolean",
-					"label": "Set large",
+					"label": "Feature this note",
 					"default": false,
-					"description": "Set this quote large across two columns. Use it on the first quote, and on one quote only; it fills its rows best when the number of quotes plus one is a multiple of three."
+					"description": "Emphasize this note with slightly larger type and extra space when the layout allows."
 				}
 			},
 			"default": [
@@ -115,66 +128,88 @@
 					"id": "item-1",
 					"quote": "Add a note from a regular here, in their own words.",
 					"name": "Guest name",
-					"role": "Their role or occasion",
+					"role": "Regular guest",
 					"source": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": true
+					"featured": true,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"quote": "Add a note about a birthday, a private dinner or a catered event here.",
 					"name": "Guest name",
-					"role": "Their role or occasion",
+					"role": "Private dining",
 					"source": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"quote": "Add a note about the takeaway or the counter here.",
 					"name": "Guest name",
-					"role": "Their role or occasion",
+					"role": "Takeaway",
 					"source": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"quote": "Add a note about the menu or the way you were looked after here.",
 					"name": "Guest name",
-					"role": "Their role or occasion",
+					"role": "Dinner",
 					"source": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
 					"quote": "Add a note about the room, the coffee or the first visit here.",
 					"name": "Guest name",
-					"role": "Their role or occasion",
+					"role": "First visit",
 					"source": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 12,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Guest book",
+			"description": "Use the guest’s own words and ask before publishing names or photos. A note is hidden until you add a quote."
 		}
 	},
 	"copyFields": [
@@ -194,151 +229,171 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "featuredCard",
-									"tag": "li",
-									"when": {
-										"$item": "featured"
-									},
-									"children": [
-										{
-											"kind": "element",
-											"id": "featuredCard-quote",
-											"tag": "blockquote",
-											"children": [
-												{
-													"kind": "text",
-													"id": "featuredQuote",
-													"tag": "p",
-													"text": {
-														"$item": "quote"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "featuredCard-person",
-											"tag": "div",
-											"children": [
-												{
-													"kind": "text",
-													"id": "featuredCard-name",
-													"tag": "cite",
-													"text": {
-														"$item": "name"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "featuredCard-role",
-													"tag": "span",
-													"text": {
-														"$item": "role"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "featuredCard-source",
-													"tag": "span",
-													"text": {
-														"$item": "source"
-													}
-												}
-											]
-										}
-									]
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
 								},
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
-									"unless": {
-										"$item": "featured"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card-quote",
-											"tag": "blockquote",
+											"id": "featuredCard",
+											"tag": "li",
+											"when": {
+												"$item": "featured"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "quote",
-													"tag": "p",
-													"text": {
-														"$item": "quote"
-													}
+													"kind": "element",
+													"id": "featuredCard-quote",
+													"tag": "blockquote",
+													"children": [
+														{
+															"kind": "text",
+															"id": "featuredQuote",
+															"tag": "p",
+															"text": {
+																"$item": "quote"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "featuredCard-person",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "featuredCard-name",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "featuredCard-role",
+															"tag": "span",
+															"text": {
+																"$item": "role"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "featuredCard-source",
+															"link": {
+																"$item": "sourceLink"
+															},
+															"label": {
+																"$item": "source"
+															},
+															"appearance": "plain"
+														}
+													]
 												}
 											]
 										},
 										{
 											"kind": "element",
-											"id": "card-person",
-											"tag": "div",
+											"id": "card",
+											"tag": "li",
+											"unless": {
+												"$item": "featured"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "card-name",
-													"tag": "cite",
-													"text": {
-														"$item": "name"
-													}
+													"kind": "element",
+													"id": "card-quote",
+													"tag": "blockquote",
+													"children": [
+														{
+															"kind": "text",
+															"id": "quote",
+															"tag": "p",
+															"text": {
+																"$item": "quote"
+															}
+														}
+													]
 												},
 												{
-													"kind": "text",
-													"id": "card-role",
-													"tag": "span",
-													"text": {
-														"$item": "role"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "card-source",
-													"tag": "span",
-													"text": {
-														"$item": "source"
-													}
+													"kind": "element",
+													"id": "card-person",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "card-name",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "card-role",
+															"tag": "span",
+															"text": {
+																"$item": "role"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "card-source",
+															"link": {
+																"$item": "sourceLink"
+															},
+															"label": {
+																"$item": "source"
+															},
+															"appearance": "plain"
+														}
+													]
 												}
 											]
 										}
@@ -374,6 +429,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -465,7 +528,12 @@
 			"label": "Portrait",
 			"styleControls": [
 				"width",
-				"aspectRatio"
+				"aspectRatio",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -476,9 +544,52 @@
 				"columnGap"
 			],
 			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Guest name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Occasion or role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Guest book"
+				},
+				"pairs": {
+					"label": "Pairs"
+				},
+				"rows": {
+					"label": "One note per row"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -495,5 +606,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"portrait"
+	]
 }
