@@ -252,5 +252,28 @@
 			"tone": "inverse"
 		},
 		"lang": "fa"
+	},
+	"fees-page": {
+		"props": {
+			"heading": "What a check-up costs",
+			"headingLevel": "h1",
+			"lead": "We set aside twice as long for your first appointment.",
+			"firstTitle": "First visit",
+			"firstMinutes": "40",
+			"firstPrice": "£58",
+			"firstNote": "We talk and take a look.",
+			"nextTitle": "Routine visit",
+			"nextMinutes": "20",
+			"nextPrice": "£42",
+			"nextNote": "A check-up for returning patients.",
+			"actionLabel": "What happens at a check-up?",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/check-ups"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		}
 	}
 }

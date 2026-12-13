@@ -124,6 +124,14 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
 	}
+	.visits__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.visits__lead {
 		max-width: 27em;
 		color: var(--visits-quiet);
