@@ -22,14 +22,14 @@
 			"label": "Value",
 			"default": "48",
 			"sampleDefault": true,
-			"maxLength": 32
+			"maxLength": 60
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
 			"default": "hours",
 			"sampleDefault": true,
-			"maxLength": 64
+			"maxLength": 90
 		},
 		"label": {
 			"type": "string",

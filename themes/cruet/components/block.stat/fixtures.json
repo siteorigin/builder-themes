@@ -88,5 +88,59 @@
 			"unit": "",
 			"footnote": ""
 		}
+	},
+	"price-stub": {
+		"variants": {
+			"layout": "centered"
+		},
+		"props": {
+			"value": "$15",
+			"unit": "Per tray",
+			"label": "",
+			"footnote": ""
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"background": {
+						"token": "color.background"
+					},
+					"border": "none",
+					"paddingBlock": "0px",
+					"paddingInline": "0px"
+				}
+			},
+			"value": {
+				"base": {
+					"textStyle": {
+						"token": "text.h2"
+					},
+					"color": {
+						"token": "color.brand"
+					}
+				}
+			},
+			"unit": {
+				"base": {
+					"textStyle": {
+						"token": "text.small"
+					}
+				}
+			},
+			"reading": {
+				"phone": {
+					"justify": "space-between"
+				}
+			}
+		}
+	},
+	"price-range-rtl": {
+		"lang": "ar",
+		"props": {
+			"value": "$12–$19",
+			"unit": "للشخص",
+			"label": "الطعام والشراب",
+			"footnote": ""
+		}
 	}
 }

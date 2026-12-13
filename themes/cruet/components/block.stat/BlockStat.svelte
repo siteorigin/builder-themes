@@ -21,6 +21,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// A range made of figures alone keeps its endpoints in order in either reading direction.
+	const numericRange = $derived(/\p{Nd}.*[–—-].*\p{Nd}/u.test(value) && !/\p{L}/u.test(value));
 </script>
 
 <div
@@ -33,7 +36,7 @@
 			<figcaption data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</figcaption>
 		{/if}
 		<p class={['stat__reading', so_o?.reading]}>
-			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]} dir="auto">{value}</span>
+			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]} dir={numericRange ? 'ltr' : 'auto'}>{value}</span>
 			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</p>
 	</figure>
