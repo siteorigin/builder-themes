@@ -637,7 +637,7 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-archive .so-archive__inner .so-archive__post :is(.so-archive__category, .so-archive__meta) { grid-column: 1; grid-row: 1; margin: 0; }
   .so-archive .so-archive__inner .so-archive__post .so-archive__category + .so-archive__post-title + .so-archive__meta { padding-block-start: 2lh; }
   .so-archive .so-archive__inner .so-archive__post .so-archive__post-title { grid-column: 2; grid-row: 1; margin: 0; max-inline-size: 18em; font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.05), 7vw); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); font-weight: var(--so-text-display-weight); text-wrap: balance; }
-  .so-archive .so-archive__inner .so-archive__post .so-archive__photo { grid-column: 2; grid-row: 2; margin: 0; inline-size: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .so-archive .so-archive__inner .so-archive__post .so-archive__photo { grid-column: 2; grid-row: 2; margin: 0; inline-size: 100%; block-size: auto; aspect-ratio: auto; max-block-size: 30rem; object-fit: cover; }
   .so-archive .so-archive__inner .so-archive__post > .so-article-body { grid-column: 2; margin: 0; font-size: var(--so-text-lead-size); }
 }
 

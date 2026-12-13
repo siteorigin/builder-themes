@@ -138,6 +138,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       pageSize: 9,
       archivePreset: { layout: 'full', show: { author: false, categories: true } },
       rss: true,
+      fields: { standing: { type: 'image', label: 'Tall picture beside the words' } },
       taxonomies: {
         categories: { label: 'Topics', terms: { writing: { label: 'Writing' }, reading: { label: 'Reading' }, places: { label: 'Places' } } }
       }
@@ -152,6 +153,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Mara Linden' }],
         excerpt: 'What a book about slow figures taught me about a slow draft.',
+        values: { standing: sampleImage('tide-gauge', 'A painted tide gauge on a harbour wall, green with weed below the high-water line, and a gull on the post beside it') },
         body: md(
           'My latest book is about a family that copies out numbers by hand. I did not expect it to change how I draft.',
           'I used to write fast and revise slowly. The tide tables taught me the reverse: the figures are checked twice before they are copied once.'
@@ -164,6 +166,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Mara Linden' }],
         excerpt: 'Short, absorbing and easy to put down at a station.',
+        featuredImage: sampleRef('train-window'),
         body: md(
           'A good train book is one you can leave at a station and pick up again without losing your place.',
           'I choose short chapters, a clear voice and nothing that needs a dictionary. The rest is up to the weather.'

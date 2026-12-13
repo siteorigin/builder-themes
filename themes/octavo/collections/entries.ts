@@ -178,7 +178,7 @@ export const EDITION_LAYOUT = collectionLayout(
         neighbours(b, 'reading', DATED)
       ])
     ]),
-    related(b, 'More editions', 'ledger', 3, false)
+    related(b, 'More editions', 'grid', 3, false)
   ]
 );
 
@@ -343,26 +343,35 @@ export const ESSAY_LAYOUT = collectionLayout(
   {
     id: 'essay',
     name: 'Essay',
-    description: 'A page of prose: the title alone and centred, the picture wide under it when there is one, then the text large with its paragraphs indented, ending on an end mark. The date and the topic close it, and the previous and next pieces follow.',
+    description: 'A page of prose: the title alone and centred, the picture from edge to edge under it when there is one (a picture field named Standing stands beside the words instead, the height of the page), then the text large with its paragraphs indented, ending on an end mark. The date and the topic close it, and the previous and next pieces follow.',
     tags: ['essay', 'journal', 'author', 'diary', 'prose'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => [
     b.el('article', 'article', { name: 'Essay' }, [
-      b.el('header', 'header', { name: 'Title', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') } } }, [
-        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), textAlign: 'center', marginInline: 'auto', customCss: 'max-width: 14em; text-wrap: balance' } })
-      ]),
-      b.image('image', { $entry: 'featuredImage' }, {
-        name: 'Picture',
-        when: { $entry: 'featuredImage' },
-        styles: {
-          base: { width: 'fill', aspectRatio: '2 / 1', marginInline: 'auto', marginBlockEnd: tok('space.2xl'), customCss: 'max-width: 60rem; object-fit: cover' },
-          phone: { aspectRatio: '3 / 2', marginBlockEnd: tok('space.xl'), customCss: 'max-width: none; object-fit: cover' }
-        }
-      }),
-      prose(b),
-      neighbours(b, 'reading', DATED)
+      b.el('spread', 'div', { name: 'Picture and words', styles: { base: { layout: 'row', align: 'stretch', gap: 0 }, tablet: { layout: 'stack' }, phone: { layout: 'stack' } } }, [
+        b.image('standing', { $entry: 'field.standing' }, { name: 'Tall picture', when: { $entry: 'field.standing' }, styles: {
+          base: { width: '42%', height: 'auto', customCss: 'flex: 0 0 42%; min-width: 0; min-height: 42rem; max-height: 60rem; object-fit: cover; object-position: 50% 92%' },
+          tablet: { width: '100%', aspectRatio: '1 / 1', customCss: 'flex: none; min-width: 0; min-height: 0; max-height: 40rem; object-fit: cover; object-position: 50% 92%' },
+          phone: { width: '100%', aspectRatio: '1 / 1', customCss: 'flex: none; min-width: 0; min-height: 0; max-height: none; object-fit: cover; object-position: 50% 92%' }
+        } }),
+        b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', justify: 'center', gap: 0, customCss: 'flex: 1 1 0; min-width: 0' }, tablet: { customCss: 'flex: none; min-width: 0' }, phone: { customCss: 'flex: none; min-width: 0' } } }, [
+          b.el('header', 'header', { name: 'Title', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') } } }, [
+            b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), textAlign: 'center', marginInline: 'auto', customCss: 'max-width: 14em; text-wrap: balance' } })
+          ]),
+          b.image('image', { $entry: 'featuredImage' }, {
+            name: 'Picture',
+            when: { $entry: 'featuredImage' },
+            styles: {
+              base: { width: 'fill', height: 'auto', marginBlockEnd: tok('space.2xl'), customCss: 'max-height: 42rem; object-fit: cover' },
+              phone: { aspectRatio: '3 / 2', marginBlockEnd: tok('space.xl'), customCss: 'max-height: none; object-fit: cover; object-position: 85% 50%' }
+            }
+          }),
+          prose(b),
+          neighbours(b, 'reading', DATED)
+        ])
+      ])
     ])
   ]
 );

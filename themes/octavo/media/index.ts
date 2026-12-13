@@ -45,6 +45,8 @@ export const OCTAVO_MEDIA: PackMediaSource[] = [
   picture('three-places', 'three-places.png', 'Coast made of three places', 'An illustration of one coast with a breakwater and its light, a slipway with a red boat and an empty bench above the water, cut out to lie on any colour'),
   picture('eleven-floors', 'eleven-floors.jpg', 'Eleven floors at night', 'An illustration of an apartment building at night with one lit window on each of its eleven floors'),
   picture('salt-ledger-wide', 'salt-ledger-wide.jpg', 'Tidal river, wide', 'An illustration of a tidal river winding through a salt marsh under an empty sky, with a small red boat'),
+  picture('train-window', 'train-window.jpg', 'Train window', 'An illustration of an estuary at low tide through a long train window, with a book left face down on the sill'),
+  picture('tide-gauge', 'tide-gauge.jpg', 'Tide gauge on a harbour wall', 'An illustration of a painted tide gauge on a stone harbour wall, weed-green below the high-water line, with a gull on a post beside it'),
   picture('empty-place', 'empty-place.jpg', 'Drawer with one empty place', 'An illustration of a drawer lined in navy felt, with scissors, a tape measure and a torch in their places and one place left empty'),
   picture('ledger-pen', 'ledger-pen.png', 'Capped fountain pen', 'An illustration of an old red fountain pen with its cap on, cut out to lie on any colour'),
   picture('notebook-shelf', 'notebook-shelf.png', 'Shelf of notebooks', 'An illustration of a long shelf of old notebooks with a single green one pulled a little way out, cut out to lie on any colour'),
