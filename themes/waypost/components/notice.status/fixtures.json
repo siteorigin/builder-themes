@@ -108,14 +108,15 @@
 			"link": {
 				"type": "url",
 				"target": "https://example.com/rates"
-			}
+			},
+			"sourceLabel": "من المالك"
 		}
 	},
 	"figure-price": {
 		"props": {
 			"label": "Rate",
-			"text": "From £165 a night",
-			"updated": "Breakfast included"
+			"price": "From £165 a night",
+			"priceNote": "Breakfast included"
 		},
 		"variants": {
 			"emphasis": "figure"
@@ -124,8 +125,8 @@
 	"figure-no-label": {
 		"props": {
 			"label": "",
-			"text": "From £165 a night",
-			"updated": "Breakfast included"
+			"price": "From £165 a night",
+			"priceNote": "Breakfast included"
 		},
 		"variants": {
 			"emphasis": "figure"
@@ -135,8 +136,8 @@
 		"props": {
 			"kind": "owner",
 			"label": "Available",
-			"text": "From £145 a night",
-			"updated": "Illustrative rate",
+			"price": "From £145 a night",
+			"priceNote": "Illustrative rate",
 			"linkLabel": "Request availability",
 			"link": {
 				"type": "url",
@@ -152,8 +153,8 @@
 		"props": {
 			"kind": "owner",
 			"label": "Under construction",
-			"text": "",
-			"updated": "",
+			"price": "",
+			"priceNote": "",
 			"linkLabel": "Enquire about this home",
 			"link": {
 				"type": "url",
@@ -169,8 +170,8 @@
 		"props": {
 			"kind": "owner",
 			"label": "Sold",
-			"text": "",
-			"updated": "",
+			"price": "",
+			"priceNote": "",
 			"linkLabel": "Ask about similar homes",
 			"link": {
 				"type": "url",
@@ -187,8 +188,8 @@
 		"props": {
 			"kind": "owner",
 			"label": "Under offer",
-			"text": "£385,000",
-			"updated": "Illustrative guide price",
+			"price": "£385,000",
+			"priceNote": "Illustrative guide price",
 			"linkLabel": "Book a viewing",
 			"link": {
 				"type": "url",
@@ -204,8 +205,8 @@
 		"props": {
 			"kind": "owner",
 			"label": "Sold",
-			"text": "£610,000",
-			"updated": "Illustrative guide price",
+			"price": "£610,000",
+			"priceNote": "Illustrative guide price",
 			"linkLabel": "Ask about similar homes",
 			"link": {
 				"type": "url",
@@ -222,8 +223,8 @@
 			"kind": "owner",
 			"label": "Ready to move in",
 			"statusKind": "open",
-			"text": "From £435,000",
-			"updated": "Illustrative, subject to contract",
+			"price": "From £435,000",
+			"priceNote": "Illustrative, subject to contract",
 			"linkLabel": "Enquire about this home",
 			"link": {
 				"type": "url",
@@ -239,8 +240,8 @@
 		"props": {
 			"kind": "owner",
 			"label": "Available",
-			"text": "From £145 a night",
-			"updated": "Illustrative rate",
+			"price": "From £145 a night",
+			"priceNote": "Illustrative rate",
 			"linkLabel": "Request availability",
 			"link": {
 				"type": "url",
@@ -272,7 +273,7 @@
 		},
 		"props": {
 			"label": "Under offer",
-			"text": "",
+			"price": "",
 			"note": "Only with the action",
 			"linkLabel": "Request a viewing"
 		}
@@ -321,6 +322,167 @@
 		},
 		"variants": {
 			"emphasis": "decision"
+		}
+	},
+	"long-decision": {
+		"variants": {
+			"tone": "inverse",
+			"emphasis": "decision"
+		},
+		"props": {
+			"kind": "owner",
+			"label": "Awaiting the next valuation",
+			"price": "From £1,250 for the whole house and the old dairy",
+			"priceNote": "For seven nights, including linen and final cleaning",
+			"linkLabel": "The riverside apartment and all three fishing cottages are available by enquiry",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "Write to arrivals@theoldriversideapartmentandcottages.example if you need a different day."
+		}
+	},
+	"translated-source": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"kind": "provider",
+			"label": "Prices",
+			"text": "Rates and dates are shown live on the booking provider's site and may differ from what you see here.",
+			"linkLabel": "See live rates",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"updated": "Confirm rates and dates with the provider",
+			"sourceLabel": "The reservations desk",
+			"linkStyle": "secondary"
+		}
+	},
+	"provider-button": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"kind": "provider",
+			"label": "Prices",
+			"text": "Rates and dates are shown live on the booking provider's site and may differ from what you see here.",
+			"linkLabel": "See live rates",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"updated": "Confirm rates and dates with the provider",
+			"linkStyle": "primary"
+		}
+	},
+	"decision-text": {
+		"variants": {
+			"emphasis": "decision"
+		},
+		"props": {
+			"kind": "owner",
+			"label": "Available",
+			"price": "From £145 a night",
+			"priceNote": "Illustrative rate",
+			"linkLabel": "Request availability",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "A request is not a confirmed booking.",
+			"linkStyle": "text"
+		}
+	},
+	"decision-link-only": {
+		"variants": {
+			"emphasis": "decision"
+		},
+		"props": {
+			"kind": "owner",
+			"label": "",
+			"price": "",
+			"priceNote": "Illustrative rate",
+			"linkLabel": "Request availability",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "A request is not a confirmed booking.",
+			"linkStyle": "secondary"
+		}
+	},
+	"decision-figure-only": {
+		"variants": {
+			"emphasis": "decision"
+		},
+		"props": {
+			"price": "£225",
+			"priceNote": "Two people, per night",
+			"label": ""
+		}
+	},
+	"long-statement": {
+		"variants": {
+			"tone": "sand"
+		},
+		"props": {
+			"kind": "provider",
+			"label": "Prices",
+			"text": "The riverside apartment and all three fishing cottages are available by enquiry",
+			"linkLabel": "reservations@theoldriversideapartmentandcottages.example",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"updated": "From the office at the end of the garden on the river side of the house"
+		}
+	},
+	"decision-message": {
+		"variants": {
+			"emphasis": "decision"
+		},
+		"props": {
+			"kind": "owner",
+			"label": "Under offer",
+			"price": "From £145 a night",
+			"priceNote": "Illustrative rate",
+			"linkLabel": "Ask about similar homes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "We reply by phone or email.",
+			"showPrice": false,
+			"text": "The seller has accepted an offer. We can show you other homes by the river.",
+			"updated": "Updated yesterday"
+		}
+	},
+	"sourced-figure": {
+		"props": {
+			"kind": "provider",
+			"label": "Prices",
+			"text": "Rates and dates are shown live on the booking provider's site and may differ from what you see here.",
+			"linkLabel": "See live rates",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"updated": "Confirm rates and dates with the provider",
+			"showPrice": true,
+			"price": "From £190",
+			"priceNote": "For two people with breakfast"
+		}
+	},
+	"simple-message": {
+		"variants": {
+			"emphasis": "figure"
+		},
+		"props": {
+			"showPrice": false,
+			"label": "",
+			"text": "The coastal path is closed between the mill and the quay."
 		}
 	}
 }

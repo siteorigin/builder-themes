@@ -7,7 +7,7 @@
 	 * when they are supplied, and a link without a label is not drawn. The figure emphasis is for a price under a
 	 * status: the figure is set as a heading with its basis beside it (in the freshness line's place), the source line
 	 * is left out, and the basis is never drawn without the figure. The decision emphasis is the line a detail page
-	 * decides on: the status beside its mark, the price with its basis, and the one action (the link, drawn as the
+	 * decides on: the status beside its mark, the price with its basis, and the one action (usually the
 	 * primary button) with its honest note under it, in three columns from tablet and stacked on a phone. Each part is
 	 * drawn only when supplied, so a home with no price shows its status and the action alone. There the mark says what
 	 * the status means, as a listing's card does: solid when the place can be had, half filled while it is pending (under
@@ -19,11 +19,16 @@
 
 	let {
 		kind = 'owner',
+		sourceLabel = '',
 		label = 'Availability',
-		text = 'Rooms for the autumn are open for requests. We reply within one working day.',
+		text = 'Ask us which dates are free and what your stay would cost.',
 		updated = '',
+		showPrice = false,
+		price = 'On request',
+		priceNote = '',
 		linkLabel = '',
 		link = null,
+		linkStyle = undefined,
 		note = '',
 		statusKind = 'auto',
 		variant_tone = 'default',
@@ -35,8 +40,9 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	const SOURCES = { owner: 'Set by us', provider: 'From the booking provider', illustrative: 'Illustrative' };
-	const source = $derived(SOURCES[kind] ?? SOURCES.owner);
+	const source = $derived(has(sourceLabel) ? sourceLabel : SOURCES[kind] ?? SOURCES.owner);
 	// A figure (a price) carries its basis beside it and no source line: the basis goes with the figure, and neither is
 	// drawn without the figure. A figure note with neither a label nor a figure is not drawn.
 	const figure = $derived(variant_emphasis === 'figure');
@@ -54,11 +60,38 @@
 		const words = String(label ?? '').trim();
 		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
+	const appearance = $derived(linkStyle ?? (decision ? 'primary' : 'text'));
 	const linked = $derived(has(linkLabel) && (has(link) || so_editing));
 	const shown = $derived(
-		has(label) || has(text) || (!figure && linked) || (!figure && !decision && has(updated))
+		so_editing || has(label) || (showPrice ? has(price) : has(text) || has(updated)) || (!figure && linked)
 	);
 </script>
+
+{#snippet detail()}
+	{#if showPrice && has(price)}
+		<p class="notice__figure">
+			<span data-so-text={so_text?.('price')} class={['notice__text', so_o?.text]}>{price}</span>
+			{#if has(priceNote)}<span data-so-text={so_text?.('priceNote')} class={['notice__updated', so_o?.updated]}>{priceNote}</span>{/if}
+		</p>
+	{:else if !showPrice && (decision || figure) && (has(text) || has(updated))}
+		<div class="notice__message">
+			{#if has(text)}<p data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</p>{/if}
+			{#if has(updated)}<p data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</p>{/if}
+		</div>
+	{:else if !showPrice && has(text)}
+		<p data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</p>
+	{/if}
+{/snippet}
+
+{#snippet action()}
+	<SoLink
+		{link}
+		appearance={appearance === 'text' ? 'plain' : appearance}
+		class={[appearance === 'text' ? 'notice__link' : 'notice__action', so_o?.link]}
+		aria-describedby={decision && has(note) ? uid : undefined}
+		data-so-text={so_text?.('linkLabel')}
+	>{linkLabel}</SoLink>
+{/snippet}
 
 {#if shown && decision}
 	<section class={['notice', 'so-section', `notice--tone-${variant_tone}`, 'notice--emphasis-decision', `notice--kind-${kind}`, `notice--status-${status}`, so_o?.root, className]} id={so_id} aria-label={has(label) ? label : undefined}>
@@ -69,16 +102,11 @@
 					<p data-so-text={so_text?.('label')} class={['notice__label', so_o?.label]}>{label}</p>
 				</div>
 			{/if}
-			{#if has(text)}
-				<p class="notice__figure">
-					<span data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</span>
-					{#if has(updated)}<span data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</span>{/if}
-				</p>
-			{/if}
+			{@render detail()}
 			{#if linked}
 				<div class={['notice__act', so_o?.actionGroup]}>
-					<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="primary" class={['notice__action', so_o?.link]}>{linkLabel}</SoLink>
-					{#if has(note)}<p data-so-text={so_text?.('note')} class={['notice__note', so_o?.note]}>{note}</p>{/if}
+					{@render action()}
+					{#if has(note)}<p id={uid} data-so-text={so_text?.('note')} class={['notice__note', so_o?.note]}>{note}</p>{/if}
 				</div>
 			{/if}
 		</div>
@@ -91,39 +119,38 @@
 					<span class={['notice__mark', so_o?.mark]} aria-hidden="true"></span>
 					<div class="notice__titles">
 						{#if has(label)}<p data-so-text={so_text?.('label')} class={['notice__label', so_o?.label]}>{label}</p>{/if}
-						{#if !figure}<p class="notice__source">{source}</p>{/if}
+						{#if !figure}<p data-so-text={so_text?.('sourceLabel')} class={['notice__source', so_o?.source]}>{source}</p>{/if}
 					</div>
 				</div>
 			{/if}
-			{#if figure}
-				{#if has(text)}
-					<p class="notice__figure">
-						<span data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</span>
-						{#if has(updated)}<span data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</span>{/if}
-					</p>
-				{/if}
-			{:else if has(text)}<p data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</p>{/if}
-			{#if !figure && (has(updated) || linked)}
+			{@render detail()}
+			{#if !figure && ((!showPrice && has(updated)) || linked)}
 				<div class="notice__meta">
-					{#if has(updated)}<p data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</p>{/if}
-					{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="plain" class={['notice__link', so_o?.link]}>{linkLabel}</SoLink>{/if}
+					{#if !showPrice && has(updated)}<p data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</p>{/if}
+					{#if linked}{@render action()}{/if}
 				</div>
 			{/if}
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
 	/* The tone is the ground behind the note; the hairlines above and below are the text colour at a low strength. */
 	.notice {
 		align-content: center;
+		--notice-mark: var(--so-color-brand);
 		--notice-ground: var(--so-color-background);
+		--notice-text: var(--so-color-text);
+		container-type: inline-size;
+		overflow-wrap: anywhere;
 		--notice-line: var(--so-color-border);
 		--notice-muted: var(--so-color-muted);
 		padding-block: var(--so-space-md);
 		padding-inline: var(--so-container-gutter);
 		background: var(--notice-ground);
-		color: var(--so-color-text);
+		color: var(--notice-text);
 	}
 	.notice:where(.notice--tone-sand) {
 		--notice-ground: var(--so-color-sand, var(--so-color-surface-alt));
@@ -134,9 +161,18 @@
 		--notice-ground: var(--so-color-surface-alt);
 	}
 
-	/* The band keeps to the content width; the hairlines belong to the band, not to the whole window. */
+	.notice:where(.notice--tone-inverse) {
+		--notice-ground: var(--so-color-inverse);
+		--notice-text: var(--so-color-on-inverse);
+		--notice-muted: var(--so-color-on-inverse);
+		--notice-mark: var(--so-color-accent);
+		--notice-line: color-mix(in srgb, currentColor 28%, transparent);
+	}
+
+	/* The hairlines keep to the width of the words. */
 	.notice__inner {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xs) var(--so-space-lg);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -146,11 +182,14 @@
 
 	.notice__head {
 		display: flex;
+		min-inline-size: 0;
 		align-items: flex-start;
 		gap: var(--so-space-xs);
 	}
 	.notice__titles {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-inline-size: 0;
 		gap: var(--so-space-2xs);
 	}
 
@@ -159,9 +198,9 @@
 		flex: none;
 		width: 0.75rem;
 		height: 0.75rem;
-		margin-block-start: 0.2em;
-		border: 2px solid var(--so-color-brand);
-		background: var(--so-color-brand);
+		margin-block-start: max(0px, calc((var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height) - 0.75rem) / 2));
+		border: 2px solid var(--notice-mark);
+		background: var(--notice-mark);
 	}
 	:where(.notice--kind-provider) .notice__mark {
 		background: transparent;
@@ -178,7 +217,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
+		color: var(--notice-mark);
 	}
 	.notice__source,
 	.notice__updated {
@@ -206,13 +245,18 @@
 	.notice:where(.notice--emphasis-figure) {
 		padding-block-start: var(--so-space-lg);
 	}
+	.notice__message {
+		display: grid;
+		min-inline-size: 0;
+		gap: var(--so-space-2xs);
+	}
 	.notice__figure {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: var(--so-space-2xs) var(--so-space-md);
 	}
-	:where(.notice--emphasis-figure) .notice__text {
+	:where(.notice__figure) .notice__text {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -226,22 +270,23 @@
 		align-items: baseline;
 		gap: var(--so-space-2xs) var(--so-space-lg);
 	}
-	:where(.notice__meta) :global(.notice__link) {
+	:where(.notice) :global(.notice__link) {
+		max-inline-size: 100%;
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
 		font-weight: var(--so-text-button-weight);
-		color: var(--so-color-brand);
+		color: var(--notice-mark);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
 	@media (hover: hover) {
-		:where(.notice__meta) :global(.notice__link:where([href]:hover)) {
+		:where(.notice) :global(.notice__link:where([href]:hover)) {
 			text-decoration-thickness: 2px;
 		}
 	}
 
 	@media (pointer: coarse) {
-		:where(.notice__meta) :global(.notice__link) {
+		:where(.notice) :global(.notice__link) {
 			display: inline-flex;
 			align-items: center;
 			min-height: 44px;
@@ -254,10 +299,10 @@
 	 * the middle and the action the end edge, its note under it.
 	 */
 	.notice:where(.notice--emphasis-decision) {
-		padding-block: var(--so-space-sm) var(--so-space-lg);
+		padding-block: var(--so-space-xs) var(--so-space-lg);
 	}
 	:where(.notice--emphasis-decision) .notice__inner {
-		gap: var(--so-space-sm) var(--so-space-lg);
+		gap: var(--so-space-xs) var(--so-space-lg);
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: 0;
 	}
@@ -273,11 +318,11 @@
 	 */
 	:where(.notice--status-open) .notice__mark {
 		border-style: solid;
-		background: var(--so-color-brand);
+		background: var(--notice-mark);
 	}
 	:where(.notice--status-pending) .notice__mark {
 		border-style: solid;
-		background: linear-gradient(135deg, var(--so-color-brand) 50%, transparent 50%);
+		background: linear-gradient(135deg, var(--notice-mark) 50%, transparent 50%);
 	}
 	:where(.notice--status-closed) .notice__mark {
 		border-style: solid;
@@ -296,22 +341,17 @@
 		font-weight: var(--so-text-button-weight);
 		letter-spacing: normal;
 		text-transform: none;
-		color: var(--so-color-text);
-	}
-	:where(.notice--emphasis-decision) .notice__text {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		font-variant-numeric: lining-nums tabular-nums;
+		color: var(--notice-text);
 	}
 	.notice__act {
 		display: grid;
+		min-inline-size: 0;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xs);
 		justify-items: start;
 	}
-	:where(.notice__act) :global(.notice__action) {
+	:where(.notice) :global(.notice__action) {
+		max-inline-size: 100%;
 		justify-content: center;
 		text-align: center;
 	}
@@ -324,23 +364,24 @@
 		color: var(--notice-muted);
 	}
 
-	@media (min-width: 768px) {
+	@container (min-width: 42rem) {
 		.notice__inner {
-			grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, min(26%, 14rem)) minmax(0, 1fr);
 			align-items: baseline;
 		}
 		.notice__meta,
+		.notice__message,
 		.notice__figure {
 			grid-column: 2;
 		}
 		/* A figure with no label starts at the content edge rather than leave the label's column empty. */
-		:where(.notice--emphasis-figure .notice__inner:not(:has(.notice__head))) .notice__figure {
+		:where(.notice--emphasis-figure .notice__inner:not(:has(.notice__head))) :is(.notice__message, .notice__figure) {
 			grid-column: 1 / -1;
 		}
 	}
-	@media (min-width: 1100px) {
+	@container (min-width: 64rem) {
 		.notice__inner:where(:has(.notice__meta)) {
-			grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr) auto;
+			grid-template-columns: minmax(0, min(26%, 14rem)) minmax(0, 1fr) fit-content(38%);
 		}
 		.notice__meta {
 			grid-column: 3;
@@ -355,14 +396,20 @@
 	 * height and the figure's first line is set down to the same centre, so the note under the button, or a figure on
 	 * two lines, never lifts the button above the others.
 	 */
-	@media (min-width: 768px) {
+	@container (min-width: 42rem) {
 		:where(.notice--emphasis-decision) .notice__inner {
 			--notice-act-height: 48px;
-			grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr) auto;
+			grid-template-columns: minmax(0, min(26%, 14rem)) minmax(0, 1fr) fit-content(38%);
 			align-items: start;
+		}
+		:where(.notice--emphasis-decision) .notice__inner:where(:not(:has(.notice__act))) {
+			grid-template-columns: minmax(0, min(26%, 14rem)) minmax(0, 1fr);
 		}
 		:where(.notice--emphasis-decision) .notice__head {
 			min-height: var(--notice-act-height);
+		}
+		:where(.notice--emphasis-decision) .notice__message {
+			padding-block-start: max(0px, calc((var(--notice-act-height) - 1lh) / 2));
 		}
 		:where(.notice--emphasis-decision) .notice__figure {
 			grid-column: 2;
@@ -372,7 +419,7 @@
 			padding-block-start: max(0px, calc((var(--notice-act-height) - 1lh) / 2));
 		}
 		/* With no status the figure starts at the content edge rather than leave the status column empty. */
-		:where(.notice--emphasis-decision .notice__inner:not(:has(.notice__head))) .notice__figure {
+		:where(.notice--emphasis-decision .notice__inner:not(:has(.notice__head))) :is(.notice__message, .notice__figure) {
 			grid-column: 1 / span 2;
 		}
 		:where(.notice--emphasis-decision) .notice__act {
@@ -380,9 +427,17 @@
 			justify-items: end;
 			text-align: end;
 		}
+		.notice__act:where(:only-child) {
+			grid-column: 1 / -1;
+			justify-items: start;
+			text-align: start;
+		}
+		.notice__head:where(:only-child) {
+			grid-column: 1 / -1;
+		}
 	}
 	/* On a tablet the note keeps to a narrower measure, so the figure's column keeps room for a price on one line. */
-	@media (min-width: 768px) and (max-width: 1099.98px) {
+	@container (42rem <= width < 64rem) {
 		:where(.notice--emphasis-decision) .notice__note {
 			max-width: 16rem;
 		}

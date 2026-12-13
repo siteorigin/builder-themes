@@ -62,8 +62,8 @@ const decision = (b: ContentBuilder, c: Cues) =>
       kind: 'owner',
       label: e('field.status'),
       statusKind: e('field.statusKind'),
-      text: e('field.price'),
-      updated: e('field.priceNote'),
+      price: e('field.price'),
+      priceNote: e('field.priceNote'),
       linkLabel: c.action,
       link: pageLink('book'),
       note: c.note
