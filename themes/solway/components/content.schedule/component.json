@@ -65,7 +65,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose the level in the page outline. Use Heading 1 for the page title only. It also uses the page title style.",
 			"group": "Text"
 		},
 		"lead": {

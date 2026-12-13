@@ -60,7 +60,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Choose the heading level for the page outline. Heading 1 gives the title more space when this section opens a page.",
+			"description": "Choose the level in the page outline. Use Heading 1 for the page title only. It also uses the page title style.",
 			"group": "Text"
 		},
 		"lead": {
