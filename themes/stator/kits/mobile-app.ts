@@ -331,7 +331,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
-        siteName: '{siteName}',
+        siteName: '{siteName}', phoneMenu: 'sheet',
         // The bar continues the stage the phones stand on.
         surface: 'stage',
         links: [

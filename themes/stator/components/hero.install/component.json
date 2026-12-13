@@ -181,6 +181,23 @@
 			},
 			"group": "Actions"
 		},
+		"secondaryPlace": {
+			"type": "enum",
+			"label": "Second action",
+			"default": "beside",
+			"options": [
+				{
+					"value": "beside",
+					"label": "A button beside the first"
+				},
+				{
+					"value": "output",
+					"label": "A link over the output or picture"
+				}
+			],
+			"description": "Where the second action stands. With nothing to show, the link follows the first button.",
+			"group": "Actions"
+		},
 		"output": {
 			"type": "string",
 			"label": "Terminal output",

@@ -33,6 +33,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		secondaryPlace = 'beside',
 		commands,
 		copyLabel = 'Copy',
 		copiedLabel = 'Copied',
@@ -64,6 +65,7 @@
 	 * is drawn in Edit as visitors see it, its verdict and states marked. */
 	const typed = $derived(!String(output ?? '').includes('\n'));
 	const hasFigure = $derived(hasOutput || hasImage);
+	const overOutput = $derived(secondaryPlace === 'output' && has(secondaryLabel) && hasFigure);
 
 	/** The output, each line cut at the words that say a state, so a passing, waiting or failing line can be told apart
 	 * at a glance. The words stay as they are written: the colour only repeats them. */
@@ -186,6 +188,11 @@
 {#snippet parts(line)}{#each line as part}{#if part.state}<span class={`install__state install__state--${part.state}`}>{part.text}</span>{:else}{part.text}{/if}{/each}{/snippet}
 {#snippet rows(some)}{#each some as line, i}{#if i}{'\n'}{/if}{@render parts(line)}{/each}{/snippet}
 
+<!-- The second action: a button beside the first, or a link over what the tool printed. -->
+{#snippet second()}
+	<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryPlace === 'beside' ? 'secondary' : 'link'} class={[secondaryPlace === 'beside' ? 'install__action' : 'install__second', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+{/snippet}
+
 <section
 	class={[
 		'install',
@@ -273,13 +280,13 @@
 				</div>
 			{/if}
 
-			{#if has(primaryLabel) || has(secondaryLabel)}
+			{#if has(primaryLabel) || (has(secondaryLabel) && !overOutput)}
 				<div class={['install__actions', so_o?.actions]}>
 					{#if has(primaryLabel)}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['install__action', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['install__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+					{#if has(secondaryLabel) && !overOutput}
+						{@render second()}
 					{/if}
 				</div>
 			{/if}
@@ -290,7 +297,12 @@
 		{#if hasFigure}
 			<figure class={['install__figure', so_o?.figure]}>
 				<div class={['install__frame', 'so-surface', so_o?.frame]}>
-					{#if has(frameTitle)}<p data-so-text={so_text?.('frameTitle')} class={['install__frame-title', so_o?.frameTitle]}>{frameTitle}</p>{/if}
+					{#if overOutput}
+						<div class="install__bar">
+							{#if has(frameTitle)}<p data-so-text={so_text?.('frameTitle')} class={['install__frame-title', so_o?.frameTitle]}>{frameTitle}</p>{/if}
+							{@render second()}
+						</div>
+					{:else if has(frameTitle)}<p data-so-text={so_text?.('frameTitle')} class={['install__frame-title', so_o?.frameTitle]}>{frameTitle}</p>{/if}
 					{#if hasOutput}
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
@@ -794,6 +806,44 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 		border: 0;
 		background: none;
 		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	/* The second action over the output: what it is at the start of the line, where to read about it at the end. */
+	.install__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 var(--so-space-lg);
+		padding-inline: var(--so-space-md);
+		border-block-end: 1px solid var(--so-color-border);
+		background: var(--so-color-surface-alt);
+	}
+	.install__frame-title:where(.install__bar *) {
+		padding-inline: 0;
+		border: 0;
+		background: none;
+	}
+	:where(.install) :global(.install__second) {
+		align-self: center;
+		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
+	}
+	:where(.install__bar) :global(.install__second) {
+		margin-inline-start: auto;
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-small-size);
+	}
+	:where(.install--layout-stage) .install__bar {
+		margin-block-end: var(--so-space-xs);
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+	:where(.install--layout-stage .install__bar) .install__frame-title {
+		color: inherit;
+	}
+	:where(.install--layout-stage .install__bar) :global(.install__second) {
+		color: inherit;
+		font-weight: var(--so-text-h3-weight);
 	}
 	/* From desktop the title keeps to the end of the first line, so the output starts at the top of its stage. */
 	@media (min-width: 1024px) {

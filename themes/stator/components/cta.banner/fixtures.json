@@ -76,5 +76,20 @@
 				"target": "https://example.com/start"
 			}
 		}
+	},
+	"second-copy": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"secondaryPlace": "copy"
+		}
 	}
 }

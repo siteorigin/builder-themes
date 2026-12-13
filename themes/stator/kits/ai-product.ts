@@ -181,7 +181,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           lead: 'See what the draft added. Keep it or take it out before you send.',
           primaryLabel: 'Start free trial',
           primaryLink: TRIAL,
-          secondaryLabel: 'Read an example',
+          secondaryLabel: 'Read an example', secondaryPlace: 'picture',
           secondaryLink: { ...pageLink('home'), anchor: 'example' },
           image: sampleImage('draftwise-hero'),
           imagePhone: sampleImage('draftwise-hero-phone')
@@ -210,7 +210,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           b.place('block.callout', { icon: 'shield-check', heading: 'A draft can be wrong', text: 'Check every fact, name and date, and make sure it says what you mean, before it goes out.', actionLabel: '', actionLink: NO_LINK }, { overrides: { root: { base: { marginBlockStart: tok('space.xl') }, phone: { marginBlockEnd: tok('space.lg') } } } })
         ], 'default', 'default', { join: true }),
         b.place('pricing.plans', { eyebrow: 'Pricing', heading: 'Try every feature free for 7 days', lead: 'Both plans start with the same trial; you choose one when it ends. Prices are samples.', plans: PLANS, linkLabel: 'Pricing and plan questions', link: pageLink('pricing') }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'Try it on a document you need this week', lead: 'The free trial includes every feature. You choose a plan when it ends.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Try it on a document you need this week', lead: 'The free trial includes every feature. You choose a plan when it ends.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryPlace: 'copy', secondaryLink: pageLink('examples') }, dark)
       ]),
       kitPage({ key: 'use-cases', title: 'Use cases', route: '/use-cases/', description: 'The documents {siteName} helps with, and what each draft includes.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Use cases', heading: 'The documents it helps with', lead: 'Each use case has a template, and a short page on what a draft includes and what you still check.' }, { variant: { tone: 'default', layout: 'marked' } }),
@@ -365,7 +365,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
-        siteName: '{siteName}',
+        siteName: '{siteName}', phoneMenu: 'words',
         links: [
           { label: 'Use cases', link: pageLink('use-cases'), sub: false },
           { label: 'How it works', link: pageLink('how-it-works'), sub: false },

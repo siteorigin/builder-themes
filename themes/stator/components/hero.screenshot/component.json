@@ -121,6 +121,30 @@
 			},
 			"group": "Actions"
 		},
+		"secondaryPlace": {
+			"type": "enum",
+			"label": "Second action",
+			"default": "beside",
+			"options": [
+				{
+					"value": "beside",
+					"label": "A button beside the first"
+				},
+				{
+					"value": "note",
+					"label": "A link in a line under the first"
+				}
+			],
+			"description": "Where the second action stands.",
+			"group": "Actions"
+		},
+		"secondaryNote": {
+			"type": "string",
+			"label": "Words before the link",
+			"default": "",
+			"description": "Shown before the second action when it is a link in a line of its own.",
+			"group": "Actions"
+		},
 		"image": {
 			"type": "image",
 			"label": "Picture",
@@ -164,6 +188,7 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
+		"secondaryNote",
 		"frameTitle",
 		"caption",
 		"image"

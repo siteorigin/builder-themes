@@ -117,6 +117,23 @@
 			},
 			"group": "Actions"
 		},
+		"secondaryPlace": {
+			"type": "enum",
+			"label": "Second action",
+			"default": "beside",
+			"options": [
+				{
+					"value": "beside",
+					"label": "A button beside the first"
+				},
+				{
+					"value": "picture",
+					"label": "A link above the picture"
+				}
+			],
+			"description": "Where the second action stands. With no picture, the link follows the first button.",
+			"group": "Actions"
+		},
 		"image": {
 			"type": "image",
 			"label": "Image",

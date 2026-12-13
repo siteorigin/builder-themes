@@ -19,6 +19,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		secondaryPlace = 'beside',
 		image = { src: null, alt: '' },
 		imagePhone = null,
 		variant_tone = 'default',
@@ -33,12 +34,21 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const overPicture = $derived(secondaryPlace === 'picture' && has(secondaryLabel) && (has(image) || so_editing));
+	const hasActions = $derived(has(primaryLabel) || (has(secondaryLabel) && !overPicture));
 </script>
+
+<!-- The second action: a button beside the first, or a link where the picture begins. -->
+{#snippet second()}
+	<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryPlace === 'beside' ? 'secondary' : 'link'} class={[secondaryPlace === 'beside' ? 'hero__action' : 'hero__second', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+{/snippet}
 
 <!-- No picture: a published hero is its copy alone; the empty frame stays in Edit, to be filled. -->
 {#snippet picture()}
 	{#if has(image) || so_editing}
 		<figure class={['hero__figure', so_o?.figure]}>
+			{#if overPicture}<p class="hero__into">{@render second()}</p>{/if}
 			<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
 				{#if has(imagePhone)}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
 		</figure>
@@ -59,7 +69,7 @@
 >
 	<div class={['hero__container', so_o?.container]}>
 		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if has(eyebrow) || has(heading) || has(lead) || hasActions}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -71,13 +81,13 @@
 					>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
+				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
 						{#if has(primaryLabel)}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{#if has(secondaryLabel) && !overPicture}
+							{@render second()}
 						{/if}
 					</div>
 				{/if}
@@ -170,6 +180,18 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-sm);
+	}
+
+	/* A second action that is a link: a fingertip tall, its words on the buttons' middle. */
+	:where(.hero) :global(.hero__second) {
+		display: inline-block;
+		align-self: center;
+		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
+	}
+	.hero__into {
+		min-width: 0;
+		margin: 0;
+		text-align: end;
 	}
 
 	/* The stage: from tablet down it lies under the copy, the page's full width. */
@@ -345,6 +367,10 @@
 		grid-column: 1 / -1;
 		grid-row: auto;
 		padding: 0;
+	}
+	/* The way into the picture stands on its top edge. */
+	.hero__container:where(.hero--layout-above *):where(:has(.hero__into)) {
+		row-gap: var(--so-space-sm);
 	}
 	.hero__figure:where(.hero--layout-above *) {
 		grid-column: 1 / -1;

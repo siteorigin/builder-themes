@@ -124,7 +124,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           lead: 'Tasks, owners and deadlines together on one board.',
           primaryLabel: 'Start free',
           primaryLink: SIGNUP,
-          secondaryLabel: 'See pricing',
+          secondaryLabel: 'See pricing', secondaryPlace: 'note', secondaryNote: 'Free for up to five members.',
           secondaryLink: pageLink('pricing'),
           image: sampleImage('taskline-hero'),
           imagePhone: sampleImage('taskline-hero-phone'),
@@ -182,7 +182,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'Can I move my tasks in?', answer: paragraphs('You can import tasks from a CSV file. Dates, owners and checklists come with them.') }
           ]
         }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'Plan your next project in {siteName}', lead: 'Free for up to five members. Try Team for 14 days.', primaryLabel: 'Start free', primaryLink: SIGNUP, secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, stage)
+        b.place('cta.banner', { eyebrow: '', heading: 'Plan your next project in {siteName}', lead: 'Free for up to five members. Try Team for 14 days.', primaryLabel: 'Start free', primaryLink: SIGNUP, secondaryLabel: 'Contact us', secondaryPlace: 'copy', secondaryLink: pageLink('contact') }, stage)
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: boards, timelines, reviews and a weekly summary.' }, (b) => [
         b.place('tabs.showcase', {
@@ -385,7 +385,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
-        siteName: '{siteName}',
+        siteName: '{siteName}', phoneMenu: 'board',
         links: [
           { label: 'Features', link: pageLink('features'), sub: false },
           { label: 'Pricing', link: pageLink('pricing'), sub: false },

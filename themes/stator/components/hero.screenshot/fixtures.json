@@ -190,5 +190,21 @@
 				"alt": "The product on screen"
 			}
 		}
+	},
+	"second-note": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			},
+			"secondaryPlace": "note",
+			"secondaryNote": "Free for up to five members."
+		}
 	}
 }

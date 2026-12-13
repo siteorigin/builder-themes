@@ -16,6 +16,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		secondaryPlace = 'beside',
 		variant_tone = 'inverse',
 		variant_layout = 'start',
 		so_text,
@@ -27,9 +28,14 @@
 		class: className = ''
 	} = $props();
 
-	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const underCopy = $derived(secondaryPlace === 'copy' && has(secondaryLabel));
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || underCopy);
+	const hasActions = $derived(has(primaryLabel) || (has(secondaryLabel) && !underCopy));
 </script>
+
+{#snippet second()}
+	<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={underCopy ? 'link' : 'text'} class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+{/snippet}
 
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
@@ -45,6 +51,7 @@
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if underCopy}<p class="cta__second">{@render second()}</p>{/if}
 				</div>
 			{/if}
 			{#if hasActions}
@@ -52,8 +59,8 @@
 					{#if has(primaryLabel)}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+					{#if has(secondaryLabel) && !underCopy}
+						{@render second()}
 					{/if}
 				</div>
 			{/if}
@@ -172,6 +179,13 @@
 	   (so a wrapped label keeps its arrow on its last word). */
 	:where(.cta__actions) :global(.cta__link) {
 		align-self: flex-start;
+		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
+	}
+
+	.cta__second {
+		margin: 0;
+	}
+	:where(.cta__second) :global(.cta__link) {
 		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
 	}
 

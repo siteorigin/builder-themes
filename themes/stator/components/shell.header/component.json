@@ -187,6 +187,34 @@
 			"type": "boolean",
 			"label": "Stick to top while scrolling",
 			"default": true
+		},
+		"phoneMenu": {
+			"type": "enum",
+			"label": "Phone menu",
+			"default": "list",
+			"options": [
+				{
+					"value": "list",
+					"label": "A list under the bar"
+				},
+				{
+					"value": "board",
+					"label": "Cards on a board"
+				},
+				{
+					"value": "words",
+					"label": "Links in running text"
+				},
+				{
+					"value": "sheet",
+					"label": "A sheet from the bottom"
+				},
+				{
+					"value": "picker",
+					"label": "A command-line picker"
+				}
+			],
+			"description": "How the links open on phones and tablets."
 		}
 	},
 	"parts": {

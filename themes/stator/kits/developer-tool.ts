@@ -191,7 +191,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           note: `Sample commands. Needs git ${REQUIRES.git} on ${REQUIRES.systems}.`,
           primaryLabel: 'Get started',
           primaryLink: pageLink('getting-started'),
-          secondaryLabel: 'Read the docs',
+          secondaryLabel: 'Read the docs', secondaryPlace: 'output',
           secondaryLink: pageLink('docs'),
           output: statusText().join('\n'),
           image: { assetId: null, alt: '' },
@@ -382,7 +382,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
-        siteName: '{siteName}',
+        siteName: '{siteName}', phoneMenu: 'picker',
         links: [
           { label: 'Features', link: pageLink('features'), sub: false },
           { label: 'Getting started', link: pageLink('getting-started'), sub: false },

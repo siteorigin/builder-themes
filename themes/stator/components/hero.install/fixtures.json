@@ -331,5 +331,13 @@
 				}
 			}
 		}
+	},
+	"second-output": {
+		"variants": {
+			"layout": "stage"
+		},
+		"props": {
+			"secondaryPlace": "output"
+		}
 	}
 }

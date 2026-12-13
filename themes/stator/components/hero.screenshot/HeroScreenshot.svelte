@@ -21,6 +21,8 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		secondaryPlace = 'beside',
+		secondaryNote = '',
 		image = { src: null, alt: '' },
 		imagePhone = null,
 		frameTitle = 'Launch plan / Board',
@@ -37,6 +39,9 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	/** The second action as a link in a line of its own, after what makes someone want it. */
+	const inLine = $derived(secondaryPlace === 'note' && has(secondaryLabel));
 </script>
 
 <section
@@ -72,15 +77,18 @@
 				{#if has(lead) || has(primaryLabel) || has(secondaryLabel)}
 					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if has(primaryLabel) || has(secondaryLabel)}
+						{#if has(primaryLabel) || (has(secondaryLabel) && !inLine)}
 							<div class={['hero__actions', so_o?.actions]}>
 								{#if has(primaryLabel)}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
-								{#if has(secondaryLabel)}
+								{#if has(secondaryLabel) && !inLine}
 									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
+						{/if}
+						{#if inLine}
+							<p class="hero__second-line">{#if has(secondaryNote)}<span data-so-text={so_text?.('secondaryNote')}>{secondaryNote}</span>{' '}{/if}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} class={['hero__second', so_o?.secondaryAction]}>{secondaryLabel}</SoLink></p>
 						{/if}
 					</div>
 				{/if}
@@ -215,6 +223,15 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-sm);
+	}
+
+	.hero__second-line {
+		margin: 0;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.hero__second-line) :global(.hero__second) {
+		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
 	}
 
 	/* The site's twelve columns: the heading takes its share, the copy the rest. Both hang from one top edge, the lead
