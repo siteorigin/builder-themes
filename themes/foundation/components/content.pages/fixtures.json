@@ -158,5 +158,1047 @@
 				}
 			}
 		}
+	},
+	"lead-project": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/stair" },
+					"title": "A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light",
+					"image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" }
+				}
+			],
+			"eyebrow": "From the drawing board",
+			"heading": "Small changes at home",
+			"lead": "Five rooms, each with one stubborn problem to solve.",
+			"showCounts": true
+		},
+		"variants": { "layout": "feature" }
+	},
+	"wide-pairs": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				}
+			],
+			"imageShape": "wide",
+			"showGroup": true,
+			"showFilters": false
+		},
+		"variants": { "layout": "two-columns", "tone": "inverse" }
+	},
+	"gallery": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				}
+			]
+		},
+		"variants": { "layout": "four-columns", "tone": "muted" }
+	},
+	"list": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/stair" },
+					"title": "A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light",
+					"image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/door" },
+					"title": "The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "Colour",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				}
+			],
+			"showCounts": true
+		},
+		"variants": { "layout": "rows" }
+	},
+	"directory": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/stair" },
+					"title": "A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light",
+					"image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/door" },
+					"title": "The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "Colour",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				}
+			],
+			"showCounts": true
+		},
+		"variants": { "layout": "directory", "tone": "inverse" }
+	},
+	"directory-portraits": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture"
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture"
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/stair" },
+					"title": "A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light"
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/door" },
+					"title": "The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "Colour",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				}
+			],
+			"showImages": true,
+			"imageShape": "portrait"
+		},
+		"variants": { "layout": "directory" }
+	},
+	"mixed-media": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture"
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture"
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/stair" },
+					"title": "A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light"
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/door" },
+					"title": "The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "Colour",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				}
+			]
+		},
+		"variants": { "tone": "muted", "layout": "four-columns" }
+	},
+	"missing-media": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": null, "alt": "" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": { "assetId": null, "alt": "" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": null, "alt": "" }
+				}
+			],
+			"showGroup": true
+		}
+	},
+	"without-copy": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": "",
+			"heading": ""
+		},
+		"variants": { "layout": "rows" }
+	},
+	"without-filter": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				}
+			],
+			"showFilters": false,
+			"showCounts": true,
+			"imageShape": "square"
+		},
+		"variants": { "layout": "two-columns", "tone": "muted" }
+	},
+	"same-category": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Light",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": " light ",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "LIGHT",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				}
+			],
+			"showCounts": true
+		}
+	},
+	"uncategorised": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/stair" },
+					"title": "A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light",
+					"image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/door" },
+					"title": "The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				}
+			],
+			"showCounts": true
+		},
+		"variants": { "layout": "feature" }
+	},
+	"title-only-links": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				}
+			],
+			"showGroup": true,
+			"wholeCard": false,
+			"showFilters": false
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				}
+			],
+			"showGroup": true
+		},
+		"variants": { "layout": "two-columns" }
+	},
+	"one-no-photo": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				}
+			],
+			"showImages": false,
+			"showGroup": true
+		}
+	},
+	"two": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				}
+			]
+		}
+	},
+	"quiet": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				}
+			],
+			"showGroup": false,
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
+		},
+		"variants": { "layout": "directory" }
+	},
+	"wordy": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "Can six people sit around a table and still leave a clear path from the stove to the garden at the other end of the room?",
+					"description": "The folding table arrives with more chairs than the room can hold. We tried three different arrangements on paper first, then moved each chair into place so we could walk through a Sunday lunch, one trip to the garden at a time.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "HARBOUR—QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204",
+					"description": "Millbrookformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformform",
+					"group": "InteriorsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				}
+			],
+			"showCounts": true
+		},
+		"variants": { "layout": "feature", "tone": "inverse" }
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "Can six people sit around a table and still leave a clear path from the stove to the garden at the other end of the room?",
+					"description": "The folding table arrives with more chairs than the room can hold. We tried three different arrangements on paper first, then moved each chair into place so we could walk through a Sunday lunch, one trip to the garden at a time.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "HARBOUR—QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204QX204",
+					"description": "Millbrookformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformformform",
+					"group": "InteriorsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				}
+			],
+			"showCounts": true,
+			"showGroup": true,
+			"heading": "Everyday problems, from an extra chair for the kitchen to finding space for a desk in the room with the best light in the house"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/home" },
+					"title": "عشاء حول الطاولة",
+					"description": "مقعد إضافي لضيوف يوم السبت.",
+					"group": "الأثاث",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/night" },
+					"title": "ضوء المساء",
+					"description": "تعالوا في المساء من 17:45–18:30 لمشاهدة الضوء.",
+					"group": "الإضاءة",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/colour" },
+					"title": "درجات الأخضر",
+					"description": "ست درجات من اللون الأخضر في مطبخ واحد.",
+					"group": "الألوان",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				}
+			],
+			"heading": "أعمالنا",
+			"showCounts": true
+		},
+		"variants": { "tone": "inverse", "layout": "feature" }
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/home" },
+					"title": "家族それぞれの居場所をつくる食卓",
+					"description": "テーブルの向きを変えるだけで、椅子をもう一脚置けるようになりました。",
+					"group": "家具",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "夕方の玄関を照らす小さな照明",
+					"description": "門から玄関までの道に落ちる光を調整します。",
+					"group": "照明",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				}
+			],
+			"heading": "家の風景",
+			"showCounts": true
+		},
+		"variants": { "layout": "rows", "tone": "muted" }
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-1" },
+					"title": "1. An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-2" },
+					"title": "2. A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-3" },
+					"title": "3. An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-4" },
+					"title": "4. After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-5" },
+					"title": "5. A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light",
+					"image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-6" },
+					"title": "6. The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "Colour",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-7" },
+					"title": "7. An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-8" },
+					"title": "8. A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-9" },
+					"title": "9. An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-10" },
+					"title": "10. After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-11" },
+					"title": "11. A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light",
+					"image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-12" },
+					"title": "12. The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "Colour",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-13" },
+					"title": "13. An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-14" },
+					"title": "14. A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-15" },
+					"title": "15. An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-16" },
+					"title": "16. After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-17" },
+					"title": "17. A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light",
+					"image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-18" },
+					"title": "18. The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "Colour",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-19" },
+					"title": "19. An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-20" },
+					"title": "20. A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-21" },
+					"title": "21. An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-22" },
+					"title": "22. After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-23" },
+					"title": "23. A turn on the landing",
+					"description": "A borrowed window by the top step.",
+					"group": "Light",
+					"image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/work-24" },
+					"title": "24. The shop door",
+					"description": "Six coats and a hand-lettered sign.",
+					"group": "Colour",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" }
+				}
+			],
+			"showCounts": true
+		},
+		"variants": { "layout": "four-columns" }
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"title": "A page without a destination",
+					"image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+					"pageLink": { "type": "none", "target": "" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"title": "  ",
+					"pageLink": { "type": "url", "target": "https://example.com/orphan" },
+					"image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" }
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": { "items": [], "heading": "", "eyebrow": "", "lead": "" },
+		"after": [
+			{
+				"component": "intro.page",
+				"props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+				"variants": { "tone": "default" }
+			}
+		]
+	},
+	"framed": {
+		"props": {
+			"items": [
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/room" },
+					"title": "An extra place for dinner",
+					"description": "Turn the table across a narrow room and there is a seat at each end.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/green" },
+					"title": "A kitchen in three greens",
+					"description": "The darkest colour sits where the light falls.",
+					"group": "Colour",
+					"image": {
+						"assetId": "@media:green-kitchen",
+						"alt": "A deep green fluted kitchen island with a rounded end, three oak stools and low sun across the wall"
+					}
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/chair" },
+					"title": "An hour by the window",
+					"description": "We cut down the legs of one chair and lifted the shade on a lamp.",
+					"group": "Furniture",
+					"image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+				},
+				{
+					"pageLink": { "type": "url", "target": "https://example.com/light" },
+					"title": "After the last bus",
+					"description": "Just enough light to see from the front gate to the porch.",
+					"group": "Light",
+					"image": {
+						"assetId": "@media:lamp-on",
+						"alt": "A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor"
+					}
+				}
+			]
+		},
+		"variants": { "layout": "two-columns" },
+		"overrides": {
+			"cardFrame": { "base": { "radius": "0px" } },
+			"cardImage": { "base": { "aspectRatio": "2/1", "objectPosition": "50% 20%" } }
+		}
 	}
 }

@@ -427,6 +427,14 @@ export const STUDIO_KIT: SiteKit = siteKit(
           privacyNotice: ['We use your name and email to arrange your place. Your question goes to the person leading the evening.'],
           successMessage: 'Thank you. We’ll email you about your place before the session.'
         }, { anchor: 'request', variant: { tone: 'muted' } }),
+        b.place('content.pages', {
+          eyebrow: '',
+          heading: 'Before you come',
+          items: [
+            { pageLink: pageLink('work'), title: 'Walk through Ashford', description: 'Look at the same house at four hours of the day. Which room would you use at each hour?' },
+            { pageLink: pageLink('light-study'), title: 'Try the lamp test', description: 'Start with a chair, a book and a light you can move. Bring a picture of the spot where you read.' }
+          ]
+        }, { variant: { layout: 'directory' } }),
         b.place('contact.visit', {
           eyebrow: 'On the night',
           heading: 'Look for the four windows',
