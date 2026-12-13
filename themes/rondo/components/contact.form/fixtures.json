@@ -1332,5 +1332,21 @@
 				{ "type": "checkbox", "name": "invite", "label": "", "hint": "Email me about the next open studio." }
 			]
 		}
+	},
+	"one-route": {
+		"variants": { "layout": "form-first", "tone": "default" },
+		"props": {
+			"heading": "Studio tours",
+			"eyebrow": "",
+			"lead": "Choose a day and we’ll write back with a time.",
+			"provider": "netlify",
+			"formName": "visits",
+			"details": [ { "label": "Email", "value": "visits@example.com", "link": { "type": "email", "target": "visits@example.com" } } ],
+			"fields": [
+				{ "type": "email", "name": "email", "label": "Reply to", "required": true },
+				{ "type": "date", "minDate": "today", "label": "Date of visit", "name": "visit", "required": true }
+			],
+			"submitLabel": "Book a visit"
+		}
 	}
 }

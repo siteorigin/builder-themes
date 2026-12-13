@@ -17,6 +17,9 @@
 		actionLabel = '',
 		actionLink = { href: '' },
 		variant_tone = 'default',
+		variant_emphasis = 'first',
+		showIcons = true,
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -27,49 +30,69 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	// A value that is one email address, in the parts a narrow card may break it between: its name with the "@", then
-	// each part of its domain from its dot on. Null for any other value.
+	const action = $derived(has(actionLabel) && (so_editing === true || has(actionLink)));
+	const present = (item) => has(item?.value) || has(item?.label);
+	const methods = $derived(items.some(present));
+	const icons = $derived(showIcons && items.some((item) => present(item) && has(item.icon)));
+	const phone = (value) => /^\+?[\d\s().–-]+$/.test(String(value).trim());
+
+	// Prefer breaks at punctuation and after the @ in a long address. Leave other values alone.
 	function emailParts(value) {
 		const address = typeof value === 'string' ? value.trim() : '';
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(address)) return null;
 		const at = address.indexOf('@') + 1;
-		return [address.slice(0, at), ...address.slice(at).split(/(?=\.)/)];
+		return [...address.slice(0, at).split(/(?=[.+])/), ...address.slice(at).split(/(?=\.)/)];
 	}
 </script>
 
-<!-- An email address too long for its card breaks after its "@" or before a dot, never inside a part, so a line never
-     ends in the middle of ".example". The breaks add nothing to the text a visitor copies. -->
-{#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
+<!-- Soft breaks never enter a copied address. Keep the + at the start of a phone number in both directions. -->
+{#snippet value(copy)}
+	{@const parts = emailParts(copy)}
+	{#if parts}<bdi dir="ltr">{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</bdi>
+	{:else if phone(copy)}<bdi dir="ltr">{copy}</bdi>
+	{:else}{copy}{/if}
+{/snippet}
 
-<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--emphasis-${variant_emphasis}`, so_editing === true && 'contact--editing', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger} hidden={!hasIntro && !action && !methods && so_editing !== true}>
 	<div class={['contact__inner', so_o?.container]}>
-		{#if hasIntro || has(actionLabel)}
+		{#if hasIntro || action}
 			<div class={['contact__content', so_o?.content]}>
 				{#if hasIntro}
 					<div class={['contact__intro', so_o?.intro]}>
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['contact__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if has(heading)}
 							<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(actionLabel)}
+				{#if action}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
-		<ul class={['contact__list', so_o?.list]}>
-			{#each items as item (item.id)}
-				<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-					<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
-					<div class="contact__text">
-						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
-					</div>
-				</li>
-			{/each}
-		</ul>
+		{#if methods}
+			<ul class={['contact__list', !icons && 'contact__list--plain', so_o?.list]}>
+				{#each items as item (item.id)}
+					{#if present(item)}
+						{@const icon = icons && has(item.icon)}
+						{@const labelled = has(item.label) && has(item.value)}
+						<li class={['contact__method', !icon && 'contact__method--plain', !labelled && 'contact__method--single', String(item.value || item.label).length > 36 && 'contact__method--long', so_o?.method, so_oi?.[item.id]?.method]}>
+							{#if icon}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
+							<div class="contact__text">
+								{#if labelled}<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>{/if}
+								<SoLink
+									data-so-text={has(item.value) ? so_text?.('items.value', item.id) : so_text?.('items.label', item.id)}
+									link={item.link}
+									appearance="plain"
+									class={['contact__value', has(item.link) && 'so-stretched-link', so_o?.value, so_oi?.[item.id]?.value]}
+								>{@render value(has(item.value) ? item.value : item.label)}</SoLink>
+							</div>
+						</li>
+					{/if}
+				{/each}
+			</ul>
+		{/if}
 	</div>
 </section>
 
@@ -115,7 +138,7 @@
 	.contact__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -159,6 +182,8 @@
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.contact__method {
+		position: relative;
+		isolation: isolate;
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		grid-template-areas:
@@ -206,13 +231,14 @@
 		justify-self: start;
 		color: inherit;
 		font-family: var(--so-text-h2-family);
-		font-size: calc(var(--so-text-h2-size) * 0.65);
+		font-size: max(var(--so-text-body-size), calc(var(--so-text-h2-size) * 0.65));
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
-	:where(.contact__method:first-child) :global(.contact__value) {
+	:where(.contact--emphasis-first .contact__method:first-child:not(.contact__method--long)) :global(.contact__value) {
 		font-size: calc(var(--so-text-h1-size) * 0.8);
 		line-height: 1;
 		letter-spacing: var(--so-text-h1-tracking);
@@ -239,7 +265,7 @@
 			--contact-line: calc(round(var(--so-grid-columns) * 5 / 12, 1) + 1);
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-3xl);
+			row-gap: var(--so-space-2xl);
 		}
 		.contact__content {
 			grid-column: 1 / -1;
@@ -283,6 +309,55 @@
 		.contact__lead {
 			margin-block-start: var(--so-space-md);
 		}
+	}
+
+	/* Keep the label column aligned across methods. Without any icons, give it the first column. */
+	@media (max-width: 767.98px) {
+		:where(.contact--emphasis-first .contact__method:first-child:not(.contact__method--long)) :global(.contact__value) {
+			font-size: max(var(--so-text-h3-size), calc(var(--so-text-h1-size) * 0.72));
+		}
+		.contact__method:where(.contact__method--single) {
+			grid-template-areas: 'icon value';
+		}
+		.contact__method:where(.contact__method--plain) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'label' 'value';
+		}
+		.contact__method:where(.contact__method--plain.contact__method--single) {
+			grid-template-areas: 'value';
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.contact__list--plain) .contact__method {
+			grid-template-columns: minmax(7rem, calc((100% - var(--so-grid-gutter)) * var(--contact-label-split) / 11)) minmax(0, 1fr);
+			grid-template-areas: 'label value';
+		}
+		:where(.contact__list--plain) .contact__method:where(.contact__method--single) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'value';
+		}
+	}
+	:where(.contact--emphasis-compact) .contact__method {
+		padding-block: var(--so-space-sm);
+	}
+	:where(.contact--emphasis-compact) :global(.contact__value) {
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* Keep the label and icon separate in the editor and give visitors the full linked row. */
+	:where(.contact:not(.contact--editing) .contact__method) :global(a.contact__value)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	:where(.contact:not(.contact--editing) .contact__method) :global(a.contact__value:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.contact__method) :global(a.contact__value:where(:focus-visible))::after {
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
 	}
 
 	/* A short value is still a fingertip wide and tall. */
