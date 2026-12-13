@@ -148,11 +148,11 @@
 		},
 		"count": {
 			"type": "number",
-			"label": "Number of entries",
+			"label": "Entries to fetch",
 			"default": 6,
 			"min": 1,
 			"max": 24,
-			"description": "The most entries shown, newest first.",
+			"description": "How many entries to take from the collection, newest first. Include any entries you plan to skip.",
 			"group": "Entries shown"
 		},
 		"skip": {
@@ -160,17 +160,17 @@
 			"label": "Leave out the newest",
 			"default": 0,
 			"min": 0,
-			"max": 6,
-			"description": "How many of the newest entries to leave out, for a list under a section that already features them. They are left out of the number shown, so raise it by the same amount.",
+			"max": 23,
+			"description": "Skip entries you have already shown higher up the page. To show the next three after a lead group of seven, fetch ten and skip seven.",
 			"group": "Entries shown"
 		},
 		"limit": {
 			"type": "number",
-			"label": "Most shown",
+			"label": "Maximum to show",
 			"default": 0,
 			"min": 0,
 			"max": 24,
-			"description": "The most entries shown after any left out, for a list that asks for a few more than it shows. 0: every entry the list has.",
+			"description": "Cap the list after skipping and excluding entries. Set to zero to show everything left.",
 			"group": "Entries shown"
 		},
 		"leaveOut": {

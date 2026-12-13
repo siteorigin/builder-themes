@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Underlined tabs",
-	"description": "Two to six tabs as underlined sans labels, each opening a heading, rich text, an optional text link and an optional 3:2 picture. Switching tabs never moves what is below.",
+	"description": "Up to six illustrated panels with underlined tab labels, headings, rich text and links. A single panel opens as a section with no tab controls.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -84,7 +84,7 @@
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "The first panel opens initially. Add a second to switch between them.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -222,7 +222,7 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 1,
 			"max": 6,
 			"sampleDefault": true
 		},

@@ -125,8 +125,9 @@
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 2,
-			"sampleDefault": true
+			"min": 1,
+			"sampleDefault": true,
+			"description": "Start with one step. Add up to six in the order a reader should follow."
 		},
 		"firstNumber": {
 			"type": "number",

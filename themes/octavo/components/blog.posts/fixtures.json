@@ -690,7 +690,8 @@
 	"empty-hidden": {
 		"props": {
 			"hideWhenEmpty": true,
-			"skip": 24
+			"skip": 6,
+			"count": 6
 		}
 	},
 	"cleared": {
@@ -706,7 +707,8 @@
 			"emptyText": "",
 			"readMoreLabel": "",
 			"actionLabel": "",
-			"skip": 24
+			"skip": 6,
+			"count": 6
 		}
 	},
 	"rtl-index": {
@@ -810,6 +812,38 @@
 			"layout": "rows",
 			"numbers": "title",
 			"thumbnail": "square"
+		}
+	},
+	"after-lead": {
+		"props": {
+			"heading": "The rest of the issue",
+			"count": 10,
+			"skip": 7,
+			"limit": 3
+		},
+		"variants": {
+			"layout": "ledger"
+		}
+	},
+	"last-entry": {
+		"props": {
+			"heading": "From the back page",
+			"count": 24,
+			"skip": 23
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"skip-and-limit": {
+		"props": {
+			"heading": "Notes from the archive",
+			"count": 12,
+			"skip": 3,
+			"limit": 2
+		},
+		"variants": {
+			"layout": "grid"
 		}
 	}
 }
