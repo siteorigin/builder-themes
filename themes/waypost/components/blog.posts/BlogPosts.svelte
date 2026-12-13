@@ -11,8 +11,8 @@
 	 * The whole entry is one link, through its title.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
-	 * hidden from screen readers, which hear the title's link once.
+	 * nothing when there are none. The Read more cue is part of the same target. Each article offers
+	 * one link to keyboards and screen readers.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -37,9 +37,11 @@
 		showReadMore = false,
 		readMoreLabel = 'Read more',
 		items = [],
+		fitPictures = false,
 		variant_tone = 'default',
 		variant_layout = 'standard',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -47,7 +49,8 @@
 		class: className = ''
 	} = $props();
 
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const entries = $derived((items ?? []).filter((item) => has(item.pageLink) && has(item.title)));
+	const wideCount = $derived(Math.min(Number(columns), Math.max(1, entries.length - (variant_layout === 'featured' ? 1 : 0))));
 	const pictured = $derived(variant_layout !== 'text');
 	// Latest pictures its newest entry alone; the earlier ones are rows of words.
 	const showsPicture = (item, i) => pictured && has(item.image) && (variant_layout !== 'latest' || i === 0);
@@ -61,62 +64,71 @@
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
 
-{#snippet picture(item)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/snippet}
-
-<section
-	class={[
-		'posts',
-		'so-section',
-		`posts--tone-${variant_tone}`,
-		`posts--layout-${variant_layout}`,
-		`posts--columns-${columns}`,
-		`posts--shape-${String(imageShape).replace('/', '-')}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['posts__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['posts__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if entries.length > 0}
-			<ul class={['posts__list', so_o?.list]} role="list">
-				{#each entries as item, i (item.id)}
-					<li class="posts__item">
-						<article class={['posts__card', showsPicture(item, i) && 'posts__card--pictured', so_o?.card]}>
-							{#if showsPicture(item, i) && variant_layout !== 'latest'}{@render picture(item)}{/if}
-							<div class={['posts__body', so_o?.cardBody]}>
-								{#if dated(item) || authored(item)}
-									<p class={['posts__meta', so_o?.cardMeta]}>
-										{#if dated(item)}
-											{#if isDate(item.date)}<time class="posts__date" datetime={item.date}>{item.dateLabel}</time>{:else}<span class="posts__date">{item.dateLabel}</span>{/if}
-										{/if}
-										{#if authored(item)}<span class="posts__byline">{item.byline}</span>{/if}
-									</p>
-								{/if}
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<svelte:element this={itemHeading} class="posts__headline"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}{#if variant_layout === 'latest'}<SoIcon name="arrow-right" class="posts__cue" />{/if}</SoLink></svelte:element>
-								<!-- Latest reads in the order it shows: date, title, then the newest update's picture and its words. -->
-								{#if showsPicture(item, i) && variant_layout === 'latest'}{@render picture(item)}{/if}
-								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if showReadMore && has(readMoreLabel)}
-									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
-								{/if}
-							</div>
-						</article>
-					</li>
-				{/each}
-			</ul>
-		{/if}
+{#snippet picture(item)}
+	<div class="posts__frame">
+		<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />
 	</div>
-</section>
+{/snippet}
+
+{#if entries.length || so_editing}
+	<section
+		class={[
+			'posts',
+			'so-section',
+			`posts--tone-${variant_tone}`, fitPictures && 'posts--fit',
+			`posts--layout-${variant_layout}`,
+			entries.length === 1 && 'posts--single',
+			`posts--shape-${String(imageShape).replace('/', '-')}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['posts__inner', so_o?.container]}>
+			{#if has(eyebrow) || has(heading) || has(lead)}
+				<div class={['posts__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['posts__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if entries.length > 0}
+				<ul class={['posts__list', so_o?.list]} role="list"
+					style:--posts-cols={wideCount} style:--posts-rows={Math.max(1, entries.length - 1)}>
+					{#each entries as item, i (item.id)}
+						<li class="posts__item">
+							<article class={['posts__card', showsPicture(item, i) && 'posts__card--pictured', so_o?.card]}>
+								{#if showsPicture(item, i) && variant_layout !== 'latest'}{@render picture(item)}{/if}
+								<div class={['posts__body', so_o?.cardBody]}>
+									{#if dated(item) || authored(item)}
+										<p class={['posts__meta', so_o?.cardMeta]}>
+											{#if dated(item)}
+												{#if isDate(item.date)}<time class="posts__date" datetime={item.date}>{item.dateLabel}</time>{:else}<span class="posts__date">{item.dateLabel}</span>{/if}
+											{/if}
+											{#if authored(item)}<span class="posts__byline">{item.byline}</span>{/if}
+										</p>
+									{/if}
+									{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+									<svelte:element this={itemHeading} class="posts__headline"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}{#if variant_layout === 'latest' && !(showReadMore && has(readMoreLabel))}<SoIcon name="arrow-right" class="posts__cue" />{/if}</SoLink></svelte:element>
+									<!-- Latest reads in the order it shows: date, title, then the newest update's picture and its words. -->
+									{#if showsPicture(item, i) && variant_layout === 'latest'}{@render picture(item)}{/if}
+									{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+									{#if showReadMore && has(readMoreLabel)}
+										<span aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}<SoIcon name="arrow-right" /></span>
+									{/if}
+								</div>
+							</article>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.posts {
@@ -125,12 +137,14 @@
 		--posts-muted: var(--so-color-muted);
 		--posts-shape: 3 / 2;
 		--posts-cols: 3;
+		--posts-rows: 1;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
+		overflow-wrap: anywhere;
 	}
 	.posts:where(.posts--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -156,14 +170,8 @@
 	.posts:where(.posts--shape-3-4) {
 		--posts-shape: 3 / 4;
 	}
-	.posts:where(.posts--columns-2) {
-		--posts-cols: 2;
-	}
-	.posts:where(.posts--columns-4) {
-		--posts-cols: 4;
-	}
-
 	.posts__inner {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -210,6 +218,7 @@
 
 	/* The list is ruled rows by default: one strong rule on top, a hairline under each entry. */
 	.posts__list {
+		container-type: inline-size;
 		--posts-picture-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -228,14 +237,22 @@
 		--posts-row-picture: calc(var(--posts-columns) * 5);
 		--posts-lead-picture: calc(var(--posts-columns) * 7);
 		position: relative;
+		isolation: isolate;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
 	}
 	/* A phone shows the picture above the words. */
-	:where(.posts__card) :global(.posts__image) {
+	.posts__frame {
 		order: -1;
+		overflow: clip;
+		align-self: start;
+		min-inline-size: 0;
+		inline-size: 100%;
+	}
+	:where(.posts__frame) :global(.posts__image) {
+		display: block;
 		width: 100%;
 		height: auto;
 		aspect-ratio: var(--posts-shape);
@@ -313,6 +330,7 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+		z-index: 1;
 	}
 	@media (hover: hover) {
 		:where(.posts__card:hover) :global(.posts__title) {
@@ -325,15 +343,28 @@
 		max-width: 38em;
 		color: var(--posts-muted);
 	}
-	:where(.posts__body) :global(.posts__more) {
+
+	.posts__more {
 		display: inline-flex;
+		max-inline-size: 100%;
 		align-items: center;
-		min-height: 44px;
-		pointer-events: none;
+		gap: var(--so-space-xs);
+		min-block-size: 44px;
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-button-line-height);
+		color: var(--so-color-brand);
+	}
+	:where(.posts--tone-inverse) .posts__more {
+		color: var(--so-color-accent);
+	}
+	.posts__more:where(:dir(rtl)) :global(svg) {
+		transform: scaleX(-1);
 	}
 
 	/* Rows: from tablet the picture sits beside the words. */
-	@media (min-width: 768px) {
+	@container (min-width: 42rem) {
 		.posts__card {
 			gap: var(--so-space-xl);
 			padding-block: var(--so-space-xl);
@@ -351,13 +382,13 @@
 			grid-template-columns: minmax(0, var(--posts-row-picture)) minmax(0, 1fr);
 		}
 		/* At the end of the row the picture comes after the words, from tablet up. */
-		:where(.posts--layout-standard .posts__card, .posts--layout-image-right .posts__card) :global(.posts__image) {
+		:where(.posts--layout-standard .posts__card, .posts--layout-image-right .posts__card) .posts__frame {
 			order: 1;
 		}
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__card:where(.posts__card--pictured) {
 			grid-template-columns: minmax(0, 1fr) minmax(0, var(--posts-row-picture));
 		}
-		:where(.posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
+		:where(.posts--layout-alternating .posts__item:nth-child(even) .posts__card) .posts__frame {
 			order: 1;
 		}
 		:where(.posts__card--pictured) .posts__body {
@@ -376,18 +407,18 @@
 	}
 	/* The newest update leads with its date and title, then its picture, then its words: what changed comes first. */
 	:where(.posts--layout-latest .posts__item:first-child) .posts__card {
-		row-gap: var(--so-space-sm);
+		row-gap: var(--so-space-md);
 		padding-block: var(--so-space-md) 0;
 		border-block-start: 1px solid var(--posts-strong);
 	}
-	:where(.posts--layout-latest .posts__item:first-child) :global(.posts__image) {
+	:where(.posts--layout-latest .posts__item:first-child) .posts__frame {
 		order: 1;
-		margin-block: var(--so-space-sm);
+		margin-block: var(--so-space-md);
 	}
 	:where(.posts--layout-latest .posts__item:first-child) .posts__text {
 		order: 2;
 	}
-	:where(.posts--layout-latest .posts__item:first-child) :global(.posts__more) {
+	:where(.posts--layout-latest .posts__item:first-child) .posts__more {
 		order: 3;
 	}
 	:where(.posts--layout-latest) .posts__item:where(:nth-child(2)) {
@@ -396,13 +427,13 @@
 	/* The arrow follows the title's last word, however the title wraps. */
 	:where(.posts--layout-latest .posts__body) :global(.posts__title) {
 		display: block;
-		padding-block: var(--so-space-2xs);
+		padding-block: var(--so-space-xs);
 	}
 	:where(.posts__body :global(.posts__title)) :global(.posts__cue) {
 		display: inline-block;
 		width: 0.8em;
 		height: 0.8em;
-		margin-inline-start: var(--so-space-2xs);
+		margin-inline-start: var(--so-space-xs);
 		vertical-align: -0.05em;
 		color: var(--so-color-brand);
 	}
@@ -412,18 +443,18 @@
 	:where(.posts__body :global(.posts__title:dir(rtl))) :global(.posts__cue) {
 		transform: scaleX(-1);
 	}
-	@media (min-width: 1024px) {
-		:where(.posts--layout-latest) .posts__list {
+	@container (min-width: 56rem) {
+		:where(.posts--layout-latest:not(.posts--single)) .posts__list {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
-		:where(.posts--layout-latest .posts__item:first-child) {
+		:where(.posts--layout-latest) .posts__item:where(:first-child) {
 			grid-column: 1;
-			grid-row: 1 / span 12;
+			grid-row: 1 / span var(--posts-rows);
 			margin-block-end: 0;
 		}
-		:where(.posts--layout-latest .posts__item:not(:first-child)) {
+		:where(.posts--layout-latest) .posts__item:where(:not(:first-child)) {
 			grid-column: 2;
 		}
 		:where(.posts--layout-latest .posts__item:not(:first-child)) .posts__card {
@@ -450,13 +481,16 @@
 	:where(.posts--layout-masonry .posts__card) :global(.posts__image) {
 		aspect-ratio: auto;
 	}
-	@media (min-width: 768px) {
+	@container (min-width: 42rem) {
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(min(2, var(--posts-cols)), minmax(0, 1fr));
+		}
+		:where(.posts--layout-featured) .posts__item:where(:first-child) {
+			grid-column: 1 / -1;
 		}
 		:where(.posts--layout-masonry) .posts__list {
 			display: block;
-			column-count: 2;
+			column-count: min(2, var(--posts-cols));
 			column-gap: var(--so-space-xl);
 		}
 		:where(.posts--layout-masonry) .posts__item {
@@ -466,23 +500,27 @@
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(.posts__card--pictured) {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		:where(.posts--layout-grid .posts__card, .posts--layout-masonry .posts__card, .posts--layout-featured .posts__card) :global(.posts__image) {
+		:where(.posts--layout-grid .posts__card, .posts--layout-masonry .posts__card, .posts--layout-featured .posts__card) .posts__frame {
 			order: -1;
 		}
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 56rem) {
 		:where(.posts--layout-grid) .posts__list {
 			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
 		}
 		:where(.posts--layout-masonry) .posts__list {
 			column-count: var(--posts-cols);
 		}
-		/* The first entry leads: it takes the width of two columns, its picture beside its words. */
+		/* A single update takes one balanced row. With exactly two featured entries,
+		   give the second one the same measure as the lead. */
+		:where(.posts--layout-grid .posts__item:only-child) .posts__card:where(.posts__card--pictured),
+		:where(.posts--layout-featured .posts__item:nth-child(2):last-child) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, var(--posts-lead-picture)) minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		/* The newest entry takes the whole first row. */
 		:where(.posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
-		}
-		:where(.posts--layout-featured .posts__item:first-child) {
-			grid-column: 1 / -1;
 		}
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
 			grid-template-columns: minmax(0, var(--posts-lead-picture)) minmax(0, 1fr);
@@ -503,27 +541,27 @@
 	:where(.posts--layout-log) .posts__list {
 		border-block-start: 0;
 	}
-	@media (max-width: 767.98px) {
+	@container (min-width: 18rem) and (max-width: 41.99rem) {
 		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__card:where(.posts__card--pictured) {
 			grid-template-columns: minmax(0, 1fr) calc(6.5rem * var(--posts-picture-scale) / 100);
 			align-items: start;
 		}
-		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) :global(.posts__image) {
+		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) .posts__frame {
 			order: 1;
 		}
 	}
-	@media (min-width: 768px) {
+	@container (min-width: 42rem) {
 		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__card:where(.posts__card--pictured) {
 			grid-template-columns: minmax(0, 1fr) minmax(0, calc(15rem * var(--posts-picture-scale) / 100));
 		}
-		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) :global(.posts__image) {
+		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) .posts__frame {
 			order: 1;
 		}
 		:where(.posts--layout-log .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
 			grid-template-columns: minmax(0, var(--posts-lead-picture)) minmax(0, 1fr);
 		}
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 56rem) {
 		/* The date keeps a column of its own, so the log is read down its dates. */
 		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__body:where(:has(.posts__meta)) {
 			display: grid;
@@ -562,7 +600,7 @@
 	}
 	.posts__list:where(.posts--layout-storeys *) {
 		display: block;
-		border-block: 0 var(--so-space-sm) solid var(--so-color-accent);
+		border-block-end: var(--so-space-xs) solid var(--so-color-accent);
 	}
 	.posts__item:where(.posts--layout-storeys *) {
 		border: 0;
@@ -575,11 +613,19 @@
 		min-block-size: 15rem;
 	}
 	.posts__card:where(.posts--layout-storeys .posts__card--pictured) {
-		grid-template-columns: minmax(0, 1fr) minmax(0, calc(46% + (var(--posts-picture-scale) - 100) * 0.3%));
+		grid-template-columns: minmax(0, 1fr) minmax(0, min(100% - 10.5rem, 46% + (var(--posts-picture-scale) - 100) * 0.3%));
 	}
-	:where(.posts--layout-storeys .posts__card) :global(.posts__image:where(:nth-child(n))) {
+	.posts__card:where(.posts--layout-storeys :not(.posts__card--pictured)) {
+		min-block-size: 0;
+		border-block-start: 1px solid var(--posts-rule);
+	}
+	:where(.posts--layout-storeys) .posts__frame {
 		grid-column: 2;
 		grid-row: 1;
+		align-self: stretch;
+	}
+	:where(.posts--layout-storeys .posts__card) :global(.posts__image:where(:nth-child(n))) {
+		contain: size;
 		inline-size: 100%;
 		block-size: 100%;
 		aspect-ratio: auto;
@@ -591,22 +637,42 @@
 		grid-row: 1;
 		align-self: end;
 		padding-block: var(--so-space-md);
-		padding-inline: var(--so-container-gutter) var(--so-space-sm);
+		padding-inline: var(--so-container-gutter) var(--so-space-xs);
 	}
-	@media (min-width: 1024px) {
-		.posts__card:where(.posts--layout-storeys *):where(:nth-child(n)) {
-			min-block-size: 25rem;
+	/* When text is enlarged, let each floor sit above its entry. */
+	@container (max-width: 18rem) {
+		.posts__card:where(.posts--layout-storeys .posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.posts--layout-storeys) .posts__frame {
+			grid-column: 1;
+			aspect-ratio: 3 / 2;
+		}
+		.posts__body:where(.posts--layout-storeys .posts__card--pictured *) {
+			grid-row: 2;
+		}
+	}
+	@container (min-width: 56rem) {
+		/* The start of the type stays on the site grid, even on a cinema display. */
+		.posts__card:where(.posts--layout-storeys *) {
+			--posts-edge: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2);
 		}
 		.posts__card:where(.posts--layout-storeys .posts__card--pictured) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, calc(66.667% + (var(--posts-picture-scale) - 100) * 0.3%));
+			min-block-size: clamp(25rem, 34cqi, 36rem);
+			grid-template-columns: minmax(0, 1fr) minmax(0, min(100% - var(--posts-edge) - 16rem, 66.667% + (var(--posts-picture-scale) - 100) * 0.3%));
 		}
 		.posts__body:where(.posts--layout-storeys *):where(:nth-child(n)) {
 			padding-block: var(--so-space-lg);
-			padding-inline: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)) var(--so-space-lg);
+			padding-inline: var(--posts-edge) var(--so-space-lg);
 		}
 		:where(.posts--layout-storeys .posts__headline) :global(.posts__title:where(:nth-child(n))) {
 			font-size: calc(var(--so-text-h2-size) * 0.86);
 			line-height: var(--so-text-h2-line-height);
 		}
+	}
+
+	:where(.posts--fit .posts__frame) :global(.posts__image) {
+		object-fit: contain;
+		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "Dated updates from a collection (the blog unless you choose another): news, building progress, notes from the owners. Rows with the date in tabular numerals, the category, the title as one link, the author, an excerpt and an optional small picture, or a grid, masonry or lead entry. Filled in automatically; choose a category or tag and how many to show. Drafts are left out, and on a post's own page that post is left out, so it works as related posts.",
+	"description": "Show published entries from a collection. Use a dated list, alternate pictures and text, or lead with the newest entry. Grid and masonry make a photo index. Storeys stacks building progress from the ground up. Choose the details, picture shape and a read more cue. Empty feeds leave no space on the published page.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -131,7 +131,30 @@
 				}
 			],
 			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -163,8 +186,31 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: landscape (3:2). Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"description": "Crop pictures to the same shape. The automatic setting uses a landscape frame.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "storeys"
+					}
+				}
+			]
 		},
 		"showExcerpt": {
 			"type": "boolean",
@@ -201,7 +247,18 @@
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			],
+			"maxLength": 84,
+			"description": "A short cue below the entry. The whole article links to the same page."
 		},
 		"items": {
 			"type": "list",
@@ -261,6 +318,29 @@
 			"titleField": "title",
 			"min": 0,
 			"feed": "entries"
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"group": "Layout options",
+			"description": "Keep the edges visible, including drawings and diagrams.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -487,7 +567,11 @@
 			"label": "Card image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"cardBody": {
@@ -548,6 +632,14 @@
 				"maxWidth",
 				"rowGap"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -557,7 +649,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -597,13 +689,13 @@
 					"label": "Latest pictured, earlier as rows"
 				},
 				"log": {
-					"label": "Log: newest large, earlier as dated rows"
+					"label": "Log with dated rows"
 				},
 				"text": {
 					"label": "Text only"
 				},
 				"storeys": {
-					"label": "Storeys: newest on top, the first at the foot"
+					"label": "Storeys, newest on top"
 				}
 			}
 		}
@@ -629,5 +721,8 @@
 				"count": 3
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }
