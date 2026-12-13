@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A local plumber who does the job properly",
+			"default": "Who comes to your door",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -72,7 +72,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Harbour Plumbing is a small team based in Harbour Bay. We explain what is wrong in plain words, agree the work before we start, and leave the site tidy."
+							"text": "We’re a small plumbing team based in Harbour Bay. The person who looks at the job explains the repair and agrees the price with you before starting."
 						}
 					]
 				}
@@ -100,7 +100,7 @@
 				},
 				{
 					"id": "item-2",
-					"text": "Questions answered in plain words"
+					"text": "A call when we’re on the way"
 				},
 				{
 					"id": "item-3",
@@ -150,6 +150,38 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Photo caption",
+			"default": "",
+			"group": "Picture",
+			"maxLength": 180,
+			"description": "Shown under the picture when one is chosen."
+		},
+		"marker": {
+			"type": "enum",
+			"label": "List marks",
+			"default": "check",
+			"options": [
+				{
+					"value": "check",
+					"label": "Ticks"
+				},
+				{
+					"value": "square",
+					"label": "Squares"
+				},
+				{
+					"value": "numbers",
+					"label": "Numbers"
+				},
+				{
+					"value": "none",
+					"label": "None"
+				}
+			],
+			"group": "Points"
 		}
 	},
 	"copyFields": [
@@ -159,7 +191,8 @@
 		"image",
 		"points.text",
 		"actionLabel",
-		"linkLabel"
+		"linkLabel",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -403,7 +436,12 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -435,6 +473,14 @@
 				"letterSpacing",
 				"textTransform",
 				"color"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"color",
+				"textStyle"
 			]
 		}
 	},
@@ -482,5 +528,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

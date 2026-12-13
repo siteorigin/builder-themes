@@ -104,7 +104,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "Tools laid out beside a copper pipe joint"
+				"alt": "A plumber working on the trap under a kitchen sink"
 			},
 			"actionLabel": "Book a visit",
 			"actionLink": {
@@ -121,8 +121,8 @@
 	"with-picture-media-end": {
 		"props": {
 			"image": {
-				"assetId": "@media:harbour-kitchen",
-				"alt": "A kitchen sink with a mixer tap"
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber working on the trap under a kitchen sink"
 			},
 			"actionLabel": "Book a visit",
 			"actionLink": {
@@ -132,6 +132,175 @@
 		},
 		"variants": {
 			"layout": "media-end"
+		}
+	},
+	"caption": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber working on the trap under a kitchen sink"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			},
+			"linkLabel": "See our work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/service"
+			},
+			"caption": "Connecting the new waste pipe under a kitchen sink in Harbour Bay."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"photo-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber working on the trap under a kitchen sink"
+			},
+			"caption": "Connecting the new waste pipe under a kitchen sink in Harbour Bay.",
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"points": []
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	},
+	"maximum": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber working on the trap under a kitchen sink"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			},
+			"linkLabel": "See our work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/service"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A clear quote before work begins"
+				},
+				{
+					"id": "item-2",
+					"text": "A call when we’re on the way"
+				},
+				{
+					"id": "item-3",
+					"text": "The site left clean and tidy"
+				},
+				{
+					"id": "note-0",
+					"text": "A written scope before we start"
+				},
+				{
+					"id": "note-1",
+					"text": "A final check with the water running"
+				},
+				{
+					"id": "note-2",
+					"text": "A copy of the invoice by email"
+				}
+			],
+			"marker": "numbers",
+			"caption": "Connecting the new waste pipe under a kitchen sink in Harbour Bay."
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"points": [
+				{
+					"id": "a",
+					"text": ""
+				},
+				{
+					"id": "item-2",
+					"text": "A call when we’re on the way"
+				}
+			],
+			"marker": "square",
+			"caption": "Connecting the new waste pipe under a kitchen sink in Harbour Bay.",
+			"linkLabel": "Request a quote",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"actionLabel": "Call",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-marks": {
+		"props": {
+			"marker": "none",
+			"actionLabel": "Call (555) 010-0142",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "العمل",
+			"heading": "كيف نعمل",
+			"body": [],
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber working on the trap under a kitchen sink"
+			},
+			"caption": "توصيل حوض المطبخ",
+			"marker": "numbers",
+			"points": [
+				{
+					"id": "start",
+					"text": "موعد أول"
+				},
+				{
+					"id": "end",
+					"text": "زيارة ثانية"
+				}
+			],
+			"linkLabel": "اتصل بنا",
+			"link": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"linkLabel": "Call"
 		}
 	}
 }
