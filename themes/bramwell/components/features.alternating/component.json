@@ -462,7 +462,11 @@
 				"objectPosition",
 				"aspectRatio",
 				"radius",
-				"border"
+				"border",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},

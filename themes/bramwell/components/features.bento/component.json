@@ -492,7 +492,11 @@
 			"styleControls": [
 				"objectPosition",
 				"aspectRatio",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"card": {
@@ -543,7 +547,11 @@
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},

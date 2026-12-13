@@ -520,7 +520,11 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "tabs"
 		},
