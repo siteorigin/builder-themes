@@ -1,0 +1,1964 @@
+{
+	"weekly-sessions": {
+		"props": {
+			"actionLabel": "Ask about a session",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
+	"reception": {
+		"props": {
+			"showToday": true,
+			"timeZone": "Europe/Paris",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "Reception"
+		}
+	},
+	"school-term": {
+		"props": {
+			"eyebrow": "Spring term",
+			"heading": "When you can reach us",
+			"lead": "Call during office hours or leave a message.",
+			"notice": "During the school holidays, please email us first.",
+			"items": [
+				{
+					"id": "period-a",
+					"day": "Monday to Friday",
+					"hours": "9 am to noon\n1 pm to 5 pm",
+					"note": "",
+					"weekday": "none"
+				},
+				{
+					"id": "period-b",
+					"day": "Saturday",
+					"hours": "Morning only",
+					"note": "By appointment",
+					"weekday": "none"
+				},
+				{
+					"id": "period-c",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "none"
+				}
+			],
+			"signTitle": "Office hours"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		}
+	},
+	"split-days": {
+		"props": {
+			"eyebrow": "Spring term",
+			"heading": "When you can reach us",
+			"lead": "Call during office hours or leave a message.",
+			"notice": "During the school holidays, please email us first.",
+			"items": [
+				{
+					"id": "period-a",
+					"day": "Monday to Friday",
+					"hours": "9 am to noon\n1 pm to 5 pm",
+					"note": "",
+					"weekday": "none"
+				},
+				{
+					"id": "period-b",
+					"day": "Saturday",
+					"hours": "Morning only",
+					"note": "By appointment",
+					"weekday": "none"
+				},
+				{
+					"id": "period-c",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "none"
+				}
+			],
+			"signTitle": "Office hours",
+			"actionLabel": "Ask about a session",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"pacific": {
+		"props": {
+			"showToday": true,
+			"timeZone": "Pacific/Kiritimati",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Local time on Kiritimati.",
+			"signTitle": "Reception"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"alaska": {
+		"props": {
+			"showToday": true,
+			"timeZone": "America/Anchorage",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Local time in Anchorage.",
+			"signTitle": "Reception"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"unknown-zone": {
+		"props": {
+			"showToday": true,
+			"timeZone": "Unknown/City",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "Reception"
+		}
+	},
+	"no-zone": {
+		"props": {
+			"showToday": true,
+			"timeZone": "",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "Reception"
+		}
+	},
+	"no-marker": {
+		"props": {
+			"showToday": true,
+			"timeZone": "Europe/Paris",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "Reception",
+			"todayLabel": ""
+		}
+	},
+	"disabled-marker": {
+		"props": {
+			"showToday": false,
+			"timeZone": "Europe/Paris",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "Reception"
+		}
+	},
+	"no-weekdays": {
+		"props": {
+			"eyebrow": "Spring term",
+			"heading": "When you can reach us",
+			"lead": "Call during office hours or leave a message.",
+			"notice": "During the school holidays, please email us first.",
+			"items": [
+				{
+					"id": "period-a",
+					"day": "Monday to Friday",
+					"hours": "9 am to noon\n1 pm to 5 pm",
+					"note": "",
+					"weekday": "none"
+				},
+				{
+					"id": "period-b",
+					"day": "Saturday",
+					"hours": "Morning only",
+					"note": "By appointment",
+					"weekday": "none"
+				},
+				{
+					"id": "period-c",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "none"
+				}
+			],
+			"signTitle": "Office hours",
+			"timeZone": "UTC",
+			"showToday": true
+		}
+	},
+	"no-sign-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"signTitle": ""
+		}
+	},
+	"lone-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"notice": "The hall is closed for repainting."
+		}
+	},
+	"only-action": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": "Ask about a session",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
+	"no-destination": {
+		"props": {
+			"actionLabel": "Ask for directions"
+		}
+	},
+	"no-label": {
+		"props": {
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "",
+					"note": "No hours",
+					"weekday": "none"
+				},
+				{
+					"id": "period-2",
+					"day": "",
+					"hours": "9–12",
+					"note": "No date",
+					"weekday": "none"
+				}
+			]
+		}
+	},
+	"incomplete": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "",
+					"note": "",
+					"weekday": "none"
+				},
+				{
+					"id": "period-2",
+					"day": "",
+					"hours": "10:00 to 17:00",
+					"note": "",
+					"weekday": "none"
+				},
+				{
+					"id": "period-3",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "Community garden",
+					"weekday": "saturday"
+				}
+			]
+		}
+	},
+	"first-shift": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Wednesday",
+					"hours": "12:00–14:00",
+					"note": "Shared lunch. Come at 10:00 to cook.",
+					"weekday": "wednesday"
+				}
+			],
+			"notice": "Please call first if you would like to cook."
+		}
+	},
+	"double-shift": {
+		"props": {
+			"showToday": true,
+			"timeZone": "Europe/Paris",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				},
+				{
+					"id": "second-period-1",
+					"day": "Monday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "monday"
+				},
+				{
+					"id": "second-period-2",
+					"day": "Tuesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "second-period-3",
+					"day": "Wednesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "second-period-4",
+					"day": "Thursday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "thursday"
+				},
+				{
+					"id": "second-period-5",
+					"day": "Friday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "friday"
+				},
+				{
+					"id": "second-period-6",
+					"day": "Saturday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "saturday"
+				},
+				{
+					"id": "second-period-7",
+					"day": "Sunday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "Reception"
+		}
+	},
+	"wide-days": {
+		"props": {
+			"eyebrow": "Spring term",
+			"heading": "When you can reach us",
+			"lead": "Call during office hours or leave a message.",
+			"notice": "During the school holidays, please email us first.",
+			"items": [
+				{
+					"id": "period-a",
+					"day": "Monday to Friday",
+					"hours": "9 am to noon\n1 pm to 5 pm",
+					"note": "",
+					"weekday": "none"
+				},
+				{
+					"id": "period-b",
+					"day": "Saturday",
+					"hours": "Morning only",
+					"note": "By appointment",
+					"weekday": "none"
+				},
+				{
+					"id": "period-c",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "none"
+				}
+			],
+			"signTitle": "Office hours"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			},
+			"list": {
+				"base": {
+					"var:dayShare": 60
+				}
+			}
+		}
+	},
+	"narrow-days": {
+		"props": {
+			"showToday": true,
+			"timeZone": "Europe/Paris",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "Reception"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			},
+			"list": {
+				"base": {
+					"var:dayShare": 30
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"showToday": true,
+			"timeZone": "Europe/Paris",
+			"items": [
+				{
+					"id": "period-3",
+					"day": "MondayAndThursdayByPriorArrangementOnly",
+					"hours": "BookYourIntroductoryConversationBeforeYouComeToClass",
+					"note": "Tell us which session you would like to try. We will send directions and let you know whether you need to bring anything.",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "CommunityLearningCentreAndNeighbourhoodWorkshop",
+			"todayLabel": "The current day in the city",
+			"notice": "Please ask about any changes during school holidays, including access to the workshop."
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ساعات الاستقبال",
+			"eyebrow": "قاعة الحي",
+			"lead": "تفضل بزيارتنا خلال أوقات العمل.",
+			"signTitle": "أيام الأسبوع",
+			"notice": "اتصل بنا قبل الزيارة.",
+			"showToday": true,
+			"timeZone": "Africa/Cairo",
+			"todayLabel": "اليوم",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "الاثنين",
+					"hours": "٠٨:٣٠–١٢:٠٠\n١٣:٠٠–١٧:٣٠",
+					"note": "بالميعاد",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "الثلاثاء",
+					"hours": "٠٨:٣٠–١٢:٠٠\n١٣:٠٠–١٧:٣٠",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "الأربعاء",
+					"hours": "٠٨:٣٠–١٢:٠٠\n١٣:٠٠–١٧:٣٠",
+					"note": "",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "الخميس",
+					"hours": "٠٨:٣٠–١٢:٠٠\n١٣:٠٠–١٧:٣٠",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "الجمعة",
+					"hours": "٠٨:٣٠–١٢:٠٠\n١٣:٠٠–١٧:٣٠",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "السبت",
+					"hours": "٠٨:٣٠–١٢:٠٠\n١٣:٠٠–١٧:٣٠",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "الأحد",
+					"hours": "مغلق",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550134"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"every-control": {
+		"props": {
+			"showToday": true,
+			"timeZone": "Europe/Paris",
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			],
+			"eyebrow": "Community centre",
+			"heading": "Opening hours",
+			"lead": "Times are local to the centre in Paris.",
+			"signTitle": "Reception",
+			"actionLabel": "Ask about a session",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"notice": "The reception desk closes for lunch on Wednesdays."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:dayShare": 50
+				}
+			},
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			},
+			"note": {
+				"base": {
+					"textStyle": "text.small"
+				}
+			},
+			"heading": {
+				"base": {
+					"textStyle": "text.h1"
+				}
+			}
+		}
+	},
+	"periods-1": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"periods-2": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"periods-3": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "hanging",
+			"tone": "inverse"
+		}
+	},
+	"periods-4": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"periods-5": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"periods-6": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "hanging",
+			"tone": "inverse"
+		}
+	},
+	"periods-7": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"periods-8": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				},
+				{
+					"id": "second-period-1",
+					"day": "Monday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "monday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"periods-9": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				},
+				{
+					"id": "second-period-1",
+					"day": "Monday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "monday"
+				},
+				{
+					"id": "second-period-2",
+					"day": "Tuesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "tuesday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "hanging",
+			"tone": "inverse"
+		}
+	},
+	"periods-10": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				},
+				{
+					"id": "second-period-1",
+					"day": "Monday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "monday"
+				},
+				{
+					"id": "second-period-2",
+					"day": "Tuesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "second-period-3",
+					"day": "Wednesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "wednesday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"periods-11": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				},
+				{
+					"id": "second-period-1",
+					"day": "Monday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "monday"
+				},
+				{
+					"id": "second-period-2",
+					"day": "Tuesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "second-period-3",
+					"day": "Wednesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "second-period-4",
+					"day": "Thursday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "thursday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"periods-12": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				},
+				{
+					"id": "second-period-1",
+					"day": "Monday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "monday"
+				},
+				{
+					"id": "second-period-2",
+					"day": "Tuesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "second-period-3",
+					"day": "Wednesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "second-period-4",
+					"day": "Thursday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "thursday"
+				},
+				{
+					"id": "second-period-5",
+					"day": "Friday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "friday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "hanging",
+			"tone": "inverse"
+		}
+	},
+	"periods-13": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				},
+				{
+					"id": "second-period-1",
+					"day": "Monday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "monday"
+				},
+				{
+					"id": "second-period-2",
+					"day": "Tuesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "second-period-3",
+					"day": "Wednesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "second-period-4",
+					"day": "Thursday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "thursday"
+				},
+				{
+					"id": "second-period-5",
+					"day": "Friday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "friday"
+				},
+				{
+					"id": "second-period-6",
+					"day": "Saturday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "saturday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"periods-14": {
+		"props": {
+			"items": [
+				{
+					"id": "period-1",
+					"day": "Monday",
+					"hours": "By appointment",
+					"note": "",
+					"weekday": "monday"
+				},
+				{
+					"id": "period-2",
+					"day": "Tuesday",
+					"hours": "09:00–13:00",
+					"note": "",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "period-3",
+					"day": "Wednesday",
+					"hours": "08:30–12:00\n14:00–18:00",
+					"note": "Closed over lunch.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-4",
+					"day": "Thursday",
+					"hours": "10:30–14:30",
+					"note": "",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-5",
+					"day": "Friday",
+					"hours": "17:00–21:00",
+					"note": "",
+					"weekday": "friday"
+				},
+				{
+					"id": "period-6",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "",
+					"weekday": "saturday"
+				},
+				{
+					"id": "period-7",
+					"day": "Sunday",
+					"hours": "Closed",
+					"note": "",
+					"weekday": "sunday"
+				},
+				{
+					"id": "second-period-1",
+					"day": "Monday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "monday"
+				},
+				{
+					"id": "second-period-2",
+					"day": "Tuesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "tuesday"
+				},
+				{
+					"id": "second-period-3",
+					"day": "Wednesday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "second-period-4",
+					"day": "Thursday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "thursday"
+				},
+				{
+					"id": "second-period-5",
+					"day": "Friday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "friday"
+				},
+				{
+					"id": "second-period-6",
+					"day": "Saturday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "saturday"
+				},
+				{
+					"id": "second-period-7",
+					"day": "Sunday",
+					"hours": "By arrangement",
+					"note": "Evening desk",
+					"weekday": "sunday"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	}
+}
