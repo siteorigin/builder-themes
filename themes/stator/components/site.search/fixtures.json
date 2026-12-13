@@ -37,10 +37,14 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
 	},
 	"narrow-intro": {
 		"overrides": {
@@ -88,6 +92,288 @@
 					"maxWidth": "42ch"
 				}
 			}
+		}
+	},
+	"search-guides": {
+		"props": {
+			"eyebrow": "Taskline help",
+			"heading": "Find a guide",
+			"headingLevel": "h1",
+			"lead": "Search setup, billing and team permissions.",
+			"label": "Search guides",
+			"searchAsYouType": true,
+			"placeholder": "Try “team roles”",
+			"suggestions": [
+				{
+					"id": "q0",
+					"query": "Project board"
+				},
+				{
+					"id": "q1",
+					"query": "Team roles"
+				},
+				{
+					"id": "q2",
+					"query": "Billing"
+				}
+			],
+			"resultLimit": 5,
+			"linkLabel": "Ask support",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/support"
+			}
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "stacked"
+		}
+	},
+	"pages-only": {
+		"props": {
+			"eyebrow": "Taskline help",
+			"heading": "Find a guide",
+			"headingLevel": "h1",
+			"lead": "Search setup, billing and team permissions.",
+			"label": "Search guides",
+			"searchAsYouType": false,
+			"placeholder": "Try “team roles”",
+			"suggestions": [
+				{
+					"id": "q0",
+					"query": "Project board"
+				},
+				{
+					"id": "q1",
+					"query": "Team roles"
+				},
+				{
+					"id": "q2",
+					"query": "Billing"
+				}
+			],
+			"resultLimit": 1,
+			"linkLabel": "Ask support",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/support"
+			},
+			"showExcerpts": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"all-suggestions": {
+		"props": {
+			"eyebrow": "Taskline help",
+			"heading": "Find a guide",
+			"headingLevel": "h1",
+			"lead": "Search setup, billing and team permissions.",
+			"label": "Search guides",
+			"searchAsYouType": true,
+			"placeholder": "Try “team roles”",
+			"suggestions": [
+				{
+					"id": "q0",
+					"query": "Project board"
+				},
+				{
+					"id": "q1",
+					"query": "Permissions for project administrators"
+				},
+				{
+					"id": "q2",
+					"query": "Billing"
+				},
+				{
+					"id": "q3",
+					"query": "RepositoryConfigurationAndDeploymentSettings"
+				},
+				{
+					"id": "q4",
+					"query": "Sign in"
+				},
+				{
+					"id": "q5",
+					"query": "Import"
+				}
+			],
+			"resultLimit": 20,
+			"linkLabel": "Ask support",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/support"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"mixed-suggestions": {
+		"props": {
+			"eyebrow": "Taskline help",
+			"heading": "Find a guide",
+			"headingLevel": "h1",
+			"lead": "Search setup, billing and team permissions.",
+			"label": "Search guides",
+			"searchAsYouType": true,
+			"placeholder": "Try “team roles”",
+			"suggestions": [
+				{
+					"id": "q0",
+					"query": ""
+				},
+				{
+					"id": "q1",
+					"query": " "
+				},
+				{
+					"id": "q2",
+					"query": "."
+				},
+				{
+					"id": "q3",
+					"query": "Project board"
+				}
+			],
+			"resultLimit": 5,
+			"linkLabel": "Ask support",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"no-suggestions": {
+		"props": {
+			"eyebrow": "Taskline help",
+			"heading": "Find a guide",
+			"headingLevel": "h1",
+			"lead": "Search setup, billing and team permissions.",
+			"label": " ",
+			"searchAsYouType": true,
+			"placeholder": "Try “team roles”",
+			"suggestions": [
+				{
+					"id": "q0",
+					"query": ""
+				},
+				{
+					"id": "q1",
+					"query": "   "
+				}
+			],
+			"resultLimit": 5,
+			"linkLabel": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/support"
+			},
+			"buttonLabel": " ",
+			"clearLabel": " ",
+			"emptyMessage": "  ",
+			"noResultsMessage": "  "
+		}
+	},
+	"very-long-labels": {
+		"props": {
+			"eyebrow": "Taskline help",
+			"heading": "Find a guide",
+			"headingLevel": "h1",
+			"lead": "Search setup, billing and team permissions.",
+			"label": "Search guides",
+			"searchAsYouType": true,
+			"placeholder": "Search settings, guides and reference information by keyword",
+			"suggestions": [
+				{
+					"id": "q0",
+					"query": "Project board"
+				},
+				{
+					"id": "q1",
+					"query": "Team roles"
+				},
+				{
+					"id": "q2",
+					"query": "Billing"
+				}
+			],
+			"resultLimit": 5,
+			"linkLabel": "Contact the support team for help with your workspace",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/support"
+			},
+			"buttonLabel": "Search the documentation and the project support archive",
+			"clearLabel": "Clear the words and start a new search in the project archive"
+		},
+		"variants": {
+			"tone": "stage"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"box-suggestions": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"suggestions": [
+				{
+					"id": "q0",
+					"query": "Project board"
+				}
+			],
+			"searchAsYouType": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مركز مسار للمساعدة",
+			"heading": "كيف يمكننا مساعدتك؟",
+			"lead": "ابحث في مقالات الدعم والتوثيق.",
+			"buttonLabel": "بحث",
+			"label": "كلمات البحث",
+			"clearLabel": "مسح",
+			"placeholder": "ابحث في مركز المساعدة",
+			"suggestions": [
+				{
+					"id": "q0",
+					"query": "لوحة المشروع"
+				},
+				{
+					"id": "q1",
+					"query": "تخطيط الأسبوع"
+				},
+				{
+					"id": "q2",
+					"query": "إعداد الحساب"
+				}
+			],
+			"linkLabel": "تواصل معنا",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/ar/support"
+			},
+			"noResultsMessage": "ابحث بكلمات أخرى.",
+			"searchAsYouType": true
+		},
+		"variants": {
+			"tone": "stage"
 		}
 	}
 }
