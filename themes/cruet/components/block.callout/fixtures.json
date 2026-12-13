@@ -64,5 +64,134 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"strip": {
+		"variants": {
+			"layout": "strip",
+			"tone": "muted"
+		},
+		"props": {
+			"actionLabel": "See the evening menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"icon": "chef-hat",
+			"eyebrow": "Tuesday evenings",
+			"heading": "Supper for two",
+			"text": "Share a pie, a bowl of greens and a slice of tart for $42."
+		}
+	},
+	"service-change": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "A little later on Sunday",
+			"text": "We’ll be at the market in the morning. Come by after lunch for a slice of pie.",
+			"icon": "clock",
+			"actionLabel": "See the evening menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"slots": {
+			"details": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "",
+						"items": [
+							{
+								"id": "sun",
+								"label": "Sunday",
+								"value": "1 pm to 6 pm",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "mon",
+								"label": "Monday",
+								"value": "Closed",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"details-only": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"icon": ""
+		},
+		"slots": {
+			"details": [
+				{
+					"component": "block.table",
+					"props": {
+						"caption": "Bake sale"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "strip",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "يوم الجمعة",
+			"heading": "موعد الغداء",
+			"text": "نقدّم الغداء بين 12:30–14:30، ويمكن حجز طاولة بالهاتف.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+12025550172"
+			}
+		}
+	},
+	"label-without-link": {
+		"props": {
+			"actionLabel": "See the menu"
+		}
+	},
+	"link-without-label": {
+		"props": {
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"actionLabel": "See the menu"
+		}
+	},
+	"button-only": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"icon": "",
+			"actionLabel": "See the evening menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		}
 	}
 }
