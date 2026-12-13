@@ -1,14 +1,15 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "Things we use in the studio that you can take home and use in your own time",
+			"lead": "From the cork blocks beside the door to the little buckwheat eye pillows we use at the end of a class. Pick up an order at reception any morning we’re open, or ask about posting it to you."
 		}
 	},
 	"own-labels": {
 		"props": {
-			"label": "A search box label",
-			"placeholder": "A placeholder"
+			"label": "What do you use in class?",
+			"placeholder": "Mat or block",
+			"eyebrow": "Shop"
 		}
 	},
 	"cards-in-full": {
@@ -16,16 +17,16 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"pageSize": 4
 		}
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Looking on the shelves…",
+			"emptyMessage": "We haven’t found anything to match. Try a shorter name.",
+			"errorMessage": "We couldn’t reach the shop. Try again or ask us at the studio.",
+			"retryLabel": "Try the shop again"
 		}
 	},
 	"no-heading": {
@@ -36,8 +37,8 @@
 	},
 	"every-spacing": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "Things we use in the studio that you can take home and use in your own time",
+			"lead": "From the cork blocks beside the door to the little buckwheat eye pillows we use at the end of a class. Pick up an order at reception any morning we’re open, or ask about posting it to you."
 		},
 		"overrides": {
 			"intro": {
@@ -51,6 +52,96 @@
 					"maxWidth": "30rem"
 				}
 			}
+		}
+	},
+	"one": {
+		"props": {
+			"pageSize": 1,
+			"quickAdd": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "list",
+			"picture": "fit"
+		}
+	},
+	"maximum": {
+		"props": {
+			"pageSize": 48,
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"picture": "square",
+			"tone": "opening"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"label": "",
+			"placeholder": "",
+			"quickAddLabel": "",
+			"emptyMessage": "",
+			"loadingMessage": "",
+			"errorMessage": "",
+			"retryLabel": "",
+			"headingLevel": "h1",
+			"eyebrow": "",
+			"quickAdd": true
+		},
+		"variants": {
+			"layout": "list",
+			"picture": "none"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "المتجر",
+			"heading": "للتدريب في المنزل",
+			"lead": "يمكنك استلام الطلب من الاستوديو قبل الحصة التالية.",
+			"label": "ابحث في المتجر",
+			"placeholder": "اكتب اسم المنتج"
+		},
+		"variants": {
+			"layout": "suggestions",
+			"tone": "inverse",
+			"picture": "square"
+		},
+		"lang": "ar"
+	},
+	"names": {
+		"props": {
+			"label": "Start with a name or the way you use it"
+		},
+		"variants": {
+			"layout": "suggestions",
+			"picture": "none",
+			"tone": "opening"
+		}
+	},
+	"pictures": {
+		"props": {
+			"label": "Search the studio shop",
+			"placeholder": "A name or a colour"
+		},
+		"variants": {
+			"layout": "suggestions",
+			"picture": "fit",
+			"tone": "muted"
+		}
+	},
+	"available": {
+		"props": {
+			"showVendor": true,
+			"showBadge": false,
+			"quickAdd": true,
+			"quickAddLabel": "Add to my order for collection after class"
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "inverse"
 		}
 	}
 }
