@@ -179,13 +179,10 @@ npm test
 `npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). Builder's
 [test releases](#the-builders-test-releases) come from a release run and its source commit.
 
-**Run tests, the type check and the fast build through spotexec (`sx`) wherever it is available** (`spotexec supported`
-prints `true`), and locally only when it is not. They run on remote runners (`.spotexec.toml`, `.spotexec/Dockerfile`),
-which is what pull request CI checked: `sx test <files>` (the tests a change reaches, never the whole suite), `sx typecheck`, `sx build-fast`,
-`sx verify` (both of those at once), and `sx test-all` (the whole suite: the stabilization pass after merging only). The
-`builder` submodule is not synced to a runner: `scripts/sx-setup.sh`, the project's `[setup]`, fetches the pinned commit
-there on each run, and `builder/` never comes back. Select the tests a change reaches here (`npx vitest list --filesOnly
---changed <merge base>`), where there is a base to diff against, and send only those files to `sx test`.
+**Run tests, the type check and the fast build locally.** This project does not use spotexec: its checkout is too
+large to sync to a remote runner. Select the tests a change reaches (`npx vitest list --filesOnly --changed <merge
+base>`) and run those files (`npx vitest run <files>`), never the whole suite for a change, then `npm run typecheck`
+and `npm run build:fast`. The whole suite (`npm test`) is for the stabilization pass after merging and a release.
 
 [PR CI](.github/workflows/ci.yml) runs on Linux with Node 24 and the pinned Builder. `Check` runs
 `npm run typecheck`, `npm test` and `npm run build:fast`. `Kit pictures` draws unsigned covers and

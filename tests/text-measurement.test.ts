@@ -1,7 +1,7 @@
 /**
  * Line length and face width (shared/text-measurement.ts): the arithmetic in Node, then the same code in Chromium,
  * reading lines a test counted by hand, each paragraph's role, the paragraphs of real captures, and two faces' widths.
- * The browser tests are skipped where Chromium is not installed (PR CI); spotexec runs them.
+ * The browser tests are skipped where Chromium is not installed (PR CI); a local checkout with Playwright's Chromium runs them.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';

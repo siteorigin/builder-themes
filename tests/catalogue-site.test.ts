@@ -216,7 +216,7 @@ describe('the catalogue home page', () => {
     expect(await res.json()).toEqual(data);
   });
 
-  // Spotexec installs Chromium. CI also checks the server-rendered page on runners without a browser.
+  // Runs where Playwright's Chromium is installed (`npx playwright install chromium`). CI also checks the server-rendered page on runners without a browser.
   it.skipIf(!existsSync(chromium.executablePath()))('filters and previews matching site kits under the Worker policy', async () => {
     const origin = 'https://themes.siteorigin.com';
     const data = index([theme({ tags: ['newsletter', 'interiors'], releases: [release('1.0.0', 'a')] })]);
