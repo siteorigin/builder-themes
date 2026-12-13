@@ -402,5 +402,1274 @@
 			"legal": [],
 			"social": []
 		}
+	},
+	"street-directory": {
+		"props": {
+			"links": [
+				{
+					"id": "page-0",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				}
+			],
+			"siteName": "Harbour Plumbing",
+			"copyright": "© {year} Harbour Plumbing.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			]
+		},
+		"variants": {
+			"drawing": "street"
+		}
+	},
+	"bay-and-van": {
+		"props": {
+			"links": [
+				{
+					"id": "page-0",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				}
+			],
+			"siteName": "The workshop",
+			"drawingAccent": {
+				"token": "color.brand"
+			},
+			"tagline": "Service and repairs on Foundry Lane.",
+			"contact": [
+				{
+					"id": "call",
+					"label": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "two",
+					"label": "Monday to Friday, 7:30–17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"drawing": "workshop",
+			"tone": "light"
+		}
+	},
+	"one-line-street": {
+		"props": {
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "2"
+				}
+			],
+			"drawingAccent": {
+				"token": "color.on-inverse"
+			}
+		},
+		"variants": {
+			"layout": "minimal",
+			"drawing": "street"
+		}
+	},
+	"blank-labels": {
+		"props": {
+			"links": [
+				{
+					"id": "page-0",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-0",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				}
+			],
+			"social": [
+				{
+					"id": "network-0",
+					"icon": "instagram",
+					"label": "Our team 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "network-1",
+					"icon": "linkedin",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/2"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "blank",
+					"label": " ",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "call",
+					"label": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "page-1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				}
+			],
+			"copyright": ""
+		}
+	},
+	"no-content": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"links": [],
+			"contact": [],
+			"copyright": ""
+		}
+	},
+	"no-brand": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"links": [
+				{
+					"id": "page-0",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				}
+			],
+			"contact": [
+				{
+					"id": "call",
+					"label": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		}
+	},
+	"brand-only": {
+		"props": {
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A copper joint in the workshop"
+			},
+			"showSiteName": false,
+			"contact": [],
+			"tagline": "",
+			"siteName": "Harbour Plumbing"
+		}
+	},
+	"missing-logo": {
+		"props": {
+			"showLogo": true,
+			"showSiteName": false,
+			"siteName": "Harbour Plumbing",
+			"logo": {
+				"assetId": null,
+				"alt": ""
+			},
+			"links": [
+				{
+					"id": "page-0",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "light"
+		}
+	},
+	"wide-name": {
+		"props": {
+			"siteName": "Harbour Bay Plumbing, Heating and Property Maintenance",
+			"links": [
+				{
+					"id": "page-0",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 16
+				}
+			}
+		}
+	},
+	"tight-name": {
+		"props": {
+			"siteName": "HB Plumbing",
+			"links": [
+				{
+					"id": "page-0",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			]
+		},
+		"variants": {
+			"drawing": "workshop"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 9
+				}
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Help",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "page-0",
+					"label": "View the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Opening hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Meet the team",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-5",
+					"label": "Workshop details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-6",
+					"label": "Getting here",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-7",
+					"label": "Contact the office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-8",
+					"label": "View the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-8"
+					},
+					"column": "2"
+				},
+				{
+					"id": "page-9",
+					"label": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-9"
+					},
+					"column": "2"
+				},
+				{
+					"id": "page-10",
+					"label": "Opening hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "page-11",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "page-12",
+					"label": "Meet the team",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "page-13",
+					"label": "Workshop details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "page-14",
+					"label": "Getting here",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "page-15",
+					"label": "Contact the office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "page-16",
+					"label": "View the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-16"
+					},
+					"column": "3"
+				},
+				{
+					"id": "page-17",
+					"label": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-17"
+					},
+					"column": "3"
+				},
+				{
+					"id": "page-18",
+					"label": "Opening hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-18"
+					},
+					"column": "3"
+				},
+				{
+					"id": "page-19",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-19"
+					},
+					"column": "3"
+				},
+				{
+					"id": "page-20",
+					"label": "Meet the team",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "page-21",
+					"label": "Workshop details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "page-22",
+					"label": "Getting here",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "page-23",
+					"label": "Contact the office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "page-24",
+					"label": "View the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-24"
+					},
+					"column": "4"
+				},
+				{
+					"id": "page-25",
+					"label": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-25"
+					},
+					"column": "4"
+				},
+				{
+					"id": "page-26",
+					"label": "Opening hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-26"
+					},
+					"column": "4"
+				},
+				{
+					"id": "page-27",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-27"
+					},
+					"column": "4"
+				},
+				{
+					"id": "page-28",
+					"label": "Meet the team",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-28"
+					},
+					"column": "4"
+				},
+				{
+					"id": "page-29",
+					"label": "Workshop details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-29"
+					},
+					"column": "4"
+				},
+				{
+					"id": "page-30",
+					"label": "Getting here",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "page-31",
+					"label": "Contact the office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-31"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "call",
+					"label": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "line-0",
+					"label": "Harbour Bay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "line-1",
+					"label": "Millbrook",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "line-2",
+					"label": "Eastside",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "line-3",
+					"label": "North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "line-4",
+					"label": "Mon to Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "line-5",
+					"label": "Weekends closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "line-6",
+					"label": "Leave a message",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "page-0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Site map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"column": "1"
+				}
+			],
+			"social": [
+				{
+					"id": "network-0",
+					"icon": "instagram",
+					"label": "Our team 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/1"
+					}
+				},
+				{
+					"id": "network-1",
+					"icon": "linkedin",
+					"label": "Our team 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/2"
+					}
+				},
+				{
+					"id": "network-2",
+					"icon": "facebook",
+					"label": "Our team 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/3"
+					}
+				},
+				{
+					"id": "network-3",
+					"icon": "youtube",
+					"label": "Our team 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/4"
+					}
+				},
+				{
+					"id": "network-4",
+					"icon": "instagram",
+					"label": "Our team 5",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/5"
+					}
+				},
+				{
+					"id": "network-5",
+					"icon": "linkedin",
+					"label": "Our team 6",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/6"
+					}
+				},
+				{
+					"id": "network-6",
+					"icon": "facebook",
+					"label": "Our team 7",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/7"
+					}
+				},
+				{
+					"id": "network-7",
+					"icon": "youtube",
+					"label": "Our team 8",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/8"
+					}
+				},
+				{
+					"id": "network-8",
+					"icon": "instagram",
+					"label": "Our team 9",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/9"
+					}
+				},
+				{
+					"id": "network-9",
+					"icon": "linkedin",
+					"label": "Our team 10",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/10"
+					}
+				},
+				{
+					"id": "network-10",
+					"icon": "facebook",
+					"label": "Our team 11",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/11"
+					}
+				},
+				{
+					"id": "network-11",
+					"icon": "youtube",
+					"label": "Our team 12",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/12"
+					}
+				}
+			]
+		},
+		"variants": {
+			"drawing": "street"
+		}
+	},
+	"newsletter": {
+		"props": {
+			"links": [
+				{
+					"id": "page-0",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-3",
+					"label": "Visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-4",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				}
+			]
+		},
+		"variants": {
+			"drawing": "workshop"
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Seasonal maintenance reminders"
+					}
+				}
+			]
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"siteName": "سباكة الميناء",
+			"tagline": "نصلح الأنابيب والصنابير في الحي.",
+			"linksHeading": "روابط",
+			"contactHeading": "اتصل بنا",
+			"links": [
+				{
+					"id": "page-0",
+					"label": "خدماتنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-1",
+					"label": "من نحن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "page-2",
+					"label": "ساعات العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				}
+			],
+			"contact": [
+				{
+					"id": "call",
+					"label": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "hours",
+					"label": "من الاثنين إلى الجمعة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© {year} سباكة الميناء"
+		},
+		"variants": {
+			"drawing": "street"
+		},
+		"lang": "ar"
 	}
 }
