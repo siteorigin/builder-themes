@@ -113,5 +113,370 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"weekdays": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "7:30–17:00",
+					"label": "Phone hours",
+					"context": "Monday to Friday",
+					"unit": ""
+				},
+				{
+					"id": "item-2",
+					"value": "4",
+					"label": "Service areas",
+					"context": "From Harbour Bay out to North Quay",
+					"unit": ""
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"label": "Booking days",
+					"context": "Weekdays only",
+					"unit": "days"
+				}
+			],
+			"note": "Contact us about work outside these areas."
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "brand"
+		}
+	},
+	"one-row": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"value": "4",
+					"label": "Service areas",
+					"context": "From Harbour Bay out to North Quay",
+					"unit": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"two-columns": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"value": "4",
+					"label": "Service areas",
+					"context": "From Harbour Bay out to North Quay",
+					"unit": ""
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"label": "Booking days",
+					"context": "Weekdays only",
+					"unit": "days"
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns",
+			"tone": "brand"
+		}
+	},
+	"four-in-threes": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns",
+			"tone": "muted"
+		}
+	},
+	"six-balanced": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Fifth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Sixth figure",
+					"context": "When or how it was measured"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"cleared-value": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "",
+					"label": "Unfinished item",
+					"context": "",
+					"unit": "days"
+				},
+				{
+					"id": "item-2",
+					"value": "7:30",
+					"label": "",
+					"context": "Weekday opening time",
+					"unit": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		}
+	},
+	"narrow-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "7:30–17:00",
+					"label": "Phone hours",
+					"context": "Monday to Friday",
+					"unit": ""
+				},
+				{
+					"id": "item-2",
+					"value": "4",
+					"label": "Service areas",
+					"context": "From Harbour Bay out to North Quay",
+					"unit": ""
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"label": "Booking days",
+					"context": "Weekdays only",
+					"unit": "days"
+				}
+			],
+			"lead": "Tell us where you are when you phone."
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أرقام",
+			"heading": "التغطية وساعات العمل",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٧:٣٠–١٧:٠٠",
+					"label": "وقت الاتصال",
+					"context": "من الاثنين إلى الجمعة",
+					"unit": ""
+				},
+				{
+					"id": "item-2",
+					"value": "٤",
+					"label": "المناطق",
+					"context": "",
+					"unit": ""
+				},
+				{
+					"id": "item-3",
+					"value": "٥",
+					"label": "أيام العمل",
+					"context": "",
+					"unit": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "brand"
+		}
+	},
+	"five-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Fifth figure",
+					"context": "When or how it was measured"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"seven-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Fifth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Sixth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-7",
+					"value": "7",
+					"unit": "",
+					"label": "Seventh figure",
+					"context": "When or how it was measured"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
 	}
 }
