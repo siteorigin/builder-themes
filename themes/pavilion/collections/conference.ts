@@ -10,7 +10,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { ENTRY_COLUMNS, ENTRY_COLUMNS_PHONE, entryListPanel, OPENING, OPENING_LINK, ROW, TAP_TARGET, action, agendaIntro, agendaList, emptyNote, entryBody, entryOpening, entryReturn, linkedTitle, phoneOrder } from './dated';
+import { OPENING_LINK, TAP_TARGET, action, agendaIntro } from './dated';
 
 /** Dates and times use tabular numerals (BRIEF.md). */
 const TABULAR = 'font-variant-numeric: tabular-nums';
@@ -120,17 +120,52 @@ const SESSION_LAYOUT = collectionLayout(
 );
 
 /**
+ * The sessions as slides in the darkened hall, each a small copy of the screen its own page opens with: the title, who
+ * gives it, and the start, room and length on the highlighted strip along its foot. A phone leaves the summary to the
+ * session's page, so a day is read in a few turns of the thumb.
+ */
+const slides = (b: ContentBuilder): string => {
+  const onFoot = (id: string, field: string, label: string) =>
+    b.text(id, 'span', { $item: field }, { name: label, when: { $item: field }, styles: { textStyle: tok('text.small'), fontWeight: 650 } });
+  const title = b.text('title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'font-size: calc(0.82 * var(--so-text-h2-size)); text-wrap: balance; overflow-wrap: break-word; text-underline-offset: 0.14em' }, phone: { customCss: 'font-size: var(--so-text-h2-size)' } } });
+  (b.nodes[title] as unknown as { link: unknown }).link = { $item: 'entryLink' };
+  const slide = b.el('slide', 'li', { name: 'Session', styles: { base: { layout: 'stack', background: tok('color.surface'), color: tok('color.text'), borderBlockStart: 'var(--so-space-xs) solid var(--so-color-brand)', customCss: 'min-width: 0' } } }, [
+    b.el('slide-words', 'div', { name: 'Slide', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: 'flex: 1 1 auto' }, phone: { paddingBlock: tok('space.md'), paddingInline: tok('space.md'), gap: tok('space.xs') } } }, [
+      b.text('track', 'p', { $item: 'categories' }, { name: 'Track', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+      title,
+      b.text('speakers', 'p', { $item: 'field.speakers' }, { name: 'Speakers', when: { $item: 'field.speakers' }, styles: { fontWeight: 650 } }),
+      b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted') }, phone: { customCss: 'display: none' } } })
+    ]),
+    b.el('slide-foot', 'div', { name: 'When and where', styles: { base: { background: tok('color.accent'), color: tok('color.on-accent'), paddingBlock: tok('space.sm'), paddingInline: tok('space.lg'), customCss: `display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--so-space-md); ${TABULAR}` }, phone: { paddingInline: tok('space.md') } } }, [
+      b.text('when', 'p', { $item: 'field.start' }, { name: 'Starts', datetime: { $item: 'field.start' }, when: { $item: 'field.start' }, styles: { textStyle: tok('text.h3'), customCss: 'flex: 1 1 100%' } }),
+      onFoot('room', 'field.room', 'Room'),
+      onFoot('length', 'field.duration', 'Length')
+    ])
+  ]);
+  const loop = b.repeat('rows', 'unused', [slide], { name: 'Sessions on this page' });
+  (b.nodes[loop] as unknown as { list: unknown }).list = { $archive: true };
+  // What the hall says before there is a session to show: a loop of its own over the same entries, with no rows to draw.
+  (b.nodes as Record<string, unknown>)['none-loop'] = {
+    id: 'none-loop', kind: 'repeat', name: 'When there are none', children: [],
+    list: { $query: { collectionId: 'sessions', limit: 1 }, empty: 'Sessions are added here as they are confirmed. Write to the organisers to hear when the programme is published.' }
+  };
+  return b.el('list', 'section', { name: 'Sessions list', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok('color.inverse'), color: tok('color.on-inverse') }, phone: { paddingBlock: tok('space.lg') } } }, [
+    b.el('none', 'div', { name: 'When there are none', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', textStyle: tok('text.lead') } } }, [b.el('none-text', 'div', { name: 'Text', collapseEmpty: true, styles: { base: { maxWidth: tok('container.reading') } } }, ['none-loop'])]),
+    b.el('list-panel', 'ol', { name: 'Sessions', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', customCss: 'display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--so-space-lg); margin-block: 0; padding: 0; list-style-type: none' }, phone: { gap: tok('space.md') } } }, [loop])
+  ]);
+};
+
+/**
  * The programme: every session in time order (the collection sorts them by start), as an agenda. The Builder draws
  * the page's heading (Programme, or the track's name on a track's page); under it a line of introduction with the
- * time zone and the routes to each track, then one ruled list. Each row's rail carries the start written out and the
- * room and length; beside it the track, the linked title, the speakers and the summary. A loop over the archive
- * cannot group by day, so every row carries its full date.
+ * time zone and the routes to each track, then the sessions as the slides their own pages open on. A loop over the
+ * archive cannot group by day, so every slide carries its full date along its foot.
  */
 const PROGRAMME_LAYOUT = collectionLayout(
   {
     id: 'conference-programme',
     name: 'Conference programme',
-    description: 'The programme: a line with the time zone and links to each track, then every session in time order in one ruled list, each row with its date, time, room and length on a rail down the start edge and its track, linked title, speakers and summary beside them.',
+    description: 'The programme: a line with the time zone and links to each track, then every session in time order as its slide in the darkened hall: the track, the linked title, the speakers and the summary, with the date, time, room and length along its foot.',
     tags: ['conference', 'programme', 'agenda', 'schedule', 'sessions'],
     target: 'archive',
     kind: 'structured'
@@ -139,34 +174,15 @@ const PROGRAMME_LAYOUT = collectionLayout(
     const route = (id: string, link: unknown, label: string) =>
       b.link(id, link as never, label, 'link', { name: label, styles: { color: OPENING_LINK, fontWeight: 650, customCss: TAP_TARGET } });
     // The page's own heading names what is listed (Programme, or a track); these are the ways to narrow or widen it.
-    const routes = b.el('tracks', 'nav', { name: 'Tracks', ariaLabel: 'Browse by track', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg'), rowGap: 0 }, phone: { customCss: 'display: flex; flex-direction: column; align-items: flex-start' } } }, [
+    const routes = b.el('tracks', 'nav', { name: 'Tracks', ariaLabel: 'Browse by track', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg'), rowGap: 0 }, phone: { columnGap: tok('space.md') } } }, [
       b.text('tracks-label', 'span', 'Browse by track:', { name: 'Tracks label', styles: { base: { textStyle: tok('text.small'), color: tok('color.on-opening-muted'), fontWeight: 650 }, phone: { customCss: 'flex: 1 1 100%' } } }),
       route('track-practice', trackLink('community-practice'), 'Community practice'),
       route('track-spaces', trackLink('shared-spaces'), 'Shared spaces'),
       route('all', PROGRAMME, 'Full programme')
     ]);
-    const meta = (id: string, field: string, label: string) =>
-      b.text(id, 'span', { $item: field }, { name: label, when: { $item: field }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
     return [
       agendaIntro(b, `In time order across both days. All times are ${ZONE}.`, [routes]),
-      emptyNote(b, 'none', { collectionId: 'sessions' }, 'Sessions are added here as they are confirmed. Write to the organisers to hear when the programme is published.'),
-      agendaList(b, {
-        name: 'Sessions',
-        rail: [
-          b.text('when', 'p', { $item: 'field.start' }, { name: 'Starts', datetime: { $item: 'field.start' }, when: { $item: 'field.start' }, styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: `${TABULAR}; text-wrap: balance` }, ...phoneOrder(ROW.date, true) } }),
-          // Room and length stay together as one part, so a phone row never strands a duration on its own line.
-          b.el('where', 'p', { name: 'Room and length', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md') }, ...phoneOrder(ROW.place, true) } }, [
-            meta('room', 'field.room', 'Room'),
-            meta('length', 'field.duration', 'Length')
-          ])
-        ],
-        entry: [
-          b.text('track', 'p', { $item: 'categories' }, { name: 'Track', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(ROW.label, true) } }),
-          linkedTitle(b, 'title'),
-          b.text('speakers', 'p', { $item: 'field.speakers' }, { name: 'Speakers', when: { $item: 'field.speakers' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.text'), fontWeight: 650 }, ...phoneOrder(ROW.people, true) } }),
-          b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } })
-        ]
-      }),
+      slides(b),
       comeAlong(b)
     ];
   }
@@ -209,14 +225,14 @@ const SPEAKER_LAYOUT = collectionLayout(
 );
 
 /**
- * The speakers: a line of introduction under the page's own heading (which the Builder draws), then the speakers as the
- * team component's portrait grid, read from the collection, with a sentence while there are none.
+ * The speakers: a line of introduction under the page's own heading (which the Builder draws), then the speakers
+ * seated behind the team component's long table, read from the collection, with a sentence while there are none.
  */
 const SPEAKERS_LAYOUT = collectionLayout(
   {
     id: 'conference-speakers',
     name: 'Conference speakers',
-    description: 'The speakers index: a short introduction, then every speaker as a square portrait with name, organisation and a one-line summary, each linking to their page.',
+    description: 'The speakers index: a short introduction, then every speaker seated behind one long table with a microphone and a name card, their organisation and a one-line summary on its cloth, each linking to their page.',
     tags: ['conference', 'speakers', 'people', 'team'],
     target: 'archive',
     kind: 'structured'
@@ -226,7 +242,7 @@ const SPEAKERS_LAYOUT = collectionLayout(
     const grid = b.place(
       'team.grid',
       { eyebrow: '', heading: '', lead: '' },
-      { id: 'speakers-grid' }
+      { id: 'speakers-grid', variant: { layout: 'panel' } }
     );
     (b.nodes[grid] as unknown as { listSources: unknown }).listSources = {
       people: {

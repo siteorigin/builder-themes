@@ -456,6 +456,19 @@
 					"label": "Page opening"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Portrait grid"
+				},
+				"panel": {
+					"label": "Behind a table, with name cards"
+				}
+			}
 		}
 	}
 }

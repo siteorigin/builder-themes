@@ -8,6 +8,10 @@
 	 * nine, which rows of four would leave with a short last row), and one or two pictured people sit side by side as
 	 * portrait-beside-text cards, so a pair fills the row. The directory's last row shares the panel's width. A person
 	 * with a link has the whole figure (portrait, name) as that link.
+	 *
+	 * Behind the table seats them as a panel at an event: each row of people behind one long table that runs past both
+	 * sides of the page, a microphone in front of each and their name on a folded card standing on the table's edge. The
+	 * role and bio are on the cloth.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -20,6 +24,7 @@
 		lead = 'A sentence or two that introduces this section and says who it is for.',
 		people,
 		variant_tone = 'default',
+		variant_layout = 'grid',
 		so_text,
 		so_editing,
 		so_oi,
@@ -38,8 +43,9 @@
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasIntro || has(people) || !!so_editing);
 
+	const panel = $derived(variant_layout === 'panel');
 	/** No one pictured: the people are listed as a directory of rows, not a grid of empty panels. */
-	const directory = $derived(has(people) && !people.some((person) => has(person.portrait)));
+	const directory = $derived(!panel && has(people) && !people.some((person) => has(person.portrait)));
 	/** One person under a heading: the two share a row on a desktop. */
 	const profile = $derived(hasIntro && has(people) && people.length === 1);
 	/** Counts that rows of four would leave short at the end (five as four and one, six as four and two) go in threes. */
@@ -56,7 +62,7 @@
 </script>
 
 {#if shown}
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, panel && 'team--layout-panel', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		<div class={['team__row', profile && 'team__row--profile', profile && so_o?.profile]}>
 			{#if hasIntro}
@@ -72,7 +78,7 @@
 			{/if}
 			{#if has(people)}
 				<div class={['team__side', 'team__side--people', profile && so_o?.profileColumn]}>
-					<ul class={['team__grid', directory && 'team__grid--directory', threes && 'team__grid--three', people.length === 4 && 'team__grid--four', !directory && people.length <= 2 && 'team__grid--pair', people.length === 1 && 'team__grid--one', so_o?.grid]}>
+					<ul class={['team__grid', directory && 'team__grid--directory', threes && 'team__grid--three', people.length === 4 && 'team__grid--four', !directory && !panel && people.length <= 2 && 'team__grid--pair', panel && 'team__grid--seated', panel && people.length === 2 && 'team__grid--two', people.length === 1 && 'team__grid--one', so_o?.grid]}>
 						{#each people as person (person.id)}
 							<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 								<div class="team__figure">
@@ -81,16 +87,21 @@
 									{:else}
 										<div class={['team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true"><span>{initialsOf(person.name)}</span></div>
 									{/if}
-								</div>
-								<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-									{#if has(person.link)}
-										<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
-									{:else}
-										<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+									{#if panel}
+										<svg class="team__microphone" viewBox="0 0 60 120" aria-hidden="true" focusable="false"><path class="team__neck" d="M20 120V76C20 52 26 42 36 32" /><rect class="team__windshield" x="35" y="4" width="22" height="34" rx="11" transform="rotate(38 46 21)" /></svg>
 									{/if}
-								</svelte:element>
-								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-								{#if has(person.bio)}<div class="team__about"><p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p></div>{/if}
+								</div>
+								<div class="team__place">
+									<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+										{#if has(person.link)}
+											<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+										{:else}
+											<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+										{/if}
+									</svelte:element>
+									{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
+									{#if has(person.bio)}<div class="team__about"><p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p></div>{/if}
+								</div>
 							</li>
 						{/each}
 					</ul>
@@ -185,6 +196,10 @@
 		min-width: 0;
 	}
 
+	/* What is said about them: each line a part of the card itself, until they sit behind a table. */
+	.team__place {
+		display: contents;
+	}
 	/* The portrait's place in the card, which the portrait fills unless it is given a width of its own. */
 	.team__figure {
 		min-width: 0;
@@ -268,7 +283,7 @@
 	:where(.team__member--linked) :global(.team__link):where(:focus-visible) {
 		outline: none;
 	}
-	.team__member:where(:has(a:focus-visible)) {
+	.team__member:where(:has(:global(a:focus-visible))) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 4px;
 		border-radius: var(--so-radius-md);
@@ -393,7 +408,7 @@
 		padding-block: var(--so-space-md);
 		border-block-start: 1px solid var(--so-color-border);
 	}
-	:where(.team__grid--directory) .team__member > :global(*) {
+	:where(.team__grid--directory) .team__place > :global(*) {
 		grid-column: 2;
 	}
 	:where(.team__grid--directory) .team__figure {
@@ -529,5 +544,170 @@
 	.team__role:where(.team--tone-opening *),
 	.team__bio:where(.team--tone-opening *) {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+
+	/*
+	 * Behind the table. Everyone in a row is as tall as the tallest, so the table's edge runs along under the portraits
+	 * and its cloth ends on one line however much is written on it.
+	 */
+	.team:where(.team--layout-panel) {
+		--team-cloth: var(--so-color-brand);
+		--team-cloth-ink: var(--so-color-on-brand);
+		isolation: isolate;
+		overflow: clip;
+	}
+	.team:where(.team--layout-panel.team--tone-opening) {
+		--team-cloth: var(--so-color-inverse);
+		--team-cloth-ink: var(--so-color-on-inverse);
+	}
+	.team__grid:where(.team__grid--seated) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-md);
+	}
+	.team__grid:where(.team__grid--seated.team__grid--one) {
+		grid-template-columns: minmax(0, 24rem);
+	}
+	.team__member:where(.team__grid--seated *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		column-gap: 0;
+		align-content: stretch;
+	}
+	/* The cloth and, along its top, the table's edge: one long table, past both sides of the page. */
+	.team__member:where(.team__grid--seated *)::before {
+		content: '';
+		grid-area: 2 / 1;
+		z-index: -1;
+		margin-inline: -100vw;
+		border-block-start: var(--so-space-xs) solid color-mix(in srgb, var(--team-cloth) 55%, var(--team-cloth-ink));
+		background: var(--team-cloth);
+	}
+	.team__member:where(.team__row--profile .team__grid--seated *)::before {
+		margin-inline: calc(-1 * var(--so-space-md));
+	}
+	/* A square seat for everyone, with a smaller portrait standing on the table in it. */
+	.team__figure:where(.team__grid--seated *) {
+		position: relative;
+		grid-area: 1 / 1;
+		display: flex;
+		align-items: flex-end;
+		aspect-ratio: 1;
+	}
+	:where(.team__grid--seated .team__figure) :global(.team__portrait),
+	.team__monogram:where(.team__grid--seated *) {
+		border-end-start-radius: 0;
+		border-end-end-radius: 0;
+	}
+	.team__monogram:where(.team__grid--seated *) {
+		align-items: center;
+		justify-content: center;
+	}
+	.team__microphone {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-start: 3%;
+		width: min(24%, 3.75rem);
+		height: auto;
+		fill: none;
+		stroke-linecap: round;
+	}
+	.team__microphone:where(:dir(rtl)) {
+		scale: -1 1;
+	}
+	.team__neck {
+		stroke: var(--so-color-inverse);
+		stroke-width: 5;
+	}
+	.team__windshield {
+		fill: var(--so-color-accent);
+		stroke: var(--so-color-inverse);
+		stroke-width: 4;
+	}
+	/* Not positioned, so a linked name reaches over the whole person; a grid item, so it still stands in front of them. */
+	.team__place:where(.team__grid--seated *) {
+		--so-surface-ink: currentColor;
+		--so-surface-ink-text: var(--team-cloth);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+		display: block;
+		grid-area: 2 / 1;
+		z-index: 1;
+		min-width: 0;
+		padding-block-end: var(--so-space-lg);
+		color: var(--team-cloth-ink);
+	}
+	/* The folded card, standing on the edge in front of them. */
+	.team__name:where(.team__grid--seated *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: center;
+		width: 92%;
+		min-height: 3.5rem;
+		margin-block: -1.75rem var(--so-space-xs);
+		margin-inline: auto;
+		padding: var(--so-space-2xs) var(--so-space-xs);
+		border-block-start: 4px solid color-mix(in srgb, var(--so-color-text) 22%, var(--so-color-surface));
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		font-size: calc(1.08 * var(--so-text-body-size));
+		text-align: center;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	/* Focus is drawn inside the white card, which reads the same on every ground. */
+	.team__member:where(.team__grid--seated *):where(:has(:global(a:focus-visible))) {
+		outline: none;
+	}
+	.team__name:where(.team__grid--seated *):where(:has(:global(a:focus-visible))) {
+		outline: 3px solid var(--so-color-text);
+		outline-offset: -7px;
+	}
+	.team__role:where(.team__grid--seated *),
+	.team__bio:where(.team__grid--seated *) {
+		color: inherit;
+		opacity: 1;
+	}
+	.team__role:where(.team__grid--seated *) {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	@container team (min-width: 560px) {
+		.team__grid:where(.team__grid--seated:not(.team__grid--one)) {
+			gap: var(--so-space-2xl) var(--so-space-lg);
+		}
+		.team__name:where(.team__grid--seated *) {
+			width: 86%;
+			font-size: var(--so-text-h3-size);
+		}
+		.team__place:where(.team__grid--seated *) {
+			padding-block-end: var(--so-space-xl);
+		}
+	}
+	@container team (min-width: 720px) {
+		.team__grid:where(.team__grid--seated.team__grid--three) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* Two people sit together in the middle of the table. */
+		.team__grid:where(.team__grid--seated.team__grid--two) {
+			width: 100%;
+			max-width: 44rem;
+			margin-inline: auto;
+		}
+	}
+	@container team (min-width: 944px) {
+		.team__grid:where(.team__grid--seated:not(.team__grid--three, .team__grid--two, .team__grid--one)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	@media (forced-colors: active) {
+		.team__microphone {
+			display: none;
+		}
+		.team__member:where(.team__grid--seated *)::before {
+			border-color: CanvasText;
+		}
+		.team__name:where(.team__grid--seated *) {
+			border: 1px solid CanvasText;
+		}
 	}
 </style>
