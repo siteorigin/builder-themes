@@ -281,34 +281,21 @@ export const REVIEW_KIT: SiteKit = siteKit(
         proofSection(b)
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe online or in print, give a year of {siteName} or find a bookshop that stocks the current issue.' }, (b) => [
-        // The page opens on the year itself, as it stands on a shelf: the last three covers, then the empty place the
-        // next issue takes.
-        b.place('layout.section', {}, {
-          variant: { tone: 'default' },
-          overrides: { root: { base: { paddingBlock: tok('space.xl') } } },
-          slots: {
-            content: [
-              b.el('shelf-intro', 'div', { name: 'Introduction', styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlockEnd: tok('space.lg') } } }, [
-                b.text('shelf-label', 'p', 'Subscribe', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-                b.text('shelf-heading', 'h1', 'Every issue, and the archive behind it', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } } })
-              ]),
-              b.el('shelf', 'div', { name: 'Shelf', styles: { base: { layout: 'grid', columns: 4, gap: tok('space.md') }, phone: { columns: 2, gap: tok('space.sm') } } }, [
-                ...([
-                  ['issue-12-cover', 'The cover of Issue 12, Common ground: a grid of garden plots on ochre'],
-                  ['issue-13-cover', 'The cover of Issue 13, Departures: railway sleepers drawn on dark green'],
-                  ['issue-14-cover', 'The cover of Issue 14, Crossings: a white bridge drawn on red']
-                ] as const).map(([id, alt]) => b.image(`shelf-${id}`, sampleImage(id, alt), { name: 'Cover', styles: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover' } })),
-                b.el('shelf-next', 'div', { name: 'The next issue', styles: { base: { layout: 'stack', justify: 'space-between', gap: tok('space.sm'), aspectRatio: '4/5', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), border: '1px solid currentColor' }, tablet: { paddingBlock: tok('space.sm'), paddingInline: tok('space.sm') }, phone: { paddingBlock: tok('space.sm'), paddingInline: tok('space.sm') } } }, [
-                  b.text('shelf-next-label', 'p', 'No. 15, Spring', { name: 'Issue', styles: { textStyle: tok('text.eyebrow') } }),
-                  b.el('shelf-next-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
-                    b.text('shelf-next-title', 'p', 'Yours in March', { name: 'Title', styles: { base: { textStyle: tok('text.h2') }, tablet: { textStyle: tok('text.h3') }, phone: { textStyle: tok('text.h3') } } }),
-                    b.text('shelf-next-note', 'p', 'In print by 20 February', { name: 'Note', styles: { textStyle: tok('text.small') } })
-                  ])
-                ])
-              ])
-            ]
-          }
-        }),
+        // The last three covers and the place the next issue takes. Without sample
+        // pictures all four are set in type from the same numbers, titles and dates.
+        b.place('blog.shelf', {
+          eyebrow: 'Subscribe',
+          heading: 'Every issue, and the archive behind it',
+          headingLevel: 'h1',
+          items: defaultItems('blog.shelf', 'items', (_item, i) => {
+            const cover = [
+              sampleImage('issue-12-cover', 'The cover of Issue 12, Common ground, with a grid of garden plots on ochre'),
+              sampleImage('issue-13-cover', 'The cover of Issue 13, Departures, with railway sleepers drawn on dark green'),
+              CROSSINGS
+            ][i];
+            return cover ? { cover } : {};
+          })
+        }, { overrides: { root: { base: { paddingBlock: tok('space.xl') } } } }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Online, in print, or as a gift',

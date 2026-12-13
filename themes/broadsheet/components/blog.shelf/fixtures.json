@@ -1,0 +1,1762 @@
+{
+	"year": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-4"
+				}
+			],
+			"eyebrow": "Subscribe",
+			"heading": "Every issue, and the archive behind it",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"catalogue": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-13"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-15"
+					},
+					"id": "vol-4"
+				}
+			],
+			"eyebrow": "Subscribe",
+			"heading": "Every issue, and the archive behind it",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "catalogue",
+			"format": "issue"
+		}
+	},
+	"upcoming": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-4"
+				}
+			],
+			"eyebrow": "Subscribe",
+			"heading": "Every issue, and the archive behind it",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 1",
+					"title": "Around the ferry",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-1"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 2",
+					"title": "After the last train",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-2"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 3",
+					"title": "All night at the mill",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-3"
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 4",
+					"title": "The reading room",
+					"note": "2020",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-4"
+					},
+					"id": "vol-4"
+				},
+				{
+					"number": "No. 5",
+					"title": "A letter home",
+					"note": "2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-5"
+					},
+					"id": "vol-5"
+				},
+				{
+					"number": "No. 6",
+					"title": "Notes from a night watch",
+					"note": "2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-6"
+					},
+					"id": "vol-6"
+				},
+				{
+					"number": "No. 7",
+					"title": "Where the grain goes",
+					"note": "2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-7"
+					},
+					"id": "vol-7"
+				},
+				{
+					"number": "No. 8",
+					"title": "The last bus",
+					"note": "2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-8"
+					},
+					"id": "vol-8"
+				},
+				{
+					"number": "No. 9",
+					"title": "Counting the bridges",
+					"note": "2022",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-9"
+					},
+					"id": "vol-9"
+				},
+				{
+					"number": "No. 10",
+					"title": "Before the tide turns",
+					"note": "2022",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-10"
+					},
+					"id": "vol-10"
+				},
+				{
+					"number": "No. 11",
+					"title": "Out on the water",
+					"note": "2022",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-11"
+					},
+					"id": "vol-11"
+				},
+				{
+					"number": "No. 12",
+					"title": "The Sunday papers",
+					"note": "2022",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-12"
+					},
+					"id": "vol-12"
+				},
+				{
+					"number": "No. 13",
+					"title": "Around the ferry",
+					"note": "2023",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-13"
+					},
+					"id": "vol-13"
+				},
+				{
+					"number": "No. 14",
+					"title": "After the last train",
+					"note": "2023",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-14"
+					},
+					"id": "vol-14"
+				},
+				{
+					"number": "No. 15",
+					"title": "All night at the mill",
+					"note": "2023",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-15"
+					},
+					"id": "vol-15"
+				},
+				{
+					"number": "No. 16",
+					"title": "The reading room",
+					"note": "2023",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-16"
+					},
+					"id": "vol-16"
+				},
+				{
+					"number": "No. 17",
+					"title": "A letter home",
+					"note": "2024",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-17"
+					},
+					"id": "vol-17"
+				},
+				{
+					"number": "No. 18",
+					"title": "Notes from a night watch",
+					"note": "2024",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-18"
+					},
+					"id": "vol-18"
+				},
+				{
+					"number": "No. 19",
+					"title": "Where the grain goes",
+					"note": "2024",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-19"
+					},
+					"id": "vol-19"
+				},
+				{
+					"number": "No. 20",
+					"title": "The last bus",
+					"note": "2024",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-20"
+					},
+					"id": "vol-20"
+				},
+				{
+					"number": "No. 21",
+					"title": "Counting the bridges",
+					"note": "2025",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-21"
+					},
+					"id": "vol-21"
+				},
+				{
+					"number": "No. 22",
+					"title": "Before the tide turns",
+					"note": "2025",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-22"
+					},
+					"id": "vol-22"
+				},
+				{
+					"number": "No. 23",
+					"title": "Out on the water",
+					"note": "2025",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-23"
+					},
+					"id": "vol-23"
+				},
+				{
+					"number": "No. 24",
+					"title": "The Sunday papers",
+					"note": "2025",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-24"
+					},
+					"id": "vol-24"
+				}
+			],
+			"columns": 6,
+			"lead": "All six years in print."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "catalogue",
+			"format": "book"
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"id": "vol-1"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "catalogue",
+			"format": "issue"
+		}
+	},
+	"one-next": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"two": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				}
+			],
+			"heading": "The first two volumes"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "covers",
+			"format": "book"
+		}
+	},
+	"three": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-3"
+				}
+			],
+			"columns": 3,
+			"heading": "The past three issues"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "catalogue",
+			"format": "issue"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"intro-only": {
+		"props": {
+			"items": [
+				{
+					"number": "",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				}
+			],
+			"eyebrow": "Subscribe",
+			"heading": "Every issue, and the archive behind it",
+			"headingLevel": "h1",
+			"lead": "Our first issue is on its way to the printer."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"missing": {
+		"props": {
+			"items": [
+				{
+					"number": "",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-4"
+				},
+				{
+					"number": "",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-5"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "catalogue",
+			"format": "issue"
+		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-13"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-15"
+					},
+					"id": "vol-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"cover-only": {
+		"props": {
+			"items": [
+				{
+					"number": "",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vol"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vol"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vol"
+					},
+					"id": "vol-3"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"decorative": {
+		"props": {
+			"items": [
+				{
+					"number": "",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "",
+					"title": "Departures",
+					"note": "",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"odd-ratios": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-4"
+				}
+			],
+			"columns": 2
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "catalogue",
+			"format": "square"
+		}
+	},
+	"long-title": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "Double number, spring and summer",
+					"title": "The night train and the stations it no longer stops at",
+					"note": "Reserve the double issue by the last Friday in March.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"id": "vol-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "covers",
+			"format": "book"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"number": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+					"title": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+					"note": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-13"
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"id": "vol-4"
+				}
+			],
+			"heading": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+			"eyebrow": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"lead": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "catalogue",
+			"format": "square"
+		}
+	},
+	"two-wide": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-4"
+				}
+			],
+			"columns": 2
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "covers",
+			"format": "issue"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:spacing": 200
+				}
+			}
+		}
+	},
+	"tight": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 1",
+					"title": "Around the ferry",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-1"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 2",
+					"title": "After the last train",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-2"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 3",
+					"title": "All night at the mill",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-3"
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 4",
+					"title": "The reading room",
+					"note": "2020",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-4"
+					},
+					"id": "vol-4"
+				},
+				{
+					"number": "No. 5",
+					"title": "A letter home",
+					"note": "2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-5"
+					},
+					"id": "vol-5"
+				}
+			],
+			"columns": 5
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "catalogue",
+			"format": "issue"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:spacing": 50
+				}
+			}
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "covers",
+			"format": "issue"
+		},
+		"overrides": {
+			"measure": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
+	},
+	"arabic": {
+		"props": {
+			"items": [
+				{
+					"number": "العدد 1",
+					"title": "نهاية الخط",
+					"note": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "العدد 2",
+					"title": "على ضفة النهر",
+					"note": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "العدد 3",
+					"title": "قاعات القراءة",
+					"note": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "العدد 4",
+					"title": "جسر المدينة",
+					"note": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-4"
+				}
+			],
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "covers",
+			"format": "issue"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"items": [
+				{
+					"number": "第1号",
+					"title": "市立図書館",
+					"note": "平日は午後十時まで開いています。",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "第2号",
+					"title": "最終電車",
+					"note": "終電のあともホームは明るい。",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "第3号",
+					"title": "橋の上から",
+					"note": "古い橋を渡ってみた。",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "vol-3"
+				}
+			],
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "catalogue",
+			"format": "book"
+		},
+		"lang": "ja"
+	},
+	"note-only": {
+		"props": {
+			"items": [
+				{
+					"number": "",
+					"title": "",
+					"note": "Sold out",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "Spring",
+					"title": "",
+					"note": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "covers",
+			"format": "issue"
+		}
+	},
+	"five": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 1",
+					"title": "Around the ferry",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-1"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 2",
+					"title": "After the last train",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-2"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 3",
+					"title": "All night at the mill",
+					"note": "2020",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-3"
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 4",
+					"title": "The reading room",
+					"note": "2020",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-4"
+					},
+					"id": "vol-4"
+				},
+				{
+					"number": "No. 5",
+					"title": "A letter home",
+					"note": "2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-5"
+					},
+					"id": "vol-5"
+				}
+			],
+			"columns": 4
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "catalogue",
+			"format": "issue"
+		}
+	},
+	"resized": {
+		"props": {
+			"items": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground, with a grid of garden plots on ochre"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					},
+					"id": "vol-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures, with railway sleepers drawn on dark green"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-13"
+					},
+					"id": "vol-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings, with a white bridge drawn on red"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"id": "vol-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "vol-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "covers",
+			"format": "issue"
+		},
+		"overrides": {
+			"title": {
+				"base": {
+					"textStyle": {
+						"token": "text.h1"
+					}
+				}
+			},
+			"words": {
+				"base": {
+					"paddingBlock": "2rem",
+					"paddingInline": "1rem"
+				}
+			}
+		}
+	}
+}

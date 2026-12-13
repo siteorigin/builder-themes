@@ -62,6 +62,23 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
     b.place('blog.posts', {}, { variant: { layout: 'standard' } }),
     b.place('cta.banner', subscribe, muted)
   ]),
+  pattern({ id: 'season-list', name: 'New books', description: 'A publisher’s spring list with three paperbacks, each ready for its cover, and a desk for review copies.', category: 'content', tags: ['books', 'shelf', 'catalogue', 'publisher', 'press', 'review copies'] }, (b) => [
+    b.place('blog.shelf', {
+      heading: 'New this spring',
+      lead: 'Three short books about a city after the last train home. Each in paperback, with a fold-out map.',
+      items: [
+        { number: 'March', title: 'The night porter', note: 'By Isobel Lawrence' },
+        { number: 'April', title: 'Behind the station clock', note: 'By Rosa Chen' },
+        { number: 'May', title: 'A city wakes', note: 'By Peter Evans' }
+      ]
+    }, { variant: { layout: 'catalogue', format: 'book' } }),
+    b.place('cta.banner', {
+      heading: 'Request a review copy',
+      lead: 'Tell us which title you’d like, where you write and where we should post the book.',
+      primaryLabel: 'Email the press desk',
+      primaryLink: { type: 'email', target: 'press@example.com' }
+    }, { variant: { layout: 'brief', tone: 'muted' } })
+  ]),
   pattern({ id: 'back-issues', name: 'Back issues', description: 'Every issue with its number, date and contents, then a notice to subscribe for the next.', category: 'content', tags: ['issues', 'archive', 'back issues', 'contents'] }, (b) => [
     b.place('blog.issues', { eyebrow: '' }),
     b.place('cta.banner', subscribe, muted)
