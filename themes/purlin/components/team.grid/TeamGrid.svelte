@@ -173,7 +173,7 @@
 		place-items: center;
 		background: var(--team-field);
 		font-family: var(--so-text-h2-family);
-		font-size: min(14cqi, 5rem);
+		font-size: min(14cqi, var(--so-text-display-size));
 		font-weight: var(--so-text-h2-weight);
 		font-stretch: var(--so-container-display-lettering, normal);
 		line-height: 1;
@@ -229,7 +229,7 @@
 		column-gap: var(--so-space-md);
 	}
 	:where(.team--layout-rows, .team--layout-directory) :is(.team__frame, .team__plate) { grid-row: 1 / span 3; align-self: start; }
-	:where(.team--layout-rows, .team--layout-directory) .team__plate { font-size: min(9cqi, 2rem); }
+	:where(.team--layout-rows, .team--layout-directory) .team__plate { font-size: min(9cqi, var(--so-text-h3-size)); }
 	:where(.team--layout-rows, .team--layout-directory) .team__name { margin: 0; border: 0; padding: 0; }
 	:where(.team--layout-directory) .team__grid { grid-template-columns: minmax(0, 1fr); }
 	@container (min-width: 46rem) {
