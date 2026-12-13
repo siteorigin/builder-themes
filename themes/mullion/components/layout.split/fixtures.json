@@ -3223,10 +3223,415 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Only the first column has content"
+					"text": "Work on paper",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The next series is on the drying rack. Join the mailing list for the open studio dates.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": []
+		},
+		"variants": {
+			"divider": "line",
+			"side": "end"
+		}
+	},
+	"empty": {
+		"variants": {
+			"tone": "muted",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [],
+			"secondary": []
+		}
+	},
+	"secondary-only": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Visit by appointment",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The studio looks out over the harbour, one floor above the print room.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"narrow": {
+		"variants": {
+			"divider": "line",
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Journal",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Choosing tiles for a small bathroom",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									}
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A small room is where tile choices show most. Large formats mean fewer grout lines, so the floor reads as one surface and the room feels wider than it measures.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We usually run one tile across the floor and up the wall behind the bath, and keep the other walls plain. It saves money as well as noise: one tile, one supplier, one delivery.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "32em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Pale grout is hard to keep clean on a floor. A mid grey close to the tile's own colour hides wear and still looks deliberate.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "32em"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "Book a consultation",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "A fixed-fee hour in your home, with a written list of what we would change and what it would cost.",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.body"
+									},
+									"maxWidth": "36em",
+									"color": {
+										"token": "color.muted"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"marginBlockStart": {
+										"token": "space.xs"
+									}
+								}
+							},
+							"children": [
+								{
+									"kind": "link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/consultation"
+									},
+									"label": "Book a visit",
+									"appearance": "primary"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "stack",
+									"gap": {
+										"token": "space.2xs"
+									}
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Fee",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "£180, taken off the design fee if you go ahead",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.body"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "stack",
+									"gap": {
+										"token": "space.2xs"
+									}
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Where",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Marlow and within 25 miles",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.body"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			},
+			"measure": {
+				"base": {
+					"maxWidth": "34rem"
+				}
+			}
+		}
+	},
+	"nested": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Studio services",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "From first visit to final drawings",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We start on site. It helps us see which rooms already work and where to bring in more light.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.table",
+					"props": {
+						"caption": "Design stages",
+						"rowHeaders": true
+					}
+				}
+			]
 		}
 	}
 }
