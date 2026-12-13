@@ -483,6 +483,9 @@ describe("Broadsheet's content", () => {
     expect(placed.some((n) => n.definitionId.endsWith('hero.centered'))).toBe(false);
     // The masthead's This week and each edition on Home lead to that edition's published stories.
     const stories = Object.values(s.collections.stories.entries);
+    // This week has its front-page story, and Home's lists have stories to show.
+    expect(stories.filter((e) => e.terms?.categories?.includes('front') && e.terms?.tags?.includes('no-412'))).toHaveLength(1);
+    expect(placed.filter((n) => n.definitionId.endsWith('blog.posts')).map((n) => n.props.category)).toEqual(['town', 'notes']);
     const editions = placed.find((n) => n.definitionId.endsWith('blog.issues'))!.props.items as Array<{ link: LinkValue }>;
     expect(header(s).props.startLink).toEqual(editions[0].link);
     expect(editions[0].link).toMatchObject({ term: { id: placed[0].props.tag } });

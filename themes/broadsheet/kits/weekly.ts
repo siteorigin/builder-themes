@@ -6,8 +6,8 @@
  *
  * Home is this week's paper: its front-page story, two stories from around town, the last two editions with what was in
  * them, the Monday email, the newsroom's notebook and how readers pay for it. Every list on Home is held to this week's
- * edition by its tag, so a story filed for next week waits until the editor turns the page: each Thursday the issue line
- * and the desk's note, the edition tag on Home's three lists, the edition rows, and the masthead's and footer's This
+ * edition by its tag, so a story filed for next week waits until the editor turns the page: each Thursday, once the new
+ * edition's stories carry its tag (its lead under Front page), the issue line and the desk's note, the edition tag on Home's three lists, the edition rows, and the masthead's and footer's This
  * week move on together (THIS_WEEK and LAST_WEEK below seed them). About is who reports and how a correction is made;
  * Support the rates; Tips the form and the desks; Search the stories.
  */
@@ -71,7 +71,7 @@ export const WEEKLY_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'In print',
           headingLevel: 'h2',
-          lead: 'Sixteen pages every Thursday: $1.50 in the shops on the high street, or posted to members.',
+          lead: 'Sixteen pages every Thursday: $1.50 in the shops on the high street, or posted to members on the yearly rate.',
           items: [
             {
               number: THIS_WEEK.number,
