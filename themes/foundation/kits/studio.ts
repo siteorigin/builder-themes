@@ -61,7 +61,7 @@ const lamplight = (shade: string) => {
 const UNDER_THE_LAMP = 'We set\nthe lamp when\nyou are sitting down';
 
 /** A phone number or an address in a line of its own, as tall as a thumb. */
-const DIRECT_LINK = { base: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } };
+const DIRECT_LINK = { base: { textStyle: tok('text.h2'), customCss: 'display: inline-flex; align-items: center; min-height: 44px' } };
 
 /** The words on the page's own measure, beside pictures that run to the window's edges. */
 const ACROSS: ResponsiveStyles['base'] = { width: 'fill', maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') };
@@ -338,7 +338,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.el('visit', 'section', { name: 'Talk to the studio', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') } } }, [
           b.el('visit-details', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: tok('container.reading'), marginInline: 'auto' } } }, [
             b.text('talk', 'p', 'Prefer to talk it through with Hannah, Sofia or Marcus?', { name: 'Words', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }),
-            b.el('direct', 'div', { name: 'Phone and email', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg') } } }, [
+            b.el('direct', 'div', { name: 'Phone and email', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xl') } } }, [
               b.link('call', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: DIRECT_LINK }),
               b.link('write', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: DIRECT_LINK })
             ])

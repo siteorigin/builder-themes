@@ -205,7 +205,7 @@ describe('the Business kit', () => {
     const sections = (pageId: string) => instances(s, pageId).filter((n) => s.pages[pageId].rootIds.includes(n.id));
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
     expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'pricing.menu', 'cta.banner']);
-    expect(ids(about.id)).toEqual(['hero.screenshot', 'team.grid', 'media.gallery', 'content.text', 'cta.banner']);
+    expect(ids(about.id)).toEqual(['hero.screenshot', 'media.gallery']);
     expect(ids(contact.id)).toEqual(['hero.screenshot', 'hero.screenshot', 'faq.list']);
 
     const [hero, finished, prices, cta] = sections(home.id);
@@ -233,19 +233,15 @@ describe('the Business kit', () => {
     expect(cta.variants).toEqual({ layout: 'start', tone: 'muted' });
     expect(cta.props).toMatchObject({ heading: 'Bring a sketch. A napkin will do.', primaryLabel: 'Tell us about it', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
 
-    const [table, team, turned, story, invitation] = sections(about.id);
+    const [table, turned] = sections(about.id);
     expect(table.props).toMatchObject({ heading: 'A wet Tuesday at the table' });
-    // The three of them are pictured together at work, so the list under it is names and roles alone.
+    // The three of them are pictured together at work, and named by what each is doing in the picture.
     expect((table.props.image as ImageValue).assetId).toBe(picture('team'));
-    expect((team.props.people as Array<{ name: string; role: string; portrait: ImageValue | null }>).map((p) => [p.name, p.role, p.portrait?.assetId ?? null])).toEqual([
-      ['Hannah Wells', 'Founder & lead designer', null],
-      ['Marcus Lee', 'Project manager', null],
-      ['Sofia Alvarez', 'Interior designer', null]
-    ]);
+    const words = Object.values(about.nodes).flatMap((n) => (n.kind === 'text' ? [n.text] : []));
+    expect(words).toEqual(expect.arrayContaining(['Hannah Wells', ' (Founder & lead designer)', 'Marcus Lee', ' (Project manager)', 'Sofia Alvarez', ' (Interior designer)', 'Our first table was four feet wide']));
     // One room in card twice, its table turned between them.
     expect((turned.props.images as Array<{ image: ImageValue }>).map((i) => i.image.assetId)).toEqual([picture('table-long'), picture('table-turned')]);
-    expect(story.props).toMatchObject({ heading: 'It began at one kitchen table' });
-    expect(invitation.props).toMatchObject({ primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
+    expect(Object.values(about.nodes).flatMap((n) => (n.kind === 'link' ? [[n.label, n.link]] : []))).toEqual([['Arrange a call', { type: 'page', target: contact.id }]]);
     // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint.
     const [visit] = sections(contact.id);
     expect(visit.props).toMatchObject({ heading: 'Look for the green door' });
