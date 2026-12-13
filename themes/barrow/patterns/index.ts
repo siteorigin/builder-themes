@@ -109,6 +109,9 @@ export const BARROW_PATTERNS: Pattern[] = [
       }))
     }, { variant: { frame: 'square', tone: 'muted' } })
   ]),
+  pattern({ id: 'brew-by-weight', name: 'Brew by weight', description: 'A recipe scale for filter coffee, press and espresso. Enter either weight to find the other, then print all three recipes together.', category: 'content', tags: ['coffee', 'brew', 'weight', 'recipe', 'scale', 'calculator'] }, (b) => [
+    b.place('content.ratio', { eyebrow: 'Brewing by weight' }, muted)
+  ]),
   pattern({ id: 'steps-and-comparison', name: 'Steps and comparison', description: 'The steps of a routine or a recipe, then a table comparing the products or methods.', category: 'content', tags: ['guide', 'routine', 'steps', 'compare', 'preparation'] }, (b) => [
     b.place('content.steps', {}, muted),
     b.place('data.table', brewSheet())

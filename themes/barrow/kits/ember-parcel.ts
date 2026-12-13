@@ -9,7 +9,7 @@
  *   /shop/                              Shop: every category, then the filtered catalogue
  *   /collections/single-origin|blends-and-decaf|brewing-gear/   Collection pages: the sample categories
  *   /products/lantern-honey/            Product: origin, process, roast, notes, grind by brew method
- *   /brewing/                           Preparation guide: ratios and steps by method
+ *   /brewing/                           Preparation guide: grind sizes and an adjustable recipe by method
  *   /brew-guides/                       Local editorial collection "Brew guides" (index); /brew-guides/<slug>/ its three entries
  *   /producers/                         Local editorial collection "Producers" (index); /producers/<slug>/ its two entries
  *   /about/                             The roastery
@@ -77,7 +77,7 @@ const recipe = (b: ContentBuilder, handle: string): string[] => {
       eyebrow: '',
       heading: espresso ? '18\u00a0g in, 36\u00a0g\u00a0out' : '15\u00a0g of coffee, 240\u00a0g of water',
       headingLevel: 'h2',
-      lead: espresso ? 'Ground very fine, in 25 to 30 seconds. Change the grind, never the weights.' : handle === 'stoneware-mug' ? 'Ground medium, poured over in three minutes. It fills the mug and leaves room for milk.' : 'Ground medium, poured over in three minutes. That is one good mug.',
+      lead: espresso ? 'Grind very fine. Aim for 25 to 30 seconds, adjusting the grind while you keep both weights steady.' : handle === 'stoneware-mug' ? 'Ground medium, poured over in three minutes. It fills the mug and leaves room for milk.' : 'Ground medium, poured over in three minutes. That is one good mug.',
       primaryLabel: espresso ? 'Brewing by method' : 'Pour-over and the rest',
       primaryLink: pageLink('brewing'),
       secondaryLabel: '',
@@ -226,7 +226,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       ),
       kitPage({ key: 'brewing', title: 'Brewing', route: '/brewing/', description: 'How to brew coffee at home, from {siteName}.' }, (b) => [
         // What each method needs, seen before it is read: the same coffee at four settings, coarse to powder, on one sheet.
-        b.place('intro.page', { eyebrow: '', heading: 'Start with the grind', lead: 'Coarse for a French press, close to powder for espresso. Then weigh the coffee and the water.' }, { variant: { layout: 'wide' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'Start with the grind', lead: 'Coarse for a French press, close to powder for espresso. Match the grind to the brewer, then weigh out a recipe.' }, { variant: { layout: 'wide' } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
@@ -239,6 +239,16 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { image: sampleImage('ember-grind-powder', 'Very finely ground coffee, close to powder, on orange paper'), title: 'Espresso', description: 'Very fine. 1\u00a0:\u00a02, coffee to espresso. 25\u00a0to\u00a030\u00a0seconds.', linkLabel: '', link: NO_LINK }
           ]
         }, { variant: { tone: 'inverse', cards: 'frames', layout: 'four-columns' }, overrides: { cardFrame: { base: { aspectRatio: '1/1' } }, cardTitle: { base: { textStyle: { token: 'text.h2' } } } } }),
+        b.place('content.ratio', {
+          eyebrow: 'Brewing by weight',
+          heading: 'How much coffee?',
+          instructions: 'Set either weight to adjust the other. Use the weight in the cup for espresso.',
+          methods: defaultItems('content.ratio', 'methods', (method) => {
+            if (method.name === 'Espresso') return { actionLabel: 'House espresso', actionLink: productRoute('house-espresso') };
+            if (method.name === 'French press') return { actionLabel: 'Lantern, honey process', actionLink: productRoute('lantern-honey') };
+            return { actionLabel: 'House filter', actionLink: productRoute('house-filter') };
+          })
+        }),
         b.place('content.guide', {
           heading: 'Change one thing at a time',
           headingLevel: 'h2',

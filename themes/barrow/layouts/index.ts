@@ -168,7 +168,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     }, { variant: { layout: 'stacked' } })
   ]),
   pageLayout({ id: 'guide', name: 'Guide', description: 'A how-to page: the title beside a picture, the steps and a comparison table, ending with the products it uses.', category: 'other', tags: ['guide', 'how to', 'steps', 'routine', 'brewing'] }, (b) => [
-    b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', image: sampleImage('ember-pull') }, { variant: { layout: 'media-start' } }),
+    b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', image: sampleImage('ember-bloom') }, { variant: { layout: 'media-start' } }),
     b.place('content.steps', {}, muted),
     b.place('data.table', brewSheet()),
     b.place('shop.product-grid', { heading: 'What you need', pageSize: 4 }, muted)
