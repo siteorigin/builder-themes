@@ -222,14 +222,14 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   ]),
 
   // Shop.
-  pattern({ id: 'back-issue-list', name: 'Back issue catalogue', description: 'One issue per row with an uncropped cover, price and order button. Sort by date or price and filter the collection.', category: 'shop', tags: ['shop', 'books', 'catalogue', 'issues', 'editions', 'shopify'] }, (b) => [
+  pattern({ id: 'back-issue-list', name: 'Back issue catalogue', description: 'One issue per row with an uncropped cover, price and order button. Sort by date or price and filter the collection.', category: 'commerce', tags: ['shop', 'books', 'catalogue', 'issues', 'editions', 'shopify'] }, (b) => [
     b.place('shop.product-grid', {
       heading: 'Back issues in print',
       lead: 'Choose a single issue or order several together. We post on Tuesdays and Fridays.',
       source: 'collection', sort: 'newest', pictureFit: 'whole', quickAdd: true, pageSize: 8
     }, { variant: { layout: 'list' }, slots: { filters: [b.place('shop.collection-filters', { compactSort: true })] } })
   ]),
-  pattern({ id: 'shop-index', name: 'Shop directory', description: 'A numbered index of departments with an initial for each. Suits collections without pictures.', category: 'shop', tags: ['shop', 'index', 'directory', 'collections', 'shopify'] }, (b) => [
+  pattern({ id: 'shop-index', name: 'Shop directory', description: 'A numbered index of departments with an initial for each. Suits collections without pictures.', category: 'commerce', tags: ['shop', 'index', 'directory', 'collections', 'shopify'] }, (b) => [
     b.place('shop.collection-grid', { heading: 'Departments', lead: '', count: 12 }, { variant: { layout: 'index' } })
   ]),
 
