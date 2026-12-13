@@ -281,7 +281,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "links"
 		}
 	},
 	"variantAxes": {
