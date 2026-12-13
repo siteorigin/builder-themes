@@ -248,5 +248,96 @@
 			"tone": "default",
 			"layout": "list"
 		}
+	},
+	"controls-compact": {
+		"props": {
+			"heading": "Shop the back issues",
+			"lead": "",
+			"pictureFit": "whole",
+			"showCollections": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"compactSort": true
+					}
+				}
+			]
+		}
+	},
+	"controls-quiet": {
+		"props": {
+			"heading": "Shop the back issues",
+			"lead": "",
+			"pictureFit": "whole",
+			"showCollections": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "list"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showCounts": false
+					}
+				}
+			]
+		}
+	},
+	"controls-availability": {
+		"props": {
+			"heading": "Shop the back issues",
+			"lead": "",
+			"pictureFit": "whole",
+			"showCollections": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showPriceRange": false,
+						"showSort": false
+					}
+				}
+			]
+		}
+	},
+	"controls-arabic": {
+		"props": {
+			"heading": "Shop the back issues",
+			"lead": "",
+			"pictureFit": "whole",
+			"showCollections": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"compactSort": true,
+						"showCounts": false
+					}
+				}
+			]
+		},
+		"lang": "ar"
 	}
 }

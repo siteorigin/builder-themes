@@ -21,10 +21,54 @@
 			"label": "Show sorting",
 			"default": true
 		},
+		"compactSort": {
+			"type": "boolean",
+			"label": "Always use a dropdown",
+			"default": false,
+			"description": "Use one dropdown on wide screens too. Narrow columns always have one.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSort",
+						"equals": true
+					}
+				}
+			]
+		},
 		"showFilters": {
 			"type": "boolean",
 			"label": "Show filters",
 			"default": true
+		},
+		"showCounts": {
+			"type": "boolean",
+			"label": "Show product counts",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFilters",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showPriceRange": {
+			"type": "boolean",
+			"label": "Include a price range",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFilters",
+						"equals": true
+					}
+				}
+			],
+			"description": "Show minimum and maximum prices when the collection offers this filter."
 		}
 	},
 	"parts": {
