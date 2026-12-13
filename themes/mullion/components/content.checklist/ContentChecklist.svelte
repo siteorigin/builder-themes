@@ -39,7 +39,9 @@
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const available = $derived(tasks.length > 0);
 	const empty = $derived(!intro && !available && !slot_resources && !has(note));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
+	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const itemHeading = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
 
 	// Keep each mark with its own item, including when the author reorders the list.
 	let checked = $state([]);

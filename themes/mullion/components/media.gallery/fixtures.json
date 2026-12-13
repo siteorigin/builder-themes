@@ -3150,6 +3150,17 @@
 			"heading": "The walk out"
 		}
 	},
+	"page-without-samples": {
+		"variants": {
+			"layout": "contact"
+		},
+		"props": {
+			"heading": "Twenty pictures, two hours",
+			"headingLevel": "h1",
+			"lead": "Portrait sessions, commercial days and longer commissions.",
+			"images": []
+		}
+	},
 	"no-files": {
 		"props": {
 			"images": [

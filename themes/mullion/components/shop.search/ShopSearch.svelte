@@ -51,8 +51,9 @@
 	const products = $derived(found.value?.products ?? found.value?.nodes ?? []);
 	const links = $derived(found.value?.collections ?? []);
 	const total = $derived(products.length + links.length);
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
-	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
+	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const cardLevel = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
 
 	onMount(() => input && rememberSearch(input, search.history));
 

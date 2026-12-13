@@ -168,7 +168,9 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// Each entry's title is a heading a level under the section's (Heading 6 at most, in the Builder's own form), so a
 	// visitor can move from work to work by heading.
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
+	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const itemHeading = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	// The slot's shape (width over height) where a layout cuts its pictures to one; none where each keeps its own.
 	const slot = $derived(

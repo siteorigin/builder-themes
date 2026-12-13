@@ -52,8 +52,9 @@
 	const first = $derived(items?.find(complete));
 	const open = $derived(variant_layout === 'columns' || variant_layout === 'labels');
 	const hasPicture = $derived(variant_layout === 'picture' && (has(image) || so_editing === true));
-	/** An answer shown open has a heading of its own, one level below the section's (Heading 6 at most). */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (hasIntro ? 1 : 0), 6)}`);
+	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
+	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const itemHeading = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 

@@ -46,8 +46,9 @@
 	const text = visitorText();
 	// The section's anchor names its view in the page's address, so two grids of one collection keep their own.
 	const grid = productGrid(() => ({ source, collection, products, pageSize, sort, address: so_id }));
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
-	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
+	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const cardLevel = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
 </script>
 
 {#if grid.status !== 'idle' || has(storeNotice)}

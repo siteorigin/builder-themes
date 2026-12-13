@@ -41,7 +41,7 @@
 
 	const uid = $props.id();
 	// A picture not chosen yet holds its place while the page is edited; on the site it is left out (with its caption),
-	// so the rest pair among themselves and a gallery with none draws nothing.
+	// so the rest pair among themselves. Keep a page's title when it starts without sample pictures.
 	const shown = $derived((Array.isArray(images) ? images : []).filter((item) => so_editing === true || has(item?.image)));
 	const settle = $derived(imageEntrance === 'settle');
 	// Whether a picture is upright, from the dimensions the runtime gives it; unknown counts as not.
@@ -124,8 +124,7 @@
 	);
 </script>
 
-<!-- Published with no pictures there is no gallery, and no heading over nothing. -->
-{#if has(shown) || so_editing === true}
+{#if has(shown) || so_editing === true || (headingLevel === 'h1' && has(heading))}
 <section
 	class={[
 		'gallery',
@@ -521,6 +520,9 @@
 	.gallery:where(.gallery--layout-contact) {
 		padding-block-start: 0;
 		padding-inline: 0;
+	}
+	.gallery:where(.gallery--layout-contact:not(:has(.gallery__grid))) {
+		padding-block-start: var(--nested-band, var(--so-space-2xl));
 	}
 	.gallery__inner:where(.gallery--layout-contact *) {
 		container-type: inline-size;
