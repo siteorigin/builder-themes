@@ -127,32 +127,39 @@ function requirement(b: B, lower: boolean): string {
 
 function dependencies(b: B): string[] {
   return [
-    b.el('header', 'header', { name: 'Service and dependencies', styles: {
-      base: { background: tok('color.background'), color: tok('color.text'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section') },
-      phone: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl') }
+    // The event as it looks on the day, with its words beside it; then what it depends on.
+    b.el('header', 'header', { name: 'Service and event', styles: {
+      base: { layout: 'stack', background: tok('color.background'), color: tok('color.text') },
+      desktop: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto' }
     } }, [
-      b.el('header-column', 'div', { name: 'Opening', styles: { base: column({ gap: tok('space.2xl') }), phone: { gap: tok('space.lg') } } }, [
-        b.el('heading', 'div', { name: 'Service', styles: { base: { layout: 'row', wrap: true, align: 'center', justify: 'space-between', columnGap: tok('space.md') } } }, [
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Service name', styles: { base: { textStyle: tok('text.h1'), color: tok('color.brand'), fontWeight: '500', minWidth: '0' }, phone: { customCss: 'font-size: clamp(1.875rem, 6vw, 2.375rem)' } } }),
+      b.el('heading', 'div', { name: 'Service', styles: {
+        base: { layout: 'stack', gap: tok('space.lg'), minWidth: '0', paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') },
+        desktop: { justify: 'space-between', customCss: 'padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))' }
+      } }, [
+        b.el('name', 'div', { name: 'Name', styles: { base: { layout: 'row', wrap: true, align: 'center', justify: 'space-between', columnGap: tok('space.md') } } }, [
+          b.text('title', 'h1', { $entry: 'title' }, { name: 'Service name', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), minWidth: '0' } } }),
           b.el('back', 'div', { name: 'Index', link: collectionLink('services'), styles: {
             base: { textStyle: tok('text.small'), fontWeight: '600', customCss: `display: flex; align-items: center; min-height: 44px; ${LINK}` },
             'base:hover': { textDecorationThickness: '2px' }
           } }, [b.text('back-name', 'span', 'All services')])
         ]),
-        b.el('drawing', 'section', { name: 'What depends on what', ariaLabel: 'What depends on what', when: field('event'), styles: {
-          base: { customCss: 'display: grid; grid-template-columns: 33% minmax(0, 1fr); align-items: center' },
-          phone: { customCss: 'grid-template-columns: minmax(0, 1fr)' }
-        } }, [
-          b.text('event', 'h2', field('event'), { name: 'Everyday event', styles: {
-            base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(2.5rem, 5.4vw, 4.5rem); letter-spacing: -0.04em; padding-inline-end: var(--so-space-lg)' },
-            phone: { customCss: 'font-size: clamp(2.25rem, 10.6vw, 3.5rem); padding-inline-end: 0; text-align: center; padding-block-end: var(--so-space-lg)' }
-          } }),
-          b.el('branches', 'div', { name: 'Two requirements', collapseEmpty: true, styles: {
-            base: { customCss: STACK },
-            phone: { customCss: 'grid-auto-flow: column; grid-template-columns: none; grid-template-rows: auto auto auto; grid-auto-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--so-space-xs))' }
-          } }, [requirement(b, false), requirement(b, true)])
-        ])
-      ])
+        b.text('event', 'h2', field('event'), { name: 'Everyday event', when: field('event'), styles: {
+          base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(2.5rem, 5.8vw, 6rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance' }
+        } })
+      ]),
+      b.image('moment', field('moment'), { name: 'What it looks like', when: field('moment'), styles: {
+        base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', order: '-1', customCss: 'display: block' },
+        desktop: { order: '0', width: '56vw', customCss: 'display: block; min-height: 100%; max-height: 52rem' }
+      } })
+    ]),
+    b.el('drawing', 'section', { name: 'What depends on what', ariaLabel: 'What depends on what', when: field('event'), styles: {
+      base: { background: tok('color.background'), color: tok('color.text'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.2xl') },
+      phone: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl') }
+    } }, [
+      b.el('branches', 'div', { name: 'Two requirements', collapseEmpty: true, styles: {
+        base: column({ customCss: STACK }),
+        phone: { customCss: 'grid-auto-flow: column; grid-template-columns: none; grid-template-rows: auto auto auto; grid-auto-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--so-space-xs))' }
+      } }, [requirement(b, false), requirement(b, true)])
     ])
   ];
 }
@@ -232,7 +239,7 @@ function otherServices(b: B): string[] {
 export const IT_SERVICE_ENTRY = entryLayout({
   id: 'it-services-service-entry',
   name: 'Service',
-  description: 'An everyday task branches into its requirements and their inputs. The service terms, a practical question and related services follow.',
+  description: 'An everyday event in a picture and a few large words, then the requirements it branches into and their inputs. The service terms, a practical question and related services follow.',
   tags: ['service', 'it', 'managed services'],
   kicker: 'Service',
   head: dependencies,
