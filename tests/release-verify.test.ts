@@ -114,13 +114,23 @@ describe('verify.mjs, on a downloaded artifact', () => {
     writeFileSync(a.published, JSON.stringify({ themes: [{ id: 'alpha', version: '1.0.0' }, { id: 'beta', version: '2.1.0' }], trustedKeyIds: [KEY] }));
     writeFileSync(a.digests, JSON.stringify({ 'beta@2.1.0': 'd'.repeat(64) }));
     const out = join(a.root, 'verification.json');
-    const run = verify(a, ['--json', out]);
+    // The option is taken wherever it stands, the positional arguments around it.
+    const run = node('verify.mjs', ['--json', out, a.dir, COMMIT, BUILDER, KEY, a.published, a.digests]);
     expect(run.status).toBe(0);
     const result = JSON.parse(readFileSync(out, 'utf8'));
     expect(result.ok).toBe(true);
-    expect(result.plan).toMatchObject({ commit: COMMIT, builder: BUILDER, keyId: KEY, themes: [{ id: 'alpha', version: '1.0.0' }, { id: 'beta', version: '2.1.0' }] });
-    const record = JSON.parse(readFileSync(join(a.dir, 'alpha', 'release.json'), 'utf8'));
-    expect(result.releases).toEqual([{ id: 'alpha', version: '1.0.0', archive: record.archive, manifestDigest: record.manifestDigest, keyId: KEY, alreadyPublished: false }]);
+    expect(result.plan).toEqual({
+      commit: COMMIT,
+      builder: BUILDER,
+      keyId: KEY,
+      themes: [{ id: 'alpha', version: '1.0.0' }, { id: 'beta', version: '2.1.0' }],
+      catalogue: { 'beta@2.1.0': 'd'.repeat(64) }
+    });
+    const bytes = readFileSync(join(a.dir, 'alpha', 'release.json'));
+    const record = JSON.parse(bytes.toString());
+    expect(result.releases).toEqual([
+      { id: 'alpha', version: '1.0.0', archive: record.archive, manifestDigest: record.manifestDigest, keyId: KEY, alreadyPublished: false, recordSha256: sha256(bytes) }
+    ]);
     expect(result.skipped).toEqual([{ id: 'beta', version: '2.1.0', manifestDigest: 'd'.repeat(64) }]);
     expect(result.lines).toEqual(run.out.trim().split('\n'));
   });
@@ -133,6 +143,16 @@ describe('verify.mjs, on a downloaded artifact', () => {
     const result = JSON.parse(readFileSync(out, 'utf8'));
     expect(result.ok).toBe(false);
     expect(result.releases.map((r: { id: string }) => r.id)).toEqual(['alpha']);
+    expect(result.lines.filter((l: string) => l.startsWith('FAIL  beta 2.1.0: archive SHA-256 differs from release.json'))).toHaveLength(1);
+  });
+
+  it('records a release the catalogue already lists at the same digest as already published', () => {
+    const a = artifact([{ id: 'alpha', version: '1.0.0' }]);
+    const record = JSON.parse(readFileSync(join(a.dir, 'alpha', 'release.json'), 'utf8'));
+    writeFileSync(a.digests, JSON.stringify({ 'alpha@1.0.0': record.manifestDigest }));
+    const out = join(a.root, 'verification.json');
+    expect(verify(a, ['--json', out]).status).toBe(0);
+    expect(JSON.parse(readFileSync(out, 'utf8')).releases[0].alreadyPublished).toBe(true);
   });
 });
 
@@ -166,7 +186,8 @@ describe('verified.mjs, on the verify job\'s result', () => {
     const run = verified(dir, a);
     const alpha = JSON.parse(readFileSync(join(a.dir, 'alpha', 'release.json'), 'utf8'));
     expect(run.out).toContain(`ok    alpha 1.0.0: alpha-1.0.0.sopack, ${alpha.archive.bytes} bytes, sha256 ${alpha.archive.sha256}, manifest ${alpha.manifestDigest}, ${KEY}`);
-    expect(run.out).toContain('ok    beta 2.1.0');
+    const beta = JSON.parse(readFileSync(join(a.dir, 'beta', 'release.json'), 'utf8'));
+    expect(run.out).toContain(`ok    beta 2.1.0: beta-2.1.0.sopack, ${beta.archive.bytes} bytes, sha256 ${beta.archive.sha256}, manifest ${beta.manifestDigest}, ${KEY}`);
     expect(run.out).toContain(`verified from sopack-release artifact 1234, sha256 ${'e'.repeat(64)}`);
     expect(run.status).toBe(0);
     // Catalogue matches the releases it downloaded instead of the copies.
@@ -181,6 +202,42 @@ describe('verified.mjs, on the verify job\'s result', () => {
       ['key', (dir) => edit(dir, (r) => (r.plan.keyId = 'other')), 'verified against key ID other'],
       ['themes', (dir) => edit(dir, (r) => (r.plan.themes[1].version = '2.0.0')), 'verified against the themes'],
       ['no artifact', (dir) => edit(dir, (r) => delete r.artifact), 'names no sopack-release artifact'],
+      ['artifact digest', (dir) => edit(dir, (r) => (r.artifact.digest = 'sha256:short')), 'names no sopack-release artifact'],
+      ['not a result', (dir) => edit(dir, (r) => delete r.plan.themes), 'verification.json is not a verify.mjs result'],
+      ['a null row', (dir) => edit(dir, (r) => r.releases.push(null)), 'verification.json is not a verify.mjs result'],
+      [
+        'catalogue digest moved',
+        (dir, a) => (edit(dir, (r) => (r.plan.catalogue['beta@2.1.0'] = 'c'.repeat(64))), writeFileSync(a.digests, JSON.stringify({ 'beta@2.1.0': 'd'.repeat(64) }))),
+        'the catalogue listed it as'
+      ],
+      [
+        'released over a listed version',
+        (dir, a) => {
+          edit(dir, (r) => (r.plan.catalogue['beta@2.1.0'] = 'c'.repeat(64)));
+          writeFileSync(a.digests, JSON.stringify({ 'beta@2.1.0': 'c'.repeat(64) }));
+        },
+        'the catalogue snapshot lists it as manifest'
+      ],
+      [
+        'skipped at another version',
+        (dir, a) => {
+          edit(dir, (r) => (r.plan.catalogue['beta@2.1.0'] = 'd'.repeat(64), r.releases.pop(), r.skipped.push({ id: 'beta', version: '2.0.0', manifestDigest: 'd'.repeat(64) })));
+          writeFileSync(a.digests, JSON.stringify({ 'beta@2.1.0': 'd'.repeat(64) }));
+          rmSync(join(dir, 'beta'), { recursive: true });
+        },
+        'beta: skipped at 2.0.0'
+      ],
+      [
+        'a copy that differs elsewhere',
+        (dir) => writeFileSync(join(dir, 'alpha', 'release.json'), JSON.stringify({ ...JSON.parse(readFileSync(join(dir, 'alpha', 'release.json'), 'utf8')), offers: {} })),
+        'alpha 1.0.0: its release.json is not, byte for byte, the one verified'
+      ],
+      [
+        'another archive',
+        (dir) => edit(dir, (r) => (r.releases[0].archive.bytes += 1)),
+        'alpha 1.0.0: its release.json is not the one verified'
+      ],
+      ['releases not a folder', (dir, a) => ['--releases', join(a.dir, 'alpha', 'release.json')], 'is not a folder of releases'],
       ['missing row', (dir) => edit(dir, (r) => r.releases.pop()), 'beta 2.1.0: neither released nor skipped'],
       ['repeated row', (dir) => edit(dir, (r) => r.releases.push(r.releases[0])), 'listed more than once'],
       [
@@ -219,13 +276,25 @@ describe('verified.mjs, on the verify job\'s result', () => {
     expect(run.out).toContain('skip  beta 2.1.0: already in the catalogue');
     expect(run.status).toBe(0);
   });
+
+  it('passes a release of a version the catalogue already lists as the same release', () => {
+    const a = artifact([{ id: 'alpha', version: '1.0.0' }]);
+    const record = JSON.parse(readFileSync(join(a.dir, 'alpha', 'release.json'), 'utf8'));
+    writeFileSync(a.digests, JSON.stringify({ 'alpha@1.0.0': record.manifestDigest }));
+    const run = verified(verification(a), a);
+    expect(run.out).toContain('ok    alpha 1.0.0 (already published, same release)');
+    expect(run.status).toBe(0);
+  });
 });
 
 describe('published-themes.ts --catalogue, the plan the release run is built and verified on', () => {
   /** Serve `index` as the catalogue's signed index (its payload base64), or 404 when it is null, for one run of the script. */
+  let requests = 0;
   async function withCatalogue(index: unknown, args: string[]) {
+    requests = 0;
     const { createServer } = await import('node:http');
     const server = createServer((req, res) => {
+      requests++;
       if (index === null || req.url !== '/index.json') return res.writeHead(404).end();
       res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ payload: Buffer.from(JSON.stringify(index)).toString('base64') }));
     });
@@ -255,6 +324,8 @@ describe('published-themes.ts --catalogue, the plan the release run is built and
     expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({ [`${first.id}@${first.version}`]: 'd'.repeat(64), 'retired@0.1.0': 'c'.repeat(64) });
     const ids = JSON.parse(run.out.trim().split('\n').at(-1)!);
     expect(ids).toEqual(PUBLISHED_THEMES.filter((t) => t !== first).map((t) => t.id));
+    // One read of the index for both: the themes to build and the snapshot they are verified against.
+    expect(requests).toBe(1);
   }, 60_000);
 
   it('writes an empty snapshot while the catalogue has no index', async () => {
@@ -262,5 +333,20 @@ describe('published-themes.ts --catalogue, the plan the release run is built and
     const run = await withCatalogue(null, ['--unreleased', '--catalogue', file]);
     expect(run.status, run.out).toBe(0);
     expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({});
+    const { PUBLISHED_THEMES } = await import('@themes/index');
+    expect(JSON.parse(run.out.trim().split('\n').at(-1)!)).toEqual(PUBLISHED_THEMES.map((t) => t.id));
+  }, 60_000);
+
+  it('builds every published theme with --catalogue alone, and reads nothing without it', async () => {
+    const { PUBLISHED_THEMES } = await import('@themes/index');
+    const [first] = PUBLISHED_THEMES;
+    const file = join(scratch(), 'catalogue.json');
+    const index = { themes: [{ id: first.id, releases: [{ version: first.version, digest: 'd'.repeat(64) }] }] };
+    const alone = await withCatalogue(index, ['--catalogue', file]);
+    expect(JSON.parse(alone.out.trim().split('\n').at(-1)!)).toEqual(PUBLISHED_THEMES.map((t) => t.id));
+    expect(Object.keys(JSON.parse(readFileSync(file, 'utf8')))).toEqual([`${first.id}@${first.version}`]);
+    const plain = await withCatalogue(index, []);
+    expect(JSON.parse(plain.out.trim().split('\n').at(-1)!)).toEqual(PUBLISHED_THEMES.map((t) => t.id));
+    expect(requests).toBe(0);
   }, 60_000);
 });

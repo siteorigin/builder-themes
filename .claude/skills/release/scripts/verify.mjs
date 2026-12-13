@@ -11,7 +11,8 @@
  *     [catalogue-digests.json] [--json <file>]
  *
  * Prints one line per release and exits 1 if any check fails. `--json` also writes the result there: whether it passed,
- * the plan it was held to, each release's archive (path, size, SHA-256), manifest digest and key ID, the versions the
+ * the plan it was held to, each release's archive (path, size, SHA-256), manifest digest, key ID and the SHA-256 of its
+ * release.json, the versions the
  * catalogue already had, and the lines printed. The Sopack workflow's `verify` job runs it on GitHub after signing, and
  * `/release` and the Catalogue workflow read that result (verified.mjs) instead of downloading the pictures.
  */
@@ -148,7 +149,9 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   if (problems.length) fail(`${id} ${version}: ${problems.join('; ')}`);
   else {
     say(`ok    ${id} ${version}${listed ? ' (already published, same release)' : ''}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);
-    releases.push({ id, version, archive: { path: r.archive.path, bytes: r.archive.bytes, sha256: r.archive.sha256 }, manifestDigest: r.manifestDigest, keyId: r.keyId, alreadyPublished: Boolean(listed) });
+    // The record's own bytes too, so a copy of it can be held to the one checked here.
+    const recordSha256 = createHash('sha256').update(readFileSync(join(dir, id, 'release.json'))).digest('hex');
+    releases.push({ id, version, archive: { path: r.archive.path, bytes: r.archive.bytes, sha256: r.archive.sha256 }, manifestDigest: r.manifestDigest, keyId: r.keyId, alreadyPublished: Boolean(listed), recordSha256 });
   }
 }
 if (jsonFile)

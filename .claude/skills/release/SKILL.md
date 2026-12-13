@@ -210,10 +210,12 @@ planned theme is released or skipped once, and each `release.json` beside it is 
 theme, the version, archive, size, SHA-256, manifest digest and key ID, and the `sopack-release` artifact's ID and
 SHA-256 the Catalogue workflow will publish. A `FAIL` means the release is not to be published: report it.
 
-For `--resume` and `--publish`, the `.tmp/release/` files must be this run's: check `.tmp/release/run` names it, and
-otherwise run `verified.mjs` with the run's own commit (`gh run view <run-id> --json headSha`) and its Builder pin
-(`git rev-parse <commit>:builder`) and the environment's key ID, without `--published` and `--catalogue`, and say that
-the comparison with a preflight was not made.
+For `--resume <run-id>` and `--publish <run-id>`, first write that ID to `.tmp/release/run`: steps 5 to 7 all read the
+run from there, so they verify, publish and check the same run. If `.tmp/release/commit` is not that run's `headSha`
+(`gh run view <run-id> -R siteorigin/builder-themes --json headSha`), the other preflight files are another release's:
+run `verified.mjs` with the run's own commit, its Builder pin (`git rev-parse <commit>:builder`) and the environment's
+key ID (`gh variable get SOPACK_RELEASE_KEY_ID --env theme-release`), without `--published` and `--catalogue`, and say
+that the comparison with a preflight was not made.
 
 `verify.mjs` still checks a downloaded artifact by hand (`gh run download <run-id> -n sopack-release`, then its usage
 line), for a run whose verification needs looking at more closely; a release never needs it.

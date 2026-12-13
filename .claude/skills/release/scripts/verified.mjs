@@ -21,7 +21,8 @@
  * Prints one line per release (version, archive, size, SHA-256, manifest digest, key ID) and the release artifact it
  * was verified from, and exits 1 if anything differs or a check did not pass.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -55,14 +56,27 @@ const read = (file) => {
 };
 
 const result = read(join(dir, 'verification.json'));
-if (!result) process.exit(1);
-const plan = result.plan ?? {};
-const releases = Array.isArray(result.releases) ? result.releases : [];
-const skipped = Array.isArray(result.skipped) ? result.skipped : [];
+const isObject = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
+// The shape first, so a malformed result fails here rather than passing as empty lists or stopping with an exception.
+const rows = (x) => Array.isArray(x) && x.every((r) => isObject(r) && typeof r.id === 'string' && typeof r.version === 'string');
+if (
+  !isObject(result) ||
+  !isObject(result.plan) ||
+  !rows(result.plan.themes) ||
+  !isObject(result.plan.catalogue) ||
+  !rows(result.releases) ||
+  !rows(result.skipped) ||
+  !result.releases.every((r) => isObject(r.archive)) ||
+  !Array.isArray(result.lines)
+) {
+  if (result) fail('verification.json is not a verify.mjs result');
+  process.exit(1);
+}
+const { plan, releases, skipped } = result;
 
 if (result.ok !== true) {
   fail('the run did not pass its verification:');
-  for (const line of result.lines ?? []) if (String(line).startsWith('FAIL')) console.log(`      ${line}`);
+  for (const line of result.lines) if (String(line).startsWith('FAIL')) console.log(`      ${line}`);
 }
 if (plan.commit !== flags.commit) fail(`verified against commit ${plan.commit}, not ${flags.commit}`);
 if (plan.builder !== flags.builder) fail(`verified against Builder ${plan.builder}, not ${flags.builder}`);
@@ -71,7 +85,7 @@ const artifact = result.artifact ?? {};
 if (!/^[0-9]+$/.test(String(artifact.id ?? '')) || !/^[0-9a-f]{64}$/.test(String(artifact.digest ?? '')))
   fail('names no sopack-release artifact (its ID and SHA-256)');
 
-const planned = Array.isArray(plan.themes) ? plan.themes : [];
+const planned = plan.themes;
 const key = ({ id, version }) => `${id}@${version}`;
 if (flags.published) {
   const published = read(flags.published);
@@ -81,7 +95,7 @@ if (flags.published) {
 }
 if (flags.catalogue) {
   const local = read(flags.catalogue) ?? {};
-  const snapshot = plan.catalogue ?? {};
+  const snapshot = plan.catalogue;
   for (const t of planned)
     if ((local[key(t)] ?? null) !== (snapshot[key(t)] ?? null))
       fail(`${t.id} ${t.version}: the catalogue listed it as ${local[key(t)] ?? 'nothing'} here and ${snapshot[key(t)] ?? 'nothing'} when the run was planned`);
@@ -95,13 +109,14 @@ for (const t of planned) if (seen.get(t.id) !== 1) fail(`${t.id} ${t.version}: $
 for (const id of seen.keys()) if (!planned.some((t) => t.id === id)) fail(`${id}: in the result, but not a planned theme`);
 for (const s of skipped) {
   const t = planned.find((p) => p.id === s.id);
-  if (t && (s.version !== t.version || !plan.catalogue?.[key(t)] || s.manifestDigest !== plan.catalogue[key(t)]))
+  if (t && (s.version !== t.version || !plan.catalogue[key(t)] || s.manifestDigest !== plan.catalogue[key(t)]))
     fail(`${s.id}: skipped at ${s.version}, which the catalogue snapshot does not list as ${s.manifestDigest}`);
 }
 
 // The release records, one for one with the verified rows.
 const recordsDir = flags.releases ?? dir;
-const folders = existsSync(recordsDir)
+if (!existsSync(recordsDir) || !statSync(recordsDir).isDirectory()) fail(`${recordsDir} is not a folder of releases`);
+const folders = existsSync(recordsDir) && statSync(recordsDir).isDirectory()
   ? readdirSync(recordsDir, { withFileTypes: true })
       .filter((e) => e.isDirectory() && existsSync(join(recordsDir, e.name, 'release.json')))
       .map((e) => e.name)
@@ -112,11 +127,17 @@ for (const r of releases) {
   const t = planned.find((p) => p.id === r.id);
   if (t && r.version !== t.version) problems.push(`verified at ${r.version}, not ${t.version}`);
   if (r.keyId !== flags['key-id']) problems.push(`signed under ${r.keyId}, not ${flags['key-id']}`);
-  const record = folders.includes(r.id) ? read(join(recordsDir, r.id, 'release.json')) : null;
+  // A version the catalogue already listed must be the release it listed (a version is published once).
+  const listed = t ? plan.catalogue[key(t)] : undefined;
+  if (listed && r.manifestDigest !== listed) problems.push(`the catalogue snapshot lists it as manifest ${listed}, not ${r.manifestDigest}`);
+  if (Boolean(listed) !== (r.alreadyPublished === true)) problems.push(`marked ${r.alreadyPublished ? '' : 'not '}already published, which the catalogue snapshot does not say`);
+  const file = join(recordsDir, r.id, 'release.json');
+  const record = folders.includes(r.id) ? read(file) : null;
   if (!record) problems.push(`no release.json in ${recordsDir}`);
   else {
     const fields = (x) => JSON.stringify([x.id, x.version, x.archive?.path, x.archive?.bytes, x.archive?.sha256, x.manifestDigest, x.keyId]);
     if (fields(record) !== fields(r)) problems.push('its release.json is not the one verified');
+    else if (createHash('sha256').update(readFileSync(file)).digest('hex') !== r.recordSha256) problems.push('its release.json is not, byte for byte, the one verified');
   }
   if (problems.length) fail(`${r.id} ${r.version}: ${problems.join('; ')}`);
   else
