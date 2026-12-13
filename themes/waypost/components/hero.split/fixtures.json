@@ -246,5 +246,156 @@
 				"target": "https://example.com/rooms"
 			}
 		}
+	},
+	"word-entrance": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			}
+		}
+	},
+	"only-copy": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			},
+			"heading": "",
+			"eyebrow": ""
+		}
+	},
+	"blank": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": ""
+		}
+	},
+	"no-contours": {
+		"props": {
+			"showContours": false,
+			"lead": "Choose a room with a view of the garden."
+		}
+	},
+	"only-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			}
+		}
+	},
+	"narrow-container": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "40rem"
+				}
+			}
+		}
+	},
+	"wider-container": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "112rem"
+				}
+			}
+		}
+	},
+	"within-grid": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			},
+			"edgeToEdge": false,
+			"pictureFirst": true
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"reverse": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			},
+			"pictureFirst": true
+		}
+	},
+	"no-picture-first": {
+		"props": {
+			"showContours": false
+		},
+		"variants": {
+			"layout": "media-start"
+		}
 	}
 }

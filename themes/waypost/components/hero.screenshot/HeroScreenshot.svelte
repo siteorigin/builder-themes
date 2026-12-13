@@ -7,11 +7,12 @@
 	 * floor plan, a masterplan, a map or a wide photograph. With no picture the plate shows quiet contour lines.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoAction from '../runtime/Action.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Alder House',
+		eyebrow = 'Explore the house',
 		heading = 'See the house before you arrive',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
@@ -21,13 +22,16 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		frameTitle = 'Alder House, south front',
-		caption = 'The house from the river meadow.',
+		frameTitle = '',
+		caption = '',
+		pictureFit = 'natural',
+		openFullSize = true,
+		showContours = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
 		so_text,
-		so_editing,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -42,8 +46,10 @@
 	const hasActions = $derived(primaryShown || secondaryShown);
 	const hasTitle = $derived(has(eyebrow) || has(heading));
 	const hasCopy = $derived(has(lead) || hasActions);
+	const uid = $props.id();
 	const strip = $derived(variant_frame === 'window' && has(frameTitle));
 
+	const pictured = $derived(has(image) || showContours);
 	// The empty plate's contour lines: closed rings round two low hills, drawn once from a few sines.
 	const ring = (cx, cy, rx, ry, phase) => {
 		const points = [];
@@ -54,74 +60,84 @@
 		}
 		return `M${points.join('L')}Z`;
 	};
-	const contours = [
+	const contours = $derived(!has(image) && showContours ? [
 		...Array.from({ length: 9 }, (_, k) => ring(330, 360, 60 + k * 52, 30 + k * 26, k * 0.55)),
 		...Array.from({ length: 7 }, (_, k) => ring(900, 230, 40 + k * 40, 22 + k * 21, 1.3 + k * 0.6))
-	];
+	] : []);
 </script>
 
-<section
-	class={[
-		'hero',
-		'so-section',
-		`hero--tone-${variant_tone}`,
-		`hero--layout-${variant_layout}`,
-		`hero--frame-${variant_frame}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['hero__container', so_o?.container]}>
-		{#if hasTitle || hasCopy}
-			<div class={['hero__intro', so_o?.content]}>
-				{#if hasTitle}
-					<div class={['hero__title', so_o?.title]}>
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element
-								this={headingLevel}
-								data-so-text={so_text?.('heading')}
-								data-appear={headingEntrance === 'words' ? 'words' : undefined}
-								class={['hero__heading', so_o?.heading]}
-							>{heading}</svelte:element>
+{#if hasTitle || hasCopy || has(image) || so_editing}
+	<section
+		class={[
+			'hero',
+			'so-section',
+			`hero--tone-${variant_tone}`,
+			`hero--layout-${variant_layout}`,
+			`hero--frame-${variant_frame}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['hero__container', so_o?.container]}>
+			{#if hasTitle || hasCopy}
+				<div class={['hero__intro', hasTitle && hasCopy && 'hero__intro--pair', so_o?.content]}>
+					{#if hasTitle}
+						<div class={['hero__title', so_o?.title]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element
+									this={headingLevel}
+									data-so-text={so_text?.('heading')}
+									data-appear={headingEntrance === 'words' ? 'words' : undefined}
+									class={['hero__heading', so_o?.heading]}
+								>{heading}</svelte:element>
+							{/if}
+						</div>
+					{/if}
+					{#if hasCopy}
+						<div class={['hero__copy', so_o?.copy]}>
+							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+							{#if hasActions}
+								<div class={['hero__actions', so_o?.actions]}>
+									{#if primaryShown}
+										<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+									{/if}
+									{#if secondaryShown}
+										<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primaryShown ? 'secondary' : 'primary'} class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+						</div>
+					{/if}
+				</div>
+			{/if}
+			{#if pictured}
+				<figure class={['hero__figure', so_o?.figure]}>
+					<div class={['hero__frame', so_o?.frame]}>
+						{#if strip}
+							<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
+						{/if}
+						{#if has(image)}
+							<SoAction mode={openFullSize ? 'image' : 'none'} {image} group={[uid, 'plate']}>
+								<div class={['hero__mount', `hero__mount--${pictureFit}`]}>
+									<SoImage {image} eager={so_eager} sizes="(min-width: 1520px) 1520px, 100vw" class={['hero__media', so_o?.media]} />
+								</div>
+							</SoAction>
+						{:else}
+							<svg class="hero__art" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+								{#each contours as d}<path class="hero__contour" {d} />{/each}
+							</svg>
 						{/if}
 					</div>
-				{/if}
-				{#if hasCopy}
-					<div class={['hero__copy', so_o?.copy]}>
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if hasActions}
-							<div class={['hero__actions', so_o?.actions]}>
-								{#if primaryShown}
-									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-								{/if}
-								{#if secondaryShown}
-									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primaryShown ? 'secondary' : 'primary'} class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-								{/if}
-							</div>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
-		<figure class={['hero__figure', so_o?.figure]}>
-			<div class={['hero__frame', so_o?.frame]}>
-				{#if strip}
-					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
-				{/if}
-				{#if has(image)}
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1520px) 1520px, 100vw" class={['hero__media', so_o?.media]} />
-				{:else}
-					<svg class={['hero__art', so_o?.media]} viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-						{#each contours as d}<path class="hero__contour" {d} />{/each}
-					</svg>
-				{/if}
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
-	</div>
-</section>
+					{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+				</figure>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.hero {
@@ -179,7 +195,7 @@
 		--hero-split: 7;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-lg);
+		gap: var(--so-space-md);
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--hero-rule);
 	}
@@ -193,7 +209,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: var(--so-space-lg);
+		gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.hero__eyebrow {
@@ -264,13 +280,24 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--hero-muted);
 	}
-	:where(.hero__frame) :global(.hero__media),
+	:where(.hero__mount) :global(.hero__media),
 	.hero__art {
 		display: block;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 16 / 10;
 		object-fit: cover;
+	}
+	.hero__mount {
+		overflow: clip;
+	}
+	:where(.hero__mount--natural) :global(.hero__media) {
+		aspect-ratio: auto;
+		max-height: 86svh;
+		object-fit: contain;
+	}
+	:where(.hero__mount--contain) :global(.hero__media) {
+		object-fit: contain;
 	}
 	.hero__art {
 		background: var(--hero-ground);
@@ -294,7 +321,7 @@
 	/* A plain plate on a phone runs full width, edge to edge. */
 	@media (max-width: 767px) {
 		:where(.hero--frame-plain) .hero__figure {
-			margin-inline: calc(var(--so-container-gutter) * -1);
+			margin-inline: calc((100% - 100cqw) / 2 - var(--so-container-gutter));
 		}
 		:where(.hero--frame-plain) .hero__caption {
 			padding-inline: var(--so-container-gutter);
@@ -304,7 +331,7 @@
 		.hero {
 			padding-block: var(--so-space-3xl);
 		}
-		:where(.hero__frame) :global(.hero__media),
+		:where(.hero__mount:not(.hero__mount--natural)) :global(.hero__media),
 		.hero__art {
 			aspect-ratio: 2 / 1;
 		}
@@ -313,7 +340,7 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		:where(.hero--layout-default) .hero__intro {
+		:where(.hero--layout-default) .hero__intro:where(.hero__intro--pair) {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-span) + 1);

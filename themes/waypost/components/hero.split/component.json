@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening with a large picture: the title, supporting copy and up to two actions hang from a rule at the start, and the picture runs out to the page's edge, square and unframed. Image first moves the copy to the end. With no picture it shows quiet contour lines. Use it for a room, a tour, a property or a place's own page.",
+	"description": "Open with a ruled title and a photograph on either side. Run the photograph to the page edge or hold it on the grid. Choose which comes first on a narrow screen.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -88,7 +88,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Fourteen rooms, each with its own view of the river or the walled garden. Choose one, and tell us when you would like to arrive.",
+			"default": "Choose a room with a view of the river or the walled garden and tell us when you would like to arrive.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -131,7 +131,26 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A photograph at about 5:4. It runs out to the page's end edge beside the copy and across the full width on a phone, so keep the subject away from the very edge."
+			"description": "A landscape photograph with the subject clear of the edges. Use Picture focus to keep it in view as the screen changes."
+		},
+		"showContours": {
+			"type": "boolean",
+			"label": "Contour drawing when the picture is empty",
+			"default": true,
+			"group": "Media",
+			"description": "Turn this off to let the introduction stand alone without a picture."
+		},
+		"edgeToEdge": {
+			"type": "boolean",
+			"label": "Run the picture to the edge",
+			"default": true,
+			"group": "Media"
+		},
+		"pictureFirst": {
+			"type": "boolean",
+			"label": "Picture above the text on phones",
+			"default": false,
+			"group": "Media"
 		}
 	},
 	"copyFields": [
@@ -400,7 +419,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -487,5 +506,17 @@
 				}
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		}
+	}
 }

@@ -232,5 +232,95 @@
 				"target": "https://example.com/terms"
 			}
 		}
+	},
+	"word-entrance": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"only-copy": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"heading": "",
+			"eyebrow": ""
+		}
+	},
+	"blank": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"note": ""
+		}
+	},
+	"centred": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"tone": "brand",
+			"layout": "center"
+		}
+	},
+	"no-label": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"eyebrow": ""
+		}
+	},
+	"under-title": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"lead": ""
+		}
+	},
+	"note-by-itself": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"note": "Tell us your preferred dates and we’ll check the rooms."
+		}
 	}
 }

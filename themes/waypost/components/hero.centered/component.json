@@ -2,7 +2,7 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Type-led hero",
-	"description": "A page opening that is all type, no picture: a rule across the top, a label and a display-size title, then a second ruled row with the lead at the start and the actions and a short practical note at the end. Everything is start-aligned, on a stone, soft, dark or brand ground. Use it for a page whose words do the work: an about page, a policy, a development's introduction or a short announcement.",
+	"description": "A large ruled title with a lead and a next step. Put the actions alongside the introduction or use a single column aligned to the start or centre.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -22,7 +22,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Alder House",
+			"default": "A country house hotel",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +86,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A country house hotel with fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"default": "Fourteen rooms above the water, a walled garden and a kitchen supplied by the farms along the valley.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -344,7 +344,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -353,7 +353,7 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand"
+					"label": "Brand colour"
 				}
 			}
 		},
@@ -367,6 +367,9 @@
 				},
 				"start": {
 					"label": "One column"
+				},
+				"center": {
+					"label": "Centred column"
 				}
 			}
 		}
@@ -423,5 +426,17 @@
 				"note": ""
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		}
+	}
 }
