@@ -377,7 +377,7 @@ export const FINDINGS_LAYOUT = collectionLayout(
   {
     id: 'findings',
     name: 'Findings',
-    description: 'Each entry opens on its key figure, large in the brand color, and what the figure is, with the report it comes from beside it: its title, standfirst, writers and date. Reads the collection’s Key figure, Key figure’s unit and What the figure is fields; an entry without a figure opens on its title.',
+    description: 'Each entry opens on its picture, the width of the page, then its key figure, large in the brand color, and what the figure is, with the report it comes from beside it: its title, standfirst, writers and date. Reads the collection’s Key figure, Key figure’s unit and What the figure is fields; an entry without a figure opens on its title.',
     tags: ['reports', 'research', 'archive', 'index', 'figures'],
     target: 'archive',
     kind: 'editorial'
@@ -402,9 +402,18 @@ export const FINDINGS_LAYOUT = collectionLayout(
         b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: SMALL })
       ])
     ]);
-    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.lg'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.md') } } }, [finding, words]);
-    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.3xl') }, phone: { gap: tok('space.2xl') } } }, archiveRows(b, row));
-    return [b.el('index', 'section', { name: 'Findings', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
+    // The finding drawn leads, whole, because what it shows is counted across it. The words keep the page's margins.
+    const drawing = b.el('drawing', 'div', { name: 'Picture of the finding', when: { $item: 'featuredImage' }, styles: { base: { paddingBlockEnd: tok('space.lg') }, phone: { paddingBlockEnd: tok('space.md') } } }, [
+      b.image('drawing-image', { $item: 'featuredImage' }, { name: 'Picture', styles: { width: 'fill', maxWidth: '120rem', height: 'auto', maxHeight: '80vh', objectFit: 'cover', marginInline: 'auto' } })
+    ]);
+    const report = b.el('report', 'div', { name: 'Finding and report', styles: { base: PAGE } }, [
+      b.el('report-columns', 'div', { name: 'Columns', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.lg'), align: 'start', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { layout: 'stack', gap: tok('space.md') } } }, [finding, words])
+    ]);
+    const row = b.el('entry', 'article', { name: 'Entry' }, [drawing, report]);
+    const [rows, none] = archiveRows(b, row);
+    const list = b.el('index-column', 'div', { name: 'Reports', styles: { base: { layout: 'stack', gap: tok('space.section') }, phone: { gap: tok('space.2xl') } } }, [rows]);
+    const nothing = b.el('index-nothing', 'div', { name: 'When there are no entries', styles: { base: PAGE } }, [none]);
+    return [b.el('index', 'section', { name: 'Findings', styles: { base: { paddingBlockEnd: tok('space.section') } } }, [list, nothing])];
   }
 );
 

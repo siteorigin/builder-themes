@@ -6,6 +6,8 @@
 	 * reading face (REVIEW.md D8). A linked name carries a small arrow after it. Without portraits they stand three across
 	 * on a wide screen. A portrait is optional, a 4:5 plate beside the words, large enough to know a face by; when anyone
 	 * has one the people stand two across, to make room for it (REVIEW.md D43).
+	 * In Sentences the portraits stand edge to edge in one row, each over its person's sentence; on a phone they run down
+	 * the start side.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -55,7 +57,7 @@
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.portrait) && 'team__member--portrait', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
-							<SoImage image={person.portrait} sizes="auto, (min-width: 1024px) 10rem, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+							<SoImage image={person.portrait} sizes={sentences ? "auto, (min-width: 768px) 16rem, 8rem" : "auto, (min-width: 1024px) 10rem, 6rem"} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 						{/if}
 						{#if has(person.name) || (has(person.role) && !sentences)}
 							<div class="team__head">
@@ -453,11 +455,59 @@
 	:where(.team--layout-sentences .team__name) :global(.team__link) {
 		display: inline;
 	}
-	/* A portrait stands in the line, before its name. */
+	/* With portraits the staff is a row of pictures, edge to edge along one line, each over its sentence at a reading size.
+	 * On a phone the pictures run down the start side with the sentences beside them. */
+	.team__grid:where(.team--layout-sentences .team__grid--portraits) {
+		--team-sentence-size: calc(var(--so-text-lead-size) * var(--team-sentence-scale) / 100);
+		row-gap: 0;
+	}
+	.team__member:where(.team--layout-sentences .team__grid--portraits > *) {
+		min-height: calc(9.5rem * var(--team-portrait-scale) / 100);
+		padding-inline-start: calc(8.6rem * var(--team-portrait-scale) / 100);
+		padding-block: var(--so-space-sm);
+		position: relative;
+		line-height: 1.35;
+	}
+	.team__role:where(.team--layout-sentences .team__grid--portraits *) {
+		display: block;
+		margin-block-start: var(--so-space-xs);
+		margin-inline-start: 0;
+	}
 	:where(.team--layout-sentences .team__member) :global(.team__portrait) {
-		display: inline-block;
-		width: calc(1.1em * var(--team-portrait-scale) / 100);
-		margin-inline-end: 0.15em;
-		vertical-align: -0.2em;
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		width: calc(7.6rem * var(--team-portrait-scale) / 100);
+		height: 100%;
+		object-fit: cover;
+	}
+	@media (min-width: 768px) {
+		.team__grid:where(.team--layout-sentences .team__grid--portraits) {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(14rem * var(--team-portrait-scale) / 100)), 1fr));
+			gap: var(--so-space-2xl) 0;
+		}
+		.team__member:where(.team--layout-sentences .team__grid--portraits > *) {
+			min-height: 0;
+			padding-block: 0;
+			padding-inline: 0 var(--so-space-md);
+		}
+		.team__member:where(.team--layout-sentences .team__grid--portraits > :not(.team__member--portrait)) {
+			padding-inline-start: var(--so-space-md);
+		}
+		:where(.team--layout-sentences .team__member) :global(.team__portrait) {
+			position: static;
+			display: block;
+			width: calc(100% + var(--so-space-md));
+			max-width: none;
+			height: auto;
+			aspect-ratio: 4 / 5;
+			margin-block-end: var(--so-space-md);
+		}
+	}
+	@media (min-width: 1024px) {
+		.team__grid:where(.team--layout-sentences .team__grid--portraits) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(11rem * var(--team-portrait-scale) / 100)), 1fr));
+		}
 	}
 </style>

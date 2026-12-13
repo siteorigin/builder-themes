@@ -722,5 +722,70 @@
 				}
 			}
 		}
+	},
+	"sentences-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "Three door keys on a ring, hanging from a hook"
+					},
+					"name": "Dr. Marguerite Okonkwo-Vandenberghe",
+					"role": "Contributing editor, cities and public services",
+					"bio": "spent eleven years reporting on transit authorities across three continents, and still keeps a timetable from every city she has lived in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:hook-calculator",
+						"alt": "A calculator hanging from a hook"
+					},
+					"name": "Li Wei",
+					"role": "Data",
+					"bio": "counts.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "reads everything twice, and the second time with a pencil.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A thick pencil hanging from a hook"
+					},
+					"name": "Tom Bell",
+					"role": "Work and wages",
+					"bio": "researches shift work at the port and in the warehouses around it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sentences"
+		}
 	}
 }

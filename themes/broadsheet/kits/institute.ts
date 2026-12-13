@@ -91,9 +91,9 @@ function researcherSection(b: ContentBuilder): string {
     list: { $query: { collectionId: REPORTS, where: [{ field: 'terms.tags', op: 'contains', value: 'buses' }, { field: 'field.question', op: 'exists' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 1 }, empty: 'No report has been published yet.' },
     children: [card]
   } as GraphNode;
-  return b.el('researcher-section', 'section', { name: 'A researcher', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl') } } }, [
+  return b.el('researcher-section', 'section', { name: 'A researcher', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section') } } }, [
     b.el('researcher-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.xl') } } }, [
-      b.text('people-title', 'h1', 'Five people, and what each one knows', { name: 'Page title', styles: { textStyle: tok('text.h3') } }),
+      b.text('people-title', 'h2', 'On the buses just now', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
       'researcher-loop'
     ])
   ]);
@@ -282,22 +282,22 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName}.' }, (b) => [
-        // The page is its names: the title across the page, then a ruled row for each person.
-        // One of the five first, by the question they last answered; then everyone.
-        researcherSection(b),
+        // The staff by what hangs on each one's hook: five pictures along one rail, each over a sentence.
         b.place('team.grid', {
           eyebrow: '',
-          heading: 'Nobody checks their own figures',
-          headingLevel: 'h2',
-          lead: 'Every report has a lead author, and a second reader on the staff who checks the method and the figures.',
+          heading: 'Five people, and what each one takes to work',
+          headingLevel: 'h1',
+          lead: 'Nobody checks their own figures: every report has a lead author, and a second reader on the staff.',
           people: [
-            { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
-            { portrait: { assetId: null, alt: '' }, name: 'Sam Adeyemi', role: 'Data editor', bio: 'builds the tables, keeps the Data page and answers questions about how a figure was counted.', link: NO_LINK },
-            { portrait: { assetId: null, alt: '' }, name: 'Ruth Kimani', role: 'Transport research', bio: 'studies the buses and ferries, and spends more nights at bus stops than anyone should.', link: NO_LINK },
-            { portrait: { assetId: null, alt: '' }, name: 'Tom Bell', role: 'Work and wages', bio: 'researches shift work at the port and in the warehouses around it.', link: NO_LINK },
-            { portrait: { assetId: null, alt: '' }, name: 'Mira Chen', role: 'Editor', bio: 'turns drafts into reports people finish reading, and looks after the email list.', link: NO_LINK }
+            { portrait: sampleRef('hook-keys'), name: 'Lena Ortiz', role: 'Director', bio: 'leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
+            { portrait: sampleRef('hook-calculator'), name: 'Sam Adeyemi', role: 'Data editor', bio: 'builds the tables, keeps the Data page and answers questions about how a figure was counted.', link: NO_LINK },
+            { portrait: sampleRef('hook-flask'), name: 'Ruth Kimani', role: 'Transport research', bio: 'studies the buses and ferries, and spends more nights at bus stops than anyone should.', link: NO_LINK },
+            { portrait: sampleRef('hook-hard-hat'), name: 'Tom Bell', role: 'Work and wages', bio: 'researches shift work at the port and in the warehouses around it.', link: NO_LINK },
+            { portrait: sampleRef('hook-pencil'), name: 'Mira Chen', role: 'Editor', bio: 'turns drafts into reports people finish reading, and looks after the email list.', link: NO_LINK }
           ]
-        }, { variant: { layout: 'sentences' }, overrides: { heading: { base: { textStyle: tok('text.h3') } } } }),
+        }, { variant: { layout: 'sentences' } }),
+        // Then one of them by the question they last answered.
+        researcherSection(b),
         // Who pays and who decides: the Institute's independence as a bill.
         billSection(b)
       ]),
@@ -406,6 +406,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'Rents near the port, 2016 to 2026',
+            // A window for every ten dollars: 105 in 2016, 81 more by 2026.
+            featuredImage: sampleRef('rent-windows'),
             terms: { categories: ['housing'], tags: ['rents', 'terminal'] },
             publishedAt: '2026-11-18',
             draft: false,
@@ -417,6 +419,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
               '## What we did',
               'We collected every one-bedroom listing on three rental sites in the first week of January, each year from 2016 to 2026, and matched each to its street. We then grouped the streets by their distance from the terminal gate and took the median of each group.',
               'Listings are asking rents, not what tenants pay. They show the price a new tenant meets, which is where a rise shows first.',
+              'The building at the top of this page has a window for every ten dollars: 105 of them in 2016, and 81 more now.',
               '## What we found',
               markdownTable(RENTS_HEAD, RENTS.map(([band, ...years]) => [band, ...years.slice(0, -1), `**${years.at(-1)}**`])),
               'Rents in the band closest to the terminal rose by more than three quarters over the decade. In the rest of the city they rose by about a quarter.',
@@ -447,6 +450,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           },
           {
             title: 'Shift work at the terminal',
+            // A container for every hour: 96 of notice, then the twelve of the shift.
+            featuredImage: sampleRef('shift-notice'),
             terms: { categories: ['work'], tags: ['shifts', 'terminal'] },
             publishedAt: '2026-09-30',
             draft: false,
@@ -455,7 +460,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             values: { question: 'How much notice do shift workers get?', figure: '4', figureUnit: 'days', figureMeaning: 'Between the rota going up at the terminal and the first shift on it', checkedBy: 'Lena Ortiz', source: 'Interviews with forty people who work at the terminal, summer 2026.' },
             body: [
               'The terminal runs around the clock, and so do the people who work there. We interviewed forty of them over the summer about how their shifts are set.',
-              'The rota is posted four days ahead. Almost everyone we spoke to said that was the hardest part of the job: harder than the hours, harder than the weather.',
+              'The rota is posted four days ahead. Almost everyone we spoke to said that was the hardest part of the job: harder than the hours, harder than the weather. In the drawing a container is an hour: ninety-six of notice, then the twelve of the shift.',
               '## What four days does',
               'A shift is twelve hours. With four days’ notice there is no telling a childminder which nights to keep, and no promising a second employer anything at all.',
               'Most people had an arrangement: a sister, a neighbor, a swap with someone on the other crew. The rota works because of arrangements it never mentions.',

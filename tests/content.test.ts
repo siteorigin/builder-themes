@@ -302,10 +302,10 @@ describe("Broadsheet's content", () => {
     const prints = (value: unknown) => JSON.stringify(value).match(/@media:[\w-]+/g) ?? [];
     expect(newsletter.pages.map((p) => [p.key, prints(p)]).filter(([, used]) => used.length)).toEqual([['home', ['@media:print-fennel']], ['about', ['@media:print-sea-holly']]]);
     expect(newsletter.collections!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual([['@media:print-tools'], ['@media:print-leaves'], [], ['@media:print-garlic'], []]);
-    // Each of the Institute's two drawings leads the report it draws the finding of.
+    // The Institute's staff by what hangs on each one's hook, and each of its reports led by the drawing of its finding.
     const institute = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'institute')!;
-    expect(prints(institute)).toEqual(['@media:night-bus', '@media:ferry-minutes']);
-    expect(institute.collections!.flatMap((c) => c.entries ?? []).filter((e) => prints(e).length).map((e) => e.title)).toEqual(['Who rides the night buses', 'Ferry fares and the east side']);
+    expect(prints(institute)).toEqual(['@media:hook-keys', '@media:hook-calculator', '@media:hook-flask', '@media:hook-hard-hat', '@media:hook-pencil', '@media:rent-windows', '@media:night-bus', '@media:shift-notice', '@media:ferry-minutes']);
+    expect(institute.collections!.flatMap((c) => c.entries ?? []).filter((e) => prints(e).length).map((e) => e.title)).toEqual(['Rents near the port, 2016 to 2026', 'Who rides the night buses', 'Shift work at the terminal', 'Ferry fares and the east side']);
     const { pages: _pages, collections: _collections, ...newsletterRest } = newsletter;
     // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
     const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));

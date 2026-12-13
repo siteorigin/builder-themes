@@ -40,5 +40,15 @@ export const BROADSHEET_MEDIA: PackMediaSource[] = [
   { ...picture('night-bus', 'The N9 night bus', 'A line drawing of the N9 night bus from the side, with 69 percent of its long window lit'), src: fileURLToPath(new URL('./night-bus.png', import.meta.url)) },
   // The Institute's ferry: both ways across the harbor at one dot a minute, eleven by ferry and forty by bus, as the ferry
   // lands. The same ground.
-  { ...picture('ferry-minutes', 'The ferry and the bus', 'A drawing of a harbor with two routes marked at one dot a minute: eleven dots straight across by ferry, forty round the shore by bus. The ferry has landed and the bus has passed eleven of its dots'), src: fileURLToPath(new URL('./ferry-minutes.png', import.meta.url)) }
+  { ...picture('ferry-minutes', 'The ferry and the bus', 'A drawing of a harbor with two routes marked at one dot a minute: eleven dots straight across by ferry, forty round the shore by bus. The ferry has landed and the bus has passed eleven of its dots'), src: fileURLToPath(new URL('./ferry-minutes.png', import.meta.url)) },
+  // The Institute's rents: 186 windows at ten dollars each, 105 of them the rent in 2016 and 81 what ten years added. And
+  // the terminal's notice: 96 containers in four stacks, an hour each, and the twelve of the shift they come before.
+  { ...picture('rent-windows', 'The rent in windows', 'A drawing of a long apartment block with one window for every ten dollars of rent: 105 pale windows for 2016 and 81 pink ones added by 2026'), src: fileURLToPath(new URL('./rent-windows.png', import.meta.url)) },
+  { ...picture('shift-notice', 'Four days in containers', 'A drawing of a container terminal with one container for every hour: four stacks of 24 pale ones, then a crane setting down the last of 12 pink ones'), src: fileURLToPath(new URL('./shift-notice.png', import.meta.url)) },
+  // The Institute's staff, each by what hangs on their hook. The rail runs from one picture into the next.
+  { ...picture('hook-keys', 'On the hook: keys', 'Three door keys on a ring, hanging from a hook'), src: fileURLToPath(new URL('./hook-keys.png', import.meta.url)) },
+  { ...picture('hook-calculator', 'On the hook: a calculator', 'A calculator showing 1,860, hanging from a hook'), src: fileURLToPath(new URL('./hook-calculator.png', import.meta.url)) },
+  { ...picture('hook-flask', 'On the hook: a flask', 'A flask marked N9 hanging from a hook by its strap'), src: fileURLToPath(new URL('./hook-flask.png', import.meta.url)) },
+  { ...picture('hook-hard-hat', 'On the hook: a hard hat', 'A hard hat hanging from a hook by its strap'), src: fileURLToPath(new URL('./hook-hard-hat.png', import.meta.url)) },
+  { ...picture('hook-pencil', 'On the hook: a pencil', 'A thick pencil hanging from a hook over a short wavy line'), src: fileURLToPath(new URL('./hook-pencil.png', import.meta.url)) }
 ];
