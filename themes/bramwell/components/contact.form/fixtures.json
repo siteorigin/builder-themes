@@ -4,7 +4,11 @@
 			"provider": "endpoint",
 			"endpoint": "https://forms.example.com/f/abc123",
 			"submitLabel": "Send enquiry",
-			"whatNext": "A partner replies by email. Your details are used only to answer your message."
+			"whatNext": "A partner replies by email."
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"long-copy": {
@@ -15,13 +19,13 @@
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
 			"submitLabel": "Send your enquiry to the firm today",
-			"whatNext": "A partner replies by email. Your details are used only to answer your message, are never passed to anyone outside the firm, and you can ask us to delete them at any time.",
+			"whatNext": "A partner reads your enquiry first. If we can help, we’ll offer a time to speak and give you the name of the person who will look after your work.",
 			"privacyNotice": [
 				{
-					"type": "paragraph",
+					"type": "p",
 					"spans": [
 						{
-							"text": "By sending this form you agree to our "
+							"text": "We use these details to respond to your message. Our "
 						},
 						{
 							"text": "privacy policy",
@@ -31,7 +35,7 @@
 							}
 						},
 						{
-							"text": ", which says how the firm keeps and uses what you send."
+							"text": " explains how to correct or remove them."
 						}
 					]
 				}
@@ -53,7 +57,8 @@
 				}
 			],
 			"submitLabel": "Send",
-			"lead": ""
+			"lead": "",
+			"privacyNotice": []
 		}
 	},
 	"no-intro": {
@@ -206,10 +211,10 @@
 			],
 			"privacyNotice": [
 				{
-					"type": "paragraph",
+					"type": "p",
 					"spans": [
 						{
-							"text": "We keep what you send only to answer it. See the "
+							"text": "We use these details to respond to your message. Our "
 						},
 						{
 							"text": "privacy policy",
@@ -219,7 +224,7 @@
 							}
 						},
 						{
-							"text": "."
+							"text": " explains how to correct or remove them."
 						}
 					]
 				}
@@ -336,6 +341,16 @@
 					"required": true,
 					"placeholder": ""
 				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ご入力いただいた情報は、お問い合わせへの返信に使用します。"
+						}
+					]
+				}
 			]
 		},
 		"lang": "ja"
@@ -382,6 +397,16 @@
 					"type": "textarea",
 					"required": true,
 					"placeholder": ""
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم بياناتك للرد على استفسارك."
+						}
+					]
 				}
 			]
 		},
@@ -592,7 +617,8 @@
 					"title": "First conversation",
 					"text": "You say what has happened; we say what we would do."
 				}
-			]
+			],
+			"pairFields": false
 		}
 	},
 	"layout-desk-no-contacts": {
@@ -1943,6 +1969,585 @@
 				}
 			],
 			"stepsHeading": ""
+		}
+	},
+	"one-contact": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We read your message",
+					"text": "And reply by email."
+				}
+			],
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				}
+			],
+			"pairFields": false,
+			"pinIntroduction": false,
+			"provider": "netlify",
+			"formName": "consultation"
+		}
+	},
+	"all-contacts": {
+		"variants": {
+			"layout": "desk"
+		},
+		"props": {
+			"heading": "Your enquiry",
+			"lead": "A few lines is enough. Please leave out confidential detail until we have spoken.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We read your message",
+					"text": "And reply by email."
+				},
+				{
+					"id": "s2",
+					"title": "A first conversation",
+					"text": "About what you need, and whether we are the right firm for it."
+				},
+				{
+					"id": "s3",
+					"title": "A proposal in writing",
+					"text": "What we would do, when, and what it would cost."
+				},
+				{
+					"id": "s4",
+					"title": "Your decision",
+					"text": "Take the time you need."
+				},
+				{
+					"id": "s5",
+					"title": "A start date",
+					"text": "We agree a time with your team."
+				}
+			],
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"icon": "map-pin",
+					"label": "Office",
+					"value": "14 Quay Street, Suite 3, Harlow Bridge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Hours",
+					"value": "Monday to Thursday, 9am to 4pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"icon": "clock"
+				},
+				{
+					"id": "c5",
+					"label": "Documents",
+					"value": "Request a secure link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					},
+					"icon": "file"
+				},
+				{
+					"id": "c6",
+					"label": "Correspondence",
+					"value": "enquiries-for-international-projects@northline.example",
+					"link": {
+						"type": "email",
+						"target": "enquiries-for-international-projects@northline.example"
+					},
+					"icon": "mail"
+				}
+			]
+		}
+	},
+	"sheet-one-column": {
+		"variants": {
+			"layout": "sheet",
+			"tone": "muted"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Specify the part",
+			"lead": "Have the material and the quantity to hand.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"group": "Your details",
+					"label": "Company",
+					"name": "company",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"group": "The part",
+					"label": "Material",
+					"name": "material",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"hint": "Say if it is supplied by you."
+				},
+				{
+					"id": "f4",
+					"label": "Quantity",
+					"name": "quantity",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f5",
+					"label": "Notes",
+					"name": "notes",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"pairFields": false
+		}
+	},
+	"intro-only": {
+		"variants": {
+			"layout": "letter",
+			"tone": "inverse"
+		},
+		"props": {
+			"contactsHeading": "",
+			"stepsHeading": "",
+			"steps": [
+				{
+					"id": "s",
+					"title": "",
+					"text": ""
+				}
+			],
+			"contacts": [
+				{
+					"id": "c",
+					"label": "Email",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"endpoint": "https://forms.example.com/f/enquiry"
+		}
+	},
+	"full-list": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "sheet"
+		},
+		"props": {
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"group": "Your details"
+				},
+				{
+					"id": "f2",
+					"label": "Work email",
+					"name": "work",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional."
+				},
+				{
+					"id": "f4",
+					"label": "Website",
+					"name": "website",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"id": "f5",
+					"label": "Company size",
+					"name": "company",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "s1",
+							"label": "1 to 9 people"
+						},
+						{
+							"id": "s2",
+							"label": "10 to 49 people"
+						},
+						{
+							"id": "s3",
+							"label": "50 or more"
+						}
+					],
+					"group": "The enquiry"
+				},
+				{
+					"id": "f6",
+					"label": "Preferred date",
+					"name": "preferred",
+					"type": "date",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "f7",
+					"label": "Services",
+					"name": "services",
+					"type": "checkboxes",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "c1",
+							"label": "Annual accounts"
+						},
+						{
+							"id": "c2",
+							"label": "Tax planning"
+						},
+						{
+							"id": "c3",
+							"label": "Payroll"
+						}
+					],
+					"hint": "Choose any that apply."
+				},
+				{
+					"id": "f8",
+					"label": "How would you like us to reply?",
+					"name": "how",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "r1",
+							"label": "By email"
+						},
+						{
+							"id": "r2",
+							"label": "By phone"
+						}
+					]
+				},
+				{
+					"id": "f9",
+					"label": "Document",
+					"name": "document",
+					"type": "file",
+					"required": false,
+					"placeholder": "",
+					"accept": ".pdf",
+					"hint": "PDF, up to 5 MB."
+				},
+				{
+					"id": "f10",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f11",
+					"label": "I agree to be contacted about this enquiry",
+					"name": "i",
+					"type": "checkbox",
+					"required": true,
+					"placeholder": "",
+					"group": "Contact preferences"
+				},
+				{
+					"id": "f12",
+					"label": "Best time to call",
+					"name": "time",
+					"type": "time",
+					"required": false
+				}
+			],
+			"provider": "web3forms",
+			"accessKey": "example-form",
+			"pairFields": true,
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a conversation about your enquiry."
+						}
+					]
+				}
+			],
+			"submitLabel": "Request a call",
+			"heading": "Discuss a visit to your site",
+			"lead": "Tell us what you would like us to see."
+		}
+	},
+	"missing-label": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/enquiry",
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"submitLabel": "   ",
+			"fields": [
+				{
+					"id": "f1",
+					"type": "email",
+					"label": "",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "f2",
+					"type": "choice",
+					"label": "",
+					"name": "preference",
+					"required": true,
+					"options": [
+						{
+							"id": "a",
+							"label": "Email",
+							"value": "email"
+						},
+						{
+							"id": "b",
+							"label": "Call back",
+							"value": "call"
+						}
+					]
+				}
+			]
+		}
+	},
+	"setup-conflict": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/enquiry",
+			"fields": [
+				{
+					"id": "f1",
+					"type": "text",
+					"label": "First name",
+					"name": "name",
+					"required": true
+				},
+				{
+					"id": "f2",
+					"type": "text",
+					"label": "Last name",
+					"name": "name",
+					"required": true
+				}
+			]
+		}
+	},
+	"empty-key": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "web3forms",
+			"accessKey": ""
+		}
+	},
+	"hidden-source": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/enquiry",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "source",
+					"label": "Source",
+					"name": "source",
+					"type": "hidden",
+					"value": ""
+				}
+			]
+		}
+	},
+	"limits": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Book a place at the next briefing",
+			"lead": "We’ll reply to confirm the time and the number of places.",
+			"submitLabel": "Request places",
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/visit",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to confirm your booking."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "date",
+					"type": "date",
+					"label": "Preferred date",
+					"name": "when",
+					"required": true,
+					"minDate": "today",
+					"maxDate": "2032-12-01",
+					"hint": "Today or later."
+				},
+				{
+					"id": "seats",
+					"type": "number",
+					"label": "Places",
+					"name": "places",
+					"required": true,
+					"minNumber": "1",
+					"maxNumber": "6",
+					"hint": "Between 1 and 6 people."
+				},
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Your email",
+					"name": "email",
+					"required": true,
+					"hint": "Use an address you can check on the day."
+				},
+				{
+					"id": "format",
+					"type": "choice",
+					"label": "How will you join?",
+					"name": "format",
+					"required": true,
+					"hint": "The same arrangements apply to the whole group.",
+					"options": [
+						{
+							"id": "in",
+							"label": "In person",
+							"value": "in"
+						},
+						{
+							"id": "call",
+							"label": "Video call",
+							"value": "call"
+						}
+					]
+				}
+			]
 		}
 	}
 }
