@@ -322,7 +322,7 @@ export const PALETTE_LAYOUT = collectionLayout(
   {
     id: 'palette',
     name: 'Room and its finishes',
-    description: 'The room’s finishes laid edge to edge, each as large as its share of the room, with its name and theirs under them; then the room in pictures, the notes beside the facts, the previous and next projects, and more rooms.',
+    description: 'The room’s finishes laid edge to edge, each as large as its share of the room, with its name and theirs under them; then the room, its details beside the notes and the facts, the previous and next projects, and more rooms.',
     tags: ['interior', 'interiors', 'room', 'materials', 'finishes', 'colour', 'palette', 'project', 'portfolio'],
     target: 'entry',
     kind: 'structured'
