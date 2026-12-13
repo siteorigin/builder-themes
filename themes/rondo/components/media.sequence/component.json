@@ -111,7 +111,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the title leads, such as a project page. The whole row can be clicked."
+					"description": "Add a title to make the whole row a link to the project."
 				}
 			},
 			"default": [
@@ -145,7 +145,8 @@
 			],
 			"max": 12,
 			"titleField": "caption",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Each cut changes sides. On small screens a long caption moves under the picture to give it room."
 		}
 	},
 	"copyFields": [
@@ -298,7 +299,7 @@
 					"css": "--sequence-picture-adjust",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How much wider or narrower each picture is beside its words, in hundredths of the row. Each row keeps its own cut.",
+					"description": "Move the cut between each picture and its text. On small screens the words keep enough room for a short line.",
 					"min": -10,
 					"max": 10,
 					"step": 1,
@@ -394,6 +395,19 @@
 				},
 				"text": {
 					"label": "The text"
+				}
+			}
+		},
+		"mobile": {
+			"label": "On a phone",
+			"prop": "variant_mobile",
+			"default": "paired",
+			"options": {
+				"paired": {
+					"label": "Picture beside the text"
+				},
+				"wide": {
+					"label": "Wide still above the text"
 				}
 			}
 		}
