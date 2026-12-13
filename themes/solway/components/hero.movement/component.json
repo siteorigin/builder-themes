@@ -1,0 +1,369 @@
+{
+	"componentId": "hero.movement",
+	"contractVersion": 1,
+	"name": "Opening with a movement, drawn",
+	"description": "An opening that asks someone to show you rather than tell you: three quick brush drawings of one person getting up from a chair, the sentence running under them a few words at a time, with who you are and the way to ask below. Use for a physiotherapist, an osteopath, an occupational therapist or a falls clinic.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"movement",
+		"exercise",
+		"physiotherapist",
+		"drawing",
+		"assessment"
+	],
+	"icon": "accessibility",
+	"properties": {
+		"first": {
+			"type": "string",
+			"label": "Under the first drawing",
+			"default": "Show me",
+			"sampleDefault": true
+		},
+		"second": {
+			"type": "string",
+			"label": "Under the second drawing",
+			"default": "how you",
+			"sampleDefault": true
+		},
+		"third": {
+			"type": "string",
+			"label": "Under the third drawing",
+			"default": "get up.",
+			"description": "The three parts read on as one sentence.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"title": {
+			"type": "string",
+			"label": "Who you are",
+			"default": "Say who you are and where",
+			"description": "What the business is and where, in a line.",
+			"sampleDefault": true
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note beside the button",
+			"default": "",
+			"description": "A fact that helps someone ask, such as what a first visit costs.",
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"first",
+		"second",
+		"third",
+		"title",
+		"lead",
+		"primaryLabel",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "first"
+					},
+					"when": {
+						"$prop": "first"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "second",
+					"tag": "p",
+					"text": {
+						"$prop": "second"
+					},
+					"when": {
+						"$prop": "second"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "third",
+					"tag": "p",
+					"text": {
+						"$prop": "third"
+					},
+					"when": {
+						"$prop": "third"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "who",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "title",
+							"tag": "p",
+							"text": {
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "actions",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "primaryLink"
+							},
+							"label": {
+								"$prop": "primaryLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "primaryLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Sentence",
+			"styleControls": [
+				"color"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawings",
+			"styleControls": [
+				"color"
+			],
+			"variables": {
+				"scale": {
+					"css": "--movement-scale",
+					"kind": "number",
+					"label": "Drawing size",
+					"description": "How large the three drawings are, against the original.",
+					"min": 0.7,
+					"max": 1.1,
+					"step": 0.05,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.8,
+							"label": "Smaller"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.1,
+							"label": "Larger"
+						}
+					]
+				}
+			}
+		},
+		"who": {
+			"nodeId": "who",
+			"label": "Who you are",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Who you are: name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening"
+				},
+				"default": {
+					"label": "Page background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "An occupational therapist",
+			"props": {
+				"first": "Tell me",
+				"second": "about your",
+				"third": "chair.",
+				"title": "Occupational therapy at home in Alder Vale",
+				"lead": "We start with the things you do every day."
+			}
+		}
+	],
+	"fullListingOnly": true
+}

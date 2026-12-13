@@ -50,9 +50,10 @@ export const SALON_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'A small hair salon in Little Harbour: cuts, colour and styling, with a consultation at the start of every appointment.' }, (b) => [
         // The finished hair itself, hung from the top of the page by its length, from a crop to a braid, each at its price.
         b.place('hero.looks', {
-          eyebrow: 'Hair salon in Little Harbour',
-          heading: 'Hair cut and coloured by people who listen first',
-          lead: 'Cuts, colour and styling in a small daylit salon on Quay Street. We talk about your hair first, and agree the price before we begin.',
+          eyebrow: '',
+          // What a hairdresser asks with a lock of your hair between two fingers: the four lengths are four answers.
+          heading: 'How much off?',
+          lead: 'Cuts, colour and styling on Quay Street, Little Harbour. We talk about your hair first, and agree the price before we begin.',
           looks: [
             { id: 'look-1', image: sampleImage('salon-work-3'), title: 'Crop', detail: '£34', link: menuLink },
             { id: 'look-2', image: sampleImage('salon-work-1'), title: 'Bob', detail: 'from £56', link: menuLink },

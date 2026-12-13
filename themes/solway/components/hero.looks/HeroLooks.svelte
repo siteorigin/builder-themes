@@ -37,6 +37,8 @@
 	const drop = (i) => (shown.length < 2 ? 1 : (i / (shown.length - 1)) ** 1.35).toFixed(3);
 	/** How wide a picture is drawn: the long ones are square files cropped tall, so they are drawn wider than their column. */
 	const wide = (i) => `(min-width: 768px) ${Math.round(Math.max(100 / shown.length, i < short ? 0 : 45))}vw, ${Math.round(Math.max(100 / shown.length, i < short ? 0 : 78))}vw`;
+	/** A question of a few words is set as large as the room under the short pictures allows. */
+	const brief = $derived(has(heading) && heading.length <= 20);
 	const primary = $derived(has(primaryLabel) && has(primaryLink));
 	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
 </script>
@@ -55,13 +57,13 @@
 		<div class={['looks__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="looks__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['looks__heading', so_o?.heading]}>{heading}</svelte:element>
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['looks__heading', brief && 'looks__heading--brief', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['looks__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if primary || secondary}
 				<div class={['looks__actions', so_o?.actions]}>
 					{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
-					{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
+					{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
 				</div>
 			{/if}
 		</div>
@@ -155,6 +157,7 @@
 	/* The words. */
 	.looks__content {
 		display: grid;
+		container-type: inline-size;
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-md);
@@ -182,6 +185,11 @@
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
 	}
+	.looks__heading:where(.looks__heading--brief) {
+		font-size: clamp(var(--so-text-display-size), 14.5cqi, calc(var(--so-text-display-size) * 1.7));
+		line-height: 1.02;
+		text-wrap: nowrap;
+	}
 	.looks__lead {
 		max-width: 34em;
 		text-wrap: pretty;
@@ -189,7 +197,8 @@
 	.looks__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-sm);
+		align-items: center;
+		gap: var(--so-space-sm) var(--so-space-lg);
 		margin-block-start: var(--so-space-xs);
 	}
 	.looks__content:where(.looks--plain .looks__content) {

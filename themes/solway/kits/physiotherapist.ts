@@ -501,21 +501,18 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         const homeFacts = b.place('block.facts', { heading: 'Visit the practice', items: FACTS });
         const homeMap = b.place('block.map', { provider: 'google', address: ADDRESS, title: '{siteName}' });
         return [
-        b.place('hero.split', {
-          eyebrow: 'Physiotherapy in Brookfield',
-          heading: 'Physiotherapy for pain and injury',
-          lead: 'For adults with pain, an injury or limited movement. You see the same physiotherapist each time, in unhurried appointments, and leave with a plan you understand.',
+        // What a physiotherapist asks first: to be shown, not told. Someone gets up from a chair, in the practice's own
+        // quick drawings, and the sentence runs under them.
+        b.place('hero.movement', {
+          first: 'Show me',
+          second: 'how you',
+          third: 'get up.',
+          title: 'Physiotherapy in Brookfield',
+          lead: 'You see the same physiotherapist each time, and leave with a plan you understand.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          secondaryLabel: 'What to expect',
-          secondaryLink: pageLink('first-appointment'),
-          facts: [
-            { icon: 'map-pin', label: 'Mill Lane, Brookfield' },
-            { icon: 'clock', label: '45-minute first visit' },
-            { icon: 'accessibility', label: 'Step-free access' }
-          ],
-          image: sampleImage('physio-shoulder')
-        }, { variant: { frame: 'space', layout: 'curve', facts: 'plain' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+          note: `Your first 45 minutes cost ${FEE_ROWS[0].price}.`
+        }),
         // The services by where it hurts, down the body: each place opens the service that treats it.
         b.place('features.places', {
           heading: 'Where does it hurt?',
