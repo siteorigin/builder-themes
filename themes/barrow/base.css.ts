@@ -644,7 +644,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    and scrolls when a product has more pictures than fit; the padding keeps each ring inside the scrolling box. */
 .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails {
   flex-direction: column; flex-wrap: nowrap; flex: none; align-self: stretch; contain: size; contain-intrinsic-size: 48px 0;
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: var(--so-space-2xs); margin: calc(-1 * var(--so-space-2xs));
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: var(--so-space-2xs); margin-block: calc(-1 * var(--so-space-2xs));
 }
 @media (min-width: 768px) { .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails { contain-intrinsic-size: 64px 0; } }
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 48px; height: 60px; border-color: var(--so-color-border); border-radius: var(--so-radius-sm); }
@@ -655,11 +655,10 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
   .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside { flex-direction: column; align-items: stretch; }
   .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails { flex-direction: row; flex-wrap: wrap; align-self: auto; contain: none; overflow: visible; }
 }
-/* The chosen thumbnail is edged in ink inside its frame, over the picture; keyboard focus is a ring outside it, so a
-   chosen thumbnail that has focus shows both. */
+/* The selection stays visible inside the keyboard focus ring. */
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-surface-ink, var(--so-color-text)); outline-offset: 2px; }
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible { outline-color: transparent; box-shadow: 0 0 0 3px var(--so-surface-ink, var(--so-color-focus)); }
-.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true']:focus-visible { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 1px; }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true']:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; box-shadow: 0 0 0 2px var(--so-color-background); border: 3px solid var(--so-surface-ink, var(--so-color-text)); }
 /* Forced colours drop the ring's shadow: there the chosen thumbnail is a thick system-colour border and focus an outline
    just outside it, inside the rail's padding. */
 @media (forced-colors: active) {

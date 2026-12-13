@@ -55,8 +55,8 @@
 		nearestLink = undefined,
 		nearestPicture = null,
 		notes = [
-			{ id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay.' },
-			{ id: 'note-returns', title: 'Returns', body: 'Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have.' }
+			{ id: 'note-delivery', title: 'Delivery', body: 'Enter your address at checkout to see delivery options and costs before you pay.' },
+			{ id: 'note-returns', title: 'Returns', body: 'Have your order number and the name of the piece handy when you contact the shop about a return.' }
 		],
 		emptyMessage = '',
 		awayTitle = '',
@@ -93,7 +93,13 @@
 	const away = $derived(!shopOn && has(awayTitle));
 	const name = $derived(away ? awayTitle : shop.product?.title);
 	const facing = $derived(has(statement) || has(statementNote));
-	const built = $derived(variant_content !== 'blocks');
+	// Switching arrangement and filling the slots are separate edits. Keep each built-in part
+	// until the owner puts something in that particular slot.
+	const built = $derived(variant_content !== 'blocks' || !slot_details);
+	const ownGallery = $derived(variant_content !== 'built-in' && !!slot_gallery);
+	const answers = $derived((notes ?? []).filter((note) =>
+		has(note.title) && (has(note.body) || (has(note.linkLabel) && has(note.link)))
+	));
 	const pictured = $derived(!away || has(awayPicture));
 	const trade = $derived(['order', 'bay', 'label', 'counter'].includes(variant_layout));
 </script>
@@ -127,7 +133,7 @@
 
 {#snippet pictures()}
 	{#if away}<SoImage image={awayPicture} sizes="(min-width: 768px) 50vw, 100vw" class={['product-details__away-picture', so_o?.image]} />
-	{:else if variant_content === 'built-in'}<ShopGallery {showThumbnails} beside={thumbnails === 'beside' && !trade} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
+	{:else if !ownGallery}<ShopGallery {showThumbnails} beside={showThumbnails && thumbnails === 'beside' && !trade} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
 {/snippet}
 
 <!-- The choices and the purchase, or what stands in their place: no store yet, or nothing left to buy. -->
@@ -136,7 +142,7 @@
 		{#if has(emptyMessage)}<p data-so-text={so_text?.('emptyMessage')} class="product-details__away">{emptyMessage}</p>{/if}
 	{:else if built && gone}
 		<div class={['product-details__gone', has(soldOutNote) && 'product-details__gone--told', has(nearestPicture) && 'product-details__gone--pictured']}>
-			{#if has(nearestPicture)}<SoLink link={exit} appearance="plain" class="product-details__gone-picture"><SoImage image={nearestPicture} sizes="160px" class="product-details__gone-image" /></SoLink>{/if}
+			{#if has(nearestPicture)}<span class="product-details__gone-picture"><SoImage image={nearestPicture} sizes="160px" class="product-details__gone-image" /></span>{/if}
 			<p class="product-details__gone-note" role="status">{text().shopSoldOut}</p>
 			{#if has(soldOutNote)}<p data-so-text={so_text?.('soldOutNote')} class="product-details__gone-why">{soldOutNote}</p>{/if}
 			<SoLink data-so-text={so_text?.('soldOutLabel')} link={exit} appearance="primary">{soldOutLabel}</SoLink>
@@ -146,7 +152,7 @@
 		<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
 		{#if choicePlacement !== 'before'}{@render help()}{/if}
 		<div class="product-details__buy">
-			<ShopPurchase showQuantity={showQuantity && !soldOut} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+			<ShopPurchase showQuantity={showQuantity && !soldOut} buttonLabel={buttonLabel.trim()} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
 			{#if soldOut && has(soldOutLabel) && exit}
 				<p class="product-details__way">
 					<SoLink data-so-text={so_text?.('soldOutLabel')} link={exit} appearance="plain" class="product-details__way-link"><span>{soldOutLabel}</span><SoIcon name="arrow-right" class="product-details__way-icon" /></SoLink>
@@ -211,7 +217,7 @@
 							<div class={['product-details__face', so_o?.face]}>
 								{#if pictured}<div class={['product-details__column', 'product-details__column--gallery', variant_layout === 'label' ? so_o?.labelGallery : so_o?.bayGallery, so_o?.galleryColumn]}>{@render pictures()}</div>{/if}
 								<!-- A label with no list to print takes the description. -->
-								{#if facing || variant_layout === 'label'}<div class={['product-details__fact', variant_layout === 'label' ? so_o?.labelFact : so_o?.bayFact, so_o?.factPanel]}>{#if variant_layout === 'label' && !has(statement)}{@render telling()}{:else}{@render fact()}{/if}</div>{/if}
+								{#if facing || variant_layout === 'label'}<div class={['product-details__fact', variant_layout === 'label' ? so_o?.labelFact : so_o?.bayFact, so_o?.factPanel]}>{#if variant_layout === 'label' && !facing}{@render telling()}{:else}{@render fact()}{/if}</div>{/if}
 							</div>
 							<div class={['product-details__order', so_o?.buyPanel]}>
 								{#if variant_layout === 'bay'}{@render telling()}{/if}
@@ -229,26 +235,26 @@
 				<div class={['product-details__column', !trade && 'product-details__column--details', trade && (variant_layout === 'order' ? 'product-details__copy' : 'product-details__more'), so_o?.details]}>
 					{#if facing && (!trade || variant_layout === 'order')}<div class={['product-details__fact', so_o?.factPanel]}>{@render fact()}</div>{/if}
 					{#if !trade}{@render buying()}{/if}
-					{#if !trade || variant_layout === 'order' || variant_layout === 'counter' || (variant_layout === 'label' && has(statement))}{@render telling()}{/if}
+					{#if !trade || variant_layout === 'order' || variant_layout === 'counter' || (variant_layout === 'label' && facing)}{@render telling()}{/if}
 					{#if slot_details && (!trade || built)}
 						{#if trade}<div class="product-details__facts">{@render slot_details()}</div>{:else}{@render slot_details()}{/if}
 					{/if}
-						{#if has(notes)}
-							<div class={['product-details__notes', so_o?.notes]}>
-								{#each notes as note (note.id)}
-									<details class={['product-details__note', so_o?.note, so_oi?.[note.id]?.note]}>
-										<summary class={['product-details__note-summary', so_o?.noteSummary, so_oi?.[note.id]?.noteSummary]}>
-											<span data-so-text={so_text?.('notes.title', note.id)} class="product-details__note-title">{note.title}</span>
-											<span class="product-details__note-mark" aria-hidden="true"><SoIcon name="plus" class="product-details__note-icon" /></span>
-										</summary>
-										<div class="product-details__note-body">
-											<p data-so-text={so_text?.('notes.body', note.id)} class="product-details__note-text">{note.body}</p>
-											{#if has(note.linkLabel) && has(note.link)}<SoLink data-so-text={so_text?.('notes.linkLabel', note.id)} link={note.link} appearance="link" class="product-details__note-link">{note.linkLabel}</SoLink>{/if}
-										</div>
-									</details>
-								{/each}
-							</div>
-						{/if}
+					{#if answers.length}
+						<div class={['product-details__notes', so_o?.notes]}>
+							{#each answers as note (note.id)}
+								<details class={['product-details__note', so_o?.note, so_oi?.[note.id]?.note]}>
+									<summary class={['product-details__note-summary', so_o?.noteSummary, so_oi?.[note.id]?.noteSummary]}>
+										<span data-so-text={so_text?.('notes.title', note.id)} class="product-details__note-title">{note.title}</span>
+										<span class="product-details__note-mark" aria-hidden="true"><SoIcon name="plus" class="product-details__note-icon" /></span>
+									</summary>
+									<div class="product-details__note-body">
+										{#if has(note.body)}<p data-so-text={so_text?.('notes.body', note.id)} class="product-details__note-text">{note.body}</p>{/if}
+										{#if has(note.linkLabel) && has(note.link)}<SoLink data-so-text={so_text?.('notes.linkLabel', note.id)} link={note.link} appearance="link" class="product-details__note-link">{note.linkLabel}</SoLink>{/if}
+									</div>
+								</details>
+							{/each}
+						</div>
+					{/if}
 				</div>
 			</div>
 		{/if}
@@ -300,12 +306,6 @@
 		flex-direction: column;
 		gap: var(--so-space-md);
 		min-width: 0;
-	}
-	/* The details read as a decision, in order: title, price, options, the purchase, then the description, set off from
-	   the buying controls by a hairline so the facts never crowd the button. */
-	:where(.product-details__column) > :global(.shop-description) {
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--so-color-border);
 	}
 	.product-details__vendor {
 		font-family: var(--so-text-small-family);
@@ -388,7 +388,7 @@
 		max-width: 34em;
 		text-wrap: pretty;
 	}
-	:where(.product-details__column--details) > :global(:not(.shop-options, .shop-buy, .shop-description, .product-details__help, .product-details__assure, .product-details__way)) {
+	:where(.product-details__column--details) > :global(:not(.shop-options, .shop-buy, .shop-description, .product-price, .product-purchase, .variant-selector, .product-details__help, .product-details__assure, .product-details__way)) {
 		margin-block-start: var(--so-space-md);
 	}
 	/* On a phone the product's name still leads every heading below it on the page. */
@@ -583,11 +583,11 @@
 	}
 	.product-details__note-summary {
 		display: flex;
-		align-items: center;
+		align-items: start;
 		justify-content: space-between;
 		gap: var(--so-space-md);
 		min-height: 48px;
-		padding-block: var(--so-space-xs);
+		padding-block: var(--so-space-sm);
 		cursor: pointer;
 		list-style: none;
 		font-weight: var(--so-text-h3-weight);
@@ -597,11 +597,24 @@
 	}
 	.product-details__note-mark {
 		display: flex;
+		align-items: center;
+		height: 1lh;
 		flex: none;
 		color: var(--so-color-muted);
 	}
 	:where(.product-details--tone-inverse) .product-details__note-mark {
 		color: inherit;
+	}
+	:where(.product-details__note[open]) .product-details__note-mark {
+		rotate: 45deg;
+		color: inherit;
+	}
+	@media (hover: hover) {
+		.product-details__note-summary:where(:hover) {
+			color: var(--so-surface-ink, var(--so-color-brand));
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 	}
 	.product-details__note-body {
 		display: flex;
@@ -618,8 +631,9 @@
 	}
 	:where(.product-details__note-body) :global(.product-details__note-link) {
 		display: inline-block;
-		padding-block: 12px;
-		margin-block: -12px;
+		min-height: 44px;
+		padding-block: var(--so-space-sm);
+		margin-block: calc(-1 * var(--so-space-sm));
 		color: var(--so-surface-ink, var(--so-color-text));
 		font-weight: var(--so-text-h3-weight);
 	}
@@ -628,24 +642,19 @@
 	}
 
 	/* With no picture the built-in gallery steps aside: no empty frame, and the name and the details take one reading
-	   column. Only the built-in one: the author's own gallery column may hold more than a gallery. */
-	:where(.product-details__columns:has(.product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image))) > .product-details__column--gallery {
+	   column. A slot with other content stays in view even when its product has no pictures. */
+	:where(.product-details__columns:has(.product-details__column--gallery > :global(:is(.product-gallery, .shop-gallery):only-child div.shop-gallery__image))) > .product-details__column--gallery {
 		display: none;
 	}
 	@media (min-width: 768px) {
-		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image))) > .product-details__head,
-		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image))) > .product-details__column--details {
-			grid-column: 1 / -1;
-			max-width: 40rem;
-			padding-inline-start: 0;
-		}
-	}
-	@media (min-width: 768px) {
+		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery > :global(:is(.product-gallery, .shop-gallery):only-child div.shop-gallery__image))) > :is(.product-details__head, .product-details__column--details),
 		:where(.product-details--layout-split) :where(.product-details__columns--unpictured) > .product-details__head,
 		:where(.product-details--layout-split) :where(.product-details__columns--unpictured) > .product-details__column--details {
 			grid-column: 1 / -1;
 			max-width: 40rem;
 			padding-inline-start: 0;
+			margin-inline: auto;
+			width: 100%;
 		}
 	}
 	/* With no store connected, the product's own picture stands where its gallery will. */
@@ -700,7 +709,7 @@
 	:where(.product-details__gone--pictured) .product-details__gone-note {
 		grid-column: 1 / -1;
 	}
-	:where(.product-details__gone--pictured) > :global(.product-details__gone-picture) {
+	:where(.product-details__gone--pictured) > .product-details__gone-picture {
 		grid-column: 1;
 		grid-row: 2 / span 2;
 		display: block;
@@ -722,7 +731,7 @@
 			grid-template-columns: minmax(0, 5fr) 6rem minmax(0, 6fr);
 			grid-template-rows: auto 1fr;
 		}
-		:where(.product-details--layout-counter .product-details__gone--pictured) > :global(.product-details__gone-picture) {
+		:where(.product-details--layout-counter .product-details__gone--pictured) > .product-details__gone-picture {
 			grid-column: 2;
 			grid-row: 1 / span 2;
 		}
@@ -912,10 +921,16 @@
 		--so-radius-sm: 0px;
 		--so-radius-picture: 0px;
 	}
-	:where(:is(.product-details--layout-order, .product-details--layout-bay, .product-details--layout-counter) .product-details__column--gallery) :global(.shop-gallery__thumbnails) {
+	:where(:is(.product-details--layout-order, .product-details--layout-bay, .product-details--layout-counter) .product-details__column--gallery) > :global(:where(.shop-gallery) > .shop-gallery__thumbnails) {
 		position: absolute;
 		inset-block-end: var(--so-space-md);
-		inset-inline-start: var(--so-space-md);
+		inset-inline: var(--so-space-md);
+		/* Keep the picture in sight even when there are dozens of angles. */
+		flex-wrap: nowrap;
+		padding: var(--so-space-2xs);
+		overflow-x: auto;
+		scroll-padding-inline: var(--so-space-2xs);
+		scrollbar-width: thin;
 	}
 	@media (min-width: 768px) {
 		.product-details__columns:where(.product-details--layout-order *) {
@@ -956,7 +971,7 @@
 			padding-inline-start: var(--so-space-xl);
 		}
 		/* No picture: the copy takes its room, in two columns' width. */
-		.product-details__copy:where(.product-details__stage:not(:has(.product-details__column--gallery)) + *, .product-details__stage:has(.product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image)) + *) {
+		.product-details__copy:where(.product-details__stage:not(:has(.product-details__column--gallery)) + *, .product-details__stage:has(.product-details__column--gallery > :global(:is(.product-gallery, .shop-gallery):only-child div.shop-gallery__image)) + *) {
 			grid-column: 1 / span 8;
 			padding-inline-start: var(--so-container-gutter);
 		}
@@ -1270,7 +1285,7 @@
 	}
 	@media (max-width: 1023.98px) {
 		/* A small picture keeps clear of its thumbnails: they stand under it. */
-		:where(:is(.product-details--layout-bay, .product-details--layout-counter) .product-details__column--gallery) :global(.shop-gallery__thumbnails) {
+		:where(:is(.product-details--layout-bay, .product-details--layout-counter) .product-details__column--gallery) > :global(:where(.shop-gallery) > .shop-gallery__thumbnails) {
 			position: static;
 			padding-block-end: var(--so-space-xs);
 		}
@@ -1299,10 +1314,10 @@
 	}
 
 	/* No picture: the fact takes its room. */
-	.product-details__column--gallery:where(.product-details__face *):where(:has(> :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image))) {
+	.product-details__column--gallery:where(.product-details__face *):where(:has(> :global(:is(.product-gallery, .shop-gallery):only-child div.shop-gallery__image))) {
 		display: none;
 	}
-	.product-details__fact:where(.product-details__face:has(> .product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image)) *),
+	.product-details__fact:where(.product-details__face:has(> .product-details__column--gallery > :global(:is(.product-gallery, .shop-gallery):only-child div.shop-gallery__image)) *),
 	.product-details__fact:where(.product-details__columns--unpictured .product-details__stage *) {
 		grid-column: 1 / -1;
 	}

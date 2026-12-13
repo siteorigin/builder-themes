@@ -1108,5 +1108,100 @@
 				}
 			]
 		}
+	},
+	"all-answers": {
+		"props": {
+			"awayTitle": "Heavy cotton work shirt",
+			"emptyMessage": "The shop is offline.",
+			"notes": [
+				{
+					"id": "size",
+					"title": "Which size should I order?",
+					"body": "Button a shirt that fits and lay it flat. Compare the width across the chest with the garment measurements.",
+					"linkLabel": "Check measurements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/measurements"
+					}
+				},
+				{
+					"id": "fit",
+					"title": "Fit",
+					"body": "Cut straight through the back with space for a light knit."
+				},
+				{
+					"id": "cotton",
+					"title": "Cloth",
+					"body": "The cotton twill is washed after sewing."
+				},
+				{
+					"id": "care",
+					"title": "Care",
+					"body": "Wash inside out with similar colours. Smooth the collar and cuffs while damp."
+				},
+				{
+					"id": "delivery",
+					"title": "Delivery",
+					"body": "",
+					"linkLabel": "Delivery options",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					}
+				},
+				{
+					"id": "returns",
+					"title": "Returns",
+					"body": "Use your order number when writing to us."
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default",
+			"content": "built-in"
+		}
+	},
+	"unfinished-answers": {
+		"props": {
+			"awayTitle": "Work shirt",
+			"emptyMessage": "The shop is offline.",
+			"notes": [
+				{
+					"id": "one",
+					"title": "",
+					"body": "An answer without a title."
+				},
+				{
+					"id": "two",
+					"title": "Care",
+					"body": "",
+					"linkLabel": "Read the care guide"
+				}
+			],
+			"buyNote": "",
+			"buyLinkLabel": "Returns",
+			"choiceLinkLabel": "Check the fit"
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	},
+	"one-answer": {
+		"props": {
+			"notes": [
+				{
+					"id": "details",
+					"title": "Before the first wash",
+					"body": "Turn the shirt inside out and undo the buttons."
+				}
+			],
+			"statementNote": "Check the inside seam for the fibre content."
+		},
+		"variants": {
+			"layout": "label",
+			"tone": "default"
+		}
 	}
 }

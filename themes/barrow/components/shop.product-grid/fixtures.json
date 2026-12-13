@@ -10,9 +10,9 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to bag",
 			"pageSize": 4,
-			"moreLabel": "A show more label"
+			"moreLabel": "More pieces"
 		}
 	},
 	"with-filters": {
@@ -169,6 +169,62 @@
 		},
 		"variants": {
 			"layout": "shelf"
+		}
+	},
+	"orphan-link": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"linkLabel": "All clothing",
+			"fullRows": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"shelf-of-four": {
+		"props": {
+			"heading": "Choose your finish",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "shelf"
+		}
+	},
+	"by-hand": {
+		"props": {
+			"source": "manual",
+			"products": [],
+			"heading": "مجموعة الخريف",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "three-columns"
+		}
+	},
+	"in-the-window": {
+		"props": {
+			"heading": "In the window",
+			"pageSize": 2
+		},
+		"variants": {
+			"tone": "plain",
+			"layout": "tag"
+		}
+	},
+	"all-clothing": {
+		"props": {
+			"heading": "All clothing",
+			"pageSize": 48
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wall"
 		}
 	}
 }

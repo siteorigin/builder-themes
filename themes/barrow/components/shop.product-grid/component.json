@@ -19,7 +19,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Shop our products"
+			"default": "Shop the collection"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,7 +63,8 @@
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "Optional: a route beside the heading to see the rest, such as “Shop all”."
+			"description": "Optional: a route beside the heading to see the rest, such as “Shop all”.",
+			"maxLength": 140
 		},
 		"link": {
 			"type": "link",
@@ -95,7 +96,16 @@
 			"bindingKind": "collection",
 			"default": null,
 			"group": "Products",
-			"description": "Empty: the collection the page’s address names."
+			"description": "Empty: the collection the page’s address names.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"products": {
 			"type": "list",
@@ -112,7 +122,16 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"group": "Products"
+			"group": "Products",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "manual"
+					}
+				}
+			]
 		},
 		"pageSize": {
 			"type": "number",
@@ -130,20 +149,90 @@
 				"alt": ""
 			},
 			"group": "Campaign picture",
-			"description": "A picture of one product in its setting, shown instead of the store's own: in the wide bay of Tall bays, at the head of One first, or on a Shelf, where that product then takes the room of two."
+			"description": "A picture of one product in its setting, shown instead of the store's own: in the wide bay of Tall bays, at the head of One first, or on a Shelf, where that product then takes the room of two.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lead"
+					}
+				}
+			]
 		},
 		"pictureProduct": {
 			"type": "string",
 			"label": "Product it shows",
 			"default": "",
 			"group": "Campaign picture",
-			"description": "The last part of that product's address, such as oak-stool. The picture shows only while that product stands in that place, so it is never sold under another's name. In Tall bays, three of them with commas between run the picture across all three places, as one shop window."
+			"description": "The last part of that product's address, such as oak-stool. The picture shows only while that product stands in that place, so it is never sold under another's name. In Tall bays, three of them with commas between run the picture across all three places, as one shop window.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lead"
+					}
+				}
+			],
+			"maxLength": 1024
 		},
 		"fullRows": {
 			"type": "boolean",
 			"label": "Preview: whole rows only",
 			"default": false,
-			"description": "A preview, as on a home page: one page of products with no Show more, the link beside the heading leading on, and a last row that would not be full at the screen’s width left out, so it never strands a card. Needs that link (a label and where it goes); without it, or with filters, the grid pages as usual."
+			"description": "A preview, as on a home page: one page of products with no Show more, the link beside the heading leading on, and a last row that would not be full at the screen’s width left out, so it never strands a card. Needs that link (a label and where it goes); without it, or with filters, the grid pages as usual.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "tag"
+					}
+				}
+			]
 		},
 		"sort": {
 			"type": "enum",
@@ -180,14 +269,47 @@
 				}
 			],
 			"group": "Products",
-			"description": "The order visitors see first, for a collection."
+			"description": "The order visitors see first, for a collection.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"moreLabel": {
 			"type": "string",
 			"label": "Show more label",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "tag"
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -213,7 +335,17 @@
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -248,7 +380,8 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 140
 		}
 	},
 	"copyFields": [
