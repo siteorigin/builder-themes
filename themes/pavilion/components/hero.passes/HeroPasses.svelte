@@ -79,7 +79,7 @@
 									{#if has(pass.day)}<p data-so-text={so_text?.('passes.day', pass.id)} class={['passes__day', so_o?.day, so_oi?.[pass.id]?.day]}>{pass.day}</p>{/if}
 									{#if has(pass.date)}<p class={['passes__date', String(pass.date).length > 3 && 'passes__date--long', so_o?.date, so_oi?.[pass.id]?.date]}><span data-so-text={so_text?.('passes.date', pass.id)}>{pass.date}</span></p>{/if}
 									{#if has(pass.month)}<p data-so-text={so_text?.('passes.month', pass.id)} class={['passes__month', so_o?.month, so_oi?.[pass.id]?.month]}>{pass.month}</p>{/if}
-									{#if has(pass.time)}<p data-so-text={so_text?.('passes.time', pass.id)} class={['passes__time', so_o?.time, so_oi?.[pass.id]?.time]}>{pass.time}</p>{/if}
+									{#if has(pass.time)}<p data-so-text={so_text?.('passes.time', pass.id)} class={['passes__time', so_o?.time, so_oi?.[pass.id]?.time]}>{#if /\p{L}/u.test(pass.time)}<bdi>{pass.time}</bdi>{:else}<bdo dir="ltr">{pass.time}</bdo>{/if}</p>{/if}
 									{#if has(nameLabel)}<p class={['passes__name', so_o?.name, so_oi?.[pass.id]?.name]} aria-hidden="true"><span data-so-text={so_text?.('nameLabel')}>{nameLabel}</span></p>{/if}
 								</div>
 							</li>
