@@ -7,6 +7,7 @@
 	 * the heading in the first columns and its line in the later ones.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoRichText from '../runtime/RichText.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
 
@@ -16,6 +17,7 @@
 		lead = '',
 		collections = [],
 		count = 6,
+		storeNotice = [],
 		emptyMessage = '',
 		loadingMessage = '',
 		errorMessage = '',
@@ -37,34 +39,40 @@
 	const found = $derived(list.value ?? []);
 </script>
 
-<section
-	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--phone-${phoneColumns}`, `collection-grid--fit-${variant_fit}`, `collection-grid--shape-${pictureShape}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['collection-grid__inner', so_o?.container]}>
-		{#if has(heading) || has(lead)}
-			<div class="collection-grid__intro">
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+{#if list.status !== 'idle' || has(storeNotice)}
+	<section
+		class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--phone-${phoneColumns}`, `collection-grid--fit-${variant_fit}`, `collection-grid--shape-${pictureShape}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['collection-grid__inner', so_o?.container]}>
+			{#if list.status !== 'idle'}
+				{#if has(heading) || has(lead)}
+					<div class="collection-grid__intro">
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if found.length}
-			<ul role="list" class={['collection-grid__grid', so_o?.grid]}>
-				{#each found as item (item.id)}
-					{@const image = picture(item.image, variant_layout === 'rows' ? 'auto, 10rem' : 'auto, (min-width: 768px) 50vw, 100vw')}
-					<li class={['collection-grid__card', so_o?.card]}>
-						<!-- The title names the link, so the picture beside it is decorative. -->
-						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{/if}
-						<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+				<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+				{#if found.length}
+					<ul role="list" class={['collection-grid__grid', so_o?.grid]}>
+						{#each found as item (item.id)}
+							{@const image = picture(item.image, variant_layout === 'rows' ? 'auto, 10rem' : 'auto, (min-width: 768px) 50vw, 100vw')}
+							<li class={['collection-grid__card', so_o?.card]}>
+								<!-- The title names the link, so the picture beside it is decorative. -->
+								{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{/if}
+								<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+			{:else}
+				<SoRichText data-so-text={so_text?.('storeNotice')} value={storeNotice} class={['collection-grid__notice', so_o?.notice]} />
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.collection-grid {
@@ -266,5 +274,8 @@
 	:where(.collection-grid__grid:not(:has(img))) .collection-grid__card {
 		width: 100%;
 		padding-block-end: var(--so-space-md);
+	}
+	:where(.collection-grid) :global(.collection-grid__notice) {
+		max-width: var(--so-container-reading);
 	}
 </style>

@@ -90,5 +90,32 @@
 			"showBadge": false,
 			"quickAdd": false
 		}
+	},
+	"before-opening": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"storeNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Prints return in March. In the meantime, "
+						},
+						{
+							"text": "write to the studio",
+							"link": {
+								"type": "email",
+								"target": "studio@example.com"
+							}
+						},
+						{
+							"text": " for a list of editions."
+						}
+					]
+				}
+			]
+		}
 	}
 }

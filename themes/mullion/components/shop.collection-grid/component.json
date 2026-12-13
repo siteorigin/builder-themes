@@ -146,6 +146,14 @@
 				}
 			]
 		},
+		"storeNotice": {
+			"type": "richtext",
+			"label": "Before the shop opens",
+			"group": "Messages",
+			"codeForm": "blocks",
+			"default": [],
+			"description": "Shown on the published page when no store or item is connected. Add opening dates or a link for enquiries. Leave blank to hide the section."
+		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
@@ -282,6 +290,15 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Before the shop opens",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},

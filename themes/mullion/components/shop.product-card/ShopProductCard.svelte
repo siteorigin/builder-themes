@@ -7,7 +7,9 @@
 	 * the picture on a fixed ratio with its name and price beneath; featured puts the picture across seven columns beside
 	 * its caption.
 	 */
+	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { productCard } from '../runtime/shop.svelte.js';
 
@@ -18,6 +20,7 @@
 		showBadge = true,
 		quickAdd = false,
 		quickAddLabel = '',
+		storeNotice = [],
 		emptyMessage = '',
 		loadingMessage = '',
 		errorMessage = '',
@@ -26,6 +29,7 @@
 		variant_fit = 'cover',
 		pictureShape = 'upright',
 		variant_layout = 'card',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -36,33 +40,39 @@
 	const card = productCard(() => ({ product }));
 </script>
 
-<section
-	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--fit-${variant_fit}`, `product-feature--shape-${pictureShape}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['product-feature__inner', so_o?.container]}>
-		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if card.value}
-			<ShopCard
-				product={card.value}
-				heading={headingLevel}
-				featured={variant_layout === 'featured'}
-				sample={card.sampled}
-				{showVendor}
-				{showBadge}
-				quickAddOn={quickAdd}
-				{quickAddLabel}
-				cardClass={so_o?.card}
-				imageClass={so_o?.cardImage}
-				titleClass={so_o?.cardTitle}
-				vendorClass={so_o?.cardVendor}
-				priceClass={so_o?.cardPrice}
-				badgeClass={so_o?.cardBadge}
-				actionClass={so_o?.cardAction}
-			/>
-		{/if}
-	</div>
-</section>
+{#if card.status !== 'idle' || has(storeNotice)}
+	<section
+		class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--fit-${variant_fit}`, `product-feature--shape-${pictureShape}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['product-feature__inner', so_o?.container]}>
+			{#if card.status !== 'idle'}
+				<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+				{#if card.value}
+					<ShopCard
+						product={card.value}
+						heading={headingLevel}
+						featured={variant_layout === 'featured'}
+						sample={card.sampled}
+						{showVendor}
+						{showBadge}
+						quickAddOn={quickAdd}
+						{quickAddLabel}
+						cardClass={so_o?.card}
+						imageClass={so_o?.cardImage}
+						titleClass={so_o?.cardTitle}
+						vendorClass={so_o?.cardVendor}
+						priceClass={so_o?.cardPrice}
+						badgeClass={so_o?.cardBadge}
+						actionClass={so_o?.cardAction}
+					/>
+				{/if}
+			{:else}
+				<SoRichText data-so-text={so_text?.('storeNotice')} value={storeNotice} class={['product-feature__notice', so_o?.notice]} />
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.product-feature {
@@ -248,5 +258,8 @@
 	:where(.product-feature--layout-featured) :global(:where(.shop-card:not(:has(img))) .shop-card__body) {
 		grid-column: 1 / -1;
 		max-width: 32rem;
+	}
+	:where(.product-feature) :global(.product-feature__notice) {
+		max-width: var(--so-container-reading);
 	}
 </style>
