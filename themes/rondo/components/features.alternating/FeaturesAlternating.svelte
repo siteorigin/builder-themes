@@ -187,7 +187,7 @@
 		.alternating__intro {
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 			row-gap: var(--so-space-xs);
 		}
 		.alternating__eyebrow,
@@ -352,7 +352,7 @@
 			--alternating-span: round(max(1, min(var(--alternating-columns) - 1, var(--alternating-columns) * var(--alternating-split) / 12)), 1);
 			--alternating-line: calc(var(--alternating-span) + 1);
 			grid-template-columns: repeat(var(--alternating-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--alternating-columns));
 		}
 		.alternating__row:where(.alternating__row--frame-start) {
 			--alternating-line: calc(var(--alternating-columns) - var(--alternating-span) + 1);

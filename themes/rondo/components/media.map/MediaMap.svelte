@@ -213,7 +213,7 @@
 			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--map-section-columns));
 		}
 		.map-section__intro {
 			grid-column: 1 / span var(--map-section-rail);

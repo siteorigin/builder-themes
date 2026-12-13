@@ -248,9 +248,10 @@
 	@media (min-width: 1024px) {
 		.gallery__grid {
 			--gallery-columns: max(2, var(--so-grid-columns));
-			--gallery-wide: round(var(--gallery-columns) * var(--gallery-split) / 12, 1);
+			--gallery-wide: clamp(1, round(var(--gallery-columns) * var(--gallery-split) / 12, 1), var(--gallery-columns) - 1);
 			--gallery-narrow: calc(var(--gallery-columns) - var(--gallery-wide));
 			grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
+			column-gap: min(var(--so-grid-gutter), 85% / var(--gallery-columns));
 		}
 		.gallery__item:where(:nth-child(4n + 1)) {
 			grid-column: 1 / span var(--gallery-wide);
@@ -280,7 +281,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--gallery-tracks), minmax(0, 1fr));
 			align-items: end;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--gallery-tracks));
 			row-gap: var(--so-space-xs);
 			max-width: none;
 		}

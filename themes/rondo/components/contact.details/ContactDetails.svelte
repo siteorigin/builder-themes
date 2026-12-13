@@ -263,14 +263,14 @@
 			display: grid;
 			--contact-line: calc(round(var(--so-grid-columns) * 5 / 12, 1) + 1);
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 			row-gap: var(--so-space-2xl);
 		}
 		.contact__content {
 			grid-column: 1 / -1;
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 			align-items: start;
 			row-gap: var(--so-space-xl);
 		}
@@ -279,7 +279,7 @@
 			grid-column: 1 / -1;
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 			row-gap: var(--so-space-sm);
 		}
 		.contact__eyebrow,

@@ -869,7 +869,7 @@
 			--form-columns: max(2, var(--so-grid-columns));
 			--form-span: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
 			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--form-columns));
 			align-items: start;
 		}
 		.so-form__rail:where(.so-form__inner--split > *) {

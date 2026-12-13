@@ -276,7 +276,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--hero-tracks), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--hero-tracks));
 			row-gap: var(--so-space-sm);
 		}
 		.hero__eyebrow,

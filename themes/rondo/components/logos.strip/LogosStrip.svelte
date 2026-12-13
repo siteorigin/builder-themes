@@ -294,7 +294,7 @@
 			--logos-span: round(max(1, min(var(--logos-columns) - 1, var(--logos-columns) * var(--logos-split) / 12)), 1);
 			grid-template-columns: repeat(var(--logos-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--logos-columns));
 			row-gap: var(--so-space-lg);
 		}
 		.logos__heading {

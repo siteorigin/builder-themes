@@ -174,7 +174,7 @@
 		.schedule__intro {
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 			row-gap: var(--so-space-xs);
 		}
 		.schedule__eyebrow,
@@ -299,7 +299,7 @@
 			--schedule-line: calc(round(max(1, min(var(--schedule-columns) - 1, var(--schedule-columns) * var(--schedule-split) / 12)), 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--schedule-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--schedule-columns));
 			align-items: start;
 		}
 		.schedule__day-heading {

@@ -136,7 +136,7 @@
 		.embed-section__intro {
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 			row-gap: var(--so-space-sm);
 		}
 		.embed-section__eyebrow,
@@ -227,7 +227,7 @@
 		.embed-section__inner {
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 		}
 		.embed-section__intro {
 			grid-column: 1 / -1;

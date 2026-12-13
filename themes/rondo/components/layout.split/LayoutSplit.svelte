@@ -92,7 +92,7 @@
 		:where(.split--divider-line) > .split__inner {
 			row-gap: var(--so-space-lg);
 		}
-		:where(.split--divider-line > .split__inner) > .split__primary {
+		:where(.split--divider-line > .split__inner:has(.split__secondary:not(:empty))) > .split__primary {
 			padding-block-end: var(--so-space-lg);
 			border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 		}
@@ -103,12 +103,18 @@
 	   of them, and Secondary takes the rest, after it or, with Primary on the end side, before it, so on any column
 	   count the two fill one row (a one-column site splits in halves). */
 	@media (min-width: 768px) {
+		.split {
+			container-type: inline-size;
+		}
 		.split__inner {
 			--split-columns: max(2, var(--so-grid-columns));
-			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
+			/* Keep the divider and gutter together even if the requested gaps alone would use the full width. */
+			--split-gutter: min(var(--so-grid-gutter), min(100cqi, var(--so-container-content)) * 0.85 / var(--split-columns));
+			--split-min: 1;
+			--split-span: clamp(var(--split-min), round(var(--split-columns) * var(--split-share) / 12, 1), var(--split-columns) - var(--split-min));
 			--split-line: calc(var(--split-span) + 1);
 			grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: var(--split-gutter);
 		}
 		:where(.split--side-end) > .split__inner {
 			--split-line: calc(var(--split-columns) - var(--split-span) + 1);
@@ -127,8 +133,8 @@
 			align-items: stretch;
 		}
 		:where(.split--divider-line:not(.split--side-end) > .split__inner) > .split__primary {
-			margin-inline-end: calc(var(--so-grid-gutter) / -2);
-			padding-inline-end: calc(var(--so-grid-gutter) / 2 - 1px);
+			margin-inline-end: calc(var(--split-gutter) / -2);
+			padding-inline-end: max(0px, var(--split-gutter) / 2 - 1px);
 			border-inline-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 		}
 
@@ -143,15 +149,23 @@
 			grid-column: 1 / var(--split-line);
 		}
 		:where(.split--divider-line.split--side-end > .split__inner) > .split__primary {
-			margin-inline-start: calc(var(--so-grid-gutter) / -2);
-			padding-inline-start: calc(var(--so-grid-gutter) / 2 - 1px);
+			margin-inline-start: calc(var(--split-gutter) / -2);
+			padding-inline-start: max(0px, var(--split-gutter) / 2 - 1px);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 		}
 
 		:where(.split--sticky-pin-secondary > .split__inner) > .split__secondary {
 			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			align-self: start;
+		}
+	}
+
+	/* On a tablet, rounding a quarter of a five-column site down to one track would leave a
+	   padded note almost no space to set type. Round each side’s minimum up to a quarter. */
+	@container (width < 54rem) {
+		.split__inner {
+			--split-min: round(up, var(--split-columns) / 4, 1);
 		}
 	}
 

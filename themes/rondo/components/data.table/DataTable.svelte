@@ -281,7 +281,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--so-table-tracks), minmax(0, 1fr));
 			align-items: end;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-table-tracks));
 			row-gap: var(--so-space-xs);
 			max-width: none;
 		}

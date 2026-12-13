@@ -321,7 +321,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--stats-tracks), minmax(0, 1fr));
 			align-items: end;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--stats-tracks));
 			row-gap: var(--so-space-xs);
 			max-width: none;
 		}

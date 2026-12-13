@@ -352,7 +352,7 @@
 		.media__inner {
 			--media-columns: max(2, var(--so-grid-columns));
 			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--media-columns));
 		}
 		.media__content,
 		.media__points,

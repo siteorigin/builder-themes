@@ -334,7 +334,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--steps-rail-tracks), minmax(0, 1fr));
 			align-items: start;
-			gap: 0 var(--so-grid-gutter);
+			gap: 0 min(var(--so-grid-gutter), 85% / var(--steps-rail-tracks));
 		}
 		:where(.steps--layout-split) .steps__intro {
 			position: sticky;
@@ -403,7 +403,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--steps-tracks), minmax(0, 1fr));
 			align-items: end;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--steps-tracks));
 			row-gap: var(--so-space-xs);
 			max-width: none;
 		}

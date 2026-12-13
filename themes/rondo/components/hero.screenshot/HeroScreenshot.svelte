@@ -373,10 +373,11 @@
 	@media (min-width: 768px) {
 		.hero__inner {
 			/* The copy's line: a third of the way across the site's own grid (the fifth of twelve). */
-			--hero-step: calc(round(down, max(2, var(--so-grid-columns)) / 3, 1) + 1);
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-step: calc(round(down, var(--hero-columns) / 3, 1) + 1);
 			display: grid;
-			grid-template-columns: repeat(max(2, var(--so-grid-columns)), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			column-gap: min(var(--so-grid-gutter), 85% / var(--hero-columns));
 		}
 		.hero__intro {
 			grid-row: 1;
@@ -406,8 +407,8 @@
 			aspect-ratio: 16 / 9;
 		}
 		.hero__intro {
-			grid-template-columns: repeat(max(2, var(--so-grid-columns)), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			column-gap: min(var(--so-grid-gutter), 85% / var(--hero-columns));
 		}
 		.hero__copy {
 			grid-column: var(--hero-step) / -1;
@@ -440,12 +441,9 @@
 			grid-row: auto;
 		}
 		.hero__intro {
-			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-span) + 1);
-			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
 			/* A display line's descenders reach the foot of its box, so the copy keeps a full step clear of them. */
 			row-gap: var(--so-space-lg);
 		}

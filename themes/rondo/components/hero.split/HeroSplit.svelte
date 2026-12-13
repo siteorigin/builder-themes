@@ -492,7 +492,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			grid-template-rows: auto auto auto;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--hero-columns));
 		}
 		.hero__inner:where(.hero--layout-media-start *) {
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);

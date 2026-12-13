@@ -182,7 +182,7 @@
 		.tabs__intro {
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 			row-gap: var(--so-space-xs);
 		}
 		.tabs__eyebrow,
@@ -354,7 +354,7 @@
 			--tabs-span: round(max(1, min(var(--tabs-columns) - 1, var(--tabs-columns) * var(--tabs-split) / 12)), 1);
 			--tabs-line: calc(var(--tabs-span) + 1);
 			grid-template-columns: repeat(var(--tabs-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--tabs-columns));
 		}
 		.tabs__content {
 			grid-column: 1 / var(--tabs-line);

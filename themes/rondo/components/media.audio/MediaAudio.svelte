@@ -262,7 +262,7 @@
 			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
 			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--audio-columns));
 		}
 		.audio__intro {
 			grid-column: 1 / span var(--audio-rail);

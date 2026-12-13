@@ -357,7 +357,7 @@
 			--search-rail: round(max(1, min(var(--search-columns) - 1, var(--search-columns) * var(--search-split) / 12)), 1);
 			grid-template-columns: repeat(var(--search-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--search-columns));
 		}
 		.so-search__intro {
 			min-width: 0;

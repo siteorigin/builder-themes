@@ -393,7 +393,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--features-columns));
 		}
 		:where(.features--layout-sticky-split) .features__intro {
 			max-width: none;
@@ -413,14 +413,15 @@
 		}
 		/* Beside the pinned heading the room is narrower: the description drops under the statement. */
 		:where(.features--layout-sticky-split) .features__card {
-			grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+			column-gap: min(var(--so-grid-gutter), 5%);
+			grid-template-columns: min(10%, 3.5rem) minmax(0, 1fr) auto;
 			grid-template-areas:
 				'idx title mark'
 				'idx text text'
 				'idx link link';
 		}
 		:where(.features--layout-sticky-split) .features__card:where(.features__grid:has(:global(.features__image--wide)) > *) {
-			grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 12rem);
+			grid-template-columns: min(10%, 3.5rem) minmax(0, 1fr) minmax(0, min(32%, 12rem));
 		}
 		:where(.features--layout-sticky-split) .features__title {
 			font-size: var(--so-text-h3-size);
@@ -480,7 +481,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--features-tracks), minmax(0, 1fr));
 			align-items: end;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--features-tracks));
 			row-gap: var(--so-space-xs);
 			max-width: none;
 		}

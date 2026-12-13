@@ -604,7 +604,7 @@
 		.compare__intro {
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--so-grid-columns));
 		}
 		.compare__eyebrow {
 			grid-column: 1 / -1;

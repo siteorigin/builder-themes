@@ -421,7 +421,7 @@
 			--intro-step: calc(round(down, var(--intro-tracks) / 3, 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--intro-tracks), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--intro-tracks));
 			row-gap: var(--so-space-xs);
 		}
 		.intro__content:where(.intro--layout-named *) {
@@ -460,7 +460,7 @@
 		:where(.intro--pictured:not(.intro--layout-split, .intro--layout-named)) .intro__inner {
 			display: grid;
 			grid-template-columns: repeat(var(--intro-tracks), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--intro-tracks));
 		}
 		:where(.intro--pictured:not(.intro--layout-split, .intro--layout-named)) .intro__content {
 			grid-template-columns: subgrid;
