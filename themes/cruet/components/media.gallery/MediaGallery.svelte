@@ -418,6 +418,8 @@
 	}
 	:where(.gallery--layout-window:not(.gallery--text)) .gallery__grid {
 		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--window-bar: calc(clamp(0.5rem, 1.1vw, 0.9rem) * var(--gallery-bar) / 100);
 		position: relative;
 		inline-size: 100%;
