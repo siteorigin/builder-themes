@@ -190,22 +190,28 @@
 		--excerpt-ink: var(--so-color-accent);
 	}
 	.excerpt:where(.excerpt--tone-cover) {
-		background-color: var(--so-color-cover, var(--so-color-brand));
-		color: var(--so-color-on-cover, var(--so-color-on-brand));
+		--excerpt-field: var(--so-color-cover, var(--so-color-brand));
+		--excerpt-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
 		--excerpt-ink: currentColor;
 	}
 	.excerpt:where(.excerpt--tone-cover-2) {
-		background-color: var(--so-color-cover-2, var(--so-color-inverse));
-		color: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+		--excerpt-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--excerpt-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
 		--excerpt-ink: currentColor;
 	}
 	.excerpt:where(.excerpt--tone-cover-3) {
-		background-color: var(--so-color-cover-3, var(--so-color-accent));
-		color: var(--so-color-on-cover-3, var(--so-color-inverse));
+		--excerpt-field: var(--so-color-cover-3, var(--so-color-accent));
+		--excerpt-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
 		--excerpt-ink: currentColor;
 	}
 	.excerpt:where(.excerpt--tone-cover, .excerpt--tone-cover-2, .excerpt--tone-cover-3) {
-		--so-surface-ink: currentColor;
+		background-color: var(--excerpt-field);
+		color: var(--excerpt-on-field);
+		--so-surface-ink: var(--excerpt-on-field);
+		--so-surface-ink-text: var(--excerpt-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--excerpt-on-field) 86%, var(--excerpt-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
 
 	.excerpt__inner {
