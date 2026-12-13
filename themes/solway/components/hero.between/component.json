@@ -263,7 +263,8 @@
 			"styleControls": [
 				"objectFit",
 				"objectPosition",
-				"scale"
+				"scale",
+				"transition"
 			]
 		},
 		"title": {
