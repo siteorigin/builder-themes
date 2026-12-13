@@ -46,14 +46,14 @@
 			"type": "string",
 			"label": "Initials",
 			"default": "CN",
-			"description": "Shown in place of the portrait when there is none.",
+			"description": "One to three letters in place of a missing portrait. Clear this field for a text credit.",
 			"sampleDefault": true
 		},
 		"sourceLabel": {
 			"type": "string",
 			"label": "Source link label",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "The publication or service where the quote appeared. Add a link to make this a clickable source."
 		},
 		"sourceLink": {
 			"type": "link",
@@ -192,6 +192,7 @@
 			"label": "Portrait",
 			"styleControls": [
 				"width",
+				"objectPosition",
 				"radius",
 				"scale",
 				"transition",
@@ -202,6 +203,33 @@
 		"source": {
 			"nodeId": "source",
 			"label": "Source link"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -247,5 +275,35 @@
 				"disclosure": ""
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"name": {
+			"has": [
+				"quote"
+			]
+		},
+		"role": {
+			"has": [
+				"quote"
+			]
+		},
+		"sourceLabel": {
+			"has": [
+				"quote"
+			]
+		},
+		"disclosure": {
+			"has": [
+				"quote"
+			]
+		},
+		"initials": {
+			"has": [
+				"quote"
+			],
+			"lacks": [
+				"portrait"
+			]
+		}
+	}
 }

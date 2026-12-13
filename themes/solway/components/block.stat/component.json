@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Value",
 			"default": "50",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "The figure to show. Clearing it hides the block, including its unit and note."
 		},
 		"unit": {
 			"type": "string",
@@ -241,5 +242,22 @@
 				"footnote": "Small groups, so everyone is seen."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"label": {
+			"has": [
+				"value"
+			]
+		},
+		"unit": {
+			"has": [
+				"value"
+			]
+		},
+		"footnote": {
+			"has": [
+				"value"
+			]
+		}
+	}
 }

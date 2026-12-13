@@ -108,5 +108,57 @@
 			"initials": "",
 			"disclosure": ""
 		}
+	},
+	"quote-cleared": {
+		"props": {
+			"quote": ""
+		}
+	},
+	"text-credit": {
+		"props": {
+			"initials": "",
+			"sourceLabel": "Practice feedback form",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"source-only": {
+		"props": {
+			"initials": "",
+			"name": "",
+			"role": "",
+			"sourceLabel": "Annual practice survey"
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "inverse"
+		}
+	},
+	"long-initials": {
+		"props": {
+			"initials": "Client name",
+			"role": "",
+			"name": "Anonymous visitor"
+		}
+	},
+	"rtl-with-credit": {
+		"props": {
+			"quote": "استبدل هذا بكلمات العميل نفسه.",
+			"name": "اسم العميل",
+			"role": "ما قام به",
+			"initials": "ع",
+			"disclosure": "",
+			"sourceLabel": "آراء الزوار",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

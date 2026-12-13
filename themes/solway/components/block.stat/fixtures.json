@@ -54,5 +54,27 @@
 			"label": "",
 			"footnote": ""
 		}
+	},
+	"value-cleared": {
+		"props": {
+			"value": ""
+		}
+	},
+	"standalone": {
+		"props": {
+			"value": "8.30am",
+			"label": "",
+			"unit": "",
+			"footnote": ""
+		}
+	},
+	"wrap-unit": {
+		"props": {
+			"value": "45–60",
+			"unit": "minutes for an introductory appointment"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }
