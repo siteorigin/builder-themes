@@ -9,6 +9,7 @@
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
+	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -16,12 +17,17 @@
 		eyebrow = 'About',
 		heading = 'A quarterly for readers with an afternoon',
 		headingLevel = 'h1',
+		headingEntrance = 'none',
 		lead = 'Who we are, how we choose what we publish and how a reader becomes a writer here.',
+		dateline = '',
+		links = [],
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_oi = undefined,
+		so_editing,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -36,10 +42,12 @@
 	const text = visitorText();
 	const textLang = visitorTextLang();
 	const uid = $props.id();
+	const index = $derived((links ?? []).some((item) => has(item.label) && has(item.link)));
+	const empty = $derived(!steps.length && !has(eyebrow) && !has(heading) && !has(lead) && !has(dateline) && !index);
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, empty && !so_editing && 'intro--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if steps.length}
 		<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 		<nav class="intro__breadcrumb" aria-labelledby={nameId}>
@@ -59,9 +67,21 @@
 	{/if}
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+		<svelte:element this={headingLevel} data-appear={headingEntrance === 'words' ? 'words' : undefined} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+	{#if has(dateline)}<p data-so-text={so_text?.('dateline')} class={['intro__dateline', so_o?.dateline]}>{dateline}</p>{/if}
+	{#if index}
+		<ul class={['intro__links', so_o?.links]} role="list">
+			{#each links as item (item.id)}
+				{#if has(item.label) && has(item.link)}
+					<li class="intro__item">
+						<SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="link" class={['intro__link', so_o?.link, so_oi?.[item.id]?.link]}>{item.label}</SoLink>
+					</li>
+				{/if}
+			{/each}
+		</ul>
+	{/if}
 </section>
 
 <style>
@@ -80,6 +100,9 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	.intro:where(.intro--empty) {
+		display: none;
+	}
 	.intro:where(.intro--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 	}
@@ -90,6 +113,7 @@
 
 	/* The trail: the label face, small and quiet, each step parted by a slash. */
 	.intro__breadcrumb {
+		max-inline-size: 100%;
 		margin-block-end: var(--so-space-lg);
 	}
 	.intro__crumbs {
@@ -109,12 +133,17 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	.intro__crumb {
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		display: inline-flex;
 		align-items: center;
 	}
 	/* The page itself, in the section's full ink, apart from the quiet trail above it. */
 	.intro__crumb:where(:last-child) {
-		color: var(--so-surface-ink, currentColor);
+		color: var(--so-color-text);
+	}
+	.intro__crumb:where(.intro--tone-inverse *):where(:last-child) {
+		color: var(--so-color-on-inverse);
 	}
 	.intro__crumb:where(:not(:last-child))::after {
 		content: '/' / '';
@@ -126,6 +155,7 @@
 		align-items: center;
 		min-block-size: 44px;
 		min-inline-size: 44px;
+		justify-content: center;
 		color: inherit;
 		text-decoration: none;
 		text-underline-offset: 0.2em;
@@ -193,9 +223,59 @@
 		font-style: normal;
 	}
 
+	/* A dateline in the same tracked face and even figures as the front page. */
+	.intro__dateline {
+		max-inline-size: var(--so-container-reading);
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		font-variant-numeric: tabular-nums;
+		text-wrap: balance;
+		color: var(--so-color-muted);
+	}
+	.intro__dateline:where(.intro--tone-inverse *) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* A small index of pages or places on this one. Its links can wrap and each has a full touch target. */
+	.intro__links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--so-space-xs) var(--so-space-lg);
+		max-inline-size: 100%;
+		list-style: none;
+		margin: var(--so-space-lg) 0 0;
+		padding: 0;
+	}
+	.intro__item {
+		min-inline-size: 0;
+	}
+	:where(.intro__links) :global(.intro__link) {
+		display: inline-block;
+		align-content: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		max-inline-size: 100%;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+	}
+	.intro__links:where(.intro--layout-across *) {
+		justify-content: start;
+	}
+	.intro__dateline:where(:first-child),
+	.intro__links:where(:first-child) {
+		margin-block-start: 0;
+	}
+
 	/* On its own ground the band's last line gives up its half-leading, so the words sit as far inside the lower edge as
 	 * inside the upper one, by glyphs (REVIEW.md D3: above over below 0.9 to 1.1). */
-	.intro__lead:where(.intro--tone-muted *, .intro--tone-inverse *) {
+	.intro__lead:where(.intro--tone-muted *, .intro--tone-inverse *):where(:last-child) {
 		margin-block-end: calc((1em - 1lh) / 2);
 	}
 
@@ -233,7 +313,14 @@
 		}
 		.intro__lead:where(.intro--layout-across *) {
 			margin-block-start: var(--so-space-xl);
-			margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3);
 		}
+		.intro__lead:where(.intro--layout-across *),
+		.intro__dateline:where(.intro--layout-across *),
+		.intro__links:where(.intro--layout-across *) {
+			margin-inline-start: calc((100% + min(15%, var(--so-grid-gutter))) / 3);
+		}
+	}
+	.intro__lead:where(:first-child) {
+		margin-block-start: 0;
 	}
 </style>

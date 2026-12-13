@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "A section name, title and introduction for an inner page. Add a breadcrumb trail, a dateline or a short index of links to the sections below.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -11,14 +11,18 @@
 		"heading",
 		"inner page",
 		"breadcrumb",
-		"breadcrumbs"
+		"breadcrumbs",
+		"dateline",
+		"section index",
+		"jump links"
 	],
 	"icon": "heading-1",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "About"
+			"default": "About",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
@@ -56,7 +60,24 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Use Heading 1 once, for the page title. The level sets the page outline."
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Reveal one word at a time when the heading comes into view. The whole heading appears at once with reduced motion.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
@@ -67,15 +88,50 @@
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
-			"label": "Show breadcrumb",
+			"label": "Show breadcrumb trail",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Links the pages above this one, starting with Home. The trail is hidden on Home."
+		},
+		"dateline": {
+			"type": "string",
+			"label": "Dateline",
+			"default": "",
+			"maxLength": 160,
+			"description": "A date, byline or edition under the introduction.",
+			"group": "Text"
+		},
+		"links": {
+			"type": "list",
+			"label": "Section links",
+			"description": "Add links to places on this page or to related pages. A link needs both a label and a destination.",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Link text",
+					"default": "",
+					"maxLength": 90
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 8,
+			"titleField": "label"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"dateline",
+		"links.label"
 	],
 	"outline": {
 		"root": {
@@ -111,6 +167,52 @@
 					"text": {
 						"$prop": "lead"
 					}
+				},
+				{
+					"kind": "text",
+					"id": "dateline",
+					"tag": "p",
+					"text": {
+						"$prop": "dateline"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "links",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-links",
+							"list": "links",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-item",
+									"tag": "li",
+									"when": {
+										"$item": "label"
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "link",
+											"label": {
+												"$item": "label"
+											},
+											"link": {
+												"$item": "link"
+											},
+											"when": {
+												"$item": "link"
+											},
+											"appearance": "link"
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -150,6 +252,36 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"dateline": {
+			"nodeId": "dateline",
+			"label": "Dateline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"links": {
+			"nodeId": "links",
+			"label": "Section links",
+			"styleControls": [
+				"columnGap",
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Section link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"underlineReveal",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
 		}
 	},
 	"variantAxes": {
@@ -184,6 +316,13 @@
 					"label": "Large title across the page"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"links.label": {
+			"has": [
+				"links.link"
+			]
 		}
 	}
 }
