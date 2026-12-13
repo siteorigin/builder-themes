@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "A process in illustrated steps. Pick the opening step or start with a cover. On a phone and in print, every picture follows its own step.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -71,6 +71,46 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"firstStep": {
+			"type": "number",
+			"label": "Opening step",
+			"min": 0,
+			"max": 8,
+			"step": 1,
+			"default": 1,
+			"description": "Choose a position among steps that open. Zero closes them all at first."
+		},
+		"cover": {
+			"type": "image",
+			"label": "Opening picture",
+			"group": "Media",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional picture for the closed list and any unillustrated step. With a mix of illustrated and plain steps, add a cover for a side-by-side layout on desktop."
+		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "crop",
+			"options": [
+				{
+					"value": "crop",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "whole",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Media",
+			"description": "Keep the frame and crop to the focal point, fit the whole picture inside it, or let the picture set its own height."
+		},
 		"steps": {
 			"type": "list",
 			"label": "Steps",
@@ -94,7 +134,20 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			},
@@ -106,6 +159,11 @@
 					"image": {
 						"assetId": null,
 						"alt": "Index cards with essay ideas pinned to a corkboard in the editors’ office"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -115,6 +173,11 @@
 					"image": {
 						"assetId": null,
 						"alt": "A page proof marked up in red pencil"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -124,6 +187,11 @@
 					"image": {
 						"assetId": null,
 						"alt": "Proof pages of the winter issue laid out along a table"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -133,21 +201,29 @@
 					"image": {
 						"assetId": null,
 						"alt": "Bundles of the printed winter issue stacked beside the press"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 8,
 			"titleField": "title",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A title on its own is a plain label. Add a description, picture or link to make it open."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"cover",
 		"steps.title",
 		"steps.description",
-		"steps.image"
+		"steps.image",
+		"steps.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -216,6 +292,20 @@
 											"text": {
 												"$item": "description"
 											}
+										},
+										{
+											"kind": "link",
+											"id": "stepLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
 										}
 									]
 								}
@@ -245,7 +335,7 @@
 					"css": "--tour-split",
 					"kind": "number",
 					"label": "Steps width",
-					"description": "How many of twelve columns the steps take beside the picture, from desktop up; the picture takes the rest.",
+					"description": "Width of the steps beside the picture on large screens, in twelfths of the row.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -276,13 +366,6 @@
 				"maxWidth"
 			]
 		},
-		"list": {
-			"nodeId": "list",
-			"label": "Steps",
-			"styleControls": [
-				"gap"
-			]
-		},
 		"step": {
 			"nodeId": "step",
 			"label": "Step",
@@ -300,7 +383,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -313,17 +397,24 @@
 		},
 		"stage": {
 			"nodeId": "stage",
-			"label": "Picture stage",
-			"styleControls": []
-		},
-		"picture": {
-			"nodeId": "picture",
-			"label": "Picture",
+			"label": "Picture frame",
 			"styleControls": [
 				"aspectRatio",
 				"radius",
 				"shadow"
 			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Step picture",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -341,6 +432,26 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"coverPicture": {
+			"nodeId": "coverPicture",
+			"label": "Opening picture",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -350,7 +461,7 @@
 			"part": "layout",
 			"variable": "stepsShare",
 			"between": [
-				"list",
+				"step",
 				"stage"
 			],
 			"of": 12,
@@ -380,13 +491,32 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Steps first"
+					"label": "Steps first on desktop"
 				},
 				"media-first": {
-					"label": "Picture first"
+					"label": "Picture first on desktop"
+				},
+				"inline": {
+					"label": "Picture under each step"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"picture",
+		"coverPicture"
+	],
+	"shownWhen": {
+		"steps.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"layout",
+					"step",
+					"stepLink"
+				]
+			]
+		}
+	}
 }
