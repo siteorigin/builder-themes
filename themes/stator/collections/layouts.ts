@@ -112,6 +112,18 @@ function content(b: ContentBuilder, parts: string[], id = '', room: 'space.2xl' 
 const body = (b: ContentBuilder) => b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } });
 const tags = (b: ContentBuilder) => b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
 
+/** A band across the page with the page's column in it. */
+const band = (b: ContentBuilder, id: string, name: string, tag: 'section' | 'header', styles: StyleProps, phone: StyleProps, parts: string[], inner: StyleProps = {}) =>
+  b.el(id, tag, { name, styles: { base: { paddingInline: tok('container.gutter'), ...styles }, phone } }, [
+    b.el(`${id}-inner`, 'div', { name: 'Column', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...inner } } }, parts)
+  ]);
+
+/** One node drawn for each item of a list field of the entry. */
+function each(b: ContentBuilder, id: string, name: string, list: { $entry: string }, child: string): string {
+  (b.nodes as Record<string, GraphNode>)[id] = { id, kind: 'repeat', name, list, children: [child] } as unknown as GraphNode;
+  return id;
+}
+
 export const ARTICLE_LAYOUT = collectionLayout(
   { id: 'article', name: 'Article', description: 'The category, title, lead, date, author and reading time on the stage with the picture standing beside them; the text in one reading column; and links to the previous and next entries.', tags: ['blog', 'post', 'news', 'article', 'update'], target: 'entry', kind: 'editorial' },
   (b) => [
@@ -149,35 +161,37 @@ export const FEATURE_LAYOUT = collectionLayout(
 /** Where the page's own words start: the content's start edge. */
 const FROM_EDGE = 'max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2)';
 
-/** A guide is a manual beside its terminal: the words at the start, and down the whole end side the stage with the
- * command the guide is about and what it prints, in view while the words go by. On a phone the sample comes straight
- * after the title. A guide with no sample shows its picture there; with neither, the words have the page. */
+/** A guide opens on what the terminal prints, across the whole page: the command, then its output as large as the page
+ * holds it, with the line that answers the guide in reverse video from edge to edge (the Marked line field, between the
+ * Output and Rest of the output fields). The title and lead stand beside the text under it. A guide with no
+ * command starts there, its picture over the text. */
 export const GUIDE_LAYOUT = collectionLayout(
-  { id: 'guide', name: 'Guide', description: 'A guide beside its terminal: the title, what the guide needs (the Requires field) and the text at the start; and down the end side, on the stage, the command the guide is about (Command) and what it prints (Output), or its picture, in view while the text goes by. Links to the next and previous guides follow the text.', tags: ['guide', 'documentation', 'how to', 'tutorial'], target: 'entry' },
+  { id: 'guide', name: 'Guide', description: 'A guide that opens on what the terminal prints, on the stage across the page: the command the guide is about (Command) and its output (Output, Marked line, Rest of the output), the marked line in reverse from edge to edge; then the title, the lead and what the guide needs (the Requires field) beside the text, with links to the next and previous guides.', tags: ['guide', 'documentation', 'how to', 'tutorial'], target: 'entry' },
   (b) => {
-    const start = { base: { paddingInlineStart: FROM_EDGE, paddingInlineEnd: tok('space.2xl') }, phone: { paddingInline: tok('container.gutter') } };
-    const words = (extra: Record<string, unknown>, order: number) => ({ base: { ...start.base, ...extra }, phone: { ...start.phone, customCss: `order: ${order}` } });
     const has = { $entry: 'field.command' };
-    return [b.el('guide', 'article', { name: 'Guide', styles: { base: { layout: 'row', align: 'stretch' }, phone: { layout: 'stack' } } }, [
-      b.el('manual', 'div', { name: 'Manual', styles: { base: { layout: 'stack', flexGrow: 1, flexBasis: '0', minWidth: '0' }, phone: { customCss: 'display: contents' } } }, [
-        b.el('header', 'header', { name: 'Opening', styles: words({ layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg') }, 1) }, [
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: '18em' } }),
-          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '34rem' } }),
-          b.text('requires', 'p', { $entry: 'field.requires' }, { name: 'What it needs', when: { $entry: 'field.requires' }, styles: { textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } })
-        ]),
-        b.el('content', 'div', { name: 'Content', styles: words({ paddingBlock: tok('space.lg') }, 3) }, [
-          b.el('column', 'div', { name: 'Reading column', styles: { base: { layout: 'stack', gap: tok('space.xl'), maxWidth: tok('container.reading') } } }, [body(b), tags(b)])
-        ]),
-        b.el('after', 'div', { name: 'After the text', styles: words({}, 4) }, [more(b, true)])
-      ]),
-      b.el('sample', 'aside', { name: 'Sample', collapseEmpty: true, ariaLabel: 'Sample output', styles: {
-        base: { width: '44%', flexShrink: 0, background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: tok('space.xl'), customCss: RINGS },
-        phone: { width: 'fill', paddingInline: tok('container.gutter'), customCss: 'order: 2' }
-      } }, [
-        b.el('terminal', 'div', { name: 'Terminal', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), position: 'sticky', insetBlockStart: '5rem', paddingBlock: tok('space.2xl'), containerType: 'inline-size' }, phone: { position: 'static', gap: tok('space.md'), paddingBlock: tok('space.xl') } } }, [
-          b.text('command', 'p', has, { name: 'Command', when: has, styles: { textStyle: tok('text.h2'), fontFamily: tok('font.mono'), customCss: "overflow-wrap: anywhere; font-size: clamp(var(--so-text-body-size), 100cqi / 16.4, var(--so-text-h2-size)); line-height: 1.3" } }),
-          b.text('output', 'div', { $entry: 'field.output' }, { name: 'Output', when: { $entry: 'field.output' }, styles: { fontFamily: tok('font.mono'), whiteSpace: 'pre', overflow: 'auto', customCss: 'font-size: clamp(var(--so-text-small-size) * 0.9, 100cqi / 23.4, var(--so-text-lead-size) * 1.1); line-height: 1.6' } }),
-          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: '100%', radius: tok('radius.md') } } })
+    // The lines keep their columns, so the type follows the width: 38 characters, the longest the samples print, fit a phone.
+    const size = 'font-size: clamp(var(--so-text-small-size) * 0.9, 100cqi / 23.4, 2rem); line-height: 1.5';
+    const printed = (id: string, field: string, name: string, extra = '') => b.text(id, 'div', { $entry: `field.${field}` }, { name, when: { $entry: `field.${field}` }, styles: { fontFamily: tok('font.mono'), whiteSpace: 'pre', overflow: 'auto', customCss: `${size}${extra}` } });
+    return [b.el('guide', 'article', { name: 'Guide' }, [
+      b.el('stage', 'div', { name: 'What it prints', when: has }, [band(b, 'printed', 'Output', 'section', { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), background: tok('color.stage'), color: tok('color.on-stage'), overflow: 'clip', customCss: RINGS }, { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl') }, [
+        b.el('terminal', 'div', { name: 'Terminal', styles: { base: { layout: 'stack', containerType: 'inline-size' } } }, [
+          b.text('command', 'p', has, { name: 'Command', when: has, styles: { textStyle: tok('text.display'), fontFamily: tok('font.mono'), marginBlockEnd: tok('space.lg'), customCss: 'overflow-wrap: break-word; font-size: clamp(var(--so-text-h3-size), 100cqi / 18, var(--so-text-display-size)); line-height: 1.15; max-width: 16.6em' } }),
+          printed('output', 'output', 'Output'),
+          printed('marked', 'marked', 'Marked line', '; background-color: var(--so-color-on-stage); color: var(--so-color-stage); box-shadow: 0 0 0 100vmax var(--so-color-on-stage); clip-path: inset(0 -100vmax); font-weight: 700; padding-block: 0.25em; margin-block: 0.25em'),
+          printed('rest', 'rest', 'Rest of the output')
+        ])
+      ])]),
+      band(b, 'content', 'Content', 'section', { paddingBlock: tok('space.2xl') }, { paddingBlock: tok('space.xl') }, [
+        b.el('content-row', 'div', { name: 'Lead and text', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.2xl'), align: 'start' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.lg') } } }, [
+          b.el('header', 'header', { name: 'Title and lead', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [
+            b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'overflow-wrap: break-word; text-wrap: balance' } }),
+            b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
+            b.text('requires', 'p', { $entry: 'field.requires' }, { name: 'What it needs', when: { $entry: 'field.requires' }, styles: { textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } })
+          ]),
+          b.el('column', 'div', { name: 'Reading column', styles: { base: { layout: 'stack', gap: tok('space.xl'), maxWidth: tok('container.reading') } } }, [
+            b.image('image', { $entry: 'featuredImage' }, { name: 'Picture, with no command', when: { $entry: 'featuredImage' }, unless: has, styles: { base: { width: '100%', radius: tok('radius.md') } } }),
+            body(b), tags(b), more(b, true)
+          ])
         ])
       ])
     ])];
@@ -254,18 +268,6 @@ export const PATCH_LAYOUT = collectionLayout(
     ])];
   }
 );
-
-/** A band across the page with the page's column in it. */
-const band = (b: ContentBuilder, id: string, name: string, tag: 'section' | 'header', styles: StyleProps, phone: StyleProps, parts: string[], inner: StyleProps = {}) =>
-  b.el(id, tag, { name, styles: { base: { paddingInline: tok('container.gutter'), ...styles }, phone } }, [
-    b.el(`${id}-inner`, 'div', { name: 'Column', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...inner } } }, parts)
-  ]);
-
-/** One node drawn for each item of a list field of the entry. */
-function each(b: ContentBuilder, id: string, name: string, list: { $entry: string }, child: string): string {
-  (b.nodes as Record<string, GraphNode>)[id] = { id, kind: 'repeat', name, list, children: [child] } as unknown as GraphNode;
-  return id;
-}
 
 /**
  * An example read line by line: each line of the draft, large, beside the words in the brief it came from. A line the

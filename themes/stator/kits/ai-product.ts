@@ -314,9 +314,9 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           items: [
+            { question: 'Can a draft contain mistakes?', answer: paragraphs('Yes. Check every fact, name and date before you use a draft. The review checklist reminds you what to confirm.') },
             { question: 'What happens to my brief?', answer: paragraphs('Briefs are kept for 30 days, then deleted. Drafts stay in your account until you delete them, and only people you share them with can see them. These are sample terms.') },
             { question: 'What is a draft?', answer: paragraphs('A first version of a document, written from your brief. It is meant to be reviewed and edited by you.') },
-            { question: 'Can a draft contain mistakes?', answer: paragraphs('Yes. Check every fact, name and date before you use a draft. The review checklist reminds you what to confirm.') },
             { question: 'How does the free trial work?', answer: paragraphs('You get every feature for 7 days, and we ask for no payment details to start. At the end you choose a plan; your documents stay available to export either way.') },
             { question: 'Can I use my own templates?', answer: paragraphs('Yes. Add a template with the headings and tone you use, and drafts will follow it.') },
             { question: 'How do I reach a person?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' and tell us what you are trying to write.') }

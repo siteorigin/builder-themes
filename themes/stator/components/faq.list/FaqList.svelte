@@ -366,4 +366,19 @@
 		padding: 0;
 		color: inherit;
 	}
+	/* On a phone answers with no heading over them are one long column: larger questions, closer together, are
+	   what a thumb stops at. */
+	@media (max-width: 767px) {
+		.faq__list:where(.faq--layout-open:not(:has(.faq__intro)) *) {
+			row-gap: var(--so-space-xl);
+		}
+		.faq__question:where(.faq--layout-open:not(:has(.faq__intro)) *) {
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+		.faq__answer:where(.faq--layout-open:not(:has(.faq__intro)) *) {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
 </style>
