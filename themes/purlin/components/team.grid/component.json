@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "Introduce the people who answer the phone and do the work. Use full portraits, small photos or a directory with contact links. A missing photo can show the person’s initials.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -17,13 +17,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "Who you’ll meet",
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,9 +62,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "From the first call to the final check, here’s who handles each part of the job.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"people": {
 			"type": "list",
@@ -82,18 +85,21 @@
 					"label": "Name",
 					"default": "Name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 110
 				},
 				"role": {
 					"type": "string",
 					"label": "Role",
-					"default": ""
+					"default": "",
+					"maxLength": 120
 				},
 				"bio": {
 					"type": "string",
 					"label": "Bio",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 500
 				},
 				"link": {
 					"type": "link",
@@ -102,7 +108,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+					"description": "Link the name to a profile, a page, a phone number or an email address."
 				}
 			},
 			"default": [
@@ -112,9 +118,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Jo Marsh",
+					"role": "Owner",
+					"bio": "Visits the job and puts your quote together.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +132,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Lee Carter",
+					"role": "Lead fitter",
+					"bio": "Fits the pipework and shows you what changed.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +146,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Ash Bell",
+					"role": "Office",
+					"bio": "Takes the first call and arranges a time for the visit.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -152,6 +158,56 @@
 			"max": 16,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"portraitShape": {
+			"type": "enum",
+			"label": "Portrait shape",
+			"default": "square",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "tall",
+					"label": "Portrait (4 to 5)"
+				},
+				{
+					"value": "wide",
+					"label": "Landscape (4 to 3)"
+				}
+			],
+			"group": "Portraits",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"initials": {
+			"type": "enum",
+			"label": "Missing portrait",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Initials beside other photos"
+				},
+				{
+					"value": "always",
+					"label": "Always show initials"
+				},
+				{
+					"value": "never",
+					"label": "Leave out the portrait"
+				}
+			],
+			"group": "Portraits",
+			"description": "The name plate takes the first letter of the first and last words of the name."
 		}
 	},
 	"copyFields": [
@@ -338,7 +394,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -375,9 +431,28 @@
 			"nodeId": "bio",
 			"label": "Short biography",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"textStyle",
+				"color"
 			],
 			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
 		}
 	},
 	"variantAxes": {
@@ -391,6 +466,9 @@
 				},
 				"rows": {
 					"label": "Small portraits"
+				},
+				"directory": {
+					"label": "Contact directory"
 				}
 			}
 		},
@@ -413,5 +491,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"portrait"
+	]
 }

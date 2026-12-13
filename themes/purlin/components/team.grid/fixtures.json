@@ -192,5 +192,640 @@
 			"lead": "",
 			"people": []
 		}
+	},
+	"portraits": {
+		"props": {
+			"people": [
+				{
+					"name": "Tom Hale",
+					"role": "Lead carpenter",
+					"bio": "Leads the framing, roofs and joinery on each job.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p0",
+					"portrait": {
+						"assetId": "@media:oakline-team-1",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Anna Brook",
+					"role": "Site manager",
+					"bio": "Your contact for deliveries, site visits and the day’s plan.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Sam Reid",
+					"role": "Bricklayer",
+					"bio": "Builds walls and openings for extensions.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:oakline-team-3",
+						"alt": ""
+					}
+				}
+			],
+			"lead": "",
+			"portraitShape": "tall",
+			"eyebrow": "On site"
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"small-portraits": {
+		"props": {
+			"people": [
+				{
+					"name": "Tom Hale",
+					"role": "Lead carpenter",
+					"bio": "Leads the framing, roofs and joinery on each job.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p0",
+					"portrait": {
+						"assetId": "@media:oakline-team-1",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Anna Brook",
+					"role": "Site manager",
+					"bio": "Your contact for deliveries, site visits and the day’s plan.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Sam Reid",
+					"role": "Bricklayer",
+					"bio": "Builds walls and openings for extensions.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:oakline-team-3",
+						"alt": ""
+					}
+				}
+			],
+			"lead": ""
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"mixed": {
+		"props": {
+			"people": [
+				{
+					"name": "Tom Hale",
+					"role": "Lead carpenter",
+					"bio": "Leads the framing, roofs and joinery on each job.",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"id": "p0",
+					"portrait": {
+						"assetId": "@media:oakline-team-1",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Anna Brook",
+					"role": "Site manager",
+					"bio": "Your contact for deliveries, site visits and the day’s plan.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/anna"
+					},
+					"id": "p1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"name": "Sam Reid",
+					"role": "Bricklayer",
+					"bio": "Builds walls and openings for extensions.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:oakline-team-3",
+						"alt": ""
+					}
+				}
+			],
+			"portraitShape": "wide"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"directory": {
+		"props": {
+			"people": [
+				{
+					"name": "Tom Hale",
+					"role": "Lead carpenter",
+					"bio": "Leads the framing, roofs and joinery on each job.",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"id": "p0",
+					"portrait": {
+						"assetId": "@media:oakline-team-1",
+						"alt": ""
+					}
+				},
+				{
+					"name": "Anna Brook",
+					"role": "Site manager",
+					"bio": "Your contact for deliveries, site visits and the day’s plan.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/anna"
+					},
+					"id": "p1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"name": "Sam Reid",
+					"role": "Bricklayer",
+					"bio": "Builds walls and openings for extensions.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:oakline-team-3",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lee Carter",
+					"role": "Lead fitter",
+					"bio": "Fits the pipework and shows you what changed.",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory"
+		}
+	},
+	"just-names": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Jo Marsh",
+					"role": "",
+					"bio": ""
+				},
+				{
+					"id": "item-2",
+					"name": "Lee Carter",
+					"role": "",
+					"bio": ""
+				},
+				{
+					"id": "item-3",
+					"name": "Ash Bell",
+					"role": "",
+					"bio": ""
+				}
+			],
+			"initials": "always",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"one-person": {
+		"props": {
+			"people": [
+				{
+					"name": "Anna Brook",
+					"role": "Site manager",
+					"bio": "Your contact for deliveries, site visits and the day’s plan.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					}
+				}
+			],
+			"lead": "",
+			"heading": "Your contact on site"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-plate": {
+		"props": {
+			"people": [
+				{
+					"name": "Tom Hale",
+					"role": "Lead carpenter",
+					"bio": "Leads the framing, roofs and joinery on each job.",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"id": "p0",
+					"portrait": {
+						"assetId": "@media:oakline-team-1",
+						"alt": ""
+					}
+				},
+				{
+					"name": "",
+					"role": "Site manager",
+					"bio": "Your contact for deliveries, site visits and the day’s plan.",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"id": "p1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "empty",
+					"name": "",
+					"role": "",
+					"bio": ""
+				}
+			],
+			"initials": "never"
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "brand"
+		}
+	},
+	"only-pictures": {
+		"props": {
+			"people": [
+				{
+					"name": "",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p0",
+					"portrait": {
+						"assetId": "@media:oakline-team-1",
+						"alt": ""
+					}
+				},
+				{
+					"name": "",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					}
+				}
+			],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"full-crew": {
+		"props": {
+			"eyebrow": "Workshop, office and site",
+			"people": [
+				{
+					"id": "row-0",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Jo Marsh",
+					"role": "Owner",
+					"bio": "Visits the job and puts your quote together.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lee Carter",
+					"role": "Lead fitter",
+					"bio": "Fits the pipework and shows you what changed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ash Bell",
+					"role": "Office",
+					"bio": "Takes the first call and arranges a time for the visit.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tony Cox",
+					"role": "Owner",
+					"bio": "Visits the job and puts your quote together.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rose White",
+					"role": "Lead fitter",
+					"bio": "Fits the pipework and shows you what changed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Jules Park",
+					"role": "Office",
+					"bio": "Takes the first call and arranges a time for the visit.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mack Quinn",
+					"role": "Owner",
+					"bio": "Visits the job and puts your quote together.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sam Mistry",
+					"role": "Lead fitter",
+					"bio": "Fits the pipework and shows you what changed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joanna Stone",
+					"role": "Office",
+					"bio": "Takes the first call and arranges a time for the visit.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sol Santos",
+					"role": "Owner",
+					"bio": "Visits the job and puts your quote together.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Em East",
+					"role": "Lead fitter",
+					"bio": "Fits the pipework and shows you what changed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Jules Downey",
+					"role": "Office",
+					"bio": "Takes the first call and arranges a time for the visit.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-12",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Hale",
+					"role": "Owner",
+					"bio": "Visits the job and puts your quote together.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Loulou Masters",
+					"role": "Lead fitter",
+					"bio": "Fits the pipework and shows you what changed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lou Camp",
+					"role": "Office",
+					"bio": "Takes the first call and arranges a time for the visit.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-15",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dana March",
+					"role": "Owner",
+					"bio": "Visits the job and puts your quote together.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"initials": "always"
+		},
+		"variants": {
+			"tone": "brand",
+			"layout": "rows"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "فريق العمل",
+			"lead": "",
+			"eyebrow": "تعرف علينا",
+			"initials": "always",
+			"people": [
+				{
+					"id": "one",
+					"name": "حسن علي",
+					"role": "صاحب الورشة",
+					"bio": "يزور الموقع ويعمل على إعداد عرض السعر.",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "two",
+					"name": "مها صلاح",
+					"role": "تنسيق المواعيد",
+					"bio": "ترد على المكالمات وتحدد مواعيد الزيارة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "directory"
+		}
 	}
 }
