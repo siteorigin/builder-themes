@@ -19,12 +19,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 
+const USAGE = 'usage: live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]';
 const argv = process.argv.slice(2);
 const at = argv.indexOf('--listed');
 const listedFile = at >= 0 ? argv[at + 1] : undefined;
-if (at >= 0 && !listedFile) throw new Error('usage: live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]');
-const [dir, base = 'https://themes.siteorigin.com/'] = at >= 0 ? [...argv.slice(0, at), ...argv.slice(at + 2)] : argv;
-if (!dir) throw new Error('usage: live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]');
+const positional = at >= 0 ? [...argv.slice(0, at), ...argv.slice(at + 2)] : argv;
+// Nothing else is taken, so a misspelled option stops the check rather than running it without what it asks for.
+if ((at >= 0 && (!listedFile || listedFile.startsWith('--'))) || positional.length < 1 || positional.length > 2 || positional.some((a) => a.startsWith('--'))) throw new Error(USAGE);
+const [dir, base = 'https://themes.siteorigin.com/'] = positional;
 /** The releases the catalogue listed before this run published, when `--listed` names them. */
 const before: Record<string, string> | undefined = listedFile ? JSON.parse(readFileSync(listedFile, 'utf8')) : undefined;
 const root = base.endsWith('/') ? base : `${base}/`;

@@ -100,11 +100,11 @@ describe('the catalogue home page', () => {
       'https://themes.siteorigin.com/covers/1.0.0-640.webp 640w, https://themes.siteorigin.com/covers/1.0.0-1280.webp 1280w, https://themes.siteorigin.com/covers/1.0.0.webp 2560w'
     );
     // Two themes or fewer stand two to a row; more, three beside the filters, and the phone cover at 43% of a card.
-    expect(card[2]).toBe('(max-width: 379px) calc(100vw - 32px), (max-width: 675px) calc(100vw - 40px), (max-width: 899px) calc(46.5vw - 12px), (max-width: 1170px) calc(44.5vw - 87px), min(37.3vw, 700px)');
+    expect(card[2]).toBe('(max-width: 379px) calc(100vw - 32px), (max-width: 675px) calc(100vw - 40px), (max-width: 899px) calc(46.5vw - 12px), (max-width: 1170px) calc(44.5vw - 87px), (max-width: 1750px) 37.3vw, min(calc(44.5vw - 126px), 700px)');
     expect(card[3]).toBe('https://themes.siteorigin.com/covers/1.0.0.webp');
-    expect(card[0]).toContain('data-phone-sizes="(max-width: 379px) calc(43vw - 13.76px), (max-width: 675px) calc(43vw - 17.2px), (max-width: 899px) calc(20vw - 5.16px), (max-width: 1170px) calc(19.13vw - 37.41px), min(16.04vw, 301px)"');
+    expect(card[0]).toContain('data-phone-sizes="(max-width: 379px) calc(43vw - 13.76px), (max-width: 675px) calc(43vw - 17.2px), (max-width: 899px) calc(20vw - 5.16px), (max-width: 1170px) calc(19.13vw - 37.41px), (max-width: 1750px) 16.04vw, min(calc(19.13vw - 54.18px), 301px)"');
     const many = renderPage(index(['a', 'b', 'c'].map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] }))));
-    expect(many).toContain('sizes="(max-width: 379px) calc(100vw - 32px), (max-width: 675px) calc(100vw - 40px), (max-width: 899px) calc(46.5vw - 12px), (max-width: 1170px) calc(44.5vw - 87px), min(24.1vw, 450px)"');
+    expect(many).toContain('sizes="(max-width: 379px) calc(100vw - 32px), (max-width: 675px) calc(100vw - 40px), (max-width: 899px) calc(46.5vw - 12px), (max-width: 1170px) calc(44.5vw - 87px), (max-width: 1750px) 24.1vw, min(calc(29.67vw - 98px), 450px)"');
     // The preview's render, in the script's data, at every width; a picture published at one width lists that alone.
     expect(html).toContain('full-640.webp 640w, https://themes.siteorigin.com/renders/full-1280.webp 1280w, https://themes.siteorigin.com/renders/full.webp 2560w');
     expect(html).toContain('&quot;srcset&quot;:&quot;https://themes.siteorigin.com/covers/night.webp 1280w&quot;');
@@ -263,6 +263,8 @@ describe('the catalogue home page', () => {
       await page.locator('#style').selectOption({ label: 'Default' });
       await page.getByRole('dialog').getByLabel('Mobile').check();
       expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/covers/p.webp');
+      // A phone page takes the phone's sizes.
+      expect(await page.locator('#picture').getAttribute('sizes')).toBe('min(390px, 94vw)');
       await page.keyboard.press('Escape');
       await expect.poll(() => page.locator('#picture').evaluate((img) => [img.getAttribute('src'), img.getAttribute('srcset')])).toEqual([null, null]);
       // The Business kit matches this search but the Blog & magazine filter selects Journal.
@@ -291,7 +293,7 @@ describe('the catalogue home page', () => {
       for (const count of [1, 3]) {
         const data = index(['a', 'b', 'c'].slice(0, count).map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] })));
         const body = renderPage(data);
-        for (const width of [360, 600, 800, 1000, 1280, 1600, 2000]) {
+        for (const width of [360, 600, 800, 1000, 1280, 1600, 1800, 2000]) {
           const page = await browser.newPage({ viewport: { width, height: 900 } });
           await page.route('**/*', (route) => route.request().url() === origin + '/'
             ? route.fulfill({ body, contentType: 'text/html' })

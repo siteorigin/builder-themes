@@ -61,14 +61,15 @@ const shot = (picture: CataloguePicture | undefined) => picture && { src: pictur
  * most) from 900 pixels up, shared among the columns less their gaps (2.4vw, 24 to 42 pixels): one on a phone (its
  * gutters 16 pixels below 380), two to
  * 1,170 pixels, then three, or two when the gallery shows two themes or fewer (`.pair`). A phone cover stands at 43% of
- * the card (`.cover .phone`). Each slot is `vw` minus `px`, and the widest is capped at `cap`.
+ * the card (`.cover .phone`). Each slot is a share of the viewport less a fixed width, and the widest is capped.
  */
 const cardSizes = (pair: boolean, phone: boolean) => {
   const share = phone ? 0.43 : 1;
   const n = (x: number) => +(x * share).toFixed(2);
   const slot = (vw: number, px: number) => (px ? `calc(${n(vw)}vw - ${n(px)}px)` : `${n(vw)}vw`);
-  const widest = pair ? `min(${n(37.3)}vw, ${n(700)}px)` : `min(${n(24.1)}vw, ${n(450)}px)`;
-  return `(max-width: 379px) ${slot(100, 32)}, (max-width: 675px) ${slot(100, 40)}, (max-width: 899px) ${slot(46.5, 12)}, (max-width: 1170px) ${slot(44.5, 87)}, ${widest}`;
+  // From 1,750 pixels the filters column and the gaps stop growing, so the cards take what they leave.
+  const wide = pair ? `(max-width: 1750px) ${slot(37.3, 0)}, min(${slot(44.5, 126)}, ${n(700)}px)` : `(max-width: 1750px) ${slot(24.1, 0)}, min(${slot(29.67, 98)}, ${n(450)}px)`;
+  return `(max-width: 379px) ${slot(100, 32)}, (max-width: 675px) ${slot(100, 40)}, (max-width: 899px) ${slot(46.5, 12)}, (max-width: 1170px) ${slot(44.5, 87)}, ${wide}`;
 };
 
 /**
