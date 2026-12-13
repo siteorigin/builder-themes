@@ -158,6 +158,7 @@ node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
+npm run kit-pictures -- --only <id>    # its kit covers and full-length captures drawn as a release draws them, nothing signed
 npm run sopack                         # every published theme's signed .sopack, covers and release record, in dist/sopack/
 npm run sopack -- --only foundation --reproducible   # one of them, built twice and compared
 npm run catalogue -- --releases <dir> --current <index.json>   # the next catalogue index from a release run's output, test-signed
@@ -181,8 +182,14 @@ there on each run, and `builder/` never comes back. Select the tests a change re
 CI (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm test` and `npm run build:fast` on every push to a pull
 request, as one check, `Check`, on Linux and Node 24. It fetches only the `builder` submodule and uses no secrets. A red
 run names the theme, and the component when one is at fault: tests carry them in their names, and the build reports
-each failing theme and keeps building the rest. `.github/workflows/sopack.yml` builds every published theme's signed
-`.sopack` ("Publishing a theme", below).
+each failing theme and keeps building the rest. Beside it, a second check, `Kit pictures`, draws the kit covers and
+full-length captures of each published theme the change reaches (`npm run kit-pictures`, the release's own renderer,
+nothing signed), so a page that cannot be drawn stops the pull request rather than a release run, with an annotation
+naming the theme, kit, page, style and screen. A theme is reached by a change in its folder, in a file of this
+repository its `index.ts` imports, or to its line when it is published; every theme by the `builder` pin, the
+lockfile, `tsconfig.json` or the drawing code (`shared/theme-reach.ts`). A large theme is drawn in shards of whole kits,
+a job each (`scripts/kit-picture-themes.ts`). A change that reaches no theme draws nothing, and the check passes in a
+minute. `.github/workflows/sopack.yml` builds every published theme's signed `.sopack` ("Publishing a theme", below).
 
 ## Making a theme
 

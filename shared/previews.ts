@@ -7,7 +7,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { renderPreviews } from '@builder-scripts/packs/previews';
 import { kitSheetCases } from '@catalogue/kit-sheets';
 import { previewFile, type ThemePack } from '@catalogue/pack';
-import type { releaseOf } from './release';
+import { absentMedia, type releaseOf } from './release';
 
 /**
  * A named return to the theme's own tokens (e.g. Solway's Sage Practice) shows exactly the default component.
@@ -36,7 +36,7 @@ function shareDefaultThumbnails(pack: ThemePack, bytes: Map<string, Buffer>): vo
  */
 export function releasePreviews(release: Awaited<ReturnType<typeof releaseOf>>, cacheDir: string, opts: { require?: boolean; pictures?: boolean } = {}): ReturnType<typeof renderPreviews> {
   // A picture the pack lists but the release does not carry would draw as a hole: fail naming it instead.
-  const absent = (release.pack.media ?? []).filter((m) => !release.bytes.has(m.file)).map((m) => m.id);
+  const absent = absentMedia(release);
   if (absent.length) throw new Error(`The ${release.pack.id} release lists sample pictures it does not carry: ${absent.join(', ')}.`);
   return renderPreviews(release.pack, release.files, cacheDir, {
     require: opts.require, media: release.bytes, covers: !!opts.pictures, captures: !!opts.pictures

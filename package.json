@@ -12,6 +12,7 @@
     "builder": "tsx --tsconfig tsconfig.json scripts/builder.ts",
     "builder:check": "tsx --tsconfig tsconfig.json scripts/builder-check.ts",
     "sopack": "tsx --tsconfig tsconfig.json scripts/sopack.ts",
+    "kit-pictures": "tsx --tsconfig tsconfig.json scripts/kit-pictures.ts",
     "catalogue": "tsx --tsconfig tsconfig.json scripts/catalogue.ts",
     "catalogue:upload": "tsx --tsconfig tsconfig.json scripts/catalogue-upload.ts",
     "catalogue:sweep": "tsx --tsconfig tsconfig.json scripts/catalogue-sweep.ts",

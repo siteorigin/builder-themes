@@ -21,6 +21,14 @@ export async function releaseOf(authored: AuthoredPack, root: string): Promise<{
 }
 
 /**
+ * The sample pictures `release` lists but does not carry, by ID: each would draw as a hole in a thumbnail, cover or
+ * capture, so drawing refuses a release with any (releasePreviews, drawKitPictures).
+ */
+export function absentMedia(release: { pack: Pick<ThemePack, 'media'>; bytes: ReadonlyMap<string, Buffer> }): string[] {
+  return (release.pack.media ?? []).filter((m) => !release.bytes.has(m.file)).map((m) => m.id);
+}
+
+/**
  * A release failure as one line that names the theme and, when the fault is in one component, that component: the
  * loader reports a malformed component by its place in the list (`components.12.properties…`), which is turned into
  * its ID, so a red build says where to look.

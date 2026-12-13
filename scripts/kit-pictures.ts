@@ -1,0 +1,66 @@
+/**
+ * Draw published themes' kit covers and full-length captures as a release draws them, and fail naming every picture
+ * that cannot be drawn (shared/kit-pictures.ts). Nothing is signed or written beside a release: the pictures go to
+ * `.tmp/kit-pictures/<id>/`, where a later run finds the ones it drew before (a picture that failed is never kept).
+ * Pull request CI runs it for each theme a change reaches, a shard at a time (scripts/kit-picture-themes.ts).
+ *
+ *   npm run kit-pictures                                  every published theme
+ *   npm run kit-pictures -- --only <id>[,<id>…]           some of them
+ *   npm run kit-pictures -- --only <id> --shard <i>/<n>   one shard of one theme's kits (kitShards)
+ *
+ * It needs Playwright's Chromium (`npx playwright install chromium`).
+ */
+import { join } from 'node:path';
+import type { AuthoredPack } from '@catalogue/pack';
+import { PUBLISHED_THEMES } from '../themes/index';
+import { annotation } from '../shared/annotation';
+import { drawKitPictures, kitShards, namedFailure, parseShard } from '../shared/kit-pictures';
+import { packOf } from '../shared/release';
+
+// The date a page draws (a `{year}`) is read in UTC, as the release reads it.
+process.env.TZ = 'UTC';
+
+const root = process.cwd();
+const args = process.argv.slice(2);
+const OPTIONS = ['only', 'shard'];
+const opts: Record<string, string> = {};
+for (let i = 0; i < args.length; i++) {
+  const name = args[i].replace(/^--/, '');
+  const value = args[i + 1];
+  if (!args[i].startsWith('--') || !OPTIONS.includes(name)) throw new Error(`Unknown argument ${args[i]}: see scripts/kit-pictures.ts.`);
+  if (value === undefined || value === '' || value.startsWith('--')) throw new Error(`--${name} needs a value.`);
+  opts[name] = value;
+  i++;
+}
+const onlyIds = opts.only?.split(',').map((id) => id.trim()).filter(Boolean);
+if (opts.only !== undefined && !onlyIds?.length) throw new Error('--only names no theme.');
+const unknown = onlyIds?.filter((id) => !PUBLISHED_THEMES.some((t) => t.id === id)) ?? [];
+if (unknown.length) throw new Error(`No published theme has the ID ${unknown.map((id) => `"${id}"`).join(', ')} (PUBLISHED_THEMES, themes/index.ts).`);
+const themes: AuthoredPack[] = PUBLISHED_THEMES.filter((t) => !onlyIds || onlyIds.includes(t.id));
+const shard = opts.shard === undefined ? undefined : parseShard(opts.shard);
+if (shard && themes.length !== 1) throw new Error('--shard draws part of one theme: name it with --only.');
+
+const github = !!process.env.GITHUB_ACTIONS;
+const failures: string[] = [];
+const started = Date.now();
+for (const theme of themes) {
+  try {
+    let kits: string[] | undefined;
+    let part = '';
+    if (shard) {
+      const shards = kitShards(packOf(theme, root).pack);
+      if (shards.length !== shard.count) throw new Error(`its kits are drawn in ${shards.length} shard${shards.length === 1 ? '' : 's'}, not ${shard.count}: list them again (scripts/kit-picture-themes.ts).`);
+      kits = shards[shard.index - 1];
+      part = ` (shard ${shard.index} of ${shard.count}: ${kits.join(', ')})`;
+    }
+    const t = Date.now();
+    const drawn = await drawKitPictures(theme, root, join(root, '.tmp', 'kit-pictures', theme.id), kits);
+    console.log(`${theme.id}${part}: ${drawn.covers} covers and ${drawn.captures} full-length captures of ${drawn.kits.length} site kit${drawn.kits.length === 1 ? '' : 's'} (${drawn.drawn} drawn) in ${((Date.now() - t) / 1000).toFixed(1)}s.`);
+  } catch (e) {
+    const failure = namedFailure(theme.id, e);
+    failures.push(failure);
+    console.error(github ? annotation({ theme: theme.id, failure }, 'kit pictures') : `✗ ${failure}`);
+  }
+}
+console.log(`${themes.length - failures.length} of ${themes.length} theme${themes.length === 1 ? '' : 's'} drawn whole in ${((Date.now() - started) / 1000).toFixed(1)}s.`);
+if (failures.length) process.exitCode = 1;

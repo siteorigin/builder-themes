@@ -12,11 +12,12 @@
  * The tests hold every theme that reaches the Builder (`READY_THEMES`, themes/index.ts) to the release and site-theme
  * checks, and `BUNDLED_THEMES` to the list and import checks. Build-time only: nothing here reaches a release. Paths in messages under `src/` and `scripts/` are the Builder's.
  */
-import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { existsSync, readdirSync, realpathSync } from 'node:fs';
 import { builtinModules } from 'node:module';
-import { dirname, join, relative, sep } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import ts from 'typescript';
 import type { AuthoredPack, PackFontSource } from '@catalogue/pack';
+import { moduleSpecifiers, resolveRelative } from './imports';
 import type { ComponentCategory, ComponentDefinition, Condition, NodeTree, PropSchema } from '@shared/types';
 import { conditionHolds, conditionRef } from '@shared/types';
 import { isEmptyPropValue } from '@shared/required';
@@ -294,36 +295,6 @@ export function tsconfigAliases(file: string): string[] {
   const { config, error } = ts.readConfigFile(file, ts.sys.readFile);
   if (error) throw new Error(`${file}: ${ts.flattenDiagnosticMessageText(error.messageText, '\n')}`);
   return Object.keys((config?.compilerOptions?.paths ?? {}) as Record<string, unknown>).map((p) => p.replace(/\*$/, ''));
-}
-
-/**
- * Every module a source file names: its imports and re-exports (type-only ones too), `import x = require(…)`, `import(…)`
- * types, and `import(…)` and `require(…)` calls. null for a call whose path is worked out as it runs (a function of the
- * file's own named require included), and for any mention of `createRequire`, which makes a loader this can't follow.
- */
-function moduleSpecifiers(file: string): (string | null)[] {
-  const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, false, /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-  const out: (string | null)[] = [];
-  const literal = (n: ts.Node | undefined) => (n && ts.isStringLiteralLike(n) ? n.text : null);
-  const visit = (n: ts.Node): void => {
-    if ((ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) && n.moduleSpecifier) out.push(literal(n.moduleSpecifier));
-    else if (ts.isImportEqualsDeclaration(n) && ts.isExternalModuleReference(n.moduleReference)) out.push(literal(n.moduleReference.expression));
-    else if (ts.isImportTypeNode(n) && ts.isLiteralTypeNode(n.argument)) out.push(literal(n.argument.literal));
-    else if (ts.isCallExpression(n) && n.expression.kind === ts.SyntaxKind.ImportKeyword) out.push(literal(n.arguments[0]));
-    else if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'require') out.push(literal(n.arguments[0]));
-    else if ((ts.isIdentifier(n) || ts.isStringLiteralLike(n)) && n.text === 'createRequire') out.push(null);
-    ts.forEachChild(n, visit);
-  };
-  visit(source);
-  return out;
-}
-
-/** The file a relative import names, as the Builder's tsx finds it: as written, with a TypeScript extension, or a folder's index. */
-function resolveRelative(from: string, specifier: string): string | undefined {
-  const base = join(dirname(from), specifier.replace(/[?#].*$/, ''));
-  const candidates = [base, ...['.ts', '.tsx', '.mts'].map((x) => base + x), base.replace(/\.js$/, '.ts'), base.replace(/\.jsx$/, '.tsx'), base.replace(/\.mjs$/, '.mts'), join(base, 'index.ts'), join(base, 'index.tsx')];
-  const found = candidates.find((f) => ts.sys.fileExists(f));
-  return found && realpathSync(found);
 }
 
 /** Every link under a folder, without following links, and leaving out node_modules and what hidden folders hold. */

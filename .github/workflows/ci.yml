@@ -1,8 +1,11 @@
 name: CI
 
 # Every push to a pull request: the type check, the tests and a release build without thumbnails, as one check,
-# `Check`. It needs only the public `builder` submodule (the repository's only one), and nothing here uses a secret
-# or a signing key.
+# `Check`; and, beside it, the kit covers and full-length captures of each published theme the change reaches, drawn
+# as a release draws them (scripts/kit-pictures.ts), so a page that cannot be drawn stops the pull request rather than
+# a release run. `Kit pictures` is their one check: it passes when the change reaches no theme, which takes no longer
+# than `Check` alone. It needs only the public `builder` submodule (the repository's only one), and nothing here
+# uses a secret or a signing key, or signs or publishes anything.
 on:
   pull_request:
 
@@ -46,3 +49,107 @@ jobs:
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast
+
+  # The kit picture jobs the change needs (scripts/kit-picture-themes.ts): a shard of whole kits at a time of each
+  # published theme it reaches (shared/theme-reach.ts), or none. A change that touches nothing a theme's pictures are
+  # drawn from is answered from the diff alone, without the submodule or an install.
+  kit-picture-themes:
+    name: Kit picture themes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      jobs: ${{ steps.list.outputs.jobs }}
+    steps:
+      # The pull request's merge commit and its first parent, the base it merges into.
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 2
+      # Every path that can reach a published theme's pictures is in one of these (tests/kit-pictures.test.ts).
+      - id: paths
+        name: Paths that can reach a theme
+        run: |
+          if git diff --no-renames --name-only HEAD^1 HEAD | grep -qE '^(themes/|shared/|scripts/kit-pictures\.ts$|builder$|package-lock\.json$|tsconfig\.json$)'; then
+            echo "any=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "any=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check out the builder submodule
+        if: ${{ steps.paths.outputs.any == 'true' }}
+        run: |
+          git submodule update --init --depth 1 --checkout -- builder
+          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+      - uses: actions/setup-node@v6
+        if: ${{ steps.paths.outputs.any == 'true' }}
+        with:
+          node-version: 24
+          cache: npm
+      - if: ${{ steps.paths.outputs.any == 'true' }}
+        run: npm ci
+      - id: list
+        name: The themes reached, and their shards
+        run: |
+          if [ "${{ steps.paths.outputs.any }}" = true ]; then
+            jobs="$(npx tsx --tsconfig tsconfig.json scripts/kit-picture-themes.ts HEAD^1 | tail -n 1)"
+          else
+            echo "No path the change touches can reach a published theme's kit pictures."
+            jobs='[]'
+          fi
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+
+  # One shard of one theme's kits: every page in each of its cover styles, on both screens, as a cover and a full-length
+  # capture, drawn cold by the pinned Builder's renderer. A picture that cannot be drawn fails the job with an annotation
+  # naming the theme, kit, page, style and screen.
+  kit-pictures:
+    name: Kit pictures (${{ matrix.theme }} ${{ matrix.shard }})
+    needs: kit-picture-themes
+    if: ${{ needs.kit-picture-themes.outputs.jobs != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.kit-picture-themes.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Check out the builder submodule
+        run: |
+          git submodule update --init --depth 1 --checkout -- builder
+          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # As the release run installs it: Playwright's pinned headless shell alone.
+      - name: Install Chromium
+        run: npx playwright install --only-shell chromium
+      - name: Draw the kit pictures
+        run: npm run kit-pictures -- --only "${{ matrix.theme }}" --shard "${{ matrix.shard }}"
+
+  # The one check for kit pictures, whatever the change reaches: green when every shard drew whole, or when there was
+  # nothing to draw; red when listing the themes failed or any shard did.
+  kit-pictures-check:
+    name: Kit pictures
+    needs: [kit-picture-themes, kit-pictures]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every reached theme's pictures drawn
+        env:
+          LISTED: ${{ needs.kit-picture-themes.result }}
+          DRAWN: ${{ needs.kit-pictures.result }}
+        run: |
+          if [ "$LISTED" != success ]; then
+            echo "::error title=Kit pictures::The themes the change reaches could not be listed ($LISTED)."
+            exit 1
+          fi
+          if [ "$DRAWN" != success ] && [ "$DRAWN" != skipped ]; then
+            echo "::error title=Kit pictures::A theme's kit pictures could not all be drawn ($DRAWN): see the Kit pictures jobs."
+            exit 1
+          fi
