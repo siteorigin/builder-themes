@@ -18,7 +18,7 @@
 			"stages": [
 				{
 					"id": "a",
-					"when": "Weeks 1 to 3",
+					"when": "",
 					"title": "Start high",
 					"description": "The early weeks are already tall, so the heading keeps its own room above them.",
 					"weeks": 3,
@@ -27,7 +27,7 @@
 				},
 				{
 					"id": "b",
-					"when": "Weeks 4 to 6",
+					"when": "",
 					"title": "Ease down",
 					"description": "",
 					"weeks": 3,
@@ -37,7 +37,8 @@
 			]
 		},
 		"variants": {
-			"tone": "muted"
+			"tone": "default",
+			"view": "auto"
 		}
 	},
 	"chart-height-least": {
@@ -117,6 +118,382 @@
 					"minHeight": "70rem"
 				}
 			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"stages": [],
+			"note": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"weekLabel": "",
+			"weeksLabel": "",
+			"effortLabel": "",
+			"easierLabel": ""
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "A first week",
+			"lead": "",
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Settle in",
+					"when": "",
+					"description": "",
+					"weeks": 1,
+					"level": 1,
+					"easier": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "A longer programme",
+			"stages": [
+				{
+					"id": "stage-0",
+					"title": "Meet",
+					"when": "",
+					"description": "Decide where to start.",
+					"weeks": 12,
+					"level": 2,
+					"easier": false
+				},
+				{
+					"id": "stage-1",
+					"title": "Practise",
+					"when": "",
+					"description": "Find a routine that fits the week.",
+					"weeks": 12,
+					"level": 4,
+					"easier": true
+				},
+				{
+					"id": "stage-2",
+					"title": "Build",
+					"when": "",
+					"description": "Try a little more.",
+					"weeks": 12,
+					"level": 6,
+					"easier": false
+				},
+				{
+					"id": "stage-3",
+					"title": "Review",
+					"when": "",
+					"description": "Decide what to keep.",
+					"weeks": 12,
+					"level": 6,
+					"easier": true
+				},
+				{
+					"id": "stage-4",
+					"title": "Adapt",
+					"when": "",
+					"description": "Try the revised plan.",
+					"weeks": 12,
+					"level": 8,
+					"easier": false
+				},
+				{
+					"id": "stage-5",
+					"title": "Reflect",
+					"when": "",
+					"description": "Look ahead and choose a new goal.",
+					"weeks": 12,
+					"level": 4,
+					"easier": true
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"six-stages": {
+		"props": {
+			"stages": [
+				{
+					"id": "stage-0",
+					"title": "Meet",
+					"when": "",
+					"description": "Decide where to start.",
+					"weeks": 2,
+					"level": 2,
+					"easier": false
+				},
+				{
+					"id": "stage-1",
+					"title": "Practise",
+					"when": "",
+					"description": "Find a routine that fits the week.",
+					"weeks": 2,
+					"level": 4,
+					"easier": false
+				},
+				{
+					"id": "stage-2",
+					"title": "Build",
+					"when": "",
+					"description": "Try a little more.",
+					"weeks": 2,
+					"level": 6,
+					"easier": false
+				},
+				{
+					"id": "stage-3",
+					"title": "Review",
+					"when": "",
+					"description": "Decide what to keep.",
+					"weeks": 2,
+					"level": 6,
+					"easier": false
+				},
+				{
+					"id": "stage-4",
+					"title": "Adapt",
+					"when": "",
+					"description": "Try the revised plan.",
+					"weeks": 2,
+					"level": 8,
+					"easier": false
+				},
+				{
+					"id": "stage-5",
+					"title": "Reflect",
+					"when": "",
+					"description": "Look ahead and choose a new goal.",
+					"weeks": 2,
+					"level": 4,
+					"easier": false
+				}
+			],
+			"lead": "Every two weeks we review what’s working."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"custom-label": {
+		"props": {
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Take stock",
+					"when": "First month",
+					"description": "Keep notes on what feels easy and what takes more effort.",
+					"weeks": 3,
+					"level": 2,
+					"easier": false
+				},
+				{
+					"id": "stage-2",
+					"title": "Find a rhythm",
+					"when": "Second month",
+					"description": "",
+					"weeks": 5,
+					"level": 7,
+					"easier": true
+				}
+			],
+			"actionLabel": "Ask about the plan",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "opening",
+			"view": "rows"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"headingLevel": "h4",
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Settle in",
+					"when": "",
+					"description": "",
+					"weeks": 3,
+					"level": 3,
+					"easier": false
+				},
+				{
+					"id": "stage-2",
+					"title": "Talk it over",
+					"when": "",
+					"description": "",
+					"weeks": 3,
+					"level": 6,
+					"easier": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"view": "auto"
+		}
+	},
+	"uneven": {
+		"props": {
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Meet your coach",
+					"when": "",
+					"description": "",
+					"weeks": 1,
+					"level": 1,
+					"easier": false
+				},
+				{
+					"id": "stage-2",
+					"title": "Build",
+					"when": "",
+					"description": "",
+					"weeks": 12,
+					"level": 8,
+					"easier": true
+				},
+				{
+					"id": "stage-3",
+					"title": "Review",
+					"when": "",
+					"description": "",
+					"weeks": 1,
+					"level": 5,
+					"easier": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "كيف تتغيّر الأسابيع؟",
+			"lead": "يمثّل كل عمود أسبوعاً.",
+			"weekLabel": "الأسبوع",
+			"weeksLabel": "الأسابيع",
+			"easierLabel": "أسبوع خفيف",
+			"effortLabel": "الجهد",
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "البداية",
+					"when": "",
+					"description": "نحدّد الهدف معاً.",
+					"weeks": 3,
+					"level": 3,
+					"easier": false
+				},
+				{
+					"id": "stage-2",
+					"title": "التدريب",
+					"when": "",
+					"description": "",
+					"weeks": 6,
+					"level": 7,
+					"easier": true
+				},
+				{
+					"id": "stage-3",
+					"title": "المراجعة",
+					"when": "",
+					"description": "نراجع الخطوات.",
+					"weeks": 3,
+					"level": 8,
+					"easier": false
+				}
+			],
+			"actionLabel": "اسأل عن الخطة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"low": {
+		"props": {
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "A slow first step",
+					"when": "",
+					"description": "",
+					"weeks": 8,
+					"level": 1,
+					"easier": true
+				},
+				{
+					"id": "stage-2",
+					"title": "Take the next step",
+					"when": "",
+					"description": "",
+					"weeks": 8,
+					"level": 2,
+					"easier": true
+				}
+			],
+			"lead": "An example with two easier weeks."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:chartHeight": 20
+				}
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "A longer programme that changes with your working hours, your family commitments and your ambitions",
+			"lead": "We’ll review the plan at the end of each stage.",
+			"note": "An outline marks the lighter week. If you miss a session, ask about an alternative before the next one.",
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "A first conversation about your goals",
+					"when": "",
+					"description": "We start with a conversation about the movement you already do, where you want to go and what you want to change.",
+					"weeks": 4,
+					"level": 3,
+					"easier": false
+				},
+				{
+					"id": "stage-2",
+					"title": "Make room for practice",
+					"when": "",
+					"description": "",
+					"weeks": 8,
+					"level": 9,
+					"easier": true
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }

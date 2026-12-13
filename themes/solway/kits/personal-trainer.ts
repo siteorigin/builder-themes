@@ -71,11 +71,11 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               heading: 'Twelve weeks with a clear shape',
               lead: 'You can see where you are and what comes next, and the plan is written down before you start.',
               stages: [
-                { id: 'stage-1', when: 'Weeks 1 to 4', title: 'Settle in', description: 'We set your working loads and practise the main lifts until they feel familiar.', weeks: 4, level: 4, easier: false },
-                { id: 'stage-2', when: 'Weeks 5 to 10', title: 'Build', description: 'Gradual, written increases, with an easier week built in when you need it.', weeks: 6, level: 10, easier: true },
-                { id: 'stage-3', when: 'Weeks 11 and 12', title: 'Review', description: 'We hold steady, look back and choose the next block.', weeks: 2, level: 10, easier: false }
+                { id: 'stage-1', when: '', title: 'Settle in', description: 'We set your working loads and practise the main lifts until they feel familiar.', weeks: 4, level: 4, easier: false },
+                { id: 'stage-2', when: '', title: 'Build', description: 'Gradual, written increases, with an easier week built in when you need it.', weeks: 6, level: 10, easier: true },
+                { id: 'stage-3', when: '', title: 'Review', description: 'We hold steady, look back and choose the next block.', weeks: 2, level: 10, easier: false }
               ],
-              note: 'A taller column is a harder week. This is the shape of the plan, not a promise of results: yours is written around you.',
+              note: 'A longer bar means a harder week. The outline marks an easier week. We’ll adjust the plan together.',
               actionLabel: 'Read about Strength Block',
               actionLink: { type: 'entry', target: 'en_progstrengthblock' }
             },
@@ -646,12 +646,12 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               heading: 'From a sit-to-stand to a loaded squat',
               lead: 'Two studio sessions a week for someone new to strength training. Yours would start wherever you are.',
               stages: [
-                { id: 'stage-1', when: 'Weeks 1 and 2', title: 'Sit to stand', description: 'From a bench, 2 sets of 8.', weeks: 2, level: 2, easier: false },
-                { id: 'stage-2', when: 'Weeks 3 to 5', title: 'Squat to the bench', description: 'Holding a light kettlebell, 3 sets of 8.', weeks: 3, level: 4, easier: false },
-                { id: 'stage-3', when: 'Weeks 6 to 9', title: 'Squat without the bench', description: 'A heavier kettlebell, 3 sets of 6.', weeks: 4, level: 8, easier: false },
-                { id: 'stage-4', when: 'Weeks 10 to 12', title: 'The same squat, slower', description: 'Slower on the way down, 3 sets of 8.', weeks: 3, level: 10, easier: false }
+                { id: 'stage-1', when: '', title: 'Sit to stand', description: 'From a bench, 2 sets of 8.', weeks: 2, level: 2, easier: false },
+                { id: 'stage-2', when: '', title: 'Squat to the bench', description: 'Holding a light kettlebell, 3 sets of 8.', weeks: 3, level: 4, easier: false },
+                { id: 'stage-3', when: '', title: 'Squat without the bench', description: 'A heavier kettlebell, 3 sets of 6.', weeks: 4, level: 8, easier: false },
+                { id: 'stage-4', when: '', title: 'The same squat, slower', description: 'Slower on the way down, 3 sets of 8.', weeks: 3, level: 10, easier: false }
               ],
-              note: 'A taller column is a harder week.',
+              note: 'Longer bars show the harder weeks.',
               actionLabel: '',
               actionLink: NO_LINK
             },

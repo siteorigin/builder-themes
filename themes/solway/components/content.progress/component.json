@@ -2,7 +2,7 @@
 	"componentId": "content.progress",
 	"contractVersion": 1,
 	"name": "A plan, drawn week by week",
-	"description": "A programme drawn as its own shape: one column for each week, rising as the work builds, with each stage's weeks and words under its columns. The heading stands in the space over the early weeks. On a phone the weeks run down the page and grow across it. Use for a training block, a course, a rehabilitation plan or anything that builds in stages.",
+	"description": "A programme, stage by stage. The bars show how hard each week is. An outline marks an easier week. The week ranges follow the plan as you edit.",
 	"category": "content",
 	"tags": [
 		"programme",
@@ -25,7 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Twelve weeks, drawn",
+			"default": "How the weeks build",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Say who the plan is for and where it starts.",
+			"default": "Each bar represents a week. Longer bars show when the work gets harder.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -74,8 +74,9 @@
 			"fields": {
 				"when": {
 					"type": "string",
-					"label": "When",
-					"default": "Weeks 1 to 4"
+					"label": "Custom week range",
+					"default": "",
+					"description": "Leave empty to number the weeks automatically, including when you reorder stages or change their length."
 				},
 				"title": {
 					"type": "string",
@@ -117,7 +118,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"when": "Weeks 1 to 4",
+					"when": "",
 					"title": "Settle in",
 					"description": "Learn the movements at comfortable loads.",
 					"weeks": 4,
@@ -126,7 +127,7 @@
 				},
 				{
 					"id": "item-2",
-					"when": "Weeks 5 to 10",
+					"when": "",
 					"title": "Build",
 					"description": "Small, written increases, with one easier week.",
 					"weeks": 6,
@@ -135,7 +136,7 @@
 				},
 				{
 					"id": "item-3",
-					"when": "Weeks 11 and 12",
+					"when": "",
 					"title": "Review",
 					"description": "Hold steady, look back and decide what is next.",
 					"weeks": 2,
@@ -143,7 +144,6 @@
 					"easier": false
 				}
 			],
-			"min": 1,
 			"max": 6,
 			"titleField": "title",
 			"sampleDefault": true
@@ -168,6 +168,38 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"weekLabel": {
+			"type": "string",
+			"label": "Single week",
+			"default": "Week",
+			"group": "Labels",
+			"sampleDefault": true,
+			"maxLength": 48
+		},
+		"weeksLabel": {
+			"type": "string",
+			"label": "Several weeks",
+			"default": "Weeks",
+			"group": "Labels",
+			"sampleDefault": true,
+			"maxLength": 48
+		},
+		"effortLabel": {
+			"type": "string",
+			"label": "Effort, read aloud",
+			"default": "Effort",
+			"group": "Labels",
+			"sampleDefault": true,
+			"maxLength": 48
+		},
+		"easierLabel": {
+			"type": "string",
+			"label": "Easier week, read aloud",
+			"default": "Easier week",
+			"group": "Labels",
+			"sampleDefault": true,
+			"maxLength": 48
 		}
 	},
 	"copyFields": [
@@ -398,7 +430,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "stages"
 		},
 		"stageText": {
 			"nodeId": "stageText",
@@ -406,11 +439,12 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "stages"
 		},
 		"foot": {
 			"nodeId": "foot",
-			"label": "Foot",
+			"label": "Closing row",
 			"styleControls": [
 				"paddingInline",
 				"marginBlockStart"
@@ -425,7 +459,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Primary button",
+			"label": "Action button",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -441,6 +475,23 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"stageWhen": {
+			"nodeId": "stageWhen",
+			"label": "Week range",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "stages"
+		},
+		"closing": {
+			"nodeId": "closing",
+			"label": "Note and button",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -450,13 +501,29 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				}
+			}
+		},
+		"view": {
+			"label": "Week chart",
+			"prop": "variant_view",
+			"default": "auto",
+			"options": {
+				"auto": {
+					"label": "Columns when they fit"
+				},
+				"rows": {
+					"label": "Bars beside each stage"
 				}
 			}
 		}
@@ -469,7 +536,7 @@
 				"lead": "Two group runs a week.",
 				"stages": [
 					{
-						"when": "Weeks 1 and 2",
+						"when": "",
 						"title": "Walk and jog",
 						"description": "One minute on, two minutes off.",
 						"weeks": 2,
@@ -477,7 +544,7 @@
 						"easier": false
 					},
 					{
-						"when": "Weeks 3 to 6",
+						"when": "",
 						"title": "Longer runs",
 						"description": "The runs grow and the walks shrink.",
 						"weeks": 4,
@@ -485,7 +552,7 @@
 						"easier": true
 					},
 					{
-						"when": "Weeks 7 and 8",
+						"when": "",
 						"title": "The distance",
 						"description": "Five kilometres, at a pace you can talk at.",
 						"weeks": 2,
@@ -496,5 +563,12 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }
