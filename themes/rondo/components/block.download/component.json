@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A file list for a press kit, rates or a project handover. Use one or two columns, or compact rows. Show the document format, size and a short note before each download.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -71,13 +71,15 @@
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "Shown in the file’s tile, such as PDF, DOCX or ZIP. Four letters fit."
+					"description": "Short file type such as PDF, DOCX, MP3 or ZIP. The square tile opens up for a longer type.",
+					"maxLength": 10
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 32
 				},
 				"description": {
 					"type": "string",
@@ -120,7 +122,7 @@
 				},
 				{
 					"id": "item-3",
-					"title": "A sample brand guidelines",
+					"title": "Sample brand guidelines",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "",
@@ -134,6 +136,13 @@
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"onlyLinked": {
+			"type": "boolean",
+			"label": "Show linked files only",
+			"default": false,
+			"description": "Hide documents without a destination on the published page until the file is ready. They stay visible while editing.",
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -210,7 +219,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-size",
+													"id": "size",
 													"tag": "p",
 													"text": {
 														"$item": "size"
@@ -299,7 +308,8 @@
 				"transitionEasing",
 				"width",
 				"height"
-			]
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
@@ -307,13 +317,25 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
 		},
 		"description": {
 			"nodeId": "description",
 			"label": "Description",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"textStyle",
+				"color"
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "File size",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "files"
 		}
@@ -332,6 +354,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "auto",
+			"options": {
+				"auto": {
+					"label": "Two columns where they fit"
+				},
+				"list": {
+					"label": "One column"
+				},
+				"compact": {
+					"label": "Compact list"
 				}
 			}
 		}

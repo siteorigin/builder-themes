@@ -15,6 +15,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -23,16 +24,20 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const visible = (item) => so_editing === true || has(item.label);
+	const count = $derived(items.filter(visible).length);
 </script>
 
-<div class={['facts', variant_tone !== 'default' && `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['facts', variant_tone !== 'default' && `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!has(heading) && !count && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(items)}
-		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
+		<dl hidden={!count} class={['facts__list', count === 2 && 'facts__list--two', count > 1 && 'facts__list--many', so_o?.list]}>
 			{#each items as item (item.id)}
-				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+				<div hidden={!visible(item)} class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 					<dd class="facts__value-cell">
 						{#if !has(item.value)}
@@ -42,6 +47,7 @@
 						{:else}
 							<span data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
 						{/if}
+						{#if has(item.detail)}<p data-so-text={so_text?.('items.detail', item.id)} class={['facts__detail', so_o?.detail, so_oi?.[item.id]?.detail]}>{item.detail}</p>{/if}
 					</dd>
 				</div>
 			{/each}
@@ -106,7 +112,7 @@
 	:where(.facts--layout-grid) .facts__list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-space-xl);
+		column-gap: var(--so-space-lg);
 		border-block-end: 0;
 	}
 
@@ -114,11 +120,11 @@
 	@container (min-width: 480px) {
 		:where(.facts--layout-default) .facts__row {
 			display: grid;
-			grid-template-columns: calc(10rem * var(--facts-label-split) / 6) minmax(0, 1fr);
+			grid-template-columns: min(18rem, calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 12)) minmax(0, 1fr);
 			align-items: baseline;
 			gap: 0 var(--so-space-lg);
 		}
-		:where(.facts--layout-grid) .facts__list {
+		:where(.facts--layout-grid) .facts__list--many {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.facts--layout-grid) .facts__row {
@@ -130,7 +136,7 @@
 		}
 	}
 	@container (min-width: 720px) {
-		:where(.facts--layout-grid) .facts__list {
+		:where(.facts--layout-grid) .facts__list--many:where(:not(.facts__list--two)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
@@ -199,7 +205,13 @@
 	/* Padded to a comfortable target without moving the line. */
 	:where(.facts__value-cell) :global(.facts__value-link) {
 		min-width: 0;
-		padding-block: var(--so-space-sm);
+		display: inline-block;
+		align-content: center;
+		min-height: 44px;
+		min-inline-size: min(44px, 100%);
+		max-inline-size: 100%;
+		margin-block: calc(-1 * var(--so-space-xs));
+		padding-block: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -214,6 +226,11 @@
 	.facts__label:where(.facts--layout-credits *) {
 		text-align: end;
 	}
+	:where(.facts--layout-credits .facts__value-cell) :global(.facts__value-link) {
+		margin-block: 0;
+		padding-block: 0;
+	}
+	:where(.facts--layout-credits .facts__value-cell) :global(.facts__value-link),
 	.facts__value:where(.facts--layout-credits *) {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -233,5 +250,36 @@
 	:where(.facts--tone-inverse) .facts__label,
 	:where(.facts--tone-inverse) .facts__empty {
 		color: var(--so-color-on-inverse);
+	}
+	.facts__detail {
+		margin-block-start: var(--so-space-2xs);
+		color: var(--so-surface-ink, var(--so-color-muted));
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		white-space: pre-line;
+	}
+	:where(.facts--tone-inverse) .facts__detail {
+		color: var(--so-color-on-inverse);
+	}
+	/* On a narrow column the same credits fall on one edge. */
+	@container (width < 300px) {
+		:where(.facts--layout-credits) .facts__heading {
+			margin-inline-start: 0;
+		}
+		:where(.facts--layout-credits) .facts__row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.facts--layout-credits) .facts__label {
+			text-align: start;
+		}
+	}
+	.facts:where([hidden]),
+	.facts__list:where([hidden]),
+	.facts__row:where([hidden]) {
+		display: none;
 	}
 </style>

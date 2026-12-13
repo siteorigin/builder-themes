@@ -4,7 +4,7 @@
       "files": [
         { "title": "Fees and stages, 2026", "format": "PDF", "size": "180 KB", "description": "What each stage costs, what it includes and when it is invoiced.", "file": { "type": "url", "target": "https://example.com/fees-2026.pdf" } },
         { "title": "Project brief template", "format": "DOCX", "size": "64 KB", "description": "Fill it in before the call, or bring it with you.", "file": { "type": "url", "target": "https://example.com/brief.docx" } },
-        { "title": "A sample brand guidelines", "format": "PDF", "size": "2.4 MB", "description": "", "file": { "type": "url", "target": "https://example.com/guidelines.pdf" } }
+        { "title": "Sample brand guidelines", "format": "PDF", "size": "2.4 MB", "description": "", "file": { "type": "url", "target": "https://example.com/guidelines.pdf" } }
       ]
     }
   },
@@ -62,6 +62,270 @@
       "files": [
         { "title": "料金と各段階（2026年）", "format": "PDF", "size": "180 KB", "description": "各段階の費用、含まれる内容、請求の時期をまとめています。", "file": { "type": "url", "target": "https://example.com/fees-2026.pdf" } },
         { "title": "プロジェクト概要シート", "format": "DOCX", "size": "64 KB", "description": "ご相談の前にご記入いただくか、当日お持ちください。", "file": { "type": "url", "target": "https://example.com/brief.docx" } }
+      ]
+    }
+  },
+  "all-files": {
+    "variants": { "tone": "default", "layout": "auto" },
+    "props": {
+      "heading": "Publication files",
+      "files": [
+        {
+          "id": "file-0",
+          "title": "A guide to two inks",
+          "format": "PDF",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/1" }
+        },
+        {
+          "id": "file-1",
+          "title": "Imposition guide",
+          "format": "INDD",
+          "size": "220 KB",
+          "description": "Includes bleed and trim marks.",
+          "file": { "type": "url", "target": "https://example.com/edition/2" }
+        },
+        {
+          "id": "file-2",
+          "title": "Font licences",
+          "format": "TXT",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/3" }
+        },
+        {
+          "id": "file-3",
+          "title": "Colour targets",
+          "format": "TIFF",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/4" }
+        },
+        {
+          "id": "file-4",
+          "title": "Print checklist",
+          "format": "PDF",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/5" }
+        },
+        {
+          "id": "file-5",
+          "title": "Individual covers",
+          "format": "PSD",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/6" }
+        },
+        {
+          "id": "file-6",
+          "title": "Audio introduction",
+          "format": "MP3",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/7" }
+        },
+        {
+          "id": "file-7",
+          "title": "The exhibition booklet",
+          "format": "PDF",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/8" }
+        },
+        {
+          "id": "file-8",
+          "title": "Paper tests",
+          "format": "WEBP",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/9" }
+        },
+        {
+          "id": "file-9",
+          "title": "Layout grids",
+          "format": "A4 / A3",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/10" }
+        },
+        {
+          "id": "file-10",
+          "title": "Short film",
+          "format": "MOV",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/11" }
+        },
+        {
+          "id": "file-11",
+          "title": "All project files",
+          "format": "ZIP",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/12" }
+        }
+      ]
+    }
+  },
+  "list": {
+    "variants": { "tone": "muted", "layout": "list" },
+    "props": {
+      "heading": "For the press",
+      "files": [
+        {
+          "id": "file-0",
+          "title": "A guide to two inks",
+          "format": "PDF",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/1" }
+        },
+        {
+          "id": "file-1",
+          "title": "Imposition guide",
+          "format": "INDD",
+          "size": "220 KB",
+          "description": "Includes bleed and trim marks.",
+          "file": { "type": "url", "target": "https://example.com/edition/2" }
+        },
+        {
+          "id": "file-2",
+          "title": "Font licences",
+          "format": "TXT",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/3" }
+        },
+        {
+          "id": "file-3",
+          "title": "Colour targets",
+          "format": "TIFF",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/4" }
+        }
+      ]
+    }
+  },
+  "compact": {
+    "variants": { "tone": "inverse", "layout": "compact" },
+    "props": {
+      "heading": "In this edition",
+      "files": [
+        {
+          "id": "file-6",
+          "title": "Audio introduction",
+          "format": "MP3",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/7" }
+        },
+        {
+          "id": "file-7",
+          "title": "The exhibition booklet",
+          "format": "PDF",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/8" }
+        },
+        {
+          "id": "file-8",
+          "title": "Paper tests",
+          "format": "WEBP",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/9" }
+        },
+        {
+          "id": "file-9",
+          "title": "Layout grids",
+          "format": "A4 / A3",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/10" }
+        },
+        {
+          "id": "file-10",
+          "title": "Short film",
+          "format": "MOV",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/11" }
+        },
+        {
+          "id": "file-11",
+          "title": "All project files",
+          "format": "ZIP",
+          "size": "220 KB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/12" }
+        }
+      ]
+    }
+  },
+  "file-mix": {
+    "variants": { "layout": "auto" },
+    "props": {
+      "heading": "Studio files",
+      "onlyLinked": true,
+      "files": [
+        {
+          "id": "file-0",
+          "title": "A guide to two inks",
+          "format": "PDF",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "none", "target": "" }
+        },
+        {
+          "id": "file-1",
+          "title": "Imposition guide",
+          "format": "INDD",
+          "size": "220 KB",
+          "description": "Includes bleed and trim marks.",
+          "file": { "type": "url", "target": "https://example.com/edition/2" }
+        },
+        {
+          "id": "file-2",
+          "title": "",
+          "format": "TXT",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/3" }
+        }
+      ]
+    }
+  },
+  "wide-format": {
+    "variants": { "layout": "compact" },
+    "props": {
+      "files": [
+        {
+          "id": "file-0",
+          "title": "PosterPrintingGuideAndColourReferencesPosterPrintingGuideAndColourReferences",
+          "format": "POSTSCRIPT",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "url", "target": "https://example.com/edition/1" }
+        }
+      ]
+    }
+  },
+  "empty": {
+    "props": {
+      "heading": "",
+      "onlyLinked": true,
+      "files": [
+        {
+          "id": "file-0",
+          "title": "A guide to two inks",
+          "format": "PDF",
+          "size": "1.6 MB",
+          "description": "",
+          "file": { "type": "none", "target": "" }
+        }
       ]
     }
   }

@@ -1418,7 +1418,7 @@
                 "file": { "type": "url", "target": "https://example.com/brief.docx" }
               },
               {
-                "title": "A sample brand guidelines",
+                "title": "Sample brand guidelines",
                 "format": "PDF",
                 "size": "2.4 MB",
                 "description": "",

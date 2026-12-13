@@ -14,6 +14,9 @@
 		headingLevel = 'h3',
 		files = [],
 		variant_tone = 'default',
+		variant_layout = 'auto',
+		onlyLinked = false,
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_oi,
@@ -22,6 +25,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const visible = (file) => so_editing === true || (has(file.title) && (!onlyLinked || has(file.file)));
+	const count = $derived(files.filter(visible).length);
+
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -29,16 +35,17 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['download', variant_tone !== 'default' && `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['download', `download--${variant_layout}`, variant_tone !== 'default' && `download--tone-${variant_tone}`, so_o?.root, className]}
+	hidden={!has(heading) && !count && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['download__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(files)}
-		<ul class={['download__list', so_o?.list]}>
+		<ul hidden={!count} class={['download__list', count > 1 && 'download__list--many', so_o?.list]}>
 			{#each files as item (item.id)}
-				<li class="download__item">
+				<li class="download__item" hidden={!visible(item)}>
 					<SoLink link={item.file} card="div" class={['download__row', so_o?.fileRow, so_oi?.[item.id]?.fileRow]}>
-						<div class={['download__tile', so_o?.tile]}>
+						<div class={['download__tile', so_o?.tile, so_oi?.[item.id]?.tile]}>
 							{#if has(item.format)}
 								<span data-so-text={so_text?.('files.format', item.id)} class="download__format">{item.format}</span>
 							{:else}
@@ -50,8 +57,8 @@
 							{/if}
 						</div>
 						<div class="download__text">
-							<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>
-							{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
+							<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</p>
+							{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class={['download__size', so_o?.size, so_oi?.[item.id]?.size]}>{item.size}</p>{/if}
 							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class={['download__description', so_o?.description, so_oi?.[item.id]?.description]}>{@render prose(item.description)}</p>{/if}
 						</div>
 						{#if has(item.file)}
@@ -105,16 +112,17 @@
 	.download__list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-space-xl);
+		column-gap: var(--so-space-lg);
 	}
 	@container (min-width: 720px) {
-		.download__list {
+		:where(.download--auto) .download__list--many {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	:where(.download__item) :global(.download__row) {
 		display: flex;
 		align-items: start;
+		height: 100%;
 		gap: var(--so-space-md);
 		min-height: 44px;
 		padding-block: var(--so-space-sm);
@@ -133,15 +141,30 @@
 		align-items: center;
 		justify-content: end;
 		flex-shrink: 0;
-		width: 52px;
-		height: 52px;
-		padding-block-end: var(--so-space-xs);
+		width: 3.25rem;
+		max-inline-size: 32%;
+		min-height: 3.25rem;
+		text-align: center;
+		padding-block: var(--so-space-xs);
 		border-radius: 0;
 		background: var(--so-color-accent);
 		color: var(--so-color-text);
 	}
+	:where(.download--compact) .download__tile {
+		min-height: 0;
+		padding-block: var(--so-space-2xs);
+		background: none;
+		color: inherit;
+		border: 1px solid currentColor;
+	}
+	:where(.download--compact .download__item) :global(.download__row) {
+		align-items: center;
+		padding-block: var(--so-space-xs);
+	}
 	.download__format {
-		color: var(--so-color-text);
+		max-width: 100%;
+		unicode-bidi: isolate;
+		color: inherit;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -181,6 +204,7 @@
 		text-transform: var(--so-text-body-transform, none);
 	}
 	.download__size {
+		unicode-bidi: plaintext;
 		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -249,5 +273,9 @@
 	:where(.download--tone-inverse :global(a.download__row:focus-within)) .download__title,
 	:where(.download--tone-inverse :global(a.download__row:focus-within)) :global(.download__glyph) {
 		color: var(--so-color-accent);
+	}
+	.download:where([hidden]),
+	.download__list:where([hidden]) {
+		display: none;
 	}
 </style>
