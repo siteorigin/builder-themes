@@ -53,5 +53,362 @@
 			"heading": "",
 			"items": []
 		}
+	},
+	"four-contacts": {
+		"props": {
+			"heading": "Reach the workshop",
+			"items": [
+				{
+					"id": "fact-1",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-3",
+					"label": "Based in",
+					"value": "Harbour Bay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-4",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"all-rows": {
+		"props": {
+			"heading": "Visiting the workshop",
+			"items": [
+				{
+					"id": "fact-1",
+					"label": "Hours",
+					"value": "7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-3",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "fact-4",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-5",
+					"label": "Office",
+					"value": "Harbour Bay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-6",
+					"label": "Weekdays",
+					"value": "Monday to Friday",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-7",
+					"label": "Quotes",
+					"value": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "fact-8",
+					"label": "Repairs",
+					"value": "Call to discuss the fault",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-9",
+					"label": "Maintenance",
+					"value": "By appointment",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-10",
+					"label": "Call first",
+					"value": "Before coming to the yard",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-11",
+					"label": "Nearest stop",
+					"value": "Harbour Market",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-12",
+					"label": "Parking",
+					"value": "Beside the quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-13",
+					"label": "Access",
+					"value": "Use the side gate",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-14",
+					"label": "What to bring",
+					"value": "A photo of the fitting",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-15",
+					"label": "Site visits",
+					"value": "By appointment",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-16",
+					"label": "Rescheduling",
+					"value": "Call us with your booking name",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"two-columns": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-1",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"stacked": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "fact-2",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-3",
+					"label": "Based in",
+					"value": "Harbour Bay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-4",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"cleared-rows": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-1",
+					"label": "Phone",
+					"value": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Based in",
+					"value": "Harbour Bay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-3",
+					"label": "Email",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"short-link": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-1",
+					"label": "Full details",
+					"value": "PDF",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/details.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "التواصل",
+			"items": [
+				{
+					"id": "fact-1",
+					"label": "الهاتف",
+					"value": "+1 555 010 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "ساعات العمل",
+					"value": "٧:٣٠–١٧:٠٠",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-3",
+					"label": "البريد الإلكتروني",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

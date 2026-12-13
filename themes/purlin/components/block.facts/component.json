@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Contact details, opening hours or job facts. Arrange labels beside the values, above them or in a grid. Numbers, addresses and other values can link directly.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -63,16 +63,15 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Label",
+					"default": "Detail",
 					"required": true,
 					"sampleDefault": true
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "Value",
-					"multiline": true,
-					"sampleDefault": true
+					"default": "",
+					"multiline": true
 				},
 				"link": {
 					"type": "link",
@@ -86,46 +85,47 @@
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"id": "fact-1",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"id": "fact-3",
+					"label": "Based in",
+					"value": "Harbour Bay",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"id": "fact-4",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
 					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
-					"link": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
 					}
 				}
 			],
 			"max": 16,
 			"titleField": "label",
 			"min": 1,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A label and a value make one row. Clear a value to leave a row out of the published page."
 		}
 	},
 	"copyFields": [
@@ -154,7 +154,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-facts",
+					"id": "list",
 					"tag": "dl",
 					"children": [
 						{
@@ -184,56 +184,40 @@
 										},
 										{
 											"kind": "element",
-											"id": "md-value",
+											"id": "value",
 											"tag": "dd",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-none",
-													"tag": "span",
-													"text": "—",
-													"unless": {
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
 														"$item": "value"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "link"
 													}
 												},
 												{
-													"kind": "element",
-													"id": "md-shown",
+													"kind": "text",
+													"id": "md-plain",
 													"tag": "span",
-													"when": {
+													"text": {
 														"$item": "value"
 													},
-													"children": [
-														{
-															"kind": "link",
-															"id": "md-link",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "value"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "value",
-															"tag": "span",
-															"text": {
-																"$item": "value"
-															},
-															"unless": {
-																"$item": "link"
-															}
-														}
-													]
+													"unless": {
+														"$item": "link"
+													}
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "value"
+									}
 								}
 							]
 						}

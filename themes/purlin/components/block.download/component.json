@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Files, forms and checklists. Each download has one link across the row. Documents without links can be marked as available on request.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -62,7 +62,7 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "File name",
+					"default": "Document",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -70,7 +70,8 @@
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"description": "Short file type such as PDF, DOCX or ZIP. Clear it for a plain row.",
+					"maxLength": 10
 				},
 				"size": {
 					"type": "string",
@@ -96,33 +97,22 @@
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"title": "First file",
+					"id": "file-1",
+					"title": "Visit checklist",
 					"format": "PDF",
-					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"size": "",
+					"description": "What to check before a plumber arrives.",
 					"file": {
 						"type": "none",
 						"target": ""
 					}
 				},
 				{
-					"id": "item-2",
-					"title": "Second file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"title": "Third file",
+					"id": "file-2",
+					"title": "Measurement sheet",
 					"format": "PDF",
-					"size": "2.4 MB",
-					"description": "",
+					"size": "",
+					"description": "A place to note the space for a new fitting.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -133,6 +123,14 @@
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"requestLabel": {
+			"type": "string",
+			"label": "No file attached",
+			"default": "On request",
+			"group": "Documents",
+			"maxLength": 60,
+			"description": "Shown beside a document without a link. Clear this label to hide those rows outside the editor."
 		}
 	},
 	"copyFields": [
@@ -140,7 +138,8 @@
 		"files.title",
 		"files.format",
 		"files.size",
-		"files.description"
+		"files.description",
+		"requestLabel"
 	],
 	"outline": {
 		"root": {
@@ -178,7 +177,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-card",
+											"id": "row",
 											"tag": "div",
 											"link": {
 												"$item": "file"
@@ -209,15 +208,29 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-size",
+													"id": "pending",
 													"tag": "p",
+													"unless": {
+														"$item": "file"
+													},
 													"text": {
-														"$item": "size"
+														"$prop": "requestLabel"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "md-description",
+													"id": "size",
+													"tag": "p",
+													"text": {
+														"$item": "size"
+													},
+													"when": {
+														"$item": "file"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "description",
 													"tag": "p",
 													"text": {
 														"$item": "description"
@@ -225,7 +238,10 @@
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "title"
+									}
 								}
 							]
 						}
@@ -288,7 +304,8 @@
 				"transitionEasing",
 				"width",
 				"height"
-			]
+			],
+			"list": "files"
 		},
 		"row": {
 			"nodeId": "row",
@@ -296,7 +313,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"rowGap"
-			]
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
@@ -304,7 +322,26 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "Size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {
