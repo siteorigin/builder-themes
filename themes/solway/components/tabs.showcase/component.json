@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed panels",
-	"description": "A short row of tabs over a framed panel, each panel a heading, rich text, an optional action and a 3:2 picture. Holds the same kind of information in parallel (kinds of session, who each service is for) without a long page. The first tab is open; the others print and show without scripts.",
+	"description": "Two to six related choices with a short label, heading, text, optional picture and action. Choose which tab opens first. A single panel stands on its own. All panels remain readable in print and without scripts.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -19,7 +19,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -64,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose a tab to see what each way of working involves.",
+			"default": "Meet at the practice, join us online or come along to a small group.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -85,8 +86,9 @@
 				"label": {
 					"type": "string",
 					"label": "Tab label",
-					"default": "Tab",
-					"sampleDefault": true
+					"default": "A first visit",
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"icon": {
 					"type": "icon",
@@ -97,7 +99,7 @@
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers",
+					"default": "Start with a conversation",
 					"sampleDefault": true
 				},
 				"copy": {
@@ -108,7 +110,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Say what this involves and who it is for, in a sentence or two."
+									"text": "We can talk through your options in a short phone call before you choose a time."
 								}
 							]
 						}
@@ -119,7 +121,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 88
 				},
 				"actionLink": {
 					"type": "link",
@@ -215,9 +218,43 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 0,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"firstTab": {
+			"type": "number",
+			"label": "Open tab number",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"description": "Count from one. When there are fewer panels, the last one opens."
+		},
+		"showWholePictures": {
+			"type": "boolean",
+			"label": "Fit whole pictures",
+			"default": false,
+			"description": "Keep diagrams and portraits inside the picture frame without cropping."
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Panel action",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text link"
+				},
+				{
+					"value": "primary",
+					"label": "Primary button"
+				},
+				{
+					"value": "secondary",
+					"label": "Secondary button"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -466,8 +503,37 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition"
+			]
+		},
+		"panelHeading": {
+			"label": "Panel heading",
+			"nodeId": "panelHeading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
 				"radius",
-				"objectPosition"
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
@@ -478,13 +544,32 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				}
+			}
+		},
+		"layout": {
+			"label": "Picture position",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "After the words"
+				},
+				"media-first": {
+					"label": "Before the words"
+				},
+				"above": {
+					"label": "Wide picture above"
 				}
 			}
 		}
@@ -527,5 +612,8 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"image"
+	]
 }
