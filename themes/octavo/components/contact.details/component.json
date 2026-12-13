@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "A ruled list of the ways to get in touch: an icon, a label and a value for each (the value a link where it has one), under an optional heading, a line of copy and an action. Invitation opens a page that is mostly a welcome to write: the heading set large, beside a picture of whoever answers when there is one, and each address under it. Departments gives each way in a block of its own beside a large heading.",
+	"description": "A ruled address list, an invitation beside a portrait, departmental contacts or a question above a full-width illustration. Each address has room for a short note on what to send.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -17,9 +17,10 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -62,7 +63,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "Email is quickest, and every message is read.",
 			"multiline": true,
 			"group": "Text",
@@ -81,12 +82,14 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Email"
+					"default": "Email",
+					"maxLength": 90
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"description": "An address, number or other contact detail. Leave this empty to omit the row."
 				},
 				"link": {
 					"type": "link",
@@ -95,6 +98,14 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"detail": {
+					"type": "string",
+					"label": "What to send",
+					"default": "",
+					"multiline": true,
+					"description": "A short note for people using this contact method.",
+					"maxLength": 220
 				}
 			},
 			"default": [
@@ -106,7 +117,8 @@
 					"link": {
 						"type": "email",
 						"target": "editors@fieldnotes.example"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-2",
@@ -116,7 +128,8 @@
 					"link": {
 						"type": "email",
 						"target": "subscribe@fieldnotes.example"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-3",
@@ -126,7 +139,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-4",
@@ -136,7 +150,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				}
 			],
 			"max": 8,
@@ -147,7 +162,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -166,7 +182,105 @@
 				"alt": ""
 			},
 			"group": "Picture",
-			"description": "Shown only in the Invitation layout: whoever answers, or where they write, filling the start of the section from edge to edge. Complete with no picture."
+			"description": "The person who answers or where they work. The picture fills one side of an invitation or runs along the foot.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "statement"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "across"
+					}
+				}
+			]
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show whole picture",
+			"default": false,
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "statement"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "across"
+					}
+				}
+			]
+		},
+		"imageSide": {
+			"type": "enum",
+			"label": "Picture position",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Before the invitation"
+				},
+				{
+					"value": "end",
+					"label": "After the invitation"
+				}
+			],
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "statement"
+					}
+				}
+			]
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "list"
+					}
+				}
+			]
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline"
+				},
+				{
+					"value": "text",
+					"label": "Text link"
+				}
+			],
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -176,7 +290,8 @@
 		"actionLabel",
 		"items.label",
 		"items.value",
-		"image"
+		"image",
+		"items.detail"
 	],
 	"outline": {
 		"root": {
@@ -214,17 +329,27 @@
 					}
 				},
 				{
-					"kind": "link",
-					"id": "md-action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
+					"kind": "element",
+					"id": "md-action-wrap",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "link",
+							"id": "md-action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					],
 					"when": {
-						"$prop": "actionLabel"
+						"$prop": "actionLink"
 					}
 				},
 				{
@@ -274,8 +399,22 @@
 											"unless": {
 												"$item": "link"
 											}
+										},
+										{
+											"kind": "text",
+											"id": "detail",
+											"tag": "p",
+											"text": {
+												"$item": "detail"
+											},
+											"when": {
+												"$item": "detail"
+											}
 										}
-									]
+									],
+									"when": {
+										"$item": "value"
+									}
 								}
 							]
 						}
@@ -413,7 +552,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -472,6 +611,41 @@
 				"aspectRatio",
 				"objectFit",
 				"objectPosition"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Method label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Contact detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "What to send",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -537,5 +711,245 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"contact",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"contact__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"contact__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"contact__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"contact__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"contact__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											},
+											"layout-statement": {
+												"textStyle": "text.display"
+											},
+											"layout-across": {
+												"textStyle": "text.display"
+											},
+											"layout-desks": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"contact__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"layout-statement": {
+												"color": {
+													"token": "color.text"
+												}
+											},
+											"layout-statement+tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"layout-across": {
+												"color": {
+													"token": "color.text"
+												}
+											},
+											"layout-across+tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"layout-desks": {
+												"color": {
+													"token": "color.text"
+												}
+											},
+											"layout-desks+tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"contact__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"contact__method"
+								],
+								"part": "method",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"contact__label"
+										],
+										"part": "label",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "label"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"contact__value"
+										],
+										"part": "value",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "value"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"contact__detail"
+										],
+										"part": "detail",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"field": "detail"
+										}
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

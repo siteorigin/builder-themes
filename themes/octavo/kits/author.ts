@@ -131,8 +131,8 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           lead: 'About a book, or a date you would like her to read on. She answers them herself, usually within a week.',
           image: sampleImage('mara-writing', 'Mara Linden at her table, writing a letter'),
           items: [
-            { id: 'c1', icon: 'mail', label: 'Letters', value: 'hello@maralinden.example', link: { type: 'email', target: 'hello@maralinden.example' } },
-            { id: 'c2', icon: 'mail', label: 'Readings and talks', value: 'events@maralinden.example', link: { type: 'email', target: 'events@maralinden.example' } }
+            { id: 'c1', icon: 'mail', label: 'Letters', value: 'hello@maralinden.example', detail: '', link: { type: 'email', target: 'hello@maralinden.example' } },
+            { id: 'c2', icon: 'mail', label: 'Readings and talks', value: 'events@maralinden.example', detail: 'Include a town, a venue and a date, even if it is a guess.', link: { type: 'email', target: 'events@maralinden.example' } }
           ]
         }, { variant: { layout: 'statement' } }),
         // Not connected to any form service until its owner connects one; the addresses above work meanwhile.

@@ -111,9 +111,9 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           items: [
-            { id: 'c1', icon: 'mail', label: 'Pitch a story', value: 'pitches@fieldnotes.example', link: { type: 'email', target: 'pitches@fieldnotes.example' } },
-            { id: 'c2', icon: 'mail', label: 'Correct something', value: 'corrections@fieldnotes.example', link: { type: 'email', target: 'corrections@fieldnotes.example' } },
-            { id: 'c3', icon: 'mail', label: 'Ask about a subscription', value: 'subscribe@fieldnotes.example', link: { type: 'email', target: 'subscribe@fieldnotes.example' } }
+            { id: 'c1', icon: 'mail', label: 'Pitch a story', value: 'pitches@fieldnotes.example', detail: 'Tell us what you noticed and where. A paragraph is enough.', link: { type: 'email', target: 'pitches@fieldnotes.example' } },
+            { id: 'c2', icon: 'mail', label: 'Correct something', value: 'corrections@fieldnotes.example', detail: 'Send the story title and the line we should check.', link: { type: 'email', target: 'corrections@fieldnotes.example' } },
+            { id: 'c3', icon: 'mail', label: 'Ask about a subscription', value: 'subscribe@fieldnotes.example', detail: 'Name the issue you have a question about.', link: { type: 'email', target: 'subscribe@fieldnotes.example' } }
           ]
         }, { variant: { layout: 'desks' } }),
         // Not connected to any form service until its owner connects one; the desks above take email meanwhile.

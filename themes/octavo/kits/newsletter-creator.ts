@@ -118,7 +118,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           heading: 'What should I try next?',
           lead: 'There is a place going in the drawer. Questions and corrections are welcome too. Replies usually take me about a week.',
           image: sampleImage('empty-place', 'A drawer with scissors, a tape measure and a torch in their places, and one empty place in the shape of a multi-tool'),
-          items: [{ id: 'c1', icon: 'mail', label: 'Iris reads these herself', value: EMAIL, link: { type: 'email', target: EMAIL } }]
+          items: [{ id: 'c1', icon: 'mail', label: 'Iris reads these herself', value: EMAIL, detail: '', link: { type: 'email', target: EMAIL } }]
         }, { anchor: 'write', variant: { layout: 'across' } })
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}.' }, (b) => [

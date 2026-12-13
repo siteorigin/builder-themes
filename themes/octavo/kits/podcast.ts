@@ -153,8 +153,8 @@ export const PODCAST_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           items: [
-            { id: 'c1', icon: 'mail', label: 'Suggest a guest', value: 'guests@theopennotebook.example', link: { type: 'email', target: 'guests@theopennotebook.example' } },
-            { id: 'c2', icon: 'mail', label: 'Correct an episode', value: 'show@theopennotebook.example', link: { type: 'email', target: 'show@theopennotebook.example' } }
+            { id: 'c1', icon: 'mail', label: 'Suggest a guest', value: 'guests@theopennotebook.example', detail: 'What would they put on the table?', link: { type: 'email', target: 'guests@theopennotebook.example' } },
+            { id: 'c2', icon: 'mail', label: 'Correct an episode', value: 'show@theopennotebook.example', detail: 'Include the episode number and the words we should check.', link: { type: 'email', target: 'show@theopennotebook.example' } }
           ]
         }, { variant: { tone: 'muted', layout: 'desks' } })
       ])

@@ -18,7 +18,8 @@
 					"link": {
 						"type": "email",
 						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-2",
@@ -28,7 +29,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-3",
@@ -38,7 +40,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/map"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-4",
@@ -48,7 +51,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				}
 			]
 		}
@@ -64,7 +68,8 @@
 					"link": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-2",
@@ -74,7 +79,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-3",
@@ -84,7 +90,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550178"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-4",
@@ -94,7 +101,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-5",
@@ -104,7 +112,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-6",
@@ -114,7 +123,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-7",
@@ -124,7 +134,8 @@
 					"link": {
 						"type": "email",
 						"target": "info@example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-8",
@@ -134,7 +145,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com"
-					}
+					},
+					"detail": ""
 				}
 			]
 		}
@@ -150,7 +162,8 @@
 					"link": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"detail": ""
 				}
 			]
 		}
@@ -209,7 +222,8 @@
 					"link": {
 						"type": "email",
 						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-2",
@@ -219,7 +233,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-3",
@@ -229,7 +244,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/map"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-4",
@@ -239,7 +255,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				}
 			]
 		},
@@ -258,7 +275,8 @@
 					"link": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"detail": ""
 				}
 			]
 		},
@@ -278,7 +296,8 @@
 					"link": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-2",
@@ -288,7 +307,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-3",
@@ -298,7 +318,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550178"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-4",
@@ -308,7 +329,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-5",
@@ -318,7 +340,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-6",
@@ -328,7 +351,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-7",
@@ -338,7 +362,8 @@
 					"link": {
 						"type": "email",
 						"target": "info@example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-8",
@@ -348,7 +373,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com"
-					}
+					},
+					"detail": ""
 				}
 			]
 		},
@@ -375,7 +401,8 @@
 					"link": {
 						"type": "email",
 						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-2",
@@ -385,7 +412,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-3",
@@ -395,7 +423,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/map"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-4",
@@ -405,7 +434,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				}
 			]
 		},
@@ -427,7 +457,8 @@
 					"link": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"detail": ""
 				}
 			],
 			"image": {
@@ -458,7 +489,8 @@
 					"link": {
 						"type": "email",
 						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-2",
@@ -468,7 +500,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-3",
@@ -478,7 +511,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/map"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-4",
@@ -488,7 +522,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				}
 			]
 		},
@@ -523,7 +558,8 @@
 					"link": {
 						"type": "email",
 						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-2",
@@ -533,7 +569,8 @@
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-3",
@@ -543,7 +580,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/map"
-					}
+					},
+					"detail": ""
 				},
 				{
 					"id": "item-4",
@@ -553,7 +591,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"detail": ""
 				}
 			]
 		},
@@ -588,7 +627,8 @@
 					"link": {
 						"type": "email",
 						"target": "editors@fieldnotes.example"
-					}
+					},
+					"detail": ""
 				}
 			]
 		}
@@ -600,6 +640,691 @@
 		},
 		"props": {
 			"heading": "What should we look at next?"
+		}
+	},
+	"noted": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Quay Row, Harbour Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "default"
+		}
+	},
+	"no-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Quay Row, Harbour Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				}
+			],
+			"showIcons": false
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "default"
+		}
+	},
+	"no-label": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				}
+			],
+			"showIcons": false
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "default"
+		}
+	},
+	"missing-value": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				}
+			]
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "default"
+		}
+	},
+	"blank": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "default"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"just-intro": {
+		"props": {
+			"items": [],
+			"actionLabel": "See the submission guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contribute"
+			},
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "default"
+		}
+	},
+	"desks-note": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				}
+			],
+			"actionLabel": "See the submission guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contribute"
+			},
+			"actionStyle": "text"
+		},
+		"variants": {
+			"layout": "desks",
+			"tone": "muted"
+		}
+	},
+	"picture-end": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Quay Row, Harbour Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				}
+			],
+			"imageSide": "end",
+			"heading": "Write to the editor",
+			"headingLevel": "h1",
+			"image": {
+				"assetId": "@media:portrait-nell",
+				"alt": "Portrait of the editor"
+			}
+		},
+		"variants": {
+			"layout": "statement",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:picturePercent": 50
+				}
+			}
+		}
+	},
+	"picture-whole": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Quay Row, Harbour Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				}
+			],
+			"showWholeImage": true,
+			"image": {
+				"assetId": "@media:portrait-nell",
+				"alt": "Portrait of the editor"
+			}
+		},
+		"variants": {
+			"layout": "statement",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:picturePercent": 32
+				}
+			}
+		}
+	},
+	"foot-whole": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Quay Row, Harbour Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				}
+			],
+			"showWholeImage": true,
+			"image": {
+				"assetId": "@media:empty-place",
+				"alt": "A drawer with one empty place"
+			}
+		},
+		"variants": {
+			"layout": "across",
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "التحرير",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "أخبرنا عن الشارع الذي تود الكتابة عنه."
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "للبريد",
+					"value": "١٤ شارع النهر",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "phone",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+44 (0)20 7946 0000",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				}
+			],
+			"heading": "راسلنا",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "inverse"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Quay Row, Harbour Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "other-0",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				},
+				{
+					"id": "other-1",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
+					},
+					"detail": "Include the issue number and where the problem starts."
+				},
+				{
+					"id": "other-2",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Quay Row, Harbour Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				},
+				{
+					"id": "other-3",
+					"icon": "clock",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "desks",
+			"tone": "inverse"
+		}
+	},
+	"one-value": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					},
+					"detail": "Tell us which street you have in mind. A few lines are enough."
+				}
+			],
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"showIcons": false
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "default"
+		}
+	},
+	"unlinked-action": {
+		"props": {
+			"actionLabel": "Get in touch",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"missing-label": {
+		"props": {
+			"actionLabel": "",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		}
+	},
+	"image-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:portrait-nell",
+				"alt": "Portrait of the editor"
+			}
+		},
+		"variants": {
+			"layout": "statement"
+		}
+	},
+	"long-address": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscriptions@fieldnotesquarterly.example",
+					"link": {
+						"type": "email",
+						"target": "subscriptions@fieldnotesquarterly.example"
+					},
+					"detail": "Please include your issue number."
+				}
+			]
 		}
 	}
 }
