@@ -76,8 +76,7 @@
 		"signature": {
 			"type": "string",
 			"label": "Name",
-			"default": "",
-			"sampleDefault": true
+			"default": ""
 		},
 		"actionLabel": {
 			"type": "string",
@@ -103,86 +102,6 @@
 		"signature",
 		"actionLabel"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "opening",
-					"tag": "p",
-					"text": {
-						"$prop": "opening"
-					},
-					"when": {
-						"$prop": "opening"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "turn",
-					"tag": "p",
-					"text": {
-						"$prop": "turn"
-					},
-					"when": {
-						"$prop": "turn"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "closing",
-					"tag": "p",
-					"text": {
-						"$prop": "closing"
-					},
-					"when": {
-						"$prop": "closing"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "signature",
-					"tag": "p",
-					"text": {
-						"$prop": "signature"
-					},
-					"when": {
-						"$prop": "signature"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "actionLabel"
-					}
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
