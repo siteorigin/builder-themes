@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large from an ink rule: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”. While it has no entry to show, the whole section is left out of the page.",
+	"description": "Feature a publication beside a picture or under a ruled heading. Pin a collection entry, follow the newest one or choose a link to another publication.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -21,7 +21,10 @@
 		"featured post",
 		"hero",
 		"lead story",
-		"highlight"
+		"highlight",
+		"reading list",
+		"press",
+		"publications"
 	],
 	"icon": "star",
 	"properties": {
@@ -73,39 +76,153 @@
 			"default": "",
 			"multiline": true
 		},
+		"manual": {
+			"type": "boolean",
+			"label": "Choose a link by hand",
+			"default": false,
+			"description": "Pick pages, documents or outside links instead of using the collection. Only a title with a destination appears on the published page.",
+			"group": "Entries shown"
+		},
+		"selection": {
+			"type": "list",
+			"label": "Chosen publication",
+			"itemLabel": "Publication",
+			"fields": {
+				"pageLink": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"required": true
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "A note from the practice",
+					"required": true,
+					"sampleDefault": true,
+					"maxLength": 260
+				},
+				"dateLabel": {
+					"type": "string",
+					"label": "Date or edition",
+					"default": "",
+					"maxLength": 100
+				},
+				"byline": {
+					"type": "string",
+					"label": "Author",
+					"default": "",
+					"maxLength": 160
+				},
+				"excerpt": {
+					"type": "string",
+					"label": "Excerpt",
+					"default": "",
+					"multiline": true,
+					"maxLength": 1200
+				},
+				"image": {
+					"type": "image",
+					"label": "Featured image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"category": {
+					"type": "string",
+					"label": "Category",
+					"default": "",
+					"maxLength": 120
+				}
+			},
+			"titleField": "title",
+			"default": [],
+			"max": 1,
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "manual",
+						"equals": true
+					}
+				}
+			]
+		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
 			"default": "",
 			"description": "The collection’s ID, such as \"posts\". Empty: the blog, or on an entry’s page, that entry’s collection.",
-			"group": "Entries shown"
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "manual",
+						"equals": true
+					}
+				}
+			]
 		},
 		"category": {
 			"type": "string",
 			"label": "Category",
 			"default": "",
 			"description": "Only entries in this category, by its name or ID. Empty: every category.",
-			"group": "Entries shown"
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "manual",
+						"equals": true
+					}
+				}
+			]
 		},
 		"tag": {
 			"type": "string",
 			"label": "Tag",
 			"default": "",
 			"description": "Only entries with this tag, by its name or ID. Empty: every tag.",
-			"group": "Entries shown"
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "manual",
+						"equals": true
+					}
+				}
+			]
 		},
 		"entry": {
 			"type": "string",
 			"label": "Pinned entry",
 			"default": "",
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
-			"group": "Entries shown"
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "manual",
+						"equals": true
+					}
+				}
+			]
 		},
 		"readMoreLabel": {
 			"type": "string",
 			"label": "Read more wording",
 			"default": "",
-			"description": "A short cue under the excerpt, such as “Read the article”. Leave it empty for none. It follows the title’s link."
+			"description": "A short cue under the excerpt, such as “Read the article”. Leave it empty for none. It follows the title’s link.",
+			"maxLength": 110
 		},
 		"items": {
 			"type": "list",
@@ -164,14 +281,98 @@
 			"max": 1,
 			"titleField": "title",
 			"min": 0,
-			"feed": "entries"
+			"feed": "entries",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "manual",
+						"equals": true
+					}
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default (3:2)"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				},
+				{
+					"value": "original",
+					"label": "Whole picture"
+				}
+			],
+			"description": "The picture starts in landscape format. Keep the whole picture to show a cover or document.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"selection.title",
+		"selection.excerpt",
+		"selection.category",
+		"selection.byline",
+		"selection.dateLabel"
 	],
 	"outline": {
 		"root": {
@@ -227,6 +428,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategories"
 									}
 								},
 								{
@@ -238,7 +442,8 @@
 									"label": {
 										"$item": "title"
 									},
-									"appearance": "plain"
+									"appearance": "plain",
+									"itemHeading": true
 								},
 								{
 									"kind": "element",
@@ -251,6 +456,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "dateLabel"
+											},
+											"when": {
+												"$prop": "showDate"
 											}
 										},
 										{
@@ -259,6 +467,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "byline"
+											},
+											"when": {
+												"$prop": "showAuthor"
 											}
 										}
 									]
@@ -269,11 +480,100 @@
 									"tag": "p",
 									"text": {
 										"$item": "excerpt"
+									},
+									"when": {
+										"$prop": "showExcerpt"
 									}
 								}
 							]
 						}
-					]
+					],
+					"unless": {
+						"$prop": "manual"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "picked-md-items",
+					"list": "selection",
+					"children": [
+						{
+							"kind": "element",
+							"id": "picked-card",
+							"tag": "article",
+							"when": {
+								"$item": "pageLink"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "picked-cardCategory",
+									"tag": "p",
+									"text": {
+										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategories"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "picked-cardTitle",
+									"link": {
+										"$item": "pageLink"
+									},
+									"label": {
+										"$item": "title"
+									},
+									"appearance": "plain",
+									"itemHeading": true
+								},
+								{
+									"kind": "element",
+									"id": "picked-cardMeta",
+									"tag": "p",
+									"children": [
+										{
+											"kind": "text",
+											"id": "picked-cardMeta-date",
+											"tag": "span",
+											"text": {
+												"$item": "dateLabel"
+											},
+											"when": {
+												"$prop": "showDate"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "picked-cardMeta-byline",
+											"tag": "span",
+											"text": {
+												"$item": "byline"
+											},
+											"when": {
+												"$prop": "showAuthor"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "picked-cardText",
+									"tag": "p",
+									"text": {
+										"$item": "excerpt"
+									},
+									"when": {
+										"$prop": "showExcerpt"
+									}
+								}
+							]
+						}
+					],
+					"when": {
+						"$prop": "manual"
+					}
 				}
 			]
 		}
@@ -285,7 +585,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"paddingInline"
 			]
 		},
 		"container": {
@@ -300,7 +601,7 @@
 					"css": "--featured-rail",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading rail takes beside the entry in the Standard layout, from desktop up; the entry takes the rest.",
+					"description": "How much of the section the heading takes in the rail and text layouts, from desktop up.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -327,6 +628,14 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -370,7 +679,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the words in the Image left layout, from tablet up; the words take the rest.",
+					"description": "How much of the row the picture takes in Picture first and Picture last. The text keeps a minimum reading width.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -391,6 +700,13 @@
 					]
 				}
 			}
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius"
+			]
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -446,6 +762,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -455,7 +779,7 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
+				"frame",
 				"cardBody"
 			],
 			"of": 12,
@@ -497,10 +821,16 @@
 			"default": "image-left",
 			"options": {
 				"image-left": {
-					"label": "Picture beside the words"
+					"label": "Picture first"
 				},
 				"standard": {
 					"label": "Heading rail, picture above"
+				},
+				"image-right": {
+					"label": "Picture last"
+				},
+				"text": {
+					"label": "Text only"
 				}
 			}
 		}
@@ -522,5 +852,162 @@
 				"readMoreLabel": "Read the case study"
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"cardImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"featured-post",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"featured-post__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"featured-post__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"featured-post__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"featured-post__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"featured-post__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"selection.title": {
+			"has": [
+				"manual",
+				"selection.pageLink"
+			]
+		},
+		"selection.excerpt": {
+			"has": [
+				"manual",
+				"selection.pageLink",
+				"selection.title",
+				"showExcerpt"
+			]
+		},
+		"selection.category": {
+			"has": [
+				"manual",
+				"selection.pageLink",
+				"selection.title",
+				"showCategories"
+			]
+		},
+		"selection.byline": {
+			"has": [
+				"manual",
+				"selection.pageLink",
+				"selection.title",
+				"showAuthor"
+			]
+		},
+		"selection.dateLabel": {
+			"has": [
+				"manual",
+				"selection.pageLink",
+				"selection.title",
+				"showDate"
+			]
+		}
+	}
 }

@@ -1,27 +1,231 @@
 {
 	"rows-intro": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"eyebrow": "Insight",
-			"lead": "Short, practical notes from our advisers.",
-			"count": 3
+			"lead": "Short, practical notes from our advisers."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "standard"
 		}
 	},
 	"rows-read-more": {
 		"props": {
-			"count": 3,
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"showReadMore": true
 		}
 	},
 	"rows-no-meta": {
 		"props": {
-			"count": 3,
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"showDate": false,
 			"showAuthor": false
 		}
 	},
 	"rows-titles-only": {
 		"props": {
-			"count": 3,
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"showExcerpt": false,
 			"showAuthor": false,
 			"showCategories": false
@@ -29,7 +233,25 @@
 	},
 	"rows-one": {
 		"props": {
-			"count": 1
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			]
 		}
 	},
 	"rows-muted": {
@@ -37,7 +259,57 @@
 			"tone": "muted"
 		},
 		"props": {
-			"count": 3
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			]
 		}
 	},
 	"rows-inverse": {
@@ -45,24 +317,174 @@
 			"tone": "inverse"
 		},
 		"props": {
-			"count": 3,
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"showReadMore": true
 		}
 	},
 	"rows-long-heading": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over several lines on a phone to show how the rail holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
-			"count": 3
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
 		}
 	},
 	"rows-no-intro": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"eyebrow": "",
 			"heading": "",
-			"lead": "",
-			"count": 3
+			"lead": ""
 		}
 	},
 	"image-left-entries": {
@@ -70,7 +492,57 @@
 			"layout": "image-left"
 		},
 		"props": {
-			"count": 3,
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"showReadMore": true
 		}
 	},
@@ -79,7 +551,57 @@
 			"layout": "image-right"
 		},
 		"props": {
-			"count": 3
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			]
 		}
 	},
 	"alternating-entries": {
@@ -87,7 +609,57 @@
 			"layout": "alternating"
 		},
 		"props": {
-			"count": 3
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			]
 		}
 	},
 	"grid-entries": {
@@ -95,7 +667,57 @@
 			"layout": "grid"
 		},
 		"props": {
-			"count": 3
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			]
 		}
 	},
 	"grid-two-columns": {
@@ -103,7 +725,57 @@
 			"layout": "grid"
 		},
 		"props": {
-			"count": 3,
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"columns": "2",
 			"imageShape": "16/9"
 		}
@@ -113,7 +785,73 @@
 			"layout": "grid"
 		},
 		"props": {
-			"count": 3,
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "article-4",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					},
+					"dateLabel": "8 June 2026",
+					"category": "Engineering",
+					"byline": "Tom Ashby",
+					"excerpt": "Follow a first batch through the workshop and take the paperwork with you.",
+					"image": {
+						"assetId": "@media:shopfloor-team",
+						"alt": "Engineers discussing a part at the workshop bench"
+					}
+				}
+			],
 			"columns": "4",
 			"imageShape": "4/3",
 			"showReadMore": true
@@ -125,7 +863,57 @@
 			"tone": "inverse"
 		},
 		"props": {
-			"count": 3
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			]
 		}
 	},
 	"masonry-entries": {
@@ -133,7 +921,105 @@
 			"layout": "masonry"
 		},
 		"props": {
-			"count": 3
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "",
+					"byline": "Nadia Okafor",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "article-4",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					},
+					"dateLabel": "8 June 2026",
+					"category": "Engineering",
+					"byline": "Tom Ashby",
+					"excerpt": "Follow a first batch through the workshop and take the paperwork with you.",
+					"image": {
+						"assetId": "@media:shopfloor-team",
+						"alt": "Engineers discussing a part at the workshop bench"
+					}
+				},
+				{
+					"id": "article-5",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/5"
+					},
+					"dateLabel": "",
+					"category": "",
+					"byline": "",
+					"excerpt": "A conversation about which decisions stay with the founder.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "article-6",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/6"
+					},
+					"dateLabel": "2 June 2026",
+					"category": "Quality",
+					"byline": "Tom Ashby",
+					"excerpt": "Where the measurements go and who needs them next.",
+					"image": {
+						"assetId": "@media:inspection-bench",
+						"alt": "A machine checking a part on an inspection bench"
+					}
+				}
+			]
 		}
 	},
 	"featured-entries": {
@@ -141,7 +1027,57 @@
 			"layout": "featured"
 		},
 		"props": {
-			"count": 3
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			]
 		}
 	},
 	"text-entries": {
@@ -149,7 +1085,57 @@
 			"layout": "text"
 		},
 		"props": {
-			"count": 3
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			]
 		}
 	},
 	"collection-filtered": {
@@ -161,19 +1147,121 @@
 	},
 	"japanese": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "共同経営を始める前に",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "2026年6月17日",
+					"category": "経営",
+					"byline": "業務改善チーム",
+					"excerpt": "最近の仕事を一つ取り上げ、どこで誰に引き継ぐのかを一緒に見直します。",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "経理担当者の休暇中は誰が請求書を送りますか？",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "2026年6月17日",
+					"category": "経営",
+					"byline": "業務改善チーム",
+					"excerpt": "最近の仕事を一つ取り上げ、どこで誰に引き継ぐのかを一緒に見直します。",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "三つのチームが使える一枚の図",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "2026年6月17日",
+					"category": "経営",
+					"byline": "業務改善チーム",
+					"excerpt": "最近の仕事を一つ取り上げ、どこで誰に引き継ぐのかを一緒に見直します。",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"eyebrow": "コラム",
 			"heading": "最新の記事",
-			"lead": "実務に役立つ短い記事をお届けします。",
-			"count": 3
+			"lead": "実務に役立つ短い記事をお届けします。"
 		},
 		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "الخطوات الأولى نحو الشراكة",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "١٧ يونيو ٢٠٢٦",
+					"category": "الممارسة",
+					"byline": "فريق الاستشارات",
+					"excerpt": "نراجع آخر طلب وصل إلى المكتب ونحدد مع الفريق الخطوات المهمة في تسليم العمل.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "من يرسل الفاتورة عند غياب المحاسب؟",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "١٧ يونيو ٢٠٢٦",
+					"category": "الممارسة",
+					"byline": "فريق الاستشارات",
+					"excerpt": "نراجع آخر طلب وصل إلى المكتب ونحدد مع الفريق الخطوات المهمة في تسليم العمل.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "خطة عمل واحدة لثلاثة فرق",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "١٧ يونيو ٢٠٢٦",
+					"category": "الممارسة",
+					"byline": "فريق الاستشارات",
+					"excerpt": "نراجع آخر طلب وصل إلى المكتب ونحدد مع الفريق الخطوات المهمة في تسليم العمل.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
 			"eyebrow": "رؤى",
 			"heading": "أحدث المقالات",
 			"lead": "ملاحظات عملية قصيرة من مستشارينا.",
-			"count": 3
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المقال"
 		},
 		"lang": "ar"
 	},
@@ -190,6 +1278,1074 @@
 			"heading": "",
 			"lead": "",
 			"collection": "a-collection-with-nothing-in-it"
+		}
+	},
+	"missing-title": {
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		}
+	},
+	"empty-selection": {
+		"props": {
+			"manual": true,
+			"selection": []
+		}
+	},
+	"headline": {
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"id": "article-1"
+				}
+			],
+			"heading": "",
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-picture": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		}
+	},
+	"square": {
+		"variants": {
+			"tone": "muted",
+			"layout": "image-right"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
+			"imageShape": "1/1",
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		}
+	},
+	"portrait": {
+		"variants": {
+			"tone": "default",
+			"layout": "image-left"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-5",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/5"
+					},
+					"dateLabel": "5 June 2026",
+					"category": "Interview",
+					"byline": "Nadia Okafor",
+					"excerpt": "A conversation about which decisions stay with the founder.",
+					"image": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					}
+				}
+			],
+			"imageShape": "3/4",
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		}
+	},
+	"whole-cover": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "standard"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-6",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/6"
+					},
+					"dateLabel": "2 June 2026",
+					"category": "Quality",
+					"byline": "Tom Ashby",
+					"excerpt": "Where the measurements go and who needs them next.",
+					"image": {
+						"assetId": "@media:inspection-bench",
+						"alt": "A machine checking a part on an inspection bench"
+					}
+				}
+			],
+			"heading": "A note from the workshop",
+			"imageShape": "original"
+		}
+	},
+	"mixed": {
+		"variants": {
+			"layout": "alternating"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "",
+					"byline": "Nadia Okafor",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "article-4",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					},
+					"dateLabel": "8 June 2026",
+					"category": "Engineering",
+					"byline": "Tom Ashby",
+					"excerpt": "Follow a first batch through the workshop and take the paperwork with you.",
+					"image": {
+						"assetId": "@media:shopfloor-team",
+						"alt": "Engineers discussing a part at the workshop bench"
+					}
+				},
+				{
+					"id": "article-5",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/5"
+					},
+					"dateLabel": "",
+					"category": "",
+					"byline": "",
+					"excerpt": "A conversation about which decisions stay with the founder.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "article-6",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/6"
+					},
+					"dateLabel": "2 June 2026",
+					"category": "Quality",
+					"byline": "Tom Ashby",
+					"excerpt": "Where the measurements go and who needs them next.",
+					"image": {
+						"assetId": "@media:inspection-bench",
+						"alt": "A machine checking a part on an inspection bench"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		}
+	},
+	"two-of-four": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"columns": "4"
+		}
+	},
+	"one-in-grid": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
+			"columns": "3"
+		}
+	},
+	"one-below-lead": {
+		"variants": {
+			"layout": "featured"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				}
+			],
+			"columns": "4"
+		}
+	},
+	"portrait-grid": {
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "article-4",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					},
+					"dateLabel": "8 June 2026",
+					"category": "Engineering",
+					"byline": "Tom Ashby",
+					"excerpt": "Follow a first batch through the workshop and take the paperwork with you.",
+					"image": {
+						"assetId": "@media:shopfloor-team",
+						"alt": "Engineers discussing a part at the workshop bench"
+					}
+				}
+			],
+			"columns": "4",
+			"imageShape": "3/4",
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		}
+	},
+	"narrow-list": {
+		"variants": {
+			"layout": "standard",
+			"tone": "inverse"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "article-4",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					},
+					"dateLabel": "8 June 2026",
+					"category": "Engineering",
+					"byline": "Tom Ashby",
+					"excerpt": "Follow a first batch through the workshop and take the paperwork with you.",
+					"image": {
+						"assetId": "@media:shopfloor-team",
+						"alt": "Engineers discussing a part at the workshop bench"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"large-pictures": {
+		"variants": {
+			"layout": "alternating"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			},
+			"list": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"broad-lead": {
+		"variants": {
+			"layout": "featured",
+			"tone": "muted"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "article-4",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					},
+					"dateLabel": "8 June 2026",
+					"category": "Engineering",
+					"byline": "Tom Ashby",
+					"excerpt": "Follow a first batch through the workshop and take the paperwork with you.",
+					"image": {
+						"assetId": "@media:shopfloor-team",
+						"alt": "Engineers discussing a part at the workshop bench"
+					}
+				},
+				{
+					"id": "article-5",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/5"
+					},
+					"dateLabel": "5 June 2026",
+					"category": "Interview",
+					"byline": "Nadia Okafor",
+					"excerpt": "A conversation about which decisions stay with the founder.",
+					"image": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					}
+				},
+				{
+					"id": "article-6",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/6"
+					},
+					"dateLabel": "2 June 2026",
+					"category": "Quality",
+					"byline": "Tom Ashby",
+					"excerpt": "Where the measurements go and who needs them next.",
+					"image": {
+						"assetId": "@media:inspection-bench",
+						"alt": "A machine checking a part on an inspection bench"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:featuredPictureShare": 9
+				}
+			}
+		}
+	},
+	"skips-gaps": {
+		"variants": {
+			"layout": "featured"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				},
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				},
+				{
+					"id": "article-3",
+					"title": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "article-4",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					},
+					"dateLabel": "8 June 2026",
+					"category": "Engineering",
+					"byline": "Tom Ashby",
+					"excerpt": "Follow a first batch through the workshop and take the paperwork with you.",
+					"image": {
+						"assetId": "@media:shopfloor-team",
+						"alt": "Engineers discussing a part at the workshop bench"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full piece"
+		}
+	},
+	"full-list": {
+		"variants": {
+			"tone": "muted",
+			"layout": "text"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-0",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-0"
+					},
+					"dateLabel": "Issue 24"
+				},
+				{
+					"id": "article-1",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-1"
+					},
+					"dateLabel": "Issue 23"
+				},
+				{
+					"id": "article-2",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-2"
+					},
+					"dateLabel": "Issue 22"
+				},
+				{
+					"id": "article-3",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-3"
+					},
+					"dateLabel": "Issue 21"
+				},
+				{
+					"id": "article-4",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-4"
+					},
+					"dateLabel": "Issue 20"
+				},
+				{
+					"id": "article-5",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-5"
+					},
+					"dateLabel": "Issue 19"
+				},
+				{
+					"id": "article-6",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-6"
+					},
+					"dateLabel": "Issue 18"
+				},
+				{
+					"id": "article-7",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-7"
+					},
+					"dateLabel": "Issue 17"
+				},
+				{
+					"id": "article-8",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-8"
+					},
+					"dateLabel": "Issue 16"
+				},
+				{
+					"id": "article-9",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-9"
+					},
+					"dateLabel": "Issue 15"
+				},
+				{
+					"id": "article-10",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-10"
+					},
+					"dateLabel": "Issue 14"
+				},
+				{
+					"id": "article-11",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-11"
+					},
+					"dateLabel": "Issue 13"
+				},
+				{
+					"id": "article-12",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-12"
+					},
+					"dateLabel": "Issue 12"
+				},
+				{
+					"id": "article-13",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-13"
+					},
+					"dateLabel": "Issue 11"
+				},
+				{
+					"id": "article-14",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-14"
+					},
+					"dateLabel": "Issue 10"
+				},
+				{
+					"id": "article-15",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-15"
+					},
+					"dateLabel": "Issue 9"
+				},
+				{
+					"id": "article-16",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-16"
+					},
+					"dateLabel": "Issue 8"
+				},
+				{
+					"id": "article-17",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-17"
+					},
+					"dateLabel": "Issue 7"
+				},
+				{
+					"id": "article-18",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-18"
+					},
+					"dateLabel": "Issue 6"
+				},
+				{
+					"id": "article-19",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-19"
+					},
+					"dateLabel": "Issue 5"
+				},
+				{
+					"id": "article-20",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-20"
+					},
+					"dateLabel": "Issue 4"
+				},
+				{
+					"id": "article-21",
+					"title": "A trial run on the shop floor",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-21"
+					},
+					"dateLabel": "Issue 3"
+				},
+				{
+					"id": "article-22",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-22"
+					},
+					"dateLabel": "Issue 2"
+				},
+				{
+					"id": "article-23",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/paper-23"
+					},
+					"dateLabel": "Issue 1"
+				}
+			],
+			"heading": "From the archive",
+			"lead": "Editorial notes by issue."
 		}
 	}
 }
