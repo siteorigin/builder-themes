@@ -2,7 +2,7 @@
 	"componentId": "shop.product-card",
 	"contractVersion": 1,
 	"name": "Product card",
-	"description": "One product from your Shopify store with its picture, price and availability, linked to its page: as a card, or large as a featured product.",
+	"description": "Show one Shopify product as a card or a feature. The picture and title open its page. Quick add has a separate button.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -79,7 +79,62 @@
 			"default": "",
 			"group": "Product cards",
 			"description": "Empty: the site’s own wording.",
-			"maxLength": 72
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "quickAdd",
+						"equals": false
+					}
+				}
+			]
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Landscape"
+				}
+			],
+			"group": "Cards",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					},
+					"value": "square"
+				}
+			]
+		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "contain",
+			"options": [
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				}
+			],
+			"description": "Fill the frame trims the edges to fit.",
+			"group": "Cards"
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -227,6 +282,19 @@
 				},
 				"featured": {
 					"label": "Featured, large"
+				}
+			}
+		},
+		"surface": {
+			"label": "Cards",
+			"prop": "variant_surface",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Light panels"
+				},
+				"plain": {
+					"label": "On the section"
 				}
 			}
 		}

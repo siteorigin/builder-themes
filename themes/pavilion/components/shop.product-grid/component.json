@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection.",
+	"description": "Show a Shopify collection or a hand-picked selection. Automatic uses three columns on a wide screen, switching to rows for a mix of products with and without pictures.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -57,7 +57,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 500
 		},
 		"source": {
 			"type": "enum",
@@ -81,7 +82,16 @@
 			"bindingKind": "collection",
 			"default": null,
 			"group": "Products",
-			"description": "Empty: the collection the page’s address names."
+			"description": "Empty: the collection the page’s address names.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"products": {
 			"type": "list",
@@ -98,7 +108,16 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"group": "Products"
+			"group": "Products",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "manual"
+					}
+				}
+			]
 		},
 		"pageSize": {
 			"type": "number",
@@ -143,7 +162,16 @@
 				}
 			],
 			"group": "Products",
-			"description": "The order visitors see first, for a collection."
+			"description": "The order visitors see first, for a collection.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"moreLabel": {
 			"type": "string",
@@ -178,7 +206,92 @@
 			"default": "",
 			"group": "Product cards",
 			"description": "Empty: the site’s own wording.",
-			"maxLength": 72
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "quickAdd",
+						"equals": false
+					}
+				}
+			]
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Landscape"
+				}
+			],
+			"group": "Cards",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": "square"
+				}
+			]
+		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "contain",
+			"options": [
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				}
+			],
+			"description": "Fill the frame trims the edges to fit.",
+			"group": "Cards"
+		},
+		"phoneColumns": {
+			"type": "enum",
+			"label": "Phone columns",
+			"default": "auto",
+			"options": [
+				{
+					"label": "Automatic",
+					"value": "auto"
+				},
+				{
+					"value": "one",
+					"label": "One"
+				},
+				{
+					"value": "two",
+					"label": "Two"
+				}
+			],
+			"description": "Automatic gives long names and large prices a full row. Two columns reduce to one in narrow spaces.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			],
+			"group": "Cards"
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -345,12 +458,20 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
 		}
 	},
 	"slots": {
 		"filters": {
 			"label": "Filters",
-			"description": "Beside the products, for the Collection filters block.",
+			"description": "Place Collection filters here. The controls appear above the products when you show a collection.",
 			"componentIds": [
 				"shop.collection-filters"
 			]
@@ -374,18 +495,37 @@
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Arrangement",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "Automatic"
 				},
 				"two-columns": {
 					"label": "Two columns"
 				},
+				"three-columns": {
+					"label": "Three columns"
+				},
 				"four-columns": {
 					"label": "Four columns"
+				},
+				"rows": {
+					"label": "Rows"
+				}
+			}
+		},
+		"surface": {
+			"label": "Cards",
+			"prop": "variant_surface",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Light panels"
+				},
+				"plain": {
+					"label": "On the section"
 				}
 			}
 		}
