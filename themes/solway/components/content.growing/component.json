@@ -192,6 +192,13 @@
 				"maxWidth"
 			]
 		},
+		"list": {
+			"nodeId": "list",
+			"label": "Answers",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"answer": {
 			"nodeId": "answer",
 			"label": "Answer",

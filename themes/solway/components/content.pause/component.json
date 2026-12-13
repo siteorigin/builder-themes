@@ -190,7 +190,10 @@
 			"label": "Pool of colour",
 			"styleControls": [
 				"background",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"cue": {

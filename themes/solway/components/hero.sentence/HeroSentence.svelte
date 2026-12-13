@@ -46,7 +46,8 @@
 			</svelte:element>
 		{/if}
 		{#if pictured}
-			<div class={['sentence__figure', so_o?.figure]}>
+			<!-- Lying, its height is the picture's own to drag; the hook comes last, so a click there finds it. -->
+			<div class={['sentence__figure', so_o?.figure, variant_layout === 'lying' && so_o?.lyingFigure]}>
 				<SoImage {image} eager={so_eager} {sizes} class={['sentence__picture', so_o?.picture]} />
 			</div>
 		{/if}

@@ -211,6 +211,22 @@
 		width: 1px;
 		background: color-mix(in srgb, currentColor 24%, transparent);
 	}
+	/* A gap the owner opens between the steps is carried across: two empty rows with the list's own gap between them are as
+	   tall as that gap, and nothing at all without one. */
+	.tour__step:where(:not(:last-child)) {
+		row-gap: inherit;
+	}
+	.tour__step:where(:not(:last-child))::before {
+		content: '';
+		position: absolute;
+		inset-inline-start: calc(1.25rem - 0.5px);
+		inset-block-start: calc(100% - 3px);
+		display: grid;
+		grid-template-rows: 0 0;
+		row-gap: inherit;
+		width: 1px;
+		background: color-mix(in srgb, currentColor 24%, transparent);
+	}
 	.tour__trigger {
 		display: flex;
 		align-items: center;

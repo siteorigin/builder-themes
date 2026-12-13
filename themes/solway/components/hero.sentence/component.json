@@ -274,6 +274,13 @@
 				}
 			}
 		},
+		"lyingFigure": {
+			"nodeId": "lyingFigure",
+			"label": "Picture, lying",
+			"styleControls": [
+				"height"
+			]
+		},
 		"foot": {
 			"nodeId": "foot",
 			"label": "Text and actions",

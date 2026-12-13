@@ -51,8 +51,10 @@
 	.letter:where(.letter--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
+	/* A column, not a grid: a grid's item has no width of its own to take hold of. */
 	.letter__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 	}
 	.letter__page {
 		display: grid;

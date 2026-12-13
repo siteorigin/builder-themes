@@ -28,7 +28,7 @@
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['growing__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 		{#if shown.length}
 			<!-- list-style: none drops the list in Safari; the role keeps it. -->
-			<ul class="growing__list" role="list">
+			<ul class={['growing__list', so_o?.list]} role="list">
 				{#each answers as answer (answer.id)}
 					{@const i = shown.indexOf(answer)}
 					{#if i >= 0}<li class={['growing__answer', so_o?.answer, so_oi?.[answer.id]?.answer]} style:--growing-at={shown.length < 2 ? 1 : (i / (shown.length - 1)).toFixed(3)} data-so-text={so_text?.('answers.text', answer.id)}>{answer.text}</li>{/if}
