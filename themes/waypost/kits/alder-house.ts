@@ -312,7 +312,8 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'n3', title: 'We confirm', text: 'By email, with arrival times and how to find us.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email:',
+          setupNote: 'You can call or email us directly.',
+          privacyNotice: ['We use these details to check room availability and reply about your stay. Please leave payment details out of your message.'],
           fields: [
             { id: 'f1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
@@ -320,7 +321,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'f4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today', after: 'arrival', afterMessage: 'Choose a departure after your arrival.' },
             { id: 'f7', label: 'Room', name: 'room', type: 'select', required: false, placeholder: 'No preference', hint: 'Or leave it and we will suggest one', options: [{ id: 'o1', label: 'Valley Room' }, { id: 'o2', label: 'Loft Suite' }, { id: 'o3', label: 'Garden Room' }, { id: 'o4', label: 'Gatehouse Room' }] },
             { id: 'f5', label: 'Guests', name: 'guests', type: 'number', required: true, placeholder: '', hint: 'Adults and children together, up to 6', minNumber: '1', maxNumber: '6', wholeNumbers: true },
-            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Access needs, dogs or dietary needs' }
+            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'For example, a ground-floor room or a place for a dog' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send request', successMessage: 'Thank you. We will reply within a day. Your request is not yet a booking.', errorMessage: 'Sorry, your request was not sent. Please try again.'
         }, { variant: { tone: 'muted', layout: 'desk' } }),

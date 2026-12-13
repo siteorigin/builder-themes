@@ -360,7 +360,8 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'n2', title: 'We agree a time', text: 'To view the home, or for a valuation visit.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email:',
+          setupNote: 'You can call or email us directly.',
+          privacyNotice: ['The office will use these details to follow up on your request. We will send details of similar homes only if you ask.'],
           fields: [
             { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
             { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any' },

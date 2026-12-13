@@ -244,7 +244,8 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
             { id: 'n3', title: 'The owner confirms', text: 'By email, with the code for the key safe.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email:',
+          setupNote: 'You can call or email us directly.',
+          privacyNotice: ['We use your details to check the dates and reply about the cottage. Please leave payment details out of your message.'],
           fields: [
             { id: 'f1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
