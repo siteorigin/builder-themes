@@ -26,17 +26,17 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
-		variant_tone = 'default',
-		variant_content = 'built-in',
-		variant_layout = 'split',
-		slot_gallery = undefined,
-		slot_details = undefined,
 		imageShape = 'square',
 		imageFit = 'cover',
 		thumbnailPosition = 'below',
 		showCompareAt = true,
 		quantityLabel = '',
 		descriptionPosition = 'after',
+		variant_tone = 'default',
+		variant_content = 'built-in',
+		variant_layout = 'split',
+		slot_gallery = undefined,
+		slot_details = undefined,
 		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
@@ -50,51 +50,61 @@
 	const gallery = $derived(variant_content === 'built-in' ? pictured : !!slot_gallery || so_editing);
 </script>
 
-<section
-	class={[
-		'product-details', 'so-section',
-		`product-details--tone-${variant_tone}`,
-		`product-details--content-${variant_content}`,
-		`product-details--layout-${variant_layout}`,
-		variant_layout !== 'stacked' && 'product-details--beside',
-		variant_content === 'built-in' && `product-details--shape-${imageShape}`,
-		variant_content === 'built-in' && `product-details--fit-${imageFit}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id}
-	data-appear={so_appear}
-	data-appear-stagger={so_stagger}
->
-	<div class={['product-details__inner', so_o?.container]}>
-		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if shop.product}
-			<div class={['product-details__columns', so_o?.columns]}>
-				{#if gallery}
-					<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
-						{#if variant_content === 'built-in'}
-							<ShopGallery {showThumbnails} beside={thumbnailPosition === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
-						{:else}
-							{@render slot_gallery?.()}
-						{/if}
-					</div>
-				{/if}
-				<div class={['product-details__column', 'product-details__details', so_o?.details]}>
-					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
-					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
-					{#if showDescription && descriptionPosition === 'before'}<ShopDescription class={so_o?.description} />{/if}
-					{#if variant_content !== 'blocks'}
-						<ShopPrice {showCompareAt} money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />
-						<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
-						<ShopPurchase {showQuantity} quantityLabel={quantityLabel?.trim()} buttonLabel={buttonLabel?.trim()} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+{#if so_editing || shop.status !== 'idle'}
+	<section
+		class={[
+			'product-details', 'so-section',
+			`product-details--tone-${variant_tone}`,
+			`product-details--content-${variant_content}`,
+			`product-details--layout-${variant_layout}`,
+			variant_layout !== 'stacked' && 'product-details--beside',
+			variant_content === 'built-in' && `product-details--shape-${imageShape}`,
+			variant_content === 'built-in' && `product-details--fit-${imageFit}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
+		<div class={['product-details__inner', so_o?.container]}>
+			<ShopNote
+				status={shop.status}
+				sampled={shop.unreached}
+				retry={shop.retry}
+				loadingMessage={loadingMessage?.trim()}
+				emptyMessage={emptyMessage?.trim()}
+				errorMessage={errorMessage?.trim()}
+				retryLabel={retryLabel?.trim()}
+			/>
+			{#if shop.product}
+				<div class={['product-details__columns', so_o?.columns]}>
+					{#if gallery}
+						<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
+							{#if variant_content === 'built-in'}
+								<ShopGallery {showThumbnails} beside={thumbnailPosition === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
+							{:else}
+								{@render slot_gallery?.()}
+							{/if}
+						</div>
 					{/if}
-					{@render slot_details?.()}
-					{#if showDescription && descriptionPosition === 'after'}<ShopDescription class={so_o?.description} />{/if}
+					<div class={['product-details__column', 'product-details__details', so_o?.details]}>
+						{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
+						<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
+						{#if showDescription && descriptionPosition === 'before'}<ShopDescription class={so_o?.description} />{/if}
+						{#if variant_content !== 'blocks'}
+							<ShopPrice {showCompareAt} money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />
+							<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
+							<ShopPurchase {showQuantity} quantityLabel={quantityLabel?.trim()} buttonLabel={buttonLabel?.trim()} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+						{/if}
+						{@render slot_details?.()}
+						{#if showDescription && descriptionPosition === 'after'}<ShopDescription class={so_o?.description} />{/if}
+					</div>
 				</div>
-			</div>
-		{/if}
-	</div>
-</section>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.product-details {
