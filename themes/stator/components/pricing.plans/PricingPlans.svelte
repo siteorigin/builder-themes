@@ -26,7 +26,7 @@
 		link = null,
 		variant_tone = 'default',
 		variant_layout = 'panel',
-		so_editing = undefined,
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,

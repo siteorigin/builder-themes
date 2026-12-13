@@ -36,7 +36,7 @@
 		variant_tone = 'default',
 		variant_highlight = 'two',
 		so_text,
-		so_editing = undefined,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,

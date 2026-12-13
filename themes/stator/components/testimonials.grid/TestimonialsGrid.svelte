@@ -18,7 +18,7 @@
 		variant_tone = 'muted',
 		so_text,
 		so_oi,
-		so_editing = undefined,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,

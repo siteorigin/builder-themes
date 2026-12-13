@@ -16,7 +16,7 @@
 		table,
 		rowHeaders = true,
 		emptyMessage = '',
-		so_editing = undefined,
+		so_editing,
 		variant_density = 'default',
 		so_text,
 		so_o = undefined,

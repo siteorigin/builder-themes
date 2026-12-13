@@ -27,7 +27,7 @@
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		so_text,
-		so_editing = undefined,
+		so_editing,
 		so_eager = false,
 		so_o = undefined,
 		so_id = undefined,

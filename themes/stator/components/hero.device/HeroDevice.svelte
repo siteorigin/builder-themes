@@ -36,7 +36,7 @@
 		so_o = undefined,
 		so_oi = undefined,
 		so_id = undefined,
-		so_editing = undefined,
+		so_editing,
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,

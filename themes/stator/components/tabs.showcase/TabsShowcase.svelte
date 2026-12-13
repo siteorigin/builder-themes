@@ -25,7 +25,7 @@
 		phoneTabs = 'pairs',
 		pictureFit = 'cover',
 		stageRings = 'end',
-		so_editing = undefined,
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

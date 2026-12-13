@@ -14,7 +14,7 @@
 		lead = 'Start with the work you already know about. Add owners, dates and a reviewer as the plan takes shape.',
 		icons = undefined,
 		pinHeading = true,
-		so_editing = undefined,
+		so_editing,
 		steps,
 		actionLabel = '',
 		actionLink = null,

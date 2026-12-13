@@ -16,7 +16,7 @@
 		items,
 		numbered = true,
 		pictureFit = 'cover',
-		so_editing = undefined,
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

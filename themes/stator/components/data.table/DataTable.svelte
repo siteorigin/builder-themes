@@ -18,7 +18,7 @@
 		table,
 		rowHeaders = true,
 		emptyMessage = '',
-		so_editing = undefined,
+		so_editing,
 		note = [],
 		variant_density = 'default',
 		variant_tone = 'default',

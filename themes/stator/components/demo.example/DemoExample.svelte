@@ -40,7 +40,7 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
-		so_editing = undefined,
+		so_editing,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''

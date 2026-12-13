@@ -26,7 +26,7 @@
 		structuredData = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
-		so_editing = undefined,
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,

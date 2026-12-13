@@ -25,7 +25,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
-		so_editing = undefined,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,

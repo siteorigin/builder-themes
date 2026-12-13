@@ -22,7 +22,7 @@
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
-		so_editing = undefined,
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
