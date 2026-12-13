@@ -1,0 +1,388 @@
+{
+	"beside": {
+		"props": {
+			"eyebrow": "First visit"
+		}
+	},
+	"column": {
+		"props": {
+			"note": "Ask at reception if you have any questions."
+		},
+		"variants": {
+			"layout": "column",
+			"tone": "inverse"
+		}
+	},
+	"across": {
+		"props": {
+			"items": [
+				{
+					"id": "prep-1",
+					"title": "Check the entrance",
+					"note": "Use the blue door beside the library. Ring the bell for reception."
+				},
+				{
+					"id": "prep-2",
+					"title": "Make a note of your questions",
+					"note": "A few words on your phone are enough."
+				},
+				{
+					"id": "prep-3",
+					"title": "Leave time to settle in",
+					"note": "Come five minutes early if you’d like to look around before we start."
+				},
+				{
+					"id": "add-0",
+					"title": "Check your appointment time",
+					"note": ""
+				},
+				{
+					"id": "add-1",
+					"title": "Find your ticket",
+					"note": ""
+				}
+			],
+			"eyebrow": "Getting here",
+			"note": "Call reception if you can’t find the entrance."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "across"
+		}
+	},
+	"short": {
+		"props": {
+			"showNotes": false
+		},
+		"variants": {
+			"layout": "column",
+			"tone": "muted"
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"id": "prep-1",
+					"title": "Check the entrance",
+					"note": "Use the blue door beside the library. Ring the bell for reception."
+				}
+			]
+		},
+		"variants": {
+			"layout": "across"
+		}
+	},
+	"bare": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "",
+			"showNotes": false
+		}
+	},
+	"missing": {
+		"props": {
+			"items": [
+				{
+					"id": "prep-1",
+					"title": "  ",
+					"note": "Use the blue door beside the library. Ring the bell for reception."
+				},
+				{
+					"id": "prep-3",
+					"title": "Leave time to settle in",
+					"note": "Come five minutes early if you’d like to look around before we start."
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{
+					"id": "prep-1",
+					"title": "",
+					"note": "Use the blue door beside the library. Ring the bell for reception."
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "prep-1",
+					"title": "Check the entrance",
+					"note": "Use the blue door beside the library. Ring the bell for reception."
+				},
+				{
+					"id": "prep-2",
+					"title": "Make a note of your questions",
+					"note": "A few words on your phone are enough."
+				},
+				{
+					"id": "prep-3",
+					"title": "Leave time to settle in",
+					"note": "Come five minutes early if you’d like to look around before we start."
+				},
+				{
+					"id": "add-0",
+					"title": "Check your appointment time",
+					"note": ""
+				},
+				{
+					"id": "add-1",
+					"title": "Find your ticket",
+					"note": ""
+				},
+				{
+					"id": "add-2",
+					"title": "Bring a water bottle",
+					"note": ""
+				},
+				{
+					"id": "add-3",
+					"title": "Save our phone number",
+					"note": ""
+				},
+				{
+					"id": "add-4",
+					"title": "Look for the bus stop",
+					"note": ""
+				},
+				{
+					"id": "add-5",
+					"title": "Choose a class",
+					"note": ""
+				},
+				{
+					"id": "add-6",
+					"title": "Allow for the walk from the station",
+					"note": ""
+				},
+				{
+					"id": "add-7",
+					"title": "Bring a jumper",
+					"note": ""
+				},
+				{
+					"id": "add-8",
+					"title": "Leave time for a cup of tea",
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "across",
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "prep-1",
+					"title": "Check how to get to the side entrance from the bus stop at the far side of the park",
+					"note": "Look out for the turn left after the little row of shops. The path alongside the library brings you to the blue door. There’s a bench by the gate if you want to stop for a moment."
+				},
+				{
+					"id": "prep-3",
+					"title": "Leave time to settle in",
+					"note": "Come five minutes early if you’d like to look around before we start."
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "قبل الوصول",
+			"lead": "ضع علامة أمام كل خطوة تنتهي منها.",
+			"items": [
+				{
+					"id": "bus",
+					"title": "تأكد من مواعيد الحافلة",
+					"note": "المحطة أمام المكتبة."
+				},
+				{
+					"id": "questions",
+					"title": "اكتب أسئلتك",
+					"note": ""
+				}
+			],
+			"note": "يمكنك طلب المساعدة عند وصولك."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rtl-across": {
+		"props": {
+			"heading": "قبل الوصول",
+			"lead": "ضع علامة أمام كل خطوة تنتهي منها.",
+			"items": [
+				{
+					"id": "bus",
+					"title": "تأكد من مواعيد الحافلة",
+					"note": "المحطة أمام المكتبة."
+				},
+				{
+					"id": "questions",
+					"title": "اكتب أسئلتك",
+					"note": ""
+				}
+			],
+			"note": "يمكنك طلب المساعدة عند وصولك."
+		},
+		"variants": {
+			"layout": "across"
+		},
+		"lang": "ar"
+	},
+	"wide-heading": {
+		"props": {},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"wide-tasks": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"large": {
+		"props": {
+			"items": [
+				{
+					"id": "prep-1",
+					"title": "Check the entrance",
+					"note": "Use the blue door beside the library. Ring the bell for reception."
+				},
+				{
+					"id": "prep-2",
+					"title": "Make a note of your questions",
+					"note": "A few words on your phone are enough."
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:boxSize": 32
+				}
+			}
+		}
+	},
+	"small": {
+		"props": {
+			"items": [
+				{
+					"id": "prep-1",
+					"title": "Check the entrance",
+					"note": "Use the blue door beside the library. Ring the bell for reception."
+				},
+				{
+					"id": "prep-2",
+					"title": "Make a note of your questions",
+					"note": "A few words on your phone are enough."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:boxSize": 20
+				}
+			}
+		}
+	},
+	"narrow": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "19rem"
+				}
+			}
+		}
+	},
+	"download": {
+		"props": {
+			"heading": "Getting ready for your first visit"
+		},
+		"variants": {
+			"layout": "column"
+		},
+		"slots": {
+			"after": [
+				{
+					"component": "block.download",
+					"props": {
+						"files": [
+							{
+								"id": "item-1",
+								"title": "New client form",
+								"format": "PDF",
+								"size": "180 KB",
+								"description": "",
+								"file": {
+									"type": "url",
+									"target": "https://example.com/f.pdf"
+								},
+								"paperNote": ""
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"callout": {
+		"props": {
+			"heading": "Visiting the studio"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"slots": {
+			"after": [
+				{
+					"component": "block.callout",
+					"props": {
+						"heading": "Need a quieter time?",
+						"text": "Ask about early mornings.",
+						"actionLabel": "Get in touch",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				}
+			]
+		}
+	}
+}
