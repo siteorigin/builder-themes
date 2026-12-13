@@ -131,6 +131,10 @@
 		position: relative;
 		z-index: 1;
 	}
+	/* A tile has an inset in Cool goods. Keep that edge above the vendor as well as below the button. */
+	:where(.product-feature--layout-row, .product-feature__card--unpictured) :global(.shop-card__body) {
+		padding-block-start: var(--so-space-product-inset, 0px);
+	}
 	/* A small product can sit beside a paragraph or at the foot of a guide. */
 	.product-feature__card:where(.product-feature--layout-row *) {
 		--feature-gap: var(--so-space-md);
@@ -161,6 +165,9 @@
 		.product-feature__card--wide {
 			--feature-gap: var(--so-space-xl);
 			--feature-width: calc((100% - var(--feature-gap)) * var(--feature-share) / 100);
+		}
+		:where(.product-feature__card--wide) :global(.shop-card__body) {
+			padding-block-start: var(--so-space-product-inset, 0px);
 		}
 		.product-feature__card--wide > :global(article) {
 			display: grid;

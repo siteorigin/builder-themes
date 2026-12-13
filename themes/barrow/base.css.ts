@@ -638,13 +638,19 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    follow them on the first screen; below it, it is a row. The current picture's ring is drawn outside the thumbnail, on
    the page's ground, so it shows whatever the photograph's colours. */
 .shop-gallery__image.shop-gallery__image.shop-gallery__image { background: var(--gallery-mat, var(--so-color-picture-mat)); object-fit: var(--gallery-fit, cover); border-radius: var(--so-radius-picture); }
+/* A long roll of pictures takes one row, including on narrow product labels. Its gutter
+   gives the selected thumbnail and the keyboard ring room, even at either end. */
+.shop-gallery__thumbnails.shop-gallery__thumbnails.shop-gallery__thumbnails {
+  flex-wrap: nowrap; padding: var(--so-space-2xs); margin-block: calc(-1 * var(--so-space-2xs));
+  overflow-x: auto; scroll-padding: var(--so-space-2xs); scrollbar-width: thin;
+}
 .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside { flex-direction: row-reverse; align-items: start; }
 .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__frame { flex: 1; }
 /* The strip is never taller than the picture: it takes no height of its own (contain: size), stretches to the frame's,
    and scrolls when a product has more pictures than fit; the padding keeps each ring inside the scrolling box. */
 .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails {
   flex-direction: column; flex-wrap: nowrap; flex: none; align-self: stretch; contain: size; contain-intrinsic-size: 48px 0;
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: var(--so-space-2xs); margin-block: calc(-1 * var(--so-space-2xs));
+  overflow-y: auto; overscroll-behavior: contain;
 }
 @media (min-width: 768px) { .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails { contain-intrinsic-size: 64px 0; } }
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 48px; height: 60px; border-color: var(--so-color-border); border-radius: var(--so-radius-sm); }
@@ -653,7 +659,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    picture takes the column's whole width and the thumbnails run in a row under it. */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside { flex-direction: column; align-items: stretch; }
-  .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails { flex-direction: row; flex-wrap: wrap; align-self: auto; contain: none; overflow: visible; }
+  .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails { flex-direction: row; align-self: auto; contain: none; }
 }
 /* The selection stays visible inside the keyboard focus ring. */
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-surface-ink, var(--so-color-text)); outline-offset: 2px; }

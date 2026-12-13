@@ -15,11 +15,19 @@
 	} = $props();
 
 	const shop = productAround();
+
+	// Keep the full keyboard ring in view on a scrolling row or rail.
+	function revealPicture(event) {
+		if (event.target.matches('.shop-gallery__thumbnail:focus-visible')) {
+			event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+		}
+	}
 </script>
 
 <div
 	class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, `product-gallery--frame-${variant_frame}`, so_o?.root, className]}
 	id={so_id}
+	onfocusin={revealPicture}
 	style:--gallery-mat={variant_frame === 'whole' ? mat : undefined}
 >
 	{#if shop}

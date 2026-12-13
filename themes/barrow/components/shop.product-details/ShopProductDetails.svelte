@@ -102,6 +102,13 @@
 	));
 	const pictured = $derived(!away || has(awayPicture));
 	const trade = $derived(['order', 'bay', 'label', 'counter'].includes(variant_layout));
+
+	// Tabbing into a partly visible thumbnail can leave most of the keyboard ring outside the rail.
+	function revealPicture(event) {
+		if (!ownGallery && event.target.matches('.shop-gallery__thumbnail:focus-visible')) {
+			event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+		}
+	}
 </script>
 
 {#snippet help()}
@@ -179,7 +186,7 @@
 {/snippet}
 
 {#if shopOn || has(emptyMessage) || has(awayTitle)}
-<section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, soldOut && 'product-details--sold-out', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, soldOut && 'product-details--sold-out', so_o?.root, className]} id={so_id} onfocusin={revealPicture} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-details__inner', so_o?.container]}>
 		{#if shopOn}
 			<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
@@ -915,6 +922,13 @@
 	.product-details__column--gallery:where(.product-details--layout-order *, .product-details--layout-bay *, .product-details--layout-counter *) {
 		position: relative;
 	}
+	/* On another site's theme the store's controls can wrap by default. A single row keeps
+	   the pictures clear of the product copy in each of the four trade layouts. */
+	.product-details__column--gallery:where(.product-details--layout-order *, .product-details--layout-label *, .product-details--layout-counter *, .product-details--layout-bay *) > :global(:where(.shop-gallery) > ul) {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding: var(--so-space-2xs);
+	}
 	/* A picture that runs to an edge has no corners; its other pictures stand on it, at its foot. */
 	:where(:is(.product-details--layout-order, .product-details--layout-bay, .product-details--layout-counter) .product-details__column--gallery) :global(:is(.shop-gallery__image, .product-details__away-picture)) {
 		--so-radius-sm: 0px;
@@ -924,12 +938,6 @@
 		position: absolute;
 		inset-block-end: var(--so-space-md);
 		inset-inline: var(--so-space-md);
-		/* Keep the picture in sight even when there are dozens of angles. */
-		flex-wrap: nowrap;
-		padding: var(--so-space-2xs);
-		overflow-x: auto;
-		scroll-padding-inline: var(--so-space-2xs);
-		scrollbar-width: thin;
 	}
 	@media (min-width: 768px) {
 		.product-details__columns:where(.product-details--layout-order *) {
@@ -1191,6 +1199,20 @@
 			float: none;
 			width: auto;
 			margin: 0;
+		}
+	}
+
+	/* The picture floats beside the ingredients. Put extra angles under both so ten pictures
+	   never keep the buying controls a screen away. */
+	@media (max-width: 767.98px) {
+		.product-details__face:where(.product-details--layout-label *):where(:has(> .product-details__column--gallery > :global(.shop-gallery > .shop-gallery__thumbnails))) {
+			position: relative;
+			padding-block-end: calc(60px + var(--so-space-lg));
+		}
+		:where(.product-details--layout-label .product-details__face > .product-details__column--gallery) > :global(:where(.shop-gallery) > .shop-gallery__thumbnails) {
+			position: absolute;
+			inset-block-end: 0;
+			inset-inline: var(--so-space-md);
 		}
 	}
 
