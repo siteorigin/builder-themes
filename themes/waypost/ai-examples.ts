@@ -12,12 +12,13 @@ const NO_LINK = { type: 'none', target: '' };
 
 export const WAYPOST_EXAMPLES: AiExample[] = [
   {
-    id: 'panorama-hotel',
+    id: 'opening-hotel',
     componentId: 'hero.panorama',
-    keywords: ['hotel', 'inn', 'guest house', 'bed and breakfast', 'home', 'homepage', 'hero', 'rooms', 'stay'],
-    description: 'Home page opening for a small country hotel: the setting, a plain lead, and a request for dates',
+    keywords: ['hotel', 'inn', 'guest', 'bed', 'breakfast', 'home', 'homepage', 'hero', 'rooms', 'stay'],
+    description: 'Home page opening for a small country hotel: one large picture of the house, the title under it and a request for dates',
+    variants: { layout: 'panel-flush' },
     props: {
-      eyebrow: 'A country hotel in the river valley',
+      eyebrow: '',
       heading: 'A quiet house beside the river',
       headingLevel: 'h1',
       lead: 'Fourteen rooms in an old stone house, a walled garden and breakfast at a long oak table.',
@@ -26,38 +27,38 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
       secondaryLabel: 'See the rooms',
       secondaryLink: '/rooms/',
       note: 'A request is not a confirmed booking.',
-      image: NO_IMAGE,
-      caption: ''
+      image: NO_IMAGE
     }
   },
   {
-    id: 'panorama-development',
-    componentId: 'hero.panorama',
-    keywords: ['development', 'new homes', 'apartments', 'off-plan', 'residences', 'rendering', 'hero', 'property'],
-    description: 'Opening for a development that is not yet built: the picture is labelled as an illustrative rendering',
+    id: 'opening-development',
+    componentId: 'hero.inset',
+    keywords: ['development', 'homes', 'apartments', 'off-plan', 'residences', 'rendering', 'hero', 'plan'],
+    description: 'Opening for homes not yet built: the building, labelled as an illustrative rendering, and the developer’s own cut-out plan of one home',
     props: {
-      eyebrow: 'New homes beside the water',
-      heading: 'Four types of home on the old quay',
+      heading: 'New homes on the old quay',
       headingLevel: 'h1',
-      lead: 'Apartments, a townhouse and a penthouse in one terraced building.',
+      lead: 'Apartments, a townhouse and a penthouse beside the water.',
       primaryLabel: 'See the homes',
       primaryLink: '/homes/',
       secondaryLabel: 'Enquire',
       secondaryLink: '/enquire/',
-      note: 'Pictures of the building are illustrative renderings.',
       image: NO_IMAGE,
-      caption: 'Illustrative rendering'
+      caption: 'Illustrative rendering',
+      drawing: NO_IMAGE,
+      drawingName: 'Roof Four',
+      drawingText: '117 m²',
+      drawingLinkLabel: 'See the plan',
+      drawingLink: '/homes/roof-four/'
     }
   },
   {
-    id: 'panorama-cottage-facts',
-    componentId: 'hero.panorama',
-    keywords: ['holiday cottage', 'holiday rental', 'self-catering', 'sleeps', 'bedrooms', 'dogs', 'hero', 'home'],
-    description: 'Opening for one holiday rental: the picture beside a panel with the facts that decide a stay before the enquiry',
-    variants: { layout: 'panel-beside' },
+    id: 'opening-cottage',
+    componentId: 'stay.cutaway',
+    keywords: ['cottage', 'holiday', 'rental', 'self-catering', 'sleeps', 'bedrooms', 'dogs', 'hero', 'home'],
+    description: 'Opening for one holiday rental whose owner has a cutaway drawing of it: each room named, left to right, under its share of the drawing',
     props: {
-      eyebrow: 'A holiday cottage above a pebble bay',
-      heading: 'Wake to the sound of the sea',
+      heading: 'Sleeps five, and two dogs',
       headingLevel: 'h1',
       lead: 'A whitewashed stone cottage a short walk from the beach.',
       primaryLabel: 'Ask about dates',
@@ -66,37 +67,34 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
       secondaryLink: '/rooms/',
       note: 'An enquiry is not a reservation.',
       image: NO_IMAGE,
-      caption: '',
-      factsLabel: 'The cottage at a glance',
-      facts: [
-        { id: 'f1', label: 'Sleeps', value: '5' },
-        { id: 'f2', label: 'Bedrooms', value: '3' },
-        { id: 'f3', label: 'Dogs', value: 'Up to two' }
+      rooms: [
+        { id: 'r1', name: 'Living room', text: 'A wood stove and a window seat', width: 32 },
+        { id: 'r2', name: 'Kitchen', text: 'Small, and well equipped', width: 20 },
+        { id: 'r3', name: 'Main bedroom', text: 'One double bed', width: 20 },
+        { id: 'r4', name: 'Twin and attic', text: 'Two singles, and a single up the stair', width: 28 }
       ]
     }
   },
   {
-    id: 'panorama-agent-routes',
-    componentId: 'hero.panorama',
-    keywords: ['estate agent', 'property', 'buy', 'sell', 'valuation', 'viewing', 'realtor', 'hero', 'home'],
-    description: 'Opening for a local estate agent: buying and selling as two labelled routes in, each with its own action',
-    variants: { layout: 'panel-overlap', shape: 'wide' },
+    id: 'opening-agent',
+    componentId: 'hero.town',
+    keywords: ['estate', 'agent', 'property', 'buy', 'sell', 'valuation', 'viewing', 'realtor', 'hero', 'home'],
+    description: 'Opening for a local estate agent with one picture of the town: across and down are read off it, so each price stands on its own home',
     props: {
-      eyebrow: 'Estate agents for the harbour and the village',
       heading: 'Homes by the harbour',
       headingLevel: 'h1',
       lead: 'We sell a small number of homes at a time.',
-      primaryLabel: '',
-      primaryLink: NO_LINK,
-      secondaryLabel: '',
-      secondaryLink: NO_LINK,
-      note: 'Guide prices are illustrative. A viewing request is not an offer.',
+      primaryLabel: 'See the properties',
+      primaryLink: '/properties/',
+      secondaryLabel: 'Ask for a valuation',
+      secondaryLink: '/contact/',
       image: NO_IMAGE,
-      caption: '',
-      routes: [
-        { id: 'r1', label: 'Buying', text: 'Details, guide prices and floorplans where we have them.', linkLabel: 'See the properties', link: '/properties/' },
-        { id: 'r2', label: 'Selling', text: 'A visit and a written guide price, at no cost.', linkLabel: 'Ask for a valuation', link: '/contact/' }
-      ]
+      homes: [
+        { id: 'h1', name: 'Quay Cottage', price: '£395,000', link: '/properties/quay-cottage/', across: 40, down: 61, away: false },
+        { id: 'h2', name: 'Chapel Row', price: 'Sold', link: '/properties/chapel-row/', across: 50, down: 50, away: true }
+      ],
+      awayLabel: 'And in the village:',
+      note: 'Guide prices are illustrative.'
     }
   },
   {
@@ -111,7 +109,7 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
         { id: 'fact-1', label: 'Sleeps', value: '5', icon: 'users' },
         { id: 'fact-2', label: 'Bedrooms', value: '3', icon: 'bed' },
         { id: 'fact-3', label: 'Bathrooms', value: '1', icon: 'bath' },
-        { id: 'fact-4', label: 'Dogs', value: 'Up to two', icon: '' }
+        { id: 'fact-4', label: 'Dogs', value: 'Up to two' }
       ],
       note: ''
     }
