@@ -46,6 +46,7 @@
 		variant_panel = 'ledger',
 		variant_size = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_oi = undefined,
 		so_px = undefined,
@@ -56,7 +57,9 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasPrimary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const hasSecondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(hasPrimary || hasSecondary);
 	// A secondary action that stands alone is the hero's one action, so it is drawn as the primary.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasMasthead = $derived(has(eyebrow) || has(heading));
@@ -70,28 +73,28 @@
 	const gone = (fact) => has(fact.value) && !has(fact.after);
 	const flows = $derived(
 		variant_panel === 'compare' && variant_layout === 'foot' && variant_size !== 'compact' && !has(image) &&
-		rows.length > 2 && rows.some(gone) && rows.filter((fact) => !gone(fact)).length > 1
+		!rows.some((fact) => goes(fact.link)) && rows.length > 2 && rows.some(gone) && rows.filter((fact) => !gone(fact)).length > 1
 	);
 	const panel = $derived(flows ? 'flow' : variant_panel === 'portraits' && !rows.some((fact) => has(fact.image)) ? 'index' : variant_panel);
 	const hasPanel = $derived(rows.length > 0);
 	const hasPicture = $derived(has(image));
 	const aside = $derived(hasPanel && hasPicture ? 'both' : hasPanel ? 'panel' : hasPicture ? 'picture' : 'none');
-	// Five or six rows of an index with the field to itself run in two columns, so the field keeps its height.
-	const paired = $derived(panel === 'index' && ((aside === 'panel' && (variant_layout === 'default' || variant_layout === 'media-start') && rows.length > 4) || (variant_layout === 'picture-rail' && rows.length > 3)));
-	// A band across the page sets up to four rows side by side, five in one line and six in two.
-	const across = $derived(rows.length > 5 ? 3 : Math.max(rows.length, 1));
-	// A panorama, or a picture in the rail, is only that with its picture; without one the record keeps its usual place.
-	const pictured = $derived(aside === 'both' || aside === 'picture');
+	// A fifth or sixth item starts a second line. Leave room for a title, a sentence and the link beside them.
+	const across = $derived(Math.max(1, Math.min(rows.length, rows.length === 4 ? 4 : 3)));
+	// Two doors take the whole screen. A third, a picture, or another kind of evidence needs a band of its own.
 	const layout = $derived(
-		pictured ? variant_layout
+		variant_layout === 'doors' && (panel !== 'routes' || rows.length !== 2 || hasPicture) ? 'foot'
+		: hasPicture ? variant_layout
 		: variant_layout === 'panorama' || variant_layout === 'picture-rail' ? 'default'
 		: variant_layout === 'cover' || variant_layout === 'patch' ? 'foot'
 		: variant_layout
 	);
-	// The picture's width at each screen, for the browser to choose its file.
+	// A short record can sit on the plain side of a cover. Wider evidence gets a field under the picture.
+	const coverBand = $derived(layout === 'cover' && hasPanel && (panel !== 'ledger' || rows.length > 3));
+	// Five or six rows of an index with the field to itself run in two columns, so the field keeps its height.
+	const paired = $derived(panel === 'index' && ((aside === 'panel' && (layout === 'default' || layout === 'media-start') && rows.length > 4) || (layout === 'picture-rail' && rows.length > 3)));
 	// A plan along the foot with a picture: the stages step down across it, and the picture opens up above them.
-	const vista = $derived(variant_layout === 'foot' && panel === 'cascade' && aside === 'both' && variant_size !== 'compact');
-	// Three people beside the words: the first is the principal, with a picture twice the size of the others'.
+	const vista = $derived(variant_layout === 'foot' && panel === 'cascade' && aside === 'both' && variant_size !== 'compact' && rows.length <= 4);
 	/** Which two boxes an owner can set against each other here, and so which share of the container moves them. */
 	const pair = $derived.by(() => {
 		if (vista) return 'vista';
@@ -101,15 +104,19 @@
 		if (layout === 'patch') return 'patch';
 		return layout === 'default' || layout === 'media-start' ? 'beside' : '';
 	});
-	const principal = $derived(variant_layout === 'column-end' && panel === 'portraits' && aside === 'panel' && rows.length === 3 && variant_size !== 'compact');
+	// Three people beside the words. The first is the principal, with a picture twice the size of the others'.
+	const principal = $derived(layout === 'column-end' && panel === 'portraits' && aside === 'panel' && rows.length === 3 && has(rows[0].image) && variant_size !== 'compact');
 	// The longest word among the stages' names: they are all set at the size it fits its column at.
-	const stageWord = $derived(Math.max(1, ...rows.flatMap((fact) => String(fact.label ?? '').split(/\s+/).map((word) => word.length))));
+	const longest = (text) => String(text ?? '').split(/[\s-]+/).reduce((length, word) => Math.max(length, word.length), 1);
+	const stageWord = $derived(Math.max(1, ...rows.map((fact) => longest(fact.label))));
+	const initials = (name) => String(name ?? '').trim().split(/\s+/).slice(0, 2).map((part) => Array.from(part)[0]).join('');
 	// Ages or years alone, such as 58, 60 and 67: short enough for each to be the largest thing in its stage.
 	const numerals = $derived(vista && rows.every((fact) => /^\p{N}{1,4}\+?$/u.test(String(fact.label ?? '').trim())));
 	const strip = $derived(panel === 'steps' || panel === 'routes' || variant_layout === 'column' || variant_layout === 'column-end' || variant_layout === 'foot');
 	const pictureSizes = $derived(variant_layout === 'panorama' || variant_layout === 'cover' ? '100vw' : vista ? '(min-width: 1024px) 60vw, 100vw' : (aside === 'both' && !strip) || variant_layout === 'picture-rail' ? '(min-width: 1024px) 40vw, 100vw' : '(min-width: 1024px) 67vw, 100vw');
 </script>
 
+{#if hasMasthead || hasContent || hasPicture || hasPanel || so_editing}
 <section
 	class={[
 		'hero',
@@ -121,6 +128,7 @@
 		`hero--panel-${panel}`,
 		`hero--aside-${aside}`,
 		`hero--size-${variant_size}`,
+		coverBand && 'hero--cover-band',
 		vista && 'hero--vista',
 		numerals && 'hero--numerals',
 		principal && 'hero--principal',
@@ -130,7 +138,7 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['hero__inner', so_o?.container]} style:--hero-across={across} style:--hero-stages={vista ? rows.length : undefined} style:--hero-word={vista ? stageWord : undefined}>
+	<div class={['hero__inner', so_o?.container]} style:--hero-across={across} style:--hero-stages={vista ? rows.length : undefined} style:--hero-word={stageWord} style:--hero-title-word={longest(heading)}>
 		{#if hasMasthead}
 			<div class={['hero__masthead', so_o?.masthead, pair === 'opening' && so_o?.openingHeading, pair === 'patch' && so_o?.patchHeading]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -149,10 +157,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if hasPrimary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
+						{#if hasSecondary}
 							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
@@ -203,20 +211,20 @@
 						{:else if panel === 'holdup'}
 							{#each facts ?? [] as fact (fact.id)}
 							{#if rows[0] === fact}
-								<div class={['hero__gate', so_o?.gate]}>
+								<div class={['hero__gate', so_o?.gate]} style:--hero-word={longest(fact.value)}>
 									<!-- The same lines twice: a phone keeps its own share for them, so only the wide ones can be moved. -->
 									<div class="hero__gate-run hero__gate-run--narrow" aria-hidden="true"></div>
 									<div class={['hero__gate-run', 'hero__gate-run--wide', so_o?.gateRun]} aria-hidden="true"></div>
 									<div class={['hero__gate-side', so_o?.gateSide, so_o?.fact, so_oi?.[fact.id]?.fact]}>
 										<p data-so-text={so_text?.('facts.label', fact.id)} class={['hero__gate-block', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</p>
-										<p data-so-text={so_text?.('facts.value', fact.id)} class={['hero__gate-words', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</p>
+										<p data-so-text={so_text?.('facts.value', fact.id)} class={['hero__gate-words', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__gate-link">{fact.value}</SoLink>{:else}{fact.value}{/if}</p>
 									</div>
 									{#if has(fact.after)}
 										<div class="hero__gate-through" aria-hidden="true"></div>
 										<div class="hero__gate-run hero__gate-run--one" aria-hidden="true"></div>
 										<div class="hero__gate-side hero__gate-side--one">
 											<span class="hero__gate-block" aria-hidden="true"></span>
-											<p data-so-text={so_text?.('facts.after', fact.id)} class="hero__gate-words">{fact.after}</p>
+											<p data-so-text={so_text?.('facts.after', fact.id)} class="hero__gate-words" style:--hero-word={longest(fact.after)}>{fact.after}</p>
 										</div>
 									{/if}
 								</div>
@@ -230,11 +238,17 @@
 									{@const labelled = has(fact.label) && has(fact.value) && panel !== 'portraits' && panel !== 'compare'}
 									<svelte:element this={labelled ? 'dl' : 'div'} class={['hero__fact', goes(fact.link) && 'hero__fact--linked', so_o?.fact, so_oi?.[fact.id]?.fact]} style:--hero-at={panel === 'cascade' ? rows.indexOf(fact) + 1 : undefined}>
 										{#if panel === 'portraits'}
-											<div class={['hero__portrait', layout === 'column-end' && !principal && so_o?.portrait, layout === 'column-end' && !principal && so_oi?.[fact.id]?.portrait]}>{#if has(fact.image)}<SoImage image={fact.image} eager={so_eager} sizes="(min-width: 1024px) 30vw, 40vw" class="hero__portrait-image" />{/if}</div>
+											<div class={['hero__portrait', layout === 'column-end' && !principal && so_o?.portrait, layout === 'column-end' && !principal && so_oi?.[fact.id]?.portrait]}>
+												{#if has(fact.image)}
+													<SoImage image={fact.image} eager={so_eager} sizes="(max-width: 599px) 96px, 33vw" class={['hero__portrait-image', so_o?.portraitImage, so_oi?.[fact.id]?.portraitImage]} />
+												{:else}
+													<span class="hero__initials" aria-hidden="true">{initials(has(fact.label) ? fact.label : fact.value)}</span>
+												{/if}
+											</div>
 										{/if}
 										{#if has(fact.label)}<svelte:element this={labelled ? 'dt' : 'p'} data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.label}</SoLink>{:else}{fact.label}{/if}</svelte:element>{/if}
-										{#if has(fact.value)}<svelte:element this={labelled ? 'dd' : 'p'} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if panel === 'compare' && has(beforeLabel)}<span class="hero__compare-label hero__compare-label--row">{beforeLabel}</span>{/if}{#if goes(fact.link) && !labelled}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>{/if}
-										{#if panel === 'compare' && has(fact.after)}<p data-so-text={so_text?.('facts.after', fact.id)} class="hero__fact-after">{#if has(afterLabel)}<span class="hero__compare-label hero__compare-label--row">{afterLabel}</span>{/if}{fact.after}</p>{/if}
+										{#if has(fact.value)}<svelte:element this={labelled ? 'dd' : 'p'} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if panel === 'compare' && has(beforeLabel)}<span class="hero__compare-label hero__compare-label--row">{beforeLabel}</span>{/if}{#if goes(fact.link) && !has(fact.label)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>{/if}
+										{#if panel === 'compare' && has(fact.after)}<p data-so-text={so_text?.('facts.after', fact.id)} class={['hero__fact-after', so_o?.factAfter, so_oi?.[fact.id]?.factAfter]}>{#if has(afterLabel)}<span class="hero__compare-label hero__compare-label--row">{afterLabel}</span>{/if}{fact.after}</p>{/if}
 									</svelte:element>
 								{/if}
 							{/each}
@@ -251,6 +265,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, and the field beside the rail takes the other one: the theme's
@@ -258,7 +273,9 @@
 	.hero {
 		--hero-field: var(--so-color-field, var(--so-color-inverse));
 		--hero-on-field: var(--so-color-on-field, var(--so-color-on-inverse));
-		--hero-mark: var(--so-color-field-mark, var(--so-color-accent));
+		--hero-mark: var(--so-color-field-mark, var(--so-color-on-inverse));
+		--hero-door: var(--so-color-door, var(--so-color-brand));
+		--hero-on-door: var(--so-color-on-door, var(--so-color-on-brand));
 		--hero-quiet: var(--so-color-muted);
 		/* How far the field runs past the container to the window's edge. */
 		--hero-bleed: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
@@ -306,6 +323,7 @@
 	}
 
 	.hero__masthead {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -484,16 +502,30 @@
 		letter-spacing: inherit;
 		text-decoration: none;
 	}
+	:where(.hero:not(.hero--panel-portraits, .hero--panel-compare)) :global(.hero__fact-link) {
+		display: block;
+		min-height: 44px;
+		padding-block: max(0px, (44px - 1lh) / 2);
+		margin-block: min(0px, (1lh - 44px) / 2);
+	}
 	:where(.hero__fact) :global(.hero__fact-link)::after {
 		content: '';
 		position: absolute;
 		inset: 0;
+		z-index: 1;
 	}
 	:where(.hero__fact) :global(.hero__fact-link:where(:focus-visible)) {
 		outline: none;
 	}
 	:where(.hero__fact) :global(.hero__fact-link:where(:focus-visible))::after {
 		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	:where(.hero--panel-compare) :global(.hero__fact-link:where(:focus-visible))::after {
+		/* Two edges so that one stays visible on each half of the comparison. */
+		box-shadow: 0 0 0 3px var(--hero-field);
+	}
+	:where(.hero--panel-routes, .hero--panel-portraits, .hero--panel-cascade) :global(.hero__fact-link:where(:focus-visible))::after {
 		outline-offset: -4px;
 	}
 	@media (hover: hover) {
@@ -578,7 +610,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: color-mix(in srgb, var(--hero-on-field) 76%, var(--hero-field));
+		color: color-mix(in srgb, var(--hero-on-field) 82%, var(--hero-field));
 	}
 	:where(.hero--panel-ledger) .hero__fact-value {
 		/* design-lint-allow literal-font-weight: the value's 500 sits between its label's 400 and a title's 600 */
@@ -594,16 +626,25 @@
 		inset-block-start: var(--so-space-sm);
 		font-size: var(--so-text-body-size);
 	}
+	:where(.hero--panel-ledger) .hero__fact:where(.hero__fact--linked) {
+		padding-inline-end: var(--so-space-lg);
+	}
 
 	/* The steps: a large number over each, side by side from tablet up. */
 	:where(.hero--panel-steps) .hero__fact {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xs);
 	}
 
+	:where(.hero--panel-steps) .hero__fact-label {
+		font-size: clamp(var(--so-text-body-size), 160cqi / var(--hero-word, 8), var(--so-text-h3-size));
+	}
+
 	/* The doors: each route a ground of its own, its words as large as a section's heading, the whole door the link. */
 	:where(.hero--panel-routes) .hero__panel {
+		container: doors / inline-size;
 		flex: 1 1 auto;
 		padding: 0;
 	}
@@ -614,6 +655,7 @@
 		gap: 0;
 	}
 	:where(.hero--panel-routes) .hero__fact {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -621,15 +663,18 @@
 		border-block-start: 0;
 	}
 	:where(.hero--panel-routes) .hero__fact:where(:nth-child(2n)) {
-		--hero-on-field: var(--so-color-on-door, var(--so-color-inverse));
-		--hero-field: var(--so-color-door, var(--so-color-accent));
+		--hero-on-field: var(--hero-on-door);
+		--hero-field: var(--hero-door);
 		background: var(--hero-field);
 		color: var(--hero-on-field);
 	}
+	:where(.hero--panel-routes .hero__fact--linked) .hero__fact-label {
+		padding-inline-end: 1.15em;
+	}
 	:where(.hero--panel-routes) .hero__fact-label {
-		padding-inline-end: var(--so-space-2xl);
 		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
+		/* Leave a letter's width for the arrow. All doors use the longest word as their measure. */
+		font-size: clamp(var(--so-text-h3-size), 100cqi / (1.25 + 0.55 * var(--hero-word, 8)), var(--so-text-h1-size));
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
@@ -641,8 +686,28 @@
 	:where(.hero--panel-routes) .hero__fact:where(.hero__fact--linked)::after {
 		inset-block-start: var(--so-space-lg);
 		inset-inline-end: var(--so-container-gutter);
-		font-size: var(--so-text-h1-size);
+		font-size: clamp(var(--so-text-h3-size), 100cqi / (1.25 + 0.55 * var(--hero-word, 8)), var(--so-text-h1-size));
 		line-height: var(--so-text-h1-line-height);
+	}
+
+	@container doors (min-width: 38rem) {
+		.hero__facts:where(:not(.hero__facts--count-1)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.hero__fact:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	@container doors (min-width: 62rem) {
+		.hero__facts:where(.hero__facts--count-3, .hero__facts--count-6) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.hero__facts--count-3) .hero__fact:where(:last-child) {
+			grid-column: auto;
+		}
+	}
+	:where(.hero--panel-routes) .hero__fact:where(:nth-child(n + 3)) {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 28%, transparent);
 	}
 
 	/* The portraits: each fact a picture with its name and a line under it, two across on a phone. */
@@ -671,10 +736,21 @@
 	}
 	.hero__portrait {
 		position: relative;
+		overflow: clip;
 		flex: 1 1 auto;
 		aspect-ratio: 4 / 5;
 		margin-block-end: var(--so-space-xs);
 		background: color-mix(in srgb, currentColor 10%, transparent);
+	}
+	.hero__initials {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-content: center;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
 	}
 	:where(.hero__portrait) :global(.hero__portrait-image) {
 		position: absolute;
@@ -690,6 +766,7 @@
 	/* The picture, flush to the field's edges. Its ratio is the Image container part's, and it grows to fill the field. */
 	.hero__figure {
 		position: relative;
+		overflow: clip;
 		flex: 1 0 auto;
 		width: 100%;
 		max-width: 100%;
@@ -744,11 +821,10 @@
 		}
 		.hero__facts:where(.hero__facts--paired),
 		:where(.hero--panel-ledger.hero--aside-panel) .hero__facts:where(:not(.hero__facts--count-1)),
-		:where(.hero--panel-routes, .hero--panel-steps) .hero__facts:where(:not(.hero__facts--count-1)) {
+		:where(.hero--panel-steps) .hero__facts:where(:not(.hero__facts--count-1)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:where(.hero--panel-steps) .hero__facts:where(.hero__facts--count-3, .hero__facts--count-5, .hero__facts--count-6),
-		:where(.hero--panel-routes) .hero__facts:where(.hero__facts--count-3) {
+		:where(.hero--panel-steps) .hero__facts:where(.hero__facts--count-3, .hero__facts--count-5, .hero__facts--count-6) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		.hero__panel {
@@ -848,6 +924,9 @@
 		}
 		:where(.hero--panel-steps) .hero__fact {
 			padding-block-start: var(--so-space-lg);
+		}
+		:where(.hero--panel-steps) .hero__fact:where(.hero__fact--linked) {
+			padding-inline-end: 0;
 		}
 		:where(.hero--panel-routes) .hero__panel {
 			padding: 0;
@@ -952,8 +1031,7 @@
 		}
 		/* A narrow share brings the heading's size down with it, and a narrow field its titles', so a long word holds. */
 		:where(.hero--layout-column) .hero__heading {
-			/* design-lint-allow literal-font-size: the display size, capped by the column's own share of the window */
-			font-size: min(calc(var(--so-text-display-size) * 1.02), calc(var(--hero-tall-split) * 1.31vw));
+			font-size: clamp(var(--so-text-h3-size), min(21cqi, 172cqi / var(--hero-title-word, 10)), var(--so-text-display-size) * 1.02);
 		}
 		:where(.hero--layout-column) .hero__aside {
 			grid-row: 1 / -1;
@@ -995,7 +1073,7 @@
 			padding-inline: var(--hero-bleed) var(--so-space-xl);
 		}
 		:where(.hero--layout-column.hero--aside-both.hero--panel-ledger) .hero__facts {
-			grid-template-columns: repeat(var(--hero-across), minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 		}
 		:where(.hero--layout-column.hero--aside-both.hero--panel-ledger) .hero__fact {
 			padding-block: 0;
@@ -1020,8 +1098,7 @@
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact-label {
 			font-family: var(--so-text-h1-family);
-			/* design-lint-allow literal-font-size: a page heading's size, capped by the field's own share of the window */
-			font-size: min(calc(var(--so-text-h1-size) * 0.84), calc((12 - var(--hero-tall-split)) * 0.75vw));
+			font-size: clamp(var(--so-text-h3-size), (100cqi - 8rem) * 1.65 / var(--hero-word, 9), var(--so-text-h1-size) * 0.84);
 			line-height: var(--so-text-h1-line-height);
 			font-weight: var(--so-text-h1-weight);
 			letter-spacing: var(--so-text-h1-tracking);
@@ -1038,8 +1115,7 @@
 			align-self: start;
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel:not(.hero--size-compact)) .hero__heading {
-			/* design-lint-allow literal-font-size: the display size, capped by the column's own share of the window */
-			font-size: min(calc(var(--so-text-display-size) * 1.02), calc(var(--hero-tall-split) * 1.16vw));
+			font-size: clamp(var(--so-text-h3-size), min(16cqi, 168cqi / var(--hero-title-word, 10)), var(--so-text-display-size) * 1.02);
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel:not(.hero--size-compact)) .hero__content {
 			display: flex;
@@ -1050,8 +1126,7 @@
 			border-block-start: 0;
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact:where(.hero__fact--linked)::after {
-			/* design-lint-allow literal-font-size: a page heading's size, capped by the field's own share of the window */
-			font-size: min(calc(var(--so-text-h1-size) * 0.84), calc((12 - var(--hero-tall-split)) * 0.75vw));
+			font-size: clamp(var(--so-text-h3-size), (100cqi - 8rem) * 1.65 / var(--hero-word, 9), var(--so-text-h1-size) * 0.84);
 		}
 
 		/* A short index beside the text is the firm's register: each title as large as a section's heading, its line under it. */
@@ -1136,7 +1211,7 @@
 			align-content: start;
 			gap: var(--so-space-2xs);
 		}
-		:where(.hero--layout-foot.hero--panel-index) .hero__fact:where(.hero__fact--linked)::after {
+		:where(.hero--layout-foot:is(.hero--panel-index, .hero--panel-steps)) .hero__fact:where(.hero__fact--linked)::after {
 			inset-block: var(--so-space-sm) auto;
 		}
 		:where(.hero--layout-foot.hero--panel-routes) .hero__panel {
@@ -1147,24 +1222,22 @@
 			flex: 1 1 auto;
 		}
 		:where(.hero--layout-foot.hero--panel-routes) .hero__fact-label {
-			padding-inline-end: 1.1em;
 			font-family: var(--so-text-display-family);
-			font-size: var(--so-text-display-size);
-			line-height: var(--so-text-display-line-height);
 			font-weight: var(--so-text-display-weight);
 			letter-spacing: var(--so-text-display-tracking);
 		}
+		:where(.hero--layout-foot.hero--panel-routes) .hero__fact-label,
 		:where(.hero--layout-foot.hero--panel-routes) .hero__fact:where(.hero__fact--linked)::after {
-			font-size: var(--so-text-display-size);
+			font-size: clamp(var(--so-text-h3-size), 100cqi / (1.25 + 0.55 * var(--hero-word, 8)), var(--so-text-display-size));
 			line-height: var(--so-text-display-line-height);
 		}
-		:where(.hero--layout-foot.hero--panel-routes) .hero__fact:where(:first-child) {
+		:where(.hero--layout-foot.hero--panel-routes .hero__facts--count-2) .hero__fact:where(:first-child) {
 			padding-inline-start: var(--hero-bleed);
 		}
-		:where(.hero--layout-foot.hero--panel-routes) .hero__fact:where(:last-child) {
+		:where(.hero--layout-foot.hero--panel-routes .hero__facts--count-2) .hero__fact:where(:last-child) {
 			padding-inline-end: var(--hero-bleed);
 		}
-		:where(.hero--layout-foot.hero--panel-routes) .hero__fact:where(.hero__fact--linked:last-child)::after {
+		:where(.hero--layout-foot.hero--panel-routes .hero__facts--count-2) .hero__fact:where(.hero__fact--linked:last-child)::after {
 			inset-inline-end: var(--hero-bleed);
 		}
 
@@ -1189,7 +1262,7 @@
 			flex: 0 0 auto;
 			padding-inline: var(--hero-bleed);
 		}
-		:where(.hero--layout-panorama:not(.hero--panel-routes)) .hero__facts {
+		:where(.hero--layout-panorama:is(.hero--panel-portraits, .hero--panel-ledger, .hero--panel-steps)) .hero__facts {
 			grid-template-columns: repeat(var(--hero-across), minmax(0, 1fr));
 		}
 		:where(.hero--layout-panorama) .hero__masthead {
@@ -1284,6 +1357,9 @@
 			grid-template-rows: subgrid;
 			row-gap: var(--so-space-2xs);
 		}
+		:where(.hero--layout-column.hero--panel-portraits:not(.hero--principal)) .hero__facts {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+		}
 		:where(.hero--panel-portraits) .hero__portrait {
 			flex: 1 1 14rem;
 			aspect-ratio: auto;
@@ -1365,6 +1441,16 @@
 		padding-block: var(--so-space-md) 0;
 		border-block-start: 0;
 	}
+	:where(.hero--panel-compare) .hero__fact:where(.hero__fact--linked) {
+		padding-inline-end: 0;
+	}
+	:where(.hero--panel-compare) .hero__fact:where(.hero__fact--linked)::after {
+		content: none;
+	}
+	:where(.hero--panel-compare) :global(.hero__fact-link) {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
 	:where(.hero--panel-compare) .hero__fact-label {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -1406,12 +1492,21 @@
 		counter-reset: hero-bar;
 	}
 	:where(.hero--panel-cascade) .hero__fact {
+		container-type: inline-size;
 		--hero-bar: var(--so-color-field, var(--so-color-inverse));
 		margin-inline-start: calc((var(--hero-at) - 1) * 7%);
 		padding: var(--so-space-sm) var(--so-space-md);
 		border-block-start: 0;
-		background: color-mix(in srgb, var(--so-color-field, var(--so-color-inverse)) calc(100% - (var(--hero-at) - 1) * 9%), var(--so-color-plate, var(--so-color-surface)));
+		background: color-mix(in srgb, var(--hero-bar) calc(100% - (var(--hero-at) - 1) * 6%), var(--so-color-plate, var(--so-color-surface)));
 		color: var(--so-color-on-field, var(--so-color-on-inverse));
+	}
+	:where(.hero--panel-cascade) .hero__fact:where(.hero__fact--linked) {
+		padding-inline-end: max(var(--so-space-xl), var(--so-text-h3-size) + var(--so-space-md));
+	}
+	:where(.hero--panel-cascade) .hero__fact:where(.hero__fact--linked)::after {
+		inset-inline-end: var(--so-space-xs);
+		inset-block: 0;
+		align-content: center;
 	}
 	:where(.hero--panel-cascade) .hero__fact:where(:last-child) {
 		background: var(--so-color-plate, var(--so-color-surface));
@@ -1439,6 +1534,9 @@
 			background: var(--so-color-plate, var(--so-color-surface));
 		}
 		:where(.hero--panel-compare) .hero__panel {
+			padding-inline: min(var(--hero-bleed), var(--so-space-xl));
+		}
+		:where(.hero--panel-compare:is(.hero--layout-panorama, .hero--layout-foot)) .hero__panel {
 			padding-inline: var(--hero-bleed);
 		}
 		:where(.hero--panel-compare) .hero__panel-title {
@@ -1533,12 +1631,22 @@
 		}
 		:where(.hero--panel-cascade) .hero__fact {
 			display: grid;
-			grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
 			align-items: center;
 			column-gap: var(--so-space-lg);
-			margin-inline-start: calc((var(--hero-at) - 1) * 11%);
+			margin-inline-start: calc((var(--hero-at) - 1) * 7%);
 			padding-block: var(--so-space-sm);
-			padding-inline: var(--so-space-lg) var(--hero-bleed);
+			padding-inline-start: var(--so-space-lg);
+			padding-inline-end: max(var(--so-space-xl), min(var(--hero-bleed), var(--so-space-2xl)));
+		}
+		@container (max-width: 54rem) {
+			:where(.hero--panel-cascade) .hero__fact {
+				grid-template-columns: minmax(0, 1fr);
+				align-content: center;
+				row-gap: var(--so-space-2xs);
+				margin-inline-start: calc((var(--hero-at) - 1) * 5%);
+				padding-inline-start: var(--so-space-md);
+			}
 		}
 		:where(.hero--panel-cascade) .hero__fact-label {
 			font-family: var(--so-text-h2-family);
@@ -1557,28 +1665,35 @@
 		/* ---- Doors that are the whole opening: two halves from the header to the fold, the heading a line at their head ---- */
 		.hero:where(.hero--layout-doors) {
 			padding-block-start: 0;
+			background: var(--hero-field) linear-gradient(to right, transparent 50%, var(--hero-door) 50%);
 		}
+		.hero:where(.hero--layout-doors:dir(rtl)) {
+			background-image: linear-gradient(to left, transparent 50%, var(--hero-door) 50%);
+		}
+		/* The masthead has its own row. More copy pushes both doorways down together. */
 		:where(.hero--layout-doors) .hero__inner {
-			position: relative;
-			grid-template-rows: auto minmax(0, 1fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.hero--layout-doors) .hero__masthead,
 		:where(.hero--layout-doors) .hero__content {
-			position: relative;
-			z-index: 1;
 			grid-row: 1;
 			padding-block: var(--so-space-lg) 0;
 			border-block-start: 0;
 		}
 		:where(.hero--layout-doors) .hero__masthead {
-			grid-column: 1 / span 6;
-			/* It stands on the first door, so it takes that door's ink, whichever ground the tone gives it. */
+			grid-column: 1;
 			color: var(--hero-on-field);
 		}
 		:where(.hero--layout-doors) .hero__content {
-			grid-column: 7 / -1;
+			--so-surface-ink: var(--hero-on-door);
+			--so-surface-ink-text: var(--hero-door);
+			--so-surface-ink-hover: color-mix(in srgb, var(--hero-on-door) 88%, var(--hero-door));
+			--so-surface-ink-secondary: currentColor;
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 68%, transparent);
+			grid-column: 2;
 			padding-inline-start: var(--so-space-lg);
-			color: var(--so-color-on-door, var(--so-color-text));
+			background: var(--hero-door);
+			color: var(--hero-on-door);
 		}
 		:where(.hero--layout-doors) .hero__eyebrow {
 			color: inherit;
@@ -1595,9 +1710,14 @@
 			color: inherit;
 		}
 		:where(.hero--layout-doors) .hero__aside {
-			grid-row: 1 / -1;
+			background: transparent;
+			grid-row: 2;
 			grid-column: 1 / -1;
 			margin-inline: calc(-1 * var(--hero-bleed));
+		}
+		:where(.hero--layout-doors) .hero__panel-title {
+			max-width: 50%;
+			padding-inline-start: var(--hero-bleed);
 		}
 		:where(.hero--layout-doors) .hero__facts {
 			flex: 1 1 auto;
@@ -1606,15 +1726,13 @@
 		:where(.hero--layout-doors.hero--panel-routes) .hero__fact {
 			justify-content: center;
 			gap: var(--so-space-md);
-			padding-block: calc(var(--so-space-3xl) + var(--so-space-lg)) var(--so-space-2xl);
+			padding-block: var(--so-space-xl) var(--so-space-2xl);
 		}
 		:where(.hero--layout-doors.hero--panel-routes) .hero__fact-label {
 			padding-inline-end: 0;
 			font-family: var(--so-text-display-family);
-			/* design-lint-allow literal-font-size: the display size, capped by the window so a door's words never run off a small laptop */
-			font-size: min(calc(var(--so-text-display-size) * 1.42), 9.6vw);
-			line-height: 0.92;
-			white-space: nowrap;
+			font-size: clamp(var(--so-text-h3-size), min(22cqi, 172cqi / var(--hero-word, 8)), var(--so-text-display-size) * 1.42);
+			line-height: 0.96;
 			font-weight: var(--so-text-display-weight);
 			letter-spacing: var(--so-text-display-tracking);
 		}
@@ -1642,15 +1760,12 @@
 		:where(.hero--layout-doors) .hero__fact:where(.hero__fact--linked:last-child)::after {
 			inset-inline-end: var(--hero-bleed);
 		}
-		:where(.hero--layout-doors:not(.hero--panel-routes)) .hero__panel {
-			padding-block-start: calc(var(--so-space-3xl) + var(--so-space-2xl));
-			padding-inline: var(--hero-bleed);
-		}
+
 	}
 
 	/* Compact: an inner page's opening. The heading is a page heading, and nothing stretches to the fold. */
 	.hero__heading:where(.hero--size-compact .hero__heading) {
-		font-size: calc(var(--so-text-h1-size) * 1.08);
+		font-size: clamp(var(--so-text-h3-size), 168cqi / var(--hero-title-word, 10), var(--so-text-h1-size) * 1.08);
 		line-height: var(--so-text-h1-line-height);
 		letter-spacing: var(--so-text-h1-tracking);
 	}
@@ -1685,7 +1800,7 @@
 		}
 		:where(.hero--size-compact.hero--layout-foot.hero--panel-routes) .hero__fact-label,
 		:where(.hero--size-compact.hero--layout-foot.hero--panel-routes) .hero__fact:where(.hero__fact--linked)::after {
-			font-size: calc(var(--so-text-h1-size) * 1.08);
+			font-size: clamp(var(--so-text-h3-size), 100cqi / (1.25 + 0.55 * var(--hero-word, 8)), var(--so-text-h1-size) * 1.08);
 		}
 	}
 
@@ -1703,10 +1818,10 @@
 			line-height: var(--so-text-lead-line-height);
 		}
 		:where(.hero--size-compact.hero--layout-doors) .hero__fact {
-			padding-block: calc(var(--so-space-3xl) + var(--so-space-lg)) var(--so-space-xl);
+			padding-block: var(--so-space-xl);
 		}
 		:where(.hero--size-compact.hero--layout-doors) .hero__fact-label {
-			font-size: var(--so-text-display-size);
+			font-size: clamp(var(--so-text-h3-size), 172cqi / var(--hero-word, 8), var(--so-text-display-size));
 		}
 	}
 	@media (min-width: 1024px) {
@@ -1733,6 +1848,8 @@
 	/* ---- The picture behind the words: it fills the opening, and sinks into the opening's own ground on the start side ---- */
 	.hero:where(.hero--layout-cover) {
 		--hero-ground: var(--so-color-background);
+	}
+	.hero:where(.hero--layout-cover:not(.hero--cover-band)) {
 		--hero-field: var(--hero-ground);
 		--hero-on-field: var(--so-color-text);
 	}
@@ -1741,6 +1858,8 @@
 	}
 	.hero:where(.hero--layout-cover.hero--tone-inverse) {
 		--hero-ground: var(--so-color-inverse);
+	}
+	.hero:where(.hero--layout-cover.hero--tone-inverse:not(.hero--cover-band)) {
 		--hero-on-field: var(--so-color-on-inverse);
 	}
 	@media (max-width: 1023.98px) {
@@ -1774,27 +1893,28 @@
 			isolation: isolate;
 		}
 		:where(.hero--layout-cover) .hero__inner {
+			--hero-cover-line: calc(round(var(--hero-columns) * 7 / 12, 1) + 1);
 			grid-template-rows: minmax(0, 1fr) auto auto;
 		}
 		:where(.hero--layout-cover) .hero__masthead {
-			grid-column: 1 / span 7;
+			grid-column: 1 / var(--hero-cover-line);
 			align-self: end;
 			padding-block-end: var(--so-space-lg);
 		}
-		:where(.hero--layout-cover) .hero__heading {
+		:where(.hero--layout-cover) .hero__heading:where(:not(.hero__heading--long)) {
 			max-width: 9em;
 			font-size: calc(var(--so-text-display-size) * 1.2);
 			line-height: 0.98;
 		}
 		:where(.hero--layout-cover) .hero__content {
-			grid-column: 1 / span 5;
+			grid-column: 1 / calc(round(var(--hero-columns) * 5 / 12, 1) + 1);
 			padding-block: 0 var(--so-space-2xl);
 			border-block-start: 0;
 		}
 		:where(.hero--layout-cover) .hero__aside {
 			position: static;
 			grid-row: 3;
-			grid-column: 1 / span 7;
+			grid-column: 1 / var(--hero-cover-line);
 			margin-inline: 0;
 			background: none;
 		}
@@ -1808,25 +1928,56 @@
 			content: '';
 			position: absolute;
 			inset: 0;
-			background: linear-gradient(to right, var(--hero-ground) 22%, color-mix(in srgb, var(--hero-ground) 82%, transparent) 44%, transparent 66%);
+			background: linear-gradient(to right, var(--hero-ground) 25%, color-mix(in srgb, var(--hero-ground) 94%, transparent) 45%, color-mix(in srgb, var(--hero-ground) 82%, transparent) 58%, transparent 72%);
 		}
 		:where(.hero--layout-cover) .hero__figure:where(:dir(rtl))::after {
-			background: linear-gradient(to left, var(--hero-ground) 22%, color-mix(in srgb, var(--hero-ground) 82%, transparent) 44%, transparent 66%);
+			background: linear-gradient(to left, var(--hero-ground) 25%, color-mix(in srgb, var(--hero-ground) 94%, transparent) 45%, color-mix(in srgb, var(--hero-ground) 82%, transparent) 58%, transparent 72%);
 		}
 		/* The facts are annotations: a fine rule over each, on the picture's plain side. */
-		:where(.hero--layout-cover) .hero__panel {
+		:where(.hero--layout-cover:not(.hero--cover-band)) .hero__panel {
 			padding: 0 0 var(--so-space-xl);
 		}
-		:where(.hero--layout-cover) .hero__facts {
+		:where(.hero--layout-cover:not(.hero--cover-band)) .hero__facts {
 			grid-template-columns: repeat(var(--hero-across), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero--layout-cover) .hero__fact {
+		:where(.hero--layout-cover:not(.hero--cover-band)) .hero__fact {
 			padding-block: var(--so-space-sm) 0;
 			border-block-start: 1px solid currentColor;
 		}
 		:where(.hero--layout-cover.hero--panel-ledger) .hero__fact-label {
 			color: var(--hero-on-field);
+		}
+
+		/* A comparison or a plan needs its full width. The picture ends at the top of that field. */
+		:where(.hero--cover-band) .hero__inner {
+			position: relative;
+			grid-template-rows: minmax(0, 1fr) auto auto;
+		}
+		:where(.hero--cover-band) .hero__aside {
+			display: contents;
+		}
+		:where(.hero--cover-band) .hero__figure {
+			grid-row: 1 / 3;
+			grid-column: 1 / -1;
+			inset-block-start: calc(-1 * (var(--so-space-2xl) + var(--so-space-2xs)));
+			inset-inline: calc(-1 * var(--hero-bleed));
+			width: auto;
+			max-width: none;
+		}
+		:where(.hero--cover-band) .hero__panel {
+			grid-row: 3;
+			grid-column: 1 / -1;
+			margin-inline: calc(-1 * var(--hero-bleed));
+			padding-inline: var(--hero-bleed);
+			background: var(--hero-field);
+			color: var(--hero-on-field);
+		}
+		:where(.hero--cover-band.hero--panel-routes) .hero__panel {
+			padding-inline: 0;
+		}
+		:where(.hero--cover-band.hero--panel-cascade) .hero__panel {
+			padding-inline-end: 0;
 		}
 
 		/* ---- The picture runs into the facts: the two open the page edge to edge, and a wide heading closes the opening ---- */
@@ -1840,7 +1991,7 @@
 			align-self: end;
 			padding-block: var(--so-space-xl) calc(var(--so-space-xl) + var(--so-space-2xs));
 		}
-		:where(.hero--layout-patch) .hero__heading {
+		:where(.hero--layout-patch) .hero__heading:where(:not(.hero__heading--long)) {
 			max-width: 13em;
 			font-size: calc(var(--so-text-display-size) * 1.04);
 		}
@@ -1870,6 +2021,13 @@
 		:where(.hero--layout-patch) .hero__panel {
 			flex: 1 0 calc((22rem + var(--hero-panel-width-adjustment) * 1rem) + var(--hero-bleed));
 			padding-inline: var(--so-space-xl) var(--hero-bleed);
+		}
+		:where(.hero--layout-patch:not(.hero--panel-index, .hero--panel-ledger)) .hero__panel {
+			flex-basis: 60%;
+			padding-inline: var(--so-space-lg);
+		}
+		:where(.hero--layout-patch:is(.hero--panel-routes, .hero--panel-cascade)) .hero__panel {
+			padding-inline: 0;
 		}
 		:where(.hero--layout-patch.hero--panel-index) .hero__fact {
 			align-items: center;
@@ -1963,18 +2121,17 @@
 
 		/* The plan: each milestone is the largest thing on the page. */
 		:where(.hero--layout-foot.hero--panel-cascade:not(.hero--size-compact)) .hero__fact {
-			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-columns: fit-content(50%) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			margin-inline-start: calc((var(--hero-at) - 1) * 7%);
 			padding-block: var(--so-space-xs);
 		}
 		:where(.hero--layout-foot.hero--panel-cascade:not(.hero--size-compact)) .hero__fact-label {
 			font-family: var(--so-text-display-family);
-			font-size: calc(var(--so-text-display-size) * 1.12);
+			font-size: clamp(var(--so-text-h3-size), 78cqi / var(--hero-word, 8), var(--so-text-display-size) * 1.12);
 			line-height: 1;
 			font-weight: var(--so-text-display-weight);
 			letter-spacing: var(--so-text-display-tracking);
-			white-space: nowrap;
 		}
 		:where(.hero--layout-foot.hero--panel-cascade:not(.hero--size-compact)) .hero__fact-value {
 			max-width: 24em;
@@ -1987,7 +2144,7 @@
 		/* On a phone the same two are still the poster: large milestones, and an arrow down from what was to what is. */
 		:where(.hero--panel-cascade:not(.hero--size-compact)) .hero__fact-label {
 			font-family: var(--so-text-display-family);
-			font-size: var(--so-text-display-size);
+			font-size: clamp(var(--so-text-h3-size), 163cqi / var(--hero-word, 8), var(--so-text-display-size));
 			line-height: 1.04;
 			font-weight: var(--so-text-display-weight);
 			letter-spacing: var(--so-text-display-tracking);
@@ -2067,7 +2224,7 @@
 			padding-inline-end: var(--so-space-lg);
 		}
 		:where(.hero--vista) .hero__heading:where(:not(.hero__heading--long)) {
-			font-size: calc(var(--so-text-display-size) * 1.18);
+			font-size: clamp(var(--so-text-h3-size), 172cqi / var(--hero-title-word, 10), var(--so-text-display-size) * 1.18);
 		}
 		/* Straight under the heading: whatever height the stages need is left over below the actions. */
 		:where(.hero--vista) .hero__content {
@@ -2116,7 +2273,7 @@
 			padding: var(--so-space-md);
 		}
 		:where(.hero--vista) .hero__fact-label {
-			font-size: min(calc(var(--so-text-h2-size) * 1.08), calc(100cqi / (var(--hero-word, 6) * 0.6)));
+			font-size: min(calc(var(--so-text-h2-size) * 1.08), max(var(--so-text-body-size), 100cqi / (var(--hero-word, 6) * 0.6)));
 			white-space: normal;
 			overflow-wrap: break-word;
 		}
@@ -2181,7 +2338,7 @@
 	/* ---- A line of work before and after: both start together and run on one scale, so the stage that is gone shows as
 	   time. Down the page on a phone, side by side; across it from tablet up, one over the other. ---- */
 	.hero:where(.hero--panel-flow) {
-		--hero-wait: var(--so-color-field-mark, var(--so-color-accent));
+		--hero-wait: var(--so-color-field-mark, var(--so-color-on-inverse));
 		--hero-on-wait: var(--so-color-field, var(--so-color-inverse));
 	}
 	.hero:where(.hero--panel-flow.hero--tone-inverse) {
@@ -2233,7 +2390,7 @@
 	.hero__stage-text {
 		margin: 0;
 		overflow-wrap: break-word;
-		hyphens: auto;
+		hyphens: manual;
 	}
 	.hero__stage-label {
 		font-family: var(--so-text-small-family);
@@ -2276,6 +2433,11 @@
 	}
 	:where(.hero__stage--gone) .hero__stage-label {
 		text-decoration: line-through;
+	}
+	@media (max-width: 767.98px) {
+		:where(.hero__stage--wait) .hero__stage-text {
+			font-size: clamp(var(--so-text-lead-size), 6.5vw, var(--so-text-h2-size));
+		}
 	}
 	@media (min-width: 768px) {
 		:where(.hero--panel-flow) .hero__panel {
@@ -2333,10 +2495,11 @@
 	/* ---- A hold-up, cleared: lines of work run in from the page's edge and stop at a block; under them the same lines run
 	   on to the other edge, and only the last still stops. Every size follows the width of the drawing. ---- */
 	.hero:where(.hero--panel-holdup) {
-		--hero-block: var(--so-color-field-mark, var(--so-color-accent));
+		--hero-block: var(--so-color-field-mark, var(--so-color-on-inverse));
 		--hero-on-block: var(--so-color-field, var(--so-color-inverse));
 	}
 	:where(.hero--panel-holdup) .hero__panel {
+		--hero-lines-edge: var(--so-container-gutter);
 		justify-content: center;
 		padding-block: var(--so-space-md);
 		container-type: inline-size;
@@ -2352,7 +2515,7 @@
 	}
 	.hero__gate-run {
 		grid-column: 1 / span var(--hero-gate-at);
-		margin-inline-start: calc(-1 * var(--hero-bleed));
+		margin-inline-start: calc(-1 * var(--hero-lines-edge));
 		background: var(--hero-lines);
 	}
 	.hero__gate-side {
@@ -2387,18 +2550,24 @@
 		margin: 0;
 		font-family: var(--so-text-display-family);
 		/* design-lint-allow literal-font-size: the words are as large as the room beyond the block, which follows the drawing */
-		font-size: clamp(2.25rem, 8.6cqi, 7.25rem);
+		font-size: clamp(1.375rem, min(8.6cqi, 78cqi / var(--hero-word, 8)), 7.25rem);
 		line-height: 0.94;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		overflow-wrap: break-word;
 		text-wrap: balance;
 	}
+	:where(.hero__gate-words) :global(.hero__gate-link) {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.12em;
+	}
 	.hero__gate-through {
 		grid-column: 1 / -1;
 		height: calc(var(--hero-lane) * 3.64);
 		margin-block-start: clamp(2rem, 4.4cqi, 3.5rem);
-		margin-inline: calc(-1 * var(--hero-bleed));
+		margin-inline: calc(-1 * var(--hero-lines-edge));
 		background: var(--hero-lines);
 	}
 	/* The one that still stops: a single line, level with the middle of its block. */
@@ -2414,7 +2583,7 @@
 	}
 	:where(.hero__gate-side--one) .hero__gate-words {
 		/* design-lint-allow literal-font-size: one line beside the last block, in step with the words above it */
-		font-size: clamp(1.5rem, 4.1cqi, 3.5rem);
+		font-size: clamp(1.25rem, min(4.1cqi, 78cqi / var(--hero-word, 8)), 3.5rem);
 		line-height: 1;
 	}
 	@media (max-width: 767.98px) {
@@ -2432,7 +2601,11 @@
 	}
 	@media (min-width: 1024px) {
 		:where(.hero--panel-holdup) .hero__panel {
-			padding-inline: var(--hero-bleed);
+			--hero-lines-edge: min(var(--hero-bleed), var(--so-space-xl));
+			padding-inline: var(--hero-lines-edge);
+		}
+		:where(.hero--panel-holdup:is(.hero--layout-foot, .hero--layout-panorama, .hero--cover-band)) .hero__panel {
+			--hero-lines-edge: var(--hero-bleed);
 		}
 	}
 

@@ -59,12 +59,16 @@ export const BRAMWELL_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   // The evidence field, the field on a dark opening, and the second of two doors: their text.
   { id: 'field-text', use: 'Text on the evidence field', fg: 'color.on-field', bg: 'color.field', state: 'rest', group: 'field' },
+  { id: 'field-detail', use: 'Supporting text in the evidence field', fg: 'color.on-field', opacity: 0.80, bg: 'color.field', state: 'rest', group: 'field', fixable: false },
+  { id: 'field-stage', use: 'Text on the lightest step before the final milestone', fg: 'color.on-field', bg: { mix: ['color.field', 76, 'color.plate'] }, state: 'rest', group: 'field', fixable: false },
   // The sixth, palest stage is the tightest pairing for its description and labels.
   { id: 'stage-quiet', use: 'Supporting text on the last stage', fg: 'color.on-field', opacity: 0.88, bg: { mix: ['color.on-field', 20, 'color.field'] }, state: 'rest', group: 'field', fixable: false },
   { id: 'field-mark', use: 'Numbers on the evidence field', fg: 'color.field-mark', bg: 'color.field', state: 'rest', group: 'field-mark', fixable: false },
   { id: 'plate-text', use: 'Text on the field of a dark opening', fg: 'color.on-plate', bg: 'color.plate', state: 'rest', group: 'plate' },
+  { id: 'plate-detail', use: 'Numbers in the index on a dark opening', fg: 'color.on-plate', opacity: 0.72, bg: 'color.plate', state: 'rest', group: 'plate', fixable: false },
   { id: 'close-text', use: 'Text on the closing band', fg: 'color.on-close', bg: 'color.close', state: 'rest', group: 'close' },
   { id: 'intro-text', use: 'Text in a page introduction', fg: 'color.on-intro', bg: 'color.intro', state: 'rest', group: 'intro' },
   { id: 'intro-muted', use: 'Supporting text in a page introduction', fg: 'color.on-intro', opacity: 0.82, bg: 'color.intro', state: 'rest', group: 'intro', fixable: false },
-  { id: 'door-text', use: 'Text on the second route', fg: 'color.on-door', bg: 'color.door', state: 'rest', group: 'door' }
+  { id: 'door-text', use: 'Text on the second route', fg: 'color.on-door', bg: 'color.door', state: 'rest', group: 'door' },
+  { id: 'door-detail', use: 'Supporting text on the second route', fg: 'color.on-door', opacity: 0.88, bg: 'color.door', state: 'rest', group: 'door', fixable: false }
 ];

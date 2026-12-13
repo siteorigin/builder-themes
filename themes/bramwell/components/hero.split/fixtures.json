@@ -1064,7 +1064,8 @@
 	"doors-fill-the-opening": {
 		"variants": {
 			"layout": "doors",
-			"panel": "routes"
+			"panel": "routes",
+			"size": "default"
 		},
 		"props": {
 			"heading": "Recruitment for finance, technology and engineering",
@@ -1078,7 +1079,8 @@
 					"label": "I’m hiring",
 					"value": "Brief us on the role.",
 					"link": {
-						"href": "/#a"
+						"type": "url",
+						"target": "https://example.com/employers"
 					}
 				},
 				{
@@ -1086,7 +1088,8 @@
 					"label": "I’m looking",
 					"value": "Send us your details.",
 					"link": {
-						"href": "/#b"
+						"type": "url",
+						"target": "https://example.com/candidates"
 					}
 				}
 			]
@@ -1835,6 +1838,391 @@
 					"label": "Managing director",
 					"value": "Every purchase order waits for a signature",
 					"after": "Now only the orders above the agreed limit do"
+				}
+			]
+		}
+	},
+	"doors-with-copy": {
+		"variants": {
+			"layout": "doors",
+			"panel": "routes",
+			"tone": "inverse"
+		},
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"eyebrow": "Northline Advisory, independent business advisers",
+			"heading": "Practical, independent advice for owner-managed businesses that are growing faster than their systems, their cash and their people can comfortably follow",
+			"lead": "We work alongside owners of established firms through the decisions that growth puts in front of them: how to price new work, when to hire, how much cash to hold and which services to stop offering. Every engagement has a fixed scope, a named adviser and a written summary at the end, so you always know what you are paying for and what you have got.",
+			"facts": [
+				{
+					"label": "Organisations and trustees",
+					"value": "Talk to someone who works with boards.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"label": "Independent advisers",
+					"value": "Bring us in on part of an instruction.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisers"
+					}
+				}
+			],
+			"factsHeading": "Where to start"
+		}
+	},
+	"three-doors": {
+		"variants": {
+			"layout": "doors",
+			"panel": "routes"
+		},
+		"props": {
+			"heading": "Recruitment for finance, technology and engineering",
+			"lead": "",
+			"factsHeading": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "I’m hiring",
+					"value": "Brief us on the role.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/employers"
+					}
+				},
+				{
+					"id": "b",
+					"label": "I’m looking",
+					"value": "Send us your details.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/candidates"
+					}
+				},
+				{
+					"label": "I have a question",
+					"value": "Speak to the team in your nearest office.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"cover-comparison": {
+		"variants": {
+			"layout": "cover",
+			"panel": "compare"
+		},
+		"props": {
+			"heading": "From five ways of pricing a job to one",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Prices",
+					"value": "Kept by each estimator",
+					"after": "One shared sheet",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work/0"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Sign-off",
+					"value": "Every quote",
+					"after": "Exceptions only",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					}
+				},
+				{
+					"id": "c",
+					"label": "The owner",
+					"value": "In every decision",
+					"after": "Free to sell",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "The partners’ meeting room"
+			}
+		}
+	},
+	"patch-with-steps": {
+		"variants": {
+			"layout": "patch",
+			"panel": "steps",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "The partners’ meeting room"
+			},
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Works with",
+					"value": "Owner-managed firms and their leadership teams",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach/1"
+					},
+					"after": "Next week"
+				},
+				{
+					"id": "item-2",
+					"label": "Based in",
+					"value": "Leeds, working across the UK",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"after": ""
+				},
+				{
+					"id": "item-3",
+					"label": "First step",
+					"value": "A 45-minute conversation, no fee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach/3"
+					},
+					"after": "Next week"
+				},
+				{
+					"id": "item-4",
+					"label": "Reply",
+					"value": "By email, with a question or two",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"after": "A short working session with the directors"
+				},
+				{
+					"id": "item-5",
+					"label": "Engagements",
+					"value": "Fixed scope, agreed in writing before we begin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach/5"
+					},
+					"after": "Next week"
+				},
+				{
+					"id": "item-6",
+					"label": "Reviews",
+					"value": "A written review at the end of every engagement",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"after": "A short working session with the directors"
+				}
+			]
+		}
+	},
+	"many-stages": {
+		"variants": {
+			"layout": "column-end",
+			"panel": "cascade"
+		},
+		"props": {
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Works with",
+					"value": "Owner-managed firms and their leadership teams",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach/1"
+					},
+					"after": "Next week"
+				},
+				{
+					"id": "item-2",
+					"label": "Based in",
+					"value": "Leeds, working across the UK",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"after": ""
+				},
+				{
+					"id": "item-3",
+					"label": "First step",
+					"value": "A 45-minute conversation, no fee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach/3"
+					},
+					"after": "Next week"
+				},
+				{
+					"id": "item-4",
+					"label": "Reply",
+					"value": "By email, with a question or two",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"after": "A short working session with the directors"
+				},
+				{
+					"id": "item-5",
+					"label": "Engagements",
+					"value": "Fixed scope, agreed in writing before we begin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach/5"
+					},
+					"after": "Next week"
+				},
+				{
+					"id": "item-6",
+					"label": "Reviews",
+					"value": "A written review at the end of every engagement",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"after": "A short working session with the directors"
+				}
+			]
+		}
+	},
+	"missing-portrait": {
+		"variants": {
+			"layout": "column-end",
+			"panel": "portraits"
+		},
+		"props": {
+			"facts": [
+				{
+					"label": "Nadia Hill",
+					"value": "Partner",
+					"image": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Nadia Hill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"label": "Jack Rosen",
+					"value": "Finance and operations",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/jack"
+					}
+				},
+				{
+					"label": "Kate Wilson",
+					"value": "Director",
+					"image": {
+						"assetId": "@media:p-anita-sharma",
+						"alt": "Kate Wilson"
+					}
+				}
+			]
+		}
+	},
+	"unlinked-actions-only": {
+		"variants": {
+			"layout": "media-start"
+		},
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"lead": ""
+		}
+	},
+	"linked-holdup": {
+		"variants": {
+			"layout": "patch",
+			"panel": "holdup"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "The partners’ meeting room"
+			},
+			"facts": [
+				{
+					"label": "Review",
+					"value": "Signatures from every department",
+					"after": "One decision",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"right-to-left-doors": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted",
+			"panel": "routes",
+			"layout": "doors",
+			"size": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "فرص عمل في مجال التمويل والتكنولوجيا",
+			"lead": "",
+			"factsHeading": "",
+			"facts": [
+				{
+					"label": "أبحث عن عمل",
+					"value": "أخبرنا عن خبرتك.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"label": "أبحث عن موظفين",
+					"value": "أرسل وصفًا للوظيفة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					}
 				}
 			]
 		}
