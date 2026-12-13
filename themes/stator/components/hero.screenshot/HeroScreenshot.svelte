@@ -40,8 +40,13 @@
 		class: className = ''
 	} = $props();
 
+	const primary = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
+	const secondary = $derived(has(secondaryLabel) && (so_editing || has(secondaryLink)));
+	const paired = $derived(has(image) && has(imagePhone));
+	const screen = $derived(has(image) || !has(imagePhone) ? image : imagePhone);
+	const framed = $derived(has(screen) || !!so_editing);
 	/** The second action as a link in a line of its own, after what makes someone want it. */
-	const inLine = $derived(secondaryPlace === 'note' && has(secondaryLabel));
+	const inLine = $derived(secondaryPlace === 'note' && secondary);
 </script>
 
 <section
@@ -51,15 +56,15 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
-		(has(image) || so_editing) && variant_tone !== 'stage' && 'hero--ends-on-stage',
-		!(has(image) || so_editing) && 'hero--bare',
+		framed && variant_frame === 'window' && variant_tone !== 'stage' && 'hero--ends-on-stage',
+		!framed && 'hero--bare',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if has(eyebrow) || has(heading) || has(lead) || primary || secondary}
 			<div class={['hero__intro', so_o?.content]}>
 				{#if has(eyebrow) || has(heading)}
 					<div class={['hero__title', so_o?.title]}>
@@ -74,15 +79,15 @@
 						{/if}
 					</div>
 				{/if}
-				{#if has(lead) || has(primaryLabel) || has(secondaryLabel)}
+				{#if has(lead) || primary || secondary}
 					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if has(primaryLabel) || (has(secondaryLabel) && !inLine)}
+						{#if primary || (secondary && !inLine)}
 							<div class={['hero__actions', so_o?.actions]}>
-								{#if has(primaryLabel)}
+								{#if primary}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
-								{#if has(secondaryLabel) && !inLine}
+								{#if secondary && !inLine}
 									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
@@ -94,17 +99,17 @@
 				{/if}
 			</div>
 		{/if}
-		{#if has(image) || so_editing}
-		<figure class={['hero__figure', so_o?.figure]}>
-			<div class={['hero__frame', so_o?.frame]}>
-				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.windowBar]}>{frameTitle}</p>
-				{/if}
-				<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="100vw" class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
-				{#if has(imagePhone)}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+		{#if framed}
+			<figure class={['hero__figure', so_o?.figure]}>
+				<div class={['hero__frame', so_o?.frame]}>
+					{#if variant_frame === 'window' && has(frameTitle)}
+						<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.windowBar]}>{frameTitle}</p>
+					{/if}
+					<SoImage image={screen} eager={so_eager && !paired} sizes="100vw" class={['hero__media', paired && 'hero__media--wide', so_o?.media]} />
+					{#if paired}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
+				</div>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
 		{/if}
 	</div>
 </section>
@@ -232,6 +237,9 @@
 		line-height: var(--so-text-body-line-height);
 	}
 	:where(.hero__second-line) :global(.hero__second) {
+		display: inline-block;
+		min-height: 44px;
+		max-width: 100%;
 		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
 	}
 
@@ -257,6 +265,10 @@
 		:where(.hero:not(.hero--layout-centered)) .hero__copy {
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
+		}
+		.hero__copy:where(:only-child),
+		.hero__title:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 
@@ -312,11 +324,15 @@
 	}
 	/* From the stage the frame steps down onto the page's own ground, which carries the caption and ends the section. */
 	:where(.hero--tone-stage.hero--frame-window) .hero__figure {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto auto;
 		padding-block-end: var(--so-space-sm);
 	}
 	:where(.hero--tone-stage.hero--frame-window) .hero__figure::before {
-		inset-block: auto 0;
-		height: calc(clamp(6rem, 13vw, 11rem) * var(--hero-frame-step) / 100);
+		/* Start the page colour behind the foot of the frame. Its second row grows with the caption. */
+		grid-row: 2 / 3;
+		inset-block: calc(clamp(6rem, 13vw, 11rem) * var(--hero-frame-step) / -100) calc(-1 * var(--so-space-sm));
 		background: var(--so-color-background);
 	}
 	.hero__frame {
@@ -340,8 +356,7 @@
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
-		white-space: nowrap;
-		text-overflow: ellipsis;
+		overflow-wrap: anywhere;
 	}
 	/* A small document mark ahead of the title: the frame's one piece of chrome, and no dots. */
 	.hero__frame-title::before {
@@ -390,7 +405,7 @@
 
 	/* The caption sits on the stage under the frame, on the frame's start edge in either layout. */
 	.hero__caption {
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-sm);
 		max-width: 44em;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -411,7 +426,7 @@
 
 	/* On a phone the words and actions stay close, so the product arrives on the first screen: the actions share a row
 	   while their labels fit, and take one each when they do not. */
-	@media (max-width: 479px) {
+	@media (max-width: 479.98px) {
 		.hero {
 			padding-block-start: var(--so-space-xl);
 		}
@@ -420,7 +435,7 @@
 		}
 		.hero__intro,
 		.hero__copy {
-			gap: var(--so-space-md);
+			gap: var(--so-space-sm);
 		}
 		.hero__actions {
 			align-items: stretch;
@@ -443,7 +458,7 @@
 		:where(.hero__frame) :global(.hero__media--phone) {
 			aspect-ratio: auto;
 			height: auto;
-			max-height: none;
+			max-height: 52rem;
 		}
 	}
 	@media (min-width: 768px) {
