@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "A text schedule of dated rows, such as a food truck's stops or dated opening hours: each with its time, a title, optional details, the place and a directions link, grouped under their day. On a phone the rows become small cards. The page-opening layout sets the week as a page's masthead: a display heading over one line of the timetable per day.",
+	"description": "List stops, events or opening hours in order. Consecutive entries for the same day share a heading. Give each its own time, place and link. A note or enquiry link can stand in for an empty week.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -71,7 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Stops can change with the weather. When one does, we post the change here first.",
+			"default": "Bad weather can change our route. Check here before you set out.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -81,7 +81,7 @@
 			"label": "Link label",
 			"default": "",
 			"group": "Text",
-			"description": "A text link under the supporting text, to the page a visitor wants next (the menu, say). Shows once it has a label and a destination."
+			"description": "The main way on, such as “See the menu”. In a page opening or poster this can be a filled button. Add a destination to show it."
 		},
 		"link": {
 			"type": "link",
@@ -101,7 +101,7 @@
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+					"description": "Shown over the first stop of a day. Leave blank for entries without dates."
 				},
 				"time": {
 					"type": "string",
@@ -114,7 +114,7 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Item title",
+					"default": "Market lunch",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -201,7 +201,8 @@
 			],
 			"max": 80,
 			"titleField": "title",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Give consecutive stops the same day to group them. An entry needs a time, name, place or detail to show."
 		},
 		"image": {
 			"type": "image",
@@ -211,7 +212,30 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "Beside the week in the page opening layout: the food or the truck, tall. Without one the week takes the whole width."
+			"description": "Choose a tall photograph beside the week. For the streets-first layout, use a side view of the truck with a transparent background.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masthead"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "painted"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stops"
+					}
+				}
+			]
 		},
 		"vehicle": {
 			"type": "image",
@@ -221,12 +245,21 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "In the painted sign layout: the truck from the side with nothing behind it, its wheels at the foot of the picture. It stands on the week beside the title."
+			"description": "In the painted sign layout: the truck from the side with nothing behind it, its wheels at the foot of the picture. It stands on the week beside the title.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "painted"
+					}
+				}
+			]
 		},
 		"emptyText": {
 			"type": "string",
 			"label": "Text when there are no stops",
-			"default": "Schedule to be announced. The next stops are not set yet.",
+			"default": "We’ll post our next stops here once the route is confirmed.",
 			"multiline": true,
 			"group": "Text",
 			"description": "Shown in place of the list while it has no items, so an empty week says so instead of showing nothing."
@@ -548,11 +581,66 @@
 		},
 		"stripLink": {
 			"nodeId": "stripLink",
-			"label": "Band button",
+			"label": "Main link",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Stop details",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Place",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"directions": {
+			"nodeId": "directions",
+			"label": "Directions links",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"emptyAction": {
+			"nodeId": "emptyAction",
+			"label": "Enquiry link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"empty": {
+			"nodeId": "empty",
+			"label": "Empty week",
+			"styleControls": [
+				"paddingBlock",
+				"color"
+			]
+		},
+		"truck": {
+			"nodeId": "truck",
+			"label": "Truck above the week",
+			"styleControls": [
+				"objectPosition"
 			]
 		}
 	},
@@ -627,5 +715,36 @@
 			"of": 11,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"action"
+				]
+			]
+		},
+		"linkLabel": {
+			"parts": [
+				[
+					"stripLink"
+				]
+			]
+		},
+		"emptyActionLabel": {
+			"parts": [
+				[
+					"empty",
+					"emptyAction"
+				]
+			]
+		},
+		"emptyText": {
+			"parts": [
+				[
+					"empty"
+				]
+			]
+		}
+	}
 }
