@@ -143,7 +143,7 @@
 		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: uppercase;
 	}
-	:where(.testimonial--tone-inverse) .testimonial__initials { background: var(--so-color-accent); color: var(--so-color-on-accent); }
+	:where(.testimonial--tone-inverse) .testimonial__initials { background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-inverse)); }
 	:where(.testimonial__attribution) :global(.testimonial__portrait) { display: block; width: 3rem; aspect-ratio: 1; object-fit: cover; }
 	.testimonial__who { display: grid; gap: 0; min-width: 0; }
 	.testimonial__name, .testimonial__role { margin: 0; }
