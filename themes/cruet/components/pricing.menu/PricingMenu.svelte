@@ -1014,13 +1014,12 @@
 		/* The plate fills its side of the sheet to the keyline. */
 		:where(.menu--pictured) .menu__figure {
 			grid-area: figure;
+			contain: size;
 			align-self: stretch;
 			margin-block: calc(var(--sheet-pad) * -1);
 			margin-inline: 0 calc(var(--sheet-pad) * -1);
 		}
 		:where(.menu--pictured .menu__figure) :global(.menu__image) {
-			position: absolute;
-			inset: 0;
 			block-size: 100%;
 			aspect-ratio: auto;
 		}

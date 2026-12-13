@@ -1113,11 +1113,10 @@
 		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__figure {
 			position: relative;
 			grid-area: 1 / 1;
+			contain: size;
 			overflow: clip;
 		}
 		:where(.hero--tall .hero__figure) :global(.hero__media--phone) {
-			position: absolute;
-			inset: 0;
 			inline-size: 100%;
 			block-size: 100%;
 			object-fit: cover;
