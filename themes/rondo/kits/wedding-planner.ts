@@ -209,13 +209,11 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           eyebrow: 'Packages',
           heading: 'How much of the day shall we hold?',
           lead: 'All of it, half of it, or only the day itself. The prices are samples.',
-          featured: {
-            title: 'Full Planning',
-            description: 'From the first venue viewing to the morning-after breakfast. From £7,500, a sample price.',
-            image: sampleImage('gd-courtyard'),
-            linkLabel: 'Everything it covers',
-            link: pageLink('services')
-          },
+          featuredTitle: 'Full Planning',
+          featuredDescription: 'From the first venue viewing to the morning-after breakfast. From £7,500, a sample price.',
+          featuredImage: sampleImage('gd-courtyard'),
+          featuredLabel: 'Everything it covers',
+          featuredLink: pageLink('services'),
           items: [
             { title: 'Partial Planning', description: 'You have the date and the venue; we take on the rest. From £3,800, a sample price.', image: sampleImage('gd-townhall-detail'), linkLabel: 'What we take on', link: pageLink('services') },
             { title: 'Day Coordination', description: 'You planned it; we run it, from set-up to the last dance. From £1,400, a sample price.', image: sampleImage('gd-orchard-detail'), linkLabel: 'What the day includes', link: pageLink('services') }

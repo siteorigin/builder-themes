@@ -1,8 +1,8 @@
 {
 	"componentId": "features.bento",
 	"contractVersion": 1,
-	"name": "Feature bento",
-	"description": "A grid of solid colour fields in two sizes, ruled by hairlines: a featured field two columns wide and two rows tall with a large picture, and smaller fields around it, each with a title, description and optional picture and link. Two or five cards beside the featured one fill whole rows.",
+	"name": "Feature mosaic",
+	"description": "A hairline grid of solid colour and paper. Feature a story in a double tile or a full-width strip, or let every tile carry equal weight. Each picture, title and link can stand alone.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -71,59 +71,96 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
-		"featured": {
-			"type": "object",
-			"label": "Featured card",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "One designer, start to finish",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "The person who runs your first workshop draws the identity, builds the site and is on the call when it goes live.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": "A designer pinning logo sketches and colour swatches to a studio wall"
-					}
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
+		"showFeatured": {
+			"type": "boolean",
+			"label": "Show the featured card",
+			"default": true,
+			"group": "Featured card"
+		},
+		"featuredTitle": {
+			"type": "string",
+			"label": "Featured title",
+			"default": "One designer, start to finish",
+			"sampleDefault": true,
+			"group": "Featured card",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFeatured",
+						"equals": true
 					}
 				}
-			},
+			]
+		},
+		"featuredDescription": {
+			"type": "string",
+			"label": "Featured description",
+			"default": "The person who runs your first workshop draws the identity, builds the site and is on the call when it goes live.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Featured card",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFeatured",
+						"equals": true
+					}
+				}
+			]
+		},
+		"featuredImage": {
+			"type": "image",
+			"label": "Featured picture",
 			"default": {
-				"title": "One designer, start to finish",
-				"description": "The person who runs your first workshop draws the identity, builds the site and is on the call when it goes live.",
-				"image": {
-					"assetId": null,
-					"alt": "A designer pinning logo sketches and colour swatches to a studio wall"
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+				"assetId": null,
+				"alt": "A designer pinning logo sketches and colour swatches to a studio wall"
 			},
-			"description": "Two columns wide and two rows tall, with its picture filling the foot of the card."
+			"group": "Featured card",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFeatured",
+						"equals": true
+					}
+				}
+			]
+		},
+		"featuredLabel": {
+			"type": "string",
+			"label": "Featured link label",
+			"default": "",
+			"group": "Featured card",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFeatured",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 96
+		},
+		"featuredLink": {
+			"type": "link",
+			"label": "Featured link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Featured card",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFeatured",
+						"equals": true
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -154,7 +191,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -239,14 +277,33 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
 			"sampleDefault": true
+		},
+		"colourCards": {
+			"type": "boolean",
+			"label": "Accent the first two cards",
+			"description": "Use the site accent and dark ink on the first two supporting cards. Turn off for a wall of pictures.",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "band"
+					},
+					"value": false
+				}
+			],
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"featuredTitle",
+		"featuredDescription",
+		"featuredImage",
+		"featuredLabel",
 		"items.title",
 		"items.description",
 		"items.image",
@@ -316,43 +373,47 @@
 											"children": [
 												{
 													"kind": "text",
-													"id": "md-featured-title",
+													"id": "featuredTitle",
 													"tag": "h3",
 													"text": {
-														"$prop": "featured",
-														"field": "title"
+														"$prop": "featuredTitle"
 													},
-													"itemHeading": true
+													"itemHeading": true,
+													"when": {
+														"$prop": "featuredTitle"
+													}
 												},
 												{
 													"kind": "text",
-													"id": "md-featured-description",
+													"id": "featuredDescription",
 													"tag": "p",
 													"text": {
-														"$prop": "featured",
-														"field": "description"
+														"$prop": "featuredDescription"
+													},
+													"when": {
+														"$prop": "featuredDescription"
 													}
 												},
 												{
 													"kind": "link",
-													"id": "md-featured-link",
+													"id": "featuredAction",
 													"link": {
-														"$prop": "featured",
-														"field": "link"
+														"$prop": "featuredLink"
 													},
 													"label": {
-														"$prop": "featured",
-														"field": "linkLabel"
+														"$prop": "featuredLabel"
 													},
 													"appearance": "text",
 													"when": {
-														"$prop": "featured",
-														"field": "linkLabel"
+														"$prop": "featuredLabel"
 													}
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$prop": "showFeatured"
+									}
 								},
 								{
 									"kind": "repeat",
@@ -491,6 +552,24 @@
 				"paddingInline"
 			]
 		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredDescription": {
+			"nodeId": "featuredDescription",
+			"label": "Featured description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
 			"label": "Featured picture",
@@ -501,6 +580,14 @@
 				"transitionDuration",
 				"transitionEasing",
 				"minHeight"
+			]
+		},
+		"featuredAction": {
+			"nodeId": "featuredAction",
+			"label": "Featured link",
+			"styleControls": [
+				"color",
+				"textStyle"
 			]
 		},
 		"card": {
@@ -559,6 +646,15 @@
 				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"cardAction": {
+			"nodeId": "cardAction",
+			"label": "Card link",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "items"
 		}
 	},
 	"clippedPictures": [
@@ -583,15 +679,18 @@
 			}
 		},
 		"layout": {
-			"label": "Layout",
+			"label": "Featured card position",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Featured card first"
+					"label": "At the start"
 				},
 				"featured-end": {
-					"label": "Featured card on the end side"
+					"label": "At the end"
+				},
+				"band": {
+					"label": "Strip above the cards"
 				}
 			}
 		}
@@ -602,13 +701,11 @@
 			"props": {
 				"eyebrow": "Fernhill Garden Centre",
 				"heading": "More than plants, and open every day",
-				"featured": {
-					"title": "The glasshouse café",
-					"description": "Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.",
-					"image": {
-						"assetId": null,
-						"alt": "Tables among the plants in the glasshouse café"
-					}
+				"featuredTitle": "The glasshouse café",
+				"featuredDescription": "Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.",
+				"featuredImage": {
+					"assetId": null,
+					"alt": "Tables among the plants in the glasshouse café"
 				},
 				"items": [
 					{
@@ -636,6 +733,31 @@
 		}
 	],
 	"shownWhen": {
+		"featuredTitle": {
+			"has": [
+				"showFeatured"
+			]
+		},
+		"featuredDescription": {
+			"has": [
+				"showFeatured"
+			]
+		},
+		"featuredLabel": {
+			"has": [
+				"showFeatured"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredAction"
+				]
+			]
+		},
 		"items.linkLabel": {
 			"parts": [
 				[
@@ -643,7 +765,8 @@
 					"container",
 					"grid",
 					"card",
-					"cardBody"
+					"cardBody",
+					"cardAction"
 				]
 			]
 		}
