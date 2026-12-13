@@ -15,7 +15,9 @@
 		"school",
 		"settling in",
 		"project",
-		"morning"
+		"morning",
+		"first days",
+		"settling in"
 	],
 	"icon": "shirt",
 	"properties": {
@@ -64,7 +66,16 @@
 				}
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
+			"group": "Text",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "opening"
+					},
+					"value": "h1"
+				}
+			]
 		},
 		"lead": {
 			"type": "string",
@@ -616,6 +627,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
 				}
 			}
 		}

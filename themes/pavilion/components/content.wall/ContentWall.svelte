@@ -173,6 +173,22 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.wall:where(.wall--tone-opening) {
+		--wall-board: color-mix(in srgb, var(--so-color-on-opening, var(--so-color-text)) 22%, var(--so-color-opening, var(--so-color-background)));
+		--wall-dark: color-mix(in srgb, var(--so-color-brand) 72%, var(--so-color-on-opening, var(--so-color-text)));
+		--wall-edge: color-mix(in srgb, var(--so-color-on-opening, var(--so-color-text)) 26%, transparent);
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	:where(.wall--tone-opening .wall__aside) :global(.wall__action) {
+		--so-btn-bg: var(--so-color-board-action, var(--so-color-brand));
+		--so-btn-fg: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-btn-bg-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+	}
+	:where(.wall--tone-opening .wall__aside) :global(.wall__action:where(:focus-visible)) {
+		outline-color: var(--so-color-on-opening, var(--so-color-text));
+	}
 	.wall__inner {
 		display: flex;
 		flex-direction: column;
@@ -215,6 +231,14 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-wrap: balance;
 		overflow-wrap: anywhere;
+	}
+	:where(.wall--tone-opening) .wall__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
 	}
 	.wall__lead {
 		max-width: 30em;
@@ -386,7 +410,7 @@
 	.wall__text {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.wall__time {
