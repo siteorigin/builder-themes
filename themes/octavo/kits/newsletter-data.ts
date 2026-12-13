@@ -8,8 +8,15 @@ import { entry } from './entry';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
 
-/** The renewals edition's own ID, so Home can open it. */
-export const RENEWAL_EDITION = 'en_octavorenewals';
+/** The letters the front page and reading list open. */
+export const FRIDAYS = {
+  keys: 'en_octavokeyring',
+  budget: 'en_octavobudget',
+  tools: 'en_octavotools',
+  renewals: 'en_octavorenewals',
+  labels: 'en_octavolabels',
+  first: 'en_octavofirstletter'
+} as const;
 
 export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
   {
@@ -30,78 +37,81 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
     entryLayout: 'edition',
     inMenu: true,
     entries: [
-      {
-        title: 'How to read a lease in ten minutes',
+      entry(FRIDAYS.keys, {
+        title: 'Which key opens the blue door?',
         terms: { categories: ['everyday-tools'] },
         publishedAt: '2026-12-04',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
-        excerpt: 'Six clauses to find first, three questions to ask about each, and the one you should never sign unread.',
+        excerpt: 'A drawer full of keys, a roll of paper tape and a wet Saturday afternoon.',
         featuredImage: sampleRef('edition-lease'),
         values: { issue: 'No. 6' },
         body: md(
-          'A lease is long because it has to be, not because every line matters equally. Most of what you need is in six places.',
-          '## The six clauses to find first',
-          '- How much, when and by what method the rent is paid.',
-          '- How and when the rent can change.',
-          '- What counts as damage and what counts as wear.',
-          '- How much notice either side must give.',
-          '- Who fixes what, and how quickly.',
-          '- What happens to the deposit, and by when.',
-          '## Three questions for each',
-          'What does it say, in your own words? What would happen if it went wrong? What would you ask to change?',
-          'If you cannot answer the second question for a clause, that is the clause to ask about before you sign.'
+          'The first time I got locked out, I took the spare key from the little blue tin at my sister’s house. It opened the front door of the flat I left six years ago.',
+          '## A walk around the house',
+          'On Saturday I put every loose key in a bowl by the front door. I started there and worked my way through the house, trying every key that looked likely.',
+          'A strip of paper tape bent around the head of each one gave me just enough room to write a name. By lunchtime the bowl held three keys and one small mystery.',
+          '## The blue door',
+          'There is a toy house on the landing. You can put a letter through the slot and turn a little brass key to open the blue door. My niece had been posting things through it for two years.',
+          'Behind the door I found a button, a drawing of my sister and the spare key to the flat I live in now.',
+          'I took it straight round to my sister’s, folded it into the note she had left in the tin and circled the sentence about getting another one cut.'
         )
-      },
-      {
-        title: 'The one-page budget that survives a bad month',
+      }),
+      entry(FRIDAYS.budget, {
+        title: 'The month I counted the small change',
         terms: { categories: ['small-money'] },
         publishedAt: '2026-11-27',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
-        excerpt: 'Three buckets, one line for surprises and a rule for what to cut first.',
+        excerpt: 'Three old tins, a damp bus ticket and a puzzle about the cost of a loaf.',
         featuredImage: sampleRef('edition-budget'),
         values: { issue: 'No. 5' },
         body: md(
-          'Most budgets fail in the first bad month, because they were built for an average month that never arrives.',
-          'This one has three buckets: fixed, flexible and surprise. Fixed is what you cannot skip. Flexible is what you can. Surprise is a line with a number in it, even if the number is small.',
-          'The rule: when a month goes wrong, cut the flexible bucket first and leave the surprise line alone, because that is the line that keeps the next bad month smaller.'
+          'I put three tins by the kettle. On the lids I wrote bus, bread and other. For a month I tipped in the change from each trip.',
+          'By Friday the bread tin was nearly full. I had bought two loaves. The bus tin held a single damp ticket.',
+          '## What I had counted',
+          'I paid for bread with a note. On the bus I used a pass. All I had measured was the patience of the woman at the bakery, who had changed a large note for me twice.',
+          'The tins now hold buttons, drawing pins and other. Other, as usual, is full.'
         )
-      },
-      {
+      }),
+      entry(FRIDAYS.tools, {
         title: 'A short list of tools I would buy again',
         terms: { categories: ['everyday-tools'] },
         publishedAt: '2026-11-20',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
-        excerpt: 'Five things that have earned their drawer space, and one I would not.',
+        excerpt: 'Five things that earned their drawer space and the one I gave away.',
         featuredImage: sampleRef('edition-tools'),
         values: { issue: 'No. 4' },
         body: md(
-          'This is not a recommendation list. It is what is still in use after a year of moving house twice.',
+          'I moved house twice in a year. On the second move I left the kitchen drawer until last. These five things earned their place in it.',
           '- A folding ruler that stays folded.',
           '- A pencil sharpener with a lid.',
-          '- Scissors that cut paper and fabric and are kept for neither.',
+          '- Scissors with one green handle, easy to spot on the table.',
           '- A torch with a magnet.',
           '- A tape measure with big numbers.',
           'The one I would not buy again is the multi-tool. It is fine at everything, which turns out to be the problem.'
         )
-      },
-      entry(RENEWAL_EDITION, {
-        title: 'What to ask before you sign anything with a renewal date',
+      }),
+      entry(FRIDAYS.renewals, {
+        title: 'The two questions on my calendar',
         terms: { categories: ['small-money'] },
         publishedAt: '2026-11-13',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
-        excerpt: 'Subscriptions, warranties, memberships. One question about the date, and one about the exit.',
+        excerpt: 'One for the date a subscription renews and one for the way out.',
         featuredImage: sampleRef('edition-renewal'),
         values: { issue: 'No. 3' },
         body: md(
-          'Anything that renews quietly is designed to be forgotten. The defence is boring and works: ask when it renews and ask how you stop it.',
-          'If the answer to the second question is a phone call during office hours, treat that as part of the price.'
+          'I found the date on an old receipt. By the time I could remember the name of the club, my lunch break was over and the office had closed.',
+          'Now I put two questions on the calendar as soon as I join anything.',
+          '## When does it renew?',
+          'For the swimming pool this was easy. The date was printed on the back of my card.',
+          '## How do I stop it?',
+          'If the answer is a phone call during office hours, I count the time as part of the price.'
         )
       }),
-      {
+      entry(FRIDAYS.labels, {
         title: 'Labelling things for a future you who has forgotten',
         terms: { categories: ['everyday-tools'] },
         publishedAt: '2026-11-06',
@@ -112,10 +122,11 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         values: { issue: 'No. 2' },
         body: md(
           'Future you is a reasonable person who has forgotten everything. Write to them.',
-          'A good label has three parts: what it is, when it was made and what to do with it. Everything else is decoration.'
+          'I opened the freezer last week and found a tub marked “For Tuesday”. It had been there through quite a few Tuesdays.',
+          'My next label said “Red pepper soup. 6 November. Add a cup of water.” That is the whole system. What it is, when I made it and what to do next.'
         )
-      },
-      {
+      }),
+      entry(FRIDAYS.first, {
         title: 'The week I stopped renewing things by default',
         terms: { categories: ['small-money'] },
         publishedAt: '2026-10-30',
@@ -126,9 +137,9 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         values: { issue: 'No. 1' },
         body: md(
           'For one week I let nothing renew without asking myself whether I would buy it again today.',
-          'Five things went. One came straight back, because I had cancelled the wrong one. That, honestly, is part of the report.'
+          'Five things went. One came straight back. It turns out that the magazine my sister and I buy for my mother is listed under my name. I had cancelled her copy.'
         )
-      }
+      })
     ]
   }
 ];
