@@ -141,7 +141,7 @@
 			{#if showFilters && many}
 				<button type="button" class={['collection-filters__toggle', so_o?.toggle]} aria-expanded={open} aria-controls="{uid}-panel" onclick={() => (open = !open)}>
 					<svg class="collection-filters__toggle-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5h12M4.5 8h7M6.5 11.5h3" /></svg>
-					<span>{toggleLabel || 'Filters'}</span>{#if applied.length}<span class="collection-filters__toggle-count">{applied.length}</span>{/if}
+					<span>{toggleLabel.trim() || 'Filters'}</span>{#if applied.length}<span class="collection-filters__toggle-count">{applied.length}</span>{/if}
 				</button>
 			{/if}
 			{#if showFilters}<div class="collection-filters__panel" id="{uid}-panel"><ShopFilters showSort={false} rootClass={['collection-filters__controls', so_o?.filters]} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} clearClass="collection-filters__runtime-clear" /></div>{/if}
@@ -186,8 +186,9 @@
 		min-width: 0;
 	}
 	:where(.collection-filters__bar) > :global(.collection-filters__sort) {
-		flex: none;
+		flex: 0 1 auto;
 		width: auto;
+		max-width: 100%;
 		margin-inline-start: auto;
 	}
 	@media (max-width: 767.98px) {
@@ -215,6 +216,8 @@
 		align-items: center;
 		gap: var(--so-space-xs);
 		min-height: 44px;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		padding-inline: var(--so-space-sm);
 		border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-muted));
 		border-radius: var(--so-radius-sm);
@@ -233,6 +236,7 @@
 		outline-offset: 2px;
 	}
 	.collection-filters__toggle-icon {
+		flex: none;
 		width: 1rem;
 		height: 1rem;
 	}

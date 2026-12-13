@@ -30,7 +30,17 @@
 			"type": "string",
 			"label": "Filters button",
 			"default": "Filters",
-			"description": "On a phone, a store with more than a few filter values folds them behind this button; the sort and the applied filters stay in view."
+			"description": "On a phone, a store with more than a few filter values folds them behind this button; the sort and the applied filters stay in view.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFilters",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 100
 		}
 	},
 	"parts": {
