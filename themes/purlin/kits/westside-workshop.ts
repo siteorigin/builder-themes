@@ -89,8 +89,8 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             secondaryLink: NO_LINK,
             image: sampleImage('westside-under'),
             services: [
-              { label: 'Servicing', note: 'Oil, filters and checks', link: entryLink('en_wwservice') },
               { label: 'Brakes', note: 'Pads, discs and fluid', link: entryLink('en_wwbrakes') },
+              { label: 'Servicing', note: 'Oil, filters and checks', link: entryLink('en_wwservice') },
               { label: 'Tyres', note: 'Fitting and punctures', link: entryLink('en_wwtyres') },
               { label: 'Warning lights', note: 'Read, then checked by hand', link: entryLink('en_wwwarning') },
               { label: 'Suspension', note: 'Knocks and uneven wear', link: entryLink('en_wwsuspension') },

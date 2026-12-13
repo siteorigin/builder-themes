@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { areasStrip } from './areas-page';
+import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 import { signs } from './routes';
 
@@ -52,18 +52,18 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: home and workplace cleaning in Brightwater, Old Mill, Cranmore and Seaview.', inMenu: false }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Cleaning in Brightwater',
+          eyebrow: '',
           heading: 'One clean sweep',
-          lead: 'A written checklist for every home and workplace we clean.',
+          lead: 'Homes and workplaces in Brightwater, each with its own written checklist.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact'),
-          image: sampleImage('clearday-wipe'),
+          image: sampleImage('clearday-stroke'),
           services: [
             { label: 'Home cleaning', note: 'Houses and flats', link: pageLink('home-cleaning') },
             { label: 'Commercial cleaning', note: 'Offices, shops and studios', link: pageLink('commercial-cleaning') },
             { label: 'Cleaning options', note: 'One-off, regular or deep', link: pageLink('service-options') }
           ]
-        }, { variant: { layout: 'wipe' } }),
+        }, { variant: { layout: 'swept' } }),
         b.place('content.routes', {
           eyebrow: 'On the list',
           heading: 'A clean you can check',
@@ -228,29 +228,18 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} cleans in: Brightwater, Old Mill, Cranmore and Seaview.' }, (b) =>
-        [
-          b.place('intro.page', {
-            eyebrow: 'Service areas',
-            heading: 'Where we clean',
-            lead: 'Homes and small workplaces in four areas around Brightwater.',
-            image: sampleImage('clearday-living')
-          }, { variant: { layout: 'framed' } }),
-          b.place('features.grid', {
-            eyebrow: '',
-            heading: 'The areas we cover',
-            lead: 'Houses, flats, offices and shops in each of them.',
-            items: PLACES.map(({ name, note, base }) => ({ icon: base ? 'house' : 'map-pin', title: name, description: note, linkLabel: '', link: NO_LINK }))
-          }, { variant: { tone: 'inverse', layout: 'four-columns' } }),
-          b.place('cta.banner', {
-            eyebrow: 'Not on the list?',
-            heading: 'Ask us anyway',
-            lead: 'If you are close to one of these areas, call or send the details. We will let you know if we can come, and what it would change.',
-            primaryLabel: 'Get a cleaning quote',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: `Call ${PHONE}`,
-            secondaryLink: PHONE_LINK
-          }, { variant: { tone: 'accent' } })
-        ]
+        areasPage(b, {
+          look: { tone: 'default', layout: 'wiped' },
+          intro: { eyebrow: '', heading: 'Where we clean', lead: 'Homes and small workplaces in four areas around Brightwater.' },
+          facts: [
+            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
+            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK }
+          ],
+          action: { label: 'Get a cleaning quote', link: pageLink('contact') },
+          areas: PLACES,
+          edge: { heading: 'Not on the list?', text: 'If you are close to one of these areas, call or send the details. We will let you know if we can come, and what it would change.' },
+          close: { heading: 'Tell us about the place', lead: 'How big it is, where, and how often. We quote from that.' }
+        })
       ),
 
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.', inMenu: false }, (b) =>

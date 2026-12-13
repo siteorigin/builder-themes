@@ -382,6 +382,26 @@
 					"max": 115,
 					"step": 5,
 					"default": 100
+				},
+				"strokeHeight": {
+					"css": "--hero-stroke",
+					"kind": "number",
+					"label": "Picture height",
+					"description": "How tall the picture stands, as a percentage of the screen’s width, from a tablet up. Only the layout with one stroke across the picture has it.",
+					"min": 46,
+					"max": 60,
+					"step": 1,
+					"default": 55
+				},
+				"dialHeight": {
+					"css": "--hero-rise",
+					"kind": "number",
+					"label": "Dial height",
+					"description": "How much of the dial shows over the foot of the sign, as a percentage of the screen’s width, from a tablet up. Only the layout with a rising dial has it.",
+					"min": 32,
+					"max": 50,
+					"step": 1,
+					"default": 41
 				}
 			}
 		},
@@ -831,6 +851,12 @@
 				},
 				"under": {
 					"label": "Car from below, named"
+				},
+				"swept": {
+					"label": "One stroke across the picture"
+				},
+				"rise": {
+					"label": "Dial rising from the foot"
 				}
 			}
 		}

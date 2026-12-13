@@ -3383,5 +3383,557 @@
 				}
 			}
 		}
+	},
+	"swept": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One clean sweep",
+			"lead": "A written checklist for every place we clean.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:clearday-stroke",
+				"alt": "A squeegee drawn across a soapy window"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "swept"
+		}
+	},
+	"swept-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing, repairs and upkeep for homes and workplaces",
+			"lead": "What we agree with you before we start, and what we leave behind when we have finished the work.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:clearday-stroke",
+				"alt": "A squeegee drawn across a soapy window"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "swept"
+		}
+	},
+	"swept-plain": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One clean sweep",
+			"lead": "A written checklist for every place we clean.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": null,
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "swept"
+		}
+	},
+	"swept-low": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One clean sweep",
+			"lead": "A written checklist for every place we clean.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:clearday-stroke",
+				"alt": "A squeegee drawn across a soapy window"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "swept"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:strokeHeight": 46
+				}
+			}
+		}
+	},
+	"swept-tall": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One clean sweep",
+			"lead": "A written checklist for every place we clean.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:clearday-stroke",
+				"alt": "A squeegee drawn across a soapy window"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "swept"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:strokeHeight": 60
+				}
+			}
+		}
+	},
+	"rise": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Installed, repaired and serviced.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:northwind-dial",
+				"alt": "A hand turning a large thermostat"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rise"
+		}
+	},
+	"rise-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing, repairs and upkeep for homes and workplaces",
+			"lead": "What we agree with you before we start, and what we leave behind when we have finished the work.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:northwind-dial",
+				"alt": "A hand turning a large thermostat"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rise"
+		}
+	},
+	"rise-plain": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Installed, repaired and serviced.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": null,
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rise"
+		}
+	},
+	"rise-low": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Installed, repaired and serviced.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:northwind-dial",
+				"alt": "A hand turning a large thermostat"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rise"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:dialHeight": 32
+				}
+			}
+		}
+	},
+	"rise-tall": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Installed, repaired and serviced.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:northwind-dial",
+				"alt": "A hand turning a large thermostat"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Brakes",
+					"note": "Pads, discs and fluid",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tyres",
+					"note": "Fitting and punctures",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rise"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:dialHeight": 50
+				}
+			}
+		}
 	}
 }

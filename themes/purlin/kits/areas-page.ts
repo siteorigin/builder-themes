@@ -16,7 +16,7 @@ export interface AreasPage {
   /** The practical facts beside the areas, the phone number first. */
   facts: Props[];
   /** The board's ground and layout. */
-  look: { tone: 'default' | 'muted' | 'inverse' | 'brand' | 'accent'; layout: 'board' | 'strip' | 'chart' | 'fields' };
+  look: { tone: 'default' | 'muted' | 'inverse' | 'brand' | 'accent'; layout: 'board' | 'strip' | 'chart' | 'fields' | 'wiped' };
   /** A photograph to open on, with the places under it. */
   image?: unknown;
   /** The page's one action. */

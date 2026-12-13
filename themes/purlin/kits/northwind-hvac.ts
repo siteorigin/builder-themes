@@ -69,13 +69,13 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: '',
           secondaryLink: { type: 'none', target: '' },
-          image: sampleImage('northwind-thermostat'),
+          image: sampleImage('northwind-dial'),
           services: [
             { label: 'Install a new system', note: 'Heat pumps, boilers, air conditioning', link: page('installation') },
             { label: 'Repair or service', note: 'No heat, a noise, a yearly check', link: page('repairs') },
             { label: 'Compare systems', note: 'What suits which home', link: page('systems') }
           ]
-        }, { variant: { layout: 'reach' } }),
+        }, { variant: { layout: 'rise' } }),
         b.place('content.media', {
           eyebrow: 'Repairs',
           heading: 'No heat, no cooling, or a new noise?',

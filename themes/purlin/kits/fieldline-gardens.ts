@@ -368,7 +368,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           taxonomies: { categories: { label: 'Season', terms: { autumn: { label: 'Autumn' }, winter: { label: 'Winter' }, spring: { label: 'Spring' } } } }
         },
         entryLayout: 'note',
-        archiveLayout: 'notes',
+        archiveLayout: 'notes-labels',
         inMenu: false,
         entries: [
           {

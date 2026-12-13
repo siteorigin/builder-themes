@@ -220,6 +220,7 @@
 
 	.areas {
 		--areas-field: 15;
+		--areas-wipe: 8;
 		align-content: center;
 		container: areas / inline-size;
 		padding-block: var(--so-space-section);
@@ -355,7 +356,7 @@
 		text-wrap: balance;
 	}
 	/* Where the board opens its page, the places take the second heading's size: the page is about them. */
-	:where(.areas--page:is(.areas--layout-board, .areas--layout-map, .areas--layout-chart, .areas--layout-fields)) .areas__name {
+	:where(.areas--page:is(.areas--layout-board, .areas--layout-map, .areas--layout-chart, .areas--layout-fields, .areas--layout-wiped)) .areas__name {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -605,6 +606,52 @@
 	@container areas (min-width: 60rem) {
 		.areas__rail:where(.areas--layout-fields *) { grid-area: 1 / 1 / auto / span 7; }
 		.areas__contact:where(.areas--layout-fields *) { grid-area: 1 / 9 / auto / -1; }
+	}
+
+	/*
+	 * Wiped: a window full of suds, and a stroke of the squeegee for every place, the glass clean behind it and the name on
+	 * the glass. The strokes run from one side and then the other; on a phone they all run from the start edge.
+	 */
+	.areas:where(.areas--layout-wiped) { overflow: clip; padding-block: var(--so-space-2xl) 0; }
+	.areas__inner:where(.areas--layout-wiped *) { grid-template-rows: auto auto auto; }
+	.areas__side:where(.areas--layout-wiped *) { order: 3; display: block; grid-column: 1 / -1; grid-row: auto; }
+	.areas__index:where(.areas--layout-wiped *) { --wipe-edge: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2); margin-inline: calc(-1 * var(--wipe-edge)); }
+	.areas__list:where(.areas--layout-wiped *) {
+		--wipe-foam: color-mix(in srgb, white 88%, var(--so-color-brand));
+		--wipe-ring: color-mix(in srgb, white 62%, var(--so-color-brand));
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+		padding-block: var(--so-space-xl);
+		overflow: clip;
+		background-color: var(--wipe-foam);
+		background-image: radial-gradient(circle at 30% 34%, white 0 22%, transparent 23%), radial-gradient(circle, white 0 54%, var(--wipe-ring) 56% 62%, transparent 65%), radial-gradient(circle, transparent 0 52%, var(--wipe-ring) 55% 61%, transparent 64%), radial-gradient(circle, white 0 56%, var(--wipe-ring) 58% 64%, transparent 67%);
+		background-size: 3.1rem 3.1rem, 4.3rem 4.3rem, 2.3rem 2.3rem, 1.5rem 1.5rem;
+		background-position: 0.4rem 1.2rem, 1.7rem 0.6rem, 0.9rem 1.9rem, 0.2rem 0.3rem;
+	}
+	.areas__area:where(.areas--layout-wiped *) { --areas-quiet: currentColor; --areas-ink: currentColor; --so-eyebrow-mark: currentColor; box-sizing: border-box; position: relative; align-content: center; width: 88%; min-height: calc(0.75rem * var(--areas-wipe)); padding-block: var(--so-space-sm); padding-inline: var(--wipe-edge) var(--so-space-md); border: 0; background: var(--so-color-sign, var(--so-color-brand)); color: var(--so-color-on-sign, var(--so-color-on-brand)); box-shadow: 0 0 0 0.4rem white; }
+	.areas__area:where(.areas--layout-wiped *, .areas--layout-wiped .areas__area--base)::before { content: none; }
+	.areas__area:where(.areas--layout-wiped .areas__list > :nth-child(even)) { width: 80%; }
+	/* The squeegee at the end of its stroke: the blade, the channel that holds it and the handle. */
+	.areas__area:where(.areas--layout-wiped *)::after { content: ''; position: absolute; inset-block: -0.9rem; inset-inline-start: 100%; width: 3.5rem; background: linear-gradient(var(--so-color-inverse), var(--so-color-inverse)) 0 0 / 0.3rem 100%, linear-gradient(90deg, color-mix(in srgb, var(--so-color-inverse) 36%, white), white 45%, color-mix(in srgb, var(--so-color-inverse) 50%, white)) 0.3rem 0 / 0.8rem 100%, linear-gradient(color-mix(in srgb, var(--so-color-brand) 78%, white), var(--so-color-brand) 60%) 1.1rem 50% / 2.4rem 1.2rem; background-repeat: no-repeat; filter: drop-shadow(0 0.25rem 0.3rem color-mix(in srgb, var(--so-color-inverse) 34%, transparent)); }
+	.areas__area:where(.areas--layout-wiped *):where(:dir(rtl))::after { transform: scaleX(-1); }
+	.areas__name:where(.areas--layout-wiped *) { justify-self: start; }
+	.areas__edge:where(.areas--layout-wiped *) { padding-block: var(--so-space-lg); padding-inline: var(--wipe-edge); border: 0; }
+	@container areas (min-width: 44rem) {
+		.areas__list:where(.areas--layout-wiped *) { gap: 1.9rem; padding-block: var(--so-space-2xl); }
+		.areas__area:where(.areas--layout-wiped *) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--so-space-xl); align-items: center; width: 82%; min-height: calc(1rem * var(--areas-wipe)); }
+		.areas__area:where(.areas--layout-wiped .areas__list > :nth-child(even)) { justify-self: end; width: 76%; padding-inline: var(--so-space-2xl) var(--wipe-edge); }
+		.areas__area:where(.areas--layout-wiped .areas__list > :nth-child(3n)) { width: 70%; }
+		.areas__area:where(.areas--layout-wiped .areas__list > :nth-child(even))::after { inset-inline: auto 100%; transform: scaleX(-1); }
+		.areas__area:where(.areas--layout-wiped .areas__list > :nth-child(even)):where(:dir(rtl))::after { transform: none; }
+		.areas__area:where(.areas--layout-wiped *)::after { width: 5.5rem; background-size: 0.3rem 100%, 0.8rem 100%, 4.4rem 1.5rem; }
+		.areas__name:where(.areas--layout-wiped *) { grid-column: 1; grid-row: 1; font-size: calc(0.95 * var(--so-text-display-size)); line-height: 1; }
+		.areas__base:where(.areas--layout-wiped *) { grid-column: 1; grid-row: 2; }
+		.areas__note:where(.areas--layout-wiped *) { grid-column: 2; grid-row: 1 / span 2; max-width: 24em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: balance; }
+	}
+	@container areas (min-width: 60rem) {
+		.areas__rail:where(.areas--layout-wiped *) { grid-area: 1 / 1 / auto / span 7; }
+		.areas__contact:where(.areas--layout-wiped *) { grid-area: 1 / 9 / auto / -1; }
 	}
 
 	@media (forced-colors: active) {

@@ -497,7 +497,7 @@ export const WORK_ARCHIVE_LAYOUT = collectionLayout(
     );
     return [
       b.el('section', 'section', { name: 'Jobs', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.md'), paddingInline: tok('container.gutter') } } }, [list]),
-      b.place('cta.banner', { eyebrow: 'Next step', heading: 'Want work like this done?', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Ask about work like this', primaryLink: pageLink('contact') })
+      b.place('cta.banner', { eyebrow: '', heading: 'Want work like this done?', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Ask about work like this', primaryLink: pageLink('contact') })
     ];
   }
 );
@@ -517,7 +517,7 @@ function noteOpening(b: ContentBuilder): string {
 /** The closing call on a note: advice read, the work offered. */
 function noteCall(b: ContentBuilder): string {
   return b.place('cta.banner', {
-    eyebrow: 'Next step',
+    eyebrow: '',
     heading: 'Want us to take care of it?',
     lead: 'Tell us what needs doing and where. We will come back to you with the next step.',
     primaryLabel: 'Ask us about it',
@@ -609,6 +609,71 @@ export const NOTES_ARCHIVE_LAYOUT = collectionLayout(
     const list = b.el('list', 'ol', { name: 'Notes', styles: { base: wide({ customCss: 'list-style: none; padding: 0' }) } }, [loop]);
     return [
       b.el('section', 'section', { name: 'Notes', styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [list]),
+      noteCall(b)
+    ];
+  }
+);
+
+/** A planted bed at the foot of its box: the grass, and the soil the stakes go into. */
+const BED = 'linear-gradient(to top, var(--so-color-inverse) 5rem, var(--so-color-brand) 5rem 5.6rem, transparent 5.6rem)';
+
+/**
+ * Notes on plant labels: each note is a label on a stake pushed into the bed, its picture at the top, the season and
+ * date, the title and the line under it. The bed runs from edge to edge under every row of labels.
+ */
+function noteLabel(b: ContentBuilder): string {
+  const picture = b.image('picture', { $item: 'featuredImage' }, {
+    name: 'Picture',
+    when: { $item: 'featuredImage' },
+    styles: { base: { width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', radius: tok('radius.sm') } }
+  });
+  const meta = b.el('meta', 'p', { name: 'Category and date', styles: { base: { layout: 'row', wrap: true, align: 'center', gap: tok('space.sm'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+    b.text('kind', 'span', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { fontWeight: 600, color: tok('color.brand') } } }),
+    b.text('date', 'span', { $item: 'publishedAt' }, { name: 'Date', when: { $item: 'publishedAt' } })
+  ]);
+  const title = b.text('title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3'), customCss: 'font-size: calc(var(--so-text-h3-size) * 1.25); line-height: 1.12; text-wrap: balance; text-underline-offset: 4px' }, 'base:groupHover': { textDecorationLine: 'underline', textDecorationThickness: '1.5px' } } });
+  const line = b.text('line', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted') } } });
+  const words = b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingInline: tok('space.xs'), paddingBlockEnd: tok('space.sm') } } }, [meta, title, line]);
+  const label = b.el(
+    'entry',
+    'article',
+    {
+      name: 'Label',
+      link: { $item: 'entryLink' },
+      ariaLabel: { $item: 'title' },
+      interactionGroup: true,
+      styles: { base: { layout: 'stack', gap: tok('space.sm'), padding: tok('space.sm'), background: tok('color.surface'), color: tok('color.text'), radius: tok('radius.lg'), customCss: 'flex: 1 1 auto' } }
+    },
+    [picture, words]
+  );
+  // The stake narrows from the label and comes to a point in the bed; the grass is the bed's top edge.
+  const stake = b.el('stake', 'div', { name: 'Stake', styles: { base: { width: '4.5rem', height: '8rem', background: tok('color.surface'), customCss: 'flex: none; align-self: center; margin-block-start: -1px; clip-path: polygon(0 0, 100% 0, 88% 74%, 50% 100%, 12% 74%)' } } }, []);
+  // The bed is the note's own ground: the first rows stand in theirs, the last in the section's, which runs to the edges.
+  return b.el('item', 'li', { name: 'Note in the bed', styles: { base: { layout: 'stack', gap: '0px', paddingInline: tok('space.sm'), customCss: `min-width: 0; background-image: ${BED}` }, phone: { paddingInline: tok('container.gutter') } } }, [label, stake]);
+}
+
+export const NOTES_LABELS_LAYOUT = collectionLayout(
+  {
+    id: 'notes-labels',
+    name: 'Notes, on plant labels',
+    description: 'Written notes on plant labels standing in a bed: the picture, the category and date, the title and summary on each, then a call to ask about the work.',
+    tags: ['notes', 'garden', 'blog', 'seasonal', 'index', 'archive'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => {
+    const loop = b.repeat('entries', 'entries', [noteLabel(b)], { name: 'Notes on this page' });
+    (b.nodes[loop] as { list: unknown }).list = { $archive: true };
+    const list = b.el('list', 'ol', {
+      name: 'Notes',
+      styles: {
+        base: { layout: 'grid', columns: 3, columnGap: '0px', rowGap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', customCss: 'list-style: none; padding: 0' },
+        tablet: { columns: 2 },
+        phone: { columns: 1 }
+      }
+    }, [loop]);
+    return [
+      b.el('section', 'section', { name: 'Notes', styles: { base: { background: tok('color.sign'), paddingBlockStart: tok('space.sm'), paddingInline: tok('container.gutter'), customCss: `background-image: ${BED}` }, phone: { paddingInline: '0px' } } }, [list]),
       noteCall(b)
     ];
   }

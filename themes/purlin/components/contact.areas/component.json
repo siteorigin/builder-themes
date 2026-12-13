@@ -593,6 +593,16 @@
 					"max": 24,
 					"step": 1,
 					"default": 15
+				},
+				"wipeHeight": {
+					"css": "--areas-wipe",
+					"kind": "number",
+					"label": "Stroke height",
+					"description": "How tall each wiped stroke is at least, in rem, from a tablet up; a phone’s are a little lower. Only the layout wiped through soap has it.",
+					"min": 6,
+					"max": 14,
+					"step": 1,
+					"default": 8
 				}
 			}
 		},
@@ -809,6 +819,9 @@
 				},
 				"fields": {
 					"label": "Fields from the air"
+				},
+				"wiped": {
+					"label": "Wiped through soap"
 				}
 			}
 		}
