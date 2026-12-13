@@ -59,7 +59,7 @@
 					"description": "Wardrobes built into the awkward corners.",
 					"image": {
 						"assetId": "@media:in-bedroom-1",
-						"alt": "A calm bedroom with built-in wardrobes"
+						"alt": "A bed built into a deep alcove painted orange inside, in a bare white room"
 					},
 					"linkLabel": "",
 					"link": {
@@ -93,7 +93,7 @@
 				"description": "Porridge, eggs and toast on our own sourdough from 7am, and coffee roasted across the road.",
 				"image": {
 					"assetId": "@media:in-flat-2",
-					"alt": "A long wooden table set for breakfast"
+					"alt": "Green painted boards either side of a brass door sill, the outside half wet with three fallen leaves on it"
 				},
 				"linkLabel": "See the menu",
 				"link": {
@@ -144,7 +144,7 @@
 				"description": "Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.",
 				"image": {
 					"assetId": "@media:in-flat-2",
-					"alt": "Wooden tables laid for lunch in the café"
+					"alt": "Green painted boards either side of a brass door sill, the outside half wet with three fallen leaves on it"
 				},
 				"linkLabel": "",
 				"link": {
@@ -725,7 +725,7 @@
 					"description": "Wardrobes built into the awkward corners.",
 					"image": {
 						"assetId": "@media:in-bedroom-1",
-						"alt": "A calm bedroom with built-in wardrobes"
+						"alt": "A bed built into a deep alcove painted orange inside, in a bare white room"
 					},
 					"linkLabel": "",
 					"link": {

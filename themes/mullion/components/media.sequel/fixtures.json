@@ -1,0 +1,176 @@
+{
+	"two-landscapes": {
+		"props": {
+			"heading": "Cold Water",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": "@media:ph-swim-2",
+				"alt": "Three swimmers going down harbour steps"
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three swimmers laughing in the water"
+			},
+			"nextNote": "Ten minutes later, a few seconds after the joke.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"landscape-and-upright": {
+		"props": {
+			"heading": "Off Season",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": "@media:ph-shore-1",
+				"alt": "Two friends on a harbour wall"
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": "@media:ph-shore-2",
+				"alt": "One of them against the wall"
+			},
+			"nextNote": "Ten minutes later, a few seconds after the joke.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"two-uprights": {
+		"props": {
+			"heading": "Cold Water",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": "@media:ph-swim-3",
+				"alt": "A flask of tea"
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": "@media:ph-shore-2",
+				"alt": "A woman against a wall"
+			},
+			"nextNote": "Ten minutes later, a few seconds after the joke.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"one-picture": {
+		"props": {
+			"heading": "Cold Water",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": "@media:ph-swim-2",
+				"alt": "Three swimmers going down harbour steps"
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"nextNote": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "Cold Water",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"nextNote": "Ten minutes later, a few seconds after the joke.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Three friends who swim off the harbour steps every single morning, whatever the month",
+			"note": "Harbour steps on the north coast, between the lifeboat house and the old ice works",
+			"image": {
+				"assetId": "@media:ph-swim-2",
+				"alt": "Three swimmers going down harbour steps"
+			},
+			"firstNote": "Going in, one at a time, each of them waiting for somebody else to say how cold it is.",
+			"nextImage": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three swimmers laughing in the water"
+			},
+			"nextNote": "Ten minutes later, a few seconds after a joke that nobody could remember by the time they were dry.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"small-first": {
+		"props": {
+			"heading": "Cold Water",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": "@media:ph-swim-2",
+				"alt": "Three swimmers going down harbour steps"
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three swimmers laughing in the water"
+			},
+			"nextNote": "Ten minutes later, a few seconds after the joke.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:pictureShare": 30
+				}
+			}
+		}
+	},
+	"large-first": {
+		"props": {
+			"heading": "Cold Water",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": "@media:ph-swim-2",
+				"alt": "Three swimmers going down harbour steps"
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three swimmers laughing in the water"
+			},
+			"nextNote": "Ten minutes later, a few seconds after the joke.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:pictureShare": 70
+				}
+			}
+		}
+	}
+}

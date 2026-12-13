@@ -259,6 +259,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           pages: { detail: true, archive: true },
           taxonomies: { categories: { label: 'Building type', terms: { residential: { label: 'Residential' }, commercial: { label: 'Commercial' }, community: { label: 'Community' } } } },
           fields: {
+            front: { type: 'image', label: 'Front, drawn at the scale all the fronts share', default: { assetId: null, alt: '' } },
             drawing: { type: 'image', label: 'Weather drawing', default: { assetId: null, alt: '' } },
             plate: { type: 'string', label: 'Study number and subject', default: '' },
             weather: { type: 'string', label: 'Weather note', default: '' },
@@ -282,6 +283,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A long brick house under one flat roof, low enough to sit out the wind.',
             featuredImage: sampleRef('ar-moor-1'),
             values: {
+              front: sampleImage('ar-front-moor'),
               drawing: sampleImage('ar-weather-moor'),
               plate: 'Study 06, wind',
               weather: 'The wind clears the chimney and curls back on itself, leaving a patch of still air at the end of the house.',
@@ -302,6 +304,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'Long, low and narrow, with light on two sides of every room.',
             featuredImage: sampleRef('ar-long-1'),
             values: {
+              front: sampleImage('ar-front-long'),
               drawing: sampleImage('ar-weather-long'),
               plate: 'Study 01, low sun',
               weather: 'Low sun reaches under the eaves from one side of the meadow in the morning and the other in the evening.',
@@ -322,6 +325,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A glazed room turns the end of a brick terrace into a courtyard.',
             featuredImage: sampleRef('ar-court-1'),
             values: {
+              front: sampleImage('ar-front-court'),
               drawing: sampleImage('ar-weather-court'),
               plate: 'Study 02, rain',
               weather: 'Rain falls between the old brick wall and the new glass, straight into the crown of the tree.',
@@ -342,6 +346,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'The house steps down the hill, and each room opens onto a terrace of its own.',
             featuredImage: sampleRef('ar-terrace-1'),
             values: {
+              front: sampleImage('ar-front-terrace'),
               drawing: sampleImage('ar-weather-terrace'),
               plate: 'Study 03, runoff',
               weather: 'Rain collects in the planted roofs and spills over each lip in turn on its way down the hill.',
@@ -362,6 +367,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A shopfront that is mostly window, with a lime plaster counter behind it.',
             featuredImage: sampleRef('ar-corner-1'),
             values: {
+              front: sampleImage('ar-front-corner'),
               drawing: sampleImage('ar-weather-corner'),
               plate: 'Study 04, breeze',
               weather: 'When the door opens, a draught carries the smell of warm bread around the corner.',
@@ -382,6 +388,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'A studio lifted clear of a working yard, under a single zinc roof.',
             featuredImage: sampleRef('ar-studio-1'),
             values: {
+              front: sampleImage('ar-front-studio'),
               drawing: sampleImage('ar-weather-studio'),
               plate: 'Study 05, roof light',
               weather: 'Sunlight slips through a slit in the ridge and spreads across the worktable.',
@@ -402,6 +409,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             excerpt: 'An oak roof, a long table and no walls, in a village orchard.',
             featuredImage: sampleRef('ar-orchard-1'),
             values: {
+              front: sampleImage('ar-front-orchard'),
               drawing: sampleImage('ar-weather-orchard'),
               plate: 'Study 07, driving rain',
               weather: 'Rain blows in under the roof but stops short of the people at the ends of the table.',

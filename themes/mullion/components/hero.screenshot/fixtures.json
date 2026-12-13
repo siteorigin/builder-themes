@@ -34,7 +34,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-flat-1",
-				"alt": "A garden-flat living room with a linen sofa and tall doors to a garden"
+				"alt": "A white living room whose glossy bottle green floorboards run out through open glass doors to a brick wall"
 			},
 			"caption": "Garden Flat (concept interior). The living room, afternoon.",
 			"primaryLabel": "View the project",
@@ -100,7 +100,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-office-1",
-				"alt": "A small studio office with a long oak desk under a daylight window"
+				"alt": "A long yellow desk from wall to wall under a low window, with one black chair"
 			},
 			"eyebrow": "",
 			"lead": "",

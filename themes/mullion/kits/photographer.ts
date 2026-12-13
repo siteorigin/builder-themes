@@ -268,14 +268,20 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           taxonomies: {
             categories: { label: 'Subject', terms: { portrait: { label: 'Portrait' }, commercial: { label: 'Commercial' }, landscape: { label: 'Landscape' } } }
           },
-          fields: projectFields('Status', ['Complete', 'Ongoing']),
+          fields: {
+            before: { type: 'image', label: 'First picture', default: { assetId: null, alt: '' } },
+            beforeNote: { type: 'string', label: 'Words under the first', default: '' },
+            after: { type: 'image', label: 'The one just after', default: { assetId: null, alt: '' } },
+            afterNote: { type: 'string', label: 'Words under the one after', default: '' },
+            ...projectFields('Status', ['Complete', 'Ongoing'])
+          },
           cardFields: ['place', 'year'],
           archivePreset: { layout: 'masonry', columns: 3, show: { categories: true } },
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
         entryLayout: 'session',
-        archiveLayout: 'work-index',
+        archiveLayout: 'sequel-index',
         inMenu: true,
         entries: [
           {
@@ -286,6 +292,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             excerpt: 'Two old friends on a harbour wall, after the visitors have gone home.',
             featuredImage: sampleRef('ph-shore-2'),
             values: {
+              before: sampleImage('ph-shore-1'),
+              beforeNote: 'Mid-story, out of the wind.',
+              after: sampleImage('ph-shore-2'),
+              afterNote: 'A minute later, against the wall.',
               place: 'Harbour wall, north coast',
               year: '2026',
               status: statusValue('Complete'),
@@ -306,6 +316,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             excerpt: 'A bakery at five in the morning, and the woman who runs it.',
             featuredImage: sampleRef('ph-salt-1'),
             values: {
+              before: sampleImage('ph-salt-1'),
+              beforeNote: 'The baker at the shop window, before opening.',
+              after: sampleImage('ph-salt-2'),
+              afterNote: 'By six, hands in the dough.',
               place: 'North coast',
               year: '2026',
               status: statusValue('Complete'),
@@ -326,6 +340,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             excerpt: 'Three people who moved house in their sixties, in the rooms they chose.',
             featuredImage: sampleRef('ph-chapter-1'),
             values: {
+              before: sampleImage('ph-chapter-1'),
+              beforeNote: 'By the window, mid-morning.',
+              after: sampleImage('ph-chapter-2'),
+              afterNote: 'Across town the same afternoon, two friends and one sofa.',
               place: 'The sitters’ own homes',
               year: '2026',
               status: statusValue('Complete'),
@@ -346,6 +364,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             excerpt: 'A morning with a potter, from the finished shelf back to wet clay on the wheel.',
             featuredImage: sampleRef('ph-ceramics-1'),
             values: {
+              before: sampleImage('ph-ceramics-1'),
+              beforeNote: 'Bowls in oatmeal and charcoal glaze.',
+              after: sampleImage('ph-ceramics-3'),
+              afterNote: 'Back to the wheel, to see where they start.',
               place: 'The potter’s studio',
               year: '2026',
               status: statusValue('Complete'),
@@ -366,6 +388,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             excerpt: 'A neighbourhood coffee shop waking up on a wet morning.',
             featuredImage: sampleRef('ph-coffee-1'),
             values: {
+              before: sampleImage('ph-coffee-1'),
+              beforeNote: 'The counter, an hour before opening.',
+              after: sampleImage('ph-coffee-3'),
+              afterNote: 'Eight o’clock, and the first customer brings the rain in.',
               place: 'A coffee shop in town',
               year: '2026',
               status: statusValue('Complete'),
@@ -386,6 +412,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             excerpt: 'A long-running personal series on an estuary at the turn of the tide.',
             featuredImage: sampleRef('ph-estuary-pano'),
             values: {
+              before: sampleImage('ph-estuary-1'),
+              beforeNote: 'First light, low tide.',
+              after: sampleImage('ph-estuary-2'),
+              afterNote: 'A rowing boat left on the mud.',
               place: 'The estuary, north coast',
               year: '2025 to now',
               status: statusValue('Ongoing'),
@@ -406,6 +436,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             excerpt: 'Three friends who swim off the harbour steps every morning, whatever the month.',
             featuredImage: sampleRef('ph-swim'),
             values: {
+              before: sampleImage('ph-swim-2'),
+              beforeNote: 'Going in.',
+              after: sampleImage('ph-swim'),
+              afterNote: 'Ten minutes later, a few seconds after the joke.',
               place: 'Harbour steps, north coast',
               year: '2025',
               status: statusValue('Complete'),
@@ -426,6 +460,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             excerpt: 'An old town seen from the hill, the alley and an upstairs window.',
             featuredImage: sampleRef('ph-roofs-1'),
             values: {
+              before: sampleImage('ph-roofs-1'),
+              beforeNote: 'Chimneys and clay tiles, early autumn haze.',
+              after: sampleImage('ph-roofs-3'),
+              afterNote: 'Four o’clock. The washing comes in.',
               place: 'An old town',
               year: '2025',
               status: statusValue('Complete'),

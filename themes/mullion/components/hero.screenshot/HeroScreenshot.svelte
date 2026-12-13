@@ -324,6 +324,18 @@
 		:where(.hero--width-full) .hero__frame {
 			aspect-ratio: 12 / 5;
 		}
+		/* A line of type alone stays over the picture here too, large, and its action follows under the caption. */
+		.hero__intro:where(.hero--width-full:not(.hero--layout-centered):has(.hero__figure) *):where(:not(:has(.hero__lead, .hero__eyebrow))) {
+			display: contents;
+		}
+		:where(.hero--width-full:not(.hero--layout-centered):has(.hero__figure) .hero__intro:not(:has(.hero__lead, .hero__eyebrow))) .hero__title {
+			order: -2;
+			padding-block-start: var(--so-space-lg);
+		}
+		:where(.hero--width-full:not(.hero--layout-centered):has(.hero__figure) .hero__intro:not(:has(.hero__lead, .hero__eyebrow))) .hero__heading {
+			font-size: calc(var(--so-text-display-size) * 1.3);
+			line-height: 1;
+		}
 	}
 	@media (min-width: 768px) {
 		.hero__frame {

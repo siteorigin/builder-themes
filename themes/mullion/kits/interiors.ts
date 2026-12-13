@@ -203,7 +203,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           heading: 'Two rooms, close to',
           lead: '',
           images: [
-            { id: 'g-1', image: sampleImage('in-bedroom-1', 'A guest bedroom with a linen-covered bed, limewashed walls and a wool throw'), caption: 'Guest Bedroom. One wool, one linen, one lamp.', action: 'image' },
+            { id: 'g-1', image: sampleImage('in-bedroom-1', 'A bed built into a deep alcove painted orange inside, in a bare white room'), caption: 'Guest Bedroom. The colour stops where the bed does.', action: 'image' },
             { id: 'g-2', image: sampleImage('in-kitchen-2', 'An oak cabinet door with a brass pull beside the edge of a stone worktop'), caption: 'The Oak Kitchen. The pull was chosen first.', action: 'image' }
           ]
         }, { variant: { layout: 'staggered' } })
@@ -313,21 +313,21 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             terms: { categories: ['living'] },
             publishedAt: '2026-10-06',
             draft: false,
-            excerpt: 'A garden-level living room opened to the garden, in limewash, linen and oak.',
+            excerpt: 'One green floor, painted from the back of the living room to the garden wall.',
             featuredImage: sampleRef('in-flat-1'),
             values: {
               place: 'Ground-floor flat, terraced street',
               year: '2026',
               status: CONCEPT,
-              finishes: finishes([['chalk', 'Limewash, the walls', 42], ['linen', 'Linen, the sofa and the curtains', 30], ['wool', 'Wool, the rug and the throws', 16], ['oak', 'Oak, the tables', 12]]),
-              ...band('chalk', 'linen', 'wool'),
+              finishes: finishes([['green', 'Bottle green floor paint, indoors and out', 50], ['chalk', 'White plaster, the walls', 42], ['oak', 'Oak, the bench', 6], ['brass', 'Brass, the sill', 2]]),
+              ...band('green', 'chalk', 'oak'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Living room'], ['Role', 'Stillform, interior design']]),
-              view: 'The living room, looking to the garden doors.',
+              view: 'The living room, with the doors open.',
               pictures: shots([
-                ['in-flat-2', 'A low oak table and a ceramic lamp.']
+                ['in-flat-2', 'The sill, after rain. The paint is the same on both sides.']
               ])
             },
-            body: 'The doors are tall and the garden is narrow, so the room is kept calm and the garden is the picture. The one deep tone is on the floor, where it holds everything else down.'
+            body: 'The garden is narrow and the room is small, so we gave them one floor. The paint goes through the doors and stops at the wall. With the doors shut, the green still goes on outside.'
           },
           {
             title: 'The Oak Kitchen',
@@ -377,42 +377,42 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             terms: { categories: ['working'] },
             publishedAt: '2026-04-15',
             draft: false,
-            excerpt: 'A quiet working room with a long oak desk and daylight from one side.',
+            excerpt: 'A workroom for one, with one yellow desk from wall to wall.',
             featuredImage: sampleRef('in-office-1'),
             values: {
               place: 'Garden outbuilding',
               year: '2026',
               status: CONCEPT,
-              finishes: finishes([['chalk', 'Plaster, the walls', 55], ['oak', 'Oak, the desk and the floor', 37], ['linen', 'Linen, the curtain', 8]]),
-              ...band('chalk', 'oak', 'linen'),
+              finishes: finishes([['yellow', 'Yellow laminate, the desk', 44], ['chalk', 'White plaster, the walls', 34], ['concrete', 'Concrete, the floor', 22]]),
+              ...band('yellow', 'chalk', 'concrete'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
-              view: 'The desk along the wall, beside the window.',
+              view: 'The desk under the long window.',
               pictures: shots([
-                ['in-office-2', 'A lamp, a notebook and a cup.']
+                ['in-office-2', 'The far end, where the desk folds down to the floor.']
               ])
             },
-            body: 'A room for one person to think in. The desk is long enough to spread a drawing on and bare enough to clear in a minute.'
+            body: 'A room for one person to think in. The desk is long enough to leave one job out and move along to the next, and the window is low enough to look through sitting down.'
           },
           {
             title: 'Guest Bedroom',
             terms: { categories: ['living'] },
             publishedAt: '2026-02-20',
             draft: false,
-            excerpt: 'A restful room in limewash, linen and wool.',
+            excerpt: 'A bed built into the wall, painted orange inside and nowhere else.',
             featuredImage: sampleRef('in-bedroom-1'),
             values: {
               place: 'Second bedroom, cottage',
               year: '2026',
               status: CONCEPT,
-              finishes: finishes([['chalk', 'Limewash, the walls', 45], ['linen', 'Linen, the bed and the curtains', 32], ['wool', 'Wool, the blanket', 13], ['oak', 'Oak, the bedside table', 10]]),
-              ...band('chalk', 'linen', 'wool'),
+              finishes: finishes([['orange', 'Orange paint, inside the alcove', 46], ['chalk', 'White plaster, the rest of the room', 34], ['oak', 'Oak, the floor', 12], ['linen', 'Cotton and linen, the bed', 8]]),
+              ...band('orange', 'chalk', 'oak'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Bedroom'], ['Role', 'Stillform, interior design']]),
-              view: 'The bed against the limewashed wall.',
+              view: 'The bed in its alcove, about four in the afternoon.',
               pictures: shots([
-                ['in-bedroom-2', 'A bedside table with a lamp.']
+                ['in-bedroom-2', 'The shelf and the lamp, both within reach of the pillow.']
               ])
             },
-            body: 'A study for a room that guests should want to stay in. Nothing in it is decorative that is not also useful.'
+            body: 'The room is small and used for a few nights at a time, so it has one thing in it. The alcove holds the bed, a shelf and a lamp. Everything outside it is white, and there is somewhere to put a case.'
           }
         ]
       },
@@ -441,7 +441,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             values: {
               status: statusValue('Whole home'),
               facts: facts([['Suits', 'A whole home or a floor of one'], ['Includes', 'Brief, concept, materials, plans, sourcing, site visits'], ['Fee', 'A fixed fee for each stage']]),
-              pictures: shots([['in-trays', 'One flat, seven rooms, before anything is ordered.'], ['in-flat-1', 'Garden Flat: the living room, where a whole-home design would begin.'], ['in-flat-2', 'The table and the lamp, close to.']])
+              pictures: shots([['in-trays', 'One flat, seven rooms, before anything is ordered.'], ['in-flat-1', 'Garden Flat: the living room, where a whole-home design would begin.'], ['in-flat-2', 'The door sill, where one floor paint serves the room and the garden.']])
             },
             body: ['For a home that needs rethinking as a whole. We design every room together, so the materials and the light run through the house.', 'You will be asked to decide a little at a time, at the end of each stage.'].join('\n\n')
           },
