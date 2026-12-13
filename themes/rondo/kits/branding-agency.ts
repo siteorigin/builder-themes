@@ -334,8 +334,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             clientLabel: { type: 'string', label: 'Client', default: '', description: 'The client, or a demonstration label for a fictional one.' },
             sector: { type: 'string', label: 'Sector', default: '' },
             year: { type: 'string', label: 'Year', default: '' },
-            brief: { type: 'string', label: 'The brief', default: '', multiline: true, description: 'What was asked, in a sentence or two. It opens the case study.' },
-            approach: { type: 'string', label: 'Approach', default: '', multiline: true, description: 'What was decided and why, in a short paragraph.' },
+            brief: { type: 'string', label: 'The brief', default: '', multiline: true, description: 'What was asked, in a sentence or two. It opens the text.' },
+            approach: { type: 'string', label: 'Approach', default: '', multiline: true, description: 'The idea, in a sentence. It stands under the name, beside the mark.' },
             outcome: {
               type: 'string',
               label: 'Outcome (optional)',
@@ -343,8 +343,9 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               multiline: true,
               description: 'What the work came to, in your own words. Leave it empty and the section is left out. Add only what you can stand behind.'
             },
-            mark: { type: 'image', label: 'The mark (optional)', default: { assetId: null, alt: '' }, description: 'The mark alone on the client’s own colour, as a square. It is shown at three sizes beside the approach.' },
-            detail: { type: 'image', label: 'Detail picture', default: { assetId: null, alt: '' }, description: 'A second picture of the work in use, shown wide after the approach.' },
+            mark: { type: 'image', label: 'The mark (optional)', default: { assetId: null, alt: '' }, description: 'The mark alone on the client’s own colour, as a square. It opens the case study at three sizes.' },
+            made: { type: 'image', label: 'The mark on its surface (optional)', default: { assetId: null, alt: '' }, description: 'The mark printed, painted or cut on the thing it was made for, as a square. It takes the place of the largest of the three.' },
+            detail: { type: 'image', label: 'Detail picture', default: { assetId: null, alt: '' }, description: 'A second picture of the work in use, shown across the page under the mark.' },
             detailCaption: { type: 'string', label: 'Detail caption', default: '' },
             process: { type: 'image', label: 'Process picture (optional)', default: { assetId: null, alt: '' }, description: 'Sketches, studies or working shown beside the finished piece.' },
             processCaption: { type: 'string', label: 'Process caption', default: '' },
@@ -372,22 +373,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               clientLabel: 'Kettle & Fold, a bakery (demonstration client)',
               sector: 'Food and drink',
               year: '2026',
-              brief: 'A neighbourhood bakery with a loyal queue and a sign nobody could read from across the street. It wanted something as warm as the bread smelled, and something a baker could use on a Sunday without calling us.',
-              approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The violet is the bilberry in Friday’s tart and the lime is the peel in its glaze: two loud colours on plain brown paper.',
-              outcome: 'One shape, stamped by hand or printed on a box. The shop’s bags, cards and boxes now come from one short set of files.',
+              brief: 'It had good bread, a queue out of the door on Saturdays and a sign nobody could read from across the street.',
+              approach: 'The bakers gave us the shape when they closed the bag.',
               mark: sampleImage('fs-kettle-mark'),
-              detail: sampleImage('fs-kettle-detail'),
-              detailCaption: 'The double fold that closes the bag, and the mark drawn from it.'
+              made: sampleImage('fs-kettle-made'),
+              detail: sampleImage('fs-kettle-detail')
             },
             body: [
-              '## What the shop had',
-              'Kettle & Fold had good bread, a queue out of the door on Saturdays and a hand-painted sign that had faded to the colour of the brick behind it. Its packaging was whatever the supplier had in stock.',
-              'Tomas spent a morning behind the counter before we wrote anything down. The staff already described the place in three words, warm, quick and a bit messy, and none of the three was visible from the pavement.',
-              '## What we drew',
-              'The bakers fold every bag the same way, a quick double crease that closes the top. That fold became the mark: an upright and two folded leaves, the shop’s initial, drawn to be read at the size of a thumbnail and cut from a single piece of card. It works as a stamp, a sticker, a sign and a die for the box.',
-              'The type is one sturdy grotesque in two weights. The colour comes from the counter: bilberry violet and lime on brown paper, with crust brown for the mark. Each bag, box and seal carries the same mark, and one quarter circle of colour at most.',
-              '## What we handed over',
-              'The shop got the mark in every format a printer or a stamp-maker asks for, a one-page guide to the palette and the type, and a set of price cards and bag templates the staff can print themselves. The guide is short enough to pin up next to the till.'
+              '## A fold anyone can make',
+              'The bakers close every bag with the same quick double crease. Folded once more, that crease is the mark: an upright and two leaves, the shop’s initial, cut from a single piece of card.',
+              'It works as a stamp, so a new bag needs no printer. One quarter circle of violet or lime goes in a bottom corner, and nothing else is allowed on the paper.'
             ].join('\n\n')
           },
           {
@@ -403,20 +398,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               clientLabel: 'Marrow Health Co-op, a community health co-operative (demonstration client)',
               sector: 'Community health',
               year: '2026',
-              brief: 'A new health co-operative, owned by its members, opening in a converted shop. It needed a look that did not feel like a clinic, and signs that work for people reading in a second language or in a hurry.',
-              approach: 'Three short sessions with staff and members came before any drawing, and every one ended in the same answer: stop shouting. A clear name on the door, a few pictograms drawn to be understood in half a second, a few flat colours.',
+              brief: 'A health co-operative was opening in a converted shop, for people who read in a hurry or in a second language.',
+              approach: 'Three circles, for a place its members own together.',
               mark: sampleImage('fs-marrow-mark'),
-              detail: sampleImage('fs-marrow-detail'),
-              detailCaption: 'Pictogram wayfinding signs along a corridor wall.'
+              made: sampleImage('fs-marrow-made'),
+              detail: sampleImage('fs-marrow-detail')
             },
             body: [
-              '## Starting with the people who would use it',
-              'Marrow is run by its members, so the first job was to ask them. Tomas held three short sessions, two with staff and one with members, in the empty shop before the fit-out began. We asked what they were nervous about when they walked into a health building. The same things came up each time: not knowing where to go, not understanding the form, and feeling like a number.',
-              '## Plain, then warm',
-              'That list became the brief. The identity is built from one mark of three overlapping circles and a few flat colours, teal, red and violet, that appear on signs, cards and the leaflet. Nothing is clinical white and nothing is cartoon. The leaflet, appointment card and entrance sign all use the same grid, so a person who has seen one can read the others.',
-              'The wayfinding is a set of pictograms drawn on a heavy outline, each tested with members in the corridor itself. If someone had to stop and ask what a sign meant, we redrew it.',
-              '## What we handed over',
-              'The co-op received the identity, a pictogram set with the rules for adding new ones, and templates for leaflets and appointment cards that the front desk can edit and print. The rules for adding pictograms are one page, so the set can grow without us.'
+              '## Tested in the corridor',
+              'Staff and members told us what made them nervous in a health building: not knowing where to go, and feeling like a number. So the first things drawn were the signs.',
+              'Every pictogram went up in the corridor on paper. If someone had to ask what it meant, it was redrawn. The rules for adding one fit on a page, so the set can grow without us.'
             ].join('\n\n')
           },
           {
@@ -432,21 +423,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               clientLabel: 'Lowtide Cycles, a repair collective (demonstration client)',
               sector: 'Retail and repair',
               year: '2025',
-              brief: 'A bicycle repair collective working out of a lock-up near the water, with more regulars than shelf space. It needed a mark that could go on a shutter, an apron and a repair tag, and survive all three.',
-              approach: 'Everything at Lowtide is cut, stencilled or stamped, so the identity is too. The mark is half a wheel standing on the tide, cut as one stencil and painted in an orange sold by the can. The tags are the cheap part and the way word gets round.',
-              outcome: 'One stencil, cut once, paints the shutter and prints the tags. The collective can make new tags and aprons itself without calling a designer.',
+              brief: 'A repair collective in a lock-up by the water needed one mark for a shutter, an apron and a repair tag.',
+              approach: 'Half a wheel above the water, to be read from across the road.',
               mark: sampleImage('fs-lowtide-mark'),
-              detail: sampleImage('fs-lowtide-detail'),
-              detailCaption: 'The same stencil at full size on the workshop shutter.'
+              made: sampleImage('fs-lowtide-made'),
+              detail: sampleImage('fs-lowtide-detail')
             },
             body: [
-              '## A shutter first',
-              'The most important surface at Lowtide is the shutter. It is the shop front when the lock-up is closed, and when it is open it frames the workshop. We started there, with a ladder and a roll of lining paper, working out how big the mark had to be to be read from the far side of the road.',
-              '## Cut, not drawn',
-              'The answer was half a spoked wheel with two lines of water under it: a bicycle workshop, by the sea, without a word. Because it is a stencil it has bridges, the little connecting strips, and we kept them. They are what make it look made rather than designed, and they mean the same file can be cut in vinyl, card or plywood.',
-              'Orange is the only colour. It is a standard spray-paint orange, so repainting the shutter every other winter is an afternoon, not a brief.',
-              '## Things people take home',
-              'Repair tags, aprons and a sign came next. The tags are a simple two-column form so a mechanic can fill one in with a pen in thirty seconds, and the enamel sign by the door is the same stencil again, at the size of a dinner plate. We left the collective the stencil files, the colour reference and a one-page guide to adding new products.'
+              '## Orange by the can',
+              'The shutter came first, with a ladder and a roll of lining paper. The mark is cut as one stencil, and the bridges that hold it together stay in the drawing.',
+              'Orange is the only colour, and it is a standard spray paint, so repainting the shutter every other winter is an afternoon’s work. The same stencil prints the tags.'
             ].join('\n\n')
           },
           {
@@ -462,20 +448,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               clientLabel: 'Orchard Row, a housing association (demonstration client)',
               sector: 'Housing',
               year: '2025',
-              brief: 'A housing association with a good local reputation and an annual report nobody finished reading. It wanted its letters, door plates and newsletter to feel as though they came from one organisation.',
-              approach: 'We began with the thing every resident touches: the door number. A calm green, a row of three houses, a plain numeral and a direct way of explaining things then carried through to the letters, the newsletter and the annual report.',
+              brief: 'A housing association sent letters from four templates and bought door plates from three suppliers.',
+              approach: 'The houses on the door belong on the post that comes through it.',
               mark: sampleImage('fs-orchard-mark'),
-              detail: sampleImage('fs-orchard-detail'),
-              detailCaption: 'Enamel door-number plates on a painted green door.'
+              made: sampleImage('fs-orchard-made'),
+              detail: sampleImage('fs-orchard-detail')
             },
             body: [
-              '## Starting at the door',
-              'Residents of Orchard Row meet the association in two places: the door of their home and the letters that arrive through it. Both had grown by accident. The door plates came from three different suppliers, and the letters from at least four different templates, each with its own idea of what a heading was.',
-              '## One voice',
-              'Tomas rewrote a sample of letters with the housing officers who sent them. The rule was simple: say what is being done, when, and who to call. Maya drew the typography around that rule, so the structure of a letter is the same whether it is about a repair or a rent review.',
-              'The door plate came first and set everything else. The row of houses and the number on a cream plate, in the same grotesque as the letters, so the home and the post it receives clearly belong together.',
-              '## What we handed over',
-              'The association has a short guidelines booklet, letter and newsletter templates its own team can edit, and a specification for the plates that any supplier can quote against. The annual report is laid out on the same grid, in the same two colours, and is considerably shorter than the one before.'
+              '## From the door to the desk',
+              'The door plate came first and set everything else: three houses in a row, one plain numeral, two colours.',
+              'Then the letters. With the housing officers who send them, each notice was rewritten around what happens, when, and who to call. The team edits the templates itself, and any supplier can quote for the plates.'
             ].join('\n\n')
           }
         ]

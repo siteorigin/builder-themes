@@ -471,7 +471,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               fields: { what: { type: 'string', label: 'What it was', default: '' } }
             },
             kept: { type: 'string', label: 'The one thing we kept (a few words)', default: '' },
-            exampleNote: { type: 'string', label: 'Example note (shown beside "Case study"; leave empty for a real case)', default: '' }
+            campaignLine: { type: 'string', label: 'The line the campaign ran on (optional)', default: '', description: 'A few words from the advert, email or page itself. It stands under the picture.' },
+            exampleNote: { type: 'string', label: 'Example note (shown beside the client’s name; leave empty for a real case)', default: '' }
           },
           browse: { filters: ['terms.categories'] }
         },
@@ -496,20 +497,17 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               pathTwo: 'Care guide',
               owner: 'Priya Raman ran email and listings. Sasha Brenner set up tracking. The garden centre’s manager approved every message before it went out.',
               result: '',
-              stopped: [{ what: 'The till export' }, { what: 'The paper sign-up sheet' }, { what: 'The manager’s inbox' }],
+              campaignLine: 'Your tulips can go in now.',
+              stopped: [{ what: 'Till export' }, { what: 'Paper sign-ups' }, { what: 'Personal inbox' }],
               kept: 'One customer list',
               exampleNote: 'Fictional example'
             },
             body: [
-              'Fieldstone is a fictional, family-run garden centre, and this is a demonstration case written the way we would write a real one.',
-              '## What we found first',
-              'Spring brought the crowds and autumn brought almost nobody. The customer list lived in a till export, a paper sign-up sheet and the manager’s personal inbox. Nothing recorded who had agreed to hear from the shop.',
-              '## What we decided',
-              'We chose three things in order: one list, one calendar, one honest listing. Adverts were left alone, because there was nothing yet to point them at.',
-              '## How the work ran',
-              'The lists were merged and anyone without a clear consent was asked again. A calendar of emails covered the year, each tied to something the shop already did: bulb week, the spring sale, the autumn planting weekend. Plant labels carried a short line and a web address for the care guide.',
-              '## Who runs it now',
-              'The garden centre runs the calendar itself, and checks its listing and opening hours each spring before the season starts.'
+              '## Permission first',
+              'The three lists became one, and everyone on it without a clear yes was asked again. Adverts were left alone: there was nothing yet to point them at.',
+              '## When to write',
+              'The shop’s own year is the calendar: bulb week, the spring sale, the autumn planting weekend. Each plant label carries a short line and the address of its care guide, so the person holding the pot is the person who signs up.',
+              'The manager runs it now, and checks the opening hours before every season.'
             ].join('\n\n')
           },
           {
@@ -530,20 +528,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               pathThree: 'Enquiry',
               owner: 'Daniel Okafor planned the content. The partners chose which questions to answer first and wrote the first drafts. Sasha Brenner set up the tracking plan and the monthly note.',
               result: '',
-              stopped: [{ what: 'The blog' }, { what: 'The news page' }, { what: 'The calendar of big ideas' }],
-              kept: 'Ten questions, answered',
+              campaignLine: 'Bring the shoebox.',
+              stopped: [{ what: 'Blog' }, { what: 'News page' }, { what: 'Content calendar' }],
+              kept: 'Ten plain answers',
               exampleNote: 'Fictional example'
             },
             body: [
-              'Ledger & Lamp is a fictional two-partner bookkeeping practice, used here to show how we plan content for a service business.',
-              '## What we found first',
-              'Every client came by recommendation. That worked until a partner went on leave and the enquiries slowed to nothing. The website said who they were and not what they could explain.',
-              '## What we decided',
-              'The partners already answer the same ten questions in every first meeting. Those answers, written down, would be the content. No blog, no news page, no calendar of “thought leadership”.',
-              '## How the work ran',
-              'We interviewed the partners, wrote the questions into a plan and edited their drafts into guides a worried freelancer could follow at midnight. Each guide ends on one clear next step. Enquiries from each page were tracked from day one.',
-              '## The next guide',
-              'The partners add a guide a month, written from the next question a client asks in a first meeting.'
+              '## What people actually ask',
+              'The partners already answer the same ten questions in every first meeting. Written down, those answers are the content: guides a worried freelancer can follow at midnight, each with one clear next step.',
+              '## The next question',
+              'The partners write down the next question a client asks them, and that is next month’s guide. Every enquiry says which guide came before it.'
             ].join('\n\n')
           },
           {
@@ -564,20 +558,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               pathThree: 'Booking',
               owner: 'Priya Raman rebuilt and ran the account. Daniel Okafor wrote the landing page briefs and the stop rules. The operations lead at Parcel Union decided which offer to lead with.',
               result: '',
-              stopped: [{ what: 'Dozens of campaigns' }, { what: 'One page for every advert' }, { what: 'The unexplained budget' }],
-              kept: 'One offer, with a stop rule',
+              campaignLine: 'Six parcels. One van.',
+              stopped: [{ what: 'Spare campaigns' }, { what: 'Duplicate adverts' }, { what: 'Open-ended spend' }],
+              kept: 'One delivery offer',
               exampleNote: 'Fictional example'
             },
             body: [
-              'Parcel Union is a fictional parcel consolidation service. This case shows how we approach a paid media account that has grown by accident.',
-              '## What we found first',
-              'Dozens of campaigns, each created for a good reason at the time, none with a stated aim. Every advert pointed at the same page. When the budget was questioned, no one could say what any of it was for.',
-              '## What we decided',
-              'We would do less. One offer, the one operations could fulfil reliably, and a single question for each campaign: what would make us turn it off?',
-              '## How the work ran',
-              'We paused most of the account in stages, rebuilt around the chosen offer and wrote the stop rules before launch. Two versions of the landing page were drawn on paper first, then built, so the test was about the message and not the layout.',
-              '## When it stops',
-              'Each campaign runs until its stop rule, and the monthly note says which rule came closest to being used.'
+              '## What fits in the van',
+              'Operations chose the offer, because operations have to keep it. One landing page was drawn twice on paper, then built twice, so the test was about the message and not the layout.',
+              '## When to stop',
+              'Each advert had its end agreed before it was bought: the question was never whether it was working, only whether it had reached its rule. The monthly note names the rule that came closest.'
             ].join('\n\n')
           }
         ]

@@ -210,152 +210,77 @@ const SERVICE_LAYOUT = collectionLayout(
 const CASE_COLUMNS = { layout: 'grid', columns: 12, columnGap: tok('space.lg') } as const;
 const at = (start: number, span: number, extra: Record<string, unknown> = {}) => ({ columnStart: String(start), columnSpan: String(span), ...extra });
 
-/** A label over a value in the case's summary; the whole fact goes when its value is empty. */
-const summaryFact = (b: ContentBuilder, id: string, label: string, value: string, extra: Record<string, Record<string, unknown>> = {}) =>
-  b.el(id, 'div', { name: label, when: entry(value), styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, ...extra } }, [
-    b.text(`${id}-label`, 'dt', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-    b.text(`${id}-value`, 'dd', entry(value), { name: label, styles: { textStyle: tok('text.body'), marginInline: '0', overflowWrap: 'break-word' } })
-  ]);
-
-/** The field's focal heading: display-scale from wide up, a step heading on a tablet or phone. */
-const FOCAL_HEADING = { base: { textStyle: tok('text.h2') }, tablet: { textStyle: tok('text.h3') }, phone: { textStyle: tok('text.h3') } };
-
-/** A gap at the head of a step, there only when the step it names comes before it, so the steps descend from wide up. */
-const stepDrop = (b: ContentBuilder, id: string, size: 'space.lg' | 'space.2xl', after: string) =>
-  b.el(id, 'div', { name: 'Step drop', when: entry(after), styles: { base: { minHeight: tok(size) }, tablet: { hidden: true }, phone: { hidden: true } } }, []);
-
-/** The result's drop with no activity before it: one step under the baseline, when there is one. */
-const resultDropAfterBaseline = (b: ContentBuilder) =>
-  b.el('step-result-drop-short', 'div', { name: 'Step drop, no activity', unless: entry('field.activity'), collapseEmpty: true, styles: { tablet: { hidden: true }, phone: { hidden: true } } }, [
-    stepDrop(b, 'step-result-drop-baseline', 'space.lg', 'field.baseline')
-  ]);
-
-/**
- * One step of the case's measured panel: an index, its name and the entry's own words for it. From wide up the steps
- * share the field's width (the focal one a larger share, so a case that leaves a step empty closes up) and each starts
- * lower than the one before it, the drop drawn only for a step that is there, so the first visible step always starts
- * at the top. Stacked, a hairline in the field's ink closes each step but the result, which every case has.
- */
-const caseStep = (b: ContentBuilder, id: string, index: string, label: string, drops: string[], children: string[], opts: { when?: Condition; focal?: boolean; last?: boolean; headings?: string[] } = {}) => {
-  const { focal, last, headings, ...conditions } = opts;
-  const narrow: StyleProps = last ? {} : { paddingBlockEnd: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'border-color: currentcolor' };
-  return b.el(
-    id,
-    'div',
-    {
-      name: label,
-      ...conditions,
-      styles: {
-        base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', customCss: `flex: ${focal ? '1.4' : '1'} 1 0` },
-        tablet: narrow,
-        phone: narrow
-      }
-    },
-    [
-      ...drops,
-      b.text(`${id}-index`, 'p', index.padStart(2, '0'), { name: `${label} index`, styles: { textStyle: tok('text.eyebrow') } }),
-      ...(headings ?? [b.text(`${id}-label`, 'h2', label, { name: `${label} heading`, styles: focal ? FOCAL_HEADING : { textStyle: tok('text.h3') } })]),
-      ...children
-    ]
-  );
-};
+/** Read out, and not shown: the struck line and the size say it to the eye. */
+const HIDDEN = 'width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap';
 
 const CASE_LAYOUT = collectionLayout(
   {
     id: 'digital-marketing-case',
     name: 'Good Measure: case study',
-    description: 'A case study: the client across the page over a summary (sector, period and services beside the standfirst), the campaign’s picture beside the name, then on one solid field across the page what was stopped, struck through, over the one thing that was kept, as large as the page allows, with where it started, what we changed and the result beneath, and the story beside the facts and the people who did the work.',
+    description: 'A case study that opens on its answer: on one solid field, everything that was stopped with a line drawn through it across the page, over the one thing that was kept, as large as the page allows. The campaign follows from edge to edge with the line it ran on, then the story.',
     tags: ['case study', 'agency', 'marketing', 'evidence', 'creative'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => {
-    // The opening: the client across the page, then the summary under the heavy rule. The standfirst comes first in the
-    // reading order and steps to the right half; the facts a visitor compares hang from the start edge beside it.
-    const summary = b.el('summary', 'div', { name: 'Summary', collapseEmpty: true, styles: { base: { ...CASE_COLUMNS, rowGap: tok('space.lg'), paddingBlockStart: tok('space.lg'), ...OPENING_RULE }, tablet: { columns: 1 }, phone: { columns: 1 } } }, [
-      b.text('excerpt', 'p', entry('excerpt'), { name: 'Standfirst', when: entry('excerpt'), styles: { base: { ...at(7, 6), textStyle: tok('text.lead'), color: tok('color.text') }, tablet: { columnStart: '1', columnSpan: '1' }, phone: { columnStart: '1', columnSpan: '1' } } }),
-    ]);
-    const openingBand = band(b, 'opening', 'Opening', [
-      // The kind, and beside it the entry's own note when it is a fictional example (empty for a real case).
-      b.el('eyebrow-row', 'p', { name: 'Eyebrow', styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.sm'), textStyle: tok('text.eyebrow'), color: tok('color.brand') } } }, [
-        b.text('kind', 'span', 'Case study', { name: 'Kind' }),
-        b.text('example-note', 'span', entry('field.exampleNote'), { name: 'Example note', when: entry('field.exampleNote'), styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+    // The whole case in one breath, on the field from under the header: the client's name, everything that was stopped with
+    // one line drawn through it from edge to edge of the page, and the one thing kept, the largest words there are.
+    const GUTTERS = { paddingInline: 'max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2)' };
+    const stoppedItem = b.el('stopped-item', 'li', { name: 'Stopped' }, [b.text('stopped-what', 'span', { $item: 'what' }, { name: 'What was stopped' })]);
+    (b.nodes as Record<string, unknown>)['stopped-each'] = { id: 'stopped-each', kind: 'repeat', name: 'Each thing stopped', list: { $entry: 'field.stopped' }, children: [stoppedItem] };
+    const opening = b.el('opening', 'div', { name: 'Opening', styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl'), background: tok('color.field'), color: tok('color.on-field') } } }, [
+      b.el('title-row', 'div', { name: 'Client', styles: { base: { ...GUTTERS, layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.md'), rowGap: tok('space.2xs') } } }, [
+        b.text('title', 'h1', entry('title'), { name: 'Title', styles: { textStyle: tok('text.h2'), overflowWrap: 'break-word' } }),
+        b.text('example-note', 'span', entry('field.exampleNote'), { name: 'Example note', when: entry('field.exampleNote'), styles: { textStyle: tok('text.body') } })
       ]),
-      // The client's name at the start and the campaign beside it, running off the page's end edge.
-      b.el('title-row', 'div', { name: 'Title and picture', styles: { base: { layout: 'row', align: 'end', justify: 'space-between', gap: tok('space.xl') }, tablet: { layout: 'stack', align: 'stretch' }, phone: { layout: 'stack', align: 'stretch' } } }, [
-        b.text('title', 'h1', entry('title'), { name: 'Title', styles: { base: { textStyle: tok('text.display'), minWidth: '0', customCss: 'flex: 1 1 0', overflowWrap: 'break-word' }, tablet: { customCss: 'flex: none' }, phone: { customCss: 'flex: none' } } }),
-        b.el('picture', 'div', { name: 'Picture', when: entry('featuredImage'), styles: { base: { width: '52%', flexShrink: 0, customCss: 'margin-inline-end: calc(-1 * var(--so-container-gutter))' }, tablet: { width: 'fill', customCss: 'margin-inline-end: 0' }, phone: { width: 'fill', customCss: 'margin-inline-end: 0' } } }, [
-          b.image('image', entry('featuredImage'), { name: 'Featured picture', styles: { width: 'fill', aspectRatio: '4 / 3', objectFit: 'cover' } })
-        ])
+      b.el('stopped', 'div', { name: 'What we stopped', when: entry('field.stopped') }, [
+        b.text('stopped-label', 'h2', 'What we stopped', { name: 'Stopped label', styles: { customCss: HIDDEN } }),
+        b.el('stopped-list', 'ul', { name: 'Stopped list', styles: { base: { ...GUTTERS, layout: 'row', wrap: true, columnGap: '0.9em', rowGap: '0', textStyle: tok('text.h1'), fontSize: 'clamp(1.9rem, 1.1rem + 2.6vw, 3.5rem)', lineHeight: '1.2', customCss: 'list-style-type: none; margin: 0; background-image: linear-gradient(transparent 49%, var(--so-color-on-field) 49%, var(--so-color-on-field) 57%, transparent 57%); background-size: 100% 1.2em' } } }, ['stopped-each'])
       ]),
-      summary
-    ]);
-
-    // The case itself on the page's one solid field: before, change and after, each a step lower than the last.
-    const result = b.text('step-result-value', 'p', entry('field.result'), { name: 'Result', when: entry('field.result'), styles: { textStyle: tok('text.lead') } });
-    // The opening's own padding is the gap above the field, so the case starts one step under the summary.
-    // What was stopped, every line struck through, then the one thing kept, the largest words on the page.
-    const struck = b.el('stopped-item', 'li', { name: 'Stopped', styles: { base: { textStyle: tok('text.h1'), textDecorationLine: 'line-through', textDecorationThickness: '0.07em', overflowWrap: 'break-word' } } }, [b.text('stopped-what', 'span', { $item: 'what' }, { name: 'What was stopped' })]);
-    (b.nodes as Record<string, unknown>)['stopped-each'] = { id: 'stopped-each', kind: 'repeat', name: 'Each thing stopped', list: { $entry: 'field.stopped' }, children: [struck] };
-    const verdict = b.el('verdict', 'div', { name: 'Stopped and kept', when: entry('field.kept'), styles: { base: { ...WIDTH, layout: 'stack', gap: tok('space.xl'), paddingBlockEnd: tok('space.2xl') }, phone: { gap: tok('space.lg'), paddingBlockEnd: tok('space.xl') } } }, [
-      b.el('stopped', 'div', { name: 'What we stopped', when: entry('field.stopped'), styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
-        b.text('stopped-label', 'h2', 'What we stopped', { name: 'Stopped label', styles: { textStyle: tok('text.eyebrow') } }),
-        b.el('stopped-list', 'ul', { name: 'Stopped list', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'list-style: none; margin: 0; padding: 0' } } }, ['stopped-each'])
-      ]),
-      b.el('kept', 'div', { name: 'What we kept', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
-        b.text('kept-label', 'h2', 'What we kept', { name: 'Kept label', styles: { textStyle: tok('text.eyebrow') } }),
-        b.text('kept-what', 'p', entry('field.kept'), { name: 'What was kept', styles: { base: { textStyle: tok('text.display'), fontSize: 'clamp(4rem, 1rem + 11.5vw, 11.5rem)', lineHeight: '0.9', overflowWrap: 'break-word' } } })
-      ])
-    ]);
-    const caseField = b.el('measure', 'section', { name: 'The case', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl'), background: tok('color.field'), color: tok('color.on-field') }, phone: { paddingBlock: tok('space.2xl') } } }, [
-      verdict,
-      b.el('measure-field', 'div', { name: 'The case field', styles: { base: { ...WIDTH, layout: 'row', align: 'start', gap: tok('space.xl') }, tablet: { layout: 'stack', gap: tok('space.lg') }, phone: { layout: 'stack', gap: tok('space.lg') } } }, [
-        caseStep(b, 'step-start', '1', 'Where it started', [], [b.text('step-start-value', 'p', entry('field.baseline'), { name: 'Where it started', styles: { textStyle: tok('text.body') } })], { when: entry('field.baseline') }),
-        caseStep(b, 'step-change', '2', 'What we changed', [stepDrop(b, 'step-change-drop', 'space.lg', 'field.baseline')], [b.text('step-change-value', 'p', entry('field.activity'), { name: 'What we changed', styles: { textStyle: tok('text.lead') } })], { when: entry('field.activity'), focal: true }),
-        // With no activity before it, the result drops one step under the baseline.
-        caseStep(b, 'step-result', '3', 'Result', [stepDrop(b, 'step-result-drop', 'space.2xl', 'field.activity'), resultDropAfterBaseline(b)], [result], {
-          when: entry('field.result'),
-          last: true,
-          headings: [
-            b.text('step-result-label', 'h2', 'Result', { name: 'Result heading', when: entry('field.activity'), styles: { textStyle: tok('text.h3') } }),
-            // With no activity before it, the result takes the emphasis.
-            b.el('step-result-label-alone', 'div', { name: 'Result heading, no activity', unless: entry('field.activity'), collapseEmpty: true }, [
-              b.text('step-result-label-focal', 'h2', 'Result', { name: 'Result heading, focal', styles: FOCAL_HEADING })
-            ])
-          ]
-        })
+      b.el('kept', 'div', { name: 'What we kept', when: entry('field.kept'), styles: { base: { ...GUTTERS } } }, [
+        b.text('kept-label', 'h2', 'What we kept', { name: 'Kept label', styles: { customCss: HIDDEN } }),
+        b.text('kept-what', 'p', entry('field.kept'), { name: 'What was kept', styles: { base: { textStyle: tok('text.display'), fontSize: 'clamp(3.6rem, 1.1rem + 9.4vw, 9.5rem)', lineHeight: '0.92', overflowWrap: 'break-word' } } })
       ])
     ]);
 
-    // The story beside the people who did the work: the credits in a rail at the start edge, held in view while the
-    // text beside it scrolls; on a tablet or phone they come first, over the text.
-    const credits = b.el('credits', 'aside', { name: 'Facts and people', collapseEmpty: true, styles: { base: { ...at(1, 4), layout: 'stack', gap: tok('space.sm'), ...OPENING_RULE, paddingBlockStart: tok('space.md'), position: 'sticky', top: 'calc(var(--so-header-offset, 4.5rem) + 1.5rem)', alignSelf: 'start' }, tablet: { columnStart: '1', columnSpan: '1', position: 'static' }, phone: { columnStart: '1', columnSpan: '1', position: 'static' } } }, [
-      b.el('credits-people', 'div', { name: 'Who did what', when: entry('field.owner'), styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
-        b.text('credits-label', 'h2', 'Who did what', { name: 'Who did what label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-        b.text('credits-value', 'p', entry('field.owner'), { name: 'Who did what', styles: { textStyle: tok('text.body') } })
-      ]),
-      b.el('summary-facts', 'dl', { name: 'At a glance', collapseEmpty: true, styles: { base: { layout: 'stack', customCss: 'margin-block: 0' }, phone: { layout: 'grid', columns: 2, columnGap: tok('space.md') } } }, [
-        summaryFact(b, 'fact-sector', 'Sector', 'field.sector'),
-        summaryFact(b, 'fact-period', 'Period', 'field.period'),
-        summaryFact(b, 'fact-services', 'Services used', 'categories', { phone: { columnSpan: '2' } }),
-        // With no result supplied, the page says so here, among the facts, rather than giving its absence a step.
-        b.el('fact-no-result', 'div', { name: 'No result', unless: entry('field.result'), styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, phone: { columnSpan: '2' } } }, [
-          b.text('fact-no-result-label', 'dt', 'Figures', { name: 'Figures label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-          b.text('fact-no-result-value', 'dd', 'None published for this case', { name: 'No result note', styles: { textStyle: tok('text.body'), marginInline: '0' } })
-        ])
+    // The campaign itself, across the page and touching the field, with the line it ran on and what changed beneath it in the field's two colours, turned over.
+    const picture = b.el('picture', 'div', { name: 'Picture', when: entry('featuredImage') }, [
+      b.image('image', entry('featuredImage'), { name: 'Featured picture', styles: { base: { width: 'fill', aspectRatio: '12 / 5', objectFit: 'cover' }, phone: { aspectRatio: '1 / 1' } } })
+    ]);
+    const campaign = b.el('campaign', 'section', { name: 'The campaign', collapseEmpty: true, styles: { base: { background: tok('color.on-field'), color: tok('color.field') } } }, [
+      b.el('campaign-inner', 'div', { name: 'The campaign (content)', when: entry('field.activity'), styles: { base: { ...GUTTERS, layout: 'stack', gap: tok('space.lg'), paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+        b.text('campaign-line', 'p', entry('field.campaignLine'), { name: 'The line it ran on', when: entry('field.campaignLine'), styles: { textStyle: tok('text.h1'), overflowWrap: 'break-word' } }),
+        b.text('campaign-activity', 'p', entry('field.activity'), { name: 'What we changed', styles: { textStyle: tok('text.lead'), maxWidth: '34em' } })
       ])
     ]);
-    const story = b.el('story', 'div', { name: 'Story', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('story-columns', 'div', { name: 'Story columns', collapseEmpty: true, styles: { base: { ...WIDTH, ...CASE_COLUMNS, rowGap: tok('space.xl') }, tablet: { columns: 1 }, phone: { columns: 1 } } }, [
-        credits,
-        b.el('reading', 'div', { name: 'Text', when: entry('body'), styles: { base: at(5, 8), tablet: { columnStart: '1', columnSpan: '1' }, phone: { columnStart: '1', columnSpan: '1' } } }, [b.rich('body', entry('body'), { name: 'Text', styles: { desktop: { customCss: 'columns: 2; column-gap: 3rem' } } })])
+
+    // Where it stands after: only what a client has verified.
+    const result = b.el('result', 'section', { name: 'Result', when: entry('field.result'), styles: { base: { ...GUTTERS, layout: 'stack', gap: tok('space.sm'), paddingBlockStart: tok('space.2xl') } } }, [
+      b.text('result-label', 'h2', 'Result', { name: 'Result heading', styles: { textStyle: tok('text.h3') } }),
+      b.text('result-value', 'p', entry('field.result'), { name: 'Result', styles: { textStyle: tok('text.h2') } })
+    ]);
+
+    // How it began, then the story in one column, and who did the work in plain words after it.
+    const story = b.el('story', 'div', { name: 'Story', collapseEmpty: true, styles: { base: { ...GUTTERS, paddingBlockStart: tok('space.2xl') } } }, [
+      b.el('story-columns', 'div', { name: 'Story columns', collapseEmpty: true, styles: { base: { ...CASE_COLUMNS, rowGap: tok('space.lg') }, tablet: { columns: 1 }, phone: { columns: 1 } } }, [
+        b.text('baseline', 'p', entry('field.baseline'), { name: 'Where it started', when: entry('field.baseline'), styles: { base: { ...at(1, 5), textStyle: tok('text.h3') }, tablet: { columnStart: '1', columnSpan: '1' }, phone: { columnStart: '1', columnSpan: '1' } } }),
+        b.el('reading', 'div', { name: 'Text', collapseEmpty: true, styles: { base: { ...at(7, 6), layout: 'stack', gap: tok('space.lg') }, tablet: { columnStart: '1', columnSpan: '1' }, phone: { columnStart: '1', columnSpan: '1' } } }, [
+          b.rich('body', entry('body'), { name: 'Text' }),
+          b.el('credits', 'div', { name: 'Who and when', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+            b.text('credits-value', 'p', entry('field.owner'), { name: 'Who did what', when: entry('field.owner') }),
+            b.text('credits-sector', 'p', entry('field.sector'), { name: 'Sector', when: entry('field.sector') }),
+            b.text('credits-period', 'p', entry('field.period'), { name: 'Period', when: entry('field.period') })
+          ])
+        ])
       ])
     ]);
 
     return [
       b.el('case', 'article', { name: 'Case study' }, [
-        openingBand,
-        caseField,
+        opening,
+        picture,
+        campaign,
+        result,
         story,
         enquiryRow(b, 'Thirty minutes on a problem like this one.', 'Request a discovery call', pageLink('contact'), 'strip', CALL_NOTE),
         entryNav(b, 'Next case', 'Previous case', { label: 'All case studies', link: collectionLink('cases') })
