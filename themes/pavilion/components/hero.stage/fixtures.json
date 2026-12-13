@@ -1,0 +1,354 @@
+{
+	"two-dates": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"three-dates": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"days": [
+				{
+					"id": "d1",
+					"date": "7",
+					"day": "Friday",
+					"note": "Doors at 18:00",
+					"crew": "paint"
+				},
+				{
+					"id": "d2",
+					"date": "8",
+					"day": "Saturday",
+					"note": "First talk at 9:30",
+					"crew": "sweep"
+				},
+				{
+					"id": "d3",
+					"date": "9",
+					"day": "Sunday",
+					"note": "Walks from 10:00",
+					"crew": "push"
+				}
+			]
+		}
+	},
+	"one-date": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"days": [
+				{
+					"id": "d1",
+					"date": "21",
+					"day": "Saturday",
+					"note": "Gates open at 11:00",
+					"crew": "push"
+				}
+			]
+		}
+	},
+	"a-range": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"days": [
+				{
+					"id": "d1",
+					"date": "3–10",
+					"day": "August",
+					"note": "A week by the water",
+					"crew": "sweep"
+				}
+			]
+		}
+	},
+	"nobody": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"days": [
+				{
+					"id": "d1",
+					"date": "18",
+					"day": "Thursday",
+					"note": "",
+					"crew": "none"
+				},
+				{
+					"id": "d2",
+					"date": "19",
+					"day": "Friday",
+					"note": "",
+					"crew": "none"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"heading": "Internationale Zusammenarbeit für Gemeinschaftseinrichtungen und Nachbarschaftshilfe",
+			"lead": "A longer introduction that runs to three or four lines beside the heading, with a figure such as 1,250 and words of every length, to show how the opening holds it.",
+			"days": [
+				{
+					"id": "d1",
+					"date": "28",
+					"day": "Donnerstagnachmittag",
+					"note": "Eröffnungsveranstaltung mit Begrüßung um 9:30 im großen Saal",
+					"crew": "paint"
+				},
+				{
+					"id": "d2",
+					"date": "29",
+					"day": "Freitag",
+					"note": "",
+					"crew": "push"
+				}
+			]
+		}
+	},
+	"dates-only": {
+		"props": {
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"heading": "Internationale Zusammenarbeit für Gemeinschaftseinrichtungen und Nachbarschaftshilfe",
+			"lead": "A longer introduction that runs to three or four lines beside the heading, with a figure such as 1,250 and words of every length, to show how the opening holds it.",
+			"days": [
+				{
+					"id": "d1",
+					"date": "28",
+					"day": "Donnerstagnachmittag",
+					"note": "Eröffnungsveranstaltung mit Begrüßung um 9:30 im großen Saal",
+					"crew": "paint"
+				},
+				{
+					"id": "d2",
+					"date": "29",
+					"day": "Freitag",
+					"note": "",
+					"crew": "push"
+				}
+			]
+		},
+		"overrides": {
+			"top": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"heading": "Internationale Zusammenarbeit für Gemeinschaftseinrichtungen und Nachbarschaftshilfe",
+			"lead": "A longer introduction that runs to three or four lines beside the heading, with a figure such as 1,250 and words of every length, to show how the opening holds it.",
+			"days": [
+				{
+					"id": "d1",
+					"date": "28",
+					"day": "Donnerstagnachmittag",
+					"note": "Eröffnungsveranstaltung mit Begrüßung um 9:30 im großen Saal",
+					"crew": "paint"
+				},
+				{
+					"id": "d2",
+					"date": "29",
+					"day": "Freitag",
+					"note": "",
+					"crew": "push"
+				}
+			]
+		},
+		"overrides": {
+			"top": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "96px",
+					"minHeight": "1000px"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": "80px"
+				}
+			},
+			"top": {
+				"base": {
+					"rowGap": "64px"
+				}
+			},
+			"titleColumn": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			},
+			"copyColumn": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"actions": {
+				"base": {
+					"gap": "48px"
+				}
+			},
+			"primaryAction": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"front": {
+				"base": {
+					"paddingBlock": "56px"
+				}
+			}
+		}
+	},
+	"letters": {
+		"props": {
+			"eyebrow": "March 2027, The Quay Hall",
+			"primaryLabel": "See both days",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Registration details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"days": [
+				{
+					"id": "d1",
+					"date": "WED",
+					"day": "Wednesday",
+					"note": "Doors at 18:00",
+					"crew": "paint"
+				},
+				{
+					"id": "d2",
+					"date": "31",
+					"day": "Thursday",
+					"note": "",
+					"crew": "push"
+				}
+			]
+		}
+	}
+}

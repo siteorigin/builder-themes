@@ -1,0 +1,538 @@
+{
+	"componentId": "hero.stage",
+	"contractVersion": 1,
+	"name": "Dates on the stage",
+	"description": "An opening for an event that is led by its dates: one to three dates as giant numbers on a stage, the crew still at work on them, with each day and its first words on the front of the stage. For conferences, festivals, fairs and open weekends.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"dates",
+		"conference",
+		"event",
+		"festival",
+		"stage",
+		"save the date",
+		"programme"
+	],
+	"icon": "calendar-days",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Two days on running places people share",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "Talks and workshops for people who run halls, local groups and community services.",
+			"group": "Text",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary link label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"days": {
+			"type": "list",
+			"label": "Dates",
+			"itemLabel": "Date",
+			"min": 1,
+			"max": 3,
+			"titleField": "day",
+			"sampleDefault": true,
+			"fields": {
+				"date": {
+					"type": "string",
+					"label": "Date",
+					"default": "20",
+					"sampleDefault": true,
+					"description": "The number, as large as the stage allows, such as 18. Keep it to four characters or fewer."
+				},
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "Saturday",
+					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Text",
+					"default": "",
+					"description": "Optional, such as Opening keynote at 9:30."
+				},
+				"crew": {
+					"type": "enum",
+					"label": "At work on it",
+					"default": "sweep",
+					"options": [
+						{
+							"value": "paint",
+							"label": "Painter on a ladder"
+						},
+						{
+							"value": "push",
+							"label": "One last push upright"
+						},
+						{
+							"value": "sweep",
+							"label": "Sweeping up"
+						},
+						{
+							"value": "none",
+							"label": "Nobody"
+						}
+					]
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"date": "18",
+					"day": "Thursday",
+					"note": "Opening keynote at 9:30",
+					"crew": "paint"
+				},
+				{
+					"id": "item-2",
+					"date": "19",
+					"day": "Friday",
+					"note": "First session at 9:45",
+					"crew": "push"
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"days.day",
+		"days.note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "top",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "titleColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "copyColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "primaryAction",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "plain",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-row",
+									"list": "days",
+									"children": [
+										{
+											"kind": "element",
+											"id": "day",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "date",
+													"tag": "p",
+													"text": {
+														"$item": "date"
+													},
+													"when": {
+														"$item": "date"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "front",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "name",
+															"tag": "p",
+															"text": {
+																"$item": "day"
+															},
+															"when": {
+																"$item": "day"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "note",
+															"tag": "p",
+															"text": {
+																"$item": "note"
+															},
+															"when": {
+																"$item": "note"
+															}
+														}
+													]
+												}
+											],
+											"when": {
+												"$item": "date"
+											}
+										}
+									]
+								}
+							],
+							"when": {
+								"$prop": "days"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"top": {
+			"nodeId": "top",
+			"label": "Heading and introduction",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--stage-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the introduction, from tablet up.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						},
+						{
+							"value": 8,
+							"label": "Widest heading"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading side",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Introduction side",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"primaryAction": {
+			"nodeId": "primaryAction",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Dates",
+			"styleControls": []
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day on the stage",
+			"styleControls": [],
+			"list": "days"
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date",
+			"styleControls": [
+				"color"
+			],
+			"list": "days"
+		},
+		"front": {
+			"nodeId": "front",
+			"label": "Front of the stage",
+			"styleControls": [
+				"paddingBlock",
+				"color"
+			],
+			"list": "days"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Day",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "days"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "days"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and introduction",
+			"part": "top",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"copyColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {},
+	"examples": []
+}

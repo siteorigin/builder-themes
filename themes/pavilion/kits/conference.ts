@@ -202,28 +202,22 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: two days of sessions on running shared places, in Alder Bridge.' }, (b) => [
-        // The forum's opening is led by its date, large on its own cell (joined across its dash, so it never breaks after it),
-        // with the place under it and the hall in session across the foot. Its action goes to the two days below; booking
-        // is the provider's, so the quieter link leads to the registration details.
-        b.place('hero.split', {
-          eyebrow: 'The Quay Hall, Alder Bridge',
+        // The forum's opening is its two dates, as large as the page allows, still being put up on the stage: one is getting
+        // its last coat of paint, the other a push upright. The first action goes to the two days below; booking is the
+        // provider's, so the quieter link leads to the registration details.
+        b.place('hero.stage', {
+          eyebrow: `${SHORT_RANGE}, The Quay Hall, Alder Bridge`,
           heading: 'Two days on running places people share',
           lead: 'Talks and workshops for people who run halls, local groups and community services.',
           primaryLabel: 'See both days',
           primaryLink: { type: 'anchor', target: 'both-days' },
           secondaryLabel: 'Registration details',
           secondaryLink: pageLink('register'),
-          dateLabel: 'Thursday and Friday',
-          dateDay: SHORT_RANGE.split(' ')[0].replace('–', '\u2060–\u2060'),
-          dateTime: SHORT_RANGE.split(' ').slice(1).join(' '),
-          facts: [
-            { label: 'Thursday', value: 'Opening keynote at 9:30' },
-            { label: 'Friday', value: 'First session at 9:45' },
-            { label: 'Where', value: 'The Quay Hall, Alder Bridge' }
-          ],
-          note: '',
-          image: sampleImage('conference-session')
-        }, { variant: { layout: 'stage' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+          days: [
+            { date: passDay(DAY1).date, day: passDay(DAY1).day, note: 'Opening keynote at 9:30', crew: 'paint' },
+            { date: passDay(DAY2).date, day: passDay(DAY2).day, note: 'First session at 9:45', crew: 'push' }
+          ]
+        }),
         // The agenda leads the page: both days side by side, every session time first, from the sessions collection. The
         // hero's second action jumps here (a phone reaches it a screen and more down); the full programme is below it.
         connectSessions(b, b.place('content.schedule', {

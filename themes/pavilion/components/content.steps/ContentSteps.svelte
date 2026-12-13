@@ -635,39 +635,35 @@
 	.steps__text:where(.steps--layout-drawn.steps--tone-opening *) {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
-	@media (max-width: 1023.98px) {
+	/* Every drawing stands on ground that runs to both edges of the page, with its words under it. */
+	.steps__scene {
+		display: grid;
+		grid-column: 1 / -1;
+		align-self: stretch;
+		align-items: end;
+	}
+	.steps__scene::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: -100vw;
+		border-block-start: 4px solid var(--steps-ink);
+	}
+	.steps__step:where(.steps--layout-drawn *) {
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		row-gap: var(--so-space-md);
+	}
+	/* On a phone they follow one another down the page, first at one side and then at the other. */
+	@media (max-width: 767.98px) {
 		.steps__list:where(.steps--layout-drawn *) {
-			--steps-gap: var(--so-space-lg);
-		}
-		.steps__step:where(.steps--layout-drawn *) {
-			grid-template-columns: minmax(6.5rem, 2fr) auto minmax(0, 5fr);
-			column-gap: var(--so-space-sm);
-			align-items: end;
-		}
-		.steps__marker:where(.steps--layout-drawn *),
-		.steps__content:where(.steps--layout-drawn *) {
-			align-self: start;
-		}
-		/* The ground runs on under the words, to the edge of the page. */
-		.steps__scene::after {
-			content: '';
-			position: absolute;
-			inset-block-start: 100%;
-			inset-inline: -100vw;
-			border-block-start: 4px solid var(--steps-ink);
-		}
-		.steps__content:where(.steps--layout-drawn *) {
-			padding-block-end: var(--so-space-md);
+			--steps-gap: var(--so-space-xl);
 		}
 		.steps__drawing {
-			max-width: 12rem;
+			width: 56%;
 		}
-	}
-	/* The narrowest phones: a smaller drawing, and the room to the words. */
-	@media (max-width: 379.98px) {
-		.steps__step:where(.steps--layout-drawn *) {
-			grid-template-columns: 4.75rem auto minmax(0, 1fr);
-			column-gap: var(--so-space-xs);
+		.steps__drawing:where(.steps__step:nth-child(even) *) {
+			margin-inline-start: auto;
 		}
 	}
 	@media (forced-colors: active) {
@@ -685,50 +681,39 @@
 			stroke: CanvasText;
 		}
 	}
-	@media (min-width: 1024px) {
+	/* From tablet up they share the ground: two or three to a row, then all of four, the drawings in one row and the
+	   words in the next, so the ground is one line whatever room a step is given. */
+	@media (min-width: 768px) {
 		.steps__list:where(.steps--layout-drawn *) {
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
-			grid-template-rows: auto auto;
-			gap: 0;
-		}
-		.steps__list:where(.steps--layout-drawn .steps__list--threes, .steps--layout-drawn .steps__list--fours) {
 			grid-auto-flow: row;
-			grid-template-rows: none;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			row-gap: var(--so-space-2xl);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-2xl) 0;
 		}
-		.steps__list:where(.steps--layout-drawn .steps__list--fours) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+		.steps__list:where(.steps--layout-drawn .steps__list--threes, .steps--layout-drawn :has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		.steps__step:where(.steps--layout-drawn *) {
-			/* The drawings share a row and the words the next, so the ground is one line whatever room a step is given. */
 			grid-row: span 2;
 			grid-template-rows: subgrid;
-			grid-template-columns: auto minmax(0, 1fr);
-			column-gap: var(--so-space-sm);
 			row-gap: var(--so-space-lg);
 		}
-		.steps__scene {
-			display: grid;
-			grid-column: 1 / -1;
-			align-self: stretch;
-			align-items: end;
-			padding-inline-end: var(--so-space-lg);
-		}
-		.steps__scene::after {
-			content: '';
-			position: absolute;
-			inset-block-start: 100%;
-			inset-inline: -100vw;
-			border-block-start: 4px solid var(--steps-ink);
-		}
+		.steps__scene,
 		.steps__content:where(.steps--layout-drawn *) {
 			padding-inline-end: var(--so-space-lg);
 		}
-		/* Four or fewer have the line to themselves, and stand larger on it. */
+		/* Four or fewer stand larger on their line. */
 		.steps__drawing:where(.steps__list--row *) {
 			max-width: 22rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		.steps__list:where(.steps--layout-drawn .steps__list--row) {
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-template: auto auto / none;
+		}
+		.steps__list:where(.steps--layout-drawn .steps__list--fours) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
 
