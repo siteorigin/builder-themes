@@ -2,7 +2,7 @@
 	"componentId": "media.embed",
 	"contractVersion": 1,
 	"name": "Embed",
-	"description": "Content from another site in a sandboxed frame under an optional heading: a booking calendar (Cal.com, Calendly, Acuity, OpenTable), an audio player (Spotify, Bandcamp, Apple Podcasts) or a newsletter form. Paste its HTTPS address or embed code. Visitors see a Show button naming the content and its site; the content loads only when they press it, unless the placement loads it at once.",
+	"description": "Show a booking calendar or another embedded service beside an introduction. Include a direct link in the notes so guests can use the service on its own site.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -32,7 +32,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -122,7 +123,16 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"rules": [
+				{
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
@@ -190,6 +200,14 @@
 				"maxWidth"
 			]
 		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Notes",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Frame",
@@ -199,13 +217,26 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stack",
+			"options": {
+				"stack": {
+					"label": "Introduction above"
+				},
+				"beside": {
+					"label": "Introduction beside"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -216,5 +247,145 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"slots": {
+		"notes": {
+			"label": "Below the introduction",
+			"description": "A direct link, contact details or help using the service.",
+			"primitives": [
+				"text",
+				"link",
+				"image",
+				"icon",
+				"divider"
+			],
+			"componentIds": [
+				"block.facts",
+				"block.download",
+				"block.callout"
+			],
+			"max": 5
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"embed-section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"embed-section__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"embed-section__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"embed-section__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.eyebrow"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"embed-section__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"embed-section__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.lead"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"embed-section__notes"
+								],
+								"part": "notes",
+								"slot": "notes"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

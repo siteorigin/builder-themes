@@ -27,5 +27,167 @@
 			"latitude": "",
 			"longitude": ""
 		}
+	},
+	"only-address": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "",
+			"longitude": "",
+			"title": "The ferry landing",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office."
+		}
+	},
+	"one-coordinate": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "",
+			"title": "The ferry landing",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office."
+		}
+	},
+	"coordinates": {
+		"props": {
+			"address": "",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office."
+		}
+	},
+	"google-coordinates": {
+		"props": {
+			"address": "",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "The ferry landing",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office.",
+			"provider": "google"
+		}
+	},
+	"out-of-range": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "87.2",
+			"longitude": "-181.3",
+			"title": "The ferry landing",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office."
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"long-words": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "FieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDusk",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office."
+		}
+	},
+	"rtl": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "دليل الزيارة قبل الوصول",
+			"eyebrow": "على الساحل",
+			"heading": "دليل الزيارة",
+			"lead": "يبدأ الطريق عند نهاية الشارع ويصل إلى الشاطئ."
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "The ferry landing",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "The ferry landing",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"beside": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "The ferry landing",
+			"eyebrow": "Visitor guide",
+			"heading": "Meet at the landing",
+			"lead": "Follow the harbourside on foot. We meet at the foot of the ramp, just past the ticket office."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Ask the guide about step-free routes."
+				}
+			]
+		}
+	},
+	"without-intro": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "The ferry landing",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "The coast path",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "beside"
+		}
 	}
 }

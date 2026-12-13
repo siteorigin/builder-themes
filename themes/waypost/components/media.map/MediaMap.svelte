@@ -1,13 +1,5 @@
 <script>
-	/**
-	 * Map, plain: an eyebrow, a heading and supporting copy, then one place on an OpenStreetMap or Google Maps map in the
-	 * site's runtime map frame, with its address and a link to directions. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 *
-	 * The frame shows a placeholder with a Show map button that names the place and the provider, and loads the
-	 * provider's map only when a visitor presses it; the directions link works without it. Settings that name no place
-	 * show no map.
-	 */
+	import { readMap } from '../runtime/map.js';
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
@@ -21,7 +13,9 @@
 		latitude = '',
 		longitude = '',
 		title = '',
+		variant_layout = 'stack',
 		variant_tone = 'default',
+		slot_notes = undefined,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -30,9 +24,11 @@
 		so_editing = false,
 		class: className = ''
 	} = $props();
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	// With no place to show, a heading over nothing is left out too, unless it is the page's own title.
-	const standing = $derived(has(address) || (has(latitude) && has(longitude)) || so_editing || (hasIntro && headingLevel === 'h1'));
+
+	const ready = $derived(readMap({ provider, address, latitude, longitude }));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || slot_notes);
+	// Keep a page title and independently authored notes even if the source has been removed.
+	const standing = $derived(ready || so_editing || slot_notes || (has(heading) && headingLevel === 'h1'));
 </script>
 
 {#if standing}
@@ -40,7 +36,7 @@
 		class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
-		<div class={['map-section__inner', so_o?.container]}>
+		<div class={['map-section__inner', variant_layout === 'beside' && hasIntro && (ready || so_editing) && 'map-section__inner--beside', so_o?.container]}>
 			{#if hasIntro}
 				<div class={['map-section__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -48,11 +44,18 @@
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if slot_notes}
+						<div class={['map-section__notes', so_o?.notes]}>
+							{@render slot_notes()}
+						</div>
+					{/if}
 				</div>
 			{/if}
-			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+			<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -61,31 +64,31 @@
 		color: var(--so-color-text);
 		--map-section-muted: var(--so-color-muted);
 		--map-section-accent: var(--so-color-brand);
-		--map-section-rule: var(--so-color-border);
 	}
 	:where(.map-section--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 		--map-section-muted: var(--so-color-muted);
 		--map-section-accent: var(--so-color-brand);
-		--map-section-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	:where(.map-section--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-		--map-section-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--map-section-muted: var(--so-color-on-inverse);
 		--map-section-accent: var(--so-color-accent);
-		--map-section-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
 	}
 
 	.map-section {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
+		container-type: inline-size;
+		overflow-wrap: anywhere;
 	}
 	.map-section__inner {
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
 		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
@@ -95,6 +98,21 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
+	}
+	.map-section__notes {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		margin-block-start: var(--so-space-sm);
+	}
+	@container (min-width: 48rem) {
+		.map-section__inner:where(.map-section__inner--beside) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		}
+		:where(.map-section__inner--beside) .map-section__intro {
+			padding-block-start: var(--so-space-lg);
+			border-block-start: 1px solid currentColor;
+		}
 	}
 	.map-section__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -123,11 +141,5 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--map-section-muted);
-	}
-
-	:where(.map-section__inner) :global(.map-section__map) {
-		border-radius: var(--so-radius-sm);
-		overflow: hidden;
-		border: 1px solid var(--map-section-rule);
 	}
 </style>

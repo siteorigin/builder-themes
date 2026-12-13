@@ -20,10 +20,11 @@
 	},
 	"square": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"url": "https://example.com/embed",
-			"title": "A title for the content",
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date.",
 			"size": "1:1"
 		}
 	},
@@ -32,6 +33,151 @@
 			"heading": "A heading for this section",
 			"lead": "A sentence or two that introduces this section.",
 			"url": ""
+		}
+	},
+	"inline": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date.",
+			"clickToLoad": false,
+			"size": "fixed",
+			"height": 640
+		}
+	},
+	"standard": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date.",
+			"size": "4:3"
+		}
+	},
+	"smallest": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date.",
+			"size": "fixed",
+			"height": 100
+		}
+	},
+	"pasted": {
+		"props": {
+			"url": "<iframe src=\"https://example.com/tours\"></iframe>",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date."
+		}
+	},
+	"invalid": {
+		"props": {
+			"url": "calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date."
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"long-words": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "FieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDusk",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date."
+		}
+	},
+	"rtl": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "دليل الزيارة قبل الوصول",
+			"eyebrow": "على الساحل",
+			"heading": "دليل الزيارة",
+			"lead": "يبدأ الطريق عند نهاية الشارع ويصل إلى الشاطئ."
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"beside": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "Visitor guide",
+			"heading": "Walking dates",
+			"lead": "Choose a day to see which walks have space. Contact the guide if you need a different date."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Ask the guide about step-free routes."
+				}
+			]
+		}
+	},
+	"without-intro": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "The coast path",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "beside"
 		}
 	}
 }

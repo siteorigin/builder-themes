@@ -2,7 +2,7 @@
 	"componentId": "block.map",
 	"contractVersion": 1,
 	"name": "Compact map",
-	"description": "One place on an OpenStreetMap or Google Maps map with its address, a Get directions link and an optional caption, sized to its column. The map loads from the provider only when a visitor presses Show map. Use beside contact details or opening hours.",
+	"description": "The meeting point with an address, a directions link and a map loaded on request. Use it inside a column or a section.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -114,7 +114,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Plain"
+					"label": "On the surrounding background"
 				},
 				"card": {
 					"label": "Card"
