@@ -1,8 +1,8 @@
 {
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
-	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Quote or shop note",
+	"description": "One note or attributed quotation. Add a portrait or initials and keep a credit, a page link and a disclosure with the words.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -11,32 +11,39 @@
 		"client",
 		"feedback",
 		"card",
-		"block"
+		"block",
+		"shop note",
+		"advice",
+		"source"
 	],
 	"icon": "message-square-quote",
 	"properties": {
 		"quote": {
 			"type": "string",
-			"label": "Quote",
-			"default": "A short quote from a client, in their own words.",
+			"label": "Words",
+			"default": "Start at the seam on top of the shoulder. Run the tape down to the end of the cuff.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 880,
+			"description": "Use a customer’s words only with permission. Include their source and any relevant disclosure."
 		},
 		"name": {
 			"type": "string",
-			"label": "Name",
-			"default": "Client name",
-			"sampleDefault": true
+			"label": "Name or subject",
+			"default": "Sleeve",
+			"sampleDefault": true,
+			"maxLength": 112
 		},
 		"role": {
 			"type": "string",
-			"label": "Role or project",
-			"default": "What they had done",
-			"sampleDefault": true
+			"label": "Role or detail",
+			"default": "Shoulder to cuff",
+			"sampleDefault": true,
+			"maxLength": 142
 		},
 		"portrait": {
 			"type": "image",
-			"label": "Portrait",
+			"label": "Portrait or detail picture",
 			"default": {
 				"assetId": null,
 				"alt": ""
@@ -45,15 +52,16 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
-			"description": "Shown in a disc in place of the portrait when there is none.",
-			"sampleDefault": true
+			"default": "",
+			"description": "Shown when there is no picture. One to four letters.",
+			"maxLength": 4
 		},
 		"sourceLabel": {
 			"type": "string",
-			"label": "Source link label",
+			"label": "Source or link text",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "A credit, a date or the name of the page below.",
+			"maxLength": 120
 		},
 		"sourceLink": {
 			"type": "link",
@@ -66,9 +74,9 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote: replace it with a client’s own words, used with their permission.",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true
+			"maxLength": 380
 		}
 	},
 	"copyFields": [
@@ -108,7 +116,7 @@
 					"children": [
 						{
 							"kind": "text",
-							"id": "md-name",
+							"id": "name",
 							"tag": "p",
 							"text": {
 								"$prop": "name"
@@ -116,10 +124,21 @@
 						},
 						{
 							"kind": "text",
-							"id": "md-role",
+							"id": "role",
 							"tag": "p",
 							"text": {
 								"$prop": "role"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-credit",
+							"text": {
+								"$prop": "sourceLabel"
+							},
+							"tag": "span",
+							"unless": {
+								"$prop": "sourceLink"
 							}
 						},
 						{
@@ -133,12 +152,12 @@
 							},
 							"appearance": "text",
 							"when": {
-								"$prop": "sourceLabel"
+								"$prop": "sourceLink"
 							}
 						},
 						{
 							"kind": "text",
-							"id": "md-disclosure",
+							"id": "disclosure",
 							"tag": "p",
 							"text": {
 								"$prop": "disclosure"
@@ -146,7 +165,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "quote"
+			}
 		}
 	},
 	"parts": {
@@ -168,7 +190,8 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"hidden"
 			]
 		},
 		"quoteBody": {
@@ -196,19 +219,54 @@
 		},
 		"portrait": {
 			"nodeId": "portrait",
-			"label": "Portrait",
+			"label": "Portrait or detail",
 			"styleControls": [
-				"width",
-				"radius",
+				"aspectRatio",
+				"objectPosition",
+				"objectFit",
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"width",
+				"radius"
 			]
 		},
 		"source": {
 			"nodeId": "source",
-			"label": "Source link"
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name or subject",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role or detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -240,6 +298,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"voice": {
+			"label": "Format",
+			"prop": "variant_voice",
+			"default": "note",
+			"options": {
+				"note": {
+					"label": "Shop note"
+				},
+				"quote": {
+					"label": "Quotation"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -253,5 +324,163 @@
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"clippedPictures": [
+		"portrait"
+	],
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"testimonial"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.surface"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"testimonial__body"
+				],
+				"part": "quoteBody",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"testimonial__quote"
+						],
+						"part": "quote",
+						"rules": {
+							"base": {
+								"textStyle": "text.lead"
+							},
+							"size-featured": {
+								"textStyle": "text.h2"
+							}
+						},
+						"text": {
+							"prop": "quote"
+						}
+					}
+				]
+			},
+			{
+				"tag": "figcaption",
+				"classes": [
+					"testimonial__attribution"
+				],
+				"part": "attribution",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"testimonial__byline"
+						],
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"testimonial__speaker"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"testimonial__person"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"testimonial__name"
+												],
+												"part": "name",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow"
+													}
+												},
+												"text": {
+													"prop": "name"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"testimonial__role"
+												],
+												"part": "role",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"prop": "role"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"testimonial__disclosure"
+						],
+						"part": "disclosure",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								},
+								"opacity": 0.84
+							}
+						},
+						"text": {
+							"prop": "disclosure"
+						}
+					}
+				]
+			}
+		]
+	}
 }
