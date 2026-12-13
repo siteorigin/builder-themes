@@ -1,0 +1,1200 @@
+{
+	"second": {
+		"props": {
+			"initialPlatform": "second",
+			"eyebrow": "Taskline",
+			"actionLabel": "Read the keyboard guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"layout": "rows",
+			"keys": "caps",
+			"tone": "default"
+		}
+	},
+	"compare": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "",
+					"action": "Zoom in",
+					"note": "",
+					"keys": "Command + +",
+					"otherKeys": "Ctrl++"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "",
+					"action": "Zoom out",
+					"note": "",
+					"keys": "Cmd + -",
+					"otherKeys": "Ctrl+-"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "",
+					"action": "Open settings",
+					"note": "",
+					"keys": "⌘ + ,",
+					"otherKeys": "Ctrl + ,"
+				},
+				{
+					"id": "shortcut-4",
+					"context": "",
+					"action": "Go back one page",
+					"note": "",
+					"keys": "Shift + Page Up",
+					"otherKeys": "Shift + Page Up"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "",
+					"action": "Go to beginning",
+					"note": "",
+					"keys": "⌘+⇧+↑",
+					"otherKeys": "Ctrl + Shift + Home"
+				},
+				{
+					"id": "shortcut-6",
+					"context": "",
+					"action": "Insert date",
+					"note": "",
+					"keys": "⌘ + ;",
+					"otherKeys": "Ctrl + ;"
+				}
+			],
+			"switchPlatforms": false
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:keySize": 44,
+					"var:rowSpace": 150,
+					"var:actionShare": 4
+				}
+			}
+		}
+	},
+	"two-columns": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "",
+					"action": "Zoom in",
+					"note": "",
+					"keys": "Command + +",
+					"otherKeys": "Ctrl++"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "",
+					"action": "Zoom out",
+					"note": "",
+					"keys": "Cmd + -",
+					"otherKeys": "Ctrl+-"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "",
+					"action": "Open settings",
+					"note": "",
+					"keys": "⌘ + ,",
+					"otherKeys": "Ctrl + ,"
+				},
+				{
+					"id": "shortcut-4",
+					"context": "",
+					"action": "Go back one page",
+					"note": "",
+					"keys": "Shift + Page Up",
+					"otherKeys": "Shift + Page Up"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "",
+					"action": "Go to beginning",
+					"note": "",
+					"keys": "⌘+⇧+↑",
+					"otherKeys": "Ctrl + Shift + Home"
+				},
+				{
+					"id": "shortcut-6",
+					"context": "",
+					"action": "Insert date",
+					"note": "",
+					"keys": "⌘ + ;",
+					"otherKeys": "Ctrl + ;"
+				}
+			],
+			"actionLabel": "Read the keyboard guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"plain": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "",
+					"action": "Zoom in",
+					"note": "",
+					"keys": "Command + +",
+					"otherKeys": "Ctrl++"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "",
+					"action": "Zoom out",
+					"note": "",
+					"keys": "Cmd + -",
+					"otherKeys": "Ctrl+-"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "",
+					"action": "Open settings",
+					"note": "",
+					"keys": "⌘ + ,",
+					"otherKeys": "Ctrl + ,"
+				},
+				{
+					"id": "shortcut-4",
+					"context": "",
+					"action": "Go back one page",
+					"note": "",
+					"keys": "Shift + Page Up",
+					"otherKeys": "Shift + Page Up"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "",
+					"action": "Go to beginning",
+					"note": "",
+					"keys": "⌘+⇧+↑",
+					"otherKeys": "Ctrl + Shift + Home"
+				},
+				{
+					"id": "shortcut-6",
+					"context": "",
+					"action": "Insert date",
+					"note": "",
+					"keys": "⌘ + ;",
+					"otherKeys": "Ctrl + ;"
+				}
+			],
+			"searchable": false,
+			"switchPlatforms": false
+		},
+		"variants": {
+			"layout": "grid",
+			"keys": "text"
+		}
+	},
+	"first-only": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "",
+					"action": "No keys",
+					"note": "",
+					"keys": "",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-2",
+					"context": "",
+					"action": "",
+					"note": "",
+					"keys": "Cmd + X",
+					"otherKeys": "Ctrl + X"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "",
+					"action": "Open settings",
+					"note": "",
+					"keys": "Command + ,",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-4",
+					"context": "",
+					"action": "Jump to the end",
+					"note": "",
+					"keys": "",
+					"otherKeys": "Ctrl + End"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "",
+					"action": "Save",
+					"note": "",
+					"keys": "Cmd + S",
+					"otherKeys": "Ctrl + S"
+				}
+			],
+			"twoPlatforms": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"keys": "text"
+		}
+	},
+	"no-search": {
+		"props": {
+			"searchable": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"special-keys": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "",
+					"action": "Zoom in",
+					"note": "",
+					"keys": "Command + +",
+					"otherKeys": "Ctrl++"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "",
+					"action": "Zoom out",
+					"note": "",
+					"keys": "Cmd + -",
+					"otherKeys": "Ctrl+-"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "",
+					"action": "Open settings",
+					"note": "",
+					"keys": "⌘ + ,",
+					"otherKeys": "Ctrl + ,"
+				},
+				{
+					"id": "shortcut-4",
+					"context": "",
+					"action": "Go back one page",
+					"note": "",
+					"keys": "Shift + Page Up",
+					"otherKeys": "Shift + Page Up"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "",
+					"action": "Go to beginning",
+					"note": "",
+					"keys": "⌘+⇧+↑",
+					"otherKeys": "Ctrl + Shift + Home"
+				},
+				{
+					"id": "shortcut-6",
+					"context": "",
+					"action": "Insert date",
+					"note": "",
+					"keys": "⌘ + ;",
+					"otherKeys": "Ctrl + ;"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:keySize": 28,
+					"var:rowSpace": 50,
+					"var:actionShare": 8
+				}
+			}
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"searchable": false,
+			"actionLabel": "Read the guide",
+			"twoPlatforms": false
+		},
+		"variants": {}
+	},
+	"single": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-3",
+					"context": "Board",
+					"action": "Add a task",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"full": {
+		"props": {
+			"items": [
+				{
+					"id": "item-0",
+					"context": "Anywhere",
+					"action": "Find a task 1",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "item-1",
+					"context": "Anywhere",
+					"action": "Open the review queue 2",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "item-2",
+					"context": "Board",
+					"action": "Add a task 3",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "item-3",
+					"context": "Board",
+					"action": "Move to the next column 4",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "item-4",
+					"context": "Task",
+					"action": "Save a comment 5",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "item-5",
+					"context": "Task",
+					"action": "Close the task 6",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				},
+				{
+					"id": "item-6",
+					"context": "Anywhere",
+					"action": "Find a task 7",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "item-7",
+					"context": "Anywhere",
+					"action": "Open the review queue 8",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "item-8",
+					"context": "Board",
+					"action": "Add a task 9",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "item-9",
+					"context": "Board",
+					"action": "Move to the next column 10",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "item-10",
+					"context": "Task",
+					"action": "Save a comment 11",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "item-11",
+					"context": "Task",
+					"action": "Close the task 12",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				},
+				{
+					"id": "item-12",
+					"context": "Anywhere",
+					"action": "Find a task 13",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "item-13",
+					"context": "Anywhere",
+					"action": "Open the review queue 14",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "item-14",
+					"context": "Board",
+					"action": "Add a task 15",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "item-15",
+					"context": "Board",
+					"action": "Move to the next column 16",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "item-16",
+					"context": "Task",
+					"action": "Save a comment 17",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "item-17",
+					"context": "Task",
+					"action": "Close the task 18",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				},
+				{
+					"id": "item-18",
+					"context": "Anywhere",
+					"action": "Find a task 19",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "item-19",
+					"context": "Anywhere",
+					"action": "Open the review queue 20",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "item-20",
+					"context": "Board",
+					"action": "Add a task 21",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "item-21",
+					"context": "Board",
+					"action": "Move to the next column 22",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "item-22",
+					"context": "Task",
+					"action": "Save a comment 23",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "item-23",
+					"context": "Task",
+					"action": "Close the task 24",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				},
+				{
+					"id": "item-24",
+					"context": "Anywhere",
+					"action": "Find a task 25",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "item-25",
+					"context": "Anywhere",
+					"action": "Open the review queue 26",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "item-26",
+					"context": "Board",
+					"action": "Add a task 27",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "item-27",
+					"context": "Board",
+					"action": "Move to the next column 28",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "item-28",
+					"context": "Task",
+					"action": "Save a comment 29",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "item-29",
+					"context": "Task",
+					"action": "Close the task 30",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				},
+				{
+					"id": "item-30",
+					"context": "Anywhere",
+					"action": "Find a task 31",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "item-31",
+					"context": "Anywhere",
+					"action": "Open the review queue 32",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "item-32",
+					"context": "Board",
+					"action": "Add a task 33",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "item-33",
+					"context": "Board",
+					"action": "Move to the next column 34",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "item-34",
+					"context": "Task",
+					"action": "Save a comment 35",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "item-35",
+					"context": "Task",
+					"action": "Close the task 36",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				},
+				{
+					"id": "item-36",
+					"context": "Anywhere",
+					"action": "Find a task 37",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "item-37",
+					"context": "Anywhere",
+					"action": "Open the review queue 38",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "item-38",
+					"context": "Board",
+					"action": "Add a task 39",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "item-39",
+					"context": "Board",
+					"action": "Move to the next column 40",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "item-40",
+					"context": "Task",
+					"action": "Save a comment 41",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "item-41",
+					"context": "Task",
+					"action": "Close the task 42",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				},
+				{
+					"id": "item-42",
+					"context": "Anywhere",
+					"action": "Find a task 43",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "item-43",
+					"context": "Anywhere",
+					"action": "Open the review queue 44",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "item-44",
+					"context": "Board",
+					"action": "Add a task 45",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "item-45",
+					"context": "Board",
+					"action": "Move to the next column 46",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "item-46",
+					"context": "Task",
+					"action": "Save a comment 47",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "item-47",
+					"context": "Task",
+					"action": "Close the task 48",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"actionLabel": "Read the keyboard guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "",
+					"action": "No keys",
+					"note": "",
+					"keys": "",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-2",
+					"context": "",
+					"action": "",
+					"note": "",
+					"keys": "Cmd + X",
+					"otherKeys": "Ctrl + X"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "",
+					"action": "Open settings",
+					"note": "",
+					"keys": "Command + ,",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-4",
+					"context": "",
+					"action": "Jump to the end",
+					"note": "",
+					"keys": "",
+					"otherKeys": "Ctrl + End"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "",
+					"action": "Save",
+					"note": "",
+					"keys": "Cmd + S",
+					"otherKeys": "Ctrl + S"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"one-platform": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "Anywhere",
+					"action": "Find a task",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-2",
+					"context": "Anywhere",
+					"action": "Open the review queue",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-3",
+					"context": "Board",
+					"action": "Add a task",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-4",
+					"context": "Board",
+					"action": "Move to the next column",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-5",
+					"context": "Task",
+					"action": "Save a comment",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": ""
+				},
+				{
+					"id": "shortcut-6",
+					"context": "Task",
+					"action": "Close the task",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": ""
+				}
+			],
+			"initialPlatform": "second"
+		},
+		"variants": {}
+	},
+	"other-only": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "Anywhere",
+					"action": "Find a task",
+					"note": "Search for the task title or its owner.",
+					"keys": "",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "Anywhere",
+					"action": "Open the review queue",
+					"note": "",
+					"keys": "",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "Board",
+					"action": "Add a task",
+					"note": "The new task opens in the selected column.",
+					"keys": "",
+					"otherKeys": "N"
+				},
+				{
+					"id": "shortcut-4",
+					"context": "Board",
+					"action": "Move to the next column",
+					"note": "Select a card first.",
+					"keys": "",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "Task",
+					"action": "Save a comment",
+					"note": "",
+					"keys": "",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "shortcut-6",
+					"context": "Task",
+					"action": "Close the task",
+					"note": "Return to the board without marking the task done.",
+					"keys": "",
+					"otherKeys": "Esc"
+				}
+			],
+			"searchable": false
+		},
+		"variants": {}
+	},
+	"accented": {
+		"props": {
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "Équipe",
+					"action": "Épingler une tâche",
+					"note": "",
+					"keys": "⌘ + P",
+					"otherKeys": "Ctrl + P"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "Projet",
+					"action": "À propos",
+					"note": "",
+					"keys": "Command + I",
+					"otherKeys": "Ctrl + I"
+				}
+			],
+			"searchLabel": "Chercher une touche",
+			"heading": "Raccourcis clavier",
+			"lead": "",
+			"emptyMessage": "Aucun résultat."
+		},
+		"variants": {},
+		"lang": "fr"
+	},
+	"no-labels": {
+		"props": {
+			"firstLabel": "",
+			"secondLabel": "",
+			"platformLabel": "",
+			"searchLabel": ""
+		},
+		"variants": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "All the keys you need to move between workspaces and jump back to the task you were editing",
+			"lead": "Find the action first, then choose the operating system you use. The shortcut on each line works in the part of the application named above it.",
+			"firstLabel": "Mac with a compact keyboard and function keys",
+			"secondLabel": "Windows and Linux with the full keyboard",
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "With the board open in the compact view",
+					"action": "Move the current task straight to the last column in the next project",
+					"note": "Keep the card selected while you move between the projects assigned to you. Press Escape to return to the original board.",
+					"keys": "Control + Option + Shift + Right Arrow",
+					"otherKeys": "Ctrl + Alt + Shift + Right Arrow"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "Workspace",
+					"action": "GoToTheLastTaskInTheCurrentlySelectedProject",
+					"note": "",
+					"keys": "Command + SomeExtremelyLongUnbrokenKeyNameForReview",
+					"otherKeys": "Alt + SomeExtremelyLongUnbrokenKeyNameForReview"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "Board",
+					"action": "Add a task",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "shortcut-4",
+					"context": "Board",
+					"action": "Move to the next column",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "Task",
+					"action": "Save a comment",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "shortcut-6",
+					"context": "Task",
+					"action": "Close the task",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				}
+			],
+			"actionLabel": "Read the keyboard guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:keySize": 48,
+					"var:actionShare": 8
+				}
+			}
+		}
+	},
+	"long-grid": {
+		"props": {
+			"heading": "All the keys you need to move between workspaces and jump back to the task you were editing",
+			"lead": "Find the action first, then choose the operating system you use. The shortcut on each line works in the part of the application named above it.",
+			"firstLabel": "Mac with a compact keyboard and function keys",
+			"secondLabel": "Windows and Linux with the full keyboard",
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "With the board open in the compact view",
+					"action": "Move the current task straight to the last column in the next project",
+					"note": "Keep the card selected while you move between the projects assigned to you. Press Escape to return to the original board.",
+					"keys": "Control + Option + Shift + Right Arrow",
+					"otherKeys": "Ctrl + Alt + Shift + Right Arrow"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "Workspace",
+					"action": "GoToTheLastTaskInTheCurrentlySelectedProject",
+					"note": "",
+					"keys": "Command + SomeExtremelyLongUnbrokenKeyNameForReview",
+					"otherKeys": "Alt + SomeExtremelyLongUnbrokenKeyNameForReview"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "Board",
+					"action": "Add a task",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "shortcut-4",
+					"context": "Board",
+					"action": "Move to the next column",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "Task",
+					"action": "Save a comment",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "shortcut-6",
+					"context": "Task",
+					"action": "Close the task",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				}
+			],
+			"actionLabel": "Read the keyboard guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"switchPlatforms": false
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "اختصارات لوحة المفاتيح",
+			"lead": "افتح مهمة أو راجع قائمة الطلبات من لوحة المفاتيح.",
+			"firstLabel": "ماك",
+			"secondLabel": "ويندوز",
+			"platformLabel": "نظام التشغيل",
+			"searchLabel": "البحث عن اختصار",
+			"emptyMessage": "لا يوجد اختصار مطابق.",
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "أي مكان",
+					"action": "البحث عن مهمة",
+					"note": "ابحث بالعنوان أو باسم صاحب المهمة.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "اللوحة",
+					"action": "نقل البطاقة",
+					"note": "",
+					"keys": "Option + يسار",
+					"otherKeys": "Alt + يسار"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "المهمة",
+					"action": "إغلاق المهمة",
+					"note": "",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				}
+			],
+			"actionLabel": "دليل لوحة المفاتيح",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rtl-compare": {
+		"props": {
+			"heading": "اختصارات لوحة المفاتيح",
+			"lead": "افتح مهمة أو راجع قائمة الطلبات من لوحة المفاتيح.",
+			"firstLabel": "ماك",
+			"secondLabel": "ويندوز",
+			"platformLabel": "نظام التشغيل",
+			"searchLabel": "البحث عن اختصار",
+			"emptyMessage": "لا يوجد اختصار مطابق.",
+			"items": [
+				{
+					"id": "shortcut-1",
+					"context": "أي مكان",
+					"action": "البحث عن مهمة",
+					"note": "ابحث بالعنوان أو باسم صاحب المهمة.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "اللوحة",
+					"action": "نقل البطاقة",
+					"note": "",
+					"keys": "Option + يسار",
+					"otherKeys": "Alt + يسار"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "المهمة",
+					"action": "إغلاق المهمة",
+					"note": "",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				}
+			],
+			"actionLabel": "دليل لوحة المفاتيح",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"switchPlatforms": false
+		},
+		"variants": {
+			"layout": "grid"
+		},
+		"lang": "ar"
+	}
+}

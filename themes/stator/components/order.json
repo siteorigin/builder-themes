@@ -21,6 +21,7 @@
 	"content.text",
 	"code.block",
 	"docs.reference",
+	"docs.shortcuts",
 	"stats.row",
 	"testimonials.grid",
 	"team.grid",
