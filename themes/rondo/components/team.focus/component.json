@@ -2,7 +2,7 @@
 	"componentId": "team.focus",
 	"contractVersion": 1,
 	"name": "Team in focus",
-	"description": "One picture of people at work that stays in view while their words pass under it, the focus moving to each in turn. Use for two to five people in one room. Works best with one picture for each person, all taken from the same spot at the same moment, with that person sharp and the others soft.",
+	"description": "One picture of a crew at work, with the focus changing as each name arrives. Choose still portraits for separate sittings. Missing portraits, reduced motion and print keep each person beside their own words.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -72,7 +72,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "The same picture for everyone, with this person in focus."
+					"description": "For a moving focus, use a group portrait with this person sharp. For separate portraits choose Still pictures."
 				},
 				"phoneImage": {
 					"type": "image",
@@ -81,7 +81,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "An upright version of the same picture. Without one, phones show the wide picture."
+					"description": "A crop for smaller screens. Either picture can stand alone and will be used at all widths."
 				},
 				"name": {
 					"type": "string",
@@ -100,6 +100,12 @@
 					"label": "Bio",
 					"default": "",
 					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile or email",
+					"default": null,
+					"description": "Make this person’s name a link."
 				}
 			},
 			"default": [
@@ -404,8 +410,24 @@
 				"default": {
 					"label": "Default"
 				},
+				"muted": {
+					"label": "Soft background"
+				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Pictures",
+			"prop": "variant_layout",
+			"default": "focus",
+			"options": {
+				"focus": {
+					"label": "Move focus on scroll"
+				},
+				"still": {
+					"label": "Still pictures"
 				}
 			}
 		}
