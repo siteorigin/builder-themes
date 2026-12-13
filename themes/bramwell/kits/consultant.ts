@@ -266,7 +266,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         ),
         b.place(
           'blog.posts',
-          { eyebrow: '', heading: 'Two engagements, start to finish', lead: 'What was going wrong, what we did about it and what the business kept.', collection: 'case-studies', count: 2, columns: '2', showReadMore: true, readMoreLabel: 'Read the case study' },
+          { eyebrow: '', heading: 'Two engagements, start to finish', lead: 'What was going wrong, what we did about it and what the business kept.', collection: 'case-studies', count: 2, columns: '2', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read the case study' },
           { variant: { layout: 'grid', tone: 'default' } }
         ),
         b.place('faq.list', {

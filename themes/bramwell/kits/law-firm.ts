@@ -192,7 +192,11 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted', layout: 'stacked' } }
         );
-        const article = b.place('blog.posts', { eyebrow: '', heading: 'Before you instruct anyone', lead: 'Answers to things people ask us before they instruct a firm.', collection: INSIGHTS, count: 1, showReadMore: true, readMoreLabel: 'Read the article' }, { variant: { layout: 'image-right', tone: 'default' } });
+        const article = b.place(
+          'blog.featured',
+          { eyebrow: 'From the practice', heading: '', lead: '', collection: INSIGHTS, readMoreLabel: 'Read the article' },
+          { variant: { layout: 'image-right' } }
+        );
         // The contact-and-location close is the closing band: where the office is and when it is open, the intake
         // guidance and the one action. Email, phone and hours are in the footer directly below.
         const contact = b.place(

@@ -145,6 +145,19 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
     }
   ),
 
+  // One feed keeps the lead article out of the grid below it as new stories appear.
+  pageLayout(
+    { id: 'blog', name: 'Articles', description: 'A lead article and a grid of recent writing from one collection. Choose the collection in Posts or add your own selection of links.', category: 'blog', tags: ['blog', 'insights', 'articles', 'publications', 'news', 'updates'] },
+    (b) => [
+      intro(b, { eyebrow: 'From the practice', lead: 'Short guides and answers to questions that often come up in a first meeting.' }),
+      b.place(
+        'blog.posts',
+        { heading: '', count: 7, columns: '3', showReadMore: true, readMoreLabel: 'Read the article' },
+        { variant: { layout: 'featured' } }
+      )
+    ]
+  ),
+
   // Guides, notes and documents clients ask for.
   pageLayout(
     { id: 'resources', name: 'Resources', description: 'An introduction, a ruled list of guides and notes, downloads, and a banner for what is not covered.', category: 'other', tags: ['resources', 'guides', 'downloads', 'library', 'insights'] },
