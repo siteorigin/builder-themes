@@ -634,5 +634,114 @@
 				}
 			}
 		}
+	},
+	"partial-list": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "ruled"
+		},
+		"props": {
+			"heading": "Credits",
+			"logos": [
+				{
+					"id": "m1",
+					"name": "Mark one",
+					"logo": {
+						"assetId": "@media:ac-weather-1",
+						"alt": ""
+					}
+				},
+				{
+					"id": "empty",
+					"name": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "lettering",
+					"name": "Letterpress and bookbinding",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:markScale": 2
+				}
+			}
+		}
+	},
+	"marks-small": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Marks",
+			"logos": [
+				{
+					"id": "m1",
+					"name": "Mark one",
+					"logo": {
+						"assetId": "@media:ac-weather-1",
+						"alt": ""
+					}
+				},
+				{
+					"id": "m2",
+					"name": "Mark two",
+					"logo": {
+						"assetId": "@media:ac-garden-2",
+						"alt": ""
+					}
+				},
+				{
+					"id": "m3",
+					"name": "Mark three",
+					"logo": {
+						"assetId": "@media:ac-tide-3",
+						"alt": ""
+					}
+				},
+				{
+					"id": "m4",
+					"name": "A studio",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:markScale": 0.75
+				}
+			}
+		}
+	},
+	"all-cleared": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Credits",
+			"logos": [
+				{
+					"id": "blank",
+					"name": " ",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
 	}
 }
