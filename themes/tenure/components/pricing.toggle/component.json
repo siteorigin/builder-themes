@@ -2,7 +2,7 @@
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
 	"name": "Fee schedule with payment switch",
-	"description": "A ruled fee schedule with a switch between two ways of paying, such as monthly or yearly: each fee a row with its name, what it is for, the price for the period chosen, what it includes and an action, the recommended one marked. Not plan cards, and there is no checkout.",
+	"description": "Offer two ways to pay. Visitors can switch between them or see both at once. The printed copy always lists both, with the payment terms and any charges left out.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -24,14 +24,16 @@
 			"label": "Eyebrow",
 			"default": "Fees",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Ongoing advice, paid the way that suits you",
+			"default": "Pay each month or once a year",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,96 +71,105 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Pay monthly or once a year; the service is the same. Either can be stopped with a month’s notice.",
+			"default": "The service is the same either way. We send you the fee in writing and give you a month to decide.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"monthlyLabel": {
 			"type": "string",
-			"label": "Monthly button",
+			"label": "First period",
 			"default": "Monthly",
-			"group": "Billing switch"
+			"group": "Ways to pay",
+			"maxLength": 68
 		},
 		"annualLabel": {
 			"type": "string",
-			"label": "Annual button",
+			"label": "Second period",
 			"default": "Yearly",
-			"group": "Billing switch"
+			"group": "Ways to pay",
+			"maxLength": 68
 		},
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Ways to pay",
+			"maxLength": 110,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showBoth",
+						"equals": false
+					}
+				}
+			]
 		},
 		"plans": {
 			"type": "list",
-			"label": "Plans",
-			"itemLabel": "Plan",
+			"label": "Services",
+			"itemLabel": "Service",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Service",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 160
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 720
 				},
 				"badge": {
 					"type": "string",
-					"label": "Badge",
+					"label": "Short label",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "Set above the service name in the marking colour. A service with a label also gets a marked fee and a primary button.",
+					"maxLength": 84
 				},
 				"monthlyPrice": {
 					"type": "string",
-					"label": "Monthly price",
-					"default": ""
+					"label": "First price",
+					"default": "",
+					"maxLength": 120
 				},
 				"monthlyNote": {
 					"type": "string",
-					"label": "Monthly billing note",
-					"default": "a month"
+					"label": "First price note",
+					"default": "",
+					"maxLength": 180
 				},
 				"annualPrice": {
 					"type": "string",
-					"label": "Annual price",
-					"default": ""
+					"label": "Second price",
+					"default": "",
+					"maxLength": 120
 				},
 				"annualNote": {
 					"type": "string",
-					"label": "Annual billing note",
-					"default": "a year"
+					"label": "Second price note",
+					"default": "",
+					"maxLength": 180
 				},
 				"features": {
 					"type": "richtext",
-					"label": "Features",
-					"default": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "A feature"
-									}
-								]
-							]
-						}
-					],
+					"label": "What the fee includes",
+					"default": [],
 					"plainAs": "check",
-					"codeForm": "blocks",
-					"sampleDefault": true
+					"codeForm": "blocks"
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96,
+					"description": "A button needs both words and a destination."
 				},
 				"actionLink": {
 					"type": "link",
@@ -206,7 +217,7 @@
 					"id": "item-2",
 					"name": "Ongoing advice",
 					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
-					"badge": "Most complete",
+					"badge": "Two meetings a year",
 					"monthlyPrice": "£100",
 					"monthlyNote": "a month",
 					"annualPrice": "£1,200",
@@ -233,16 +244,16 @@
 							]
 						}
 					],
-					"actionLabel": "Arrange a first conversation",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@harrowlane.example"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-3",
 					"name": "Private office",
-					"description": "For families with several generations, businesses or trusts to plan around together.",
+					"description": "A plan that brings household finances, a business and family trusts together.",
 					"badge": "",
 					"monthlyPrice": "From £400",
 					"monthlyNote": "a month",
@@ -275,6 +286,67 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"compact": {
+			"label": "Run short lists together on phones",
+			"group": "Presentation",
+			"type": "boolean",
+			"default": true,
+			"description": "Separate short points with a middle dot. Turn off to keep each item on its own line."
+		},
+		"quiet": {
+			"label": "Use text links",
+			"group": "Presentation",
+			"type": "boolean",
+			"default": false,
+			"description": "Replace action buttons with arrow links."
+		},
+		"noteLabel": {
+			"type": "string",
+			"label": "Note label",
+			"default": "",
+			"description": "A short label over the note, such as Not included in our fees.",
+			"maxLength": 120
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"multiline": true,
+			"description": "What the fees do not include, such as charges paid to others and whether tax is added. It sits under the schedule, beside the fees it qualifies.",
+			"maxLength": 980
+		},
+		"showBoth": {
+			"label": "Always show both prices",
+			"group": "Ways to pay",
+			"type": "boolean",
+			"default": false,
+			"description": "Display both prices together on the page. Both always appear in print and without scripts."
+		},
+		"startWith": {
+			"label": "First price shown",
+			"group": "Ways to pay",
+			"type": "enum",
+			"default": "monthly",
+			"options": [
+				{
+					"value": "monthly",
+					"label": "First period"
+				},
+				{
+					"value": "annual",
+					"label": "Second period"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showBoth",
+						"equals": false
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -284,7 +356,14 @@
 		"plans.name",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"plans.monthlyPrice",
+		"plans.monthlyNote",
+		"plans.annualPrice",
+		"plans.annualNote",
+		"noteLabel",
+		"note",
+		"plans.badge"
 	],
 	"outline": {
 		"root": {
@@ -338,24 +417,30 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-name",
+											"id": "name",
 											"tag": "h3",
 											"text": {
 												"$item": "name"
 											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-badge",
-											"tag": "span",
-											"text": {
-												"$item": "badge"
+											"itemHeading": true,
+											"when": {
+												"$item": "name"
 											}
 										},
 										{
 											"kind": "text",
-											"id": "md-description",
+											"id": "badge",
+											"tag": "span",
+											"text": {
+												"$item": "badge"
+											},
+											"when": {
+												"$item": "name"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "description",
 											"tag": "p",
 											"text": {
 												"$item": "description"
@@ -366,6 +451,17 @@
 											"id": "md-monthly",
 											"tag": "p",
 											"children": [
+												{
+													"kind": "text",
+													"id": "md-monthly-label",
+													"tag": "span",
+													"text": {
+														"$prop": "monthlyLabel"
+													},
+													"when": {
+														"$prop": "monthlyLabel"
+													}
+												},
 												{
 													"kind": "text",
 													"id": "md-monthly-price",
@@ -382,13 +478,27 @@
 														"$item": "monthlyNote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "monthlyPrice"
+											}
 										},
 										{
 											"kind": "element",
 											"id": "md-annual",
 											"tag": "p",
 											"children": [
+												{
+													"kind": "text",
+													"id": "md-annual-label",
+													"tag": "span",
+													"text": {
+														"$prop": "annualLabel"
+													},
+													"when": {
+														"$prop": "annualLabel"
+													}
+												},
 												{
 													"kind": "text",
 													"id": "md-annual-price",
@@ -405,18 +515,21 @@
 														"$item": "annualNote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "annualPrice"
+											}
 										},
 										{
 											"kind": "rich",
-											"id": "md-features",
+											"id": "features",
 											"text": {
 												"$item": "features"
 											}
 										},
 										{
 											"kind": "link",
-											"id": "md-action",
+											"id": "action",
 											"link": {
 												"$item": "actionLink"
 											},
@@ -425,12 +538,38 @@
 											},
 											"appearance": "secondary",
 											"when": {
-												"$item": "actionLabel"
+												"$item": "actionLink"
 											}
 										}
 									]
 								}
 							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "note",
+					"tag": "div",
+					"when": {
+						"$prop": "note"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "noteLabel",
+							"tag": "p",
+							"text": {
+								"$prop": "noteLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
 						}
 					]
 				}
@@ -460,7 +599,7 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"paddingBlock"
 			]
 		},
 		"heading": {
@@ -505,13 +644,34 @@
 			"nodeId": "grid",
 			"label": "Schedule",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"columnGap"
-			]
+				"paddingInline"
+			],
+			"variables": {
+				"nameShare": {
+					"css": "--billing-name-share",
+					"label": "Service width",
+					"kind": "number",
+					"description": "The share of twelve columns for the service name and description on wide rows.",
+					"min": 4,
+					"max": 6,
+					"default": 5,
+					"step": 1,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Compact"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"plan": {
 			"nodeId": "plan",
@@ -535,27 +695,111 @@
 		},
 		"description": {
 			"nodeId": "description",
-			"label": "Plan description",
+			"label": "Description",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
-			]
+			],
+			"list": "plans"
 		},
 		"detail": {
 			"nodeId": "detail",
 			"label": "Features and button",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "plans"
 		},
 		"action": {
 			"nodeId": "action",
 			"label": "Row button",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Service name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Short label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "Included services",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Amount",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"noteLabel": {
+			"nodeId": "noteLabel",
+			"label": "Note label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -572,9 +816,419 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "A row for each service"
+				},
+				"across": {
+					"label": "Side by side, fee first"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"plans.actionLabel": {
+			"has": [
+				"plans.actionLink"
+			]
+		},
+		"noteLabel": {
+			"has": [
+				"note"
+			]
+		},
+		"plans.monthlyNote": {
+			"has": [
+				"plans.monthlyPrice"
+			]
+		},
+		"plans.annualNote": {
+			"has": [
+				"plans.annualPrice"
+			]
+		},
+		"plans.badge": {
+			"has": [
+				"plans.name"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"billing",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"billing__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"billing__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"billing__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"billing__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"billing__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"billing__plans"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"billing__plan"
+								],
+								"part": "plan",
+								"each": "plans",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"billing__service"
+										],
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"billing__name"
+												],
+												"part": "name",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "name",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"billing__badge"
+												],
+												"part": "badge",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													},
+													"tone-sheet": {
+														"color": {
+															"token": "color.inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "badge"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"billing__description"
+												],
+												"part": "description",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"billing__cost"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"billing__price-row"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"billing__price"
+														],
+														"part": "price",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "monthlyPrice"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"billing__price-note"
+														],
+														"part": "priceNote",
+														"rules": {
+															"base": {
+																"textStyle": "text.small"
+															}
+														},
+														"text": {
+															"field": "monthlyNote"
+														}
+													}
+												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"billing__price-row"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"billing__price"
+														],
+														"part": "price",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "annualPrice"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"billing__price-note"
+														],
+														"part": "priceNote",
+														"rules": {
+															"base": {
+																"textStyle": "text.small"
+															}
+														},
+														"text": {
+															"field": "annualNote"
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"billing__detail"
+										],
+										"part": "detail",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"billing__features"
+												],
+												"part": "features",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"field": "features",
+													"rich": true
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"billing__note"
+						],
+						"part": "note",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"billing__note-label"
+								],
+								"part": "noteLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "noteLabel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"billing__note-text"
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }
