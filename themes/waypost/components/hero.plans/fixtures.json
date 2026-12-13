@@ -962,5 +962,513 @@
 				"target": "https://example.com/rooms"
 			}
 		}
+	},
+	"six-homes": {
+		"props": {
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				},
+				{
+					"id": "h5",
+					"name": "Courtyard Five",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "View the home"
+				},
+				{
+					"id": "h6",
+					"name": "Garden Six",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom with a garden.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See the rooms"
+				}
+			],
+			"firstHome": 6,
+			"lead": "Choose a home to see its floorplan."
+		}
+	},
+	"six-long-names": {
+		"props": {
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One above the lower promenade",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two above the lower promenade",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three above the lower promenade",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four above the lower promenade",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "h5",
+					"name": "Courtyard Five above the lower promenade",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "h6",
+					"name": "Garden Six above the lower promenade",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": ""
+				}
+			],
+			"firstHome": 4,
+			"openFullSize": false
+		}
+	},
+	"fitted": {
+		"props": {
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				}
+			],
+			"sameScale": false,
+			"lead": "Choose a plan to see it in detail."
+		}
+	},
+	"missing-first": {
+		"props": {
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 2
+		}
+	},
+	"unnamed": {
+		"props": {
+			"homes": [
+				{
+					"id": "h1",
+					"name": "",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": ""
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": ""
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				}
+			],
+			"firstHome": 1
+		}
+	},
+	"only-drawing": {
+		"props": {
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": ""
+				}
+			],
+			"lead": "",
+			"heading": "",
+			"openFullSize": false
+		}
+	},
+	"rtl": {
+		"props": {
+			"homes": [
+				{
+					"id": "h1",
+					"name": "الشقة رقم 1",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "غرفتا نوم مع شرفة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "مزيد من التفاصيل"
+				},
+				{
+					"id": "h2",
+					"name": "الشقة رقم 2",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "غرفتا نوم مع شرفة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "مزيد من التفاصيل"
+				},
+				{
+					"id": "h3",
+					"name": "الشقة رقم 3",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "غرفتا نوم مع شرفة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "مزيد من التفاصيل"
+				},
+				{
+					"id": "h4",
+					"name": "الشقة رقم 4",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "غرفتا نوم مع شرفة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "مزيد من التفاصيل"
+				}
+			],
+			"heading": "مخططات المنازل",
+			"lead": "اختر منزلاً لرؤية مخططه."
+		}
+	},
+	"long-caption": {
+		"props": {
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering of the buildings on the quay. Balconies and cladding vary from one home to the next.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"homes": [],
+			"primaryLabel": "Ask for details"
+		}
 	}
 }

@@ -171,6 +171,18 @@
 			"step": 1,
 			"description": "Its place in the list. The largest home makes the strongest opening."
 		},
+		"sameScale": {
+			"type": "boolean",
+			"label": "Draw to one scale",
+			"default": true,
+			"description": "Use the widths entered for each home to compare room sizes. Switch off to fit each drawing separately, for example when the plans use different units."
+		},
+		"openFullSize": {
+			"type": "boolean",
+			"label": "Open drawings full size",
+			"default": true,
+			"description": "Visitors can select a drawing to inspect it in the image viewer."
+		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Button label",
@@ -643,5 +655,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"picture"
+	]
 }
