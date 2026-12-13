@@ -166,7 +166,8 @@ address, cite { font-style: normal; }
 /* So does whatever takes focus, even when it is already on screen behind the header. The header's own controls are
    left out, so moving through them never moves the page (which is why this is a margin on the target: scroll
    padding on the page would move it for them too), and so is a dialog's content, which the header never covers. */
-:where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
+/* Leave room below the target too. When Tab brings just the last pixel onto the screen the focus ring still needs space. */
+:where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); scroll-margin-bottom: 1rem; }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
 :focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
