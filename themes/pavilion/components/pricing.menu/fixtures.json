@@ -1,4 +1,58 @@
 {
+	"workshop-fees": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Workshop sessions",
+					"name": "Single session",
+					"price": "£7",
+					"description": "Choose a project when you arrive.",
+					"tags": "Tools provided, 2 hours"
+				},
+				{
+					"id": "item-2",
+					"category": "Workshop sessions",
+					"name": "Weekly place",
+					"price": "£65",
+					"description": "Keep a workbench each week and store your project between sessions.",
+					"tags": "Once a week"
+				},
+				{
+					"id": "item-3",
+					"category": "Group bookings",
+					"name": "School visit",
+					"price": "From £90",
+					"description": "Tell us the age range, group size and preferred dates.",
+					"tags": "Weekdays"
+				},
+				{
+					"id": "item-4",
+					"category": "Group bookings",
+					"name": "Club session",
+					"price": "£125",
+					"description": "Work on one shared project or bring a repair for each person.",
+					"tags": "At the hall"
+				},
+				{
+					"id": "item-5",
+					"category": "Group bookings",
+					"name": "Visiting workshop",
+					"price": "By quote",
+					"description": "Tell us about the space you have and what you would like to make.",
+					"tags": "At your venue"
+				}
+			],
+			"actionLabel": "Enquire about a session",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"badges": "soft"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -80,25 +134,25 @@
 					"id": "item-1",
 					"category": "",
 					"name": "Single session",
-					"price": "Set a fee",
-					"description": "What it covers and who it is for.",
-					"tags": "45 min"
+					"price": "£7",
+					"description": "Choose a project when you arrive.",
+					"tags": "Tools provided, 2 hours"
 				},
 				{
 					"id": "item-2",
 					"category": "",
-					"name": "Full term",
-					"price": "Set a fee",
-					"description": "What it covers and who it is for.",
-					"tags": ""
+					"name": "Weekly place",
+					"price": "£65",
+					"description": "Keep a workbench each week and store your project between sessions.",
+					"tags": "Once a week"
 				},
 				{
 					"id": "item-3",
 					"category": "",
-					"name": "Taster visit",
-					"price": "Ask us",
-					"description": "What it covers and who it is for.",
-					"tags": ""
+					"name": "School visit",
+					"price": "From £90",
+					"description": "Tell us the age range, group size and preferred dates.",
+					"tags": "Weekdays"
 				}
 			]
 		}
@@ -107,12 +161,12 @@
 		"props": {
 			"items": [
 				{
-					"id": "item-1",
-					"category": "Sessions",
-					"name": "Single session",
-					"price": "Set a fee",
-					"description": "What it covers and who it is for.",
-					"tags": ""
+					"id": "item-5",
+					"category": "Group bookings",
+					"name": "Visiting workshop",
+					"price": "By quote",
+					"description": "Tell us about the space you have and what you would like to make.",
+					"tags": "At your venue"
 				}
 			]
 		}
@@ -347,6 +401,782 @@
 				"base": {
 					"maxWidth": "18rem"
 				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "رسوم الجلسات",
+			"lead": "",
+			"note": "تواصل معنا لمعرفة الرسوم.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550134"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"category": "جلسات",
+					"name": "جلسة واحدة",
+					"price": "$12–$15",
+					"description": "جلسة في الورشة المحلية.",
+					"tags": "مرة في الأسبوع، أدوات متوفرة"
+				},
+				{
+					"id": "item-2",
+					"category": "جلسات",
+					"name": "كل أسبوع",
+					"price": "£65",
+					"description": "جلسة في الورشة المحلية.",
+					"tags": "مرة في الأسبوع، أدوات متوفرة"
+				},
+				{
+					"id": "item-3",
+					"category": "مجموعات",
+					"name": "مجموعة",
+					"price": "حسب الاتفاق",
+					"description": "جلسة في الورشة المحلية.",
+					"tags": "مرة في الأسبوع، أدوات متوفرة"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"badges": "highlight"
+		}
+	},
+	"mixed-categories": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Single session",
+					"price": "",
+					"description": "Choose a project when you arrive.",
+					"tags": "Tools provided, 2 hours"
+				},
+				{
+					"id": "item-2",
+					"category": "Workshop sessions",
+					"name": "Weekly place",
+					"price": "£65",
+					"description": "Keep a workbench each week and store your project between sessions.",
+					"tags": "Once a week"
+				},
+				{
+					"id": "item-3",
+					"category": "Group bookings",
+					"name": "School visit",
+					"price": "From £90",
+					"description": "Tell us the age range, group size and preferred dates.",
+					"tags": "Weekdays"
+				},
+				{
+					"id": "item-4",
+					"category": "Group bookings",
+					"name": "Club session",
+					"price": "£125",
+					"description": "Work on one shared project or bring a repair for each person.",
+					"tags": "At the hall"
+				},
+				{
+					"id": "item-5",
+					"category": "Group bookings",
+					"name": "Visiting workshop",
+					"price": "By quote",
+					"description": "Tell us about the space you have and what you would like to make.",
+					"tags": "At your venue"
+				},
+				{
+					"id": "extra",
+					"category": " workshop SESSIONS ",
+					"name": "Weekly place",
+					"price": "A contribution towards the cost of materials is welcome",
+					"description": "Keep a workbench each week and store your project between sessions.",
+					"tags": "Once a week"
+				}
+			],
+			"actionLabel": "Ask about groups",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"last-one": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Workshop sessions",
+					"name": "Single session",
+					"price": "£7",
+					"description": "Choose a project when you arrive.",
+					"tags": "Tools provided, 2 hours"
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"badges-and-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"name": "Introduction to the hall",
+					"description": "Come and meet the team.",
+					"tags": "Short，Visit、Hall"
+				},
+				{
+					"id": "i2",
+					"name": "Project group",
+					"price": "Sliding scale based on group size and number of sessions planned",
+					"tags": "Tools, In person"
+				},
+				{
+					"id": "i3",
+					"name": "Open workshop",
+					"price": "1111111111111111111111111111111111111111111111111111111111111111111111111111111"
+				}
+			],
+			"note": "Bring your dates and an idea of the project.",
+			"actionLabel": "Ask about materials",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "stacked",
+			"badges": "highlight"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "i0",
+					"category": "Group 1",
+					"name": "Session 1",
+					"price": "By quote"
+				},
+				{
+					"id": "i1",
+					"category": "Group 1",
+					"name": "Session 2",
+					"price": "By quote"
+				},
+				{
+					"id": "i2",
+					"category": "Group 1",
+					"name": "Session 3",
+					"price": "By quote"
+				},
+				{
+					"id": "i3",
+					"category": "Group 1",
+					"name": "Session 4",
+					"price": "By quote"
+				},
+				{
+					"id": "i4",
+					"category": "Group 1",
+					"name": "Session 5",
+					"price": "By quote"
+				},
+				{
+					"id": "i5",
+					"category": "Group 1",
+					"name": "Session 6",
+					"price": "By quote"
+				},
+				{
+					"id": "i6",
+					"category": "Group 1",
+					"name": "Session 7",
+					"price": "By quote"
+				},
+				{
+					"id": "i7",
+					"category": "Group 1",
+					"name": "Session 8",
+					"price": "By quote"
+				},
+				{
+					"id": "i8",
+					"category": "Group 1",
+					"name": "Session 9",
+					"price": "By quote"
+				},
+				{
+					"id": "i9",
+					"category": "Group 1",
+					"name": "Session 10",
+					"price": "By quote"
+				},
+				{
+					"id": "i10",
+					"category": "Group 2",
+					"name": "Session 11",
+					"price": "By quote"
+				},
+				{
+					"id": "i11",
+					"category": "Group 2",
+					"name": "Session 12",
+					"price": "By quote"
+				},
+				{
+					"id": "i12",
+					"category": "Group 2",
+					"name": "Session 13",
+					"price": "By quote"
+				},
+				{
+					"id": "i13",
+					"category": "Group 2",
+					"name": "Session 14",
+					"price": "By quote"
+				},
+				{
+					"id": "i14",
+					"category": "Group 2",
+					"name": "Session 15",
+					"price": "By quote"
+				},
+				{
+					"id": "i15",
+					"category": "Group 2",
+					"name": "Session 16",
+					"price": "By quote"
+				},
+				{
+					"id": "i16",
+					"category": "Group 2",
+					"name": "Session 17",
+					"price": "By quote"
+				},
+				{
+					"id": "i17",
+					"category": "Group 2",
+					"name": "Session 18",
+					"price": "By quote"
+				},
+				{
+					"id": "i18",
+					"category": "Group 2",
+					"name": "Session 19",
+					"price": "By quote"
+				},
+				{
+					"id": "i19",
+					"category": "Group 2",
+					"name": "Session 20",
+					"price": "By quote"
+				},
+				{
+					"id": "i20",
+					"category": "Group 3",
+					"name": "Session 21",
+					"price": "By quote"
+				},
+				{
+					"id": "i21",
+					"category": "Group 3",
+					"name": "Session 22",
+					"price": "By quote"
+				},
+				{
+					"id": "i22",
+					"category": "Group 3",
+					"name": "Session 23",
+					"price": "By quote"
+				},
+				{
+					"id": "i23",
+					"category": "Group 3",
+					"name": "Session 24",
+					"price": "By quote"
+				},
+				{
+					"id": "i24",
+					"category": "Group 3",
+					"name": "Session 25",
+					"price": "By quote"
+				},
+				{
+					"id": "i25",
+					"category": "Group 3",
+					"name": "Session 26",
+					"price": "By quote"
+				},
+				{
+					"id": "i26",
+					"category": "Group 3",
+					"name": "Session 27",
+					"price": "By quote"
+				},
+				{
+					"id": "i27",
+					"category": "Group 3",
+					"name": "Session 28",
+					"price": "By quote"
+				},
+				{
+					"id": "i28",
+					"category": "Group 3",
+					"name": "Session 29",
+					"price": "By quote"
+				},
+				{
+					"id": "i29",
+					"category": "Group 3",
+					"name": "Session 30",
+					"price": "By quote"
+				},
+				{
+					"id": "i30",
+					"category": "Group 4",
+					"name": "Session 31",
+					"price": "By quote"
+				},
+				{
+					"id": "i31",
+					"category": "Group 4",
+					"name": "Session 32",
+					"price": "By quote"
+				},
+				{
+					"id": "i32",
+					"category": "Group 4",
+					"name": "Session 33",
+					"price": "By quote"
+				},
+				{
+					"id": "i33",
+					"category": "Group 4",
+					"name": "Session 34",
+					"price": "By quote"
+				},
+				{
+					"id": "i34",
+					"category": "Group 4",
+					"name": "Session 35",
+					"price": "By quote"
+				},
+				{
+					"id": "i35",
+					"category": "Group 4",
+					"name": "Session 36",
+					"price": "By quote"
+				},
+				{
+					"id": "i36",
+					"category": "Group 4",
+					"name": "Session 37",
+					"price": "By quote"
+				},
+				{
+					"id": "i37",
+					"category": "Group 4",
+					"name": "Session 38",
+					"price": "By quote"
+				},
+				{
+					"id": "i38",
+					"category": "Group 4",
+					"name": "Session 39",
+					"price": "By quote"
+				},
+				{
+					"id": "i39",
+					"category": "Group 4",
+					"name": "Session 40",
+					"price": "By quote"
+				},
+				{
+					"id": "i40",
+					"category": "Group 5",
+					"name": "Session 41",
+					"price": "By quote"
+				},
+				{
+					"id": "i41",
+					"category": "Group 5",
+					"name": "Session 42",
+					"price": "By quote"
+				},
+				{
+					"id": "i42",
+					"category": "Group 5",
+					"name": "Session 43",
+					"price": "By quote"
+				},
+				{
+					"id": "i43",
+					"category": "Group 5",
+					"name": "Session 44",
+					"price": "By quote"
+				},
+				{
+					"id": "i44",
+					"category": "Group 5",
+					"name": "Session 45",
+					"price": "By quote"
+				},
+				{
+					"id": "i45",
+					"category": "Group 5",
+					"name": "Session 46",
+					"price": "By quote"
+				},
+				{
+					"id": "i46",
+					"category": "Group 5",
+					"name": "Session 47",
+					"price": "By quote"
+				},
+				{
+					"id": "i47",
+					"category": "Group 5",
+					"name": "Session 48",
+					"price": "By quote"
+				},
+				{
+					"id": "i48",
+					"category": "Group 5",
+					"name": "Session 49",
+					"price": "By quote"
+				},
+				{
+					"id": "i49",
+					"category": "Group 5",
+					"name": "Session 50",
+					"price": "By quote"
+				},
+				{
+					"id": "i50",
+					"category": "Group 6",
+					"name": "Session 51",
+					"price": "By quote"
+				},
+				{
+					"id": "i51",
+					"category": "Group 6",
+					"name": "Session 52",
+					"price": "By quote"
+				},
+				{
+					"id": "i52",
+					"category": "Group 6",
+					"name": "Session 53",
+					"price": "By quote"
+				},
+				{
+					"id": "i53",
+					"category": "Group 6",
+					"name": "Session 54",
+					"price": "By quote"
+				},
+				{
+					"id": "i54",
+					"category": "Group 6",
+					"name": "Session 55",
+					"price": "By quote"
+				},
+				{
+					"id": "i55",
+					"category": "Group 6",
+					"name": "Session 56",
+					"price": "By quote"
+				},
+				{
+					"id": "i56",
+					"category": "Group 6",
+					"name": "Session 57",
+					"price": "By quote"
+				},
+				{
+					"id": "i57",
+					"category": "Group 6",
+					"name": "Session 58",
+					"price": "By quote"
+				},
+				{
+					"id": "i58",
+					"category": "Group 6",
+					"name": "Session 59",
+					"price": "By quote"
+				},
+				{
+					"id": "i59",
+					"category": "Group 6",
+					"name": "Session 60",
+					"price": "By quote"
+				},
+				{
+					"id": "i60",
+					"category": "Group 7",
+					"name": "Session 61",
+					"price": "By quote"
+				},
+				{
+					"id": "i61",
+					"category": "Group 7",
+					"name": "Session 62",
+					"price": "By quote"
+				},
+				{
+					"id": "i62",
+					"category": "Group 7",
+					"name": "Session 63",
+					"price": "By quote"
+				},
+				{
+					"id": "i63",
+					"category": "Group 7",
+					"name": "Session 64",
+					"price": "By quote"
+				},
+				{
+					"id": "i64",
+					"category": "Group 7",
+					"name": "Session 65",
+					"price": "By quote"
+				},
+				{
+					"id": "i65",
+					"category": "Group 7",
+					"name": "Session 66",
+					"price": "By quote"
+				},
+				{
+					"id": "i66",
+					"category": "Group 7",
+					"name": "Session 67",
+					"price": "By quote"
+				},
+				{
+					"id": "i67",
+					"category": "Group 7",
+					"name": "Session 68",
+					"price": "By quote"
+				},
+				{
+					"id": "i68",
+					"category": "Group 7",
+					"name": "Session 69",
+					"price": "By quote"
+				},
+				{
+					"id": "i69",
+					"category": "Group 7",
+					"name": "Session 70",
+					"price": "By quote"
+				},
+				{
+					"id": "i70",
+					"category": "Group 8",
+					"name": "Session 71",
+					"price": "By quote"
+				},
+				{
+					"id": "i71",
+					"category": "Group 8",
+					"name": "Session 72",
+					"price": "By quote"
+				},
+				{
+					"id": "i72",
+					"category": "Group 8",
+					"name": "Session 73",
+					"price": "By quote"
+				},
+				{
+					"id": "i73",
+					"category": "Group 8",
+					"name": "Session 74",
+					"price": "By quote"
+				},
+				{
+					"id": "i74",
+					"category": "Group 8",
+					"name": "Session 75",
+					"price": "By quote"
+				},
+				{
+					"id": "i75",
+					"category": "Group 8",
+					"name": "Session 76",
+					"price": "By quote"
+				},
+				{
+					"id": "i76",
+					"category": "Group 8",
+					"name": "Session 77",
+					"price": "By quote"
+				},
+				{
+					"id": "i77",
+					"category": "Group 8",
+					"name": "Session 78",
+					"price": "By quote"
+				},
+				{
+					"id": "i78",
+					"category": "Group 8",
+					"name": "Session 79",
+					"price": "By quote"
+				},
+				{
+					"id": "i79",
+					"category": "Group 8",
+					"name": "Session 80",
+					"price": "By quote"
+				},
+				{
+					"id": "i80",
+					"category": "Group 9",
+					"name": "Session 81",
+					"price": "By quote"
+				},
+				{
+					"id": "i81",
+					"category": "Group 9",
+					"name": "Session 82",
+					"price": "By quote"
+				},
+				{
+					"id": "i82",
+					"category": "Group 9",
+					"name": "Session 83",
+					"price": "By quote"
+				},
+				{
+					"id": "i83",
+					"category": "Group 9",
+					"name": "Session 84",
+					"price": "By quote"
+				},
+				{
+					"id": "i84",
+					"category": "Group 9",
+					"name": "Session 85",
+					"price": "By quote"
+				},
+				{
+					"id": "i85",
+					"category": "Group 9",
+					"name": "Session 86",
+					"price": "By quote"
+				},
+				{
+					"id": "i86",
+					"category": "Group 9",
+					"name": "Session 87",
+					"price": "By quote"
+				},
+				{
+					"id": "i87",
+					"category": "Group 9",
+					"name": "Session 88",
+					"price": "By quote"
+				},
+				{
+					"id": "i88",
+					"category": "Group 9",
+					"name": "Session 89",
+					"price": "By quote"
+				},
+				{
+					"id": "i89",
+					"category": "Group 9",
+					"name": "Session 90",
+					"price": "By quote"
+				},
+				{
+					"id": "i90",
+					"category": "Group 10",
+					"name": "Session 91",
+					"price": "By quote"
+				},
+				{
+					"id": "i91",
+					"category": "Group 10",
+					"name": "Session 92",
+					"price": "By quote"
+				},
+				{
+					"id": "i92",
+					"category": "Group 10",
+					"name": "Session 93",
+					"price": "By quote"
+				},
+				{
+					"id": "i93",
+					"category": "Group 10",
+					"name": "Session 94",
+					"price": "By quote"
+				},
+				{
+					"id": "i94",
+					"category": "Group 10",
+					"name": "Session 95",
+					"price": "By quote"
+				},
+				{
+					"id": "i95",
+					"category": "Group 10",
+					"name": "Session 96",
+					"price": "By quote"
+				},
+				{
+					"id": "i96",
+					"category": "Group 10",
+					"name": "Session 97",
+					"price": "By quote"
+				},
+				{
+					"id": "i97",
+					"category": "Group 10",
+					"name": "Session 98",
+					"price": "By quote"
+				},
+				{
+					"id": "i98",
+					"category": "Group 10",
+					"name": "Session 99",
+					"price": "By quote"
+				},
+				{
+					"id": "i99",
+					"category": "Group 10",
+					"name": "Session 100",
+					"price": "By quote"
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": "Ask about fees",
+			"actionLink": {
+				"type": "none",
+				"target": ""
 			}
 		}
 	}
