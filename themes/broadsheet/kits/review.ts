@@ -117,6 +117,37 @@ function proofSection(b: ContentBuilder): string {
   ]);
 }
 
+/** The essay whose first lines About prints as they came in: its entry, so one batch can make it and link to it. */
+const SWING_BRIDGE = 'en_reviewswingbridge';
+
+/** Its opening as the writer sent it: the words the Review kept, which are the essay's first paragraph to the letter, and
+ * the ones it cut, in order. */
+const DRAFT: ReadonlyArray<readonly [kept: string, cut: string]> = [
+  ['', 'I had pictured a hut.'],
+  [' The control room sits on ', 'what I can only call'],
+  [' a steel stalk above the bridge, and from it you can see ', 'the cathedral, two gasworks and'],
+  [' a mile of river in both directions. The keeper ', 'makes very strong tea and'],
+  [' watches it the way other people watch the weather. ', 'I asked if it was ever dull. It was a long time before either of us spoke.']
+];
+
+/** A draft with its cuts ruled through in the issue's red, large enough to lead the page, and whose it is under it. */
+function draftSection(b: ContentBuilder): string {
+  const cut = 'text-decoration: line-through; text-decoration-color: var(--so-color-brand); text-decoration-thickness: 0.09em';
+  return b.el('draft', 'section', { name: 'A draft with its cuts', ariaLabel: 'The opening of an essay as it was sent, with our cuts', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+    b.el('draft-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingBlockStart: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.xl'), gap: tok('space.md') } } }, [
+      b.el('draft-text', 'p', { name: 'Draft', styles: { base: { textStyle: tok('text.h1'), customCss: 'margin: 0; line-height: 1.32; text-wrap: pretty' }, phone: { textStyle: tok('text.h3'), customCss: 'margin: 0; line-height: 1.45' } } },
+        DRAFT.flatMap(([kept, out], i) => [
+          ...(kept ? [b.text(`kept-${i}`, 'span', kept, { name: 'Kept' })] : []),
+          b.text(`cut-${i}`, 'span', out, { name: 'Cut', styles: { color: tok('color.muted'), customCss: cut } })
+        ])),
+      b.el('draft-source', 'p', { name: 'Whose it is', styles: { base: { textStyle: tok('text.lead'), customCss: 'margin: 0; font-style: italic' } } }, [
+        b.text('draft-writer', 'span', 'How Joel Okafor sent it. What was left opens ', {}),
+        b.link('draft-link', { type: 'entry', target: SWING_BRIDGE }, 'At the swing bridge, waiting for the tide', 'plain', { styles: { color: tok('color.brand'), customCss: 'text-decoration: underline; text-underline-offset: 0.2em' } })
+      ])
+    ])
+  ]);
+}
+
 /** The essays' plates are twice as wide as they are tall, and are drawn to be seen whole. */
 const PLATES: NonNullable<Parameters<ContentBuilder['place']>[2]>['overrides'] = { cardImage: { base: { aspectRatio: '2/1' } } };
 
@@ -244,10 +275,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who makes {siteName}, and what it publishes.' }, (b) => [
-        // Home's spread again, as a page about the magazine: the headline holds the start column and the text runs beside
+        // What the Review does to an essay, done in front of the reader.
+        draftSection(b),
+        // Then the page about the magazine: the headline holds the start column and the text runs beside
         // it across the column rule, from its drop initial.
         b.place('content.text', {
-          eyebrow: 'About',
+          eyebrow: '',
           heading: 'Essays about cities, by writers who stayed long enough',
           headingLevel: 'h1',
           body: [
@@ -438,6 +471,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            // Fixed, for About's link; the kit's type leaves it out.
+            ...({ entryId: SWING_BRIDGE } as object),
             title: 'At the swing bridge, waiting for the tide',
             featuredImage: sampleRef('essay-swing'),
             terms: { categories: ['dispatches'], tags: ['issue-14', 'bridges', 'rivers'] },

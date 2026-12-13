@@ -296,6 +296,11 @@ describe("Broadsheet's content", () => {
     // Its Letters page wears that cover as a stamp, and Subscribe stands it on a shelf with the two before it.
     const covers = (key: string) => JSON.stringify(review.pages.find((p) => p.key === key)).match(/@media:[\w-]+/g) ?? [];
     expect(covers('letters')).toEqual(['@media:issue-14-cover']);
+    // About prints an essay's first lines as they were sent: what is not cut is the essay's first paragraph to the letter.
+    const about = review.pages.find((p) => p.key === 'about')!;
+    const kept = [...JSON.stringify(about).matchAll(/"text":"([^"]*)","name":"Kept"/g)].map((m) => m[1]).join('').replace(/ +/g, ' ').trim();
+    const essay = (review.collections ?? []).flatMap((c) => c.entries ?? []).find((e) => e.title === 'At the swing bridge, waiting for the tide');
+    expect(JSON.stringify(essay)).toContain(`${kept}\\n\\n`);
     // Issues stands every issue there has been on a shelf.
     expect(covers('issues')).toEqual(['@media:review-shelf']);
     expect(covers('subscribe')).toEqual(['@media:issue-12-cover', '@media:issue-13-cover', '@media:issue-14-cover']);
