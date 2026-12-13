@@ -44,9 +44,9 @@
 	const lone = $derived(beside && entries.length === 1 && has(entries[0].image));
 </script>
 
-<!-- With no entry to feature (on the page of a collection's only entry, the feed leaves that entry out) and no words of
-     its own, the band leaves the published page rather than publishing an empty padded strip. -->
-{#if entries.length > 0 || hasIntro || so_editing === true}
+<!-- An empty feed stays editable. On the site its introduction belongs to the entry, which can disappear on
+     the entry's own page or when the only matching post is withdrawn. -->
+{#if entries.length > 0 || so_editing === true}
 <section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, `featured-post--panel-${variant_panel}`, beside && 'featured-post--beside', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['featured-post__inner', so_o?.container]}>
 		{#if hasIntro}

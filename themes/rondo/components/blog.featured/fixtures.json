@@ -429,5 +429,6 @@
       ]
     }
   },
-  "empty": { "props": { "items": [] } }
+  "empty": { "props": { "items": [] } },
+  "no-match": { "props": { "eyebrow": "From the journal", "heading": "In the studio", "lead": "The latest workshop notes.", "items": [] } }
 }
