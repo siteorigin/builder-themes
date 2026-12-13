@@ -16,6 +16,7 @@
 		headingLevel = 'h2',
 		body = [],
 		points,
+		showIcons = true,
 		pointIcon = 'check',
 		pointColor = 'var(--so-color-brand)',
 		showWholePicture = false,
@@ -84,7 +85,7 @@
 						{#each points ?? [] as point (point.id)}
 							{#if has(point.text) || so_editing}
 								<li class="media__point">
-									{#if has(pointIcon)}
+									{#if showIcons && has(pointIcon)}
 										<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name={pointIcon} /></span>
 									{/if}
 									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>

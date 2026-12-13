@@ -17,11 +17,25 @@
 	],
 	"icon": "square-star",
 	"properties": {
+		"showIcon": {
+			"type": "boolean",
+			"label": "Show icon without a picture",
+			"default": true
+		},
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
 			"default": "accessibility",
-			"description": "Shown when there is no picture."
+			"description": "Shown when there is no picture.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showIcon",
+						"equals": false
+					}
+				}
+			]
 		},
 		"image": {
 			"type": "image",

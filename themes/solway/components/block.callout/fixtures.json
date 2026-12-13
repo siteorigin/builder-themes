@@ -36,7 +36,8 @@
 	},
 	"no-icon": {
 		"props": {
-			"icon": ""
+			"icon": "info",
+			"showIcon": false
 		}
 	},
 	"long-copy": {
@@ -66,9 +67,10 @@
 	},
 	"empty": {
 		"props": {
-			"icon": "",
+			"icon": "info",
 			"heading": "",
-			"text": ""
+			"text": "",
+			"showIcon": false
 		}
 	},
 	"every-spacing": {
@@ -164,12 +166,13 @@
 		"props": {
 			"heading": "",
 			"text": "",
-			"icon": "",
+			"icon": "info",
 			"actionLabel": "Get directions",
 			"actionLink": {
 				"type": "url",
 				"target": "https://example.com/travel"
-			}
+			},
+			"showIcon": false
 		},
 		"variants": {
 			"layout": "beside"

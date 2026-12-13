@@ -177,12 +177,27 @@
 			},
 			"group": "Actions"
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show point icons",
+			"default": true,
+			"group": "Points"
+		},
 		"pointIcon": {
 			"type": "icon",
 			"label": "Point icon",
 			"default": "check",
-			"description": "Leave this empty to show the points as plain text.",
-			"group": "Points"
+			"description": "One mark for the whole list. Turn off Show point icons to keep just the text.",
+			"group": "Points",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showIcons",
+						"equals": false
+					}
+				}
+			]
 		},
 		"pointColor": {
 			"type": "token",
@@ -199,6 +214,13 @@
 					"when": {
 						"axis": "details",
 						"equals": "card"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showIcons",
+						"equals": false
 					}
 				}
 			]

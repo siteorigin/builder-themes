@@ -23,6 +23,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		showIcons = true,
 		facts,
 		altNote = 'Prefer to talk?',
 		altLabel = '',
@@ -104,7 +105,7 @@
 							{#each facts ?? [] as fact (fact.id)}
 								{#if shownFacts.includes(fact)}
 									<li class={['cta__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-										{#if has(fact.icon)}<SoIcon name={fact.icon} class={['cta__fact-icon', so_o?.factIcon]} />{/if}
+										{#if showIcons && has(fact.icon)}<SoIcon name={fact.icon} class={['cta__fact-icon', so_o?.factIcon]} />{/if}
 										<span data-so-text={so_text?.('facts.label', fact.id)}><bdi>{@render address(fact.label)}</bdi></span>
 									</li>
 								{/if}

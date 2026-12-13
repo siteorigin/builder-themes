@@ -1292,5 +1292,35 @@
 		"variants": {
 			"layout": "headline"
 		}
+	},
+	"plain-facts": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"showIcons": false
+		}
 	}
 }

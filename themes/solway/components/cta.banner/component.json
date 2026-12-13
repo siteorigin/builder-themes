@@ -104,12 +104,18 @@
 			},
 			"group": "Actions"
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show fact icons",
+			"default": true,
+			"group": "Details"
+		},
 		"facts": {
 			"type": "list",
 			"label": "Practical details",
 			"itemLabel": "Fact",
 			"group": "Details",
-			"description": "Hours, place or how long a call takes: each a line icon and a few words, beside the words from desktop and below them on a phone. Leave it empty for a panel of words and a button.",
+			"description": "A few words about the place, hours or length of a call. Clear the list for a simple invitation.",
 			"fields": {
 				"icon": {
 					"type": "icon",

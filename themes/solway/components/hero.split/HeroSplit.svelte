@@ -32,6 +32,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		showIcons = true,
 		facts,
 		image = { src: null, alt: '' },
 		variant_tone = 'opening',
@@ -118,7 +119,7 @@
 				{#each facts ?? [] as fact (fact.id)}
 					{#if shownFacts.includes(fact)}
 						<li class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-							{#if has(fact.icon)}<SoIcon name={fact.icon} class={['hero__fact-icon', so_o?.factIcon]} />{/if}
+							{#if showIcons && has(fact.icon)}<SoIcon name={fact.icon} class={['hero__fact-icon', so_o?.factIcon]} />{/if}
 							<span data-so-text={so_text?.('facts.label', fact.id)} class="hero__fact-label"><bdi>{fact.label}</bdi></span>
 						</li>
 					{/if}
@@ -134,7 +135,7 @@
 						{#each facts ?? [] as fact (fact.id)}
 							{#if shownFacts.includes(fact)}
 								<li class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-									{#if has(fact.icon)}<SoIcon name={fact.icon} class={['hero__fact-icon', so_o?.factIcon]} />{/if}
+									{#if showIcons && has(fact.icon)}<SoIcon name={fact.icon} class={['hero__fact-icon', so_o?.factIcon]} />{/if}
 									<span data-so-text={so_text?.('facts.label', fact.id)} class="hero__fact-label"><bdi>{fact.label}</bdi></span>
 								</li>
 							{/if}

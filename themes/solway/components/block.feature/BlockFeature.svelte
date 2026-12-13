@@ -10,6 +10,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
+		showIcon = true,
 		icon = 'accessibility',
 		image = { src: null, alt: '' },
 		title = 'Step-free access',
@@ -44,7 +45,7 @@
 		</div>
 	{/if}
 	<div class={['feature__copy', so_o?.copy]}>
-		{#if !has(image) && has(icon)}<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />{/if}
+		{#if !has(image) && showIcon && has(icon)}<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />{/if}
 		{#if has(badge)}<p data-so-text={so_text?.('badge')} class={['feature__badge', so_o?.badge]}>{badge}</p>{/if}
 		{#if has(title)}
 			<svelte:element this={headingLevel} data-so-text={so_text?.('title')} class={['feature__title', so_o?.title]}>{title}</svelte:element>

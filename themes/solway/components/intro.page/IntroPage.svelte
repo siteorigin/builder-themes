@@ -29,6 +29,7 @@
 		heading = 'What to expect at your first appointment',
 		headingLevel = 'h1',
 		lead = 'A short guide to the first visit: how long it lasts, what to bring with you and what happens at the end.',
+		showIcons = true,
 		facts = [],
 		actionLabel = '',
 		actionLink = null,
@@ -147,7 +148,7 @@
 										{#each facts ?? [] as item (item.id)}
 											{#if shownFacts.includes(item)}
 												<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
-													{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
+													{#if showIcons && has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
 													<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label"><bdi>{item.label}</bdi></span>
 												</li>
 											{/if}
@@ -183,7 +184,7 @@
 								{#each facts ?? [] as item (item.id)}
 									{#if shownFacts.includes(item)}
 										<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
-											{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
+											{#if showIcons && has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
 											<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label"><bdi>{item.label}</bdi></span>
 										</li>
 									{/if}

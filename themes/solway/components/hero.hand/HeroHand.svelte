@@ -20,6 +20,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		showIcons = true,
 		facts,
 		variant_tone = 'opening',
 		so_text,
@@ -74,7 +75,7 @@
 				{#each facts ?? [] as fact (fact.id)}
 					{#if shown.includes(fact)}
 						<li class={['hand__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-							{#if has(fact.icon)}<SoIcon name={fact.icon} class="hand__fact-icon" />{/if}
+							{#if showIcons && has(fact.icon)}<SoIcon name={fact.icon} class="hand__fact-icon" />{/if}
 							<span data-so-text={so_text?.('facts.label', fact.id)}><bdi>{fact.label}</bdi></span>
 						</li>
 					{/if}

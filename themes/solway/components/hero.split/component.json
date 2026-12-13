@@ -120,12 +120,34 @@
 			},
 			"group": "Actions"
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show fact icons",
+			"default": true,
+			"group": "Practical details",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "heavy"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "caption"
+					}
+				}
+			]
+		},
 		"facts": {
 			"type": "list",
 			"label": "Practical facts",
 			"itemLabel": "Fact",
 			"group": "Practical details",
-			"description": "The short list that answers where, how long and how: each fact has a line icon and a few words. They sit in the visit card with the actions; leave the list empty and the card goes, leaving the actions under the lead.",
+			"description": "Give the place, the time or the format in a few words. In the Card style these sit beside the actions. Without facts the buttons stand alone.",
 			"fields": {
 				"icon": {
 					"type": "icon",

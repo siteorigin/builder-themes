@@ -68,10 +68,11 @@
 	},
 	"empty": {
 		"props": {
-			"icon": "",
+			"icon": "accessibility",
 			"title": "",
 			"badge": "",
-			"description": ""
+			"description": "",
+			"showIcon": false
 		}
 	},
 	"badge-and-picture": {
@@ -200,7 +201,8 @@
 	},
 	"no-image-or-icon": {
 		"props": {
-			"icon": ""
+			"icon": "accessibility",
+			"showIcon": false
 		}
 	},
 	"rtl-card": {

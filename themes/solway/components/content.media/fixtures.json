@@ -517,7 +517,8 @@
 				"type": "url",
 				"target": "https://example.com/team"
 			},
-			"pointIcon": ""
+			"pointIcon": "check",
+			"showIcons": false
 		},
 		"variants": {
 			"details": "plain",
