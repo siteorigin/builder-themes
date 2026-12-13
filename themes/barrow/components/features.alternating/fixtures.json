@@ -202,5 +202,468 @@
 				}
 			}
 		}
+	},
+	"materials": {
+		"props": {
+			"items": [
+				{
+					"id": "row-1",
+					"eyebrow": "Look",
+					"title": "Start at the seam",
+					"text": "A loose end can be a broken thread or a tear. Check both sides of the cloth before pulling it.",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"eyebrow": "Prepare",
+					"title": "Find a match",
+					"text": "Choose thread against the cloth in daylight. A spare button may be sewn into the care label.",
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"eyebrow": "Mend",
+					"title": "Save the button",
+					"text": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "default",
+			"tone": "default",
+			"layout": "inset"
+		}
+	},
+	"workroom": {
+		"props": {
+			"items": [
+				{
+					"title": "In the workroom",
+					"image": {
+						"assetId": "@media:kindred-story",
+						"alt": "A bench by a window with glass jars of dried herbs, a steel bowl on a stand and wooden spoons"
+					},
+					"text": "The ingredients sit on one long bench.",
+					"linkLabel": "Ingredients",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ingredients"
+					}
+				},
+				{
+					"title": "In the jar",
+					"text": "A clear gel, a light cream and the difference you can feel between them.",
+					"image": {
+						"assetId": "@media:kindred-texture",
+						"alt": "A cream swatch and a clear gel swatch smeared side by side on a clay tile"
+					},
+					"linkLabel": "Choose a texture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/texture"
+					}
+				}
+			],
+			"heading": "",
+			"lead": "",
+			"phoneOrder": "picture"
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "muted",
+			"layout": "edge"
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 6
+				}
+			}
+		}
+	},
+	"mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "row-1",
+					"eyebrow": "Look",
+					"title": "Start at the seam",
+					"text": "A loose end can be a broken thread or a tear. Check both sides of the cloth before pulling it.",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"eyebrow": "Prepare",
+					"title": "Find a match",
+					"text": "Choose thread against the cloth in daylight. A spare button may be sewn into the care label.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"eyebrow": "Mend",
+					"title": "Save the button",
+					"text": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide",
+			"tone": "inverse",
+			"layout": "edge"
+		}
+	},
+	"one-portrait": {
+		"props": {
+			"items": [
+				{
+					"id": "row-2",
+					"eyebrow": "Prepare",
+					"title": "Find a match",
+					"text": "Choose thread against the cloth in daylight. A spare button may be sewn into the care label.",
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					},
+					"side": "start",
+					"linkLabel": "At the counter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				}
+			],
+			"heading": "",
+			"lead": "",
+			"phoneOrder": "picture"
+		},
+		"variants": {
+			"shape": "portrait",
+			"tone": "inverse",
+			"layout": "inset"
+		}
+	},
+	"six": {
+		"props": {
+			"items": [
+				{
+					"id": "row-1",
+					"eyebrow": "Look",
+					"title": "Start at the seam",
+					"text": "A loose end can be a broken thread or a tear. Check both sides of the cloth before pulling it.",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"eyebrow": "Prepare",
+					"title": "Find a match",
+					"text": "Choose thread against the cloth in daylight. A spare button may be sewn into the care label.",
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"eyebrow": "Mend",
+					"title": "Save the button",
+					"text": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"eyebrow": "Look",
+					"title": "Start at the seam",
+					"text": "A loose end can be a broken thread or a tear. Check both sides of the cloth before pulling it.",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"eyebrow": "Prepare",
+					"title": "Find a match",
+					"text": "Choose thread against the cloth in daylight. A spare button may be sewn into the care label.",
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"eyebrow": "Mend",
+					"title": "Save the button",
+					"text": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through.",
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "default",
+			"tone": "muted",
+			"layout": "inset"
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"words-only": {
+		"props": {
+			"items": [
+				{
+					"id": "row-1",
+					"eyebrow": "Look",
+					"title": "Start at the seam",
+					"text": "A loose end can be a broken thread or a tear. Check both sides of the cloth before pulling it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"eyebrow": "Prepare",
+					"title": "Find a match",
+					"text": "Choose thread against the cloth in daylight. A spare button may be sewn into the care label.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"eyebrow": "Mend",
+					"title": "Save the button",
+					"text": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "default",
+			"layout": "edge"
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{
+					"linkLabel": "Read more",
+					"title": ""
+				}
+			],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"shape": "default",
+			"tone": "muted",
+			"layout": "edge"
+		}
+	},
+	"odd-picture": {
+		"props": {
+			"items": [
+				{
+					"id": "row-1",
+					"eyebrow": "Look",
+					"title": "",
+					"text": "A loose end can be a broken thread or a tear. Check both sides of the cloth before pulling it.",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"side": "alternate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"eyebrow": "Mend",
+					"title": "Save the button",
+					"text": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through.",
+					"image": {
+						"assetId": "@media:form-piece-tray",
+						"alt": "Oak tray from the side"
+					},
+					"side": "alternate",
+					"linkLabel": "Missing link",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "portrait",
+			"tone": "default",
+			"layout": "inset"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"items": [
+				{
+					"title": "في المشغل",
+					"text": "يمكنك زيارة المتجر بين ١٠:٣٠–١٦:٠٠",
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					},
+					"linkLabel": "أوقات العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"title": "اختر القماش",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					},
+					"text": "قماش قطني بلون الزيتون."
+				}
+			],
+			"heading": "من المشغل",
+			"lead": ""
+		},
+		"variants": {
+			"shape": "wide",
+			"tone": "inverse",
+			"layout": "edge"
+		},
+		"lang": "ar"
 	}
 }

@@ -271,14 +271,15 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         // What the shop makes things from, the width of the page, under what it says about them.
         b.place('intro.page', { eyebrow: '', heading: 'We write the label first, then make what it says', lead: '{siteName} makes a few skin and body care products and says what is in each.', image: STUDY }, { variant: { layout: 'panorama' }, overrides: { media: { base: { objectPosition: '50% 50%' } } } }),
         b.place('features.alternating', {
+          phoneOrder: 'copy',
           eyebrow: '',
           heading: '',
           lead: '',
           items: [
-            { eyebrow: '', title: 'Few products, used well', text: 'We would rather make a few products we use ourselves than a long range. Each one is made in small batches and tested for how it feels before it is sold.', image: STORY, side: 'start', linkLabel: 'See the range', link: SHOP_LINK },
+            { eyebrow: '', title: 'Few products, used well', text: 'We work with a short list of products. At the bench we try a small batch, spread it on the back of a hand and take notes on the texture.', image: STORY, side: 'start', linkLabel: 'See the range', link: SHOP_LINK },
             { eyebrow: '', title: 'Every ingredient, every time', text: 'The full list is on the product page and on the pack. If the two ever differ, go by the pack. Most of the packs are glass or aluminium.', image: TEXTURE, side: 'end', linkLabel: 'Ingredients', link: pageLink('ingredients') }
           ]
-        }, { variant: { tone: 'muted', shape: 'square' } })
+        }, { variant: { tone: 'muted', shape: 'square', layout: 'edge' }, overrides: { rows: { base: { 'var:copyShare': 6 } } } })
       ]),
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
         // The parcel as it arrives, half the page, and where to write.
