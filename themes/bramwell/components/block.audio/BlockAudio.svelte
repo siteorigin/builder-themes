@@ -15,13 +15,15 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		title = 'Episode 3: Reading your management accounts',
-		artist = 'Northline Advisory, 14 minutes',
+		title = 'Episode 3. Reading the monthly accounts',
+		artist = 'Northline Advisory · 14 minutes',
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		transcriptOpen = false,
 		showDownload = false,
 		downloadLabel = 'Download',
+		so_editing = false,
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -37,7 +39,8 @@
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 </script>
 
-<figure class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if has(title) || has(artist) || src || has(transcript) || so_editing}
+<figure class={['audio-block', variant_tone === 'default' ? 'audio-block--plain' : `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(title) || has(artist)}
 		<figcaption class="audio-block__caption">
 			{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio-block__title', so_o?.title]}>{title}</p>{/if}
@@ -45,13 +48,16 @@
 		</figcaption>
 	{/if}
 	{#if src}
-		<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+		<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : has(artist) ? artist : undefined}></audio>
 	{/if}
 	{#if has(transcript) || download}
 		<div class="audio-block__extras">
 			{#if has(transcript)}
-				<details class="audio-block__transcript">
-					<summary class={['audio-block__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="audio-block__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
+				<details class="audio-block__transcript" open={transcriptOpen || !src}>
+					<summary class={['audio-block__summary', so_o?.transcriptLabel]}>
+					<SoIcon name="plus" class="audio-block__toggle-icon" />
+					<span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span>
+				</summary>
 					<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio-block__transcript-text', so_o?.transcript]} />
 				</details>
 			{/if}
@@ -61,21 +67,23 @@
 		</div>
 	{/if}
 </figure>
+{/if}
 
 <style>
-	/* Plain has no ground: its words take the text around it, so it reads on a dark section as on a light one. The
-	   Card and Dark tones paint their own. */
+	/* The plain row has no ground: its words take the text around it, so it reads on a dark section as on a light one. The
+	   Card, Muted and Dark tones paint their own. */
 	.audio-block {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
+		overflow-wrap: anywhere;
 		container-type: inline-size;
 		width: 100%;
 		min-width: 0;
 		max-width: 100%;
 		margin: 0;
 	}
-	.audio-block:where(.audio-block--tone-default) {
+	.audio-block:where(.audio-block--plain) {
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 80%, transparent);
 	}
@@ -84,6 +92,13 @@
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.audio-block:where(.audio-block--tone-muted) {
+		padding: var(--so-space-md);
+		border: 1px solid transparent;
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	.audio-block:where(.audio-block--tone-inverse) {
@@ -138,13 +153,13 @@
 	}
 	/* The theme hides the browser's own marker: a plus turns to a cross when the transcript is open. */
 	.audio-block__summary {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
 		gap: var(--so-space-xs);
 		min-height: 44px;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-button-weight);
 	}
 	:where(.audio-block__summary) :global(.audio-block__toggle-icon) {
 		flex: none;
