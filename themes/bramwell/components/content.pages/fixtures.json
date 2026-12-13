@@ -66,6 +66,10 @@
 					"meta": "Guide"
 				}
 			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"rows-pictures": {
@@ -679,6 +683,186 @@
 					},
 					"group": "Advisory",
 					"meta": "4 min"
+				},
+				{
+					"id": "item-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p13"
+					},
+					"title": "Practice note 13",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "3 min"
+				},
+				{
+					"id": "item-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p14"
+					},
+					"title": "Practice note 14",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "4 min"
+				},
+				{
+					"id": "item-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p15"
+					},
+					"title": "Practice note 15",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "5 min"
+				},
+				{
+					"id": "item-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p16"
+					},
+					"title": "Practice note 16",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "6 min"
+				},
+				{
+					"id": "item-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p17"
+					},
+					"title": "Practice note 17",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "2 min"
+				},
+				{
+					"id": "item-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p18"
+					},
+					"title": "Practice note 18",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "3 min"
+				},
+				{
+					"id": "item-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p19"
+					},
+					"title": "Practice note 19",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "4 min"
+				},
+				{
+					"id": "item-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p20"
+					},
+					"title": "Practice note 20",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "5 min"
+				},
+				{
+					"id": "item-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p21"
+					},
+					"title": "Practice note 21",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "6 min"
+				},
+				{
+					"id": "item-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p22"
+					},
+					"title": "Practice note 22",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "2 min"
+				},
+				{
+					"id": "item-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p23"
+					},
+					"title": "Practice note 23",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "3 min"
+				},
+				{
+					"id": "item-24",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p24"
+					},
+					"title": "Practice note 24",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "4 min"
 				}
 			]
 		}
@@ -1040,6 +1224,137 @@
 					"var:railShare": 6
 				}
 			}
+		}
+	},
+	"plain-choices": {
+		"variants": {
+			"layout": "choices"
+		},
+		"props": {
+			"eyebrow": "Selected work",
+			"heading": "Recent engagements",
+			"lead": "Written with each client's agreement.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Rebuilding a reporting routine for a family wholesaler",
+					"description": "From a monthly scramble to a one-page summary the owners read.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": ""
+					},
+					"group": "Operations",
+					"meta": "2025"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Setting up a hiring process for a growing practice",
+					"description": "",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "2025"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "A cash-flow view for a seasonal retailer",
+					"description": "Twelve months forward, updated weekly.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "2024"
+				}
+			],
+			"showFilter": false
+		}
+	},
+	"cleared-links": {
+		"variants": {
+			"layout": "choices",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Resources",
+			"heading": "Notes for owners of growing businesses",
+			"lead": "Short guides we send to clients before a first meeting. Each can be read in a few minutes.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Business planning for owner-managed firms",
+					"description": "How a year of decisions looks when it is written down in one place.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "",
+					"description": "The six lines to look at first, and what to ask if they surprise you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Preparing for a first advisory conversation",
+					"description": "What to bring, what we will ask and what you will have afterwards.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Checklist"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p4"
+					},
+					"title": "Hiring your first manager",
+					"description": "The questions that come up between the first and the second hire.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "Guide"
+				}
+			]
 		}
 	}
 }

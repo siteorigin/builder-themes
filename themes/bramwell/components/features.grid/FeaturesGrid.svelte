@@ -19,6 +19,7 @@
 		lead = 'Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.',
 		items = [],
 		hideEmpty = false,
+		pinHeading = true,
 		variant_tone = 'default',
 		variant_layout = 'index',
 		so_text,
@@ -36,22 +37,28 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const index = $derived(variant_layout === 'index');
 	const split = $derived(variant_layout === 'sticky-split');
+	/** A row goes somewhere when its link has a destination, with or without words of its own (a collection's rows have none). */
+	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
+	// Cleared rows leave no empty numbers. Keep them available on the editing canvas.
+	const rows = $derived(Array.isArray(items) ? items.filter((item) =>
+		so_editing || has(item.title) || has(item.description) || has(item.tag) || has(item.image) || (has(item.linkLabel) && goes(item.link))
+	) : []);
 	/**
 	 * How many columns a hairline-celled layout has on a wide screen (the compact one fits three); the default grid takes
 	 * two for two or four cells, so none is left alone on a row of its own or beside an empty third.
 	 */
-	const count = $derived(Array.isArray(items) ? items.length : 0);
+	const count = $derived(rows.length);
 	const columns = $derived(variant_layout === 'two-columns' || (variant_layout === 'default' && (count === 2 || count === 4)) ? 2 : variant_layout === 'four-columns' && count % 4 === 0 ? 4 : 3);
 	/** Three cells (or six, or nine) go three across from a tablet, so the third never stands alone on a row of its own. */
 	const threes = $derived(columns === 3 && count > 0 && count % 3 === 0);
 	/** A cell's photo runs across it only when every cell has one, so the titles of a row start on one line. */
-	const allWide = $derived(count > 0 && items.every((item) => has(item.image) && wide(item.image)));
+	const allWide = $derived(count > 0 && rows.every((item) => has(item.image) && wide(item.image)));
 	/** Some cells have a photo and some do not: each photo stands as a small plate, and every cell keeps a mark box of its height. */
-	const mixed = $derived(!allWide && Array.isArray(items) && items.some((item) => has(item.image) && wide(item.image)));
+	const mixed = $derived(!allWide && rows.some((item) => has(item.image) && wide(item.image)));
 	/** The cells keep a place for a mark only when one of them has a picture or an icon. */
-	const marked = $derived(Array.isArray(items) && items.some((item) => has(item.image) || has(item.icon)));
+	const marked = $derived(rows.some((item) => has(item.image) || has(item.icon)));
 	/** The index reserves a column for thumbnails only when a row has a picture. */
-	const hasPictures = $derived(index && Array.isArray(items) && items.some((item) => has(item.image)));
+	const hasPictures = $derived(index && rows.some((item) => has(item.image)));
 	const pad = (n) => String(n).padStart(2, '0');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -61,63 +68,71 @@
 	 * portrait, a wordmark) stands as a mark of one height in every cell.
 	 */
 	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
-	/** A row goes somewhere when its link has a destination, with or without words of its own (a collection's rows have none). */
-	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-{#if !hideEmpty || has(items) || so_editing}
+{#if !hideEmpty || count || so_editing}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['features__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+			<div class={['features__intro', pinHeading && 'features__intro--pinned', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['features__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if count}
 			<ul class={['features__grid', !index && !split && `features__grid--columns-${columns}`, !index && !split && threes && 'features__grid--threes', hasPictures && 'features__grid--pictures', !index && !split && mixed && 'features__grid--mixed', so_o?.grid]}>
-				{#each items as item, i (item.id)}
-					{@const labelled = has(item.linkLabel)}
-					{@const linked = labelled || goes(item.link)}
-					<li class={['features__card', linked && 'features__card--linked', has(item.image) && wide(item.image) && (split || allWide) && 'features__card--wide', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if index}
-							<span class="features__num" aria-hidden="true">{pad(i + 1)}</span>
-							{#if has(item.image)}
-								<SoImage image={item.image} sizes="auto, 6rem" class={['features__thumb', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-							{/if}
-						{:else if marked}
-							<div class={['features__mark', has(item.image) && wide(item.image) && (split || allWide) && 'features__mark--wide', has(item.image) && wide(item.image) && (split || allWide) && so_o?.widePicture]}>
+				{#each items as item (item.id)}
+					{#if rows.includes(item)}
+						{@const linked = goes(item.link) && (has(item.title) || has(item.linkLabel))}
+						{@const labelled = has(item.linkLabel) && (linked || so_editing)}
+						<li class={['features__card', linked && 'features__card--linked', has(item.image) && wide(item.image) && (split || allWide) && 'features__card--wide', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if index}
+								<span class="features__num" aria-hidden="true">{pad(rows.indexOf(item) + 1)}</span>
 								{#if has(item.image)}
-									{#if wide(item.image) && (split || allWide)}
-										<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-									{:else}
-										<SoImage image={item.image} sizes="auto, 6rem" class={['features__image', wide(item.image) && 'features__image--plate', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									<SoImage image={item.image} sizes="auto, 6rem" class={['features__thumb', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								{/if}
+							{:else if marked}
+								<div class={['features__mark', has(item.image) && wide(item.image) && (split || allWide) && 'features__mark--wide', has(item.image) && wide(item.image) && (split || allWide) && so_o?.widePicture]}>
+									{#if has(item.image)}
+										{#if wide(item.image) && (split || allWide)}
+											<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+										{:else}
+											<SoImage image={item.image} sizes="auto, 6rem" class={['features__image', wide(item.image) && 'features__image--plate', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+										{/if}
+									{:else if has(item.icon)}
+										<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 									{/if}
-								{:else if has(item.icon)}
-									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
-								{/if}
-							</div>
-						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if linked && !labelled}<SoLink link={item.link} appearance="plain" class="features__link features__link--title">{item.title}{#if !index}<span class="features__go" aria-hidden="true"></span>{/if}</SoLink>{:else}{item.title}{/if}</svelte:element>
-						{#if has(item.tag)}<p data-so-text={so_text?.('items.tag', item.id)} class={['features__tag', so_o?.cardTag, so_oi?.[item.id]?.cardTag]}>{item.tag}</p>{/if}
-						{#if has(item.description) || labelled}
-							<div class="features__more">
-								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-								{#if labelled}
-									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={index ? 'plain' : 'text'} class="features__link">{item.linkLabel}</SoLink>
-								{/if}
-							</div>
-						{/if}
-						{#if index && linked}<SoIcon name="arrow-right" class="features__arrow" />{/if}
-					</li>
+								</div>
+							{/if}
+							{#if has(item.title)}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>
+									{#if linked && !labelled}
+										<SoLink link={item.link} appearance="plain" class="features__link features__link--title">{item.title}{#if !index}<span class="features__go" aria-hidden="true"></span>{/if}</SoLink>
+									{:else}
+										{item.title}
+									{/if}
+								</svelte:element>
+							{/if}
+							{#if has(item.tag)}<p data-so-text={so_text?.('items.tag', item.id)} class={['features__tag', so_o?.cardTag, so_oi?.[item.id]?.cardTag]}>{item.tag}</p>{/if}
+							{#if has(item.description) || labelled}
+								<div class="features__more">
+									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+									{#if labelled}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={index ? 'plain' : 'text'} class="features__link">{item.linkLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+							{#if index && linked}<SoIcon name="arrow-right" class="features__arrow" />{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -256,6 +271,9 @@
 	}
 
 	/* ---- The index: a number, the title and tag, the summary, an arrow ---- */
+	:where(.features--layout-index) .features__grid {
+		container-type: inline-size;
+	}
 	:where(.features--layout-index) .features__card {
 		display: grid;
 		grid-template-areas:
@@ -263,13 +281,14 @@
 			'num tag arrow'
 			'num more more'
 			'num thumb thumb';
-		grid-template-columns: 1.5rem minmax(0, 1fr) auto;
-		column-gap: var(--so-space-sm);
+		grid-template-columns: minmax(1.5rem, max-content) minmax(0, 1fr) auto;
+		column-gap: var(--so-space-md);
 		align-items: start;
 		padding-block: var(--so-space-lg);
 	}
 	.features__num {
 		grid-area: num;
+		white-space: nowrap;
 		align-self: baseline;
 		font-family: var(--so-text-numeral-family, var(--so-text-h3-family));
 		font-size: var(--so-text-numeral-size, var(--so-text-lead-size));
@@ -285,11 +304,11 @@
 	}
 	:where(.features--layout-index) .features__tag {
 		grid-area: tag;
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: var(--so-space-xs);
 	}
 	:where(.features--layout-index) .features__more {
 		grid-area: more;
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 	}
 	.features__more > * + * {
 		margin-block-start: var(--so-space-xs);
@@ -306,7 +325,7 @@
 	:where(.features__card) :global(.features__arrow) {
 		grid-area: arrow;
 		align-self: start;
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: max(0px, (var(--so-text-h3-size) * var(--so-text-h3-line-height) - 1em) / 2);
 		font-size: 1.25em;
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -326,40 +345,33 @@
 		font-weight: var(--so-text-button-weight);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	/* A row with no link words of its own is linked by its title, which keeps the title's type. */
+	/* The title link has a full touch target even without the stretched box. Its extra padding stays
+	   inside the row's own breathing room, leaving the type and the baseline of its neighbours intact. */
 	:where(.features__card--linked) :global(.features__link--title) {
-		display: inline;
-		min-width: 0;
-		padding: 0;
-		margin: 0;
+		display: block;
+		max-width: 100%;
+		padding-block: max(0px, (44px - 1lh) / 2);
+		margin-block: min(0px, (1lh - 44px) / 2);
 		font: inherit;
 		letter-spacing: inherit;
 		color: inherit;
 		text-decoration: inherit;
 	}
-	:where(.features__card--linked) :global(.features__link--title)::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-	:where(.features__card--linked) :global(.features__link--title:where(:focus-visible)) {
-		outline: none;
-	}
-	:where(.features__card--linked) :global(.features__link--title:where(:focus-visible))::after {
-		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
-		outline-offset: -2px;
-	}
+	:where(.features__card--linked) :global(.features__link--title)::after,
 	:where(.features--layout-index .features__card--linked) :global(.features__link)::after {
 		content: '';
 		position: absolute;
 		inset: 0;
+		z-index: 1;
 	}
+	:where(.features__card--linked) :global(.features__link--title:where(:focus-visible)),
 	:where(.features--layout-index .features__card--linked) :global(.features__link:where(:focus-visible)) {
 		outline: none;
 	}
+	:where(.features__card--linked) :global(.features__link--title:where(:focus-visible))::after,
 	:where(.features--layout-index .features__card--linked) :global(.features__link:where(:focus-visible))::after {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
-		outline-offset: -2px;
+		outline-offset: 3px;
 	}
 	@media (hover: hover) {
 		.features__title {
@@ -386,7 +398,7 @@
 		}
 	}
 	:where(.features__card) :global(.features__arrow:where(:dir(rtl))) {
-		scale: -1 1;
+		transform: scaleX(-1);
 	}
 
 	/* ---- A cell: a mark, the title and tag, the text and a link (the hairline grids and the pinned layout) ---- */
@@ -451,7 +463,7 @@
 	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__text {
 		flex-grow: 1;
 	}
-	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns, .features--layout-sticky-split) :global(.features__link) {
+	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns, .features--layout-sticky-split) :global(.features__link:where(:not(.features__link--title))) {
 		min-height: 44px;
 		margin-block-start: var(--so-space-xs);
 	}
@@ -526,7 +538,24 @@
 			grid-row: 4;
 		}
 	}
-	@media (min-width: 768px) {
+	/* The service rail can be set as wide as half the page. Keep each summary under its title
+	   until the actual row has room for the number, both columns and an optional picture. */
+	@container (min-width: 26rem) and (width < 38rem) {
+		:where(.features--layout-index .features__grid--pictures) .features__card {
+			grid-template-columns: max-content minmax(0, 1fr) 5.5rem 1.5rem;
+			grid-template-areas:
+				'num title thumb arrow'
+				'num tag thumb arrow'
+				'num more thumb arrow';
+		}
+	}
+	@container (min-width: 26rem) {
+		:where(.features__card) :global(.features__thumb) {
+			width: 5.5rem;
+			margin-block-start: 0;
+		}
+	}
+	@container (min-width: 38rem) {
 		:where(.features--layout-index) .features__card {
 			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr) 1.5rem;
 			grid-template-rows: auto 1fr;
@@ -546,10 +575,11 @@
 				'num title more thumb arrow'
 				'num tag more thumb arrow';
 		}
-		:where(.features__card) :global(.features__thumb) {
-			width: 5.5rem;
-			margin-block-start: 0;
+		:where(.features__card:not(:has(.features__title, .features__tag))) .features__more {
+			grid-column-start: title-start;
 		}
+	}
+	@media (min-width: 768px) {
 		:where(.features--layout-sticky-split) .features__card {
 			display: grid;
 			grid-template-columns: 3rem minmax(0, 1fr);
@@ -597,7 +627,7 @@
 			grid-column: 1 / -1;
 		}
 		/* The heading rides down its rail beside a long index or sticky split, so the rail is never a label over empty space. */
-		:where(.features--layout-index, .features--layout-sticky-split) .features__intro {
+		:where(.features--layout-index, .features--layout-sticky-split) .features__intro--pinned {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 		}
@@ -647,7 +677,7 @@
 
 	/* Printed, the pinned heading takes its place above the rows. */
 	@media print {
-		:where(.features--layout-sticky-split) .features__intro {
+		:where(.features--layout-index, .features--layout-sticky-split) .features__intro--pinned {
 			position: static;
 		}
 	}
