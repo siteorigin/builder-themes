@@ -126,8 +126,8 @@ p { text-wrap: pretty; }
    only, so printing shows each panel; an id no element has (#so-print) outweighs a placement's own styles. */
 @media not print { .so-js .so-state-off:not(#so-print) { display: none !important; } }
 .so-js .so-choice-off:not(#so-print) { display: none !important; }
-/* Arabic, Hebrew and other right-to-left scripts join their letters: tracking pulls them apart and capitals mean
-   nothing, so every text style drops both. Chinese, Japanese and Korean take no Latin tracking either, and their
+/* Right-to-left text drops Latin tracking and capitals. In scripts with joining letters,
+   tracking would pull them apart. Chinese, Japanese and Korean take no Latin tracking either, and their
    labels keep the full size of Barrow's small text. Set on the text tokens, so every component follows. */
 :root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
   ${TEXT_STYLES.map((t) => `--so-text-${t}-tracking: 0;`).join(' ')}
@@ -137,7 +137,11 @@ p { text-wrap: pretty; }
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
 /* Arabic letterforms run taller and deeper than Latin, and CJK text reads better a little looser: reading text
-   opens its leading for both. */
+   opens its leading for both. Keep the marks on one line of a large title clear of the next. */
+:root:is(:lang(ar), :lang(fa), :lang(ur), :lang(zh), :lang(ja), :lang(ko)) {
+  --so-text-display-line-height: 1.25; --so-text-stat-line-height: 1.25; --so-text-shop-name-line-height: 1.25;
+  --so-text-h1-line-height: 1.3; --so-text-h2-line-height: 1.3; --so-text-button-line-height: 1.4;
+}
 :root:is(:lang(ar), :lang(fa), :lang(ur)) { --so-text-body-line-height: 1.8; --so-text-lead-line-height: 1.8; }
 :root:is(:lang(zh), :lang(ja), :lang(ko)) { --so-text-body-line-height: 1.75; --so-text-lead-line-height: 1.75; }
 :is(:lang(zh), :lang(ja), :lang(ko)) p { line-break: strict; }
@@ -797,6 +801,9 @@ const NOT_FOUND_SKIN = `.so-not-found.so-not-found.so-not-found {
 }
 .so-not-found .so-not-found__inner.so-not-found__inner { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
 .so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3.25rem, 13vw, 13rem); line-height: 0.92; text-wrap: balance; }
+:root:is(:lang(ar), :lang(fa), :lang(ur), :lang(zh), :lang(ja), :lang(ko)) :is(.so-not-found__heading, .so-cart-page .so-cart__empty) {
+  line-height: var(--so-text-display-line-height);
+}
 .so-not-found .so-not-found__message.so-not-found__message { max-width: 36ch; margin-block-start: var(--so-space-lg); }
 @media (max-width: 767px) { .so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3rem, 20vw, 8rem); overflow-wrap: anywhere; } }
 `;
