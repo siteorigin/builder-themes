@@ -36,6 +36,7 @@
 		showSiteName = true,
 		logoSize = 'medium',
 		links = [],
+		compactMenu = false,
 		ctaLabel = '',
 		ctaLink = null,
 		ctaStyle = 'primary',
@@ -77,9 +78,17 @@
 	// none before it stays at the top level.
 	const groups = $derived.by(() => {
 		const out = [];
+		let group;
 		for (const item of Array.isArray(links) ? links : []) {
-			if (item?.sub === true && out.length) out[out.length - 1].children.push(item);
-			else out.push({ item, children: [] });
+			if (!item?.sub) group = undefined;
+			if (!has(item?.label)) continue;
+			// The children of an unfinished heading are still reachable as independent links.
+			if (group) group.children.push(item);
+			else {
+				const entry = { item, children: [] };
+				out.push(entry);
+				if (!item.sub) group = entry;
+			}
 		}
 		return out;
 	});
@@ -98,7 +107,7 @@
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once; a
 	// logo shown alone names the link by its own alternative text.
 	const name = $derived(typeof siteName === 'string' ? siteName.trim() : '');
-	const nameShown = $derived(!!name && (showSiteName || !logo?.src));
+	const nameShown = $derived(!logo?.src || (!!name && showSiteName));
 	// A name too long for one line on a phone takes a smaller size there, so a header that gives it a row of its own stays short.
 	const nameLong = $derived(nameShown && name.length > 24);
 	const logoAlt = $derived(logo?.src && !logo.decorative && typeof logo.alt === 'string' ? logo.alt.trim() : '');
@@ -130,15 +139,17 @@
 		query.addEventListener('change', update);
 		return () => query.removeEventListener('change', update);
 	});
-	// The bar from 1100px needs room for the brand, every link and the action on one line. The words are measured by their
-	// length (Inter at its label size, Playfair for the name), so a long name or many links fold into the menu at every
-	// width instead of overflowing: nothing is measured in the browser, so the first paint is the one that stays.
-	const barFits = $derived.by(() => {
-		const links = groups.reduce((n, g) => n + String(g.item.label ?? '').length * 7.6 + (g.children.length ? 28 : 0), 0) + 24 * Math.max(0, groups.length - 1);
-		const action = ctaShown ? String(ctaLabel).length * 7.2 + 72 + 24 : 0;
-		const brand = (logo?.src ? 160 : 0) + (nameShown ? Math.max(name.length * 16, String(descriptor ?? '').length * 9.4) : 0) + 33 + 64;
-		return brand + links + action + (showSearch === true ? 76 : 0) <= 1010;
+	// Estimate the first layout on the server. Without scripts a native disclosure holds every submenu
+	// in the flow of the menu, so a list can never hang permanently over the page below.
+	const crowded = $derived.by(() => {
+		const labels = groups.reduce((n, g) => n + g.item.label.length * 7.6 + (g.children.length ? 28 : 0), 0) + 24 * Math.max(0, groups.length - 1);
+		const action = ctaShown ? String(ctaLabel).length * 7.2 + 96 : 0;
+		const brand = (logo?.src ? 160 : 0) + (nameShown ? Math.max(name.length * 16, String(descriptor ?? '').length * 9.4) : 0) + 97;
+		return brand + labels + action + (showSearch === true ? 76 : 0) > 1010;
 	});
+	const disclosure = $derived(!live && groups.some((group) => group.children.length));
+	let cramped = $state(false);
+	const barFits = $derived(!hasMenu || !(compactMenu || crowded || cramped || disclosure));
 	// Where the links fold into the menu, the action is drawn before the menu button, so it comes before it in the page
 	// too, and the open menu follows the button that opened it; on a wide bar it follows the links. Only its place in the
 	// page changes: the styles draw it in the same place either way.
@@ -218,13 +229,13 @@
 	/** The links in a submenu that go somewhere, in their order. */
 	const subLinks = (id) => [...(header?.querySelectorAll(`[id="${subId(id)}"] a[href]`) ?? [])];
 
-	/** Down Arrow on a submenu's button opens it and moves to its first link. */
+	/** Down and Up open a submenu at its first and last link respectively. */
 	async function onSubToggleKeydown(event, id) {
-		if (event.key !== 'ArrowDown') return;
+		if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
 		event.preventDefault();
 		openSub = id;
 		await tick();
-		subLinks(id)[0]?.focus();
+		subLinks(id).at(event.key === 'ArrowUp' ? -1 : 0)?.focus();
 	}
 
 	// Focus moving outside a submenu's link and list closes it. Focus going nowhere is left to the press.
@@ -310,6 +321,8 @@
 			else el.style.removeProperty('--so-header-notice');
 		}
 		const win = el.ownerDocument.defaultView;
+		// A very tall bar, for example at high magnification, must scroll away with the page.
+		el.classList.toggle('so-header--tall', el.querySelector('.so-header__inner').offsetHeight > win.innerHeight / 2);
 		const style = getComputedStyle(el);
 		const box = el.getBoundingClientRect();
 		const top = parseFloat(style.top);
@@ -320,6 +333,65 @@
 		const root = el.ownerDocument.documentElement;
 		if (root.style.getPropertyValue('--so-header-offset') !== value) root.style.setProperty('--so-header-offset', value);
 	}
+
+	// Bespoke link styles, a wide logo and larger text can all outgrow the estimate. With the bar
+	// visible its cells take their natural widths. Check them before paint and fold if any would
+	// cross the edge. Try the bar again only after a change of width, font or content.
+	$effect(() => {
+		const el = header;
+		if (!el || !live || narrow || compactMenu || crowded || !hasMenu) return;
+		void groups;
+		void className;
+		void so_o;
+		const row = el.querySelector('.so-header__inner');
+		const win = el.ownerDocument.defaultView;
+		let width = row.clientWidth;
+		let active = true;
+		function fit() {
+			if (!active || cramped || !row.clientWidth) return;
+			// Measure the cells, excluding a submenu which may itself be open.
+			const bounds = row.getBoundingClientRect();
+			const beyond = [...row.children].some((cell) => {
+				if (!shown(cell)) return false;
+				const box = cell.getBoundingClientRect();
+				return box.right > bounds.right + 1 || box.left < bounds.left - 1;
+			});
+			if (beyond) {
+				const held = heldFocus();
+				cramped = true;
+				if (held) keepFocus(held);
+			}
+		}
+		function recheck() {
+			if (!active) return;
+			const held = heldFocus();
+			cramped = false;
+			tick().then(() => {
+				if (!active) return;
+				fit();
+				if (!cramped) {
+					closeMenu();
+					if (held) keepFocus(held);
+				}
+			});
+		}
+		const observer = new ResizeObserver(() => {
+			if (width !== row.clientWidth) {
+				width = row.clientWidth;
+				recheck();
+			} else fit();
+		});
+		observer.observe(row);
+		win.addEventListener('resize', recheck);
+		el.ownerDocument.fonts?.addEventListener('loadingdone', recheck);
+		untrack(recheck);
+		return () => {
+			active = false;
+			observer.disconnect();
+			win.removeEventListener('resize', recheck);
+			el.ownerDocument.fonts?.removeEventListener('loadingdone', recheck);
+		};
+	});
 
 	// Measured again whenever the header changes size (the links wrap, the fonts load) or the window does, and when the
 	// sticky setting changes its position without its size.
@@ -437,7 +509,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', !barFits && 'so-header--menu', nameLong && 'so-header--long-name', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', live && 'so-header--live', !barFits && 'so-header--menu', nameLong && 'so-header--long-name', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -457,7 +529,7 @@
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}
 				<span class="so-header__words">
-					<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>
+					<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]} lang={name ? undefined : textLang('home')}>{name || text().home}</span>
 					{#if has(descriptor)}<span data-so-text={so_text?.('descriptor')} class={['so-header__descriptor', so_o?.descriptor]}>{descriptor}</span>{/if}
 				</span>
 			{/if}
@@ -580,7 +652,7 @@
 		--so-surface-ink-secondary-edge: initial;
 		color: var(--so-color-text);
 	}
-	.so-header:where(.so-header--sticky) {
+	.so-header:where(.so-header--sticky):where(:not(.so-header--tall)) {
 		position: sticky;
 		/* Pinned by the brand row: a notice above it scrolls away with the page (publishOffset measures it). */
 		inset-block-start: calc(-1 * var(--so-header-notice, 0px));
@@ -601,7 +673,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		border-color: transparent;
 		color: var(--so-color-on-inverse);
 	}
@@ -665,14 +737,14 @@
 		flex: 1 1 6rem;
 		align-items: center;
 		gap: var(--so-space-sm);
-		min-width: 6rem;
+		min-width: min(100%, 6rem);
 		min-height: 44px;
 		color: inherit;
 		text-decoration: none;
 	}
 	.so-header__words {
 		display: grid;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.so-header__name {
@@ -842,7 +914,7 @@
 	:where(.so-header__inner) :global(.so-header__cta) {
 		min-width: 0;
 		min-height: 44px;
-		padding-inline: 0.9em;
+		padding-inline: var(--so-space-sm);
 		font-size: calc(var(--so-text-button-size) * 0.88);
 	}
 	/* The action on its own page: the outline, with the current page's bar along its foot. */
@@ -851,7 +923,7 @@
 	}
 
 	/*
-	 * On a phone the place line gives its room to the action. A long name keeps to two balanced lines (the link keeps its
+	 * On a phone the place line gives its room to the action. A long name keeps to three balanced lines (the link keeps its
 	 * whole text as its name), and when the name, the action and the menu button cannot share one row, the name takes a
 	 * row of its own above them, so the action keeps to one line (on the narrowest phones it wraps, balanced). The row
 	 * is laid from the end edge (the menu button, the action, then the rest) and wraps upwards, so the name is what moves
@@ -863,6 +935,9 @@
 		.so-header__inner {
 			flex-flow: row-reverse wrap-reverse;
 			row-gap: var(--so-space-xs);
+		}
+		.so-header__brand:where(.so-header--long-name *) {
+			flex-basis: 100%;
 		}
 		.so-header__menu {
 			order: -1;
@@ -878,6 +953,9 @@
 		.so-header__brand {
 			order: 3;
 		}
+		.so-header__brand:where(:has(.so-header__words):has(:global(.so-header__logo))) {
+			flex-basis: 100%;
+		}
 		.so-header__descriptor {
 			display: none;
 		}
@@ -885,18 +963,15 @@
 			display: -webkit-box;
 			overflow: hidden;
 			-webkit-box-orient: vertical;
-			-webkit-line-clamp: 2;
-			line-clamp: 2;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
 			overflow-wrap: break-word;
 			text-wrap: balance;
 		}
 		:where(.so-header__inner) :global(.so-header__cta) {
 			text-wrap: balance;
 		}
-		/* A long name, two lines on its own row over the action, a size smaller and close above it. */
-		.so-header__inner:where(.so-header--long-name *) {
-			row-gap: var(--so-space-2xs);
-		}
+		/* A long name steps down one size above the action. */
 		.so-header__name:where(.so-header--long-name *) {
 			font-size: calc(var(--so-text-h3-size) * 0.78);
 		}
@@ -913,8 +988,8 @@
 			inset-block-start: 100%;
 			inset-inline: 0;
 			display: none;
-			max-height: calc(100vh - 100%);
-			max-height: calc(100dvh - 100%);
+			max-height: max(11rem, calc(100vh - 100%));
+			max-height: max(11rem, calc(100dvh - 100%));
 			overflow-y: auto;
 			padding-block: var(--so-space-xs) var(--so-space-lg);
 			padding-inline: var(--so-header-edge);
@@ -971,68 +1046,68 @@
 		}
 	}
 
-	/* The same rules where the links cannot fit on one line, whatever the width. */
+	/* The same rules when the desktop bar folds. */
 	:where(.so-header--menu) .so-header__menu {
-			display: block;
+		display: block;
 	}
 	:where(.so-header--menu) .so-header__nav {
-			position: absolute;
-			inset-block-start: 100%;
-			inset-inline: 0;
-			display: none;
-			max-height: calc(100vh - 100%);
-			max-height: calc(100dvh - 100%);
-			overflow-y: auto;
-			padding-block: var(--so-space-xs) var(--so-space-lg);
-			padding-inline: var(--so-header-edge);
-			background: var(--so-header-ground);
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: 0;
+		display: none;
+		max-height: max(11rem, calc(100vh - 100%));
+		max-height: max(11rem, calc(100dvh - 100%));
+		overflow-y: auto;
+		padding-block: var(--so-space-xs) var(--so-space-lg);
+		padding-inline: var(--so-header-edge);
+		background: var(--so-header-ground);
 	}
 	:where(.so-header--menu) .so-header__nav:where(.so-header__menu[open] ~ *) {
-			display: block;
-			border-block-end: 1px solid currentColor;
-			box-shadow: var(--so-shadow-lg);
+		display: block;
+		border-block-end: 1px solid currentColor;
+		box-shadow: var(--so-shadow-lg);
 	}
 	:where(.so-header--menu) .so-header__list {
-			display: flex;
-			flex-direction: column;
+		display: flex;
+		flex-direction: column;
 	}
 	:where(.so-header--menu) .so-header__item:where(.so-header__list > *) {
-			border-block-start: 1px solid var(--so-header-line);
+		border-block-start: 1px solid var(--so-header-line);
 	}
 	:where(.so-header--menu) .so-header__item:where(.so-header__list > :first-child) {
-			border-block-start: 0;
+		border-block-start: 0;
 	}
 	:where(.so-header--menu) :where(.so-header__list > .so-header__item) > :global(.so-header__link) {
-			flex: 1;
-			min-height: 3.5rem;
-			font-family: var(--so-text-h3-family);
-			font-size: calc(var(--so-text-h3-size) * 0.9);
-			line-height: var(--so-text-h3-line-height);
-			font-weight: var(--so-text-h3-weight);
-			letter-spacing: var(--so-text-h3-tracking);
+		flex: 1;
+		min-height: 3.5rem;
+		font-family: var(--so-text-h3-family);
+		font-size: calc(var(--so-text-h3-size) * 0.9);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	:where(.so-header--menu) :where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current])) {
-			border-inline-start: 3px solid var(--so-header-mark);
-			padding-inline-start: calc(var(--so-space-md) - 3px);
+		border-inline-start: 3px solid var(--so-header-mark);
+		padding-inline-start: calc(var(--so-space-md) - 3px);
 	}
 	:where(.so-header--menu) .so-header__sub-toggle {
-			width: 3.5rem;
-			height: 3.5rem;
+		width: 3.5rem;
+		height: 3.5rem;
 	}
 	:where(.so-header--menu) .so-header__sub {
-			flex-basis: 100%;
-			padding-block-end: var(--so-space-sm);
-			padding-inline-start: var(--so-space-md);
+		flex-basis: 100%;
+		padding-block-end: var(--so-space-sm);
+		padding-inline-start: var(--so-space-md);
 	}
 	:where(.so-header--menu) .so-header__group {
-			flex-wrap: wrap;
+		flex-wrap: wrap;
 	}
 	:where(.so-header--menu) :where(.so-header__sub) :global(.so-header__link) {
-			min-height: 48px;
+		min-height: 48px;
 	}
 	:where(.so-header--menu) :where(.so-header__sub .so-header__item--current) > :global(.so-header__link) {
-			border-inline-start: 2px solid var(--so-header-mark);
-			padding-inline-start: calc(var(--so-space-sm) - 2px);
+		border-inline-start: 2px solid var(--so-header-mark);
+		padding-inline-start: calc(var(--so-space-sm) - 2px);
 	}
 
 	/* From 1100px: the full bar, unless the links would not fit on one line. */
@@ -1046,6 +1121,7 @@
 		/* The brand is the first cell of the bar, closed off from the links by a full-height hairline. */
 		.so-header__brand:where(.so-header:not(.so-header--menu) *) {
 			flex: none;
+			max-width: 100%;
 			align-self: stretch;
 			padding-inline-end: var(--so-space-xl);
 			border-inline-end: 1px solid var(--so-header-line);
@@ -1099,6 +1175,12 @@
 			min-height: 4rem;
 			justify-content: center;
 		}
+		/* Keep short place names and action labels whole. The observer folds this row before a cell would overflow it. */
+		.so-header__nav:where(.so-header--live:not(.so-header--menu) *),
+		:where(.so-header--live:not(.so-header--menu) .so-header__inner) :global(.so-header__cta) {
+			flex-shrink: 0;
+			min-width: max-content;
+		}
 		/* The submenu: a square panel hanging from the bar's hairline. */
 		.so-header__sub:where(.so-header:not(.so-header--menu) *) {
 			position: absolute;
@@ -1108,8 +1190,8 @@
 			min-width: 15rem;
 			max-width: 20rem;
 			/* Never past the foot of the window: a long submenu scrolls inside its panel, under the bar and any notice. */
-			max-block-size: calc(100vh - var(--so-header-notice, 0px) - max(var(--so-header-offset, 0px), 5rem) - var(--so-space-lg));
-			max-block-size: calc(100dvh - var(--so-header-notice, 0px) - max(var(--so-header-offset, 0px), 5rem) - var(--so-space-lg));
+			max-block-size: max(10rem, calc(100vh - var(--so-header-notice, 0px) - max(var(--so-header-offset, 0px), 5rem) - var(--so-space-lg)));
+			max-block-size: max(10rem, calc(100dvh - var(--so-header-notice, 0px) - max(var(--so-header-offset, 0px), 5rem) - var(--so-space-lg)));
 			overflow-y: auto;
 			overscroll-behavior: contain;
 			padding-block: var(--so-space-xs);
@@ -1117,7 +1199,7 @@
 			background: var(--so-header-panel);
 			box-shadow: var(--so-shadow-md);
 		}
-		.so-header__sub:where(.so-header__group:last-child > *):where(.so-header:not(.so-header--menu) *) {
+		.so-header__sub:where(.so-header__group:nth-last-child(-n+2) > *):where(.so-header:not(.so-header--menu) *) {
 			inset-inline-start: auto;
 			inset-inline-end: 0;
 		}
