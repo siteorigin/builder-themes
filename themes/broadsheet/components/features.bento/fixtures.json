@@ -19,7 +19,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-2",
@@ -33,7 +34,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-3",
@@ -47,7 +49,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-4",
@@ -61,7 +64,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-5",
@@ -75,7 +79,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-6",
@@ -89,7 +94,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-7",
@@ -103,7 +109,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
-					}
+					},
+					"byline": ""
 				},
 				{
 					"id": "item-8",
@@ -117,21 +124,20 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
-					}
+					},
+					"byline": ""
 				}
 			],
-			"featured": {
-				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "A text link",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
+			"featuredTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"featuredDescription": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "A text link",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/link"
 			}
 		}
 	},
@@ -150,7 +156,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"byline": ""
 				}
 			]
 		}
@@ -170,35 +177,31 @@
 	},
 	"pictured": {
 		"props": {
-			"featured": {
-				"title": "The long way back to the library",
-				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
-				"image": {
-					"assetId": "@media:issue-14",
-					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
-				},
-				"linkLabel": "Read the essay",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/library"
-				}
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
 			}
 		}
 	},
 	"pictured-end": {
 		"props": {
-			"featured": {
-				"title": "The long way back to the library",
-				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
-				"image": {
-					"assetId": "@media:issue-14",
-					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
-				},
-				"linkLabel": "Read the essay",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/library"
-				}
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
 			}
 		},
 		"variants": {
@@ -207,18 +210,16 @@
 	},
 	"split-least": {
 		"props": {
-			"featured": {
-				"title": "The long way back to the library",
-				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
-				"image": {
-					"assetId": "@media:issue-14",
-					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
-				},
-				"linkLabel": "Read the essay",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/library"
-				}
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
 			}
 		},
 		"overrides": {
@@ -231,18 +232,16 @@
 	},
 	"split-most": {
 		"props": {
-			"featured": {
-				"title": "The long way back to the library",
-				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
-				"image": {
-					"assetId": "@media:issue-14",
-					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
-				},
-				"linkLabel": "Read the essay",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/library"
-				}
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
 			}
 		},
 		"overrides": {
@@ -255,18 +254,16 @@
 	},
 	"split-least-end": {
 		"props": {
-			"featured": {
-				"title": "The long way back to the library",
-				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
-				"image": {
-					"assetId": "@media:issue-14",
-					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
-				},
-				"linkLabel": "Read the essay",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/library"
-				}
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
 			}
 		},
 		"variants": {
@@ -282,18 +279,16 @@
 	},
 	"split-most-end": {
 		"props": {
-			"featured": {
-				"title": "The long way back to the library",
-				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
-				"image": {
-					"assetId": "@media:issue-14",
-					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
-				},
-				"linkLabel": "Read the essay",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/library"
-				}
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
 			}
 		},
 		"variants": {
@@ -309,24 +304,21 @@
 	},
 	"sized": {
 		"props": {
-			"featured": {
-				"title": "The long way back to the library",
-				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
-				"image": {
-					"assetId": "@media:issue-14",
-					"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
-				},
-				"linkLabel": "Read the essay",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/library"
-				}
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
 			}
 		},
 		"overrides": {
 			"featuredImage": {
 				"base": {
-					"aspectRatio": "1 / 1",
 					"marginBlockStart": {
 						"token": "space.3xl"
 					}
@@ -336,7 +328,2085 @@
 				"base": {
 					"maxWidth": "16rem"
 				}
+			},
+			"featuredFrame": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"byline": ""
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-4"
+					},
+					"id": "item-4",
+					"byline": ""
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5",
+					"byline": ""
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-6"
+					},
+					"id": "item-6",
+					"byline": ""
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-7",
+					"byline": ""
+				},
+				{
+					"title": "Counting the bridges",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “Counting the bridges”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-8"
+					},
+					"id": "item-8",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"maximum-pictures": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"byline": ""
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-4"
+					},
+					"id": "item-4",
+					"byline": ""
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5",
+					"byline": ""
+				},
+				{
+					"title": "Where the grain goes",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"linkLabel": "Read “Where the grain goes”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-6"
+					},
+					"id": "item-6",
+					"byline": ""
+				},
+				{
+					"title": "The last bus",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-7",
+					"byline": ""
+				},
+				{
+					"title": "Counting the bridges",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"linkLabel": "Read “Counting the bridges”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-8"
+					},
+					"id": "item-8",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured-end"
+		}
+	},
+	"lonely": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-0"
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-3",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+			"featuredDescription": "Mnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Storyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured-end"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-2",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"pictures-without-copy": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"blank-items": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-0"
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"all-blank": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"empty-links": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"link-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Details",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"just-a-summary": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"missing-titles": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-0"
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "An invitation to see what happens after the gates close.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Read “All night at the mill”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-2"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "على ضفة النهر",
+					"description": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "قاعات القراءة",
+					"description": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "جسر المدينة",
+					"description": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-3",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "نهاية الخط",
+			"featuredDescription": "ننتظر آخر قطار في محطة المدينة القديمة.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "اقرأ المزيد",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"rtl-pictured": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "على ضفة النهر",
+					"description": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "قاعات القراءة",
+					"description": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "جسر المدينة",
+					"description": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-3",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "نهاية الخط",
+			"featuredDescription": "ننتظر آخر قطار في محطة المدينة القديمة.",
+			"featuredImage": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"featuredLabel": "اقرأ المزيد",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured-end"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "最終電車",
+					"description": "終電のあともホームは明るい。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "橋の上から",
+					"description": "古い橋を渡ってみた。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "市立図書館",
+			"featuredDescription": "平日は午後十時まで開いています。",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"lang": "ja"
+	},
+	"no-lead-story": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-0"
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-3",
+					"byline": ""
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"byline": ""
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-4"
+					},
+					"id": "item-5",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-2",
+					"byline": ""
+				}
+			],
+			"headingLevel": "h1",
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"no-lead-picture": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "Around the ferry",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"linkLabel": "Read “Around the ferry”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-0"
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-3",
+					"byline": ""
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"odd-briefs": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "After the last train",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "All night at the mill",
+					"description": "An invitation to see what happens after the gates close.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read “All night at the mill”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-2"
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "The reading room",
+					"description": "For a few hours each evening the library becomes the warmest place on the street.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"byline": ""
+				},
+				{
+					"title": "A letter home",
+					"description": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+					"image": {
+						"assetId": "@media:essay-reading",
+						"alt": "A row of books on a shelf"
+					},
+					"linkLabel": "Read “A letter home”",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay-4"
+					},
+					"id": "item-4",
+					"byline": ""
+				},
+				{
+					"title": "Notes from a night watch",
+					"description": "Out on the platform with the two people who keep it open all night.",
+					"image": {
+						"assetId": "@media:essay-nine",
+						"alt": "Nine drawings of bridges"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "featured-end"
+		}
+	},
+	"missing-briefs": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"featuredTitle": "Around the ferry",
+			"featuredDescription": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Read “Around the ferry”",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/essay-0"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"signed": {
+		"props": {
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "The branch library closed. Two years later the people who used it opened the doors again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"featuredByline": "By Tom Ellery",
+			"featuredCaption": "Crossings, the winter issue. Cover by Alba Torres.",
+			"featuredFit": "whole",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Notes on a borrowed boat",
+					"description": "Anna Rook learns to sail on a dinghy that belonged to three owners before her, and keeps their repairs.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Anna Rook"
+				},
+				{
+					"id": "item-2",
+					"title": "Interview: the bridge inspector",
+					"description": "Forty years of walking under the county’s bridges, and what the iron says before it fails.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Lily Kim"
+				},
+				{
+					"id": "item-3",
+					"title": "The mending table",
+					"description": "A Saturday at a repair café, where a toaster, a coat and a friendship all come back working.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By María Batista"
+				},
+				{
+					"id": "item-4",
+					"title": "Reviews",
+					"description": "Three new books on cities, care and the work nobody counts.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Alba Torres"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"signed-end": {
+		"props": {
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "The branch library closed. Two years later the people who used it opened the doors again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"featuredByline": "By Tom Ellery",
+			"featuredCaption": "Crossings, the winter issue. Cover by Alba Torres.",
+			"featuredFit": "whole",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Notes on a borrowed boat",
+					"description": "Anna Rook learns to sail on a dinghy that belonged to three owners before her, and keeps their repairs.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Anna Rook"
+				},
+				{
+					"id": "item-2",
+					"title": "Interview: the bridge inspector",
+					"description": "Forty years of walking under the county’s bridges, and what the iron says before it fails.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Lily Kim"
+				},
+				{
+					"id": "item-3",
+					"title": "The mending table",
+					"description": "A Saturday at a repair café, where a toaster, a coat and a friendship all come back working.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By María Batista"
+				},
+				{
+					"id": "item-4",
+					"title": "Reviews",
+					"description": "Three new books on cities, care and the work nobody counts.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Alba Torres"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "featured-end"
+		}
+	},
+	"wide-plate": {
+		"props": {
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "The branch library closed. Two years later the people who used it opened the doors again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"featuredByline": "By Tom Ellery",
+			"featuredCaption": "Crossings, the winter issue. Cover by Alba Torres.",
+			"featuredFit": "whole",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Notes on a borrowed boat",
+					"description": "Anna Rook learns to sail on a dinghy that belonged to three owners before her, and keeps their repairs.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Anna Rook"
+				},
+				{
+					"id": "item-2",
+					"title": "Interview: the bridge inspector",
+					"description": "Forty years of walking under the county’s bridges, and what the iron says before it fails.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Lily Kim"
+				},
+				{
+					"id": "item-3",
+					"title": "The mending table",
+					"description": "A Saturday at a repair café, where a toaster, a coat and a friendship all come back working.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By María Batista"
+				},
+				{
+					"id": "item-4",
+					"title": "Reviews",
+					"description": "Three new books on cities, care and the work nobody counts.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Alba Torres"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked"
+		}
+	},
+	"across-default": {
+		"props": {
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "The branch library closed. Two years later the people who used it opened the doors again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:essay-reading",
+				"alt": "Several books leaning on a shelf"
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"featuredByline": "By Tom Ellery",
+			"featuredCaption": "Illustration by Alba Torres.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Notes on a borrowed boat",
+					"description": "Anna Rook learns to sail on a dinghy that belonged to three owners before her, and keeps their repairs.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Anna Rook"
+				},
+				{
+					"id": "item-2",
+					"title": "Interview: the bridge inspector",
+					"description": "Forty years of walking under the county’s bridges, and what the iron says before it fails.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Lily Kim"
+				},
+				{
+					"id": "item-3",
+					"title": "The mending table",
+					"description": "A Saturday at a repair café, where a toaster, a coat and a friendship all come back working.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By María Batista"
+				},
+				{
+					"id": "item-4",
+					"title": "Reviews",
+					"description": "Three new books on cities, care and the work nobody counts.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Alba Torres"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked"
+		}
+	},
+	"across-dark": {
+		"props": {
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "The branch library closed. Two years later the people who used it opened the doors again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:essay-reading",
+				"alt": "Several books leaning on a shelf"
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"featuredByline": "By Tom Ellery",
+			"featuredCaption": "Illustration by Alba Torres.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Notes on a borrowed boat",
+					"description": "Anna Rook learns to sail on a dinghy that belonged to three owners before her, and keeps their repairs.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Anna Rook"
+				},
+				{
+					"id": "item-2",
+					"title": "Interview: the bridge inspector",
+					"description": "Forty years of walking under the county’s bridges, and what the iron says before it fails.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Lily Kim"
+				},
+				{
+					"id": "item-3",
+					"title": "The mending table",
+					"description": "A Saturday at a repair café, where a toaster, a coat and a friendship all come back working.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By María Batista"
+				},
+				{
+					"id": "item-4",
+					"title": "Reviews",
+					"description": "Three new books on cities, care and the work nobody counts.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Alba Torres"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"no-image": {
+		"props": {
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "The branch library closed. Two years later the people who used it opened the doors again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"featuredByline": "By Tom Ellery",
+			"featuredCaption": "Crossings, the winter issue. Cover by Alba Torres.",
+			"featuredFit": "whole",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Notes on a borrowed boat",
+					"description": "Anna Rook learns to sail on a dinghy that belonged to three owners before her, and keeps their repairs.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Anna Rook"
+				},
+				{
+					"id": "item-2",
+					"title": "Interview: the bridge inspector",
+					"description": "Forty years of walking under the county’s bridges, and what the iron says before it fails.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Lily Kim"
+				},
+				{
+					"id": "item-3",
+					"title": "The mending table",
+					"description": "A Saturday at a repair café, where a toaster, a coat and a friendship all come back working.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By María Batista"
+				},
+				{
+					"id": "item-4",
+					"title": "Reviews",
+					"description": "Three new books on cities, care and the work nobody counts.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Alba Torres"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"empty-primary-link": {
+		"props": {
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"just-the-byline": {
+		"props": {
+			"eyebrow": "",
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredByline": "By Lily Kim",
+			"items": []
+		}
+	},
+	"portrait-crop": {
+		"props": {
+			"featuredTitle": "The long way back to the library",
+			"featuredDescription": "The branch library closed. Two years later the people who used it opened the doors again, one shelf at a time.",
+			"featuredImage": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"featuredLabel": "Read the essay",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"featuredByline": "By Tom Ellery",
+			"featuredCaption": "Crossings, the winter issue. Cover by Alba Torres.",
+			"featuredFit": "crop",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Notes on a borrowed boat",
+					"description": "Anna Rook learns to sail on a dinghy that belonged to three owners before her, and keeps their repairs.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Anna Rook"
+				},
+				{
+					"id": "item-2",
+					"title": "Interview: the bridge inspector",
+					"description": "Forty years of walking under the county’s bridges, and what the iron says before it fails.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Lily Kim"
+				},
+				{
+					"id": "item-3",
+					"title": "The mending table",
+					"description": "A Saturday at a repair café, where a toaster, a coat and a friendship all come back working.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By María Batista"
+				},
+				{
+					"id": "item-4",
+					"title": "Reviews",
+					"description": "Three new books on cities, care and the work nobody counts.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"byline": "By Alba Torres"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "featured-end"
+		},
+		"overrides": {
+			"featuredFrame": {
+				"base": {
+					"aspectRatio": "4 / 5"
+				}
+			},
+			"leadPicture": {
+				"base": {
+					"scale": 1.1,
+					"objectPosition": "45% 10%"
+				}
+			}
+		}
+	},
+	"rtl-signed": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"title": "على ضفة النهر",
+					"description": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"image": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-1",
+					"byline": ""
+				},
+				{
+					"title": "قاعات القراءة",
+					"description": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-2",
+					"byline": ""
+				},
+				{
+					"title": "جسر المدينة",
+					"description": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "item-3",
+					"byline": ""
+				}
+			],
+			"featuredTitle": "نهاية الخط",
+			"featuredDescription": "ننتظر آخر قطار في محطة المدينة القديمة.",
+			"featuredImage": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			},
+			"featuredLabel": "اقرأ المزيد",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"featuredByline": "بقلم علي أحمد",
+			"featuredCaption": "رسم لجسور المدينة",
+			"featuredFit": "whole"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured-end"
+		},
+		"lang": "ar"
 	}
 }

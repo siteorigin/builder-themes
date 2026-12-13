@@ -128,11 +128,15 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'features-bento-museum',
     componentId: 'features.bento',
     keywords: ['bento', 'features', 'highlights', 'services', 'facilities', 'visit', 'museum', 'mosaic', 'picture', 'photo'],
-    description: 'One offer leading with a large picture, the rest in smaller cards around it',
+    description: 'One leading story or offer with a large picture and shorter pieces below',
     props: {
       heading: 'A morning at the river museum',
       lead: 'Free entry, with the boat sheds open every day but Monday.',
-      featured: { title: 'The boat sheds', description: 'Six working boats under one roof, with the tools that built them laid out on the benches.', image: NO_IMAGE, linkLabel: 'What is in the sheds', link: '/collection/' },
+      featuredTitle: 'The boat sheds',
+      featuredDescription: 'Six working boats under one roof, with the tools that built them laid out on the benches.',
+      featuredImage: NO_IMAGE,
+      featuredLabel: 'What is in the sheds',
+      featuredLink: '/collection/',
       items: [
         { title: 'Guided walks', description: 'Along the towpath at eleven on Saturdays, about an hour.' },
         { title: 'The archive room', description: 'Maps and ledgers to read by appointment.', linkLabel: 'Book a desk', link: '/archive/' },
