@@ -22,7 +22,7 @@ import {
   type CatalogueOffers,
   type CatalogueRender
 } from '@catalogue/catalogue-index';
-import { COVER_VIEWPORTS, captureFile, coverFile, coverPixels } from '@catalogue/content';
+import { captureFile, coverFile, coverPixels } from '@catalogue/content';
 import type { PackManifest, ThemePack } from '@catalogue/pack';
 import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
 import { kitMedia } from '@engine/theme-content';
@@ -147,8 +147,6 @@ interface PictureKind {
   what: 'cover' | 'capture';
   /** Where the Builder keeps the picture of a kit page on a screen in a style. */
   fileOf: (kit: string, page: string, viewport: 'desktop' | 'phone', variation?: string) => string;
-  /** The most it may weigh on `viewport`. */
-  maxBytes: (viewport: 'desktop' | 'phone') => number;
   /** Why a picture of this size in pixels is not one, or null. */
   sizeProblem: (c: ListedPicture) => string | null;
 }
@@ -158,7 +156,6 @@ const COVERS: PictureKind = {
   index: COVERS_INDEX,
   what: 'cover',
   fileOf: coverFile,
-  maxBytes: (viewport) => Math.min(COVER_VIEWPORTS[viewport].maxBytes, CATALOGUE_PICTURE_LIMITS.bytes),
   sizeProblem: (c) => {
     const want = coverPixels(c.viewport);
     return c.width === want.width && c.height === want.height ? null : `${c.file} is ${c.width}×${c.height}; a ${c.viewport} cover is ${want.width}×${want.height}.`;
@@ -170,7 +167,6 @@ const CAPTURES: PictureKind = {
   index: CAPTURES_INDEX,
   what: 'capture',
   fileOf: captureFile,
-  maxBytes: () => CATALOGUE_PICTURE_LIMITS.bytes,
   sizeProblem: (c) =>
     c.width !== CATALOGUE_PICTURE_LIMITS.renderWidth[c.viewport] || c.height > CATALOGUE_PICTURE_LIMITS.renderHeight
       ? `${c.file} is ${c.width}×${c.height}; a ${c.viewport} capture is ${CATALOGUE_PICTURE_LIMITS.renderWidth[c.viewport]} pixels wide and at most ${CATALOGUE_PICTURE_LIMITS.renderHeight} tall.`
@@ -216,8 +212,8 @@ function listedPictures(kind: PictureKind, dir: string, release: { id: string; v
     if (!existsSync(path) || !lstatSync(path).isFile()) throw new Error(`${c.file} is missing.`);
     // Weighed before it is read, so an oversized file is never read whole.
     const weight = statSync(path).size;
-    const most = kind.maxBytes(c.viewport);
-    if (weight > most) throw new Error(`${c.file} weighs ${weight} bytes, more than the ${most} a ${c.viewport} ${what} may.`);
+    const most = CATALOGUE_PICTURE_LIMITS.bytes;
+    if (weight > most) throw new Error(`${c.file} weighs ${weight} bytes, more than the ${most} the app fetches for one picture.`);
     const bytes = readFileSync(path);
     const sum = sha256(bytes);
     if (bytes.length !== c.size || sum !== c.sha256) throw new Error(`${c.file} is not the file ${index} lists.`);

@@ -10,6 +10,7 @@ import { copyFileSync, cpSync, mkdtempSync, readFileSync, renameSync, rmSync, sy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
+import { CATALOGUE_PICTURE_LIMITS } from '@catalogue/catalogue-index';
 import { coverFile, coverPixels, type KitCover } from '@catalogue/content';
 import { COVERS_INDEX, writeCovers } from '@builder-scripts/packs/previews';
 import { listThemes } from '@catalogue/index';
@@ -417,12 +418,14 @@ describe('the release record', () => {
       const bare = marked(width, height, '').length;
       return marked(width, height, 'x'.repeat(total - bare));
     };
-    // As heavy as a cover may be on each screen, and just over (a chunk's length is even).
-    expect(weighing('desktop', 256 * 1024)).toHaveLength(256 * 1024);
-    expect(() => replaced(0, weighing('desktop', 256 * 1024))).not.toThrow();
-    expect(() => replaced(0, weighing('desktop', 256 * 1024 + 2))).toThrow(`${listed[0].file} weighs ${256 * 1024 + 2} bytes, more than the ${256 * 1024} a desktop cover may.`);
-    expect(() => replaced(1, weighing('phone', 128 * 1024))).not.toThrow();
-    expect(() => replaced(1, weighing('phone', 128 * 1024 + 2))).toThrow(`${listed[1].file} weighs ${128 * 1024 + 2} bytes, more than the ${128 * 1024} a phone cover may.`);
+    // A detailed photograph weighs what it weighs: a cover is taken up to what the app fetches for one picture, on either
+    // screen, and refused just over it (a chunk's length is even).
+    const most = CATALOGUE_PICTURE_LIMITS.bytes;
+    for (const [at, viewport] of [[0, 'desktop'], [1, 'phone']] as const) {
+      expect(() => replaced(at, weighing(viewport, 600 * 1024))).not.toThrow();
+      expect(() => replaced(at, weighing(viewport, most))).not.toThrow();
+      expect(() => replaced(at, weighing(viewport, most + 2))).toThrow(`${listed[at].file} weighs ${most + 2} bytes, more than the ${most} the app fetches for one picture.`);
+    }
     // Not a WebP, a RIFF file of another kind, one cut short inside the chunk that says its size, and one longer than its
     // RIFF header says.
     const png = Buffer.from(original);
