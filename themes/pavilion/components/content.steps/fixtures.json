@@ -1,4 +1,46 @@
 {
+	"joining-in": {
+		"props": {
+			"eyebrow": "Your first volunteer shift",
+			"heading": "How to join the team",
+			"lead": "Try a morning at Millbrook Community Hall. We’ll pair you with someone who knows the ropes.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"title": "Say hello",
+					"description": "Tell us what you enjoy and when you’re free. A call or an email is enough.",
+					"drawing": "letter"
+				},
+				{
+					"id": "item-2",
+					"icon": "users",
+					"title": "Come to a welcome session",
+					"description": "Walk around the hall with a volunteer. Ask about the jobs you’d like to try.",
+					"drawing": "door"
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar",
+					"title": "Choose a role or group",
+					"description": "Cook on a Wednesday, help at the repair table on Thursday or dig in the garden on Saturday.",
+					"drawing": "plan"
+				},
+				{
+					"id": "item-4",
+					"icon": "heart",
+					"title": "Start at your own pace",
+					"description": "Try one shift alongside a regular volunteer. Afterwards, decide whether to come back.",
+					"drawing": "cans"
+				}
+			],
+			"actionLabel": "Ask about volunteering",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -259,7 +301,7 @@
 		"props": {
 			"eyebrow": "Volunteering",
 			"heading": "From first message to first shift",
-			"lead": "Six short steps, each with a named person to ask.",
+			"lead": "A familiar face will guide you through each step.",
 			"steps": [
 				{
 					"id": "s0",
@@ -849,6 +891,373 @@
 		},
 		"variants": {
 			"layout": "drawn"
+		}
+	},
+	"five-steps": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Join the team at your own pace.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you."
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve."
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round."
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment."
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		}
+	},
+	"eight-steps": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Join the team at your own pace.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you."
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve."
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round."
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment."
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three."
+				},
+				{
+					"id": "s6",
+					"icon": "circle-check",
+					"title": "A seventh step",
+					"description": "We check in after a month and again after three."
+				},
+				{
+					"id": "return",
+					"icon": "users",
+					"title": "Join the team meeting",
+					"description": "Share what you’ve learned with the next group.",
+					"drawing": "talk"
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"firstNumber": 9
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"eight-drawings": {
+		"props": {
+			"heading": "Our term together",
+			"lead": "",
+			"firstNumber": 90,
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"drawing": "letter"
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you.",
+					"drawing": "talk"
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve.",
+					"drawing": "plan"
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round.",
+					"drawing": "lesson"
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment.",
+					"drawing": "days"
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three.",
+					"drawing": "ticket"
+				},
+				{
+					"id": "s6",
+					"icon": "circle-check",
+					"title": "A seventh step",
+					"description": "We check in after a month and again after three.",
+					"drawing": "desk"
+				},
+				{
+					"id": "return",
+					"icon": "users",
+					"title": "Join the team meeting",
+					"description": "Share what you’ve learned with the next group.",
+					"drawing": "cans"
+				}
+			]
+		},
+		"variants": {
+			"layout": "drawn"
+		}
+	},
+	"steps-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"title": "Say hello",
+					"description": "Tell us what you enjoy and when you’re free. A call or an email is enough.",
+					"drawing": "letter"
+				},
+				{
+					"id": "item-2",
+					"icon": "users",
+					"title": "Come to a welcome session",
+					"description": "Walk around the hall with a volunteer. Ask about the jobs you’d like to try.",
+					"drawing": "door"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"intro-alone": {
+		"props": {
+			"steps": [],
+			"actionLabel": "Ask for a place",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"gaps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"title": "Say hello",
+					"description": "Tell us what you enjoy and when you’re free. A call or an email is enough.",
+					"drawing": "letter"
+				},
+				{
+					"id": "empty",
+					"title": "",
+					"description": ""
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar",
+					"title": "",
+					"description": "Cook on a Wednesday, help at the repair table on Thursday or dig in the garden on Saturday.",
+					"drawing": "plan"
+				},
+				{
+					"id": "item-4",
+					"icon": "heart",
+					"title": "Start at your own pace",
+					"description": "",
+					"drawing": "cans"
+				}
+			],
+			"firstNumber": 4
+		}
+	},
+	"cleared-fields": {
+		"props": {
+			"eyebrow": "",
+			"heading": " ",
+			"lead": "",
+			"steps": [
+				{
+					"id": "empty",
+					"title": "",
+					"description": ""
+				}
+			],
+			"actionLabel": "Ask for a place",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"rtl-steps": {
+		"props": {
+			"eyebrow": "التطوع",
+			"heading": "زيارتك الأولى",
+			"lead": "دعنا نتعرف عليك أولاً.",
+			"steps": [
+				{
+					"drawing": "letter",
+					"title": "اكتب لنا",
+					"description": "أخبرنا عن الأعمال التي تفضّلها.",
+					"id": "step-0",
+					"icon": "circle-check"
+				},
+				{
+					"drawing": "days",
+					"title": "اختر موعداً",
+					"description": "يفتح الباب يوم الأربعاء بين 10:30–12:00.",
+					"id": "step-1",
+					"icon": "circle-check"
+				},
+				{
+					"drawing": "tea",
+					"title": "شاركنا الشاي",
+					"description": "اسأل الفريق عن المهام المتاحة.",
+					"id": "step-2",
+					"icon": "circle-check"
+				}
+			],
+			"actionLabel": "تواصل معنا",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"rtl-drawings": {
+		"props": {
+			"eyebrow": "التطوع",
+			"heading": "زيارتك الأولى",
+			"lead": "",
+			"steps": [
+				{
+					"drawing": "letter",
+					"title": "اكتب لنا",
+					"description": "أخبرنا عن الأعمال التي تفضّلها.",
+					"id": "step-0",
+					"icon": "circle-check"
+				},
+				{
+					"drawing": "days",
+					"title": "اختر موعداً",
+					"description": "يفتح الباب يوم الأربعاء بين 10:30–12:00.",
+					"id": "step-1",
+					"icon": "circle-check"
+				},
+				{
+					"drawing": "tea",
+					"title": "شاركنا الشاي",
+					"description": "اسأل الفريق عن المهام المتاحة.",
+					"id": "step-2",
+					"icon": "circle-check"
+				}
+			]
+		},
+		"variants": {
+			"layout": "drawn"
+		},
+		"lang": "ar"
+	},
+	"missing-icon": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Say hello",
+					"description": "Tell us what you enjoy and when you’re free. A call or an email is enough.",
+					"drawing": "letter"
+				},
+				{
+					"id": "item-2",
+					"icon": "users",
+					"title": "Come to a welcome session",
+					"description": "Walk around the hall with a volunteer. Ask about the jobs you’d like to try.",
+					"drawing": "door"
+				}
+			],
+			"markers": "icon"
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }
