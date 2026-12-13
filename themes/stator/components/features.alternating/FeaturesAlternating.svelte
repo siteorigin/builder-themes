@@ -86,7 +86,7 @@
 									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 									{#if has(item.imagePhone)}
 										<!-- A plain width, not `auto`: a lazy picture sized `auto` has no natural shape to be shown whole at. -->
-										<SoImage image={item.imagePhone} sizes="100vw" fallbackAlt="" class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+										<SoImage image={item.imagePhone} sizes="100vw" fallbackAlt={item.image?.alt ?? ''} class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 									{/if}
 								</div>
 							{/if}
@@ -286,10 +286,12 @@
 	}
 	/* The frame: a fine edge, the one elevation, the top left of the interface showing. Landscape is 16:10, the
 	   shape of a laptop screenshot, so a full interface shows whole rather than cut off at its end edge. */
+	:where(.alternating__row) :global(.alternating__picture:where(:not(.alternating__picture--phone))) {
+		aspect-ratio: 16 / 10;
+	}
 	:where(.alternating__row) :global(.alternating__picture) {
 		width: 100%;
 		max-width: 100%;
-		aspect-ratio: 16 / 10;
 		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-block-end: 0;
 		border-start-start-radius: var(--so-radius-frame, var(--so-radius-lg));
@@ -305,7 +307,7 @@
 	:where(.alternating--shape-wide) .alternating__rows {
 		--alternating-shape: 16 / 9;
 	}
-	:where(.alternating--shape-square, .alternating--shape-wide) :global(.alternating__picture) {
+	:where(.alternating--shape-square, .alternating--shape-wide) :global(.alternating__picture:where(:not(.alternating__picture--phone))) {
 		aspect-ratio: var(--alternating-shape);
 	}
 	:where(.alternating--tone-inverse) :global(.alternating__picture) {
@@ -333,7 +335,7 @@
 	   image's own position can move), as the screenshot hero does: the interface shows at twice the size a full-width
 	   picture would, with no edge running off the screen. */
 	@media (max-width: 767.98px) {
-		:where(.alternating__row) :global(.alternating__picture:where(:not(.so-img--placeholder))) {
+		:where(.alternating__row) :global(.alternating__picture:where(:not(.so-img--placeholder, .alternating__picture--phone))) {
 			aspect-ratio: 4 / 5;
 			object-fit: cover;
 		}
@@ -521,9 +523,6 @@
 	@media (max-width: 767.98px) {
 		:where(.alternating__field) :global(.alternating__picture--wide) {
 			display: none;
-		}
-		:where(.alternating__field) :global(.alternating__picture--phone) {
-			aspect-ratio: auto;
 		}
 	}
 	@media (min-width: 768px) {

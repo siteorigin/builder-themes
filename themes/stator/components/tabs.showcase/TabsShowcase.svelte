@@ -134,7 +134,7 @@
 								{#if pictured(tab)}
 									<figure class={['tabs__frame', !has(tab.image) && 'tabs__frame--phone', so_o?.frame, so_oi?.[tab.id]?.frame]}>
 										{#if has(tab.image)}
-											<SoImage image={tab.image} eager={so_eager && open === tab.id} sizes="100vw" class={['tabs__image', has(tab.imagePhone) && 'tabs__image--wide', so_o?.image, so_oi?.[tab.id]?.image]} />
+											<SoImage image={tab.image} eager={so_eager && open === tab.id} sizes="100vw" class={['tabs__image', pictureFit !== 'contain' && 'tabs__image--crop', has(tab.imagePhone) && 'tabs__image--wide', so_o?.image, so_oi?.[tab.id]?.image]} />
 										{/if}
 										{#if has(tab.imagePhone)}
 											<SoImage image={tab.imagePhone} eager={so_eager && open === tab.id} sizes="100vw" fallbackAlt={tab.image?.alt ?? ''} class={['tabs__image', 'tabs__image--phone', so_o?.phoneImage, so_oi?.[tab.id]?.phoneImage]} />
@@ -389,9 +389,12 @@
 	:where(.tabs--tone-inverse) .tabs__frame {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 	}
+	/* A whole screenshot keeps its intrinsic width and height before it loads. */
+	:where(.tabs__frame) :global(.tabs__image--crop) {
+		aspect-ratio: 16 / 10;
+	}
 	:where(.tabs__frame) :global(.tabs__image) {
 		width: 100%;
-		aspect-ratio: 16 / 10;
 		border: 1px solid var(--tabs-line);
 		border-block-end: 0;
 		border-inline-end: 0;
@@ -668,7 +671,7 @@
 	}
 
 	@media (min-width: 768px) {
-		:where(.tabs--layout-wide .tabs__frame) :global(.tabs__image) {
+		:where(.tabs--layout-wide .tabs__frame) :global(.tabs__image--crop) {
 			aspect-ratio: 2 / 1;
 		}
 	}
@@ -680,7 +683,6 @@
 		}
 		:where(.tabs__frame) :global(.tabs__image--phone) {
 			--tabs-crop: 100%;
-			aspect-ratio: auto;
 		}
 	}
 	@media (min-width: 768px) {
@@ -698,7 +700,6 @@
 	}
 	:where(.tabs--contain .tabs__frame, .tabs__frame--phone) :global(.tabs__image) {
 		width: 100%;
-		aspect-ratio: auto;
 		max-height: 46rem;
 		object-fit: contain;
 		object-position: center;

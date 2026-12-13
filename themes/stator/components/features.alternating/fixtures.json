@@ -1038,5 +1038,36 @@
 			"heading": "The board on a small screen",
 			"lead": ""
 		}
+	},
+	"paired-screens": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "See where the work is stuck",
+					"eyebrow": "This week",
+					"text": "Follow a blocked review from the board to the task that needs attention.",
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "The launch plan grouped by status"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "The launch plan in a narrow board view"
+					},
+					"phoneCrop": "start",
+					"linkLabel": "Open the board",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/board"
+					},
+					"code": "",
+					"side": "end"
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide"
+		}
 	}
 }

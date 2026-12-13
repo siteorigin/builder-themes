@@ -128,7 +128,7 @@
 								</div>
 							{/if}
 							{#if has(item.image)}
-								<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								<SoImage image={item.image} sizes={pictureFit === 'contain' ? '100vw' : 'auto, 100vw'} class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
 						</li>
 					{/if}
@@ -337,7 +337,6 @@
 		align-self: stretch;
 		flex: 1 1 auto;
 		width: auto;
-		aspect-ratio: 3 / 2;
 		/* However tall the stack beside it grows, the crop stays a readable part of the interface. */
 		max-height: 40rem;
 		min-height: 0;
@@ -387,7 +386,6 @@
 	:where(.bento__card) :global(.bento__card-image) {
 		width: 100%;
 		min-width: 0;
-		aspect-ratio: 16 / 10;
 		margin-block-start: var(--so-space-md);
 		border: 1px solid var(--bento-line);
 		border-radius: var(--so-radius-md);
@@ -561,7 +559,6 @@
 		width: min(17rem, 100%);
 		max-width: none;
 		max-height: none;
-		aspect-ratio: 4 / 5;
 		margin: 0;
 		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-block-end: 0;
@@ -652,16 +649,27 @@
 		}
 	}
 
+	/* Only cropped frames need a shape. Whole images reserve their natural proportions. */
+	:where(.bento:not(.bento--contain)) :global(.bento__featured-image) {
+		aspect-ratio: 3 / 2;
+	}
+	:where(.bento:not(.bento--contain)) :global(.bento__card-image) {
+		aspect-ratio: 16 / 10;
+	}
+	:where(.bento--layout-panels:not(.bento--contain, .bento--wide)) :global(:is(.bento__featured-image, .bento__card-image)) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.bento--wide:not(.bento--contain)) :global(.bento__featured-image) {
+		aspect-ratio: 16 / 10;
+	}
 	:where(.bento--wide) :global(:is(.bento__featured-image, .bento__card-image)) {
 		width: 100%;
-		aspect-ratio: 16 / 10;
 	}
 	/* Keep the whole screen within the panel, even when someone swaps a phone for a wide screenshot. */
 	:where(.bento--contain) :global(:is(.bento__featured-image, .bento__card-image)) {
 		width: 100%;
 		max-width: 100%;
 		max-height: 40rem;
-		aspect-ratio: auto;
 		object-fit: contain;
 		object-position: center;
 		margin: 0;

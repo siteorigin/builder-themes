@@ -106,7 +106,7 @@
 						<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.windowBar]}>{frameTitle}</p>
 					{/if}
 					<SoImage image={screen} eager={so_eager && !paired} sizes="100vw" class={['hero__media', paired && 'hero__media--wide', so_o?.media]} />
-					{#if paired}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
+					{#if paired}<SoImage image={imagePhone} sizes="100vw" fallbackAlt={image?.alt ?? ''} class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
 				</div>
 				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 			</figure>
@@ -368,11 +368,13 @@
 		border-radius: calc(var(--so-radius-sm) / 3);
 		background: color-mix(in srgb, var(--so-color-muted) 45%, transparent);
 	}
+	:where(.hero__frame) :global(.hero__media:where(:not(.hero__media--phone))) {
+		aspect-ratio: 4 / 5;
+	}
 	:where(.hero__frame) :global(.hero__media) {
 		display: block;
 		width: 100%;
 		min-width: 0;
-		aspect-ratio: 4 / 5;
 		object-fit: cover;
 		object-position: left top;
 	}
@@ -456,7 +458,6 @@
 			display: none;
 		}
 		:where(.hero__frame) :global(.hero__media--phone) {
-			aspect-ratio: auto;
 			height: auto;
 			max-height: 52rem;
 		}
