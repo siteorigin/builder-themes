@@ -244,7 +244,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           heading: 'We start with the cloth and work out',
           body: [
             'Each piece begins as a roll of cloth on the cutting table. We choose it for how it wears and how it washes, then draw the garment around it.',
-            'Because we make in small runs, we can fix a pocket or a cuff between one run and the next. We repeat what works instead of chasing the next shape.'
+            'Because we make in small runs, we can fix a pocket or a cuff between one run and the next. The next run keeps the changes that wear well.'
           ]
         }),
         // What the label makes, in its own words: the clothes themselves, edge to edge.

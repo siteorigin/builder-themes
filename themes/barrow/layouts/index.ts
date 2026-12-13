@@ -33,7 +33,10 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'services', name: 'Services', description: 'An introduction, a grid of what you offer beside the products, and a passage of text on a soft background.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => [
     intro(b),
     b.place('features.grid'),
-    b.place('content.text', {}, muted)
+    b.place('content.text', {
+      eyebrow: 'At the counter', heading: 'Bring a piece in', body: 'Send a picture of the loose seam or broken fastening first. We’ll tell you what to bring.',
+      linkLabel: 'Ask about a repair', link: pageLink('contact')
+    }, { variant: { layout: 'notice', tone: 'muted' } })
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and what you care about.', category: 'about', tags: ['about', 'story', 'who we are', 'brand'] }, (b) => [
     intro(b),
@@ -105,6 +108,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('content.text', {
       eyebrow: '',
       heading: 'How it works',
+      linkLabel: 'Ask about an order', link: pageLink('contact'),
       body: [
         'Delivery options and prices for your address are shown at checkout, before you pay, so the cost you see there is the one that applies to your order.',
         'To send something back, email us with your order number. Our returns policy, shown at checkout, says how long you have.'
@@ -133,6 +137,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('content.text', {
       eyebrow: '',
       heading: 'How we use your information',
+      linkLabel: 'Contact the shop', link: pageLink('contact'),
       body: [
         '### Who we are',
         '{siteName} runs this shop and decides how the information you give it is used. Write to us through the contact page about anything here.',
