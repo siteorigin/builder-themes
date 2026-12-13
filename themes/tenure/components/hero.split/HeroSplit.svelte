@@ -484,6 +484,8 @@
 	:where(.hero__route) :global(.hero__route-link) {
 		--hero-inset: max(0px, (2.75rem - 1lh) / 2);
 		min-height: 2.75rem;
+		/* The arrow's room: its gap and its 0.8em glyph. */
+		padding-inline-end: calc(var(--so-space-md) + 0.8em);
 		margin-block: calc(-1 * var(--hero-inset));
 		padding-block: var(--hero-inset);
 		display: block;
@@ -502,14 +504,16 @@
 		position: absolute;
 		inset: 0;
 	}
-	/* Floated to the row's end, out of the words' flow, so no underline reaches it. It comes first, so it takes the
-	   first line's end and the words wrap around it, never a line of its own; its line as tall as the title's, so it sits
-	   on that line's baseline. */
+	/* Floated to the row's end, out of the words' flow, so no underline reaches it. It comes first, so it sits at the
+	   first line's end, on that line's baseline (its line as tall as the title's); its margins cancel its width, so it
+	   is drawn in the room the link keeps at its end and the words' lines keep their whole measure. */
 	:where(.hero__route) :global(a.hero__route-link::before) {
 		content: '\2192';
 		content: '\2192' / '';
 		float: inline-end;
-		margin-inline-start: var(--so-space-md);
+		inline-size: 1em;
+		margin-inline: var(--so-space-md) calc(-1em - var(--so-space-md));
+		text-align: end;
 		line-height: 1lh;
 		color: var(--hero-mark);
 		font-family: var(--so-font-body);

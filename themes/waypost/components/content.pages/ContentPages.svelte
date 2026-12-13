@@ -302,6 +302,8 @@
 	:where(.page-list__card) :global(.page-list__title) {
 		display: block;
 		min-height: 44px;
+		/* The arrow's room: its gap and its 0.8em glyph. */
+		padding-inline-end: calc(var(--so-space-xs) + 0.8em);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -317,13 +319,15 @@
 		z-index: 1;
 	}
 	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words. It comes first, so it
-	   takes the first line's end and the words wrap around it, never a line of its own; its line as tall as the title's,
-	   so it sits on that line's baseline. */
+	   sits at the first line's end, on that line's baseline (its line as tall as the title's); its margins cancel its
+	   width, so it is drawn in the room the title keeps at its end and the words' lines keep their whole measure. */
 	:where(.page-list__card) :global(.page-list__title)::before {
 		content: '→';
 		content: '→' / '';
 		float: inline-end;
-		margin-inline-start: var(--so-space-xs);
+		inline-size: 1em;
+		margin-inline: var(--so-space-xs) calc(-1em - var(--so-space-xs));
+		text-align: end;
 		line-height: 1lh;
 		font-family: var(--so-text-body-family);
 		font-size: 0.8em;
