@@ -2,7 +2,7 @@
 	"componentId": "hero.panorama",
 	"contractVersion": 1,
 	"name": "Panorama hero",
-	"description": "A location-led opening: a wide picture of the place meeting a solid title panel that steps up over its edge, so the title never sits on the photograph. It can carry the facts that decide a visit and a few routes in (tours on offer, homes for sale), so the place, the facts and the next step share the first screen. Eight layouts: the panel stepped onto the picture's foot, under the whole picture, standing on it, beside it, with the routes as a full-height column, with one home pictured large beside an index of the others, as a drawing sheet, or with a second picture. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
+	"description": "A picture of the place meets a solid panel for the title, the facts and a next step. Set the title beside a building, overlap a view, pair two photographs or match a numbered map to a list of routes. Without a picture, contour lines mark the opening.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -14,7 +14,9 @@
 		"property",
 		"tour",
 		"landscape",
-		"image"
+		"image",
+		"route map",
+		"development"
 	],
 	"icon": "image",
 	"properties": {
@@ -115,7 +117,7 @@
 			"label": "Panorama picture",
 			"default": {
 				"assetId": null,
-				"alt": "Alder House, a long stone house beside the river at dusk"
+				"alt": ""
 			},
 			"group": "Media",
 			"description": "A wide picture of the place, with its subject clear of the lower start corner, where the title panel steps over it. With none, quiet contour lines show instead."
@@ -128,13 +130,29 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A smaller picture beside the first in Two pictures over the title. In Second picture leads it opens the page, and the first stands in when there is none."
+			"description": "A smaller picture beside the first in Two pictures over the title. In Second picture leads it opens the page, and the first stands in when there is none.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "sequence"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "inside"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
 			"label": "Picture label",
 			"default": "",
-			"description": "A small label fixed to the picture's corner, such as: Illustrative rendering.",
+			"description": "A short label, such as “Illustrative rendering”, sits in the corner. A longer credit has its own line above the picture.",
 			"group": "Media"
 		},
 		"factsLabel": {
@@ -229,6 +247,22 @@
 			"titleField": "label",
 			"group": "Routes",
 			"description": "A few ways in, each with a label, a line of detail and an optional link and picture: the tours on offer, or homes for sale. With none, nothing is drawn. In One home large beside an index of the others, the first is the home in the picture, and the rest are the index beside it."
+		},
+		"clearMap": {
+			"type": "boolean",
+			"label": "Keep the map edges clear",
+			"description": "Fit every route in the frame and place the title below it. Maps with a different shape from the 7:5 example do this automatically.",
+			"default": false,
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "map"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -641,7 +675,11 @@
 			"styleControls": [
 				"aspectRatio",
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"image2": {
@@ -649,7 +687,11 @@
 			"label": "Second picture",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -917,7 +959,7 @@
 	},
 	"variantAxes": {
 		"tone": {
-			"label": "Panel",
+			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "panel",
 			"options": {
@@ -925,7 +967,7 @@
 					"label": "Title panel"
 				},
 				"muted": {
-					"label": "Soft"
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -999,14 +1041,71 @@
 		"rules": {
 			"base": {
 				"background": {
-					"token": "color.background"
+					"token": "color.surface"
 				},
 				"color": {
 					"token": "color.text"
 				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sand": {
+				"background": {
+					"token": "color.surface-alt"
+				}
 			}
 		},
 		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"hero__credit"
+				],
+				"part": "caption",
+				"rules": {
+					"base": {
+						"background": {
+							"token": "color.surface"
+						},
+						"color": {
+							"token": "color.text"
+						},
+						"textStyle": "text.small"
+					},
+					"tone-muted": {
+						"background": {
+							"token": "color.surface-alt"
+						}
+					},
+					"tone-inverse": {
+						"background": {
+							"token": "color.inverse"
+						},
+						"color": {
+							"token": "color.on-inverse"
+						}
+					},
+					"tone-sand": {
+						"background": {
+							"token": "color.surface-alt"
+						}
+					}
+				},
+				"text": {
+					"prop": "caption"
+				}
+			},
 			{
 				"tag": "div",
 				"classes": [
@@ -1015,32 +1114,58 @@
 				"part": "container",
 				"children": [
 					{
-						"tag": "figure",
+						"tag": "div",
 						"classes": [
-							"hero__media"
+							"hero__picture-side"
 						],
-						"part": "media",
 						"children": [
 							{
-								"tag": "figcaption",
+								"tag": "figure",
 								"classes": [
-									"hero__caption"
+									"hero__media"
 								],
-								"part": "caption",
-								"rules": {
-									"base": {
-										"textStyle": "text.small",
-										"color": {
-											"token": "color.text"
+								"part": "media",
+								"children": [
+									{
+										"tag": "figcaption",
+										"classes": [
+											"hero__caption"
+										],
+										"part": "caption",
+										"rules": {
+											"base": {
+												"background": {
+													"token": "color.surface"
+												},
+												"color": {
+													"token": "color.text"
+												},
+												"textStyle": "text.small"
+											},
+											"tone-muted": {
+												"background": {
+													"token": "color.surface-alt"
+												}
+											},
+											"tone-inverse": {
+												"background": {
+													"token": "color.inverse"
+												},
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"tone-sand": {
+												"background": {
+													"token": "color.surface-alt"
+												}
+											}
 										},
-										"background": {
-											"token": "color.surface"
+										"text": {
+											"prop": "caption"
 										}
 									}
-								},
-								"text": {
-									"prop": "caption"
-								}
+								]
 							}
 						]
 					},
@@ -1053,210 +1178,218 @@
 							{
 								"tag": "div",
 								"classes": [
-									"hero__panel"
+									"hero__copy-side"
 								],
-								"part": "panel",
-								"rules": {
-									"base": {
-										"background": {
-											"token": "color.surface"
-										},
-										"color": {
-											"token": "color.text"
-										}
-									},
-									"tone-muted": {
-										"background": {
-											"token": "color.surface-alt"
-										}
-									},
-									"tone-inverse": {
-										"background": {
-											"token": "color.inverse"
-										},
-										"color": {
-											"token": "color.on-inverse"
-										}
-									},
-									"tone-sand": {
-										"background": {
-											"token": "color.surface-alt"
-										}
-									}
-								},
 								"children": [
 									{
 										"tag": "div",
 										"classes": [
-											"hero__title"
+											"hero__panel"
 										],
-										"children": [
-											{
-												"tag": "p",
-												"classes": [
-													"hero__eyebrow"
-												],
-												"part": "eyebrow",
-												"rules": {
-													"base": {
-														"textStyle": "text.eyebrow",
-														"color": {
-															"token": "color.brand"
-														}
-													},
-													"tone-inverse": {
-														"color": {
-															"token": "color.accent"
-														}
-													},
-													"tone-sand": {
-														"color": {
-															"token": "color.text"
-														}
-													}
+										"part": "panel",
+										"rules": {
+											"base": {
+												"background": {
+													"token": "color.surface"
 												},
-												"text": {
-													"prop": "eyebrow"
+												"color": {
+													"token": "color.text"
 												}
 											},
-											{
-												"tag": "h1",
-												"classes": [
-													"hero__heading"
-												],
-												"part": "heading",
-												"rules": {
-													"base": {
-														"textStyle": "text.display"
-													},
-													"layout-sequence": {
-														"textStyle": "text.h1"
-													}
+											"tone-muted": {
+												"background": {
+													"token": "color.surface-alt"
+												}
+											},
+											"tone-inverse": {
+												"background": {
+													"token": "color.inverse"
 												},
-												"text": {
-													"prop": "heading",
-													"tagProp": "headingLevel"
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"tone-sand": {
+												"background": {
+													"token": "color.surface-alt"
 												}
 											}
-										]
-									},
-									{
-										"tag": "div",
-										"classes": [
-											"hero__details"
-										],
+										},
 										"children": [
 											{
-												"tag": "p",
+												"tag": "div",
 												"classes": [
-													"hero__lead"
+													"hero__title"
 												],
-												"part": "lead",
-												"rules": {
-													"base": {
-														"textStyle": "text.lead",
-														"color": {
-															"token": "color.muted"
-														}
-													},
-													"tone-inverse": {
-														"color": {
-															"token": "color.on-inverse"
-														}
-													},
-													"tone-sand": {
-														"color": {
-															"token": "color.text"
-														}
-													}
-												},
-												"text": {
-													"prop": "lead"
-												}
-											},
-											{
-												"tag": "dl",
-												"classes": [
-													"hero__facts"
-												],
-												"part": "facts",
 												"children": [
 													{
-														"tag": "div",
+														"tag": "p",
 														"classes": [
-															"hero__fact"
+															"hero__eyebrow"
 														],
-														"part": "fact",
-														"each": "facts",
-														"children": [
-															{
-																"tag": "dt",
-																"classes": [
-																	"hero__fact-label"
-																],
-																"part": "factLabel",
-																"rules": {
-																	"base": {
-																		"color": {
-																			"token": "color.muted"
-																		}
-																	},
-																	"tone-sand": {
-																		"color": {
-																			"token": "color.text"
-																		}
-																	},
-																	"tone-inverse": {
-																		"color": {
-																			"token": "color.on-inverse"
-																		}
-																	}
-																},
-																"text": {
-																	"field": "label"
+														"part": "eyebrow",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.brand"
 																}
 															},
-															{
-																"tag": "dd",
-																"classes": [
-																	"hero__fact-value"
-																],
-																"part": "factValue",
-																"text": {
-																	"field": "value"
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															},
+															"tone-sand": {
+																"color": {
+																	"token": "color.text"
 																}
 															}
-														]
+														},
+														"text": {
+															"prop": "eyebrow"
+														}
+													},
+													{
+														"tag": "h1",
+														"classes": [
+															"hero__heading"
+														],
+														"part": "heading",
+														"rules": {
+															"base": {
+																"textStyle": "text.display"
+															},
+															"layout-sequence": {
+																"textStyle": "text.h1"
+															}
+														},
+														"text": {
+															"prop": "heading",
+															"tagProp": "headingLevel"
+														}
 													}
 												]
 											},
 											{
-												"tag": "p",
+												"tag": "div",
 												"classes": [
-													"hero__note"
+													"hero__details"
 												],
-												"part": "note",
-												"rules": {
-													"base": {
-														"textStyle": "text.small",
-														"color": {
-															"token": "color.muted"
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"hero__lead"
+														],
+														"part": "lead",
+														"rules": {
+															"base": {
+																"textStyle": "text.lead",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															},
+															"tone-sand": {
+																"color": {
+																	"token": "color.text"
+																}
+															}
+														},
+														"text": {
+															"prop": "lead"
 														}
 													},
-													"tone-inverse": {
-														"color": {
-															"token": "color.on-inverse"
-														}
+													{
+														"tag": "dl",
+														"classes": [
+															"hero__facts"
+														],
+														"part": "facts",
+														"children": [
+															{
+																"tag": "div",
+																"classes": [
+																	"hero__fact"
+																],
+																"part": "fact",
+																"each": "facts",
+																"children": [
+																	{
+																		"tag": "dt",
+																		"classes": [
+																			"hero__fact-label"
+																		],
+																		"part": "factLabel",
+																		"rules": {
+																			"base": {
+																				"color": {
+																					"token": "color.muted"
+																				}
+																			},
+																			"tone-sand": {
+																				"color": {
+																					"token": "color.text"
+																				}
+																			},
+																			"tone-inverse": {
+																				"color": {
+																					"token": "color.on-inverse"
+																				}
+																			}
+																		},
+																		"text": {
+																			"field": "label"
+																		}
+																	},
+																	{
+																		"tag": "dd",
+																		"classes": [
+																			"hero__fact-value"
+																		],
+																		"part": "factValue",
+																		"text": {
+																			"field": "value"
+																		}
+																	}
+																]
+															}
+														]
 													},
-													"tone-sand": {
-														"color": {
-															"token": "color.text"
+													{
+														"tag": "p",
+														"classes": [
+															"hero__note"
+														],
+														"part": "note",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															},
+															"tone-sand": {
+																"color": {
+																	"token": "color.text"
+																}
+															}
+														},
+														"text": {
+															"prop": "note"
 														}
 													}
-												},
-												"text": {
-													"prop": "note"
-												}
+												]
 											}
 										]
 									}
@@ -1271,34 +1404,18 @@
 								"rules": {
 									"base": {
 										"background": {
-											"token": "color.surface"
+											"token": "color.surface-alt"
 										},
 										"color": {
 											"token": "color.text"
 										}
 									},
-									"tone-muted": {
-										"background": {
-											"token": "color.surface-alt"
-										}
+									"layout-homes": {
+										"background": "transparent"
 									},
-									"tone-sand": {
-										"background": {
-											"token": "color.surface-alt"
-										}
-									},
-									"tone-inverse": {
-										"background": {
-											"token": "color.inverse"
-										},
+									"layout-homes+tone-inverse": {
 										"color": {
 											"token": "color.on-inverse"
-										}
-									},
-									"layout-index@desktop": {
-										"background": "transparent",
-										"color": {
-											"token": "color.text"
 										}
 									}
 								},
@@ -1311,24 +1428,7 @@
 										"part": "routesLabel",
 										"rules": {
 											"base": {
-												"color": {
-													"token": "color.muted"
-												}
-											},
-											"tone-sand": {
-												"color": {
-													"token": "color.text"
-												}
-											},
-											"tone-inverse": {
-												"color": {
-													"token": "color.on-inverse"
-												}
-											},
-											"layout-index@desktop": {
-												"color": {
-													"token": "color.muted"
-												}
+												"textStyle": "text.eyebrow"
 											}
 										},
 										"text": {
@@ -1357,6 +1457,11 @@
 														"part": "routeLabel",
 														"text": {
 															"field": "label"
+														},
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
 														}
 													},
 													{
@@ -1367,24 +1472,10 @@
 														"part": "routeText",
 														"rules": {
 															"base": {
-																"color": {
-																	"token": "color.muted"
-																}
+																"textStyle": "text.small"
 															},
-															"tone-sand": {
-																"color": {
-																	"token": "color.text"
-																}
-															},
-															"tone-inverse": {
-																"color": {
-																	"token": "color.on-inverse"
-																}
-															},
-															"layout-index@desktop": {
-																"color": {
-																	"token": "color.muted"
-																}
+															"layout-homes": {
+																"textStyle": "text.body"
 															}
 														},
 														"text": {
@@ -1473,5 +1564,50 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"clippedPictures": [
+		"image",
+		"image2"
+	],
+	"shownWhen": {
+		"caption": [
+			{
+				"has": [
+					"image"
+				]
+			},
+			{
+				"variant": {
+					"layout": [
+						"sequence",
+						"inside"
+					]
+				},
+				"has": [
+					"image2"
+				]
+			}
+		],
+		"facts.label": {
+			"has": [
+				"facts.value"
+			]
+		},
+		"facts.value": {
+			"has": [
+				"facts.label"
+			]
+		},
+		"routes.text": {
+			"has": [
+				"routes.label"
+			]
+		},
+		"routes.linkLabel": {
+			"has": [
+				"routes.label",
+				"routes.link"
+			]
+		}
+	}
 }
