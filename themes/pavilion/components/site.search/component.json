@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "One search bar for your site. Offer quick searches for popular topics and show matching pages with or without short passages. Pages hidden from site search stay out of the results.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -11,10 +11,9 @@
 		"search box",
 		"lookup",
 		"index",
-		"portfolio",
-		"projects",
 		"directory",
-		"pages"
+		"pages",
+		"topics"
 	],
 	"icon": "search",
 	"properties": {
@@ -67,22 +66,26 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Find a page by its title, or by words you remember from it.",
+			"default": "Find a page by its title or by a few words you remember.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 500
 		},
 		"label": {
 			"type": "string",
 			"label": "Search box label",
 			"default": "",
 			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 120
 		},
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 60,
+			"description": "Keep the hint short. Use the label above the box for instructions visitors need to see as they type."
 		},
 		"buttonLabel": {
 			"type": "string",
@@ -115,12 +118,52 @@
 			"multiline": true,
 			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
+		},
+		"limit": {
+			"type": "number",
+			"label": "Maximum results",
+			"min": 1,
+			"max": 20,
+			"default": 20,
+			"group": "Results"
+		},
+		"topics": {
+			"type": "list",
+			"label": "Quick searches",
+			"itemLabel": "Search",
+			"titleField": "term",
+			"max": 6,
+			"default": [],
+			"description": "Add words visitors often need. Each one runs a search when pressed. Try each search on the finished site to check it finds the right pages.",
+			"fields": {
+				"term": {
+					"type": "string",
+					"label": "Search words",
+					"required": true,
+					"default": "",
+					"maxLength": 60
+				}
+			}
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"lead",
+		"topics.term"
 	],
+	"shownWhen": {
+		"topics.term": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panel",
+					"form",
+					"term"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -174,6 +217,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--search-share",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of the twelve columns the introduction takes when it sits beside the content.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Balanced"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
 				"gap"
 			]
 		},
@@ -201,6 +277,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Search and results",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"form": {
@@ -254,9 +337,73 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"term": {
+			"nodeId": "term",
+			"label": "Quick search",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingInline",
+				"paddingBlock"
+			],
+			"list": "topics"
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Search feedback",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"results": {
+			"nodeId": "results",
+			"label": "Results",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Result titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"excerpt": {
+			"nodeId": "excerpt",
+			"label": "Result passages",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Introduction",
+			"prop": "variant_layout",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Above"
+				},
+				"beside": {
+					"label": "Beside"
+				},
+				"centered": {
+					"label": "Centred"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -272,6 +419,33 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"results": {
+			"label": "Results",
+			"prop": "variant_results",
+			"default": "excerpts",
+			"options": {
+				"excerpts": {
+					"label": "Titles and passages"
+				},
+				"titles": {
+					"label": "Titles only"
+				}
+			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and search",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"panel"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

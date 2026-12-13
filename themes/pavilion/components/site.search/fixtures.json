@@ -1,15 +1,52 @@
 {
+	"quick-searches": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "Find a session or a place to help",
+			"lead": "Try the name of an activity or choose a search below.",
+			"placeholder": "Try “garden”",
+			"topics": [
+				{
+					"id": "topic-1",
+					"term": "Lunch"
+				},
+				{
+					"id": "topic-2",
+					"term": "Garden"
+				},
+				{
+					"id": "topic-3",
+					"term": "Repair workshop"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
 	"own-words": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A heading for this search",
-			"lead": "A sentence that says what this search finds.",
-			"label": "Words to look for",
-			"placeholder": "A word or phrase",
+			"eyebrow": "Millbrook Community Hall",
+			"heading": "What are you looking for?",
+			"lead": "Look up an activity by name or search for a day of the week.",
+			"label": "Activity or day",
+			"placeholder": "Wednesday",
 			"buttonLabel": "Find",
-			"clearLabel": "Empty the box",
-			"emptyMessage": "Type something to search for first.",
-			"noResultsMessage": "Try another word, or a shorter one."
+			"clearLabel": "Clear the search box",
+			"emptyMessage": "Enter an activity or day to start.",
+			"noResultsMessage": "Try a shorter word such as “lunch”.",
+			"topics": [
+				{
+					"id": "topic-1",
+					"term": "Wednesday"
+				}
+			],
+			"limit": 5
+		},
+		"variants": {
+			"layout": "centered",
+			"results": "titles"
 		}
 	},
 	"long-copy": {
@@ -19,7 +56,44 @@
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"label": "A longer label for the search box that names what the visitor can type into it",
 			"placeholder": "A longer placeholder that may not fit the box on a phone",
-			"buttonLabel": "A longer button label"
+			"buttonLabel": "Search all the activities at the hall",
+			"topics": [
+				{
+					"id": "topic-1",
+					"term": "Lunch"
+				},
+				{
+					"id": "topic-2",
+					"term": "Repair workshop"
+				},
+				{
+					"id": "topic-3",
+					"term": "Garden day"
+				},
+				{
+					"id": "topic-4",
+					"term": "Weekly programme"
+				},
+				{
+					"id": "topic-5",
+					"term": "How to get to Millbrook Community Hall"
+				},
+				{
+					"id": "topic-6",
+					"term": "AllActivitiesInTheNeighbourhoodEveningProgramme"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
 		}
 	},
 	"page-title": {
@@ -34,13 +108,84 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": ""
+		},
+		"variants": {
+			"layout": "beside"
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"short-list": {
+		"props": {
+			"heading": "Search the programme",
+			"lead": "",
+			"topics": [
+				{
+					"id": "topic-1",
+					"term": "Search"
+				},
+				{
+					"id": "topic-2",
+					"term": "Workshop"
+				},
+				{
+					"id": "topic-3",
+					"term": "   "
+				}
+			],
+			"limit": 1
+		},
+		"variants": {
+			"tone": "inverse",
+			"results": "titles"
+		}
+	},
+	"use-visitor-text": {
+		"props": {
+			"buttonLabel": "  ",
+			"clearLabel": "   ",
+			"label": " ",
+			"noResultsMessage": " ",
+			"emptyMessage": " "
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "المركز المجتمعي",
+			"heading": "البحث في الموقع",
+			"lead": "ابحث عن نشاط بالاسم أو حسب يوم الأسبوع.",
+			"label": "النشاط أو اليوم",
+			"placeholder": "الأربعاء",
+			"buttonLabel": "بحث",
+			"clearLabel": "مسح البحث",
+			"topics": [
+				{
+					"id": "topic-1",
+					"term": "الغداء"
+				},
+				{
+					"id": "topic-2",
+					"term": "الحديقة"
+				},
+				{
+					"id": "topic-3",
+					"term": "Millbrook"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
 	},
 	"every-control": {
 		"overrides": {
@@ -50,6 +195,22 @@
 					"rowGap": "2rem"
 				}
 			}
+		},
+		"props": {
+			"topics": [
+				{
+					"id": "topic-1",
+					"term": "Lunch"
+				},
+				{
+					"id": "topic-2",
+					"term": "Garden"
+				},
+				{
+					"id": "topic-3",
+					"term": "Repair workshop"
+				}
+			]
 		}
 	}
 }
