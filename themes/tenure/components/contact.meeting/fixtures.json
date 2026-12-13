@@ -1,0 +1,607 @@
+{
+	"meet-eleanor": {
+		"props": {
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"layout": "plaque",
+			"tone": "default"
+		}
+	},
+	"open-letter": {
+		"props": {
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "muted"
+		}
+	},
+	"set-date": {
+		"props": {
+			"date": "19 September",
+			"time": "10 am, London time",
+			"duration": "45 minutes",
+			"eyebrow": "A morning at the practice",
+			"heading": "Planning a move",
+			"location": "The south drawing room, first floor",
+			"lead": "An informal meeting for families thinking about a move.",
+			"actionLabel": "Reserve a seat",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "If stairs are difficult, please tell us so we can meet on the ground floor.",
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"fixedDate": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"phone-call": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Ask for a call",
+			"lead": "",
+			"duration": "Fifteen minutes",
+			"location": "By phone",
+			"agenda": [],
+			"actionLabel": "Write to the office",
+			"actionLink": {
+				"type": "email",
+				"target": "office@example.com"
+			}
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "sheet"
+		}
+	},
+	"day-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"duration": "",
+			"location": "",
+			"agenda": [
+				{
+					"id": "item-1",
+					"title": "The question you came with",
+					"text": "We start with the decision in front of you. There is no need to send statements ahead."
+				}
+			],
+			"date": "Thursday",
+			"fixedDate": true
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "inverse"
+		}
+	},
+	"time-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"duration": "",
+			"location": "",
+			"agenda": [],
+			"time": "Every Tuesday at 6pm",
+			"fixedDate": true
+		}
+	},
+	"no-photo": {
+		"props": {
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"date": "19 September",
+			"time": "10 am, London time",
+			"duration": "45 minutes",
+			"eyebrow": "A morning at the practice",
+			"heading": "A conversation about the work your family wants to do together",
+			"location": "The first meeting room, eight steps up from the entrance hall\n14 Albion Street, alongside the post office",
+			"lead": "Bring someone who would like to take part in the conversation. Tell the practice in advance how many of you there will be, and if you have any particular requirements.",
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "If stairs are difficult, please tell us so we can meet on the ground floor.",
+			"hostName": "Eleanor Harrow and Samuel Lane",
+			"role": "Joint heads of the practice for families and their businesses",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"fixedDate": true
+		}
+	},
+	"maximum": {
+		"props": {
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"agenda": [
+				{
+					"id": "item-1",
+					"title": "The question you came with",
+					"text": "We start with the decision in front of you. There is no need to send statements ahead."
+				},
+				{
+					"id": "item-2",
+					"title": "How we could help",
+					"text": "We describe the work we would do, who would do it and how we would charge."
+				},
+				{
+					"id": "item-3",
+					"title": "What happens next",
+					"text": "We write down the next steps for you to take away and consider in your own time."
+				},
+				{
+					"id": "item-4",
+					"title": "Our documents",
+					"text": "We walk you through the example letter."
+				},
+				{
+					"id": "item-5",
+					"title": "Who else is involved?"
+				},
+				{
+					"id": "item-6",
+					"title": "Where we meet"
+				},
+				{
+					"id": "item-7",
+					"title": "Staying in touch"
+				},
+				{
+					"id": "item-8",
+					"title": "Your questions",
+					"text": "We leave time at the end for anything else on your mind."
+				}
+			]
+		},
+		"variants": {
+			"layout": "open"
+		}
+	},
+	"no-agenda": {
+		"props": {
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"agenda": []
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"just-agenda": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"duration": "",
+			"location": "",
+			"agenda": [
+				{
+					"id": "item-1",
+					"title": "The question you came with",
+					"text": "We start with the decision in front of you. There is no need to send statements ahead."
+				},
+				{
+					"id": "item-2",
+					"title": "How we could help",
+					"text": "We describe the work we would do, who would do it and how we would charge."
+				},
+				{
+					"id": "item-3",
+					"title": "What happens next",
+					"text": "We write down the next steps for you to take away and consider in your own time."
+				}
+			]
+		}
+	},
+	"just-host": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"duration": "",
+			"location": "",
+			"agenda": [],
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			}
+		}
+	},
+	"just-action": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"duration": "",
+			"location": "",
+			"agenda": [],
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"kept-for-later": {
+		"props": {
+			"date": "19 September",
+			"time": "10 am, London time",
+			"duration": "45 minutes",
+			"eyebrow": "A morning at the practice",
+			"heading": "Planning a move",
+			"location": "The south drawing room, first floor",
+			"lead": "An informal meeting for families thinking about a move.",
+			"actionLabel": "Reserve a seat",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": "If stairs are difficult, please tell us so we can meet on the ground floor.",
+			"linkLabel": "Profile",
+			"agenda": [
+				{
+					"id": "item-1",
+					"title": " ",
+					"text": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Only a heading"
+				},
+				{
+					"id": "item-3",
+					"text": "The detail stands on its own."
+				}
+			],
+			"fixedDate": false
+		}
+	},
+	"one-point": {
+		"props": {
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"agenda": [
+				{
+					"id": "item-3",
+					"title": "What happens next",
+					"text": "We write down the next steps for you to take away and consider in your own time."
+				}
+			],
+			"numbered": false
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"one-sided": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"duration": "",
+			"location": "",
+			"agenda": [],
+			"role": "Duty planner",
+			"note": "Bring a question or two."
+		},
+		"variants": {
+			"layout": "open"
+		}
+	},
+	"narrow-invitation": {
+		"props": {
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:two-chairs",
+				"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+			},
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"layout": "plaque",
+			"tone": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:invitationShare": 4
+				}
+			}
+		}
+	},
+	"wide-invitation": {
+		"props": {
+			"hostName": "Eleanor Harrow",
+			"role": "Financial planner",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"actionLabel": "Request a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "+44 20 7946 0321",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"layout": "open"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:invitationShare": 8
+				}
+			}
+		}
+	},
+	"long-words": {
+		"props": {
+			"hostName": "AlexandrineAlexandrineAlexandrineAlexandrineAlexandrineAlexandrineAlexandrineAlexandrineAlexandrine",
+			"role": "HarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLane",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"actionLabel": "ArrangeAnAppointmentArrangeAnAppointmentArrangeAnAppointmentArrangeAnAppointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"agenda": [
+				{
+					"id": "item-1",
+					"title": "QuestionsQuestionsQuestionsQuestionsQuestionsQuestionsQuestionsQuestionsQuestionsQuestionsQuestionsQuestions",
+					"text": "FirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeeting"
+				}
+			]
+		}
+	},
+	"with-note": {
+		"props": {
+			"date": "19 September",
+			"time": "10 am, London time",
+			"duration": "45 minutes",
+			"eyebrow": "A morning at the practice",
+			"heading": "Planning a move",
+			"location": "The south drawing room, first floor",
+			"lead": "An informal meeting for families thinking about a move.",
+			"actionLabel": "Reserve a seat",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "If stairs are difficult, please tell us so we can meet on the ground floor. The entrance is opposite the town clock.",
+			"numbered": true,
+			"fixedDate": true
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"duration": "",
+			"location": "",
+			"agenda": []
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"hostName": "مها سالم",
+			"role": "مستشارة مالية",
+			"duration": "ساعة واحدة بلا رسوم",
+			"location": "في المكتب أو عبر مكالمة فيديو",
+			"actionLabel": "اطلب موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "اتصل بالمكتب",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"agenda": [
+				{
+					"id": "item-1",
+					"title": "ما الذي يشغلك؟",
+					"text": "نبدأ بأهم سؤال يدور في ذهنك."
+				},
+				{
+					"id": "item-2",
+					"title": "كيف نعمل؟",
+					"text": "نشرح لك مراحل العمل وتكلفته."
+				},
+				{
+					"id": "item-3",
+					"title": "ما الخطوة التالية؟",
+					"text": "نرسل لك ملخصاً قصيراً بعد اللقاء."
+				}
+			],
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "صورة مها سالم"
+			}
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"arabic-dated": {
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"hostName": "مها سالم",
+			"role": "مستشارة مالية",
+			"duration": "ساعة واحدة بلا رسوم",
+			"location": "في المكتب أو عبر مكالمة فيديو",
+			"actionLabel": "اطلب موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "اتصل بالمكتب",
+			"link": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"agenda": [
+				{
+					"id": "item-1",
+					"title": "ما الذي يشغلك؟",
+					"text": "نبدأ بأهم سؤال يدور في ذهنك."
+				},
+				{
+					"id": "item-2",
+					"title": "كيف نعمل؟",
+					"text": "نشرح لك مراحل العمل وتكلفته."
+				},
+				{
+					"id": "item-3",
+					"title": "ما الخطوة التالية؟",
+					"text": "نرسل لك ملخصاً قصيراً بعد اللقاء."
+				}
+			],
+			"date": "الخميس، ١٩ سبتمبر",
+			"time": "الساعة العاشرة صباحاً",
+			"fixedDate": true
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "open",
+			"tone": "inverse"
+		}
+	}
+}
