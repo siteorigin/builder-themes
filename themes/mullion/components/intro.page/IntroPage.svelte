@@ -8,6 +8,7 @@
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
@@ -16,14 +17,25 @@
 		headingLevel = 'h1',
 		lead = 'Houses, extensions and interiors, each with the drawings and photographs that describe it.',
 		showBreadcrumbs = false,
+		showRule = true,
+		image = undefined,
+		imageFit = 'whole',
+		caption = '',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_eager,
+		so_editing,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// A cleared picture leaves no gap or caption on the site. Keep an empty frame to pick in the editor.
+	const pictured = $derived(variant_layout === 'picture' && (has(image) || so_editing === true));
+	const shape = $derived(Number(image?.width) > 0 && Number(image?.height) > 0 ? image.width / image.height : 1.5);
 
 	// The trail the page hands down, from Home to the page itself ({ name, route }), as its structured data gives it to
 	// search engines. Nothing on Home, or where no page hands one down.
@@ -36,7 +48,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if steps.length}
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
@@ -55,8 +67,18 @@
 				</ol>
 			</nav>
 		{/if}
+		{#if pictured}
+			<figure class={['intro__figure', imageFit === 'crop' && 'intro__figure--crop', so_o?.figure]} style:--intro-shape={shape}>
+				<div class="intro__frame">
+					<SoImage {image} eager={so_eager} sizes="100vw" class={['intro__picture', so_o?.picture]} />
+				</div>
+				{#if has(image) && has(caption)}
+					<figcaption class={['intro__caption', so_o?.caption]} data-so-text={so_text?.('caption')}>{caption}</figcaption>
+				{/if}
+			</figure>
+		{/if}
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['intro__content', so_o?.content]}>
+			<div class={['intro__content', showRule && 'intro__content--ruled', so_o?.content]}>
 				{#if has(eyebrow) || has(heading)}
 					<div class={['intro__title', so_o?.titleColumn]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -87,6 +109,9 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	.intro:where(:has(> .intro__inner:empty)) {
+		display: none;
+	}
 	/* On a phone the page's own content starts on the first screen; from tablet the title block takes more room. */
 	@media (min-width: 768px) {
 		.intro {
@@ -110,6 +135,54 @@
 		margin-inline: auto;
 	}
 
+	/* Keep the plate and its label at the same width. A portrait is as wide as its height allows. */
+	.intro__figure {
+		--intro-height: 58;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xs);
+		/* Even a very narrow detail needs enough line length for its caption. */
+		width: min(100%, max(12rem, calc(var(--intro-shape) * var(--intro-height) * 1svh)));
+		margin-inline: auto;
+		margin-block: 0;
+	}
+	.intro__figure:where(:not(:last-child)) {
+		margin-block-end: var(--so-space-lg);
+	}
+	.intro__figure:where(.intro__figure--crop) {
+		width: 100%;
+	}
+	.intro__frame {
+		width: 100%;
+		overflow: clip;
+		aspect-ratio: var(--intro-shape);
+		max-height: calc(var(--intro-height) * 1svh);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	.intro__frame:where(.intro__figure--crop *) {
+		aspect-ratio: 4 / 3;
+		max-height: none;
+	}
+	:where(.intro__frame) :global(.intro__picture) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		border-radius: inherit;
+	}
+	:where(.intro__figure--crop) :global(.intro__picture) {
+		object-fit: cover;
+	}
+	.intro__caption {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--intro-muted);
+		text-wrap: pretty;
+	}
+
 	/* The Copy part: a column on a phone (or in a narrow column), title first; from 42rem wide the site's twelve columns, the title across the
 	   first seven and the description across the last five, level with the title's last line. The hairline closes it.
 	   The title's share is its split. */
@@ -119,6 +192,8 @@
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
+	}
+	.intro__content:where(.intro__content--ruled) {
 		padding-block-end: var(--so-space-lg);
 		border-block-end: 1px solid var(--intro-rule);
 	}
@@ -145,6 +220,7 @@
 	}
 	.intro__heading {
 		max-width: 16em;
+		text-wrap: balance;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -179,6 +255,8 @@
 		align-items: center;
 	}
 	.intro__crumb {
+		max-width: 100%;
+		min-width: 0;
 		display: inline-flex;
 		align-items: center;
 	}
@@ -206,6 +284,7 @@
 		}
 	}
 	.intro__crumb-here {
+		min-width: 0;
 		min-height: 44px;
 		display: inline-flex;
 		align-items: center;
@@ -216,7 +295,10 @@
 	}
 
 	@container intro (min-width: 42rem) {
-		.intro__content {
+		.intro__frame:where(.intro__figure--crop *) {
+			aspect-ratio: 5 / 2;
+		}
+		.intro__content:where(:not(.intro--layout-stack *)) {
 			--intro-columns: max(2, var(--so-grid-columns));
 			--intro-span: round(max(1, min(var(--intro-columns) - 1, var(--intro-columns) * var(--intro-split) / 12)), 1);
 			--intro-line: calc(var(--intro-span) + 1);
@@ -225,17 +307,20 @@
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xs);
 		}
-		.intro__title {
+		.intro__title:where(:not(.intro--layout-stack *)) {
 			grid-column: 1 / var(--intro-line);
 			grid-row: 1;
 			align-self: stretch;
 		}
-		.intro__description {
+		.intro__title:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		.intro__description:where(:not(.intro--layout-stack *)) {
 			grid-column: var(--intro-line) / -1;
 			grid-row: 1;
 			align-self: end;
 		}
-		.intro__lead {
+		.intro__lead:where(:not(.intro--layout-stack *)) {
 			margin-block-start: 0;
 		}
 		/* A description with no title beside it takes the whole width, under its eyebrow. */
