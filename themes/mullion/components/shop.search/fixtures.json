@@ -1,8 +1,8 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "Small editions made at the studio over the course of four winters on the North Sea coast",
+			"lead": "The harbour freezes first at the end of the jetty. Each January we take the same path down from the station with paper, a pencil and a flask of coffee. The prints here come from those walks."
 		}
 	},
 	"own-labels": {
@@ -16,16 +16,16 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to bag",
 			"pageSize": 4
 		}
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Opening the catalogue…",
+			"emptyMessage": "No editions here yet.",
+			"errorMessage": "The catalogue couldn’t load. Please try again.",
+			"retryLabel": "Reload catalogue"
 		}
 	},
 	"no-heading": {
@@ -60,6 +60,60 @@
 					"maxWidth": "24rem"
 				}
 			}
+		}
+	},
+	"suggestions": {
+		"variants": {
+			"layout": "suggestions",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Find an edition",
+			"lead": "Try a title or a colour.",
+			"placeholder": "Pale blue"
+		}
+	},
+	"whole": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Search the editions",
+			"pictureFit": "contain",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Choose a size",
+			"pageSize": 8
+		}
+	},
+	"after-switch": {
+		"variants": {
+			"layout": "suggestions",
+			"tone": "inverse"
+		},
+		"props": {
+			"label": "Search by artist or type of print",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Choose dimensions"
+		}
+	},
+	"rtl-suggestions": {
+		"lang": "ar",
+		"variants": {
+			"layout": "suggestions"
+		},
+		"props": {
+			"label": "ابحث عن عمل",
+			"heading": "المطبوعات"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"placeholder": "",
+			"label": ""
 		}
 	}
 }

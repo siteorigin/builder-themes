@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-grid",
 	"contractVersion": 1,
 	"name": "Collection grid",
-	"description": "Collections from your Shopify store as cards linked to their pages: ones you choose, or the store’s own list.",
+	"description": "Pictures and titles linking to Shopify collections, in columns or as a ruled index. Choose the collections or use the store’s list.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -73,7 +73,7 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"description": "Empty: the store’s collections."
+			"description": "Leave blank to use the store’s list."
 		},
 		"count": {
 			"type": "number",
@@ -81,35 +81,99 @@
 			"default": 6,
 			"min": 1,
 			"max": 48,
-			"description": "When none is chosen."
+			"description": "How many collections to show if you leave the list empty.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": 8
+				}
+			]
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Frame shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "upright",
+					"label": "Upright (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				}
+			],
+			"group": "Pictures",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": "square"
+				}
+			]
+		},
+		"phoneColumns": {
+			"type": "enum",
+			"label": "On phones",
+			"default": "pair",
+			"options": [
+				{
+					"value": "pair",
+					"label": "Two across when they fit"
+				},
+				{
+					"value": "one",
+					"label": "One across"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 100
 		}
 	},
 	"copyFields": [
@@ -187,10 +251,6 @@
 			"label": "Collection grid",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"rowGap"
 			]
 		},
@@ -204,7 +264,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"rowGap"
 			]
 		},
 		"cardImage": {
@@ -232,7 +292,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -243,7 +303,7 @@
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Layout",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
@@ -255,6 +315,22 @@
 				},
 				"four-columns": {
 					"label": "Four columns"
+				},
+				"rows": {
+					"label": "Ruled rows"
+				}
+			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
 				}
 			}
 		}

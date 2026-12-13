@@ -23,6 +23,8 @@
 		errorMessage = '',
 		retryLabel = '',
 		variant_tone = 'default',
+		variant_fit = 'cover',
+		pictureShape = 'upright',
 		variant_layout = 'card',
 		so_o = undefined,
 		so_id = undefined,
@@ -35,7 +37,7 @@
 </script>
 
 <section
-	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
+	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--fit-${variant_fit}`, `product-feature--shape-${pictureShape}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['product-feature__inner', so_o?.container]}>
@@ -85,6 +87,7 @@
 	}
 
 	.product-feature__inner {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -106,6 +109,7 @@
 	}
 	/* design-lint-allow selector-weight: as above: a square label, not the runtime's pill */
 	.product-feature :global(.shop-card__badge) {
+		max-width: calc(100% - 2 * var(--so-space-xs));
 		padding-block: var(--so-space-2xs);
 		padding-inline: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
@@ -138,7 +142,7 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--product-feature-muted);
 	}
-	/* design-lint-allow selector-weight: as above: the sale price keeps full ink, the old price the muted one */
+	/* design-lint-allow selector-weight: the runtime sets a heavier weight on the current price */
 	.product-feature :global(.shop-price__now) {
 		font-weight: var(--so-text-body-weight);
 	}
@@ -157,7 +161,7 @@
 	}
 
 	/* A card: one product at the width of one column of a grid. */
-	.product-feature__inner:where(:has(.shop-card)) {
+	.product-feature__inner:where(:has(:global(.shop-card))) {
 		align-items: start;
 	}
 	:where(.product-feature--layout-card) :global(.shop-card) {
@@ -170,6 +174,7 @@
 		/* design-lint-allow selector-weight: the runtime's card rules weigh a class and its scoping class, so these name the block too */
 		.product-feature :global(.shop-card--featured) {
 			display: grid;
+			width: 100%;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: end;
@@ -180,10 +185,6 @@
 		:where(.product-feature :global(.shop-card--featured)) :global(.shop-card__body) {
 			grid-column: 9 / -1;
 		}
-		/* design-lint-allow selector-weight: outweighs the card picture rule above, which also names the block */
-		.product-feature--layout-featured :global(.shop-card__image) {
-			aspect-ratio: 1;
-		}
 		/* A featured name is a heading of its own: the third heading style, where a grid's is body type. */
 		/* design-lint-allow selector-weight: outweighs the card title rule above, which also names the block */
 		.product-feature--layout-featured :global(.shop-card__title) {
@@ -193,5 +194,59 @@
 			font-weight: var(--so-text-h3-weight);
 			letter-spacing: var(--so-text-h3-tracking);
 		}
+	}
+	/* design-lint-allow selector-weight: the runtime image sets its own ratio on a scoped class */
+	.product-feature--shape-square :global(.shop-card__image) {
+		aspect-ratio: 1;
+	}
+	/* design-lint-allow selector-weight: the runtime image sets its own ratio on a scoped class */
+	.product-feature--shape-landscape :global(.shop-card__image) {
+		aspect-ratio: 4 / 3;
+	}
+	/* design-lint-allow selector-weight: the runtime image sets cover on a scoped class */
+	.product-feature--fit-contain :global(.shop-card__image) {
+		object-fit: contain;
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+	}
+	/* Prices already use the caption ink. Avoid applying the runtime's fade twice. */
+	/* design-lint-allow selector-weight: the runtime puts colour on the old price's scoped class */
+	.product-feature :global(.shop-price__was) {
+		color: inherit;
+	}
+	:where(.product-feature) :global(.shop-price),
+	:where(.product-feature) :global(.shop-card__add) {
+		min-width: 0;
+		max-width: 100%;
+	}
+	:where(.product-feature) :global(.shop-card__link:where(:focus-visible))::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	/* No product picture leaves a rule and the caption, with any badge still in flow. */
+	:where(.product-feature) :global(.shop-card:where(:not(:has(img)))) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--product-feature-rule);
+	}
+	:where(.product-feature) :global(.shop-card__frame:where(:not(:has(img, span)))) {
+		display: none;
+	}
+	:where(.product-feature) :global(.shop-card__frame:where(:not(:has(img)))) {
+		grid-column: 1 / -1;
+	}
+	/* design-lint-allow selector-weight: the runtime draws a blank picture and a positioned label */
+	.product-feature :global(div.shop-card__image) {
+		display: none;
+	}
+	/* design-lint-allow selector-weight: release the runtime's positioned badge when the picture is absent */
+	.product-feature :global(.shop-card__badge:where(div + span)) {
+		position: static;
+		display: inline-block;
+		padding: 0;
+		color: inherit;
+		background: transparent;
+	}
+	:where(.product-feature--layout-featured) :global(:where(.shop-card:not(:has(img))) .shop-card__body) {
+		grid-column: 1 / -1;
+		max-width: 32rem;
 	}
 </style>
