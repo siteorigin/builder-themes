@@ -718,7 +718,11 @@
 					"time": "8:00–10:00",
 					"title": "Bathroom fittings",
 					"details": "Leave room around the bath and basin.",
-					"place": "Millbrook"
+					"place": "Millbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/bathroom"
+					}
 				},
 				{
 					"id": "item-2",
@@ -726,7 +730,11 @@
 					"time": "10:30–12:00",
 					"title": "Kitchen plumbing",
 					"details": "Keep the cupboard under the sink clear.",
-					"place": "Harbour Bay"
+					"place": "Harbour Bay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/kitchen"
+					}
 				},
 				{
 					"id": "item-3",
@@ -1017,7 +1025,11 @@
 					"time": "7:30–17:00",
 					"title": "مواعيد الزيارة",
 					"details": "أخبرنا عن المشكلة وموقع المنزل.",
-					"place": ""
+					"place": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
 				},
 				{
 					"id": "item-2",
@@ -1032,6 +1044,76 @@
 		"lang": "ar",
 		"variants": {
 			"layout": "hours"
+		}
+	},
+	"linked-hours": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Monday to Friday",
+					"time": "7:30–17:00",
+					"title": "Call (555) 010-0142",
+					"details": "Call to arrange a visit or ask about a quote.",
+					"place": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday and Sunday",
+					"time": "Closed",
+					"title": "Email the office",
+					"details": "Include a number so we can call you back.",
+					"place": "",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "hours"
+		}
+	},
+	"unlinked-title": {
+		"props": {
+			"items": [
+				{
+					"id": "info",
+					"title": "Book at the office",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"day": "Thursday",
+					"time": "From 12:00"
+				},
+				{
+					"id": "label",
+					"title": "",
+					"time": "Closed",
+					"day": "Friday",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/unreachable"
+					}
+				},
+				{
+					"id": "absent",
+					"day": "Friday",
+					"title": "",
+					"time": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
 		}
 	}
 }

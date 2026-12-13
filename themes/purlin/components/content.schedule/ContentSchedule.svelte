@@ -76,7 +76,15 @@
 									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 									{#if has(words(item.title)) || has(words(item.details)) || has(words(item.place))}
 										<div class="schedule__entry">
-											{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
+											{#if has(words(item.title))}
+												<p class={['schedule__title', so_o?.title]}>
+													{#if has(item.link?.href)}
+														<SoLink data-so-text={so_text?.('items.title', item.id)} link={item.link} appearance="link" class="schedule__link">{item.title}</SoLink>
+													{:else}
+														<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+													{/if}
+												</p>
+											{/if}
 											{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
 											{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class={['schedule__place', so_o?.place]}>{item.place}</p>{/if}
 										</div>
@@ -170,7 +178,7 @@
 		border-block-start: 2px solid currentColor;
 	}
 	.schedule__items { margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--schedule-rule, var(--so-color-border)); }
-	.schedule__item { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-xs); padding-block: var(--so-space-md); border-block-start: 1px solid var(--schedule-rule, var(--so-color-border)); min-width: 0; }
+	.schedule__item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-xs); padding-block: var(--so-space-md); border-block-start: 1px solid var(--schedule-rule, var(--so-color-border)); min-width: 0; }
 	.schedule__item:where(:first-child) { border-block-start: 0; }
 	.schedule__entry { display: grid; row-gap: inherit; min-width: 0; }
 	.schedule__time, .schedule__title, .schedule__details, .schedule__place { margin: 0; min-width: 0; }
@@ -183,6 +191,10 @@
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.schedule__title { font-size: var(--so-text-body-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-body-line-height); }
+	:where(.schedule__title) :global(.schedule__link) { color: inherit; text-underline-offset: 0.18em; }
+	:where(.schedule__title) :global(.schedule__link)::after { content: ''; position: absolute; inset: 0; }
+	:where(.schedule__item) :global(.schedule__link:where(:focus-visible)) { outline: none; }
+	.schedule__item:where(:has(:global(.schedule__link:focus-visible))) { outline: 2px solid currentColor; outline-offset: 3px; }
 	.schedule__details {
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

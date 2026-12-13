@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "Opening hours, visit windows or an itinerary. Entries with the same day share a heading, with optional times, directions and places.",
+	"description": "Office hours, visit windows or an itinerary. Group entries by day and link each title to a phone, a service or directions.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -109,6 +109,15 @@
 					"label": "Place",
 					"default": "",
 					"description": "An area, address or meeting point."
+				},
+				"link": {
+					"type": "link",
+					"label": "Title link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Link the title to a service, a map or a way to get in touch. Leave it unlinked for a plain entry."
 				}
 			},
 			"default": [
@@ -118,7 +127,11 @@
 					"time": "7:30–17:00",
 					"title": "Phone and visits",
 					"details": "Call to arrange a visit or ask about a quote.",
-					"place": ""
+					"place": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -126,7 +139,11 @@
 					"time": "Closed",
 					"title": "Messages",
 					"details": "Send a request online and we’ll follow up when the office opens.",
-					"place": ""
+					"place": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 80,
