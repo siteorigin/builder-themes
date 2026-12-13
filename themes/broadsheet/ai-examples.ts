@@ -169,9 +169,9 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
       heading: 'Bringing in a bicycle for repair',
       lead: 'Most repairs are done within three working days.',
       steps: [
-        { icon: 'calendar', title: 'Book a drop-off', description: 'Choose a morning online, or call the shop.' },
-        { icon: 'hammer', title: 'We look it over', description: 'We check the whole bike and call before doing anything not on the ticket.' },
-        { icon: 'mail', title: 'Collect it', description: 'An email when it is ready. We keep it safe for two weeks.' }
+        { showIcon: true, icon: 'calendar', title: 'Book a drop-off', description: 'Choose a morning online, or call the shop.' },
+        { showIcon: true, icon: 'hammer', title: 'We look it over', description: 'We check the whole bike and call before doing anything not on the ticket.' },
+        { showIcon: true, icon: 'mail', title: 'Collect it', description: 'An email when it is ready. We keep it safe for two weeks.' }
       ],
       actionLabel: 'Book a drop-off',
       actionLink: '/repairs/'

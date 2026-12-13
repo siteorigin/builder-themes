@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with a title and a short description (and an icon, if chosen), with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "Set out a process in columns or beside its introduction. Continue the numbering from another section, or give individual steps a date. Each can link to further reading.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -12,7 +12,10 @@
 		"sequence",
 		"onboarding",
 		"what happens next",
-		"stages"
+		"stages",
+		"deadlines",
+		"dates",
+		"instructions"
 	],
 	"icon": "list-ordered",
 	"properties": {
@@ -20,14 +23,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "From pitch to print",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +73,8 @@
 			"default": "We read every pitch we are sent. This is what happens after you send yours.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 480
 		},
 		"stepLabel": {
 			"type": "string",
@@ -78,66 +84,133 @@
 			"description": "The word before each step’s number, such as “Step 1”. Leave it empty to show the number alone.",
 			"group": "Text"
 		},
+		"startAt": {
+			"type": "number",
+			"label": "First number",
+			"min": 1,
+			"max": 999,
+			"step": 1,
+			"default": 1,
+			"group": "Text",
+			"description": "Continue a sequence from an earlier section. A step with a date still counts."
+		},
 		"steps": {
 			"type": "list",
 			"label": "Steps",
 			"itemLabel": "Step",
 			"fields": {
+				"showIcon": {
+					"type": "boolean",
+					"label": "Include icon",
+					"default": false
+				},
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": ""
+					"default": "circle-check"
+				},
+				"label": {
+					"type": "string",
+					"label": "Date or label",
+					"default": "",
+					"maxLength": 60,
+					"description": "Use this in place of the step number, for example “12 April” or “On delivery”."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
 					"default": "Next step",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 160
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Say what happens at this step, who does it and how long it takes.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 600
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 100
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"icon": "",
+					"icon": "circle-check",
+					"label": "",
 					"title": "Send a pitch",
-					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no."
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1",
+					"showIcon": false
 				},
 				{
-					"id": "item-2",
-					"icon": "",
+					"icon": "circle-check",
+					"label": "",
 					"title": "Agree the shape",
-					"description": "An editor calls to settle the length, the deadline and the fee before you write a word."
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2",
+					"showIcon": false
 				},
 				{
-					"id": "item-3",
-					"icon": "",
+					"icon": "circle-check",
+					"label": "",
 					"title": "Write and revise",
-					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes."
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-3",
+					"showIcon": false
 				},
 				{
-					"id": "item-4",
-					"icon": "",
+					"icon": "circle-check",
+					"label": "",
 					"title": "Go to print",
-					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies."
+					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4",
+					"showIcon": false
 				}
 			],
-			"max": 6,
+			"max": 12,
 			"titleField": "title",
-			"min": 2,
+			"min": 1,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 100
 		},
 		"actionLink": {
 			"type": "link",
@@ -153,8 +226,10 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"steps.label",
 		"steps.title",
 		"steps.description",
+		"steps.linkLabel",
 		"actionLabel"
 	],
 	"outline": {
@@ -204,9 +279,17 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-step-item",
+									"id": "step",
 									"tag": "li",
 									"children": [
+										{
+											"kind": "text",
+											"tag": "p",
+											"id": "marker",
+											"text": {
+												"$item": "label"
+											}
+										},
 										{
 											"kind": "text",
 											"id": "stepTitle",
@@ -222,6 +305,20 @@
 											"tag": "p",
 											"text": {
 												"$item": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "stepLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
 											}
 										}
 									]
@@ -257,12 +354,16 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
-			"label": "Container",
+		"measure": {
+			"nodeId": "measure",
+			"label": "Overall width",
 			"styleControls": [
 				"maxWidth"
-			],
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Step layout",
 			"variables": {
 				"introShare": {
 					"css": "--steps-split",
@@ -301,8 +402,9 @@
 		},
 		"marker": {
 			"nodeId": "marker",
-			"label": "Marker",
+			"label": "Number or date",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"background",
 				"border"
@@ -370,6 +472,26 @@
 			"styleControls": [
 				"rowGap"
 			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock"
+			],
+			"list": "steps"
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -413,8 +535,35 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"pairs": {
+					"label": "Two columns"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"action"
+				]
+			]
+		},
+		"steps.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"list",
+					"step",
+					"stepLink"
+				]
+			]
 		}
 	}
 }

@@ -98,7 +98,17 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title as a section front, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
   pageLayout({ id: 'services', name: 'Services', description: 'The page’s title beside what you offer, then how it works as numbered steps.', category: 'services', tags: ['services', 'what we offer', 'subscription', 'membership'] }, (b) => [
     b.place('features.grid', title, { variant: { layout: 'sticky-split', size: 'page' } }),
-    b.place('content.steps', { eyebrow: '' }, muted)
+    b.place('content.steps', {
+      heading: 'From the order to your door',
+      lead: 'Already reading online? Start a print subscription with the same email address.',
+      steps: [
+        { showIcon: true, icon: 'check', title: 'Choose a rate', description: 'A year covers four issues. Choose a subscription for yourself or send one as a gift.' },
+        { showIcon: true, icon: 'mail', title: 'Tell us where to post it', description: 'Give us the reader’s name and postal address. The receipt goes to you, even for a gift.' },
+        { showIcon: true, icon: 'book-open', title: 'Start reading', description: 'We email the archive link straight away. Your first printed copy arrives with the next issue.' }
+      ],
+      actionLabel: 'See the rates',
+      actionLink: pageLink('subscribe')
+    }, muted)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'The page’s title beside the editor’s letter with its drop cap, then the staff box.', category: 'about', tags: ['about', 'story', 'masthead', 'who we are'] }, (b) => [
     b.place('content.text', title, { variant: { layout: 'default' } }),

@@ -1,11 +1,7 @@
 <script>
 	/**
-	 * Broadsheet's process in columns of type: after the kicker, headline and italic standfirst, each step opens with its
-	 * place in order ("Step 1") in small grey capitals over its title and paragraph, all on one edge (REVIEW.md D35). The
-	 * word is the author's (`stepLabel`), so it can be translated; without one the number stands alone. In a row, the
-	 * opening is centred from tablet and the steps run as columns parted by column rules (two from tablet, up to four from
-	 * desktop); beside the heading, the introduction holds a start rail from desktop and the steps run down the wide
-	 * column. An icon the author chooses for a step sits small and quiet before its label.
+	 * Every step remains in view, with its place in order or a date in small grey capitals (D35).
+	 * Keep the list in editing order, counting only rows that reach the reader.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -17,11 +13,13 @@
 		headingLevel = 'h2',
 		lead = 'We read every pitch we are sent. This is what happens after you send yours.',
 		stepLabel = 'Step',
+		startAt = 1,
 		steps,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -33,6 +31,11 @@
 
 	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const first = $derived(Math.max(1, Math.trunc(startAt) || 1));
+	const filled = (step) => has(step.label) || has(step.title) || has(step.description) ||
+		(has(step.linkLabel) && (so_editing || has(step.link)));
+	const visible = $derived(steps?.filter(filled).map((step) => step.id) ?? []);
+	const across = $derived(variant_layout === 'pairs' ? 2 : visible.length === 4 ? 4 : Math.min(visible.length, 3));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -44,54 +47,71 @@
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['steps__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['steps__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(steps)}
-			<ol class={['steps__list', so_o?.list]}>
-				{#each steps as step, index (step.id)}
-					<li class="steps__step">
-						<p class="steps__label">
-							{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
-							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>{has(stepLabel) ? `${stepLabel} ${index + 1}` : index + 1}</span>
-						</p>
-						{#if has(step.title)}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{/if}
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-		{/if}
-		{#if has(actionLabel)}
-			<div class="steps__actions">
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
-			</div>
-		{/if}
+	<div class={['steps__measure', so_o?.measure]}>
+		<div class={['steps__inner', so_o?.container]}>
+			{#if has(eyebrow) || has(heading) || has(lead)}
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['steps__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if has(steps)}
+				<ol role="list" start={first} hidden={!visible.length} data-across={across} class={['steps__list', so_o?.list]}>
+					{#each steps as step (step.id)}
+						{@const index = first - 1 + visible.indexOf(step.id)}
+						<li value={index + 1} hidden={!filled(step)} class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+							<span class="steps__rule" aria-hidden="true"></span>
+							<p class="steps__label">
+								{#if step.showIcon && has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
+								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
+									{#if has(step.label)}
+										<span data-so-text={so_text?.('steps.label', step.id)}>{@render prose(step.label)}</span>
+									{:else}
+										{has(stepLabel) ? `${stepLabel} ${index + 1}` : index + 1}
+									{/if}
+								</span>
+							</p>
+							{#if has(step.title)}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+							{/if}
+							{#if has(step.description)}
+								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+							{/if}
+							{#if has(step.linkLabel)}
+								<SoLink data-so-text={so_text?.('steps.linkLabel', step.id)} link={step.link} appearance="text" class={['steps__link', so_o?.stepLink, so_oi?.[step.id]?.stepLink]}>{step.linkLabel}</SoLink>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if has(actionLabel)}
+				<div class="steps__actions" hidden={!so_editing && !has(actionLink)}>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 
 <style>
 	.steps {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	.steps__inner {
-		--steps-split: 4;
+	.steps__measure {
+		container: steps / inline-size;
 		width: 100%;
 		margin-inline: auto;
+	}
+	.steps__inner {
+		--steps-split: 4;
 	}
 	.steps:where(.steps--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -104,7 +124,7 @@
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
 	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.steps__eyebrow {
-		margin-block-end: var(--so-space-lg);
+		margin-block-end: 0;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -115,6 +135,9 @@
 	}
 	:where(.steps--tone-inverse) .steps__eyebrow {
 		color: var(--so-color-accent);
+	}
+	.steps__eyebrow:where(:not(:last-child)) {
+		margin-block-end: var(--so-space-lg);
 	}
 	.steps__heading {
 		max-width: calc(var(--so-container-reading) * 1.2);
@@ -140,8 +163,12 @@
 		text-wrap: pretty;
 	}
 
+	.steps__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
+
 	/* The steps, one under another on a phone, parted by space. */
-	.steps__list {
+	.steps__list:where(:not([hidden])) {
 		--steps-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -156,8 +183,13 @@
 	.steps__list:where(.steps__intro + *) {
 		margin-block-start: var(--so-space-xl);
 	}
+	.steps__intro,
+	.steps__marker,
 	.steps__step {
 		min-width: 0;
+	}
+	.steps__step {
+		position: relative;
 	}
 	/* The step's place in order: a detail that repeats on every step, so the kicker's capitals in the ground's grey,
 	 * never the red (REVIEW.md D32, D35). */
@@ -208,8 +240,16 @@
 		margin-block-start: var(--so-space-xs);
 	}
 
-	.steps__actions {
+	.steps__label:where(:last-child) {
+		margin-block-end: 0;
+	}
+	:where(.steps__step) :global(.steps__link) {
+		margin-block-start: var(--so-space-sm);
+	}
+	.steps__actions:where(:not([hidden])) {
 		display: flex;
+	}
+	.steps__actions:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-2xl);
 	}
 	:where(.steps__actions) :global(.steps__action) {
@@ -222,67 +262,69 @@
 		}
 	}
 
-	/* In a row: the opening centred over the steps, which take two columns from tablet, the second parted from the first
-	 * by a column rule (REVIEW.md D11). */
+	/* The introduction sits over the columns. A single step shares its measure.
+	   Container thresholds let large type and narrow placements stack the same way. */
 	@media (min-width: 768px) {
-		.steps__intro:where(.steps--layout-default *) {
+		.steps__intro:where(:not(.steps--layout-split *)) {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			text-align: center;
 		}
-		.steps__lead:where(.steps--layout-default *) {
+		.steps__lead:where(:not(.steps--layout-split *)) {
 			text-wrap: balance;
 		}
-		.steps__actions:where(.steps--layout-default *) {
+		.steps__actions:where(:not(.steps--layout-split *)) {
 			justify-content: center;
 		}
-		.steps__list:where(.steps--layout-default *) {
+		.steps__list:where([data-across='1']:not(.steps--layout-split *)) {
+			max-inline-size: var(--so-container-reading);
+			margin-inline: auto;
+		}
+	}
+	/* A rule stands a seventh of a gutter nearer the preceding step (D44).
+	   Count only visible siblings. A last step alone has the row to itself. */
+	@container steps (min-width: 42rem) {
+		.steps__list:where(:not(.steps--layout-split *)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-2xl);
 		}
-		/* Each rule stands in the gutter before its step, a little nearer the text before it (REVIEW.md D44), so every step
-		 * keeps the same width. */
-		.steps__step:where(.steps--layout-default *) {
-			position: relative;
-		}
-		.steps__step:where(.steps--layout-default *)::after {
+		.steps__rule:where(:not(.steps--layout-split *)) {
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
 			border-inline-start: var(--steps-rule);
+			pointer-events: none;
 		}
-		.steps__step:where(.steps--layout-default *:nth-child(2n))::after {
-			content: '';
+		.steps__rule:where(.steps__step:nth-child(2n + 1 of :not([hidden])) > *) {
+			border-inline-start: 0;
+		}
+		.steps__step:where(:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden]))) {
+			grid-column: 1 / -1;
 		}
 	}
-
-	/*
-	 * From desktop, in a row: three columns, or four when there are exactly four steps, each parted from the one before
-	 * it in its row by a column rule. Beside the heading: the introduction takes a start rail and the steps run down the
-	 * wide column, the action under them.
-	 */
-	@media (min-width: 1024px) {
-		.steps__list:where(.steps--layout-default *) {
-			grid-template-columns: repeat(var(--steps-columns, 3), minmax(0, 1fr));
+	@container steps (min-width: 58rem) {
+		.steps__list:where([data-across='3']:not(.steps--layout-split *)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		.steps__list:where(.steps--layout-default *):where(:has(> :nth-child(4):last-child)) {
-			--steps-columns: 4;
+		.steps__list:where([data-across='4']:not(.steps--layout-split *)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		.steps__list:where(.steps--layout-default *):where(:has(> :nth-child(2):last-child)) {
-			--steps-columns: 2;
+		.steps__step:where([data-across='3'] > *, [data-across='4'] > *) {
+			grid-column: auto;
 		}
-		.steps__step:where(.steps--layout-default *:nth-child(n))::after {
-			content: '';
+		.steps__rule:where([data-across='3'] > * > *, [data-across='4'] > * > *):where(:not(.steps--layout-split *)) {
+			border-inline-start: var(--steps-rule);
 		}
-		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(4):last-child), :has(> :nth-child(2):last-child)) > :nth-child(3n + 1))::after,
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(4):last-child) > :nth-child(4n + 1))::after,
-		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(2):last-child) > :nth-child(2n + 1))::after {
-			content: none;
+		.steps__rule:where([data-across='3'] > :nth-child(3n + 1 of :not([hidden])) > *, [data-across='4'] > :nth-child(1 of :not([hidden])) > *) {
+			border-inline-start: 0;
+		}
+		.steps__step:where([data-across='3'] > :nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden]))) {
+			grid-column: 1 / -1;
 		}
 
-		.steps__inner:where(.steps--layout-split *) {
+		/* Only reserve an introduction rail when there are steps to sit beside it. */
+		.steps__inner:where(.steps--layout-split *):where(:has(.steps__intro + .steps__list:not([hidden]))) {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--steps-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
@@ -295,7 +337,6 @@
 		}
 		.steps__list:where(.steps--layout-split *) {
 			grid-column: 2;
-			row-gap: var(--so-space-2xl);
 			margin-block-start: 0;
 		}
 		.steps__actions:where(.steps--layout-split *) {
