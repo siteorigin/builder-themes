@@ -63,6 +63,9 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${OWN_GROUND}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
+/** The grid of an archive that shows pictures and no facts, unless it is a topic's page (which has its own band). */
+const BOARD = `.so-archive:not(:has(:is(.so-archive__eyebrow a, .so-archive__facts))) .so-archive__inner.so-archive__inner > ul.so-archive__grid:has(.so-archive__image)`;
+
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
  * `root` where no script runs. (Pricing's billing switch leaves itself out in both, in its own styles.)
@@ -944,14 +947,46 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) .so-archive__meta { grid-column: 2; grid-row: 4; }
 }
 
-/* On a phone it is the one picture as wide as the page: every story after it is its headline beside a small one. */
-@container (max-width: 35.99rem) {
-  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid { row-gap: var(--so-space-lg); }
-  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(6rem, 32cqi, 9rem); grid-template-rows: auto auto 1fr; gap: var(--so-space-xs) var(--so-space-md); }
-  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) > .so-archive__text { display: contents; }
-  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) .so-archive__text > * { grid-column: 1; }
-  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) .so-archive__text > :is(.so-archive__excerpt, .so-archive__more) { grid-column: 1 / -1; }
-  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) .so-archive__image { grid-column: 2; grid-row: 1 / span 3; }
+/*
+ * A grid of stories with pictures, outside a topic's own page, is a chequerboard from edge to edge: a picture, then a
+ * square of cover ink with the headline on it, and the next story the other way about. On a phone each story is one row
+ * of the board, its picture and its headline changing sides. A story with no picture is all ink.
+ */
+${BOARD} { grid-template-columns: minmax(0, 1fr); gap: 0; margin-inline: calc(50% - 50vw); }
+.so-archive:has(> .so-archive__inner > .so-archive__grid .so-archive__image) { overflow-x: clip; }
+${BOARD} .so-archive__card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; min-block-size: 50vw; }
+${BOARD} .so-archive__card:not(:has(.so-archive__image)) { grid-template-columns: minmax(0, 1fr); }
+${BOARD} .so-archive__image { inline-size: 100%; block-size: 100%; max-inline-size: none; aspect-ratio: auto; object-fit: cover; outline: 0; }
+${BOARD} .so-archive__card > picture { display: block; position: relative; min-block-size: 0; }
+${BOARD} .so-archive__card > picture .so-archive__image { position: absolute; inset: 0; }
+${BOARD} > li:nth-child(even) .so-archive__card:has(.so-archive__image) > .so-archive__text { order: -1; }
+${BOARD} .so-archive__text { justify-content: flex-end; gap: var(--so-space-xs); padding: var(--so-space-md); background-color: var(--so-color-cover); color: var(--so-color-on-cover); }
+${BOARD} > li:is(:nth-child(6n + 2), :nth-child(6n + 4)) .so-archive__text { background-color: var(--so-color-cover-2); color: var(--so-color-on-cover-2); }
+${BOARD} > li:is(:nth-child(6n + 3), :nth-child(6n + 5)) .so-archive__text { background-color: var(--so-color-cover-3); color: var(--so-color-on-cover-3); }
+${BOARD} .so-archive__text :is(*, a) { color: inherit; }
+${BOARD} .so-archive__title { font-family: var(--so-text-h3-family); font-size: clamp(1.125rem, 0.7rem + 1.5vw, 2rem); line-height: 1.12; text-wrap: balance; }
+@media (max-width: 599.98px) {
+  ${BOARD} :is(.so-archive__excerpt, .so-archive__meta time) { display: none; }
+  ${BOARD} .so-archive__card .so-archive__meta > span::after { content: none; }
+}
+@media (min-width: 600px) {
+  ${BOARD} { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(33vw, auto); }
+  ${BOARD} > li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  ${BOARD} .so-archive__card { grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; min-block-size: 0; }
+  ${BOARD} .so-archive__card:not(:has(.so-archive__image)) > .so-archive__text { grid-row: span 2; }
+}
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  ${BOARD} > li:last-child:nth-child(odd) { grid-column: 1 / -1; grid-row: span 1; }
+  ${BOARD} > li:last-child:nth-child(odd) .so-archive__card:has(.so-archive__image) { grid-row: span 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 1024px) {
+  ${BOARD} { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(22.5vw, auto); }
+  ${BOARD} > li:nth-child(n) .so-archive__card:has(.so-archive__image) > .so-archive__text { order: 0; }
+  ${BOARD} > li:nth-child(3n + 2) .so-archive__card:has(.so-archive__image) > .so-archive__text { order: -1; }
+  ${BOARD} > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; grid-row: span 1; }
+  ${BOARD} > li:last-child:nth-child(3n + 1) .so-archive__card:has(.so-archive__image) { grid-row: span 1; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  ${BOARD} > li:last-child:nth-child(3n + 1) { min-block-size: 33vw; }
+  ${BOARD} .so-archive__text { padding: var(--so-space-lg); }
 }
 
 /* A record's facts beside a portrait (or in any list row): each label and value on one line, wrapping as a run. */

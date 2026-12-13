@@ -3,9 +3,10 @@
 	 * Contact details, Octavo's way. The move: a dense ruled list with a strong first column. Each way to get in touch
 	 * is a row held by hairlines under one strong rule: a small icon and a muted label at the start, the value (a link
 	 * where it has one) beside it. On a wide section the heading and its line sit in a rail beside the list; narrower,
-	 * the list runs beneath, and on a phone each value sits under its label. Two more layouts drop the rules: Invitation
+	 * the list runs beneath, and on a phone each value sits under its label. Three more layouts drop the rules: Invitation
 	 * sets the heading very large, beside a picture of whoever answers, with the addresses under it at a reading size;
-	 * Departments gives each its own tinted block.
+	 * Departments gives each its own tinted block; Picture along the foot asks one large question over a picture that runs
+	 * from edge to edge and closes the section.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -33,16 +34,17 @@
 		so_eager = false
 	} = $props();
 
-	// Only an invitation has room for a picture.
+	// An invitation has room for a picture beside it, and the picture along the foot is a layout of its own.
 	const pictured = $derived(variant_layout === 'statement' && has(image));
+	const across = $derived(variant_layout === 'across');
 </script>
 
 <section
 	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, pictured && 'contact--pictured', headingLevel === 'h1' && 'contact--page', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['contact__inner', (has(eyebrow) || has(heading) || has(lead) || has(actionLabel)) && variant_layout !== 'statement' && 'contact__inner--rail', so_o?.container]}>
-		{#if pictured}<SoImage {image} eager={so_eager} sizes="(min-width: 44rem) 42vw, 100vw" class={['contact__image', so_o?.image]} />{/if}
+	<div class={['contact__inner', (has(eyebrow) || has(heading) || has(lead) || has(actionLabel)) && variant_layout !== 'statement' && !across && 'contact__inner--rail', so_o?.container]}>
+		{#if pictured || (across && has(image))}<SoImage {image} eager={so_eager} sizes={across ? '(min-width: 44rem) 100vw, 200vw' : '(min-width: 44rem) 42vw, 100vw'} class={['contact__image', so_o?.image]} />{/if}
 		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
 			<div class={['contact__content', variant_layout === 'desks' ? so_o?.desksContent : so_o?.content]}>
 				{#if has(eyebrow) || has(heading) || has(lead)}
@@ -260,14 +262,14 @@
 			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-desks-split) / 12)), 1);
 		}
 	}
-	:where(.contact--layout-statement, .contact--layout-desks) .contact__content {
+	:where(.contact--layout-statement, .contact--layout-desks, .contact--layout-across) .contact__content {
 		padding-block-start: 0;
 		border-block-start: 0;
 	}
 	:where(.contact--layout-statement) .contact__intro {
 		max-width: 46rem;
 	}
-	:where(.contact--layout-statement, .contact--layout-desks) .contact__heading {
+	:where(.contact--layout-statement, .contact--layout-desks, .contact--layout-across) .contact__heading {
 		font-family: var(--so-text-display-family);
 		font-size: min(calc(var(--so-text-display-size) * 1), 11cqi);
 		line-height: var(--so-text-display-line-height);
@@ -276,26 +278,26 @@
 		text-transform: var(--so-text-display-transform);
 		text-wrap: balance;
 	}
-	:where(.contact--layout-statement, .contact--layout-desks) .contact__lead {
+	:where(.contact--layout-statement, .contact--layout-desks, .contact--layout-across) .contact__lead {
 		color: inherit;
 	}
-	:where(.contact--layout-statement, .contact--layout-desks) .contact__icon {
+	:where(.contact--layout-statement, .contact--layout-desks, .contact--layout-across) .contact__icon {
 		display: none;
 	}
-	:where(.contact--layout-statement, .contact--layout-desks) .contact__list {
+	:where(.contact--layout-statement, .contact--layout-desks, .contact--layout-across) .contact__list {
 		gap: var(--so-space-lg);
 		border-block-start: 0;
 	}
-	:where(.contact--layout-statement, .contact--layout-desks) .contact__method {
+	:where(.contact--layout-statement, .contact--layout-desks, .contact--layout-across) .contact__method {
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		padding-block: 0;
 		border-block-end: 0;
 	}
-	:where(.contact--layout-statement, .contact--layout-desks) .contact__label {
+	:where(.contact--layout-statement, .contact--layout-desks, .contact--layout-across) .contact__label {
 		grid-column: 1;
 	}
-	:where(:is(.contact--layout-statement, .contact--layout-desks) .contact__method) :global(.contact__value) {
+	:where(:is(.contact--layout-statement, .contact--layout-desks, .contact--layout-across) .contact__method) :global(.contact__value) {
 		grid-column: 1;
 	}
 	:where(.contact--layout-statement) .contact__label {
@@ -361,6 +363,41 @@
 		aspect-ratio: 5 / 6;
 		object-fit: cover;
 		object-position: 50% 50%;
+	}
+	/* Along the foot: the question as large as the page, the address under it, and the picture last, down to the edge. */
+	:where(.contact--layout-across) .contact__heading {
+		font-size: min(calc(var(--so-text-display-size) * 1.6), 13cqi);
+		line-height: 0.98;
+	}
+	:where(.contact--layout-across) :is(.contact__intro, .contact__heading) {
+		max-width: none;
+	}
+	:where(.contact--layout-across) .contact__lead {
+		max-width: 34rem;
+	}
+	:where(.contact--layout-across .contact__method) :global(.contact__value) {
+		padding-block: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: min(var(--so-text-h2-size), 6cqi);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.contact--layout-across) :global(.contact__image) {
+		display: block;
+		order: 1;
+		inline-size: calc(100cqi + 2 * var(--so-container-gutter));
+		max-inline-size: none;
+		margin-inline: calc(50% - 50cqi - var(--so-container-gutter));
+		margin-block-end: calc(-1 * var(--so-space-section));
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: 100% 50%;
+	}
+	@container (min-width: 40rem) {
+		:where(.contact--layout-across) :global(.contact__image) {
+			aspect-ratio: 11 / 4;
+		}
 	}
 	/* Departments: a tinted block for each, its name as the headline and the way in at its foot. */
 	.contact__list:where(.contact--layout-desks .contact__list) {

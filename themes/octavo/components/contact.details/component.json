@@ -530,6 +530,9 @@
 				},
 				"desks": {
 					"label": "Departments"
+				},
+				"across": {
+					"label": "Picture along the foot"
 				}
 			}
 		}

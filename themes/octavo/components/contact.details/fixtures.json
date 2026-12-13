@@ -568,5 +568,38 @@
 				}
 			}
 		}
+	},
+	"picture-foot": {
+		"variants": {
+			"layout": "across"
+		},
+		"props": {
+			"heading": "What should we look at next?",
+			"image": {
+				"assetId": "@media:empty-place",
+				"alt": "A drawer with one empty place"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "The editors read these",
+					"value": "editors@fieldnotes.example",
+					"link": {
+						"type": "email",
+						"target": "editors@fieldnotes.example"
+					}
+				}
+			]
+		}
+	},
+	"picture-foot-none": {
+		"variants": {
+			"layout": "across",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "What should we look at next?"
+		}
 	}
 }
