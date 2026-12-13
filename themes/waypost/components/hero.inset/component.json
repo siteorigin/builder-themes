@@ -359,7 +359,11 @@
 			"nodeId": "picture",
 			"label": "Picture",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {

@@ -266,12 +266,11 @@
 			grid-area: 1 / -2;
 		}
 		.inset__frame {
+			container-type: size;
 			min-block-size: 26rem;
 		}
 		:where(.inset__view) :global(.inset__picture) {
-			position: absolute;
-			inset: 0;
-			block-size: 100%;
+			block-size: 100cqb;
 			aspect-ratio: auto;
 		}
 		.inset__home {
