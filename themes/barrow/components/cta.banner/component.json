@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing band with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "Close a page with a way to shop or ask a question. Choose an inset panel, an edge-to-edge band or a short row, with an optional picture and up to two links.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -12,23 +12,30 @@
 		"sign up",
 		"book",
 		"conversion",
-		"closing"
+		"closing",
+		"shop",
+		"help",
+		"product",
+		"band",
+		"picture"
 	],
 	"icon": "megaphone",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Shop help",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A closing line that asks for the next step",
+			"default": "Need a hand choosing?",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,16 +73,18 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what happens when someone gets in touch.",
+			"default": "Tell us which pieces you’re considering and what you’d like to compare.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -91,7 +100,8 @@
 			"label": "Text link label",
 			"default": "",
 			"description": "A quieter second action, shown as a text link with an arrow.",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -101,6 +111,66 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A detail from the range or a picture of the service you offer.",
+			"group": "Picture"
+		},
+		"pictureSide": {
+			"type": "enum",
+			"label": "Picture position",
+			"group": "Picture",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Before the words"
+				},
+				{
+					"value": "end",
+					"label": "After the words"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "start"
+					},
+					"value": "end"
+				}
+			]
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"group": "Picture",
+			"default": false
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				}
+			],
+			"group": "Picture"
 		}
 	},
 	"copyFields": [
@@ -211,7 +281,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"hidden"
 			]
 		},
 		"container": {
@@ -219,7 +290,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"share": {
+					"css": "--cta-share",
+					"kind": "number",
+					"label": "Picture width",
+					"min": 20,
+					"max": 50,
+					"step": 1,
+					"default": 34,
+					"presets": [
+						{
+							"value": 20,
+							"label": "Detail"
+						},
+						{
+							"value": 34,
+							"label": "Third"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						}
+					],
+					"description": "Percentage of the panel taken by the picture when it sits beside the words."
+				}
+			}
 		},
 		"panel": {
 			"nodeId": "panel",
@@ -266,7 +363,9 @@
 			"nodeId": "actions",
 			"label": "Buttons",
 			"styleControls": [
-				"gap"
+				"gap",
+				"maxWidth",
+				"justify"
 			]
 		},
 		"action": {
@@ -299,6 +398,26 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -328,6 +447,25 @@
 				},
 				"start": {
 					"label": "Start-aligned"
+				},
+				"line": {
+					"label": "Short row"
+				}
+			}
+		},
+		"width": {
+			"label": "Width",
+			"prop": "variant_width",
+			"default": "inset",
+			"options": {
+				"inset": {
+					"label": "Inset panel"
+				},
+				"full": {
+					"label": "Edge to edge"
+				},
+				"reading": {
+					"label": "Reading width"
 				}
 			}
 		}
@@ -419,7 +557,8 @@
 										},
 										"text": {
 											"prop": "eyebrow"
-										}
+										},
+										"part": "eyebrow"
 									},
 									{
 										"tag": "h2",
@@ -430,6 +569,9 @@
 										"rules": {
 											"base": {
 												"textStyle": "text.h1"
+											},
+											"layout-line": {
+												"textStyle": "text.h2"
 											}
 										},
 										"text": {
@@ -467,14 +609,15 @@
 	},
 	"examples": [
 		{
-			"description": "Closing band for a bakery taking cake orders",
+			"description": "Invite a question about shirt sizes",
 			"props": {
-				"eyebrow": "Celebration cakes",
-				"heading": "Order a cake five days ahead",
-				"lead": "Choose the sponge, filling and lettering online, then collect it from the shop from 8am.",
-				"primaryLabel": "Order a cake",
-				"secondaryLabel": "See this week’s flavours"
+				"eyebrow": "Fit advice",
+				"heading": "Between sizes?",
+				"lead": "Send the width of a shirt that fits you and we’ll compare it with ours."
 			}
 		}
+	],
+	"clippedPictures": [
+		"media"
 	]
 }

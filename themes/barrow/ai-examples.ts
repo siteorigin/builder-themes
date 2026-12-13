@@ -109,6 +109,6 @@ export const BARROW_EXAMPLES: AiExample[] = [
     keywords: ['cta', 'banner', 'contact', 'question', 'help', 'closing'],
     description: 'A closing banner inviting a question about a product or an order',
     variant: 'inverse',
-    props: { heading: 'A question before you order?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: '/contact/', secondaryLabel: '' }
+    props: { eyebrow: 'Choosing a size', heading: 'Between sizes?', lead: 'Tell us which piece you’re considering and how you want it to fit.', primaryLabel: 'Ask the shop', primaryLink: '/contact/' }
   }
 ];

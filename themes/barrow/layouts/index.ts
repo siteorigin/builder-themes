@@ -18,7 +18,6 @@ const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.plac
 const muted = { variant: { tone: 'muted' } };
 /** The campaign panel heads a shop's own pages, as it does in the kits. */
 const campaign = { variant: { tone: 'campaign' } };
-const dark = { variant: { tone: 'inverse' } };
 
 /** The other categories, as links that belong to a category page's title, and the category's own products. */
 const categories = (b: ContentBuilder, layout: 'links' | 'list') => b.place('shop.collection-grid', { heading: '', lead: '', navLabel: 'Categories' }, { variant: { layout, tone: 'plain' } });
@@ -112,7 +111,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
       ]
     }),
     b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and orders' }, muted),
-    b.place('cta.banner', { eyebrow: '', heading: 'Still unsure?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' })
+    b.place('cta.banner', { eyebrow: 'Order help', heading: 'Still have a question?', lead: 'If you’ve already ordered, include the order number in your message.', primaryLabel: 'Ask the shop', primaryLink: pageLink('contact') }, { variant: { layout: 'line', width: 'full' } })
   ]),
   pageLayout({ id: 'size-and-care', name: 'Size and care', description: 'A size or specification table, care by material, and the fit questions people ask.', category: 'other', tags: ['size', 'fit', 'care', 'materials', 'dimensions'] }, (b) => [
     b.place('intro.page', { eyebrow: '', heading: 'Size and care', lead: '' }, { variant: { layout: 'rail', tone: 'default' }, slots: { beside: [b.place('data.table', { eyebrow: '', heading: 'Sizes' })] } }),
@@ -149,6 +148,6 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('content.steps'),
     b.place('shop.product-grid', { heading: 'The products', pageSize: 4 }, { anchor: 'products' }),
     b.place('faq.list', {}, muted),
-    b.place('cta.banner', { eyebrow: '', primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '' }, dark)
+    b.place('cta.banner', { eyebrow: '', heading: 'Take another look', lead: '', primaryLabel: 'Back to the products', primaryLink: { type: 'anchor', target: 'products' } }, { variant: { tone: 'inverse', layout: 'line', width: 'full' } })
   ])
 ];

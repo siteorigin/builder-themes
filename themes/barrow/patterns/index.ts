@@ -45,10 +45,17 @@ export const BARROW_PATTERNS: Pattern[] = [
   pattern({ id: 'guides-strip', name: 'Guides', description: 'The latest guides from an editorial collection in a grid.', category: 'content', tags: ['guides', 'articles', 'journal', 'blog'] }, (b) => [b.place('blog.posts', { heading: 'Guides', count: 3 }, { variant: { layout: 'grid' } })]),
   pattern({ id: 'questions-and-contact', name: 'Questions and a way to ask more', description: 'The questions people ask, then a banner to write to you.', category: 'content', tags: ['faq', 'questions', 'contact'] }, (b) => [
     b.place('faq.list'),
-    b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
+    b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Include the product name or order number so we can look it up.', primaryLabel: 'Contact the shop', primaryLink: pageLink('contact') }, { variant: { tone: 'muted', layout: 'line' } })
   ]),
 
   // Conversion.
+  pattern({ id: 'ask-about-fit', name: 'Help with fit', description: 'Show where to measure and offer help by email beside the size chart.', category: 'conversion', tags: ['sizing', 'support', 'measurement', 'shirts'] }, (b) => [
+    b.place('cta.banner', {
+      eyebrow: 'Fit advice', heading: 'Between sizes?', lead: 'Tell us the width of a shirt that fits you. We’ll compare it with ours.',
+      primaryLabel: 'Ask for help', primaryLink: pageLink('contact'), secondaryLabel: 'Size and care', secondaryLink: pageLink('size-and-care'),
+      image: sampleImage('alder-measure'), pictureSide: 'end'
+    }, { variant: { layout: 'start', width: 'full' } })
+  ]),
   pattern({ id: 'delivery-summary', name: 'Delivery and returns summary', description: 'How delivery and returns work, with the store supplying the figures.', category: 'conversion', tags: ['delivery', 'returns', 'policy', 'help'] }, (b) => [
     b.place('content.text', {
       eyebrow: '',
@@ -62,7 +69,7 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('contact.form', { endpoint: '', accessKey: '' }, muted)
   ]),
   pattern({ id: 'closing-call', name: 'Closing call to action', description: 'A call to action on a dark band, to end a page.', category: 'conversion', tags: ['cta', 'banner', 'closing'] }, (b) => [
-    b.place('cta.banner', { eyebrow: '', primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '' }, { variant: { tone: 'inverse' } })
+    b.place('cta.banner', { eyebrow: 'From the shop', heading: 'See the full collection', lead: '', primaryLabel: 'Shop all', primaryLink: pageLink('shop') }, { variant: { tone: 'inverse', layout: 'start', width: 'full' } })
   ]),
 
   // Layouts with blocks in them.
