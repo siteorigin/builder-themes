@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Readable table",
-	"description": "A heading and a table with comfortable cells, hairline rules between rows and a quiet header: a timetable, a list of session lengths or a schedule of fees, with an optional caption and the first column naming each row. A wide table scrolls inside its own region rather than the page.",
+	"description": "An introduction, table and optional note for session times, fees or opening hours. Choose the row spacing and add light bands across longer lists. The first column can name each row and stay in view when the table scrolls sideways.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -19,7 +19,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -69,7 +70,8 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, read out before it. It also names the table’s scrolling area."
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
+			"maxLength": 180
 		},
 		"table": {
 			"type": "table",
@@ -160,6 +162,13 @@
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below the table",
+			"default": "",
+			"multiline": true,
+			"description": "A short note that stays in view below the rows, such as what the fees cover."
 		}
 	},
 	"parts": {
@@ -212,6 +221,10 @@
 			"nodeId": "columnHead",
 			"label": "Column heading",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -220,6 +233,10 @@
 			"nodeId": "rowHead",
 			"label": "Row heading",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -228,6 +245,50 @@
 			"nodeId": "cell",
 			"label": "Cell",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note below the table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group headings",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -247,6 +308,45 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"density": {
+			"label": "Cell spacing",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Comfortable"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		},
+		"rows": {
+			"label": "Row style",
+			"prop": "variant_rows",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Fine rules"
+				},
+				"banded": {
+					"label": "Alternate shading"
+				}
+			}
+		},
+		"layout": {
+			"label": "Width",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Full width"
+				},
+				"column": {
+					"label": "Reading width"
 				}
 			}
 		}
@@ -413,5 +513,144 @@
 				"rowHeaders": true
 			}
 		}
-	]
+	],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"caption",
+		"note"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"data-table",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"data-table__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"data-table__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__eyebrow"
+								],
+								"part": "eyebrow",
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"fontSize": "var(--so-text-eyebrow-size)",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"data-table__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"data-table__note"
+						],
+						"part": "note",
+						"text": {
+							"prop": "note"
+						},
+						"rules": {
+							"base": {
+								"fontSize": "var(--so-text-small-size)",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+							}
+						}
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	}
 }

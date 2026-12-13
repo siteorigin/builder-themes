@@ -407,8 +407,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           b.place('data.table', {
             eyebrow: 'Programme structure',
             heading: 'How a twelve-week programme is shaped',
-            lead: 'The details change from person to person. The shape stays the same.',
-            caption: 'A typical programme, in outline',
+            lead: 'We start with movements you already know. Each week we add a little, then make time to look back.',
+            caption: 'A typical twelve weeks',
+            note: 'A missed week doesn’t put you behind. We use the first session back to adjust the plan.',
             table: {
               columns: [
                 { id: 'col_0', label: 'Stage' },
@@ -421,7 +422,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 row('row_4', 'Weeks 11 and 12: review', 'We look back over the notes together and decide what the next block should be.')
               ]
             }
-          }),
+          }, { variant: { layout: 'column' } }),
           b.place(
             'pricing.menu',
             {

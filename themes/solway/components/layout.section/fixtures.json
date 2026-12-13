@@ -736,5 +736,262 @@
 				}
 			]
 		}
+	},
+	"table-on-inverse": {
+		"variants": {
+			"tone": "inverse",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.table",
+					"props": {
+						"table": {
+							"columns": [
+								{
+									"id": "c0",
+									"label": "Appointment"
+								},
+								{
+									"id": "c1",
+									"label": "Length",
+									"align": "center"
+								},
+								{
+									"id": "c2",
+									"label": "Bookings",
+									"align": "end"
+								}
+							],
+							"rows": [
+								{
+									"id": "r0",
+									"cells": {
+										"c0": [
+											{
+												"text": "Open class"
+											}
+										],
+										"c1": [
+											{
+												"text": "60 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "Book a place",
+												"link": {
+													"type": "url",
+													"target": "https://example.com/sessions"
+												}
+											}
+										]
+									}
+								},
+								{
+									"id": "r1",
+									"cells": {
+										"c0": [
+											{
+												"text": "Private session"
+											}
+										],
+										"c1": [
+											{
+												"text": "60 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "Ask about a time",
+												"link": {
+													"type": "url",
+													"target": "https://example.com/sessions"
+												}
+											}
+										]
+									}
+								},
+								{
+									"id": "r2",
+									"cells": {
+										"c0": [
+											{
+												"text": "Morning group"
+											}
+										],
+										"c1": [
+											{
+												"text": "60 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "Join the list",
+												"link": {
+													"type": "url",
+													"target": "https://example.com/sessions"
+												}
+											}
+										]
+									}
+								}
+							]
+						},
+						"caption": "Choose a session"
+					},
+					"variants": {
+						"rows": "banded",
+						"density": "compact"
+					}
+				}
+			]
+		}
+	},
+	"table-on-opening": {
+		"variants": {
+			"tone": "opening",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.table",
+					"props": {
+						"table": {
+							"columns": [
+								{
+									"id": "c0",
+									"label": "Appointment"
+								},
+								{
+									"id": "c1",
+									"label": "Length",
+									"align": "center"
+								},
+								{
+									"id": "c2",
+									"label": "Fee",
+									"align": "end"
+								}
+							],
+							"rows": [
+								{
+									"id": "r1",
+									"cells": {
+										"c0": [
+											{
+												"text": "At the studio"
+											}
+										],
+										"c1": [],
+										"c2": []
+									},
+									"groupColumnId": "c0"
+								},
+								{
+									"id": "r2",
+									"cells": {
+										"c0": [
+											{
+												"text": "First session"
+											}
+										],
+										"c1": [
+											{
+												"text": "60 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "£65"
+											}
+										]
+									}
+								},
+								{
+									"id": "r3",
+									"cells": {
+										"c0": [
+											{
+												"text": "Follow-up"
+											}
+										],
+										"c1": [
+											{
+												"text": "45 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "£50"
+											}
+										]
+									}
+								},
+								{
+									"id": "r4",
+									"cells": {
+										"c0": [
+											{
+												"text": "Online"
+											}
+										],
+										"c1": [],
+										"c2": []
+									},
+									"groupColumnId": "c0"
+								},
+								{
+									"id": "r5",
+									"cells": {
+										"c0": [
+											{
+												"text": "One-to-one"
+											}
+										],
+										"c1": [
+											{
+												"text": "45 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "£45"
+											}
+										]
+									}
+								},
+								{
+									"id": "r6",
+									"cells": {
+										"c0": [
+											{
+												"text": "Check-in"
+											}
+										],
+										"c1": [
+											{
+												"text": "20 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "£28"
+											}
+										]
+									}
+								}
+							]
+						},
+						"caption": "Individual sessions"
+					},
+					"variants": {
+						"rows": "banded"
+					}
+				}
+			]
+		}
 	}
 }
