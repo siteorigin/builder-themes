@@ -16,9 +16,9 @@
 
 	let {
 		eyebrow = 'Events we cater',
-		heading = 'Four kinds of event, side by side',
+		heading = 'How we can cater for you',
 		headingLevel = 'h2',
-		lead = 'How many guests, how the food is served and how much notice we need. Each kind of event has its own page.',
+		lead = 'Compare guest numbers, table service and how far ahead to book.',
 		nameLabel = 'Event',
 		labelOne = 'Usual size',
 		labelTwo = 'How it is served',
@@ -50,8 +50,8 @@
 		].filter((f) => has(f.label))
 	);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasLink = $derived(has(link) && has(linkLabel));
-	const hasAction = $derived(has(actionLink) && has(actionLabel));
+	const hasLink = $derived(has(items) && has(link) && has(linkLabel));
+	const hasAction = $derived(has(items) && has(actionLink) && has(actionLabel));
 	const hasFoot = $derived(has(note) || hasAction);
 	/**
 	 * The entries a visitor sees: one with nothing a visitor would read is left out (a value under a column with no
@@ -61,11 +61,23 @@
 		(Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.title) || has(item?.summary) || facts.some((fact) => has(item?.[fact.key])))
 	);
 	const rows = $derived(shown.length > 0);
-	/** A value that already says its label ("40 to 200 guests" under Guests) needs no label beside it on a plate. */
 	/** A hyphenated word stays whole ("Family-style"): word joiners round its hyphen, which nobody sees or hears. The editor has the plain words. */
 	const whole = (value) => (so_editing ? value : String(value).replace(/([\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu, '$1\u2060-\u2060'));
+	/** A value that already says its label ("40 to 200 guests" under Guests) needs no label beside it on a plate. */
 	const said = (value, label) => String(value ?? '').toLowerCase().includes(String(label).toLowerCase());
 </script>
+
+{#snippet more()}
+	{#if has(items) && has(linkLabel)}
+		<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['compare__more', so_o?.link]}>{linkLabel}</SoLink>
+	{/if}
+{/snippet}
+
+{#snippet enquire()}
+	{#if has(items) && has(actionLabel)}
+		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{actionLabel}</SoLink>
+	{/if}
+{/snippet}
 
 <!-- With no entries there is nothing to compare, so the section is left out (kept in the editor). -->
 {#if rows || so_editing}
@@ -82,18 +94,20 @@
 							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 						</div>
 					{/if}
-					{#if hasLink}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['compare__more', so_o?.link]}>{linkLabel}</SoLink>{/if}
+					{@render more()}
 				</div>
 			{/if}
 			{#if has(items)}
 				<div class={['compare__table', `compare__table--facts-${facts.length}`, so_o?.table]}>
 					<!-- The column heads, shown once on a wide box. Each value's own label carries the words to a screen reader. -->
-					<div class="compare__columns" aria-hidden="true">
-						<span data-so-text={so_text?.('nameLabel')} class="compare__column">{nameLabel}</span>
-						{#each facts as fact (fact.key)}
-							<span data-so-text={so_text?.(fact.field)} class="compare__column">{fact.label}</span>
-						{/each}
-					</div>
+					{#if variant_layout === 'default'}
+						<div class="compare__columns" aria-hidden="true">
+							<span data-so-text={so_text?.('nameLabel')} class="compare__column">{nameLabel}</span>
+							{#each facts as fact (fact.key)}
+								<span data-so-text={so_text?.(fact.field)} class="compare__column">{fact.label}</span>
+							{/each}
+						</div>
+					{/if}
 					<ul class="compare__rows" role="list">
 						{#each items ?? [] as item (item.id)}
 							{#if shown.includes(item)}
@@ -135,7 +149,7 @@
 							<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>
 						</div>
 					{/if}
-					{#if hasAction}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+					{@render enquire()}
 				</div>
 			{/if}
 		</div>
@@ -154,9 +168,25 @@
 	:where(.compare) {
 		--compare-rule: color-mix(in srgb, currentColor 38%, transparent);
 		--compare-quiet: var(--so-color-muted);
+		--compare-ink: var(--so-color-brand);
 	}
 	.compare:where(.compare--tone-muted) {
 		background-color: var(--so-color-surface-alt);
+	}
+
+	.compare:where(.compare--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--compare-ink: var(--so-color-accent);
+		--compare-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, transparent);
+	}
+	/* The plates keep their light glaze whatever the colour of the table. */
+	:where(.compare--layout-stack) .compare__table {
+		color: var(--so-color-text);
+		--compare-quiet: var(--so-color-muted);
+		--compare-ink: var(--so-color-brand);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
 	}
 
 	/* The container decides the layout from its own width, so the comparison reads the same in a narrow column. */
@@ -194,7 +224,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-brand);
+		color: var(--compare-ink);
 	}
 	.compare__heading {
 		font-family: var(--so-text-h2-family);
@@ -251,11 +281,13 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
 	}
-	/* The name is the row's link: the arrow on its last word says so at rest, and the pointer or focus underlines the
-	   words. Its inline padding makes a 44 px target from the font size alone, so it holds in any theme's type, and
-	   moves no line. */
+	/* Keep the link and its focus ring clear of the summary, including when the name wraps. */
 	:where(.compare__title) :global(.compare__link) {
-		padding-block: calc((44px - 1em) / 2);
+		display: inline-block;
+		max-inline-size: 100%;
+		min-inline-size: min(100%, 44px);
+		min-block-size: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
 		color: inherit;
 		text-decoration: none;
 	}
@@ -263,8 +295,8 @@
 		content: '→';
 		content: '→' / '';
 		display: inline-block;
-		margin-inline-start: 0.3em;
-		color: var(--so-color-brand);
+		margin-inline-start: var(--so-space-xs);
+		color: var(--compare-ink);
 	}
 	:where(.compare__title) :global(.compare__link:where(:dir(rtl)))::after {
 		content: '←';
@@ -273,14 +305,14 @@
 	:where(.compare__title) :global(.compare__link:where(:focus-visible)) {
 		text-decoration-line: underline;
 		text-decoration-thickness: 1px;
-		text-decoration-color: var(--so-color-brand);
+		text-decoration-color: var(--compare-ink);
 		text-underline-offset: 0.22em;
 	}
 	@media (hover: hover) {
 		:where(.compare__title) :global(.compare__link:where(:hover)) {
 			text-decoration-line: underline;
 			text-decoration-thickness: 1px;
-			text-decoration-color: var(--so-color-brand);
+			text-decoration-color: var(--compare-ink);
 			text-underline-offset: 0.22em;
 		}
 	}
@@ -338,13 +370,16 @@
 	/* Wide: one grid for the heads and every row, so each fact sits in a column of its own. */
 	@container (min-width: 46rem) {
 		:where(.compare__table) {
-			--compare-template: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+			--compare-name: 100;
+			/* A modest adjustment to the share of the row left after the gaps. */
+			--name-adjust: calc((var(--compare-name) - 100) * 0.2%);
+			--compare-template: minmax(0, calc((100% - 3 * var(--so-space-lg)) / 3 + var(--name-adjust))) repeat(3, minmax(0, 1fr));
 		}
 		:where(.compare__table--facts-2) {
-			--compare-template: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+			--compare-template: minmax(0, calc((100% - 2 * var(--so-space-lg)) * 7 / 17 + var(--name-adjust))) repeat(2, minmax(0, 1fr));
 		}
 		:where(.compare__table--facts-1) {
-			--compare-template: minmax(0, 1.4fr) minmax(0, 1fr);
+			--compare-template: minmax(0, calc((100% - var(--so-space-lg)) * 7 / 12 + var(--name-adjust))) minmax(0, 1fr);
 		}
 		:where(.compare__table--facts-0) {
 			--compare-template: minmax(0, 1fr);
@@ -432,7 +467,8 @@
 		--plate-shade: color-mix(in srgb, var(--plate) 82%, var(--so-color-text));
 		/* Round, so it darkens towards both sides. */
 		--plate-round: linear-gradient(90deg, color-mix(in srgb, var(--plate-shade) 75%, transparent), transparent 9%, transparent 88%, var(--plate-shade));
-		--plate-lip: clamp(0.75rem, 1.6vw, 1.1rem);
+		--plate-lip: clamp(var(--so-space-sm), 1.6vw, var(--so-space-lg));
+		--plate-foot: var(--so-space-md);
 	}
 	:where(.compare--layout-stack) .compare__head {
 		flex-direction: column;
@@ -453,21 +489,18 @@
 	:where(.compare--layout-stack) .compare__table {
 		border: 0;
 	}
-	:where(.compare--layout-stack) .compare__columns {
-		display: none;
-	}
 	:where(.compare--layout-stack) .compare__row {
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-sm);
-		margin-inline: clamp(0.5rem, 1.6vw, 1.25rem);
+		margin-inline: clamp(var(--so-space-xs), 1.6vw, var(--so-space-lg));
 		padding: calc(var(--plate-lip) + var(--so-space-md)) var(--so-space-md) var(--so-space-lg);
 		border: 0;
 		border-radius: 0 0 clamp(2rem, 7cqi, 6rem) clamp(2rem, 7cqi, 6rem) / 0 0 5.5rem 5.5rem;
 		background:
 			var(--plate-round),
-			linear-gradient(180deg, var(--plate-shade) var(--plate-lip), transparent calc(var(--plate-lip) + 0.9rem)),
+			linear-gradient(180deg, var(--plate-shade) var(--plate-lip), transparent calc(var(--plate-lip) + var(--plate-foot))),
 			var(--plate);
 		text-align: center;
 	}
@@ -476,14 +509,14 @@
 		content: '';
 		position: absolute;
 		inset-block: 0 auto;
-		inset-inline: calc(clamp(0.5rem, 1.6vw, 1.25rem) * -1);
+		inset-inline: calc(clamp(var(--so-space-xs), 1.6vw, var(--so-space-lg)) * -1);
 		block-size: var(--plate-lip);
-		border-radius: 999px;
+		border-radius: var(--so-radius-pill);
 		background: var(--plate-round), var(--plate);
-		box-shadow: 0 1px 0 var(--plate-shade);
+		border-block-end: 1px solid var(--plate-shade);
 	}
 	:where(.compare--layout-stack) .compare__row:where(:last-child) {
-		margin-block-end: 0.9rem;
+		margin-block-end: var(--plate-foot);
 		padding-block-end: var(--so-space-xl);
 		border-radius: 0 0 24% 24% / 0 0 6.5rem 6.5rem;
 	}
@@ -493,8 +526,8 @@
 		position: absolute;
 		inset-block: 100% auto;
 		inset-inline: 30%;
-		block-size: 0.9rem;
-		border-radius: 0 0 0.4rem 0.4rem;
+		block-size: var(--plate-foot);
+		border-radius: 0 0 var(--so-radius-lg) var(--so-radius-lg);
 		background: var(--plate-round), var(--plate-shade);
 	}
 	:where(.compare--layout-stack) .compare__name {
@@ -503,7 +536,7 @@
 	:where(.compare--layout-stack) .compare__facts {
 		display: flex;
 		flex-direction: column;
-		gap: 0.2rem;
+		gap: var(--so-space-2xs);
 		margin: 0;
 	}
 	:where(.compare--layout-stack) .compare__fact {
@@ -519,7 +552,7 @@
 	:where(.compare--layout-stack) .compare__label {
 		position: static;
 		display: inline;
-		margin-inline-end: 0.3em;
+		margin-inline-end: var(--so-space-2xs);
 		inline-size: auto;
 		block-size: auto;
 		overflow: visible;
@@ -532,6 +565,11 @@
 		text-transform: none;
 		color: var(--compare-quiet);
 	}
+	:where(.compare--layout-stack .compare__fact:first-child) .compare__label {
+		display: block;
+		margin: 0;
+		font-size: var(--so-text-small-size);
+	}
 	:where(.compare--layout-stack .compare__fact--said) .compare__label {
 		position: absolute;
 		inline-size: 1px;
@@ -542,7 +580,7 @@
 	}
 	/* The first fact is what decides it, so it is the plate's large line. */
 	:where(.compare--layout-stack) .compare__fact:where(:first-child) {
-		color: var(--so-color-brand);
+		color: var(--compare-ink);
 	}
 	:where(.compare--layout-stack .compare__fact:first-child) .compare__value {
 		font-family: var(--so-text-h2-family);
@@ -561,7 +599,7 @@
 	}
 	@container (min-width: 52rem) {
 		:where(.compare--layout-stack) .compare__row {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-lg)) / 3 + var(--name-adjust))) minmax(0, 1fr);
 			align-items: center;
 			column-gap: var(--so-space-lg);
 			padding-inline: 7cqi 5cqi;
@@ -583,6 +621,11 @@
 		:where(.compare--layout-stack) .compare__fact:where(:first-child) {
 			grid-column: 1;
 			grid-row: 1 / span 2;
+		}
+		:where(.compare--layout-stack) .compare__name:where(:only-child) {
+			grid-column: 1 / -1;
+			align-items: center;
+			text-align: center;
 		}
 		/* Its number stands on one line in the column it has. */
 		:where(.compare--layout-stack .compare__fact:first-child) .compare__value {
