@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A note with a square edge, an optional icon and a button. Use it for access instructions, booking changes or a phone number.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "Need to change a visit?",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,14 +68,15 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "Call with the name on the booking and the day we were due to come.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": ""
+			"default": "",
+			"description": "Choose a link to show the button below the note."
 		},
 		"actionLink": {
 			"type": "link",
@@ -168,7 +169,7 @@
 		},
 		"icon": {
 			"nodeId": "icon",
-			"label": "Icon and rule",
+			"label": "Icon",
 			"styleControls": [
 				"color"
 			]
@@ -215,16 +216,121 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Tinted"
+					"label": "Card"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
 				}
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"callout"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"callout__eyebrow"
+				],
+				"text": {
+					"prop": "eyebrow"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.eyebrow",
+						"color": {
+							"token": "color.brand"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					},
+					"tone-brand": {
+						"color": {
+							"token": "color.on-brand"
+						}
+					}
+				}
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"callout__content"
+				],
+				"part": "content",
+				"children": [
+					{
+						"tag": "h3",
+						"classes": [
+							"callout__heading"
+						],
+						"part": "heading",
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							}
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"callout__text"
+						],
+						"part": "text",
+						"text": {
+							"prop": "text"
+						}
+					}
+				]
+			}
+		]
+	}
 }

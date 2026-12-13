@@ -2,7 +2,7 @@
 	"componentId": "block.stat",
 	"contractVersion": 1,
 	"name": "Stat card",
-	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One large figure with an optional unit, a label and a line giving the source or the area covered.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -20,7 +20,7 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "0",
+			"default": "4",
 			"sampleDefault": true
 		},
 		"unit": {
@@ -31,13 +31,13 @@
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "What this figure measures",
+			"default": "Towns served",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Where the figure comes from, or when it was measured.",
+			"default": "Harbour Bay, Millbrook, Eastside and North Quay.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -56,37 +56,36 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-figure",
-					"tag": "dl",
+					"id": "figure",
+					"tag": "figure",
 					"when": {
-						"$prop": "label"
+						"$prop": "value"
 					},
 					"children": [
 						{
-							"kind": "element",
+							"kind": "text",
 							"id": "label",
-							"tag": "dt",
-							"children": [
-								{
-									"kind": "text",
-									"id": "md-label",
-									"tag": "span",
-									"text": {
-										"$prop": "label"
-									}
-								}
-							]
+							"tag": "figcaption",
+							"text": {
+								"$prop": "label"
+							},
+							"when": {
+								"$prop": "label"
+							}
 						},
 						{
 							"kind": "element",
-							"id": "md-value-row",
-							"tag": "dd",
+							"id": "reading",
+							"tag": "p",
 							"children": [
 								{
 									"kind": "text",
 									"id": "value",
 									"tag": "span",
 									"text": {
+										"$prop": "value"
+									},
+									"when": {
 										"$prop": "value"
 									}
 								},
@@ -96,35 +95,12 @@
 									"tag": "span",
 									"text": {
 										"$prop": "unit"
+									},
+									"when": {
+										"$prop": "unit"
 									}
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "md-reading",
-					"tag": "p",
-					"unless": {
-						"$prop": "label"
-					},
-					"children": [
-						{
-							"kind": "text",
-							"id": "md-value",
-							"tag": "span",
-							"text": {
-								"$prop": "value"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "md-unit",
-							"tag": "span",
-							"text": {
-								"$prop": "unit"
-							}
 						}
 					]
 				},
@@ -133,6 +109,9 @@
 					"id": "footnote",
 					"tag": "p",
 					"text": {
+						"$prop": "footnote"
+					},
+					"when": {
 						"$prop": "footnote"
 					}
 				}
@@ -221,5 +200,139 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"stat"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"position": "relative",
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "figure",
+				"classes": [
+					"stat__figure"
+				],
+				"part": "figure",
+				"children": [
+					{
+						"tag": "figcaption",
+						"classes": [
+							"stat__label"
+						],
+						"part": "label",
+						"text": {
+							"prop": "label"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"stat__reading"
+						],
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"stat__value"
+								],
+								"part": "value",
+								"text": {
+									"prop": "value"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.stat"
+									}
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"stat__unit"
+								],
+								"part": "unit",
+								"text": {
+									"prop": "unit"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"stat__footnote"
+				],
+				"part": "footnote",
+				"text": {
+					"prop": "footnote"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				}
+			}
+		]
+	}
 }
