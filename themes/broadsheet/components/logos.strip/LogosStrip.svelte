@@ -7,7 +7,7 @@
 	 * column, more in columns (two from tablet, three from desktop) that start on their own edges and stand together
 	 * under the label. No rules and no boxes: space parts the marks.
 	 *
-	 * Names alone stay a list under every layout: the Ticker never takes them into a running line.
+	 * Names alone stay a list under every layout. Linked marks stay still so every link can be seen and focused.
 	 *
 	 * The Ticker layout is the one movement the theme allows, and only because the author chose it: the row moves past
 	 * slowly, looping without a seam, once the page's scripts run and the marks are wider than the line; until then, for
@@ -19,6 +19,7 @@
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
@@ -46,12 +47,16 @@
 	/** The motion the ticker may make: on a screen, for a visitor who has not asked for reduced motion. */
 	const MOTION = 'screen and (prefers-reduced-motion: no-preference)';
 
+	const filled = (entry) => has(entry.name) || has(entry.logo);
+	const destination = (entry) => has(entry.name) || (!entry.logo?.decorative && has(entry.logo?.alt)) ? entry.link : undefined;
+	const entries = $derived(logos?.filter(filled) ?? []);
+
 	/** Every entry a name without a logo: a list of names, whatever the layout (REVIEW.md D14). */
 	const named = $derived(has(logos) && logos.every((logo) => !has(logo.logo)));
 	/** More names than one short column holds: the list runs in columns (REVIEW.md D39). */
 	const columns = $derived(named && logos.length > 6);
 	/** The Ticker, for a row with a logo in it: a list of names never runs past as a line. */
-	const ticker = $derived(variant_layout === 'ticker' && !named);
+	const ticker = $derived(variant_layout === 'ticker' && !named && entries.length > 1 && !entries.some((entry) => has(destination(entry))));
 	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
 	let motion = $state(false);
 	/** Not in the editor's Edit mode, where the row holds still to be selected and typed into. */
@@ -114,6 +119,7 @@
 	}
 </script>
 
+{#if has(entries) || so_editing}
 <section
 	class={[
 		'logos',
@@ -124,7 +130,7 @@
 		ticker && `logos--direction-${direction}`,
 		ticker && live && 'logos--live',
 		named && 'logos--names',
-		columns && 'logos--columns',
+		columns && entries.length > 6 && 'logos--columns',
 		moving && 'logos--moving',
 		moving && direction === 'end' && 'logos--toward-end',
 		moving && choice === 'pause' && 'logos--paused',
@@ -133,37 +139,45 @@
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	style:--logos-count={columns ? logos.length : undefined}
+	style:--logos-count={columns ? entries.length : undefined}
 	style:--logos-duration={moving ? duration : undefined}
 	style:--logos-seam={moving ? `${seam}px` : undefined}
 >
 	<div class={['logos__inner', so_o?.container]}>
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
-		{#if has(logos)}
+		{#if has(entries)}
 			<div class="logos__line">
 				<div class="logos__viewport" bind:this={viewport}>
 					<div class="logos__track">
 						<ul class={['logos__row', so_o?.row]} bind:this={row}>
 							{#each logos as logo (logo.id)}
-								<li class="logos__item">
-									{#if has(logo.logo)}
-										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 144px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-									{:else}
-										<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-									{/if}
-								</li>
+								{#if filled(logo)}
+									<li class="logos__item">
+										<SoLink link={destination(logo)} appearance="plain" class="logos__mark">
+											{#if has(logo.logo)}
+												<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 144px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+											{:else}
+												<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+											{/if}
+										</SoLink>
+									</li>
+								{/if}
 							{/each}
 						</ul>
 						{#if moving}
 							<ul class={['logos__row', 'logos__copy', so_o?.row]} aria-hidden="true" inert>
 								{#each logos as logo (logo.id)}
-									<li class="logos__item">
-										{#if has(logo.logo)}
-											<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 144px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-										{:else}
-											<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-										{/if}
-									</li>
+									{#if filled(logo)}
+										<li class="logos__item">
+											<span class="logos__mark">
+												{#if has(logo.logo)}
+													<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 144px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+												{:else}
+													<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+												{/if}
+											</span>
+										</li>
+									{/if}
 								{/each}
 							</ul>
 						{/if}
@@ -184,11 +198,14 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* A short section, with a section's whole room above and below it (REVIEW.md D1). */
 	.logos {
 		align-content: center;
+		overflow-wrap: anywhere;
+		min-inline-size: 0;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -200,6 +217,7 @@
 	.logos:where(.logos--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--so-surface-link-hover: var(--so-color-accent);
 	}
 
 	/* The label stands over the marks: at the start edge on a phone, centred from tablet (below). */
@@ -238,12 +256,14 @@
 		min-width: 0;
 	}
 	.logos__viewport {
+		container: stockists / inline-size;
 		width: 100%;
 		min-width: 0;
 	}
 
 	/* One row that wraps, every mark on the same middle line, parted by space alone. */
 	.logos__row {
+		--logos-height: 28;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -258,12 +278,45 @@
 		min-width: 0;
 	}
 
+	/* The moving copy has the same dimensions as the original, with no links of its own. */
+	:where(.logos__item) :global(.logos__mark) {
+		display: inline-flex;
+		align-items: center;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
+	:where(.logos__item) :global(a.logos__mark) {
+		justify-content: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	:where(.logos__item) :global(a.logos__mark:where(:has(img))) {
+		border-block-end: 1px solid transparent;
+	}
+	:where(.logos__item) :global(a.logos__mark:where(:focus-visible)) {
+		text-decoration-thickness: 2px;
+	}
+	@media (hover: hover) {
+		:where(.logos__item) :global(a.logos__mark:where(:hover)) {
+			text-decoration-thickness: 2px;
+		}
+		:where(.logos__item) :global(:where(a.logos__mark:hover) .logos__wordmark) {
+			color: var(--so-surface-link-hover, var(--so-color-link-hover, var(--so-color-brand)));
+		}
+		:where(.logos__item) :global(a.logos__mark:where(:hover:has(img))) {
+			border-block-end-color: currentColor;
+		}
+	}
+
 	/* A logo keeps its proportions at one height, drawn in the ground's grey so no one brand shouts. */
 	:where(.logos__item) :global(.logos__image) {
 		width: auto;
-		height: 1.75rem;
+		height: calc(var(--logos-height) * 0.0625rem);
 		min-height: 0;
-		max-width: 9rem;
+		max-width: min(9rem, 100%);
 		object-fit: contain;
 		filter: grayscale(1) contrast(1.1);
 		mix-blend-mode: multiply;
@@ -278,6 +331,7 @@
 	/* A name without a logo is set upright in the reading face at the body size, in the ground's ink, so a run of shop
 	 * names reads as type rather than a row of marks (REVIEW.md D14). */
 	.logos__wordmark {
+		min-inline-size: 0;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -302,6 +356,9 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
+	}
+	.logos__item:where(:has(:global(a.logos__mark))) {
+		min-inline-size: 44px;
 	}
 	.logos__item:where(.logos--names *) {
 		display: block;
@@ -330,11 +387,13 @@
 		 * between the columns. */
 		.logos__row:where(.logos--columns *) {
 			--logos-columns: 2;
+			align-items: start;
 			grid-auto-flow: column;
 			grid-template-columns: repeat(var(--logos-columns), minmax(0, 1fr));
 			grid-template-rows: repeat(round(up, var(--logos-count) / var(--logos-columns), 1), auto);
 			column-gap: var(--so-grid-gutter);
 			width: fit-content;
+			max-width: 100%;
 			margin-inline: auto;
 			text-align: start;
 		}
@@ -345,6 +404,17 @@
 		}
 	}
 
+	/* An inset list needs room for the names themselves, even in a wide window. */
+	@container stockists (width < 52rem) {
+		.logos__row:where(.logos--columns *) {
+			--logos-columns: 2;
+		}
+	}
+	@container stockists (width < 36rem) {
+		.logos__row:where(.logos--columns *) {
+			--logos-columns: 1;
+		}
+	}
 	/*
 	 * The ticker, once the page runs (logos--live) on a screen for a visitor who has not asked for reduced motion, and
 	 * never in the editor's Edit mode. The row is one line as wide as its marks. Wider than the line (logos--moving), it
@@ -374,7 +444,8 @@
 			white-space: nowrap;
 		}
 		:where(.logos--moving) .logos__viewport {
-			mask-image: linear-gradient(to right, transparent, black var(--so-space-xl), black calc(100% - var(--so-space-xl)), transparent);
+			--logos-fade: min(12%, var(--so-space-xl));
+			mask-image: linear-gradient(to right, transparent, black var(--logos-fade), black calc(100% - var(--logos-fade)), transparent);
 		}
 		:where(.logos--moving) .logos__row {
 			padding-inline-end: var(--logos-seam, var(--so-space-xl));
@@ -399,6 +470,8 @@
 			align-items: center;
 			gap: var(--so-space-xs);
 			min-height: 44px;
+			min-inline-size: 44px;
+			max-inline-size: 100%;
 			padding: 0;
 			border: 0;
 			background: transparent;

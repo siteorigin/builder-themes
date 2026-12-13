@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. A name without a logo is set in the reading face; names with no logos among them are a list, one name a line, in columns from the seventh name, under either layout: only a row with a logo in it moves as a ticker.",
+	"description": "Stockists, sponsors or partners as a list of names or a row of marks. Link each one to its site. Unlinked logos can move past in a ticker with a pause button.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -13,7 +13,9 @@
 		"press",
 		"stockists",
 		"ticker",
-		"marquee"
+		"marquee",
+		"bookshops",
+		"outlets"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
@@ -25,14 +27,15 @@
 		},
 		"logos": {
 			"type": "list",
-			"label": "Logos",
-			"itemLabel": "Logo",
+			"label": "Names and logos",
+			"itemLabel": "Organisation",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Gull & Gable Books",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Also used for the logo’s alternative text when the picture has none."
 				},
 				"logo": {
 					"type": "image",
@@ -41,6 +44,15 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. Links the name or the logo to a website or a page."
 				}
 			},
 			"default": [
@@ -50,6 +62,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -58,6 +74,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -66,6 +86,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -74,6 +98,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -82,12 +110,17 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 12,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A name appears when the logo is missing. A list with links stays still so every destination is within reach."
 		},
 		"speed": {
 			"type": "enum",
@@ -102,7 +135,17 @@
 					"value": "standard",
 					"label": "Standard"
 				}
-			]
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
+			],
+			"description": "The ticker runs only when an unlinked row with a logo is wider than the page. It respects reduced motion."
 		},
 		"direction": {
 			"type": "enum",
@@ -117,11 +160,21 @@
 					"value": "end",
 					"label": "Toward the end"
 				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
 			]
 		}
 	},
 	"copyFields": [
 		"heading",
+		"logos.name",
 		"logos.logo"
 	],
 	"outline": {
@@ -164,7 +217,10 @@
 												"$item": "logo"
 											}
 										}
-									]
+									],
+									"link": {
+										"$item": "link"
+									}
 								}
 							]
 						}
@@ -198,7 +254,37 @@
 			"styleControls": [
 				"rowGap",
 				"justify"
-			]
+			],
+			"variables": {
+				"height": {
+					"css": "--logos-height",
+					"kind": "number",
+					"label": "Logo height",
+					"description": "Height of the pictures in pixels at the usual text size. Each logo keeps its shape.",
+					"min": 20,
+					"max": 64,
+					"step": 4,
+					"default": 28,
+					"presets": [
+						{
+							"value": 20,
+							"label": "Small"
+						},
+						{
+							"value": 28,
+							"label": "Standard"
+						},
+						{
+							"value": 44,
+							"label": "Large"
+						},
+						{
+							"value": 64,
+							"label": "Display"
+						}
+					]
+				}
+			}
 		},
 		"wordmark": {
 			"nodeId": "wordmark",
@@ -257,6 +343,13 @@
 					"label": "Ticker"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"logos.name": {
+			"lacks": [
+				"logos.logo"
+			]
 		}
 	}
 }
