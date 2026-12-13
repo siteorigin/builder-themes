@@ -15,6 +15,7 @@
 		actionLabel = '',
 		actionLink = null,
 		shelves,
+		variant_tone = 'opening',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -72,7 +73,7 @@
 
 {#if shown}
 <section
-	class={['shelves', 'so-section', so_o?.root, className]}
+	class={['shelves', 'so-section', `shelves--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['shelves__inner', so_o?.container]}>
@@ -106,10 +107,19 @@
 <style>
 	.shelves {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-opening, var(--so-color-background));
 		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.shelves:where(.shelves--tone-page, .shelves--tone-muted) {
+		background: var(--so-color-background);
+		padding-block: var(--so-space-section);
+		color: var(--so-color-text);
+	}
+	.shelves:where(.shelves--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
 	/* --shelves-heading-share: how many of twelve columns the words take beside the cupboard. */
 	.shelves__inner {
@@ -144,22 +154,22 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.shelves__lead {
-		max-width: 28em;
+		max-width: min(100%, 28em);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		text-wrap: pretty;
 	}
 	/* The button takes the opening's own colours, which a look changes with its ground. */
-	:where(.shelves__words) :global(.shelves__action) {
+	:where(.shelves--tone-opening .shelves__words) :global(.shelves__action) {
 		--so-btn-bg: var(--so-color-board-action, var(--so-color-brand));
 		--so-btn-fg: var(--so-color-on-board-action, var(--so-color-on-brand));
 		--so-btn-bg-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
 	}
-	:where(.shelves__words) :global(.shelves__action:where(:focus-visible)) {
+	:where(.shelves--tone-opening .shelves__words) :global(.shelves__action:where(:focus-visible)) {
 		outline-color: var(--so-color-on-opening, var(--so-color-text));
 	}
 

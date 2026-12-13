@@ -360,5 +360,130 @@
 				}
 			}
 		}
+	},
+	"page-with-action": {
+		"props": {
+			"heading": "What a gift pays for",
+			"lead": "Ask the team what the cupboard needs before bringing anything to the hall.",
+			"actionLabel": "Email the team",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"tone": "page"
+		}
+	},
+	"rtl-soft": {
+		"props": {
+			"heading": "ما نحتاجه في القاعة",
+			"lead": "اسألنا عن احتياجاتنا قبل أن تزورنا.",
+			"shelves": [
+				{
+					"id": "a",
+					"title": "في الحديقة",
+					"description": "بذور وأدوات",
+					"drawing": "garden"
+				},
+				{
+					"id": "b",
+					"title": "في المطبخ",
+					"description": "طعام وأواني",
+					"drawing": "kitchen"
+				}
+			],
+			"actionLabel": "راسلنا",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"first-item-cleared": {
+		"props": {
+			"shelves": [
+				{
+					"id": "a",
+					"title": "",
+					"description": "",
+					"drawing": "garden"
+				},
+				{
+					"id": "b",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools",
+					"drawing": "garden"
+				}
+			],
+			"heading": "",
+			"lead": "Ask the team what the cupboard needs before bringing anything to the hall.",
+			"actionLabel": "Email the team",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"words-alone": {
+		"props": {
+			"heading": "What a gift pays for",
+			"lead": "Ask the team what the cupboard needs before bringing anything to the hall.",
+			"actionLabel": "Email the team",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"shelves": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"shelves": []
+		}
+	},
+	"long-list-labels": {
+		"props": {
+			"heading": "What the kitchen, garden and workshop need to keep their doors open this winter",
+			"lead": "Ask the team what the cupboard needs before bringing anything to the hall.",
+			"actionLabel": "Email the team",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"shelves": [
+				{
+					"id": "item-1",
+					"title": "In the garden",
+					"description": "Seeds, compost and tools. Ask a volunteer at the hall which items we can store before you bring them.",
+					"drawing": "garden"
+				},
+				{
+					"id": "item-2",
+					"title": "At the table",
+					"description": "Ingredients and kitchen supplies. Ask a volunteer at the hall which items we can store before you bring them.",
+					"drawing": "kitchen"
+				},
+				{
+					"id": "item-3",
+					"title": "In the workshop",
+					"description": "Tools and spare parts. Ask a volunteer at the hall which items we can store before you bring them.",
+					"drawing": "workshop"
+				}
+			]
+		},
+		"variants": {
+			"tone": "page"
+		}
 	}
 }

@@ -120,7 +120,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Add a label and a destination to show this button."
 		},
 		"actionLink": {
 			"type": "link",
@@ -140,6 +141,19 @@
 		"steps.description",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"asideColumn",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -440,6 +454,36 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Page opening"
+				},
+				"page": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The steps from a visit to a first day",
+			"props": {
+				"heading": "Starting at Little Oaks",
+				"lead": "Meet us and see the rooms before you choose a start date.",
+				"actionLabel": "Arrange a visit",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.org/visit"
+				}
+			}
+		}
+	]
 }

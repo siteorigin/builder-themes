@@ -14,6 +14,7 @@
 		items,
 		actionLabel = '',
 		actionLink = null,
+		variant_tone = 'opening',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -67,16 +68,18 @@
 
 {#if shown}
 <section
-	class={['mobile', 'so-section', so_o?.root, className]}
+	class={['mobile', 'so-section', `mobile--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['mobile__inner', so_o?.container]}>
 		{#if hasHead}
 			<div class={['mobile__head', so_o?.intro]}>
-				<div class={['mobile__say', so_o?.headingColumn]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['mobile__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['mobile__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-				</div>
+				{#if has(eyebrow) || has(heading)}
+					<div class={['mobile__say', so_o?.headingColumn]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['mobile__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['mobile__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+					</div>
+				{/if}
 				{#if aside}
 					<div class={['mobile__aside', so_o?.asideColumn]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['mobile__lead', so_o?.lead]}>{lead}</p>{/if}
@@ -115,14 +118,25 @@
 
 <style>
 	.mobile {
+		--mobile-width: min(7.5rem, 34vw);
 		--mobile-cord: var(--so-color-on-opening, var(--so-color-text));
 		--mobile-brick: color-mix(in srgb, var(--so-color-error) 78%, var(--so-color-accent));
 		align-content: center;
+		overflow-wrap: anywhere;
 		overflow: clip;
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-opening, var(--so-color-background));
 		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.mobile:where(.mobile--tone-page, .mobile--tone-muted) {
+		--mobile-cord: var(--so-color-text);
+		background: var(--so-color-background);
+		padding-block: var(--so-space-section);
+		color: var(--so-color-text);
+	}
+	.mobile:where(.mobile--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
 	.mobile__inner {
 		max-width: var(--so-container-content);
@@ -163,10 +177,10 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.mobile__lead {
-		max-width: 30em;
+		max-width: min(100%, 30em);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -174,17 +188,16 @@
 	}
 
 	/* The button takes the opening's own colours, which a look changes with its ground. */
-	:where(.mobile__aside) :global(.mobile__action) {
+	:where(.mobile--tone-opening .mobile__aside) :global(.mobile__action) {
 		--so-btn-bg: var(--so-color-board-action, var(--so-color-brand));
 		--so-btn-fg: var(--so-color-on-board-action, var(--so-color-on-brand));
 		--so-btn-bg-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
 	}
-	:where(.mobile__aside) :global(.mobile__action:where(:focus-visible)) {
+	:where(.mobile--tone-opening .mobile__aside) :global(.mobile__action:where(:focus-visible)) {
 		outline-color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	/* The nail, the cord over it and the rod. */
 	.mobile__hang {
-		--mobile-width: 7.5rem;
 		position: relative;
 		width: var(--mobile-width);
 		height: 3.5rem;
@@ -235,7 +248,7 @@
 		--mobile-line: var(--so-color-brand);
 		position: relative;
 		display: grid;
-		grid-template-columns: 7.5rem minmax(0, 1fr);
+		grid-template-columns: var(--mobile-width) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: center;
 		min-width: 0;
@@ -264,7 +277,7 @@
 		content: '';
 		position: absolute;
 		inset-block: 0 50%;
-		inset-inline-start: calc(3.75rem - 1px);
+		inset-inline-start: calc(var(--mobile-width) / 2 - 1px);
 		width: 2px;
 		background: var(--mobile-cord);
 	}
@@ -273,7 +286,7 @@
 		position: absolute;
 		z-index: -1;
 		inset-block: 50% 0;
-		inset-inline-start: calc(3.75rem - 1px);
+		inset-inline-start: calc(var(--mobile-width) / 2 - 1px);
 		width: 2px;
 		background: var(--mobile-cord);
 	}
@@ -320,7 +333,7 @@
 	.mobile__text {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.mobile__title {
@@ -330,7 +343,7 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.mobile__description {
 		max-width: 32em;
@@ -352,7 +365,7 @@
 		.mobile__hang {
 			width: 100%;
 			height: 4.5rem;
-			margin-block-start: var(--so-space-sm);
+			margin-block-start: var(--so-space-md);
 		}
 		.mobile__list {
 			display: grid;
@@ -396,6 +409,14 @@
 			height: 0.8rem;
 			background: color-mix(in srgb, var(--mobile-brick) 45%, var(--mobile-cord));
 		}
+		.mobile__item:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		.mobile__hang:where(:has(+ .mobile__list > :only-child)),
+		.mobile__list:where(:has(> :only-child)) {
+			max-width: 24rem;
+			margin-inline: auto;
+		}
 		.mobile__thing {
 			width: min(15rem, 88%);
 		}
@@ -418,6 +439,23 @@
 		}
 		.mobile__item:where(:nth-child(n + 4))::after {
 			content: none;
+		}
+	}
+	/* Extra rods meet halfway across the gap, and finish flush with the outermost cord's cell. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.mobile__item:where(:nth-child(n + 3):nth-child(odd))::after {
+			inset-inline-start: 0;
+		}
+		.mobile__item:where(:nth-child(n + 3):is(:nth-child(even), :last-child))::after {
+			inset-inline-end: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.mobile__item:where(:nth-child(4))::after {
+			inset-inline-start: 0;
+		}
+		.mobile__item:where(:nth-child(n + 4):last-child)::after {
+			inset-inline-end: 0;
 		}
 	}
 	@media (forced-colors: active) {
