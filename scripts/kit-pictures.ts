@@ -14,13 +14,14 @@ import { join } from 'node:path';
 import type { AuthoredPack } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '../themes/index';
 import { annotation } from '../shared/annotation';
+import { atCommitTime } from '../shared/commit-time';
 import { drawKitPictures, kitShards, namedFailure, parseShard } from '../shared/kit-pictures';
 import { packOf } from '../shared/release';
 
-// The date a page draws (a `{year}`, the upcoming events a kit lists) is read in UTC, as the release reads it. A release
-// draws on the day of the commit it builds (sopack-run.ts atCommitTime), which is `develop` once this change is merged,
-// on or after today: a pull request draws on today, the nearest day it can know, not its merge commit's, which a rerun
-// leaves behind.
+// The date a page draws (a `{year}`, the upcoming events a kit lists) is read in UTC on the day of the commit drawn, as a
+// release reads it (atCommitTime), so the same commit always draws the same pages and a rerun gives the same answer. A
+// release builds `develop`'s head, a later commit whose day a pull request cannot know: a page that draws differently
+// on that day is caught by the release alone.
 process.env.TZ = 'UTC';
 
 const root = process.cwd();
@@ -58,7 +59,7 @@ for (const theme of themes) {
       part = ` (shard ${shard.index} of ${shard.count}: ${kits.join(', ')})`;
     }
     const t = Date.now();
-    const drawn = await drawKitPictures(theme, root, join(root, '.tmp', 'kit-pictures', theme.id), kits);
+    const drawn = await atCommitTime(root, () => drawKitPictures(theme, root, join(root, '.tmp', 'kit-pictures', theme.id), kits));
     console.log(`${theme.id}${part}: ${drawn.covers} covers and ${drawn.captures} full-length captures of ${drawn.kits.length} site kit${drawn.kits.length === 1 ? '' : 's'} (${drawn.drawn} drawn) in ${((Date.now() - t) / 1000).toFixed(1)}s.`);
   } catch (e) {
     const failure = namedFailure(theme.id, e);

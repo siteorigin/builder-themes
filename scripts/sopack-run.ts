@@ -14,6 +14,7 @@ import { checkedManifests, difference, signedRelease, signingKey, type Packed, t
 import { themeAttestations } from '../shared/static-html';
 import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
 import { offersProblem, releaseCovers, releaseOffers, releaseRenders } from '../shared/release-offers';
+import { atCommitTime } from '../shared/commit-time';
 import { takeReleaseKey } from './sopack-key';
 
 const keyFromEnv = takeReleaseKey();
@@ -103,33 +104,6 @@ const passDir = (dir: string, n: number, id: string) => join(dir, `pass-${n}`, i
  */
 const picturesDir = (dir: string) => join(dir, 'pass-1-pictures');
 
-/**
- * Run `fn` with the clock set to noon (UTC) on the day of the commit being built, moving on in real time from there, so
- * anything a release draws from the date (a `{year}` in a copyright line) is the commit's, and two builds of one commit
- * agree whenever they run. Only what reads the time of day is moved: how long things take is measured as before.
- */
-async function atCommitTime<T>(fn: () => Promise<T>): Promise<T> {
-  const seconds = Number(git('log', '-1', '--format=%ct', 'HEAD'));
-  if (!seconds) return fn();
-  const RealDate = Date;
-  const offset = (Math.floor(seconds / 86400) * 86400 + 43200) * 1000 - RealDate.now();
-  class CommitDate extends RealDate {
-    constructor(...args: unknown[]) {
-      if (args.length) super(...(args as [number]));
-      else super(RealDate.now() + offset);
-    }
-    static override now() {
-      return RealDate.now() + offset;
-    }
-  }
-  globalThis.Date = CommitDate as DateConstructor;
-  try {
-    return await fn();
-  } finally {
-    globalThis.Date = RealDate;
-  }
-}
-
 /** Build `theme`'s release (twice, with `--reproducible`) into `.tmp/sopack/<id>/`. */
 async function build(theme: AuthoredPack): Promise<void> {
   // What the Builder's own release build checks, and the components and layouts it asks a site's theme for.
@@ -141,7 +115,7 @@ async function build(theme: AuthoredPack): Promise<void> {
   const from = source();
   const passes = reproducible ? 2 : 1;
   const { declared } = attestationsOf(theme);
-  const { first, digests } = await atCommitTime(async () => {
+  const { first, digests } = await atCommitTime(root, async () => {
     let first: Awaited<ReturnType<typeof stageRelease>> | undefined;
     const digests: string[] = [];
     for (let n = 1; n <= passes; n++) {

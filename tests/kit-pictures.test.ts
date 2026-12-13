@@ -58,7 +58,7 @@ describe('the published themes a change reaches', () => {
   });
 
   it('reaches every theme through the Builder pin, the installed packages, the aliases and the drawing code', () => {
-    for (const path of ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts', 'scripts/kit-pictures.ts', 'shared/kit-pictures.ts', 'shared/release.ts', 'shared/media.ts'])
+    for (const path of ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts', 'scripts/kit-pictures.ts', 'shared/kit-pictures.ts', 'shared/release.ts', 'shared/media.ts', 'shared/commit-time.ts'])
       expect(reach([path]), path).toEqual(published);
     expect(reach(['docs/DESIGN.md', `themes/${published[1]}/pack.ts`, 'builder'])).toEqual(published);
   });
@@ -189,6 +189,7 @@ describe('drawing kit pictures', () => {
     // Both kits, in pack order whatever order they are asked for in.
     render.fn.mockResolvedValue({ covers: rendered(20), captures: rendered(20) });
     await expect(drawKitPictures(authored, root, '/cache', ['two', 'one'])).resolves.toMatchObject({ kits: ['one', 'two'] });
+    expect(render.fn.mock.calls.at(-1)![0].siteKits.map((k: SiteKit) => k.id)).toEqual(['one', 'two']);
   });
 
   it('refuses a kit the theme does not have, or a release missing a sample picture, before drawing', async () => {
