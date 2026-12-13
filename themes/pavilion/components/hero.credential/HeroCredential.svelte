@@ -113,7 +113,7 @@
 		align-content: center;
 		overflow-wrap: anywhere;
 		overflow: clip;
-		padding-block-end: var(--so-space-2xl);
+		padding-block-end: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -157,7 +157,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	:where(.credential__rail) :global(.credential__back)::before {
-		margin-inline-end: 0.5em;
+		margin-inline-end: var(--so-space-xs);
 		content: '←';
 		content: '←' / '';
 	}
@@ -235,7 +235,7 @@
 	.credential__who {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.credential__name {
@@ -288,7 +288,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.credential__title {
@@ -321,7 +321,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.credential__foot {
-		padding: var(--so-space-sm) var(--so-space-md);
+		padding: var(--so-space-md);
 		background: var(--so-color-accent);
 		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		font-family: var(--so-text-h2-family);

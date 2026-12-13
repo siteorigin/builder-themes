@@ -278,14 +278,15 @@
 		position: relative;
 		width: 0.46em;
 		height: auto;
-		margin-inline-start: -0.04em;
+		/* Seat the roller against the ink, keeping the same space reserved for the crew on every date. */
+		inset-inline-start: -0.04em;
 		overflow: visible;
 		fill: none;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
 	.stage__crew--close {
-		margin-inline-start: -0.14em;
+		inset-inline-start: -0.14em;
 	}
 	.stage__crew:where(:dir(rtl)) {
 		scale: -1 1;

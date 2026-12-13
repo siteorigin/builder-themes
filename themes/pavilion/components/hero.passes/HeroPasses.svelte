@@ -131,7 +131,7 @@
 		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.passes__side {
@@ -211,6 +211,8 @@
 		list-style: none;
 	}
 	.passes__pass {
+		--passes-slot-top: var(--so-space-sm);
+		--passes-slot-height: 0.75rem;
 		--passes-ground: var(--so-color-accent);
 		--passes-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		container-type: inline-size;
@@ -240,7 +242,8 @@
 		max-width: 70%;
 		height: auto;
 		overflow: visible;
-		margin-block-end: -1.375rem;
+		/* The clip ends just inside the slot, even when the top inset changes. */
+		margin-block-end: calc(2px - var(--passes-slot-top) - var(--passes-slot-height));
 		pointer-events: none;
 	}
 	.passes__strap {
@@ -271,9 +274,9 @@
 	}
 	.passes__slot {
 		position: absolute;
-		inset-block-start: var(--so-space-sm);
+		inset-block-start: var(--passes-slot-top);
 		inset-inline: calc(50% - min(2.25rem, 25%));
-		height: 0.75rem;
+		height: var(--passes-slot-height);
 		border-radius: var(--so-radius-pill);
 		background: var(--so-color-inverse);
 	}
@@ -306,7 +309,7 @@
 	/* The line to write a name on. */
 	.passes__name {
 		margin-block-start: var(--so-space-xl);
-		padding-block-start: var(--so-space-2xs);
+		padding-block-start: var(--so-space-xs);
 		border-block-start: 2px solid currentColor;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -350,7 +353,7 @@
 			padding-block-end: var(--so-space-lg);
 		}
 		.passes__name {
-			margin-block-start: var(--so-space-3xl);
+			margin-block-start: clamp(var(--so-space-xl), 24cqi, var(--so-space-3xl));
 		}
 	}
 	@media (min-width: 1024px) {

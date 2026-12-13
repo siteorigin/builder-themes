@@ -258,7 +258,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	:where(.notice__words) :global(.notice__back)::before {
-		margin-inline-end: 0.5em;
+		margin-inline-end: var(--so-space-xs);
 		content: '←';
 		content: '←' / '';
 	}
@@ -281,7 +281,7 @@
 	.notice__title {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	.notice__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -345,7 +345,7 @@
 		.notice__date {
 			flex-flow: column nowrap;
 			align-items: start;
-			gap: var(--so-space-sm);
+			gap: var(--so-space-xs);
 		}
 		.notice__day {
 			/* design-lint-allow literal-font-size: two figures stay inside the leaf at any text size, so they are held to the page's width */

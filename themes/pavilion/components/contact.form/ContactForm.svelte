@@ -642,6 +642,7 @@
 {/if}
 
 <style>
+	/* design-lint-allow-component spacing-budget: the small field and option steps sit inside a panel, with a separate board inset or a wider column gap beside the form. */
 	.so-form {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -740,7 +741,7 @@
 		background: var(--so-color-surface);
 		color: var(--so-form-ink);
 		border: var(--so-border-default);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
 	}
 	@media (min-width: 768px) {
 		.so-form__panel {
@@ -769,7 +770,7 @@
 		color: var(--so-form-ink);
 	}
 	.so-form__required {
-		margin-inline-start: 0.2em;
+		margin-inline-start: var(--so-space-2xs);
 		font-weight: var(--so-text-small-weight);
 		color: var(--so-form-muted);
 	}
@@ -966,7 +967,7 @@
 		display: block;
 		width: 0.3rem;
 		height: 0.6rem;
-		margin-block-start: -0.1rem;
+		margin-block-start: -2px;
 		border: solid var(--so-color-on-brand);
 		border-width: 0;
 		border-block-end-width: 2px;
@@ -1147,7 +1148,7 @@
 	}
 	@media (min-width: 768px) {
 		.so-form:where(.so-form--tone-opening) {
-			padding-block-start: var(--so-space-2xl);
+			padding-block-start: var(--so-space-section);
 		}
 	}
 
@@ -1226,6 +1227,7 @@
 		color: var(--so-color-on-strip-muted, var(--so-color-on-brand));
 	}
 	.so-form__panel:where(.so-form--layout-board *) {
+		padding: var(--so-space-board, var(--so-space-xl));
 		border: 0;
 		border-radius: 0;
 	}
@@ -1312,7 +1314,7 @@
 		counter-increment: question;
 		position: relative;
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		padding-inline-start: 2.75rem;
+		padding-inline-start: calc(1.25 * var(--so-text-h3-size) + var(--so-space-md));
 		border-block-start: 2px solid var(--so-color-text);
 	}
 	.so-form__field:where(.so-form--layout-exercise *)::before {
@@ -1347,8 +1349,8 @@
 	}
 	/* A chosen answer is marked with the highlighter, in room kept for it, so nothing moves when it is chosen. */
 	.so-form__option-text:where(.so-form--layout-exercise *) {
-		padding-inline: 0.3em;
-		margin-inline: -0.3em;
+		padding-inline: var(--so-space-2xs);
+		margin-inline: calc(-1 * var(--so-space-2xs));
 		border-radius: 0.2em 0.12em 0.24em 0.14em / 0.14em 0.26em 0.12em 0.22em;
 	}
 	.so-form__option-text:where(.so-form--layout-exercise .so-form__toggle:checked ~ *) {
@@ -1391,11 +1393,13 @@
 	}
 	.so-form__panel:where(.so-form--layout-pass *) {
 		position: relative;
-		margin-block-start: 5rem;
-		padding-block-start: 6.5rem;
+		--form-hang: 5rem;
+		--form-band: 4.5rem;
+		margin-block-start: var(--form-hang);
+		padding-block-start: calc(var(--form-band) + var(--so-space-xl));
 		border: 0;
 		border-radius: var(--so-radius-board, var(--so-radius-lg));
-		background: linear-gradient(var(--so-color-accent) 4.5rem, var(--so-color-surface) 4.5rem);
+		background: linear-gradient(var(--so-color-accent) var(--form-band), var(--so-color-surface) var(--form-band));
 	}
 	.so-form__lanyard {
 		position: absolute;
@@ -1418,16 +1422,17 @@
 		fill: color-mix(in srgb, var(--so-color-on-inverse) 60%, var(--so-color-inverse));
 	}
 	.so-form__slot {
+		--form-slot-height: 1rem;
 		position: absolute;
-		inset-block-start: 1.75rem;
+		inset-block-start: calc((var(--form-band) - var(--form-slot-height)) / 2);
 		inset-inline-start: calc(50% - 3rem);
 		width: 6rem;
-		height: 1rem;
+		height: var(--form-slot-height);
 		border-radius: var(--so-radius-pill);
 		background: var(--so-color-inverse);
 	}
 	.so-form__control:where(.so-form--layout-pass *, .so-form--layout-letterbox *) {
-		padding-inline: 0.15em;
+		padding-inline: var(--so-space-2xs);
 		border-width: 0 0 2px;
 		border-radius: 0;
 	}
@@ -1446,7 +1451,7 @@
 		.so-form__panel:where(.so-form--layout-pass .so-form__inner--split *)::before {
 			content: '';
 			position: absolute;
-			inset-block-start: calc(-5rem - var(--so-space-sm));
+			inset-block-start: calc(-1 * var(--form-hang) - var(--so-space-sm));
 			inset-inline-start: calc(50% - 7rem);
 			width: 14rem;
 			height: 0.5rem;
@@ -1454,13 +1459,13 @@
 			background: var(--form-rail);
 		}
 		.so-form__lanyard:where(.so-form__inner--split *) {
-			clip-path: inset(calc(100% - 7.625rem - var(--so-space-sm)) -100vw 0);
+			clip-path: inset(calc(100% - var(--form-hang) - 2.625rem - var(--so-space-sm)) -100vw 0);
 		}
 	}
 	@media (min-width: 1024px) {
 		.so-form__panel:where(.so-form--layout-pass *) {
-			margin-block-start: 3rem;
-			padding-block-start: 7rem;
+			--form-hang: 3rem;
+			padding-block-start: calc(var(--form-band) + var(--so-space-board, var(--so-space-xl)));
 		}
 	}
 

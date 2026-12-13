@@ -226,7 +226,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
 		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
@@ -251,7 +251,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0 0.6em;
+		gap: 0 var(--so-space-sm);
 		font-size: var(--so-text-lead-size);
 		line-height: 1.3;
 		font-variant-numeric: tabular-nums;

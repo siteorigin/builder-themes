@@ -134,6 +134,8 @@
 		--marked-mark-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		--marked-line: color-mix(in srgb, var(--so-color-border) 62%, var(--marked-paper));
 		--marked-square: 2rem;
+		/* The marker extends past each stroke. Its width follows the size of the writing. */
+		--marked-tip: 0.1em;
 		--marked-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
 		position: relative;
 		align-content: center;
@@ -234,8 +236,9 @@
 		align-items: baseline;
 		position: relative;
 		z-index: -1;
-		max-width: calc(100% - 0.3em);
-		margin-inline-start: -0.14em;
+		--marked-caret: 0.3em;
+		max-width: calc(100% - var(--marked-caret));
+		margin-inline-start: calc(-0.5 * var(--marked-caret));
 		white-space: nowrap;
 		rotate: -4deg;
 		translate: 0 -0.12em;
@@ -247,7 +250,7 @@
 	.marked__word {
 		min-width: 0;
 		max-width: 100%;
-		padding: 0.02em 0.16em 0.12em;
+		padding: 0 calc(1.5 * var(--marked-tip)) var(--marked-tip);
 		border-radius: 0.12em 0.3em 0.14em 0.26em / 0.24em 0.12em 0.3em 0.14em;
 		background: var(--marked-mark);
 		color: var(--marked-mark-ink);
@@ -270,9 +273,9 @@
 		position: relative;
 		z-index: 1;
 		display: inline-block;
-		width: 0.3em;
-		height: 0.45em;
-		margin-inline-end: 0.1em;
+		width: var(--marked-caret);
+		height: calc(1.5 * var(--marked-caret));
+		margin-inline-end: var(--marked-tip);
 		translate: 0 0.36em;
 		overflow: visible;
 		fill: none;
@@ -327,7 +330,7 @@
 		align-self: start;
 		min-width: min(100%, 44px);
 		min-height: 44px;
-		padding-block: var(--so-space-sm);
+		padding-block: var(--so-space-md);
 		color: var(--marked-pen);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
@@ -356,14 +359,14 @@
 	.marked__work {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.marked__sum {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.1em 0.3em;
+		gap: var(--marked-tip) calc(3 * var(--marked-tip));
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: 1.15;
@@ -414,7 +417,7 @@
 		vector-effect: non-scaling-stroke;
 	}
 	.marked__answer {
-		padding-inline: 0.2em;
+		padding-inline: calc(2 * var(--marked-tip));
 		border-radius: 0.2em 0.12em 0.24em 0.14em / 0.14em 0.26em 0.12em 0.22em;
 		background: var(--marked-mark);
 		color: var(--marked-mark-ink);

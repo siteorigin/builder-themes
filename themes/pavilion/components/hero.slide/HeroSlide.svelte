@@ -178,7 +178,7 @@
 		max-width: 100%;
 	}
 	:where(.slide__line) :global(.slide__back)::before {
-		margin-inline-end: 0.5em;
+		margin-inline-end: var(--so-space-xs);
 		content: '←';
 		content: '←' / '';
 	}
@@ -207,8 +207,8 @@
 	.slide__foot {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-2xs) var(--so-space-lg);
-		padding: var(--so-space-sm) var(--so-space-md);
+		gap: var(--so-space-xs) var(--so-space-lg);
+		padding: var(--so-space-md);
 		background: var(--so-color-accent);
 		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		font-family: var(--so-text-h3-family);
@@ -236,7 +236,7 @@
 		min-width: 0;
 		max-width: 100%;
 		flex-wrap: wrap;
-		gap: var(--so-space-lg) var(--so-space-2xl);
+		gap: var(--so-space-lg) var(--so-space-xl);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -258,7 +258,7 @@
 	.slide__who {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.slide__name {
