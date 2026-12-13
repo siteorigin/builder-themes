@@ -3,7 +3,7 @@
  *
  * - an index opens with a lead stepped to the right half (the Builder sets the collection's name as the page's h1
  *   above it), or at the start edge under the Builder's filters when the collection shows them, then a list opened by
- *   the 2px ink rule;
+ *   the heavy ink rule;
  * - an entry closes with an enquiry (a sentence and one link to the kit's enquiry page), then the previous
  *   and next entries under the ink rule, the next one the large closing move: a label over its title at h2 size
  *   with an arrow, the whole block one link, and the previous one a small text link (the large move itself on the last
@@ -42,10 +42,10 @@ export function rowFacts(b: ContentBuilder, id: string, facts: string[]): string
 }
 
 /**
- * A rule that opens a list or the entry nav: the strong border, drawn 2px heavy on its top edge alone. Spread into an
+ * A rule that opens a list or the entry nav: the strong border, drawn at the site’s rule weight on its top edge alone. Spread into an
  * element's base styles.
  */
-export const OPENING_RULE = { borderBlockStart: tok('border.strong'), customCss: 'border-width: 2px 0 0' } as const;
+export const OPENING_RULE = { borderBlockStart: tok('border.strong'), customCss: 'border-width: var(--so-space-rule) 0 0' } as const;
 
 /**
  * What makes an index row one link to its entry: the whole row (picture, title, facts and cue) is the link, named by
@@ -106,7 +106,7 @@ export function archiveLead(b: ContentBuilder, lead: string, opts: { note?: stri
 
 /**
  * The index's list: the loop over the page's entries (it renders no element of its own, so a wrapper holds the rows
- * to the page's width), opened by the 2px ink rule. `listStyles` lays the rows out (a stack by default); with `bleed` the
+ * to the page's width), opened by the heavy ink rule. `listStyles` lays the rows out (a stack by default); with `bleed` the
  * list runs off both edges of the page instead, with no rule: its blocks are their own edge.
  */
 export function archiveList(b: ContentBuilder, name: string, row: string, listStyles: Record<string, unknown> = { base: { layout: 'stack' } }, bleed = false): string {
@@ -166,7 +166,7 @@ export const archiveClose = (b: ContentBuilder, text: string, label: string, lin
 export const enquiryRow = (b: ContentBuilder, text: string, label: string, link: LinkValue, shape: CloseShape, note?: string) => close(b, 'enquire', text, label, link, shape, note, shape === 'line');
 
 /**
- * The previous and next entries under the 2px ink rule, then a way back to the whole index. The next entry is the
+ * The previous and next entries under the heavy ink rule, then a way back to the whole index. The next entry is the
  * closing move: its label over its title at h2 size with an arrow, the whole block one link; the previous entry is
  * a small text link after it. On the last entry, where there is no next one, the previous entry takes the closing move
  * itself (its label, its title at h2 size, an arrow pointing back), so the page ends as strongly as every other. Each
