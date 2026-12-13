@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Signature columns",
-	"description": "Open columns on dotted rules for signature dishes, products or event types: each with an optional 4:3 picture on a paper mat (without one, a numbered typographic entry with a quiet icon), a display-face title, a short description and an optional link.",
+	"description": "Open columns separated by dotted rules. Use for dishes, products or event types, with a picture, a price or portion and a link for each. Without pictures, lead with the names or small icons.",
 	"category": "content",
 	"tags": [
 		"dishes",
@@ -21,13 +21,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Signature plates",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "From the kitchen this week",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -59,14 +61,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A few plates we cook every week, from whatever the market has that morning.",
+			"default": "This week’s plates start with what looks good at the market.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"items": {
 			"type": "list",
@@ -85,13 +89,20 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A detail picture on a paper mat, cropped to 4:3, or upright (4:5) in Four columns on wide screens. Without one the entry is numbered and shows its icon."
+					"description": "Cropped on a thin paper mat. With some pictures missing, a printer’s ornament keeps their places."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
 					"default": "Dish",
 					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price or portion",
+					"description": "Optional text such as “£14”, “Market price” or “Serves two”.",
+					"default": "",
+					"maxLength": 80
 				},
 				"description": {
 					"type": "string",
@@ -103,7 +114,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 85
 				},
 				"link": {
 					"type": "link",
@@ -214,7 +226,24 @@
 			"type": "boolean",
 			"label": "Show icons",
 			"default": true,
-			"description": "With no pictures, each entry opens on its icon. Turn it off for a list of products or dishes, which reads better opening on their names than on a row of similar glyphs."
+			"description": "With no pictures, each entry opens on its icon. Turn it off for a list of products or dishes, which reads better opening on their names than on a row of similar glyphs.",
+			"group": "Entries"
+		},
+		"phoneLayout": {
+			"type": "enum",
+			"label": "Pictures on phones",
+			"default": "row",
+			"group": "Entries",
+			"options": [
+				{
+					"value": "row",
+					"label": "Thumbnail beside text"
+				},
+				{
+					"value": "stack",
+					"label": "Large above text"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -223,6 +252,7 @@
 		"lead",
 		"items.image",
 		"items.title",
+		"items.price",
 		"items.description",
 		"items.linkLabel"
 	],
@@ -233,79 +263,111 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "cardText",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "cardPrice",
+													"tag": "p",
+													"text": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-action",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "cardLink",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													],
+													"when": {
+														"$item": "link"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -365,6 +427,14 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -452,10 +522,20 @@
 			],
 			"list": "items"
 		},
+		"cardPrice": {
+			"nodeId": "cardPrice",
+			"label": "Price or portion",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
 		"cardText": {
 			"nodeId": "cardText",
 			"label": "Entry text",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"maxWidth"
 			],
@@ -474,7 +554,12 @@
 			"nodeId": "cardImage",
 			"label": "Entry picture",
 			"styleControls": [
-				"height"
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -486,7 +571,17 @@
 				"background",
 				"width",
 				"height"
-			]
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Entry link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -539,6 +634,44 @@
 					"fullListingOnly": true
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Fit the columns"
+				},
+				"landscape": {
+					"label": "Landscape (4:3)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait (4:5)"
+				}
+			}
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"card",
+					"cardLink"
+				]
+			]
 		}
 	}
 }
