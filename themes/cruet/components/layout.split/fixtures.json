@@ -203,5 +203,50 @@
 				}
 			}
 		}
+	},
+	"listen-and-read": {
+		"slots": {
+			"primary": [
+				{
+					"component": "block.audio",
+					"props": {
+						"title": "The first four loaves",
+						"artist": "Nora Bell, head baker",
+						"audio": {
+							"url": "https://example.org/first-bake.mp3"
+						},
+						"transcript": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Just before five, I ease the first four loaves into the oven. A little steam keeps the crust soft while the dough rises."
+									}
+								]
+							}
+						],
+						"openTranscript": true
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At half past five, the first loaves come out. We leave them to cool until the shop opens at seven."
+				}
+			]
+		},
+		"variants": {
+			"divider": "line",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
 	}
 }
