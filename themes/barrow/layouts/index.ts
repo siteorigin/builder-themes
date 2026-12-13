@@ -119,7 +119,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('features.grid', { eyebrow: 'Care', heading: 'Looking after it' }, muted),
     b.place('faq.list', { eyebrow: '', heading: 'Fit questions' })
   ]),
-  pageLayout({ id: 'guide', name: 'Guide', description: 'A how-to page: the steps, a comparison table and the questions people ask, ending with the products it uses.', category: 'other', tags: ['guide', 'how to', 'steps', 'routine', 'brewing'] }, (b) => [
+  pageLayout({ id: 'guide', name: 'Guide', description: 'A how-to page: the title beside a picture, the steps and a comparison table, ending with the products it uses.', category: 'other', tags: ['guide', 'how to', 'steps', 'routine', 'brewing'] }, (b) => [
     b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', image: sampleImage('ember-pull') }, { variant: { layout: 'media-start' } }),
     b.place('content.steps', {}, muted),
     b.place('data.table', { eyebrow: '', heading: 'At a glance' }),

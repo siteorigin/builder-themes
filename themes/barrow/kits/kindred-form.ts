@@ -136,7 +136,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
   {
     id: 'kindred-form',
     name: 'Kindred Form',
-    description: 'A skin and body care shop for a small beauty label: products by routine step, the full ingredient list on every product, an ingredients glossary, a routine guide and a guides blog, for a connected Shopify store.',
+    description: 'A skin and body care shop for a small beauty label: three priced products first, then the full ingredient list on every product, an ingredients page, a routine guide and a guides blog, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
     tags: ['skincare', 'beauty', 'cosmetics', 'body care', 'ingredients', 'routine', 'online store', 'ecommerce', 'shopify'],
     siteDescription: '{siteName}: simple skin and body care, with every ingredient listed.',

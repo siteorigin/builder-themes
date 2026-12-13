@@ -133,7 +133,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
   {
     id: 'ember-parcel',
     name: 'Ember Parcel Coffee',
-    description: 'A coffee roaster’s online shop: origin, process, roast and grind by brew method on every bag, brewing gear, a brew ratios page, and brew guides and producer stories as blogs, for a connected Shopify store.',
+    description: 'A coffee roaster’s online shop: a wall of priced coffees first, then tasting notes and origin on every coffee, brewing gear, a brew ratios page, and brew guides and producer stories as blogs, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
     tags: ['coffee', 'coffee roaster', 'specialty coffee', 'food and drink', 'packaged goods', 'brewing', 'online store', 'ecommerce', 'shopify'],
     siteDescription: '{siteName}: small-batch coffee, roasted to order, with its origin on every page.',

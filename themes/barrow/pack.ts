@@ -12,7 +12,7 @@ export const BARROW = createPack({
   name: "Barrow",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A storefront theme for a connected Shopify store that sells from the first screen: a large campaign picture joined to a shelf of priced products, sans-serif Manrope type, flat 4:5 product grids, and product pages with the options, facts and delivery beside the buy button. Fits small online shops selling clothing, homeware, skin care, coffee and packaged goods.",
+  description: "A storefront theme for a connected Shopify store that sells from the first screen: a large campaign picture joined to a shelf of priced products, sans-serif Manrope type, flat 4:5 product grids, and product pages that can open on the one fact a buyer needs. Fits small online shops selling clothing, homeware, skin care, coffee and packaged goods.",
   tokens: BARROW_TOKENS,
   contrastPairs: BARROW_CONTRAST_PAIRS,
   baseCss: BARROW_BASE_CSS,
