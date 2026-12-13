@@ -311,9 +311,14 @@ jobs:
           jq --argjson id "$ARTIFACT_ID" --arg digest "$ARTIFACT_DIGEST" \
             '. + {run: (env.GITHUB_RUN_ID | tonumber), artifact: {name: "sopack-release", id: $id, digest: $digest}}' \
             .tmp/verify/result.json > .tmp/verify/out/verification.json
-          for id in $(jq -r '.releases[].id' .tmp/verify/result.json); do
-            mkdir -p ".tmp/verify/out/$id" && cp ".tmp/verify/releases/$id/release.json" ".tmp/verify/out/$id/release.json"
+          ids=$(jq -r '.releases[].id' .tmp/verify/result.json)
+          for id in $ids; do
+            mkdir -p ".tmp/verify/out/$id"
+            cp ".tmp/verify/releases/$id/release.json" ".tmp/verify/out/$id/release.json"
           done
+          # Every verified release's record beside the result, or nothing is uploaded.
+          test "$(find .tmp/verify/out -mindepth 2 -name release.json | wc -l)" -eq "$(jq '.releases | length' .tmp/verify/result.json)" \
+            || { echo "::error::Not every verified release.json was gathered."; exit 1; }
       # Uploaded only when every check passed: a run with no `sopack-verification` was not verified.
       - uses: actions/upload-artifact@v7
         with:
