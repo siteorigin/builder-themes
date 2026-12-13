@@ -2,7 +2,7 @@
 	"componentId": "block.signup",
 	"contractVersion": 1,
 	"name": "Signup form",
-	"description": "A compact signup card with a heading, a sentence and an email field, for a newsletter or a waiting list. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A signup card for newsletters, event invitations or job alerts. Place the introduction beside the fields or above them. Add a privacy notice and connect a form service before publishing.",
 	"category": "conversion",
 	"tags": [
 		"signup",
@@ -22,14 +22,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Notes for growing businesses",
+			"default": "Notes for business owners",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,10 +69,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "One short email when we publish a new note on running a growing business: no more than twice a month, and you can stop whenever you like.",
+			"default": "One short note from the practice each month, with a question to take to your next planning meeting.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 620
 		},
 		"fields": {
 			"type": "list",
@@ -81,7 +84,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Field",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 240
 				},
 				"name": {
 					"type": "string",
@@ -166,7 +170,33 @@
 				"placeholder": {
 					"type": "string",
 					"label": "Placeholder",
-					"default": ""
+					"default": "",
+					"maxLength": 140
+				},
+				"minNumber": {
+					"type": "string",
+					"label": "Minimum",
+					"default": "",
+					"description": "The smallest number a visitor can enter, such as 1 or 0.5. Empty: no minimum."
+				},
+				"maxNumber": {
+					"type": "string",
+					"label": "Maximum",
+					"default": "",
+					"description": "The largest number a visitor can enter, such as 12. Empty: no maximum."
+				},
+				"minDate": {
+					"type": "string",
+					"label": "Earliest date",
+					"default": "",
+					"description": "The first date a visitor can choose, written like 2026-03-14, or today for the day they fill in the form. Today needs JavaScript in the visitor’s browser. Empty: no earliest date."
+				},
+				"maxDate": {
+					"type": "string",
+					"label": "Latest date",
+					"default": "",
+					"format": "date",
+					"description": "The last date a visitor can choose. Empty: no latest date."
 				},
 				"accept": {
 					"type": "string",
@@ -178,7 +208,8 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the file chooser, such as “PDF or Word, up to 5 MB”. The form service sets the real limit."
+					"description": "A short instruction under this field, read with the control. For a file, explain which formats and sizes your form service accepts.",
+					"maxLength": 360
 				},
 				"value": {
 					"type": "string",
@@ -198,7 +229,8 @@
 				}
 			],
 			"max": 12,
-			"titleField": "label"
+			"titleField": "label",
+			"min": 1
 		},
 		"provider": {
 			"type": "enum",
@@ -225,14 +257,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -247,14 +297,41 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "Sign up",
-			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"default": "Get the next note",
+			"description": "Leave blank for the standard send button in the visitor’s language.",
+			"group": "Messages",
+			"maxLength": 96,
+			"sampleDefault": true
+		},
+		"fullButton": {
+			"type": "boolean",
+			"label": "Full-width button",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": true
+				}
+			],
+			"group": "Messages",
+			"description": "A narrow card always uses a full-width button."
 		},
 		"successMessage": {
 			"type": "string",
@@ -262,7 +339,8 @@
 			"default": "",
 			"multiline": true,
 			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 480
 		},
 		"errorMessage": {
 			"type": "string",
@@ -270,15 +348,26 @@
 			"default": "",
 			"multiline": true,
 			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 480
 		},
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
-			"default": [],
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your email address to send these notes. You can unsubscribe in any issue."
+						}
+					]
+				}
+			],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
-			"group": "Messages"
+			"description": "Say how you use the answers and link to your privacy notice. Check these words against your own practice.",
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"redirect": {
 			"type": "link",
@@ -451,6 +540,19 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside form"
+				},
+				"stacked": {
+					"label": "One column"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -460,10 +562,10 @@
 					"label": "Card"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Muted"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Inverse"
 				}
 			}
 		}
@@ -507,6 +609,16 @@
 							}
 						]
 					}
+				],
+				"privacyNotice": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "We use your address and preferences to send matching vacancies. You can unsubscribe from any alert."
+							}
+						]
+					}
 				]
 			}
 		},
@@ -515,11 +627,161 @@
 			"props": {
 				"heading": "Technical notes, twice a year",
 				"lead": "Short write-ups of jobs and materials we find worth sharing. Nothing else.",
-				"submitLabel": "Subscribe"
+				"submitLabel": "Subscribe",
+				"privacyNotice": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "We use this address to send the updates you requested."
+							}
+						]
+					}
+				]
 			},
 			"variants": {
 				"tone": "muted"
 			}
 		}
-	]
+	],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"submitLabel",
+		"successMessage",
+		"errorMessage",
+		"privacyNotice"
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"so-form"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"so-form__inner"
+				],
+				"part": "inner",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"so-form__split"
+						],
+						"part": "split",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"so-form__side"
+								],
+								"part": "introColumn",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"so-form__intro"
+										],
+										"part": "intro",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"so-form__eyebrow"
+												],
+												"part": "eyebrow",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"prop": "eyebrow"
+												}
+											},
+											{
+												"tag": "h3",
+												"classes": [
+													"so-form__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"prop": "heading",
+													"tagProp": "headingLevel"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"so-form__lead"
+												],
+												"part": "lead",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.86
+													}
+												},
+												"text": {
+													"prop": "lead"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }
