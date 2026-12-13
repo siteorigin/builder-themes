@@ -91,7 +91,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'poster-end', tone: 'muted' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'What would you write?', lead: 'The chair across the table is for anyone with something to open.', primaryLabel: 'Tell Ellis', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'cover' } })
       ]),
-      kitPage({ key: 'listen', title: 'Listen', route: '/listen/', description: 'How to listen to {siteName}.' }, (b) => [
+      kitPage({ key: 'listen', title: 'Listen', route: '/listen/', description: 'Notes and transcripts from {siteName}.' }, (b) => [
         // What the notes are for: the page opens in the middle of a conversation, on an answer from the fourth transcript.
         b.place('content.text', {
           eyebrow: 'From episode 4, with Suri Hale',

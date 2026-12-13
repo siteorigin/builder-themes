@@ -62,7 +62,7 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         b.place('team.grid', { eyebrow: '', heading: 'Who writes here', lead: '', people: CONTRIBUTORS.map((p) => ({ ...p, bio: '' })) }, { variant: { tone: 'muted', layout: 'lines' } }),
         signupSection(b, { eyebrow: '', heading: 'Cut here for the next issue', lead: 'One email on the day each quarterly issue comes out.', endpoint: '', accessKey: '', privacyNotice: ['Your address is used only to announce new issues, and every email has a link to unsubscribe. To join by email instead, write to [subscribe@fieldnotes.example](mailto:subscribe@fieldnotes.example).'] }, 'cover-3', 'subscribe', 'coupon')
       ]),
-      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is and who writes it.' }, (b) => [
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is, and how it looks at ordinary things.' }, (b) => [
         // The magazine's promise, kept on the page: one shelter as it was drawn, then the same one as it is used, in the
         // same place. The details are those of "What the bus shelter taught the town" (publication-data.ts).
         b.place('hero.split', {
