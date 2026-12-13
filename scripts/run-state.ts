@@ -126,6 +126,13 @@ function readPool(theme: string): Pool | undefined {
   }
 }
 
+/** The state with every approved gate the round's findings name outstanding, as they stand when it is re-scored. */
+function withFindingGates(state: RunState): RunState {
+  const md = review(state.theme);
+  const named = new Set<Gate>([...(state.roundGates ?? []), ...(md ? (roundFindings(md, state.round).findings ?? []).flatMap((f) => f.gates) : [])]);
+  return { ...state, outstanding: GATES.filter((g) => state.outstanding.includes(g) || (named.has(g) && state.approvals[g])) };
+}
+
 /** The state with Gate A2 outstanding when the foundations changed since it approved them. */
 function withA2(state: RunState): RunState {
   if (state.outstanding.includes('A2') || !foundationsMoved(root, state).length) return state;
@@ -265,7 +272,9 @@ function exitProblems(state: RunState, to: Step): string[] {
     }
     case 'decide': {
       const ids = decisions(md);
-      for (const f of roundFindings(md, state.round).findings ?? []) {
+      const found = roundFindings(md, state.round).findings;
+      if (!found) out.push(`round ${state.round} has no Findings table: each finding is decided there`);
+      for (const f of found ?? []) {
         const named = f.decision.match(/\bD\d+\b/g) ?? [];
         if (!named.length) out.push(`finding ${f.id || `at line ${f.line}`} names no decision`);
         for (const d of named) if (!ids.has(d)) out.push(`finding ${f.id} names ${d}, which the Decisions index lacks`);
@@ -308,7 +317,7 @@ async function next(args: string[]): Promise<void> {
   let to: Step;
   if (before.step === 'done') refuse('The run is done.');
   if (before.step === 'stopped') to = before.stoppedAt ?? 'gate-A1';
-  else if (before.step === 'rescore') to = afterRescore(withA2(before));
+  else if (before.step === 'rescore') to = afterRescore(withA2(withFindingGates(before)));
   else {
     const allowed = STEPS[before.step].next;
     to = want ?? allowed[0];
@@ -328,7 +337,7 @@ async function next(args: string[]): Promise<void> {
       if (now.length) refuse([`${s.step} can't move to ${to} yet:`, ...now.map((p) => `- ${p}`)]);
     }
     if (s.step === 'rescore') {
-      s.outstanding = withA2(s).outstanding;
+      s.outstanding = withA2(withFindingGates(s)).outstanding;
       if (afterRescore(s) !== to) refuse('The state changed while checking; run next again.');
     }
     if (to === 'notes') {

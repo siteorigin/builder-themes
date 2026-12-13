@@ -6,7 +6,7 @@
  * shows changes, at the same commit or not.
  */
 import { execFileSync, spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -138,6 +138,16 @@ function auditAndPacket(verdict: 'pass' | 'fail' = 'pass'): { code: number; out:
 }
 
 /** Asks the gate question and answers it as the author would in the dialog. */
+/** Resolves once another process is waiting for the run-state lock held here: it has passed its first checks. */
+async function blockedOnLock(): Promise<void> {
+  const base = join(dir, '.git/new-theme');
+  const deadline = Date.now() + 20_000;
+  while (!readdirSync(base).some((n) => n.startsWith('.lock-'))) {
+    if (Date.now() > deadline) throw new Error('nothing waited for the lock');
+    await new Promise((done) => setTimeout(done, 5));
+  }
+}
+
 function gateAnswer(value: string, id: string): void {
   const q = state().packet!.question;
   expect(denied(ask(q, id))).toBe(false);
@@ -476,7 +486,7 @@ describe('a new-theme run, held to its steps', () => {
     child.stdout.on('data', (d) => (raced += d));
     child.stderr.on('data', (d) => (raced += d));
     const exited = new Promise<number>((done) => child.on('close', (code) => done(code ?? 1)));
-    await new Promise((done) => setTimeout(done, 2500));
+    await blockedOnLock();
     write(`themes/${T}/REVIEW.md`, readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8').replace('| 1.1 | wide on phones | A2 | D1 |', '| 1.1 | wide on phones |  | D1 |'));
     commit('a finding with no gate');
     rmSync(lock, { recursive: true, force: true });
@@ -492,6 +502,13 @@ describe('a new-theme run, held to its steps', () => {
     const pages = pool().sites.slice(0, 5).map((s) => ({ url: s.url, widths: [1280, 390] }));
     write(`.tmp/new-theme/${T}/synthesis.json`, JSON.stringify({ questions: [{ id: '1.1', round: 1, role: 'measure', decision: 'D1', range: '40 to 48ch', pages }] }));
     expect(cli('next', T).code).toBe(0);
+    expect(state().step).toBe('decide');
+    // Decide needs the Findings table: each finding is decided there.
+    const decided = readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8');
+    write(`themes/${T}/REVIEW.md`, decided.replace('### Findings', '### Observations'));
+    commit('no findings table');
+    expect(cli('next', T).out).toMatch(/round 1 has no Findings table/);
+    sh('git', ['reset', '-q', '--hard', 'HEAD~1']);
     expect(cli('next', T).code).toBe(0);
     expect(state().step).toBe('apply');
     write(`themes/${T}/tokens.ts`, 'export const TOKENS = [{ id: "text.body", value: "17px" }];\n');
@@ -610,6 +627,12 @@ describe('a new-theme run, held to its steps', () => {
       expect(denied(edit(`themes/${T}/components.ts`))).toBe(true);
       put({ step: 'apply', stepCommit: sh('git', ['rev-parse', 'HEAD']).trim() });
       expect(denied(edit(`themes/${T}/components.ts`))).toBe(false);
+      // A gate a finding names by the rescore is taken, even one added after decide.
+      const now = sh('git', ['rev-parse', 'HEAD']).trim();
+      put({ step: 'rescore', round: 1, stepCommit: now, outstanding: [], roundGates: [], continuation: 'components', approvals: { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: now } } });
+      const taken = cli('next', T);
+      expect(`${taken.out} ${state().step}`).toMatch(/rescore can't move to gate-A2|gate-A2$/);
+      expect(taken.out).not.toMatch(/move to components/);
       // The foundations Gate B shows are the ones A2 approved: the value files and the motion default.
       const content = join(dir, `themes/${T}/content.ts`);
       const text = existsSync(content) ? readFileSync(content, 'utf8') : 'export const CONTENT = {};\n';
@@ -814,7 +837,7 @@ describe('a new-theme run, held to its steps', () => {
       child.stdout.on('data', (d) => (raced += d));
       child.stderr.on('data', (d) => (raced += d));
       const exited = new Promise<number>((done) => child.on('close', (code) => done(code ?? 1)));
-      await new Promise((done) => setTimeout(done, 2500));
+      await blockedOnLock();
       write(`themes/${T}/REVIEW.md`, `${readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8')}\nA late line.\n`);
       commit('a late change');
       rmSync(lock, { recursive: true, force: true });
