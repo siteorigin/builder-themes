@@ -19,7 +19,9 @@
 		"demo",
 		"media",
 		"mp4",
-		"webm"
+		"webm",
+		"transcript",
+		"screening"
 	],
 	"icon": "video",
 	"properties": {
@@ -79,7 +81,12 @@
 			"default": "Laying willow at Brockweir, a six-minute film by Ruth Ainsley",
 			"sampleDefault": true,
 			"maxLength": 200,
-			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it."
+			"description": "Name the video for screen readers. Show it under the frame or leave it for screen readers alone."
+		},
+		"showTitle": {
+			"type": "boolean",
+			"label": "Show title below video",
+			"default": true
 		},
 		"url": {
 			"type": "video",
@@ -99,6 +106,22 @@
 			},
 			"description": "An optional picture shown before the video plays: behind the Play button of a YouTube or Vimeo video, and in a video file’s frame until it starts. The video’s title names it for screen readers, so the poster needs no description of its own."
 		},
+		"posterFit": {
+			"type": "enum",
+			"label": "Hosted video poster",
+			"default": "crop",
+			"options": [
+				{
+					"value": "crop",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "whole",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Applies to YouTube and Vimeo posters. The browser handles video files."
+		},
 		"playback": {
 			"type": "enum",
 			"label": "File playback",
@@ -114,12 +137,40 @@
 				}
 			],
 			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+		},
+		"credit": {
+			"type": "string",
+			"label": "Film credit",
+			"default": "",
+			"maxLength": 160,
+			"description": "The director, production company or rights holder."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Include the spoken words and descriptions of important sounds or images."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with transcript open",
+			"default": false
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"title",
+		"credit",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -216,6 +267,32 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Film credit",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
