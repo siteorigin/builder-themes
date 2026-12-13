@@ -1,0 +1,185 @@
+{
+	"brief": {
+		"props": {
+			"items": [
+				{ "id": "job", "title": "What needs making?", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "reader", "title": "Who is it for?", "detail": "Tell us about one person you want to reach." },
+				{ "id": "date", "title": "Is there a fixed date?", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "team", "title": "Who has the last word?", "detail": "Make room for that person at the first review." }
+			]
+		},
+		"variants": { "layout": "split", "mode": "checks", "tone": "default" }
+	},
+	"printer": {
+		"props": {
+			"eyebrow": "At the printer",
+			"heading": "Check the proof.",
+			"lead": "Read it again at the size it will be printed.",
+			"items": [
+				{ "id": "size", "title": "Trim size", "detail": "Measure the folded cover." },
+				{ "id": "spine", "title": "Spine", "detail": "Check it against a bound copy." },
+				{ "id": "text", "title": "Text", "detail": "Read the title, spine and imprint aloud." }
+			],
+			"note": "Tick as you go. Keep a paper copy with the job."
+		},
+		"variants": { "layout": "columns", "tone": "muted" }
+	},
+	"guide": {
+		"props": {
+			"eyebrow": "At the printer",
+			"heading": "Check the proof.",
+			"lead": "Read it again at the size it will be printed.",
+			"items": [
+				{ "id": "size", "title": "Trim size", "detail": "Measure the folded cover." },
+				{ "id": "spine", "title": "Spine", "detail": "Check it against a bound copy." },
+				{ "id": "text", "title": "Text", "detail": "Read the title, spine and imprint aloud." }
+			],
+			"note": "Tick as you go. Keep a paper copy with the job."
+		},
+		"variants": { "mode": "numbers", "tone": "inverse", "layout": "table" }
+	},
+	"brand": {
+		"props": {
+			"eyebrow": "At the printer",
+			"heading": "Check the proof.",
+			"lead": "Read it again at the size it will be printed.",
+			"items": [
+				{ "id": "size", "title": "Trim size", "detail": "Measure the folded cover." },
+				{ "id": "spine", "title": "Spine", "detail": "Check it against a bound copy." },
+				{ "id": "text", "title": "Text", "detail": "Read the title, spine and imprint aloud." }
+			],
+			"note": "Check the back page last."
+		},
+		"variants": { "tone": "brand" },
+		"overrides": { "container": { "base": { "var:introShare": 7 } } }
+	},
+	"one": {
+		"props": { "heading": "", "eyebrow": "", "lead": "", "note": "", "items": [ { "id": "last", "title": "Close the gate.", "detail": "" } ] },
+		"variants": { "tone": "inverse" }
+	},
+	"empty": { "props": { "heading": "", "eyebrow": "", "lead": "", "note": "", "items": [] } },
+	"empty-tasks": { "props": { "items": [ { "id": "none", "title": "", "detail": "" } ] } },
+	"mixed": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{ "id": "one", "title": "", "detail": "" },
+				{ "id": "two", "title": "A task", "detail": "" },
+				{ "id": "three", "title": "", "detail": "A prompt on its own." },
+				{ "id": "four", "title": "Send the artwork", "detail": "Get a receipt." }
+			]
+		},
+		"variants": { "layout": "table", "tone": "brand" }
+	},
+	"count-only": { "props": { "resetLabel": "" }, "variants": { "tone": "inverse" } },
+	"reset-only": { "props": { "countLabel": "" }, "variants": { "layout": "columns" } },
+	"quiet": { "props": { "resetLabel": "", "countLabel": "" }, "overrides": { "container": { "base": { "var:introShare": 4 } } } },
+	"unbroken": {
+		"props": {
+			"eyebrow": "Proof",
+			"heading": "TheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshop",
+			"lead": "TheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshop",
+			"items": [
+				{
+					"id": "long",
+					"title": "TheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshop",
+					"detail": "TheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshop"
+				},
+				{ "id": "job", "title": "What needs making?", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "reader", "title": "Who is it for?", "detail": "Tell us about one person you want to reach." },
+				{ "id": "date", "title": "Is there a fixed date?", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "team", "title": "Who has the last word?", "detail": "Make room for that person at the first review." }
+			],
+			"resetLabel": "TheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBefor",
+			"countLabel": "TheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBef",
+			"note": "TheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshopTheEveningBeforeWeCollectTheFinishedCopiesAtThePrintingWorkshop"
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "Everything you need for a weekend of workshops and early mornings at the print studio",
+			"items": [
+				{ "id": "job", "title": "What needs making?", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "reader", "title": "Who is it for?", "detail": "Tell us about one person you want to reach." },
+				{ "id": "date", "title": "Is there a fixed date?", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "team", "title": "Who has the last word?", "detail": "Make room for that person at the first review." },
+				{
+					"id": "five",
+					"title": "Where does it go at the end of the day?",
+					"detail": "Decide who keeps the proofs, who takes the final copies away, how many need delivering and which address is open on Sundays."
+				}
+			],
+			"countLabel": "Tasks you have checked so far",
+			"resetLabel": "Start again with an empty sheet"
+		},
+		"variants": { "layout": "columns", "tone": "brand" }
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "At the printer",
+			"heading": "Check the proof.",
+			"lead": "Read it again at the size it will be printed.",
+			"items": [
+				{ "id": "proof0", "title": "Proof 01", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "proof1", "title": "Proof 02", "detail": "Tell us about one person you want to reach." },
+				{ "id": "proof2", "title": "Proof 03", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "proof3", "title": "Proof 04", "detail": "Make room for that person at the first review." },
+				{ "id": "proof4", "title": "Proof 05", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "proof5", "title": "Proof 06", "detail": "Tell us about one person you want to reach." },
+				{ "id": "proof6", "title": "Proof 07", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "proof7", "title": "Proof 08", "detail": "Make room for that person at the first review." },
+				{ "id": "proof8", "title": "Proof 09", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "proof9", "title": "Proof 10", "detail": "Tell us about one person you want to reach." },
+				{ "id": "proof10", "title": "Proof 11", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "proof11", "title": "Proof 12", "detail": "Make room for that person at the first review." },
+				{ "id": "proof12", "title": "Proof 13", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "proof13", "title": "Proof 14", "detail": "Tell us about one person you want to reach." },
+				{ "id": "proof14", "title": "Proof 15", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "proof15", "title": "Proof 16", "detail": "Make room for that person at the first review." },
+				{ "id": "proof16", "title": "Proof 17", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "proof17", "title": "Proof 18", "detail": "Tell us about one person you want to reach." },
+				{ "id": "proof18", "title": "Proof 19", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "proof19", "title": "Proof 20", "detail": "Make room for that person at the first review." },
+				{ "id": "proof20", "title": "Proof 21", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "proof21", "title": "Proof 22", "detail": "Tell us about one person you want to reach." },
+				{ "id": "proof22", "title": "Proof 23", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "proof23", "title": "Proof 24", "detail": "Make room for that person at the first review." }
+			],
+			"note": "Tick as you go. Keep a paper copy with the job."
+		},
+		"variants": { "layout": "columns" }
+	},
+	"numbers": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{ "id": "job", "title": "What needs making?", "detail": "A sign, a website, a book or a whole identity." },
+				{ "id": "reader", "title": "Who is it for?", "detail": "Tell us about one person you want to reach." },
+				{ "id": "date", "title": "Is there a fixed date?", "detail": "A launch, a first delivery or a printer’s deadline." },
+				{ "id": "team", "title": "Who has the last word?", "detail": "Make room for that person at the first review." }
+			]
+		},
+		"variants": { "mode": "numbers" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الاستعداد",
+			"heading": "قبل الطباعة",
+			"lead": "راجع هذه التفاصيل مع فريقك.",
+			"items": [
+				{ "id": "paper", "title": "نوع الورق", "detail": "اختر ورقة للغلاف." },
+				{ "id": "trim", "title": "الحجم النهائي", "detail": "تحقق من الأبعاد." }
+			],
+			"countLabel": "تمت المراجعة",
+			"resetLabel": "ابدأ من جديد"
+		},
+		"variants": { "tone": "brand" }
+	}
+}
