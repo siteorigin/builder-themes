@@ -327,8 +327,9 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', layout: 'desk' } }),
         b.place('faq.list', {
           eyebrow: 'Practical', heading: 'Arrival, breakfast and dogs', headingLevel: 'h2', lead: '',
+          openFirst: true, actionLabel: 'Directions to the house', actionLink: pageLink('location'),
           items: [
-            { id: 'q1', question: 'When can we arrive and leave?', answer: ['Check-in is from 3pm and check-out is by 11am. If you will arrive later, tell us and we will leave the door open.'] },
+            { id: 'q1', question: 'When can we arrive and leave?', answer: ['Check-in is from 3pm and check-out is by 11am. For a late arrival, call the house so we can arrange to meet you.'] },
             { id: 'q2', question: 'Is breakfast included?', answer: ['Yes. It is cooked to order in the breakfast room from half past seven until half past nine.'] },
             { id: 'q3', question: 'Do you take dogs?', answer: ['Dogs are welcome in the Garden Room and the Gatehouse Room, by arrangement. Please tell us when you ask.'] },
             { id: 'q4', question: 'Is there parking?', answer: ['Yes, free and beside the house.'] },
