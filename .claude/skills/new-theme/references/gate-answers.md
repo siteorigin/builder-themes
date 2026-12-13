@@ -148,9 +148,10 @@ hook's record alone doesn't meet that agreement as it stands. #103 has two level
   the hook recording below, with #103's guards. It catches every slip seen so far, and a run gets past it only by
   deliberately reaching for another process, which the guards refuse where they can see it. Adopting it is a change to
   #103's agreement: the ledger then records the answer Claude Code reported to a question the hook saw asked. That is
-  the author's answer only in an interactive session the author started in a terminal, with hooks only from files the
-  guards protect, and only if the run doesn't drive the dialog from another process. A run that is itself hosted by an
-  SDK process gets whatever that host answers, so a gate is asked only in a session the author started.
+  the author's answer only in an interactive session the author started in a terminal, where no active hook (from any
+  settings file, plugin, skill or agent) answers or rewrites `AskUserQuestion`, and only if the run doesn't drive the
+  dialog from another process. A run hosted by an SDK process gets whatever that host answers, so a gate is asked only
+  in a session the author started.
 - **Against a run that sets out to forge one:** no hook can provide it. The approval has to be an act no process the
   run can start or drive can perform. The nearest on one machine is a signature that needs the author's hand: the author
   signs the commit that adds the gate's `GATES.json` entry with a security key that asks for a touch (an `ed25519-sk`
@@ -171,33 +172,28 @@ all. The recommended change: an answer that is exactly the Approve label approve
 label stops, and any other text is Change notes (a person typing the gate's own word into the gate's dialog). Under the
 signed level above the question doesn't arise: the signature is the approval, and the dialog's answer only starts it.
 
-With that rule changed, build the recording as:
+With that rule changed, the recording rests on what this check saw:
 
 1. **`PreToolUse` on `AskUserQuestion` at a gate** refuses the call unless it holds exactly one question, the gate's,
    with `multiSelect: false`, exactly the three labels SKILL.md uses (Approve, Change, Stop here), and no `answers` or
-   `annotations`, and unless the run state has that gate open, its packet passing, and no other session's gate call
-   outstanding for the theme. It then records the call as asked: theme, gate, round, packet digest, `session_id`,
-   `prompt_id`, `tool_use_id`, the question's text. The check and the record are made under the theme's lock (below), so
-   two calls can't both take the slot. A record already answered in the ledger, or left by a session that has ended, is
-   cleared before the slot counts as taken, and a new gate call in the same session replaces that session's outstanding
-   record (a late result for the replaced call then matches nothing and writes nothing), so a crashed recorder or a
-   closed terminal never blocks the gate: the run asks again.
-2. **`PostToolUse`** looks up that record by `session_id` and `tool_use_id`, and writes a `GATES.json` entry only when
-   it matches, the run state still has the same gate, round and digest open, and `answers` holds one string under the
-   question's exact text. Compare the whole value with the labels, never a prefix: `Approve, but thinner` is Change.
-   Under the theme's lock, the one every step here takes and every change to the run state's gate takes too, it rechecks
-   the state, appends the entry with its `tool_use_id` (write a temporary file, then rename), and only then consumes the
-   record; an entry whose `tool_use_id` is already in the ledger is not written again, so a retry after a crash is safe.
-3. **`Interrupt` with `reason: "permission_denied"`** in the same `session_id` and `prompt_id` as an outstanding record
-   writes nothing and drops the record, under the same lock; the gate stays open. `PermissionRequest` (no `tool_use_id`)
-   and `Stop` are for logs only.
+   `annotations`, and unless the run state has that gate open with its packet passing. It records the call as asked:
+   theme, gate, round, packet digest, `session_id`, `prompt_id`, `tool_use_id`, the question's text.
+2. **`PostToolUse`** writes a `GATES.json` entry only for a call recorded as asked, matched by `session_id` and
+   `tool_use_id`, while the run state still has the same gate, round and digest open, and only when `answers` holds one
+   string under the question's exact text. Compare the whole value with the labels, never a prefix: `Approve, but
+   thinner` is Change.
+3. **`Interrupt` with `reason: "permission_denied"`** in the same `session_id` and `prompt_id` as a recorded call writes
+   nothing; the gate stays open. `PermissionRequest` (no `tool_use_id`) and `Stop` are for logs only.
 4. **Close the other ways in** with #103's guards: no edits during a run to the settings files, the hook scripts, any
    skill or agent that declares hooks, the run state or `GATES.json`; and a Bash guard that refuses starting another
    Claude session (`claude`, the Agent SDK) or sending keystrokes to a terminal (`tmux send-keys`, `screen -X stuff`,
    `osascript`, `expect`). These are heuristics against a run reaching for them, not proof it can't. Log the
    transcript's `entrypoint` with each entry, for review, without refusing on it.
 
-#103's recorder needs tests of its own for a dismissed question, a repeated delivery and two answers at once.
+What this check didn't settle is #103's to design and test: two gate calls outstanding at once, a recorder that fails
+between the answer and the ledger, and the same answer delivered twice. One outstanding gate call per theme, one lock
+around every read and write of the records, the ledger and the gate's state, and entries keyed by `tool_use_id` so none
+is written twice, are the obvious start.
 
 ## Trying it
 
