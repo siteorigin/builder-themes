@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "Step portraits down the grid, give a pair half a page each, or use a compact directory or text credits. Missing pictures take a monogram. Choose a stepped or inset opening.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -152,6 +152,35 @@
 			"max": 16,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"portraitShape": {
+			"type": "enum",
+			"label": "Portrait crop",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Fit the group"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				}
+			],
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "portraits"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -340,7 +369,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"portraitDrop": {
+					"css": "--team-drop",
+					"kind": "number",
+					"label": "Portrait step",
+					"description": "Offset every second portrait by a percentage of the usual step on wider screens.",
+					"min": 0,
+					"max": 150,
+					"default": 100,
+					"step": 5,
+					"presets": [
+						{
+							"label": "Level",
+							"value": 0
+						},
+						{
+							"label": "Half step",
+							"value": 50
+						},
+						{
+							"label": "Full step",
+							"value": 100
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -352,7 +407,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -366,8 +421,8 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"aspectRatio",
-				"width",
+				"objectPosition",
+				"objectFit",
 				"radius",
 				"scale",
 				"transition",
@@ -392,6 +447,35 @@
 				"maxWidth"
 			],
 			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"monogram": {
+			"nodeId": "monogram",
+			"label": "Initials",
+			"styleControls": [
+				"background",
+				"color",
+				"radius"
+			],
+			"list": "people"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"list": "people",
+			"label": "Portrait frame",
+			"styleControls": [
+				"aspectRatio",
+				"width",
+				"radius"
+			]
 		}
 	},
 	"variantAxes": {
@@ -423,6 +507,22 @@
 					"label": "Stepped in from half-way"
 				}
 			}
+		},
+		"layout": {
+			"label": "People",
+			"prop": "variant_layout",
+			"default": "portraits",
+			"options": {
+				"portraits": {
+					"label": "Stepped portraits"
+				},
+				"directory": {
+					"label": "Directory"
+				},
+				"credits": {
+					"label": "Text credits"
+				}
+			}
 		}
 	},
 	"shownWhen": {
@@ -438,5 +538,8 @@
 				]
 			}
 		]
-	}
+	},
+	"clippedPictures": [
+		"portrait"
+	]
 }
