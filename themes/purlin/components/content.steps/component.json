@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four steps, and you know what is happening at each one.",
+			"default": "We agree the work and the price with you before we start.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -140,6 +140,21 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"icons": {
+			"type": "boolean",
+			"label": "Show step icons",
+			"default": true,
+			"group": "Steps",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "espalier"
+					},
+					"effect": "hide"
+				}
+			]
 		}
 	},
 	"copyFields": [

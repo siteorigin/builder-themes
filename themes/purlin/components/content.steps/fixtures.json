@@ -413,5 +413,319 @@
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/inspection"
+			},
+			"steps": [
+				{
+					"id": "part-0",
+					"icon": "phone",
+					"title": "The first visit",
+					"description": "Tell us what is wrong and where you are."
+				},
+				{
+					"id": "part-1",
+					"icon": "calendar-check",
+					"title": "Measurements and photos",
+					"description": "We agree a time that suits you."
+				},
+				{
+					"id": "part-2",
+					"icon": "wrench",
+					"title": "A written quote",
+					"description": "You hear the price before we begin."
+				},
+				{
+					"id": "part-3",
+					"icon": "circle-check",
+					"title": "A date for the work",
+					"description": "We test the repair and clear up after ourselves."
+				},
+				{
+					"id": "part-4",
+					"icon": "phone",
+					"title": "Parts and fittings",
+					"description": "Tell us what is wrong and where you are."
+				},
+				{
+					"id": "part-5",
+					"icon": "calendar-check",
+					"title": "Work on site",
+					"description": "We agree a time that suits you."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-icons": {
+		"props": {
+			"steps": [
+				{
+					"id": "part-0",
+					"icon": "phone",
+					"title": "The first visit",
+					"description": "Tell us what is wrong and where you are."
+				},
+				{
+					"id": "part-1",
+					"icon": "calendar-check",
+					"title": "Measurements and photos",
+					"description": "We agree a time that suits you."
+				},
+				{
+					"id": "part-2",
+					"icon": "wrench",
+					"title": "A written quote",
+					"description": "You hear the price before we begin."
+				},
+				{
+					"id": "part-3",
+					"icon": "circle-check",
+					"title": "A date for the work",
+					"description": "We test the repair and clear up after ourselves."
+				},
+				{
+					"id": "part-4",
+					"icon": "phone",
+					"title": "Parts and fittings",
+					"description": "Tell us what is wrong and where you are."
+				},
+				{
+					"id": "part-5",
+					"icon": "calendar-check",
+					"title": "Work on site",
+					"description": "We agree a time that suits you."
+				}
+			],
+			"icons": false,
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/inspection"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "split"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "gone",
+					"title": "",
+					"description": "",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "note",
+					"title": "",
+					"description": "Call first so we can set a time.",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "part-0",
+					"icon": "phone",
+					"title": "The first visit",
+					"description": "Tell us what is wrong and where you are."
+				}
+			],
+			"actionLabel": "Book",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "list"
+		}
+	},
+	"incomplete-tree": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "gone",
+					"title": "",
+					"description": "",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "note",
+					"title": "",
+					"description": "Call first so we can set a time.",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "part-0",
+					"icon": "phone",
+					"title": "The first visit",
+					"description": "Tell us what is wrong and where you are."
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/inspection"
+			}
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "مراحل العمل",
+			"lead": "",
+			"steps": [
+				{
+					"id": "a-0",
+					"title": "الفحص",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-1",
+					"title": "القياسات",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-2",
+					"title": "تجهيز الأدوات",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-3",
+					"title": "الموعد",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-4",
+					"title": "التسليم",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-5",
+					"title": "المراجعة",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				}
+			],
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "inverse"
+		}
+	},
+	"tree-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "مراحل العمل",
+			"lead": "",
+			"steps": [
+				{
+					"id": "a-0",
+					"title": "الفحص",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-1",
+					"title": "القياسات",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-2",
+					"title": "تجهيز الأدوات",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-3",
+					"title": "الموعد",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-4",
+					"title": "التسليم",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				},
+				{
+					"id": "a-5",
+					"title": "المراجعة",
+					"description": "من ٠٨:٣٠–١٠:٣٠ في أيام العمل",
+					"icon": "phone"
+				}
+			],
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "espalier",
+			"tone": "muted"
+		}
+	},
+	"compact-plain": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/inspection"
+			},
+			"icons": false
+		},
+		"variants": {
+			"layout": "list"
+		}
 	}
 }

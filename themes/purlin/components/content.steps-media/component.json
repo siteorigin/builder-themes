@@ -131,6 +131,31 @@
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"openAt": {
+			"type": "number",
+			"label": "Open at step",
+			"default": 1,
+			"min": 1,
+			"max": 8,
+			"group": "Steps",
+			"description": "The first expandable step is 1. A larger number than the number of steps opens the last.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "props"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "built"
+					},
+					"effect": "hide"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -301,7 +326,21 @@
 					"min": 40,
 					"max": 66,
 					"step": 2,
-					"default": 52
+					"default": 52,
+					"presets": [
+						{
+							"value": 40,
+							"label": "Letterbox"
+						},
+						{
+							"value": 52,
+							"label": "Wide"
+						},
+						{
+							"value": 66,
+							"label": "Tall"
+						}
+					]
 				}
 			}
 		},
@@ -331,7 +370,8 @@
 				"paddingBlockStart",
 				"paddingBlockEnd",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -355,8 +395,10 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"shadow"
-			]
+				"shadow",
+				"objectPosition"
+			],
+			"list": "steps"
 		},
 		"stepFrame": {
 			"nodeId": "stepFrame",
