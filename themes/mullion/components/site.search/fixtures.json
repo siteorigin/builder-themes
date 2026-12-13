@@ -1,9 +1,9 @@
 {
 	"own-words": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A heading for this search",
-			"lead": "A sentence that says what this search finds.",
+			"eyebrow": "Journal",
+			"heading": "Find a studio note",
+			"lead": "Look up a material, maker or place.",
 			"label": "Words to look for",
 			"placeholder": "A word or phrase",
 			"buttonLabel": "Find",
@@ -14,12 +14,12 @@
 	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "A longer label that runs on past a few words",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"label": "A longer label for the search box that names what the visitor can type into it",
-			"placeholder": "A longer placeholder that may not fit the box on a phone",
-			"buttonLabel": "A longer button label"
+			"eyebrow": "Studio archive and exhibition records",
+			"heading": "Explore the archive of houses, public spaces and small objects",
+			"lead": "You can look up projects by street, year or material. For an exhibition, try the gallery name or the city where it was held.",
+			"label": "Search by project name, material, client or location",
+			"placeholder": "For example, Hackney or Douglas fir",
+			"buttonLabel": "Search all projects and exhibitions"
 		}
 	},
 	"page-title": {
@@ -75,7 +75,12 @@
 		"lang": "ar",
 		"props": {
 			"heading": "ابحث في هذا الموقع",
-			"lead": "ابحث عن صفحة بعنوانها أو بكلمات تتذكرها منها."
+			"lead": "ابحث عن صفحة بعنوانها أو بكلمات تتذكرها منها.",
+			"label": "ابحث عن",
+			"buttonLabel": "ابحث",
+			"clearLabel": "مسح البحث",
+			"emptyMessage": "اكتب كلمة للبحث عنها.",
+			"noResultsMessage": "جرّب كلمة أخرى."
 		}
 	},
 	"japanese": {
@@ -105,9 +110,9 @@
 	},
 	"handles-set": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A heading for this search",
-			"lead": "A sentence that says what this search finds.",
+			"eyebrow": "Journal",
+			"heading": "Find a studio note",
+			"lead": "Look up a material, maker or place.",
 			"label": "Words to look for",
 			"placeholder": "A word or phrase",
 			"buttonLabel": "Find",
@@ -127,6 +132,41 @@
 					"maxWidth": "20em"
 				}
 			}
+		}
+	},
+	"titles": {
+		"variants": {
+			"tone": "muted",
+			"layout": "stack"
+		},
+		"props": {
+			"heading": "Find a project",
+			"lead": "Try the town, year or name of a room.",
+			"label": "Search the archive",
+			"showExcerpts": false
+		}
+	},
+	"archive": {
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Studio archive",
+			"lead": "Photographs, journals and exhibition lists since 1998.",
+			"buttonLabel": "Search the archive",
+			"clearLabel": "Clear the current search and start again"
+		}
+	},
+	"spaced": {
+		"props": {
+			"heading": " ",
+			"lead": "",
+			"label": "  ",
+			"clearLabel": " ",
+			"buttonLabel": " ",
+			"noResultsMessage": "  ",
+			"emptyMessage": " "
 		}
 	}
 }
