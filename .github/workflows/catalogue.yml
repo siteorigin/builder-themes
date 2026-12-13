@@ -3,9 +3,12 @@ name: Catalogue
 # Publishes signed theme releases and the signed catalogue index to the theme catalogue: the R2 bucket served at
 # https://themes.siteorigin.com/ (siteorigin/builder#4978), which SiteOrigin Builder reads its themes from.
 #
-# Publishing (a manual dispatch of `develop` naming a Sopack release run): the releases that run signed and `/release`
-# verified are published as they are, never rebuilt, since a version is published once and another build of it could
-# differ. `npm run catalogue` (scripts/catalogue.ts) builds the next index from the one published now and those
+# Publishing (a manual dispatch of `develop` naming a Sopack release run): the releases that run signed and its own
+# `verify` job verified are published as they are, never rebuilt, since a version is published once and another build
+# of it could differ. A run is refused unless that job (`Verify signed releases`) passed and uploaded its result,
+# `sopack-verification`, while it ran; the releases published are the `sopack-release` artifact it names, by ID, and
+# only if its bytes are the digest it verified, each release one for one with a verified row
+# (.claude/skills/release/scripts/verified.mjs). `npm run catalogue` (scripts/catalogue.ts) builds the next index from the one published now and those
 # releases, checks each from its own archive, and signs it with the catalogue key; scripts/catalogue-upload.ts writes
 # each new archive and cover to its content-addressed path where nothing is, then the index, only over the index it was
 # built from. It runs in `theme-release`, the environment that holds the catalogue key for publishing, which allows
@@ -87,7 +90,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: The release run's signed releases
+      # The run, and the result of its `verify` job: that job passed in the run's latest attempt, and uploaded the one
+      # `sopack-verification` artifact while it ran. Only that job uploads it, and only when every check passed; a
+      # build job that took the name first would have failed its upload, and with it the job and the run.
+      - name: The release run passed its verification
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_RUN: ${{ inputs.release_run }}
@@ -100,15 +106,48 @@ jobs:
           test "$(jq -r .head_branch <<<"$run")" = develop || { echo "::error::Run $RELEASE_RUN is not of develop."; exit 1; }
           test "$(jq -r .conclusion <<<"$run")" = success || { echo "::error::Run $RELEASE_RUN did not succeed."; exit 1; }
           echo "head_sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN" --jq .head_sha)" >> "$GITHUB_ENV"
-          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN/artifacts" --jq '.artifacts[] | select(.name == "sopack-release" and (.expired | not)) | .id')
-          test -n "$id" || { echo "::error::Run $RELEASE_RUN has no sopack-release artifact (or it expired)."; exit 1; }
+          job=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN/jobs?per_page=100" --jq '.jobs[]' \
+            | jq -cs '[.[] | select(.name == "Verify signed releases")]')
+          jq -e 'length == 1 and .[0].status == "completed" and .[0].conclusion == "success"' <<<"$job" > /dev/null \
+            || { echo "::error::Run $RELEASE_RUN's verification did not pass (or it has none): it is not published."; exit 1; }
+          started=$(jq -r '.[0].started_at' <<<"$job")
+          completed=$(jq -r '.[0].completed_at' <<<"$job")
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN/artifacts?per_page=100" --jq '.artifacts[]' \
+            | jq -cs '[.[] | select(.name == "sopack-verification")]')
+          jq -e --arg from "$started" --arg to "$completed" \
+            'length == 1 and (.[0].expired | not) and .[0].created_at >= $from and .[0].created_at <= $to' <<<"$found" > /dev/null \
+            || { echo "::error::Run $RELEASE_RUN has no sopack-verification uploaded by its verify job (or it expired)."; exit 1; }
+          mkdir -p .tmp/publish/verification
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$(jq -r '.[0].id' <<<"$found")/zip" > .tmp/publish/verification.zip
+          unzip -q .tmp/publish/verification.zip -d .tmp/publish/verification
+          jq -e --argjson run "$RELEASE_RUN" '.ok == true and .run == $run' .tmp/publish/verification/verification.json > /dev/null \
+            || { echo "::error::Run $RELEASE_RUN's verification is not a pass of that run."; exit 1; }
+          jq -r '.lines[]' .tmp/publish/verification/verification.json
+      # The artifact the verification checked, by its ID, and only if its bytes are the digest it checked.
+      - name: The verified releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN: ${{ inputs.release_run }}
+        run: |
+          id=$(jq -r '.artifact.id' .tmp/publish/verification/verification.json)
+          digest=$(jq -r '.artifact.digest' .tmp/publish/verification/verification.json)
+          case "$id" in *[!0-9]*|'') echo "::error::The verification names no sopack-release artifact."; exit 1 ;; esac
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::The verification gives no SHA-256 for its artifact."; exit 1; }
+          meta=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq '{name, expired, run: .workflow_run.id}')
+          jq -e --argjson run "$RELEASE_RUN" '.name == "sopack-release" and .expired == false and .run == $run' <<<"$meta" > /dev/null \
+            || { echo "::error::Artifact $id is not run $RELEASE_RUN's sopack-release (or it expired)."; exit 1; }
           mkdir -p .tmp/publish/releases
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > .tmp/publish/releases.zip
+          test "$(sha256sum .tmp/publish/releases.zip | cut -d ' ' -f 1)" = "$digest" \
+            || { echo "::error::Artifact $id is not the bytes that were verified."; exit 1; }
           unzip -q .tmp/publish/releases.zip -d .tmp/publish/releases
           ls .tmp/publish/releases
       # Each release was built from the run's own commit and that commit's Builder pin: release.json is not signed, so
-      # what it says of its source is held to the run.
+      # what it says of its source is held to the run. And each is one the verification passed, signed under this
+      # environment's key ID, with nothing published that it did not verify.
       - name: The releases are the run's own
+        env:
+          SOPACK_RELEASE_KEY_ID: ${{ vars.SOPACK_RELEASE_KEY_ID }}
         run: |
           git fetch --quiet --depth 1 origin "$head_sha"
           pin=$(git rev-parse "$head_sha:builder")
@@ -117,6 +156,9 @@ jobs:
             test "$(jq -r .source.builder "$record")" = "$pin" || { echo "::error::$record was not built on the run's Builder pin $pin."; exit 1; }
           done
           echo "Every release was built from $head_sha on Builder $pin."
+          test -n "$SOPACK_RELEASE_KEY_ID" || { echo "::error::The environment names no SOPACK_RELEASE_KEY_ID."; exit 1; }
+          node .claude/skills/release/scripts/verified.mjs .tmp/publish/verification \
+            --commit "$head_sha" --builder "$pin" --key-id "$SOPACK_RELEASE_KEY_ID" --releases .tmp/publish/releases
       - name: The index published now
         id: current
         env:
