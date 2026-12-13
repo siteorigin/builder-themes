@@ -1,8 +1,5 @@
 <script>
-	/**
-	 * Page introduction: the title of an inner page with an eyebrow and a line of copy, set against the start edge on a
-	 * soft band, shorter than a hero, with an optional breadcrumb above it that leads back up to Home.
-	 */
+	/** Title and description, kept in a reading column or paired along one line on the site grid. */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
@@ -14,6 +11,11 @@
 		headingLevel = 'h1',
 		lead = 'The designer who measures your kitchen also draws the plans and meets the joiner on site.',
 		variant_tone = 'muted',
+		variant_layout = 'default',
+		titleSize = 'regular',
+		headingEntrance = 'none',
+		showRule = false,
+		ruleColor = 'var(--so-color-accent)',
 		showBreadcrumbs = false,
 		so_text,
 		so_editing = false,
@@ -36,35 +38,51 @@
 </script>
 
 <section
-	class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]}
+	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, so_o?.root, className]}
 	hidden={!so_editing && !steps.length && !has(eyebrow) && !has(heading) && !has(lead)}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['intro__inner', so_o?.container]}>
 		<div class={['intro__content', so_o?.content]}>
-			{#if steps.length}
-				<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-				<nav class="intro__breadcrumb" aria-labelledby={nameId}>
-					<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-					<ol class="intro__crumbs">
-						{#each steps as step, i (i)}
-							<li class="intro__crumb">
-								{#if i < steps.length - 1}
-									<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a><span class="intro__crumb-sep" aria-hidden="true">/</span>
-								{:else}
-									<span aria-current="page">{step.name}</span>
-								{/if}
-							</li>
-						{/each}
-					</ol>
-				</nav>
+			{#if steps.length || has(eyebrow) || has(heading)}
+				<div class={['intro__title', so_o?.title]}>
+					{#if steps.length}
+						<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+						<nav class={['intro__breadcrumb', so_o?.breadcrumb]} aria-labelledby={nameId}>
+							<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+							<ol class="intro__crumbs">
+								{#each steps as step, i (i)}
+									<li class="intro__crumb">
+										{#if i < steps.length - 1}
+											<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a><span class="intro__crumb-sep" aria-hidden="true">/</span>
+										{:else}
+											<span aria-current="page">{step.name}</span>
+										{/if}
+									</li>
+								{/each}
+							</ol>
+						</nav>
+					{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element
+							this={headingLevel}
+							class={['intro__heading', so_o?.heading]}
+							data-so-text={so_text?.('heading')}
+							data-appear={headingEntrance === 'words' ? 'words' : undefined}
+						>{heading}</svelte:element>
+					{/if}
+				</div>
 			{/if}
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+			{#if has(lead)}
+				<div class={['intro__description', so_o?.description]}>
+					<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>
+				</div>
 			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
+		{#if showRule && (steps.length || has(eyebrow) || has(heading) || has(lead))}
+			<hr class="intro__rule" aria-hidden="true" style:border-color={ruleColor} />
+		{/if}
 	</div>
 </section>
 
@@ -92,14 +110,32 @@
 	}
 
 	.intro__content {
+		--intro-share: 7;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		max-width: min(100%, 49rem);
 	}
 
+	.intro__title {
+		container: page-title / inline-size;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.intro__rule {
+		border: 0;
+		border-block-start: 1px solid;
+		opacity: 0.75;
+		width: 100%;
+		margin: 0;
+		margin-block-start: var(--so-space-xl);
+	}
+
 	/* The breadcrumb: small and quiet above the eyebrow, each step a link back up, wrapping between steps on a phone. */
 	.intro__breadcrumb {
+		color: var(--so-color-muted);
 		margin-block-end: var(--so-space-2xs);
 		font-size: var(--so-text-small-size);
 		line-height: 1.5;
@@ -124,22 +160,18 @@
 		min-width: 44px;
 		min-height: 44px;
 		align-content: center;
-		color: var(--so-color-muted);
+		color: inherit;
 		text-decoration: underline;
 		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 		text-underline-offset: 0.2em;
 	}
-	.intro__crumb-sep {
-		color: var(--so-color-muted);
-	}
-	:where(.intro--tone-inverse) .intro__crumb-link,
-	:where(.intro--tone-inverse) .intro__crumb-sep {
+	:where(.intro--tone-inverse) .intro__breadcrumb {
 		color: var(--so-color-on-inverse);
 	}
 	@media (hover: hover) {
 		.intro__crumb-link:where(:hover) {
-			color: inherit;
 			text-decoration-color: currentColor;
+			text-decoration-thickness: 0.14em;
 		}
 	}
 
@@ -165,7 +197,35 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 
-	.intro__lead:where(:not(:first-child)) {
+	:where(.intro--size-compact) .intro__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+
+	:where(.intro--size-large) .intro__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+	}
+
+	/* A large text setting can leave the title less than a phone's usual width. */
+	@container page-title (max-width: 18rem) {
+		.intro__heading {
+			font-size: min(var(--so-text-h1-size), calc(var(--so-text-h3-size) * 1.25));
+		}
+		:where(.intro--size-compact) .intro__heading {
+			font-size: min(var(--so-text-h2-size), var(--so-text-h3-size));
+		}
+	}
+
+	.intro__description:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-xs);
 	}
 	.intro__lead {
@@ -184,8 +244,50 @@
 	}
 
 	@media (min-width: 1024px) {
-		.intro__lead:where(:not(:first-child)) {
+		.intro__description:where(:not(:first-child)) {
 			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	:where(.intro--layout-centered) .intro__content,
+	:where(.intro--layout-reading) .intro__content {
+		margin-inline: auto;
+	}
+	:where(.intro--layout-centered) .intro__content,
+	:where(.intro--layout-centered) .intro__title {
+		align-items: center;
+		text-align: center;
+		text-wrap: balance;
+	}
+	:where(.intro--layout-centered) .intro__crumbs {
+		justify-content: center;
+	}
+	:where(.intro--layout-reading) .intro__content,
+	:where(.intro--layout-reading) .intro__rule {
+		max-width: var(--so-container-reading);
+		margin-inline: auto;
+	}
+	:where(.intro--layout-split) .intro__content {
+		max-width: 100%;
+	}
+	/* Measure the space the copy actually has, including a width set on the Copy
+	   part. Only make more tracks when the title and the description both fit. */
+	:where(.intro--layout-split) .intro__content:where(:has(.intro__heading):has(.intro__lead)) {
+		--intro-columns: max(2, var(--so-grid-columns));
+		--intro-span: round(max(1, min(var(--intro-columns) - 1, var(--intro-columns) * var(--intro-share) / 12)), 1);
+		container: intro / inline-size;
+		display: grid;
+		grid-auto-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		align-items: end;
+	}
+	@container intro (min-width: 44rem) {
+		.intro__title {
+			grid-column: 1 / span var(--intro-span);
+		}
+		.intro__description {
+			grid-column: calc(var(--intro-span) + 1) / span calc(var(--intro-columns) - var(--intro-span));
+			margin-block-start: 0;
 		}
 	}
 </style>

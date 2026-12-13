@@ -16,6 +16,11 @@
 		lead = 'A sentence that says what this page covers.',
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
+		variant_layout = 'default',
+		titleSize = 'regular',
+		headingEntrance = 'none',
+		showRule = false,
+		ruleColor = 'var(--so-color-accent)',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -36,33 +41,44 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
-				{#if steps.length}
-					<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-					<nav class="intro__breadcrumb" aria-labelledby={nameId}>
-						<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-						<ol class="intro__crumbs">
-							{#each steps as step, i (i)}
-								<li class="intro__crumb">
-									{#if i < steps.length - 1}
-										<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
-									{:else}
-										<span aria-current="page">{step.name}</span>
-									{/if}
-								</li>
-							{/each}
-						</ol>
-					</nav>
+				{#if steps.length || has(eyebrow) || has(heading)}
+					<div class={['intro__title', so_o?.title]}>
+						{#if steps.length}
+							<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+							<nav class={['intro__breadcrumb', so_o?.breadcrumb]} aria-labelledby={nameId}>
+								<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+								<ol class="intro__crumbs">
+									{#each steps as step, i (i)}
+										<li class="intro__crumb">
+											{#if i < steps.length - 1}
+												<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
+											{:else}
+												<span aria-current="page">{step.name}</span>
+											{/if}
+										</li>
+									{/each}
+								</ol>
+							</nav>
+						{/if}
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-appear={headingEntrance === 'words' ? 'words' : undefined} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+					</div>
 				{/if}
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if has(lead)}
+					<div class={['intro__description', so_o?.description]}>
+						<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+		{/if}
+		{#if showRule && (steps.length || has(eyebrow) || has(heading) || has(lead))}
+			<hr class="intro__rule" aria-hidden="true" style:border-color={ruleColor} />
 		{/if}
 	</div>
 </section>
@@ -85,5 +101,23 @@
 	:where(.intro--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	:where(.intro__content) {
+		--intro-share: 7;
+	}
+	@media (min-width: 768px) {
+		:where(.intro--layout-split .intro__content:has(> .intro__title + .intro__lead)) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.intro__content > .intro__title) {
+			grid-column: span var(--intro-share);
+			min-width: 0;
+		}
+		:where(.intro__content > .intro__description) {
+			grid-column: span calc(12 - var(--intro-share));
+			min-width: 0;
+		}
 	}
 </style>

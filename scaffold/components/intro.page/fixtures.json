@@ -9,5 +9,17 @@
 		"props": {
 			"lead": ""
 		}
+	},
+	"reading": {
+		"props": { "titleSize": "compact" },
+		"variants": { "layout": "reading" }
+	},
+	"centred": {
+		"props": { "showRule": true },
+		"variants": { "layout": "centered" }
+	},
+	"columns": {
+		"props": { "showBreadcrumbs": true },
+		"variants": { "layout": "split" }
 	}
 }

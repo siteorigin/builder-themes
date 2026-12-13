@@ -89,5 +89,178 @@
       "eyebrow": { "base": { "color": { "token": "color.accent" } } },
       "lead": { "base": { "color": { "token": "color.on-inverse" } } }
     }
+  },
+  "display": {
+    "props": { "eyebrow": "", "heading": "Visiting the studio", "lead": "", "titleSize": "large", "headingEntrance": "words" },
+    "variants": { "tone": "inverse" }
+  },
+  "reading": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Room by room",
+      "heading": "The kitchen",
+      "lead": "A plan for a busy morning, a long lunch and a quiet supper."
+    },
+    "variants": { "layout": "reading", "tone": "default" }
+  },
+  "reading-long": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Notes from the workshop and the houses we visit in Millbrook",
+      "heading": "How we plan a kitchen when the only place to sit down together is the end of the counter",
+      "lead": "Three ways to use the space under a window, with working drawings, a list of materials and notes from the joiner about where to leave room for the heating pipes.",
+      "titleSize": "compact",
+      "showRule": true
+    },
+    "variants": { "layout": "reading", "tone": "inverse" }
+  },
+  "centered": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Three people at one table",
+      "lead": "We bring plans, cloth and material samples. You bring the questions about your room."
+    },
+    "variants": { "layout": "centered" }
+  },
+  "centered-trail": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Room by room",
+      "heading": "The kitchen",
+      "lead": "A plan for a busy morning, a long lunch and a quiet supper.",
+      "showRule": true,
+      "ruleColor": { "token": "color.on-inverse" }
+    },
+    "variants": { "layout": "centered", "tone": "inverse" }
+  },
+  "centered-long": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Notes from the workshop and the houses we visit in Millbrook",
+      "heading": "How we plan a kitchen when the only place to sit down together is the end of the counter",
+      "lead": "Three ways to use the space under a window, with working drawings, a list of materials and notes from the joiner about where to leave room for the heating pipes."
+    },
+    "variants": { "layout": "centered" }
+  },
+  "centered-cjk": {
+    "lang": "ja",
+    "props": { "eyebrow": "設計室", "heading": "家族が集まる食卓を中心に", "lead": "朝の光が届く場所に、いつもの椅子を置いてみる。", "titleSize": "regular" },
+    "variants": { "layout": "centered" }
+  },
+  "compact": {
+    "props": { "eyebrow": "", "heading": "Visiting the studio", "lead": "", "titleSize": "compact" },
+    "variants": { "layout": "reading", "tone": "muted" }
+  },
+  "paired": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Room by room",
+      "heading": "The kitchen",
+      "lead": "A plan for a busy morning, a long lunch and a quiet supper.",
+      "titleSize": "large"
+    },
+    "variants": { "layout": "split" }
+  },
+  "paired-no-lead": {
+    "props": { "eyebrow": "", "heading": "Visiting the studio", "lead": "" },
+    "variants": { "layout": "split" }
+  },
+  "paired-no-heading": {
+    "props": { "eyebrow": "", "heading": "", "lead": "We take on a small number of rooms each season.", "showBreadcrumbs": true },
+    "variants": { "layout": "split" }
+  },
+  "paired-bare": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "showRule": true },
+    "variants": { "layout": "split" }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Three people at one table",
+      "lead": "We bring plans, cloth and material samples. You bring the questions about your room.",
+      "showRule": false
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "content": { "base": { "var:titleShare": 5 } } }
+  },
+  "split-most": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Notes from the workshop and the houses we visit in Millbrook",
+      "heading": "How we plan a kitchen when the only place to sit down together is the end of the counter",
+      "lead": "Three ways to use the space under a window, with working drawings, a list of materials and notes from the joiner about where to leave room for the heating pipes.",
+      "ruleColor": { "token": "color.brand" }
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "content": { "base": { "var:titleShare": 8 } } }
+  },
+  "split-equal": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Notes from the workshop and the houses we visit in Millbrook",
+      "heading": "How we plan a kitchen when the only place to sit down together is the end of the counter",
+      "lead": "Three ways to use the space under a window, with working drawings, a list of materials and notes from the joiner about where to leave room for the heating pipes.",
+      "titleSize": "compact"
+    },
+    "variants": { "layout": "split", "tone": "inverse" },
+    "overrides": { "content": { "base": { "var:titleShare": 6 } } }
+  },
+  "paired-rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "زيارة الاستوديو",
+      "heading": "ثلاثة مصممين حول طاولة واحدة",
+      "lead": "أحضر مخططًا أو صورة للغرفة وسنفكر معًا في مكان الأثاث.",
+      "showBreadcrumbs": true
+    },
+    "variants": { "layout": "split", "tone": "inverse" }
+  },
+  "paired-long": {
+    "props": {
+      "heading": "FernwoodArchitecturalRestorationPartnership",
+      "eyebrow": "Projects",
+      "lead": "Details and drawings are available from fernwoodarchitecturalrestoration@example.com.",
+      "showRule": true
+    },
+    "variants": { "layout": "split" }
+  },
+  "paired-narrow": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Three people at one table",
+      "lead": "We bring plans, cloth and material samples. You bring the questions about your room."
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "container": { "base": { "maxWidth": "24rem" } } }
+  },
+  "narrow-copy": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Notes from the workshop and the houses we visit in Millbrook",
+      "heading": "How we plan a kitchen when the only place to sit down together is the end of the counter",
+      "lead": "Three ways to use the space under a window, with working drawings, a list of materials and notes from the joiner about where to leave room for the heating pipes."
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "content": { "base": { "maxWidth": "22rem" } } }
+  },
+  "every-handle": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Three people at one table",
+      "lead": "We bring plans, cloth and material samples. You bring the questions about your room.",
+      "showRule": true,
+      "showBreadcrumbs": true
+    },
+    "variants": { "layout": "split", "tone": "inverse" },
+    "overrides": {
+      "content": { "base": { "rowGap": "2rem", "var:titleShare": 8 } },
+      "root": { "base": { "paddingBlock": "3rem", "minHeight": "24rem" } },
+      "title": { "base": { "gap": "1.5rem" } },
+      "container": { "base": { "maxWidth": "47rem" } },
+      "heading": { "base": { "maxWidth": "26rem" } },
+      "lead": { "base": { "maxWidth": "22rem" } },
+      "description": { "base": { "paddingInline": "0.875rem" } },
+      "breadcrumb": { "base": { "color": { "token": "color.accent" } } }
+    }
   }
 }

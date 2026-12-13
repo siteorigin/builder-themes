@@ -16,8 +16,8 @@
 	},
 	"intro.page": {
 		"check": "static",
-		"shipped": "e80dd3cbac52aa180395ef7f2cd8da05016769190d5c460ff09e7bcec6ecd604",
-		"unmarked": "5f4b5316c586d3e6532b89c58e28b1fb40c466bd755bafb1c338975a793d8135"
+		"shipped": "b739277c04607e37f013f6397b2b3ccea8662c74e93a1b894f5065a27b02d4bc",
+		"unmarked": "70c10ac0934765a56aaab0cfd8f9e6780ca946746bad157b617e4cb9a0dc18e5"
 	},
 	"content.text": {
 		"check": "static",
