@@ -176,24 +176,25 @@
 		// The widest row's content (the content width), less a little for words wider than the estimate takes them.
 		const room = 1160 - 16;
 		// The brand: the name in the display face, the logo at most 12rem beside it, or the house icon's square.
-		const brand = (nameShown ? chars(name) * 12.5 : 0) + (logo?.src ? 192 + (nameShown ? 12 : 0) : 0) || 44;
+		const brand = Math.max(44, (nameShown ? chars(name) * 12.5 : 0) + (logo?.src ? 192 + (nameShown ? 12 : 0) : 0));
 		// Each link: its words, its padding, and a dropdown's button; the list's gap between them (wider on a row of their own).
 		const between = arrangement === 'below' ? 16 : 8;
 		const links = groups.length ? groups.reduce((sum, { item, children }) => sum + chars(item?.label) * 7.6 + 24 + (children.length ? 20 : 0), 0) + (groups.length - 1) * between : 0;
 		// The action: its words and padding (an outlined one is the visit card, with more), a long label at most 14rem in two lines.
 		const action = ctaShown ? (ctaLong ? 224 : chars(ctaLabel) * 7.7 + (ctaStyle === 'secondary' ? 50 : 34)) : 0;
-		const search = searchRoute ? chars(text().searchLink) * 7.6 + 44 : 0;
+		// The search and phone links' words beside their icons, padded while the number shows its words.
+		const search = (padded) => (searchRoute ? chars(text().searchLink) * 7.6 + 28 + (padded ? 16 : 0) : 0);
 		const phone = phoneShown ? chars(phoneLabel) * 7.8 + 44 : 0;
-		/** The row's width with the phone link this wide: each part, the brand's margin and the gap before each control. */
-		const width = (call) => {
-			const controls = [search, call, action].filter(Boolean);
+		/** The row's width with or without the number's words: each part, and the brand's margin and the gap before each other part. */
+		const width = (words) => {
+			const controls = [search(words), words ? phone : phoneShown ? 44 : 0, action].filter(Boolean);
 			const top = brand + controls.reduce((sum, w) => sum + 16 + w, 0);
 			// Links on a ruled row of their own beneath, which starts a little before the content's edge.
 			if (arrangement === 'below') return Math.max(top, links - 12);
-			return top + (links ? 16 + 16 + links : 0);
+			return top + 16 + (links ? links + 16 : 0);
 		};
-		if (width(phone) <= room) return 'row';
-		if (phoneShown && width(44) <= room) return 'icon';
+		if (width(true) <= room) return 'row';
+		if (phoneShown && width(false) <= room) return 'icon';
 		return 'menu';
 	});
 	// What the row measured as, once the script has measured it: 'row' (everything on one line), 'icon' (on one line
@@ -205,7 +206,7 @@
 	const arranged = $derived(fit ?? estimate);
 	const compact = $derived(hasMenu && arranged === 'menu');
 	// A row with no links to fold that still cannot hold the number's words shows its icon.
-	const phoneIcon = $derived(arranged === 'icon' || (!hasMenu && arranged === 'menu'));
+	const phoneIcon = $derived(arranged === 'icon' || (!hasMenu && phoneShown && arranged === 'menu'));
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
