@@ -76,6 +76,10 @@
 					"group": ""
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"two-columns": {
@@ -267,7 +271,7 @@
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "Which part of your family’s financial life would you like to talk about first?",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"items": [
 				{
@@ -276,7 +280,7 @@
 						"type": "url",
 						"target": "https://example.com/first-page"
 					},
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"title": "A first conversation with your planner, the papers to bring with you and how we will use them",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"image": {
 						"assetId": null,
@@ -359,18 +363,18 @@
 	},
 	"one-item": {
 		"props": {
-			"heading": "Start here",
+			"heading": "Before we meet",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/how-we-work"
+						"target": "https://example.com/services"
 					},
-					"title": "How we work",
-					"description": "What happens at a first conversation, and what we do before the second.",
+					"title": "I want to plan ahead",
+					"description": "Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:family-porch",
 						"alt": ""
 					},
 					"group": ""
@@ -380,7 +384,6 @@
 	},
 	"empty": {
 		"props": {
-			"heading": "A heading for this section",
 			"items": []
 		}
 	},
@@ -420,6 +423,885 @@
 		},
 		"variants": {
 			"layout": "two-columns"
+		}
+	},
+	"intro-alone": {
+		"props": {
+			"heading": "More from our practice",
+			"items": []
+		}
+	},
+	"one-door": {
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/after-a-death"
+					},
+					"title": "Someone has died",
+					"description": "What needs doing in the first days, what can wait, and how we can help the executors.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"only-titles": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		},
+		"props": {
+			"showDescriptions": false,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"title": "I want to plan ahead",
+					"description": "Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/after-a-death"
+					},
+					"title": "Someone has died",
+					"description": "What needs doing in the first days, what can wait, and how we can help the executors.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"contents": {
+		"variants": {
+			"layout": "contents",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Our guides",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"title": "How we work",
+					"description": "What happens at a first conversation, and what we do before the second.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"title": "How we are paid",
+					"description": "A fixed fee for the plan, then a yearly fee you agree before we start.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"title": "Our advisers",
+					"description": "The planners and support team you would meet.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, and how to make your income last.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Services"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/estate"
+					},
+					"title": "Estate planning",
+					"description": "Wills, trusts and gifts, arranged with your solicitor.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Services"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					},
+					"title": "Important information",
+					"description": "Our registration, complaints procedure and privacy notice.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Regulatory"
+				}
+			]
+		}
+	},
+	"many-topics": {
+		"variants": {
+			"layout": "contents",
+			"tone": "default"
+		},
+		"props": {
+			"heading": "All our guides",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "First savings",
+					"group": "Starting a family",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Childcare costs",
+					"group": "Starting a family",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The family budget",
+					"group": "Starting a family",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Moving house",
+					"group": "Starting a family",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Changing jobs",
+					"group": "At work",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-5"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Leaving a partnership",
+					"group": "At work",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-6"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Company pensions",
+					"group": "At work",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-7"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Time out from work",
+					"group": "At work",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-8"
+					}
+				},
+				{
+					"id": "item-9",
+					"title": "Hiring a director",
+					"group": "Running a company",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-9"
+					}
+				},
+				{
+					"id": "item-10",
+					"title": "Moving offices",
+					"group": "Running a company",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-10"
+					}
+				},
+				{
+					"id": "item-11",
+					"title": "Keeping records",
+					"group": "Running a company",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-11"
+					}
+				},
+				{
+					"id": "item-12",
+					"title": "Selling the company",
+					"group": "Running a company",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-12"
+					}
+				},
+				{
+					"id": "item-13",
+					"title": "Retirement dates",
+					"group": "Retirement",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-13"
+					}
+				},
+				{
+					"id": "item-14",
+					"title": "Income and spending",
+					"group": "Retirement",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-14"
+					}
+				},
+				{
+					"id": "item-15",
+					"title": "Pension statements",
+					"group": "Retirement",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-15"
+					}
+				},
+				{
+					"id": "item-16",
+					"title": "Taking time to travel",
+					"group": "Retirement",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-16"
+					}
+				},
+				{
+					"id": "item-17",
+					"title": "Adapting the house",
+					"group": "Care at home",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-17"
+					}
+				},
+				{
+					"id": "item-18",
+					"title": "Finding support",
+					"group": "Care at home",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-18"
+					}
+				},
+				{
+					"id": "item-19",
+					"title": "Help with paperwork",
+					"group": "Care at home",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-19"
+					}
+				},
+				{
+					"id": "item-20",
+					"title": "Moving closer to family",
+					"group": "Care at home",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-20"
+					}
+				},
+				{
+					"id": "item-21",
+					"title": "Gifts",
+					"group": "Leaving a legacy",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-21"
+					}
+				},
+				{
+					"id": "item-22",
+					"title": "Making a will",
+					"group": "Leaving a legacy",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-22"
+					}
+				},
+				{
+					"id": "item-23",
+					"title": "Your family papers",
+					"group": "Leaving a legacy",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-23"
+					}
+				},
+				{
+					"id": "item-24",
+					"title": "Who to contact",
+					"group": "Leaving a legacy",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-24"
+					}
+				}
+			],
+			"filterLabel": "Choose a topic",
+			"allLabel": "Every guide",
+			"countLabel": "Showing {count} of {total} guides"
+		}
+	},
+	"numbered-descriptions": {
+		"variants": {
+			"layout": "contents",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Find a service",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"title": "How we work",
+					"description": "What happens at a first conversation, and what we do before the second.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"title": "How we are paid",
+					"description": "A fixed fee for the plan, then a yearly fee you agree before we start.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"title": "Our advisers",
+					"description": "The planners and support team you would meet.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, and how to make your income last.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Services"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/estate"
+					},
+					"title": "Estate planning",
+					"description": "Wills, trusts and gifts, arranged with your solicitor.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Services"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					},
+					"title": "Important information",
+					"description": "Our registration, complaints procedure and privacy notice.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Regulatory"
+				}
+			],
+			"showDescriptions": true,
+			"categoryFilter": "menu"
+		}
+	},
+	"no-filter": {
+		"props": {
+			"heading": "Our work",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"title": "How we work",
+					"description": "What happens at a first conversation, and what we do before the second.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"title": "How we are paid",
+					"description": "A fixed fee for the plan, then a yearly fee you agree before we start.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"title": "Our advisers",
+					"description": "The planners and support team you would meet.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, and how to make your income last.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Services"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/estate"
+					},
+					"title": "Estate planning",
+					"description": "Wills, trusts and gifts, arranged with your solicitor.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Services"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					},
+					"title": "Important information",
+					"description": "Our registration, complaints procedure and privacy notice.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Regulatory"
+				}
+			],
+			"categoryFilter": "none",
+			"showPictures": false
+		}
+	},
+	"two-groups": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Find an office",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"title": "Winchester",
+					"description": "",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"group": "England"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/after-a-death"
+					},
+					"title": "Oxford",
+					"description": "",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": ""
+					},
+					"group": "England"
+				},
+				{
+					"id": "item-3",
+					"title": "Cardiff",
+					"description": "Open on Mondays and Thursdays.",
+					"group": "Wales",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/cardiff"
+					},
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+					}
+				}
+			],
+			"categoryFilter": "buttons"
+		}
+	},
+	"long-words": {
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Documents",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "IndependentPartnershipInformationAndReferencePapersIndependentPartnershipInformationAndReferencePapersIndependentPartnershipInformationAndReferencePapers",
+					"description": "JanuaryReviewJanuaryReviewJanuaryReviewJanuaryReviewJanuaryReviewJanuaryReviewJanuaryReviewJanuaryReviewJanuaryReviewJanuaryReviewJanuaryReviewJanuaryReview",
+					"group": "CurrentPublicationsCurrentPublicationsCurrentPublicationsCurrentPublications",
+					"image": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/current"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Last year’s papers",
+					"group": "Archive",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					}
+				}
+			]
+		}
+	},
+	"unfinished": {
+		"variants": {
+			"layout": "contents"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Childcare costs",
+					"group": "Starting a family",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "No link",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Company pensions",
+					"group": "At work",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide-7"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "المكتبة",
+			"heading": "قبل اللقاء الأول",
+			"lead": "نرحب بكم من الأحد إلى الخميس ٩:٠٠–١٦:٠٠.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "الوثائق المطلوبة",
+					"description": "أحضر معك ما تيسر من وثائقك.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "غرفة الملفات"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/papers"
+					},
+					"group": "الوثائق"
+				},
+				{
+					"id": "item-2",
+					"title": "حجز موعد",
+					"description": "وقت استقبال الزوار ١٦:٣٠–١٧:٣٠.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "مقعدان في المكتب"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"group": "المكتب"
+				},
+				{
+					"id": "item-3",
+					"title": "عناوين مكاتبنا",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/places"
+					},
+					"group": "المكتب"
+				}
+			],
+			"filterLabel": "اختر التصنيف",
+			"allLabel": "كل الصفحات",
+			"countLabel": "عدد الصفحات المعروضة {count} من {total}"
+		}
+	},
+	"arabic-contents": {
+		"lang": "ar",
+		"variants": {
+			"layout": "contents",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "المكتبة",
+			"heading": "قبل اللقاء الأول",
+			"lead": "نرحب بكم من الأحد إلى الخميس ٩:٠٠–١٦:٠٠.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "الوثائق المطلوبة",
+					"description": "أحضر معك ما تيسر من وثائقك.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "غرفة الملفات"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/papers"
+					},
+					"group": "الوثائق"
+				},
+				{
+					"id": "item-2",
+					"title": "حجز موعد",
+					"description": "وقت استقبال الزوار ١٦:٣٠–١٧:٣٠.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "مقعدان في المكتب"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"group": "المكتب"
+				},
+				{
+					"id": "item-3",
+					"title": "عناوين مكاتبنا",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/places"
+					},
+					"group": "المكتب"
+				}
+			],
+			"categoryFilter": "menu",
+			"filterLabel": "اختر التصنيف",
+			"allLabel": "كل الصفحات",
+			"countLabel": "عدد الصفحات المعروضة {count} من {total}"
+		}
+	},
+	"arabic-doors": {
+		"lang": "ar",
+		"variants": {
+			"layout": "two-columns",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "المكتبة",
+			"heading": "قبل اللقاء الأول",
+			"lead": "نرحب بكم من الأحد إلى الخميس ٩:٠٠–١٦:٠٠.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "الوثائق المطلوبة",
+					"description": "أحضر معك ما تيسر من وثائقك.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "غرفة الملفات"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/papers"
+					},
+					"group": "الوثائق"
+				},
+				{
+					"id": "item-2",
+					"title": "حجز موعد",
+					"description": "وقت استقبال الزوار ١٦:٣٠–١٧:٣٠.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "مقعدان في المكتب"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"group": "المكتب"
+				},
+				{
+					"id": "item-3",
+					"title": "عناوين مكاتبنا",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/places"
+					},
+					"group": "المكتب"
+				}
+			],
+			"showPictures": false,
+			"filterLabel": "اختر التصنيف",
+			"allLabel": "كل الصفحات",
+			"countLabel": "عدد الصفحات المعروضة {count} من {total}"
 		}
 	}
 }
