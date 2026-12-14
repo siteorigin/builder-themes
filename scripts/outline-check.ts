@@ -21,8 +21,8 @@
  * Each text is known by its field and item, as the marker names it, and words the outline holds itself by its node
  * (`@<node>`). A difference is `<field>: <problem>`, the field as the outline binds it and without its item. The order
  * is held for the texts both mark. What the server's HTML cannot say is not checked: words the stylesheet hides (a
- * caption whose picture is missing), and, in a section not given the hook, words the page shows that the outline
- * leaves out.
+ * caption whose picture is missing); in a section not given the hook, words the page shows that the outline leaves
+ * out; and, for an item's words found by what they say, which item they are in, where the markup names no part of it.
  */
 import type { ComponentDefinition, GraphNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
@@ -178,7 +178,10 @@ function attributes(source: string): Map<string, string> {
  */
 export type Run = Omit<Read, 'key'> & { key?: string; block?: number };
 /** Elements a run of words goes on through: one text across them is still one text. */
-const INLINE = new Set(['a', 'abbr', 'b', 'bdi', 'bdo', 'cite', 'code', 'data', 'dfn', 'em', 'i', 'kbd', 'mark', 'q', 's', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'var']);
+const INLINE = new Set([
+  ...['a', 'abbr', 'b', 'bdi', 'bdo', 'big', 'cite', 'code', 'data', 'del', 'dfn', 'em', 'font', 'i', 'ins', 'kbd', 'label', 'mark'],
+  ...['nobr', 'output', 'q', 'rb', 'rp', 'rt', 'ruby', 's', 'samp', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'tt', 'u', 'var']
+]);
 /** The attribute that wraps the placement a case is for, so its page is read without the sections a fixture places after it. */
 export const CASE_ATTR = 'data-so-case';
 /** What a case's section shows: each marked text, every run of words, in order, and the fields it marks at all. */
@@ -299,32 +302,37 @@ export function differences(outline: Read[], page: PageText): string[] {
     if (a.parts.join() !== b.parts.join())
       out.push(`${fieldOf(key)}: the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
   };
-  // A panel a visitor reveals is held only while the page shows some of it: one at least is shown, as a whole.
   const missing: Array<[string, Read]> = [];
-  const panels = new Map<string, boolean>();
   for (const [key, a] of mine) {
     const b = theirs.get(key);
-    let shown = true;
     if (b) {
       if (squeeze(a.words) !== squeeze(b.words)) out.push(`${fieldOf(key)}: the outline reads other words than the page`);
       compare(key, a, b);
-    } else {
-      // Words the markup shows without marking them (a tab's label on its button): found by what they say.
-      const unmarked = !page.fields.has(fieldOf(key)) && found(page.runs, a.words, key.split('#')[1], used);
-      if (unmarked) compare(key, a, unmarked);
-      else {
-        missing.push([key, a]);
-        shown = false;
-      }
+      continue;
     }
-    if (a.panel) panels.set(a.panel, (panels.get(a.panel) ?? false) || shown);
+    // Words the markup shows without marking them (a tab's label on its button): found by what they say.
+    const unmarked = !page.fields.has(fieldOf(key)) && found(page.runs, a.words, key.split('#')[1], used);
+    if (unmarked) compare(key, a, unmarked);
+    else missing.push([key, a]);
   }
+  // A panel a visitor reveals is held only while the page shows it, by a text it marks inside it (words found
+  // elsewhere, such as a tab's label, say nothing of the panel): one at least is shown per list, each shown as a whole.
+  const panelsOf = new Map<string, Set<string>>();
+  const shownPanels = new Set<string>();
+  for (const r of outline)
+    if (r.panel) {
+      panelsOf.set(r.key, (panelsOf.get(r.key) ?? new Set()).add(r.panel));
+      if (theirs.has(r.key)) shownPanels.add(r.panel);
+    }
   const listOf = (panel: string) => panel.split('#')[0];
-  const anyShown = (list: string) => [...panels].some(([p, shown]) => shown && listOf(p) === list);
-  const firstOf = (list: string) => [...panels.keys()].find((p) => listOf(p) === list);
-  for (const [key, a] of missing)
-    if (!a.panel || panels.get(a.panel) || (!anyShown(listOf(a.panel)) && firstOf(listOf(a.panel)) === a.panel))
-      out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
+  const firstOf = (list: string) => outline.find((r) => r.panel && listOf(r.panel) === list)?.panel;
+  const held = (panel: string) =>
+    shownPanels.has(panel) || (![...shownPanels].some((p) => listOf(p) === listOf(panel)) && firstOf(listOf(panel)) === panel);
+  for (const [key, a] of missing) {
+    const panels = panelsOf.get(key);
+    // Words read outside any panel as well are always held.
+    if (!a.panel || !panels || [...panels].some(held)) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
+  }
   for (const [key, b] of theirs) if (!mine.has(key) && !b.decorative) out.push(`${fieldOf(key)}: the page shows it, the outline does not`);
   // The texts both mark, in the outline's order and in the page's (each where it first shows): the first that differ.
   const both = [...mine.keys()].filter((k) => theirs.has(k));
@@ -355,8 +363,8 @@ const PARTS_JS = [
  * styled) reads the placement's own value, not the named class, which is always there.
  */
 const GIVEN = /!(\s*)so_o\?\.(\w+)/g;
-/** A section's own code: the file that declares the placement's part styles as a property. */
-const DECLARES = /\bso_o\s*=\s*undefined\b/;
+/** A section's own code: the file that takes the placement's part styles as a property. */
+const DECLARES = (source: string) => /\$props\(\)/.test(source) && /[{,]\s*so_o\s*(?:=\s*undefined\s*)?[,}]/.test(source);
 
 /**
  * Scans `source` from `from`, past quoted strings and braced expressions, to the first of `stops` outside them: its
@@ -429,7 +437,7 @@ export function nameTexts(project: CaptureProject): (files: Map<string, string>)
       files.set(path, source.replace('<script>', `<script>\n\t${PARTS_JS}`));
     }
     for (const [path, source] of files)
-      if (path.endsWith('.svelte') && DECLARES.test(source) && source.search(GIVEN) >= 0)
+      if (path.endsWith('.svelte') && DECLARES(source) && source.search(GIVEN) >= 0)
         files.set(path, source.replace(GIVEN, '!$1(so_o?.$named ? so_o.$given : so_o)?.$2'));
   };
 }
