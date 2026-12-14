@@ -35,7 +35,10 @@ describe.each(withSelects.map((t) => [t.id, t] as const))("%s contact form's dro
     const selects = source.match(/<select\b[\s\S]*?\n\s*>/g) ?? [];
     expect(selects.length).toBeGreaterThan(0);
     for (const tag of selects) expect(tag).toContain('{@attach readBack(i)}');
-    expect(source).toContain('{#if chosen[i]}<span class="so-form__chosen" aria-hidden="true">{chosen[i]}</span>{/if}');
+    // After its dropdown: the answer under the control, never above it.
+    const readback = source.match(/\{#if chosen\[i\](?: && !problems\[i\])?\}<span class="so-form__chosen" aria-hidden="true">\{chosen\[i\]\}<\/span>\{\/if\}/);
+    expect(readback).not.toBeNull();
+    expect(readback!.index!).toBeGreaterThan(source.indexOf('</select>'));
     expect(readingCode(source)).not.toBe('');
     const rule = source.match(/\n\t\.so-form__chosen \{[^}]*\}/)?.[0] ?? '';
     expect(rule).toContain('display: block');
@@ -106,11 +109,40 @@ const run = (code: string) =>
     pick('short');
     out.spaced = chosen[0];
     select.style.letterSpacing = '';
-    // A dropdown the system draws keeps room for its arrow that cannot be measured.
+    // A dropdown the system draws keeps more room for its arrow: an answer 15 px short of the padding fits a dropdown
+    // the theme draws, and not one the system draws.
+    const line = document.createElement('span');
+    line.style.cssText = 'position: absolute; white-space: pre; font: 16px/1.5 sans-serif';
+    line.textContent = 'Not sure';
+    document.body.append(line);
+    select.style.width = `${line.offsetWidth + 15 + 56 + 2}px`;
+    line.remove();
+    pick('short');
+    out.drawn = chosen[0];
     select.style.appearance = 'auto';
     pick('short');
     out.native = chosen[0];
     select.style.appearance = 'none';
+    select.style.width = '240px';
+    // A dropdown that grows with its answer is cut short only where it cannot grow.
+    select.style.setProperty('field-sizing', 'content');
+    select.style.width = 'auto';
+    pick('long');
+    await frames();
+    out.grown = chosen[0];
+    select.style.maxWidth = '240px';
+    await frames();
+    await frames();
+    out.capped = chosen[0];
+    select.style.removeProperty('field-sizing');
+    select.style.maxWidth = '';
+    select.style.width = '240px';
+    // Given back on Back or Forward within the page, where SvelteKit calls no afterNavigate.
+    pick('');
+    select.options[2].selected = true;
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    await frames();
+    out.popped = chosen[0];
     // Once the dropdown is gone, nothing reads it and its answer is forgotten.
     pick('long');
     end();
@@ -135,7 +167,11 @@ describe.each(withSelects.map((t) => [t.id, t] as const))("%s contact form's dro
       widened: '',
       narrowed: LONG,
       spaced: 'Not sure',
+      drawn: '',
       native: 'Not sure',
+      grown: '',
+      capped: LONG,
+      popped: LONG,
       ended: 'false',
       afterEnd: 'false'
     });
