@@ -15,6 +15,7 @@ import { PAGE_LAYOUT_CATEGORIES } from '@catalogue/content';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState, startersFor } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
+import { collectionSourceProblems } from '@engine/collection-sources';
 import { sampleAssetId } from '@engine/theme-content';
 import { installComponent, makeInstance } from '@engine/install';
 import { unlinkedButtons } from '@generator/checks';
@@ -1154,5 +1155,41 @@ describe("Mullion's Artist kit", () => {
     expect(available).not.toContain(`"id":"${titled(r.state, 'Lantern Moths').id}"`);
     expect(browsed(after, wading.id)).toBe('["enquiry-only"]');
     expect(String(after.get('src/routes/work/+page.svelte'))).toContain('"key":"field.availability"');
+  });
+});
+
+/** A question's entry body is optional, so Pavilion's FAQ lists show only the entries that have one. */
+describe.each([
+  ['community-faith', '/about/', 'Ask the welcome team about your first visit.'],
+  ['tutor-coach', '/faqs/', 'Ask Nadia about lessons, formats and fees.']
+] as const)('the FAQs of Pavilion’s %s kit', (kit, route, empty) => {
+  const kitSite = () => createStarterState(kit, 'Harbor Studio', false, 'pavilion');
+  const faqsOf = (s: ProjectState) => Object.values(s.collections!).find((c) => c.settings.name === (kit === 'tutor-coach' ? 'FAQs' : 'Newcomer questions'))!;
+  const pageFile = (s: ProjectState) => generateProject(s).get(`src/routes${route}+page.svelte`) as string;
+  const added = (s: ProjectState, entryId: string, title: string, body?: string) =>
+    applyOperations(s, [{ type: 'entry.create', collectionId: faqsOf(s).settings.id, entryId, title, draft: false, ...(body === undefined ? {} : { body }) }]).state;
+
+  it('shows a changed, formatted answer, and a new question only once it has one, after the others', () => {
+    const s = kitSite();
+    const first = Object.values(faqsOf(s).entries)[0];
+    const changed = applyOperations(s, [{ type: 'entry.update', collectionId: faqsOf(s).settings.id, entryId: first.id, body: 'Come **as you are**.' }]).state;
+    expect(pageFile(changed)).toMatch(/<strong>as you are<\/strong>/);
+
+    const unanswered = added(changed, 'en_unanswered', 'Is there parking?');
+    expect(collectionSourceProblems(unanswered)).toEqual([]);
+    expect(pageFile(unanswered)).not.toContain('Is there parking?');
+
+    const answered = pageFile(added(changed, 'en_answered', 'Is there parking?', 'Behind the building.'));
+    expect(answered).toContain('Behind the building.');
+    expect(answered.indexOf('Is there parking?')).toBeGreaterThan(answered.indexOf(first.title));
+  });
+
+  it('says where to ask when no question has an answer', () => {
+    const s = kitSite();
+    const collectionId = faqsOf(s).settings.id;
+    expect(pageFile(s)).not.toContain(empty);
+    const none = applyOperations(s, Object.keys(faqsOf(s).entries).map((entryId) => ({ type: 'entry.remove' as const, collectionId, entryId }))).state;
+    expect(pageFile(none)).toContain(empty);
+    expect(pageFile(added(none, 'en_unanswered', 'Is there parking?'))).toContain(empty);
   });
 });

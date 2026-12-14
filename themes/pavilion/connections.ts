@@ -10,11 +10,14 @@ export function connectLists(b: ContentBuilder, id: string, sources: Record<stri
   return id;
 }
 
-/** A question is an entry title and its answer is the full, formatted body. */
+/**
+ * A question is an entry title and its answer is the full, formatted body. An entry's body may be left empty, so the
+ * list asks only for entries that have one: a question waits for its answer, and a list with none shows `empty`.
+ */
 export function connectQuestions(b: ContentBuilder, id: string, empty: string): string {
   return connectLists(b, id, {
     items: {
-      query: { collectionId: 'faqs', sort: [{ field: 'publishedAt', direction: 'asc' }] },
+      query: { collectionId: 'faqs', where: [{ field: 'body', op: 'exists' }], sort: [{ field: 'publishedAt', direction: 'asc' }] },
       fields: { question: 'title', answer: 'body' },
       empty
     }
