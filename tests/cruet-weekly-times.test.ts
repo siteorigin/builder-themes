@@ -140,6 +140,8 @@ beforeAll(async () => {
   const edited = createStarterState('juniper-table', 'Juniper Table', false, 'cruet');
   const form = requestForm(edited);
   form.props.endpoint = ENDPOINT;
+  // The late table's days written out as a list, with a serial comma.
+  form.props.weeklyTimes = String(form.props.weeklyTimes).replace('Tue to Sat | 9 pm', 'Tue, Wed, Thu, Fri, and Sat | 9 pm');
   const fields = form.props.fields as Array<{ name: string; options?: Array<{ id: string; label: string; value: string }> }>;
   const time = fields.find((f) => f.name === 'time')!;
   time.options = [...time.options!.map((o) => (o.value === '12 noon' ? { ...o, label: 'Noon' } : o)), { id: '10-pm', label: '10 pm', value: '10 pm' }];

@@ -332,7 +332,7 @@
 	// weekends and every day. None when any part names no day, or a run lacks an end.
 	function daysNamed(text) {
 		const days = new Set();
-		for (const part of String(text).split(/,|\band\b|&/i)) {
+		for (const part of String(text).split(/,\s*(?:and\b|&)?|\band\b|&/i)) {
 			const words = part.trim().toLowerCase();
 			if (!words) return new Set();
 			if (/^(?:every ?day|daily|all week)$/.test(words)) WEEKDAYS.forEach((_, n) => days.add(n));
@@ -367,7 +367,7 @@
 	const schedule = $derived.by(() => {
 		if (!String(weeklyTimes ?? '').trim()) return null;
 		const at = (wanted, types) => {
-			const key = String(wanted ?? '').trim() && fieldName({ name: wanted }, 0);
+			const key = /[\p{L}\p{N}_]/u.test(String(wanted ?? '')) && fieldName({ name: wanted }, 0);
 			return key ? (fields ?? []).findIndex((field, i) => types.includes(field?.type) && fieldName(field, i) === key) : -1;
 		};
 		const [day, time] = [at(weeklyDate, ['date']), at(weeklyChoice, ['select', 'choice'])];
