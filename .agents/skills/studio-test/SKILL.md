@@ -1,50 +1,50 @@
 ---
-name: builder-test
+name: studio-test
 description: >-
-  Verify a SiteOrigin Builder theme inside the desktop app using development packs. Use for real
+  Verify a SiteOrigin Studio theme inside the desktop app using development packs. Use for real
   project creation, kit and variation imports, sample pictures, export, refusal diagnostics and
   editor actions. Read the report and screenshots, isolate the cause and recheck requested fixes.
 ---
 
-# Test a theme in SiteOrigin Builder
+# Test a theme in SiteOrigin Studio
 
-Use [BUILDER](../../../docs/BUILDER.md) for prerequisites, commands, report details and the test driver.
+Use [STUDIO](../../../docs/STUDIO.md) for prerequisites, commands, report details and the test driver.
 This check creates disposable projects from local development packs and exports them. It makes no release.
 
 ```text
-/builder-test                              themes in progress
-/builder-test <theme> [<theme> …]          named themes
+/studio-test                               themes in progress
+/studio-test <theme> [<theme> …]          named themes
   [--kit <kitId>]                          one kit plus the showcase
   [--variations default|all|none|<ids>]    default, every look, shipping look only or named looks
   [--sample-images]                        import the pictures (default off)
   [--max-pages <n>]                        pages opened per export (default 40)
-  [--builder <checkout>]                   separate Builder checkout
+  [--studio <checkout>]                   separate Studio checkout
   [--drive]                                also exercise editor changes
   [--no-fix]                               findings only
 ```
 
 ## 1. Identify the app
 
-Resolve the checkout once from `--builder`, `SITEORIGIN_BUILDER` or `../builder`. A packaged app can be
-used with `npm run builder` for a manual preview. The check needs the checkout's test script and
+Resolve the checkout once from `--studio`, `SITEORIGIN_STUDIO` or `../builder`. A packaged app can be
+used with `npm run studio` for a manual preview. The check needs the checkout's test script and
 dependencies. Record its revision, this worktree's revision and the pinned submodule. The checkout may
 be newer. Respect the version under test. Never patch `builder/`.
 
 ```sh
-B="${SITEORIGIN_BUILDER:-../builder}"
+B="${SITEORIGIN_STUDIO:-../builder}"
 git -C "$B" log --oneline -1
 ls "$B/tests/e2e/theme-check.mjs" "$B/node_modules/.bin/playwright"
 git rev-parse HEAD:builder
 ```
 
-If needed, install its dependencies and Chromium as [BUILDER](../../../docs/BUILDER.md) describes.
-A missing app build is built on demand. Pass `--build-builder` after a Builder update. On Linux use
+If needed, install its dependencies and Chromium as [STUDIO](../../../docs/STUDIO.md) describes.
+A missing app build is built on demand. Pass `--build-studio` after a Studio update. On Linux use
 `xvfb-run -a`. If no usable checkout exists, report that gap and continue independent
 [browser checks](../theme-audit/SKILL.md) where relevant. Do not claim an app check.
 
 ## 2. Run the cases
 
-Use `npm run builder:check -- <theme> --builder <checkout>`. For `--kit` pass `--starters <kit>,showcase`.
+Use `npm run studio:check -- <theme> --studio <checkout>`. For `--kit` pass `--starters <kit>,showcase`.
 Forward the requested variations, pictures and page limit. The default exercises each starter's own look,
 then the default kit in the named variations (the first selected non-showcase starter when necessary).
 `none` keeps each kit's shipping look. The showcase uses the base. For a full handover run all kits in
@@ -55,9 +55,9 @@ The next check replaces the report and screenshots for the same theme. If the bu
 check starts, the last report on disk may be stale. Read the command output and exit status each time.
 
 ```sh
-npm run builder:check -- pavilion --builder "$B" --starters conference --variations none
+npm run studio:check -- pavilion --studio "$B" --starters conference --variations none
 cp -R .tmp/theme-check/pavilion .tmp/conference-without-images
-npm run builder:check -- pavilion --builder "$B" --starters conference --variations none --sample-images
+npm run studio:check -- pavilion --studio "$B" --starters conference --variations none --sample-images
 ```
 
 ## 3. Inspect and triage
@@ -78,8 +78,8 @@ npm run builder:check -- pavilion --builder "$B" --starters conference --variati
 4. Trace the cause. For rendering and controls use [theme-component](../theme-component/SKILL.md), for
    links and data [theme-page](../theme-page/SKILL.md), for visual judgement
    [theme-design](../theme-design/SKILL.md). For app UI or export pipeline issues, reproduce on a second
-   theme and compare with a clean baseline against the same Builder. Include the relevant stack, commits,
-   minimal command and effect. Check existing [Builder gaps](../../../docs/builder-gaps.md). File externally
+   theme and compare with a clean baseline against the same Studio. Include the relevant stack, commits,
+   minimal command and effect. Check existing [Studio gaps](../../../docs/studio-gaps.md). File externally
    only when authorised.
 5. In report-only mode leave the sources untouched. For an authorised fix, repeat the exact failed case
    and image mode, then the original scope. Do not weaken checks or attribute a fault solely from whether
@@ -87,7 +87,7 @@ npm run builder:check -- pavilion --builder "$B" --starters conference --variati
 
 ## 4. Exercise the editor
 
-Use the [Builder test driver](../../../docs/BUILDER.md#agents-driving-the-editor) for `--drive`, an
+Use the [Studio test driver](../../../docs/STUDIO.md#agents-driving-the-editor) for `--drive`, an
 inspector claim or a question the report leaves open. Supply `SITEORIGIN_DRIVER_DEV_PACKS` when starting
 the driver. Use `session_start` with `project: { theme, starter, variation?, sampleImages? }` and check the
 loaded and refused lists. Inspect `ui_snapshot` with a screenshot, interact through `ui_click`, `ui_fill`,
@@ -100,7 +100,7 @@ distinguish the checks completed from the edit still to try.
 
 ## Report
 
-Give the Builder commit, theme, kit, look, image mode, pages opened, errors, warnings and verdict per case.
+Give Studio commit, theme, kit, look, image mode, pages opened, errors, warnings and verdict per case.
 Include what the screenshots showed, actions tried, findings fixed, remaining gaps and report paths.
-Use `BT_COMPLETE` for a completed inspection and `BT_BLOCKED` with the concrete reason when the Builder
+Use `BT_COMPLETE` for a completed inspection and `BT_BLOCKED` with the concrete reason when Studio
 could not be run. Report the pass or failure of the theme separately.

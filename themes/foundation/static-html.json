@@ -106,13 +106,13 @@
 	},
 	"blog.featured": {
 		"check": "static",
-		"shipped": "0bb898e25ada01ef73509035b789c865adc454562477fa60946113305522338c",
-		"unmarked": "e58d3434db59c464577aa49578e098d67d7596f96f13a036b6c8ebb1eefa3083"
+		"shipped": "0d25553d96efb5ae2af4a04dd4870d46e7ae6c430fd6c90ff3bbf605d2e0d431",
+		"unmarked": "1183e41294f819b327ffeabebacc3a62aafb9d151b4d960974fa5027708d5343"
 	},
 	"blog.posts": {
 		"check": "static",
-		"shipped": "6eb58a9a9be53e6f9970ac5f393fce0c9cd3cfa66e9bae68b3fe4f00213b2fee",
-		"unmarked": "c0767d5cc1e632d22ac40c383fd5d16dcaf5abf04cb5e8f36461e4af79a85d02"
+		"shipped": "19e8bbdd2e084ed576d027ee18946ba9b1c670b5232d061f93c8b3299caed67f",
+		"unmarked": "f60a59c129c2ebb676a056bec2f6f59d9b7319406a84c6bbaa94e554c7e41882"
 	},
 	"layout.section": {
 		"check": "static",

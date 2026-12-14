@@ -298,7 +298,7 @@
 	}
 
 	/*
-	 * In Broadsheet's own columns the first picture takes the row. Where the author sets the columns, the Builder clears
+	 * In Broadsheet's own columns the first picture takes the row. Where the author sets the columns, Studio clears
 	 * `--_so-grid-cap` on the grid's items, at that size alone: everything worked out from it here then has no value, and
 	 * the first picture keeps to one cell on the same mat as the rest. Any other style of the grid, such as its gap,
 	 * leaves it set.

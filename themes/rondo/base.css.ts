@@ -177,8 +177,8 @@ ${SURFACES}
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 @media (hover: hover) { .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
-/* An entry's own text: the Builder sets its subheads at the h2 size with two classes; Rondo's subhead scale and
-   spacing hold there too (the id-free :not() lifts it past the Builder's rule wherever its stylesheet lands). */
+/* An entry's own text: Studio sets its subheads at the h2 size with two classes; Rondo's subhead scale and
+   spacing hold there too (the id-free :not() lifts it past Studio's rule wherever its stylesheet lands). */
 .so-rich.so-article-body h2:not(#so-print) { margin-top: 1.6em; font-family: var(--so-text-h3-family); font-size: calc(var(--so-text-h3-size) * 1.3); line-height: 1.1; font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h2-tracking); }
 .so-rich.so-article-body > :is(h2, h3, h4):not(#so-print) + * { margin-top: 0.9em; }
 .so-rich.so-article-body > :is(h2, h3, h4):first-child:not(#so-print) { margin-top: 0; }
@@ -273,7 +273,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 @media (hover: hover) { .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); } }
 
-/* The Builder draws the collection controls. Keep its label and input together and the 20 px square aligned with
+/* Studio draws the collection controls. Keep its label and input together and the 20 px square aligned with
    the legend. The input reaches a finger's width around it, taking at most the space between options. */
 .so-browse__label:not(#so-print) { font-family: var(--so-text-eyebrow-family); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform, none); }
 .so-browse__option:not(#so-print) { gap: var(--so-space-sm); cursor: pointer; }
@@ -534,7 +534,7 @@ ${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + sectio
 export const RONDO_BASE_CSS = `/* Rondo theme base styles */
 ${SHARED_BASE_CSS}
 
-/* The Builder supplies the recovery copy, Home link, optional search and suggested pages.
+/* Studio supplies the recovery copy, Home link, optional search and suggested pages.
    Set them on the same edge as the header. The status code sits on the last step. */
 .so-not-found {
   display: grid;

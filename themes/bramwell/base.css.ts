@@ -358,7 +358,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   color: var(--so-surface-ink, var(--so-color-muted));
 }
 .so-img--placeholder svg { width: 36px; height: 36px; }
-/* Leave empty pictures selectable in Edit. In the kits the Builder gives each plain element an so-n- class.
+/* Leave empty pictures selectable in Edit. In the kits Studio gives each plain element an so-n- class.
    Omit those empty frames for visitors. A component handles its own pictures. */
 :where(html:not([data-so-editing]) main) .so-img--placeholder[class*='so-n-'],
 :where(html:not([data-so-editing]) main) section > div:has(h1) + div:has(> .so-img--placeholder[class*='so-n-'] + p:last-child),
@@ -465,7 +465,7 @@ ${ALL_PANELS()}
    shared rules above, which it only adjusts. */
 .so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
 .so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
-/* An entry's text that opens on a heading starts level with the facts beside it: the Builder's article rules give every
+/* An entry's text that opens on a heading starts level with the facts beside it: Studio's article rules give every
    heading of an entry's text room above it, the first one included. */
 .so-rich.so-article-body > :first-child { margin-top: 0; }
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
@@ -512,7 +512,7 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 /* Under a page's opening the joined section keeps a step of room, so its first rule never sits on the opening's own. */
 ${AFTER_INTRO} { padding-block-start: var(--so-space-xl); }
-/* An index page's heading, which the Builder draws above the layout's own sections: the introduction's ground and ink, its
+/* An index page's heading, which Studio draws above the layout's own sections: the introduction's ground and ink, its
    title at the size of a page introduction, so an index opens as every other page of the site does. */
 .so-archive:where(:not(:has(.so-archive__header ~ *))) {
   --so-space-3xl: var(--so-space-2xl);

@@ -1,4 +1,4 @@
-/** Page starters for Add page. The Builder also uses the first six IDs directly. */
+/** Page starters for Add page. Studio also uses the first six IDs directly. */
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage, type ContentBuilder } from '@catalogue/content-dsl';
 import { STUDIO_LAYOUTS } from './studies';

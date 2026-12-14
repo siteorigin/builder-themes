@@ -146,7 +146,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
             { id: 'lines', pageLink: pageLink('transcripts'), title: 'Selected transcripts', description: 'Three excerpts from the table, with an index of speakers.', group: '' },
             { id: 'l3', pageLink: collectionLink('episodes'), title: 'Every episode', description: 'Each has a page of its own, with show notes and, where it says so, a transcript.', group: '' },
             { id: 'l1', pageLink: collectionLink('guests'), title: 'By guest', description: 'Who has been on, and what they keep their notes in.', group: '' },
-            // Shown once the site publishes its feed: the Builder leaves out a link to a feed the site does not have.
+            // Shown once the site publishes its feed: Studio leaves out a link to a feed the site does not have.
             { id: 'l2', pageLink: feed, title: 'Episode pages by RSS', description: 'A feed of the show’s episode pages, for a feed reader. It does not carry audio.', group: '' }
           ]
         }, { variant: { tone: 'muted' } })

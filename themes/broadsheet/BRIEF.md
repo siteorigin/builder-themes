@@ -42,7 +42,7 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   semibold in small caps (`font-variant-caps: all-small-caps`) with +0.06em tracking. Headlines Newsreader 620 with
   tight tracking, the lead story's at `text.headline` (68 px at most) and a pair of stories at `text.story`; each look
   sets its own headline weight, and Newsprint its own headline face (Source Serif 4); standfirsts Newsreader 400 italic one step below the heading. Body 20 px at
-  desktop on a 1.6 line height, about 76 characters a line (`REVIEW.md` D4, D8; decided at Gate A2 by the pool's median, was 18 px). Both are new to the Builder: they go into `fonts.ts` as pack
+  desktop on a 1.6 line height, about 76 characters a line (`REVIEW.md` D4, D8; decided at Gate A2 by the pool's median, was 18 px). Both are new to Studio: they go into `fonts.ts` as pack
   font sources with their packages in `package.json`.
 - **Colour:** a cool off-white paper ground (`#f4f4f1`, never pure white, and cooler than Foundation's warm paper), ink
   text (`#17181a`, slightly cool), one brand red (`#b4231a`, a masthead red) for the label that opens a section (a category
@@ -318,7 +318,7 @@ Bar: 8
 | Round 5 applied and re-scored | decisions from the pool (0c41ab4); design-loop re-score of the whole theme, 8.6 → 8.8 at the bar of 8 (Theme review, below), reopening D3 (44 px footer rows for touch); next: back to Gate B | 2026-12-09 | 0c41ab4; re-score in the next commit |
 | Gate B, round 6 | the author through every showcase page, each part benchmarked and approved before it was built (`REVIEW.md` D21 to D61; Round 6); then the whole-theme re-score at 86467bc (with the other author's commits 798d007 to 86467bc), 8.6 → 8.8, its fixes chosen by the author (D62) | 2026-12-09 to 2026-12-11 | 0c41ab4 to ee572fe |
 | Gate B: showcase and kits | **approved** (D50 to D60 reopened A1's family moves; shown in each page's decision as it was made) | 2026-12-11 | ee572fe |
-| Handover | published (`PUBLISHED_THEMES`); `docs/THEMES.md` as built; the Builder's release checks met (an item's class on each list's own items, a row gap where the columns keep the gutter, no gap on a root that lays nothing out); typecheck and tests green; `npm run build`, `npm run sopack -- --reproducible` (the same bytes twice, test key) and `npm run builder:check -- broadsheet --variations all` on the Builder's develop (45ff6a0): every kit in every look and the showcase exported, 0 errors | 2026-12-11 | this commit |
+| Handover | published (`PUBLISHED_THEMES`); `docs/THEMES.md` as built; Studio's release checks met (an item's class on each list's own items, a row gap where the columns keep the gutter, no gap on a root that lays nothing out); typecheck and tests green; `npm run build`, `npm run sopack -- --reproducible` (the same bytes twice, test key) and `npm run builder:check -- broadsheet --variations all` on Studio's develop (45ff6a0): every kit in every look and the showcase exported, 0 errors | 2026-12-11 | this commit |
 
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -333,7 +333,7 @@ Bar: 8
 | testimonials | done | 8.0 | 3 with batch 2 | 0 | distinct (grid) | ab1620d, ee79c83 | Letters; fictional framing refused (house decision) |
 | team | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (grid) | 7f768e5 | Role-first staff masthead with optional 4:5 portraits |
 | pricing | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 1 (pricing.plans: restyle to rate-first with a wide recommended plan, then distinct) | distinct (plans, toggle, compare, menu) | 7f768e5 | Long annual toggle label wraps to three lines (tracked capitals in a 44 px segment) |
-| data | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (table) | 7f768e5 | Row groups have no programmatic association: SoTable has no row-group hooks (Builder runtime gap, Foundation shares it) |
+| data | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (table) | 7f768e5 | Row groups have no programmatic association: SoTable has no row-group hooks (Studio runtime gap, Foundation shares it) |
 | faq | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (list) | 7f768e5 | Interview column with hanging Q markers |
 | blog | done (in the theme review) | 8.5 | 4 with the theme review (7.5, 8.3, 8.5, 8.5) | 0 | distinct (posts, featured, issues) | see Theme review | Reviewed through the kits, the only place a collection shows entries; blog.featured placed on the Review's Issues page; an undated index (dates off) checked in source |
 | media | done | 8.2 | 6 (6.9, 7.5, 7.8, 8.0, 8.1, 8.2) | 1 (media.gallery: restyle to a picture-essay opener, then distinct) | distinct (gallery, carousel, map, embed, video, audio) | 23cdb60, a32c83d, b762b7a | Video and audio fixtures point at example.com media the capture host does not serve (accepted allowance); the library Download link and the player error state are checked in source |
@@ -358,7 +358,7 @@ theme broadsheet                 8.6 → 8.8   (the author chose each fix: D62)
 ├── showcase         home 9.2, shop 9.2, contact 9.1, blog 9.1, content 8.9, features 8.8, proof 8.7, pricing 8.6,
 │                    heroes 8.5, blocks 8.3, more 8.0; under the bar: media 7.8 (the carousel's first case has no
 │                    pictures; the author left it)
-├── foreign:foundation 8.5, thumbnails 7.6 (the Builder's Insert crop of the product card; blank source tiles)
+├── foreign:foundation 8.5, thumbnails 7.6 (Studio's Insert crop of the product card; blank source tiles)
 └── blog.posts 9.0, blog.featured 9.2
 ```
 

@@ -356,7 +356,7 @@ const endMeasure = (width: EndWidth): Record<string, unknown> =>
   width === 'content' ? {} : { maxWidth: tok('container.reading'), ...(width === 'centred' ? { marginInline: 'auto' } : {}) };
 
 /**
- * The neighbouring entries as two ruled cards, each one link: a small label over the entry's title. The Builder lists
+ * The neighbouring entries as two ruled cards, each one link: a small label over the entry's title. Studio lists
  * a collection newest first by entry date, so the entry before this one (`prevEntry`) is the newer one. `labels` names
  * them in the reader's terms; with `byTime`, where an entry's date is the day it happens, the earlier one comes first,
  * as on a calendar. `afterBand` gives them room above, under a section with a ground of its own. The cards fill from the start edge, so a lone one stays on the reading edge. `width` matches the
@@ -536,7 +536,7 @@ export function agendaPanel(
 }
 
 /**
- * An index's opening under the page's own heading (which the Builder draws, on the opening ground: base.css.ts): a line
+ * An index's opening under the page's own heading (which Studio draws, on the opening ground: base.css.ts): a line
  * of introduction and, optionally, routes, on the same ground. What follows brings its own room above it.
  */
 export function agendaIntro(b: ContentBuilder, text: string, routes: string[] = []): string {

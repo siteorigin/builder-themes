@@ -8,7 +8,7 @@
 	 * card on its pile, the kicker on its tab, and a coupon with a dashed edge to cut along. Any further fields the contract allows
 	 * stack above the button instead, and the row becomes an ordinary form.
 	 *
-	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
+	 * Its behaviour is the contract's, and Studio reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
 	 * service's HTTPS endpoint (or one of the site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot
 	 * send until it is connected, while two fields share a name, or while a question has nothing to choose. Without

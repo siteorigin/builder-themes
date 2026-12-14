@@ -258,13 +258,13 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 @media (hover: hover) { .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); } }
 
-/* A collection index's search and filters (drawn by the Builder): their search field, Clear all and Show more take a
+/* A collection index's search and filters (drawn by Studio): their search field, Clear all and Show more take a
    control's edge, the text at 60% as the contact form's fields do, rather than the hairline every rule on the site is
    drawn in, so the field can be found at rest. */
 .so-browse, .so-browse__more-band { --so-border-default: 1px solid color-mix(in srgb, var(--so-color-text) 60%, transparent); }
 /* Set like captions: the filter's name in the quiet ink at the start of its line, then each choice as plain text after a
    small square that fills with the ink when it is chosen. Every choice keeps its 44 px target. The class is doubled to
-   outweigh the Builder's own scoped rules for the same parts. */
+   outweigh Studio's own scoped rules for the same parts. */
 .so-browse.so-browse .so-browse__label { font-weight: 400; color: var(--so-color-muted); }
 .so-browse.so-browse .so-browse__controls { align-items: center; gap: 0 var(--so-space-2xl); }
 .so-browse.so-browse .so-browse__group { align-items: center; gap: 0 var(--so-space-lg); }

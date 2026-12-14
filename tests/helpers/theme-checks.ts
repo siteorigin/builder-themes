@@ -1,6 +1,6 @@
 /**
  * What every theme's content and components are held to, whatever the theme: its own page layouts, patterns, style
- * variations and site kits used through the Builder's engine as the editor uses them, its forms against the form
+ * variations and site kits used through Studio's engine as the editor uses them, its forms against the form
  * contract, and its sample defaults. Each check returns its problems, every one naming the theme and the item, so a
  * failing theme reads as itself among the others; an empty list is a pass.
  *
@@ -34,7 +34,7 @@ const isNone = (v: unknown) => !!v && typeof v === 'object' && (v as { type?: un
 
 /**
  * Labels set beside a link to nowhere, in a value (a placement's props, a prop's default, a list's items, an object's
- * fields), by the themes' naming of a button's two fields. The Builder's own check (unlinkedButtons) reads inside
+ * fields), by the themes' naming of a button's two fields. Studio's own check (unlinkedButtons) reads inside
  * code components only for the sections it bundles, so this is what finds them in any other theme's.
  */
 export const strandedIn = (v: unknown, where: string): string[] => {
@@ -231,7 +231,7 @@ export function contentProblems(pack: ThemePack): string[] {
 }
 
 /**
- * Each of the theme's forms (a component implementing one of the Builder's form contracts) keeps the source the
+ * Each of the theme's forms (a component implementing one of Studio's form contracts) keeps the source the
  * editor recognises, and compiles for the server and the browser without warnings.
  */
 export function formProblems(theme: { id: string; components: readonly ComponentDefinition[] }): string[] {
@@ -266,7 +266,7 @@ function nonEmptyValue(type: string, value: unknown): boolean {
 }
 
 /**
- * The theme's components mark sample defaults only where the Builder's rules let them stand, never on an empty
+ * The theme's components mark sample defaults only where Studio's rules let them stand, never on an empty
  * default, and on every seeded list but a form's fields.
  */
 export function sampleDefaultProblems(theme: { id: string; components: readonly ComponentDefinition[] }): string[] {

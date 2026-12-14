@@ -7,7 +7,7 @@
 	 * off and the line on what happens next is held back (the editor still shows it): it never says a message goes
 	 * anywhere it cannot. How sending goes is said under the button.
 	 *
-	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
+	 * Its behaviour is the contract's, and Studio reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
 	 * service's HTTPS endpoint (or one of the site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot
 	 * send until it is connected, while two fields share a name, or while a question has nothing to choose. Without

@@ -5,7 +5,7 @@
 	 * (category in small capitals, the title as the link in the display face, a date in tabular figures with the author,
 	 * the excerpt). With no featured picture the text stands alone on the same ruled ground.
 	 *
-	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
+	 * Studio fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it. A page title stays even without an entry.
 	 */
 	import { has, isDate } from '../runtime/util.js';

@@ -48,7 +48,7 @@ picture before producing the rest of a series. See [the shot list](../IMAGES.md)
 
 The [plain scaffold](../../scaffold/README.md) established a starting contract ([`312e9db91`](https://github.com/siteorigin/studio-themes/commit/312e9db91163b583f4aa6721c6c70b4d6506f443)). The finished
 themes contain **1,046 definitions, 228 different local component IDs and only 62 IDs common to all fourteen**.
-The [Builder requirements](../../shared/builder-requirements.ts) determine what has to fit. The catalogue
+The [Studio requirements](../../shared/builder-requirements.ts) determine what has to fit. The catalogue
 also contains 249 page layouts, 262 patterns, 210 collection layouts and 73 named variations.
 
 Ask whether someone inserting this feature on an unrelated site would understand the fields. If the answer is
@@ -161,7 +161,7 @@ The fourteen Home pairs take the first 900 CSS pixels of the two outside widths.
 including part of the next section where it fits. The catalogue has [its own viewports](../../AGENTS.md#publishing-a-theme).
 The counts cover automated measurements across all the pages. They do **not** imply a visual sign-off on
 every state, variation, generated archive, entry, checkout, editor or installation. Use the
-[interactive audit](../../.agents/skills/theme-audit/SKILL.md) and [Builder checks](../BUILDER.md) for those
+[interactive audit](../../.agents/skills/theme-audit/SKILL.md) and [Studio checks](../STUDIO.md) for those
 other questions.
 
 **One comparison of coverage.** [Pavilion's conference](../../themes/pavilion/kits/conference.ts) gave
@@ -174,13 +174,13 @@ or warnings. The session page is where a reader can check the speaker. Always as
 
 ![Pavilion Speakers at desktop and phone widths. The top pair uses portraits and the bottom pair uses initials.](images/pavilion-imports.webp)
 
-The Builder imported Conference twice and exported all 18 routes at 1280 and 390 px. Each run reported
+Studio imported Conference twice and exported all 18 routes at 1280 and 390 px. Each run reported
 zero errors and two setup warnings, an unconnected contact form and no public URL. A project still
 needs those decisions before going live. The first 900 px of Home looked the same with or without
 sample photos. On `/speakers/` the [team component](../../themes/pavilion/components/team.grid/TeamGrid.svelte)
 kept the name cards and microphones, replacing the portraits with initials on the same ground. The
 two-column phone arrangement still works. Check a route that **consumes** the data you removed.
-Use [these commands](../BUILDER.md#checking-a-theme-agents-or-before-a-pull-request) and
+Use [these commands](../STUDIO.md#checking-a-theme-agents-or-before-a-pull-request) and
 [try the next edit](../../.agents/skills/theme-rating/references/calibration.md#a-missing-portrait).
 
 ## How to repeat the study
@@ -217,8 +217,8 @@ npm run capture -- --theme foundation --starter business --shell --widths 360,76
 
 ### Before Foundation moved here
 
-[`1dda90f90`](https://github.com/siteorigin/studio-themes/commit/1dda90f9013a69f5ae2f48f5a902cef618b84b78) brought in the Builder's authored copy. That lineage adds 140 non-merge commits touching
-`src/catalogue/foundation` through its source revision in the Builder, counted separately. Three useful
+[`1dda90f90`](https://github.com/siteorigin/studio-themes/commit/1dda90f9013a69f5ae2f48f5a902cef618b84b78) brought in Studio's authored copy. That lineage adds 140 non-merge commits touching
+`src/catalogue/foundation` through its source revision in Studio, counted separately. Three useful
 regression tests predate the move.
 
 - [A crowded header can fold above phone width](https://github.com/siteorigin/builder/commit/f4cb4022ef6a03cd5cc88571d42a4df22f22d0e8).

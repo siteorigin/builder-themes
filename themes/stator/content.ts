@@ -1,5 +1,5 @@
 /**
- * Stator's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
+ * Stator's content beside its components (Studio's catalogue/content.ts): page layouts, patterns, site kits,
  * style variations, collection layouts and the sample pictures they show, each kind in its own folder. All empty to
  * start with; docs/CONTENT.md says how each is written.
  */

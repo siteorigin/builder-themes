@@ -20,7 +20,7 @@ const FRAUNCES_ITALIC: PackFontSource = {
   license: 'OFL-1.1'
 };
 
-/** JetBrains Mono is not in the Builder's built-in list; it ships the same way, from the Fontsource package already installed. */
+/** JetBrains Mono is not in Studio's built-in list; it ships the same way, from the Fontsource package already installed. */
 const JETBRAINS_MONO: PackFontSource = {
   family: 'JetBrains Mono Variable',
   name: 'JetBrains Mono',

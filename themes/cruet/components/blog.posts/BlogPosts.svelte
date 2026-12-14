@@ -7,7 +7,7 @@
 	 * or alternating, a grid, a masonry of the pictures' own shapes, a first entry set wide, and a contents list of
 	 * text alone with the date in a rail.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them. With
+	 * Studio fills `items` from the collection, category, tag and count chosen; the component only draws them. With
 	 * none, the whole section is left out of the page, its heading too, unless that heading is the page's title; the
 	 * editor still shows it. One link per article takes the title as its name. The optional reading cue is for sighted
 	 * visitors and adds no extra keyboard stop.

@@ -8,7 +8,7 @@
  * `--current` is the published index, `--objects` the bucket's archives
  * and covers (`[{ "key", "lastModified" }]`). Options: `--base-url <url>` (CATALOGUE_BASE_URL, or
  * https://themes.siteorigin.com/), `--now <ISO time>`, and `--test-key`, which reads an index signed with this
- * repository's catalogue test key rather than one the pinned Builder trusts (for trying it out). It writes `<plan.json>`:
+ * repository's catalogue test key rather than one the pinned Studio trusts (for trying it out). It writes `<plan.json>`:
  * `{ "remove": [keys], "waiting": [keys] }`. It needs no key: the index is only read, and checked as an app checks it.
  */
 import { readFileSync, writeFileSync } from 'node:fs';

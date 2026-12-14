@@ -27,7 +27,7 @@
 
 	const prefix = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	// One level below the section, as the Builder writes it in the page outline.
+	// One level below the section, as Studio writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => ((typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');

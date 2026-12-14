@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Each card has its own small sign and a place underneath it for blocks or loose type. The Builder gives
+	 * Each card has its own small sign and a place underneath it for blocks or loose type. Studio gives
 	 * every empty slot a drop area while editing. In print and on the site, only occupied cards take any room.
 	 */
 	import { has } from '../runtime/util.js';

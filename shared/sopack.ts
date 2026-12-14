@@ -1,11 +1,11 @@
 /**
- * A published theme's release as the file the Builder installs it from: `pack.json` signed (`pack.sig`) and packed
- * into a `.sopack`, exactly as the Builder's own `npm run pack:sopack` makes one (builder/scripts/packs/sopack.ts), and
- * then installed through the Builder's installed-theme path (installPackFile), which takes a release with code of its
+ * A published theme's release as the file Studio installs it from: `pack.json` signed (`pack.sig`) and packed
+ * into a `.sopack`, exactly as Studio's own `npm run pack:sopack` makes one (builder/scripts/packs/sopack.ts), and
+ * then installed through Studio's installed-theme path (installPackFile), which takes a release with code of its
  * own only when a key it trusts signed it. scripts/sopack.ts is the command.
  *
  * The release key is SiteOrigin's: a release signed with it is publishable. Without it (a fork, or before the key is
- * set up) a release is signed with this repository's test key, which no released Builder trusts, so the whole path
+ * set up) a release is signed with this repository's test key, which no released Studio trusts, so the whole path
  * still runs and its output is never publishable.
  */
 import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'node:crypto';
@@ -19,14 +19,14 @@ import { loadPackDir } from '@builder/main/packs/loader';
 import { zipEntries } from '@builder/main/zip';
 import { placementProblems, stopsSigning, type Attestations } from './static-html';
 
-/** The key ID SiteOrigin's release key signs under, which the Builder trusts (signing.ts TRUSTED_PACK_KEYS). */
+/** The key ID SiteOrigin's release key signs under, which Studio trusts (signing.ts TRUSTED_PACK_KEYS). */
 export const RELEASE_KEY_ID = 'siteorigin-release-2026';
-/** The key ID of this repository's test key, which no Builder trusts. */
+/** The key ID of this repository's test key, which no Studio trusts. */
 export const TEST_KEY_ID = 'builder-themes-test';
 
 /**
  * The test key's Ed25519 seed: public on purpose, and fixed, so a release signed with it is the same bytes every time.
- * A Builder trusts it only for the moment `installed()` checks a release.
+ * A Studio trusts it only for the moment `installed()` checks a release.
  */
 const TEST_KEY_SEED = createHash('sha256').update('builder-themes test key: never trusted by a released SiteOrigin Builder').digest();
 
@@ -36,7 +36,7 @@ export interface SigningKey {
   privateKey: KeyObject;
   /** SubjectPublicKeyInfo PEM. */
   publicKey: string;
-  /** SiteOrigin's release key, which the pinned Builder trusts: what it signs is publishable. */
+  /** SiteOrigin's release key, which the pinned Studio trusts: what it signs is publishable. */
   production: boolean;
 }
 
@@ -52,11 +52,11 @@ const der = (publicKey: string | KeyObject) => createPublicKey(publicKey).export
 
 /**
  * The key to sign with. `privateKeyPem` is the release key when there is one: it must be an Ed25519 key whose public half
- * is the one the pinned Builder trusts under `keyId`, or this throws (a key that is set up wrong is never quietly swapped
+ * is the one the pinned Studio trusts under `keyId`, or this throws (a key that is set up wrong is never quietly swapped
  * for the test key). Without one, the test key, unless `requireProduction`.
  */
 export function signingKey({ privateKeyPem, keyId = RELEASE_KEY_ID, requireProduction = false }: { privateKeyPem?: string; keyId?: string; requireProduction?: boolean } = {}): SigningKey {
-  if (Object.hasOwn(TRUSTED_PACK_KEYS, TEST_KEY_ID)) throw new Error(`The pinned Builder trusts the key ID "${TEST_KEY_ID}", which is this repository's public test key.`);
+  if (Object.hasOwn(TRUSTED_PACK_KEYS, TEST_KEY_ID)) throw new Error(`The pinned Studio trusts the key ID "${TEST_KEY_ID}", which is this repository's public test key.`);
   if (!privateKeyPem?.trim()) {
     if (requireProduction) throw new Error('No release key was given (SOPACK_RELEASE_KEY or --key-file), and --require-production refuses the test key.');
     return testKey();
@@ -69,8 +69,8 @@ export function signingKey({ privateKeyPem, keyId = RELEASE_KEY_ID, requireProdu
   }
   if (privateKey.asymmetricKeyType !== 'ed25519') throw new Error(`The release key is ${privateKey.asymmetricKeyType ?? 'not an asymmetric key'}, not Ed25519.`);
   const trusted = Object.hasOwn(TRUSTED_PACK_KEYS, keyId) ? TRUSTED_PACK_KEYS[keyId] : undefined;
-  if (!trusted) throw new Error(`The pinned Builder trusts no key "${keyId}" (src/main/packs/signing.ts TRUSTED_PACK_KEYS).`);
-  if (!der(privateKey).equals(der(trusted))) throw new Error(`The release key given is not the one the pinned Builder trusts as "${keyId}".`);
+  if (!trusted) throw new Error(`The pinned Studio trusts no key "${keyId}" (src/main/packs/signing.ts TRUSTED_PACK_KEYS).`);
+  if (!der(privateKey).equals(der(trusted))) throw new Error(`The release key given is not the one the pinned Studio trusts as "${keyId}".`);
   return { keyId, privateKey, publicKey: pem(privateKey), production: true };
 }
 
@@ -86,15 +86,15 @@ export interface Packed {
 const sha256 = (b: Buffer | string) => createHash('sha256').update(b).digest('hex');
 
 /**
- * Sign the release in `dir` (a folder named after its theme, as `npm run build` writes one) and pack it, as the Builder's
+ * Sign the release in `dir` (a folder named after its theme, as `npm run build` writes one) and pack it, as Studio's
  * `npm run pack:sopack` does: `pack.sig` is written beside `pack.json`, and the archive holds `<id>/pack.json`,
- * `<id>/pack.sig` and exactly the files the manifest lists, each a plain file, in the Builder's deterministic ZIP (sorted,
+ * `<id>/pack.sig` and exactly the files the manifest lists, each a plain file, in Studio's deterministic ZIP (sorted,
  * fixed dates and modes). The same release and key make the same bytes. `manifest` is the `pack.json` to sign, as the
  * caller read and checked it; it is written back before it is signed, so the archive holds exactly those bytes.
  */
 export async function packRelease(dir: string, id: string, key: SigningKey, manifest: Buffer = readFileSync(join(dir, PACK_MANIFEST))): Promise<Packed> {
   const sig = signPackManifest(manifest, key.privateKey.export({ type: 'pkcs8', format: 'pem' }).toString(), key.keyId);
-  // The release key is checked against the Builder's own trust; the test key is trusted for this check alone.
+  // The release key is checked against Studio's own trust; the test key is trusted for this check alone.
   const untrust = key.production ? () => undefined : trustPackKeyForTests(key.keyId, key.publicKey);
   try {
     const checked = checkPackSignature(manifest, sig);
@@ -114,10 +114,10 @@ export async function packRelease(dir: string, id: string, key: SigningKey, mani
 }
 
 /**
- * Install `file` into an empty themes folder through the Builder's installed-theme path, as a person installs a theme
+ * Install `file` into an empty themes folder through Studio's installed-theme path, as a person installs a theme
  * from a file, and load it back: it must install, signed, as the theme and version expected, with `manifestDigest`.
- * The test key is trusted only while this runs; the release key needs nothing, the Builder trusts it. Returns the
- * release as the Builder loaded it; throws with the Builder's reason otherwise.
+ * The test key is trusted only while this runs; the release key needs nothing, Studio trusts it. Returns the
+ * release as Studio loaded it; throws with Studio's reason otherwise.
  */
 export async function installed(file: string, key: Pick<SigningKey, 'keyId' | 'publicKey' | 'production'>, want: { id: string; version: string; manifestDigest: string }): Promise<ThemePack> {
   const userDir = mkdtempSync(join(tmpdir(), 'so-sopack-install-'));
@@ -125,9 +125,9 @@ export async function installed(file: string, key: Pick<SigningKey, 'keyId' | 'p
   try {
     // No reviewed code: a release with code of its own installs only because it is signed.
     const result = await installPackFile(file, userDir, new Set<string>());
-    if (!result.ok) throw new Error(`The Builder does not install it: ${result.message}`);
-    if (!result.signed) throw new Error('The Builder installs it as unsigned.');
-    if (result.id !== want.id || result.version !== want.version) throw new Error(`The Builder installs it as ${result.id} ${result.version}, not ${want.id} ${want.version}.`);
+    if (!result.ok) throw new Error(`Studio does not install it: ${result.message}`);
+    if (!result.signed) throw new Error('Studio installs it as unsigned.');
+    if (result.id !== want.id || result.version !== want.version) throw new Error(`Studio installs it as ${result.id} ${result.version}, not ${want.id} ${want.version}.`);
     const { pack } = await loadPackDir(join(userDir, want.id), { dir: userDir, source: 'user' });
     if (!pack.signed) throw new Error('The installed release does not load as signed.');
     if (pack.digest !== want.manifestDigest) throw new Error(`The installed release's digest is ${pack.digest}, not ${want.manifestDigest}.`);
@@ -157,7 +157,7 @@ export async function checkedManifests(passes: readonly { dir: string; digest: s
 
 /**
  * Sign the release in `dir` with the `manifest` checkedManifests passed, pack it into `<dir>.sopack`, install it back
- * through the Builder (installed), and put what it attests through the Builder's plain-HTML check as a site installs it
+ * through Studio (installed), and put what it attests through Studio's plain-HTML check as a site installs it
  * (placementProblems). Throws, with every reason, when any of it fails.
  */
 export async function signedRelease(dir: string, id: string, key: SigningKey, manifest: Buffer, version: string): Promise<Packed> {
@@ -166,7 +166,7 @@ export async function signedRelease(dir: string, id: string, key: SigningKey, ma
   writeFileSync(file, packed.archive);
   const pack = await installed(file, key, { id, version, manifestDigest: packed.manifestDigest });
   const problems = await placementProblems(pack);
-  if (problems.length) throw new Error(`the Builder's plain-HTML check does not hold for what it attests:\n    ${problems.join('\n    ')}`);
+  if (problems.length) throw new Error(`Studio's plain-HTML check does not hold for what it attests:\n    ${problems.join('\n    ')}`);
   return packed;
 }
 

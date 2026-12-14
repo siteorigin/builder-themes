@@ -39,7 +39,7 @@
 
 	const uid = $props.id();
 	const intro = $derived(has(heading) || has(eyebrow) || has(lead));
-	// One level below the section, as the Builder writes it in the page outline.
+	// One level below the section, as Studio writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const filled = (item) => has(item.title) || has(item.note) || has(item.image);
 	const notes = $derived((details ?? []).filter(filled));

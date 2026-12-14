@@ -17,7 +17,7 @@
  *   /search/, /privacy/    Search and enquiry privacy in the footer
  *
  * Header: Projects, Film stills, Treatment, Services, Team, Journal and "Send a production brief". The header and footer
- * give their links explicitly so the archive sits first (the Builder otherwise lists pages, then collections).
+ * give their links explicitly so the archive sits first (Studio otherwise lists pages, then collections).
  *
  * The site reads in full with video blocked: nothing here depends on a player. The films are shown as frames
  * (a Video section needs an address, and an empty one draws no player), and a film's "Watch" action appears only

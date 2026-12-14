@@ -1,6 +1,6 @@
 /**
- * A release's thumbnails, drawn by the pinned Builder's preview renderer with the release's sample pictures, as the
- * Builder's own `npm run build:packs` draws them: a section that shows one (a post feed's cards) shows the theme's own
+ * A release's thumbnails, drawn by the pinned Studio's preview renderer with the release's sample pictures, as
+ * Studio's own `npm run build:packs` draws them: a section that shows one (a post feed's cards) shows the theme's own
  * picture rather than a hole where it would be.
  */
 import { isDeepStrictEqual } from 'node:util';
@@ -12,7 +12,7 @@ import { absentMedia, type releaseOf } from './release';
 /**
  * A named return to the theme's own tokens (e.g. Solway's Sage Practice) shows exactly the default component.
  * Chromium has produced different bytes for the second photograph of the same sticky layout. Use this build's
- * default thumbnail under both filenames. The Builder still draws kit covers and captures in each kit's own style.
+ * default thumbnail under both filenames. Studio still draws kit covers and captures in each kit's own style.
  */
 function shareDefaultThumbnails(pack: ThemePack, bytes: Map<string, Buffer>): void {
   const tokens = new Map(pack.tokens.map((t) => [t.id, t.value]));

@@ -51,7 +51,7 @@
           "features": [
             "Everything in Brand system",
             "Design for up to ten pages",
-            "Built in SiteOrigin Builder",
+            "Built in SiteOrigin Studio",
             "Handover and a walkthrough"
           ],
           "actionLabel": "Talk to us",
@@ -476,7 +476,7 @@
           "features": [
             "Everything in Brand system",
             "Design for up to ten pages",
-            "Built in SiteOrigin Builder",
+            "Built in SiteOrigin Studio",
             "Handover and a walkthrough"
           ],
           "actionLabel": "Talk to us",
@@ -678,7 +678,7 @@
 					"features": [
 						"Everything in Brand system",
 						"Design for up to ten pages",
-						"Built in SiteOrigin Builder",
+						"Built in SiteOrigin Studio",
 						"Handover and a walkthrough"
 					],
 					"actionLabel": "Talk to us",
@@ -754,7 +754,7 @@
 					"features": [
 						"Everything in Brand system",
 						"Design for up to ten pages",
-						"Built in SiteOrigin Builder",
+						"Built in SiteOrigin Studio",
 						"Handover and a walkthrough"
 					],
 					"actionLabel": "Talk to us",
@@ -906,7 +906,7 @@
               "items": [
                 [ { "text": "Everything in Brand system" } ],
                 [ { "text": "Design for up to ten pages" } ],
-                [ { "text": "Built in SiteOrigin Builder" } ],
+                [ { "text": "Built in SiteOrigin Studio" } ],
                 [ { "text": "Handover and a walkthrough" } ]
               ]
             }
@@ -978,7 +978,7 @@
               "items": [
                 [ { "text": "Everything in Brand system" } ],
                 [ { "text": "Design for up to ten pages" } ],
-                [ { "text": "Built in SiteOrigin Builder" } ],
+                [ { "text": "Built in SiteOrigin Studio" } ],
                 [ { "text": "Handover and a walkthrough" } ]
               ]
             }
@@ -1023,7 +1023,7 @@
           "period": "fixed after a call",
           "description": "The identity, then a website built on it, through to launch.",
           "badge": "",
-          "features": [ "Everything in Brand system", "Design for up to ten pages", "Built in SiteOrigin Builder", "Handover and a walkthrough" ],
+          "features": [ "Everything in Brand system", "Design for up to ten pages", "Built in SiteOrigin Studio", "Handover and a walkthrough" ],
           "actionLabel": "Talk to us",
           "actionLink": { "type": "url", "target": "https://example.com/c" },
           "image": { "assetId": "@media:gd-townhall-portrait", "alt": "" }

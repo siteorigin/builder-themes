@@ -1,5 +1,5 @@
 /**
- * Building themes into the release folders SiteOrigin Builder loads (scripts/build.ts is the command). Each theme is
+ * Building themes into the release folders SiteOrigin Studio loads (scripts/build.ts is the command). Each theme is
  * built on its own: one that fails is reported by its ID (and the component at fault, when there is one) and the
  * rest still build, so one run lists every broken theme.
  */
@@ -64,12 +64,12 @@ export interface StagedRelease {
 }
 
 /**
- * Write `authored`'s release into `dir`, as the Builder's `npm run build:packs` writes one: the pack, its fonts, its
+ * Write `authored`'s release into `dir`, as Studio's `npm run build:packs` writes one: the pack, its fonts, its
  * sample pictures, with `previews` its thumbnails (cached in `previews.cache`), and with `staticHtml` the code of the
  * components it declares checked to render the same without JavaScript (shared/static-html.ts), recorded in its
  * `pack.json`. With `previews.pictures`, the covers and full-length captures of its kits' pages are drawn too and
  * written into that folder, beside the release and never in it (`covers.json` and `covers/`, `captures.json` and
- * `captures/`: the Builder's writeCovers and writeCaptures), naming the release's manifest digest. Without it none are
+ * `captures/`: Studio's writeCovers and writeCaptures), naming the release's manifest digest. Without it none are
  * drawn: nothing but the catalogue shows them. Nothing checks it here: the caller loads it as the app will.
  */
 export async function stageRelease(
@@ -84,7 +84,7 @@ export async function stageRelease(
   const release = Object.keys(record).length ? { ...built, pack: { ...built.pack, staticHtml: { ...record } } } : built;
   const { pack, files, bytes: media } = release;
   // Drawing gives the thumbnails and the site kits as the release lists them (without pictures), which replace the
-  // pack's own, as the Builder's build:packs writes them.
+  // pack's own, as Studio's build:packs writes them.
   const drawnRelease = previews ? await releasePreviews(release, previews.cache, { require: previews.require, pictures: !!previews.pictures }) : undefined;
   const thumbs = drawnRelease?.bytes ?? new Map<string, Buffer>();
   const drawn = drawnRelease?.drawn ?? 0;

@@ -480,7 +480,7 @@ export const PROGRESS_LAYOUT = collectionLayout(
 
 /**
  * The theme's default entry layout, for a new blog or a record collection: nothing kit-specific. The title and summary
- * are one node and the date another, because the Builder makes a record's page from this layout less every node that
+ * are one node and the date another, because Studio makes a record's page from this layout less every node that
  * reads a byline field (the date), and the title must survive that. Then the picture beside the text, and the
  * previous and next entries.
  */

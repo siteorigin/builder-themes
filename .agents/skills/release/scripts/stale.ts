@@ -1,7 +1,7 @@
 /**
  * The published themes that need a new version before a release: each whose version the live catalogue already lists,
  * and which something committed since that release reaches (shared/theme-reach.ts: its own folder, a file it imports,
- * or what draws every theme's pictures, the Builder pin among them). The release run skips a version the catalogue
+ * or what draws every theme's pictures, Studio pin among them). The release run skips a version the catalogue
  * lists, so a theme changed under the same version would never reach anyone.
  *
  * The commit a listed release was built from is its `release.json`'s `source.commit`, found by manifest digest in the

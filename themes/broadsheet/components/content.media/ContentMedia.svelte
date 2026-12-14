@@ -41,7 +41,7 @@
 	const plain = $derived(!so_editing && !has(image));
 	const last = $derived(variant_layout === 'media-end');
 	const checks = $derived(points?.some((point) => has(point.text)));
-	// Keep the Builder’s missing-destination hint in Edit. No empty action row in the printed page.
+	// Keep Studio’s missing-destination hint in Edit. No empty action row in the printed page.
 	const actions = $derived((has(actionLabel) && (so_editing || has(actionLink))) || (has(linkLabel) && (so_editing || has(link))));
 	const copy = $derived(has(body) || checks || actions);
 	const words = $derived(has(eyebrow) || has(heading) || copy);

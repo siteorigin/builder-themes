@@ -1,5 +1,5 @@
 <script>
-	/** A product in motion. The Builder handles provider consent, playback and reduced motion. */
+	/** A product in motion. Studio handles provider consent, playback and reduced motion. */
 	import { has } from '../runtime/util.js';
 	import { parseVideoUrl } from '../runtime/video.js';
 	import { visitorText } from '../runtime/visitor-text.js';

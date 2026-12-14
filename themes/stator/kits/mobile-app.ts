@@ -8,7 +8,7 @@
  * Contact `/contact/`.
  *
  * The store links are placeholders on a reserved example domain: replace them with the real store pages, and delete a
- * store row to reduce the app to one platform. Official store badge artwork is the owner's to supply (docs/builder-gaps).
+ * store row to reduce the app to one platform. Official store badge artwork is the owner's to supply (docs/studio-gaps).
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';

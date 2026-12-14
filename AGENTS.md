@@ -1,6 +1,6 @@
-# SiteOrigin Builder themes
+# SiteOrigin Studio themes
 
-The themes for [SiteOrigin Builder](https://github.com/siteorigin/builder): their components, and the tooling for
+The themes for [SiteOrigin Studio](https://github.com/siteorigin/builder): their components, and the tooling for
 making components and themes. Every theme is authored here and built into the release files the app loads.
 
 ## Theme work and design review
@@ -15,7 +15,7 @@ link to that directory. A client without slash commands can read the same files.
 | Compose a page, pattern, kit, collection, variation or its pictures | [theme-page](.agents/skills/theme-page/SKILL.md) |
 | Start or resume a whole theme, including the author's decisions | [new-theme](.agents/skills/new-theme/SKILL.md) |
 | Click through the built sites and inspect generated routes | [theme-audit](.agents/skills/theme-audit/SKILL.md) |
-| Test real imports, editor changes and exports | [builder-test](.agents/skills/builder-test/SKILL.md) |
+| Test real imports, editor changes and exports | [studio-test](.agents/skills/studio-test/SKILL.md) |
 | Rate a theme or a single site kit against [the shared rubric](docs/RATING.md) | [theme-rating](.agents/skills/theme-rating/SKILL.md) |
 | Run an authorised production release | [release](.agents/skills/release/SKILL.md) |
 
@@ -26,32 +26,32 @@ another task. Read the theme's `BRIEF.md` and `REVIEW.md` where present before p
 
 ## Themes
 
-SiteOrigin Builder offers themes. A theme is a big, coherent starting point: a set of components, page layouts,
+SiteOrigin Studio offers themes. A theme is a big, coherent starting point: a set of components, page layouts,
 patterns, complete demo websites (site kits), style variations, collection layouts and sample media, all in one design
 language. It is not a cage: a site can place a component from **any installed theme**, so every theme's components
 keep to the theme contract (below) and render on any other theme's site. Moving a site to an unrelated theme is a
 Redesign (a new project from one of that theme's kits, carrying the content over), not a remapping of components.
 
-Every theme reaches people as a signed release in the Builder's theme catalogue, Foundation included: the Builder's
+Every theme reaches people as a signed release in Studio's theme catalogue, Foundation included: Studio's
 installer carries no theme (siteorigin/builder#5017). Every theme but the development fixture is in one of two states:
 
 - **Published**: a finished theme, Foundation among them, listed in `PUBLISHED_THEMES` (`themes/index.ts`). CI builds
   and checks it on every pull request, and a release run signs its `pack.json` with SiteOrigin's release key and packs
-  it as a `.sopack`, which the Builder installs from its theme catalogue ("Publishing a theme", below).
+  it as a `.sopack`, which Studio installs from its theme catalogue ("Publishing a theme", below).
 - **In progress**: a theme still being made, listed in `IN_PROGRESS_THEMES` (`themes/index.ts`). It is built and
   tested here like the others, and never published.
 
-Apart from those states, two releases are committed to the Builder's repository for its development and tests:
+Apart from those states, two releases are committed to Studio's repository for its development and tests:
 Foundation (MIT-0, published as well) and `foundation-alt`, the development fixture that keeps theme switching tested
-and is never published. `themes/bundled.ts` lists them (`BUNDLED_THEMES`); the Builder's `npm run build:packs` imports
+and is never published. `themes/bundled.ts` lists them (`BUNDLED_THEMES`); Studio's `npm run build:packs` imports
 that file, and only that file: it takes Foundation's signed release from a release run's output and builds the fixture
-from a checkout of the same commit, and both are committed to the Builder repository ("The Builder's test releases",
+from a checkout of the same commit, and both are committed to Studio's repository ("Studio's test releases",
 below). No other theme is listed there.
 
-`themes/index.ts` exports `THEMES`: every theme once, the Builder's test releases first, then the other published
+`themes/index.ts` exports `THEMES`: every theme once, Studio's test releases first, then the other published
 themes, then those in progress. This repository's build, scripts and tests use it.
 
-## How this repository relates to the Builder
+## How this repository relates to Studio
 
 - `builder/` is a git submodule of `siteorigin/builder`, pinned to a commit. Everything that defines what a theme
   *is* lives there and is imported, never copied: the document types (`@shared/*`), `createPack`
@@ -59,20 +59,20 @@ themes, then those in progress. This repository's build, scripts and tests use i
   (`@generator/*`), and the pack build, preview and loader code
   (`@builder/main/packs/*`, `@builder-scripts/packs/previews`). A release built here is validated by the same
   `loadPackDir` the app runs, so if it builds here it loads there.
-- The Builder finds this checkout through `SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside its own,
+- Studio finds this checkout through `SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside its own,
   and builds `BUNDLED_THEMES` with its own copy of the modules above. So Foundation's and its fixture's files import
-  only relatively (`../../shared/…`) or through the Builder's aliases (`@shared/*`, `@catalogue/*`), never
+  only relatively (`../../shared/…`) or through Studio's aliases (`@shared/*`, `@catalogue/*`), never
   `@themes/*`.
-- When this repository needs something the Builder can't do (an editing capability for Svelte components, a
-  pack-format field), the change is made in the Builder through an issue on `siteorigin/builder`, and the submodule is
-  moved forward once it lands. Never patch `builder/` in place. [Builder gaps](docs/builder-gaps.md) records current and resolved limitations.
+- When this repository needs something Studio can't do (an editing capability for Svelte components, a
+  pack-format field), the change is made in Studio through an issue on `siteorigin/builder`, and the submodule is
+  moved forward once it lands. Never patch `builder/` in place. [Studio gaps](docs/studio-gaps.md) records current and resolved limitations.
 - `builder/` is the only submodule. The themes own their component sources, fixtures and previews.
 
 ## Where things live
 
 ```
 themes/
-  bundled.ts            BUNDLED_THEMES: Foundation and its fixture, the releases committed to the Builder for its tests
+  bundled.ts            BUNDLED_THEMES: Foundation and its fixture, the releases committed to Studio for its tests
   index.ts              PUBLISHED_THEMES (Foundation among them), IN_PROGRESS_THEMES, and THEMES: every theme once
   <theme>/
     index.ts            the theme's AuthoredPack (<THEME>_PACK)
@@ -93,20 +93,20 @@ themes/
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
 scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
-catalogue/featured.json   the designs the Builder leads with, in order
+catalogue/featured.json   the designs Studio leads with, in order
 catalogue/editorial.json  each published theme's rating (editorial priority) and launch date, for the signed index
 catalogue/site/           the Cloudflare Worker that serves the gallery and the readable catalogue
 catalogue/revoked.json    withdrawn releases
-scripts/                build, capture, showcase, foundations, new-theme, new-component, builder (try and check in the Builder)
+scripts/                build, capture, showcase, foundations, new-theme, new-component, studio (try and check in Studio)
 tests/
 docs/
 ```
 
 - Each theme owns its components. Two themes never share a Svelte file: a theme that wants another's component copies
-  it into its own folder and makes it its own. Runtime helpers (links, images, rich text, icons) come from the
-  Builder's generated `../runtime/*`, never from another theme.
+  it into its own folder and makes it its own. Runtime helpers (links, images, rich text, icons) come from
+  Studio's generated `../runtime/*`, never from another theme.
 - `shared/` holds what the themes' build and this repository's tooling share: the theme contract
-  (`core-contract.ts`) and its checks (`portability.ts`), what the Builder requires of a theme it offers
+  (`core-contract.ts`) and its checks (`portability.ts`), what Studio requires of a theme it offers
   (`builder-requirements.ts`), the design lint (`design-lint.ts`), the component folder loader (`components.ts`),
   fixture lookup (`fixtures.ts`), the release build (`release.ts`, `build.ts`), a published theme's signed `.sopack`
   (`sopack.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet (`foundations-sheet.ts`). Nothing in it
@@ -120,7 +120,7 @@ docs/
 - [DESIGN](docs/DESIGN.md) sets the design language and review rubric. [PLAYBOOK](docs/PLAYBOOK.md) and
   [SVELTE](docs/SVELTE.md) cover the component sequence and contract. [CONTENT](docs/CONTENT.md) and
   [IMAGES](docs/IMAGES.md) cover authoring sites and producing their sample media.
-- [BUILDER](docs/BUILDER.md) covers trying and testing the theme. [Builder gaps](docs/builder-gaps.md)
+- [STUDIO](docs/STUDIO.md) covers trying and testing the theme. [Studio gaps](docs/studio-gaps.md)
   tracks missing capabilities.
 
 ## The theme contract
@@ -128,28 +128,28 @@ docs/
 So that any theme's component renders on any theme's site, `shared/core-contract.ts` fixes what every theme provides
 and what every component may rely on:
 
-- **Core tokens** (`CORE_TOKEN_IDS`) include the pinned Builder's 51 tokens, among them `grid.columns` and
+- **Core tokens** (`CORE_TOKEN_IDS`) include the pinned Studio's 51 tokens, among them `grid.columns` and
   `grid.gutter`. Every theme defines the full set and may define more.
 - **Core classes** (`CORE_CLASSES`): the classes every theme's base stylesheet styles: buttons (`so-btn`,
   `so-btn--primary|secondary|light|text`), links (`so-link`, `so-plain-link`, `so-link__icon*`, `so-card-link`),
   section hooks (`so-section`, `so-surface`, `so-container`, `so-divider`), rich text (`so-rich*`), state and
   accessibility helpers (`so-state-off`, `so-visually-hidden`, `so-choice-*`, `so-tablist`, `so-filter*`), the form
-  and header hooks (`so-form*`, `so-header*`), and what the Builder's runtime draws (images, icons, dialogs, the image
+  and header hooks (`so-form*`, `so-header*`), and what Studio's runtime draws (images, icons, dialogs, the image
   viewer, carousel controls, entry navigation).
 - **A component relies on nothing else.** It reads core tokens freely; any other `--so-*` property it reads with a
   fallback (`var(--so-x, <fallback>)`) or sets itself. It uses no class from a theme's base stylesheet outside the
   core, and its manifest refers to no other token.
 
 `tests/portability.test.ts` holds every theme and every component to this. Changing the contract is changing every
-theme: do it in `shared/core-contract.ts` (the classes) or the Builder's `CORE_TOKEN_IDS` (the tokens), and in every
+theme: do it in `shared/core-contract.ts` (the classes) or Studio's `CORE_TOKEN_IDS` (the tokens), and in every
 theme, together.
 
 ## Commands
 
 ```sh
-npm run setup                          # the Builder submodule + dependencies (first time, and after a submodule move)
+npm run setup                          # Studio submodule + dependencies (first time, and after a submodule move)
 npx playwright install chromium        # once, for preview thumbnails
-npm run build                          # every theme, with thumbnails drawn by the Builder's real generator
+npm run build                          # every theme, with thumbnails drawn by Studio's real generator
 npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
 npm run lint:design -- --component hero.split --theme foundation   # DESIGN.md's mechanical checks (one, a theme, or all)
@@ -159,9 +159,9 @@ npm run capture -- --component hero.split --theme <theme> --site foundation   # 
 npm run capture -- --theme foundation --starter business --shell   # declared kit pages in their shell
 npm run capture -- --theme foundation --starter studio --shell --variation night
 npm run audit -- --theme <id>          # interact with sites, including generated routes, and the showcase
-npm run builder                        # the themes in progress, built and opened in SiteOrigin Builder (docs/BUILDER.md)
-npm run builder -- <id> --watch        # one theme, rebuilt on every change (then App settings → Themes → Reload development themes)
-npm run builder:check -- <id>          # the theme made into sites by the Builder, exported, its pages opened: .tmp/theme-check/<id>/
+npm run studio                        # the themes in progress, built and opened in SiteOrigin Studio (docs/STUDIO.md)
+npm run studio -- <id> --watch        # one theme, rebuilt on every change (then App settings → Themes → Reload development themes)
+npm run studio:check -- <id>          # the theme made into sites by Studio, exported, its pages opened: .tmp/theme-check/<id>/
 npm run showcase                       # a whole site from a theme (Foundation by default), served at http://localhost:4173
 npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes' sections between the site theme's own
 node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
@@ -176,15 +176,15 @@ npm run typecheck
 npm test
 ```
 
-`npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). Builder's
-[test releases](#the-builders-test-releases) come from a release run and its source commit.
+`npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). Studio's
+[test releases](#studios-test-releases) come from a release run and its source commit.
 
 **Run tests, the type check and the fast build locally.** This project does not use spotexec: its checkout is too
 large to sync to a remote runner. Select the tests a change reaches (`npx vitest list --filesOnly --changed <merge
 base>`) and run those files (`npx vitest run <files>`), never the whole suite for a change, then `npm run typecheck`
 and `npm run build:fast`. The whole suite (`npm test`) is for the stabilization pass after merging and a release.
 
-[PR CI](.github/workflows/ci.yml) runs on Linux with Node 24 and the pinned Builder. `Check` runs
+[PR CI](.github/workflows/ci.yml) runs on Linux with Node 24 and the pinned Studio. `Check` runs
 `npm run typecheck`, `npm test` and `npm run build:fast`. `Kit pictures` draws unsigned covers and
 full-length captures for [affected published themes](shared/theme-reach.ts), split into
 [whole kits](scripts/kit-picture-themes.ts). It draws nothing when none are affected. Inspect the
@@ -204,28 +204,28 @@ A page or component in an existing theme can start with its own skill above.
    a page. Agree the usage decisions in `REVIEW.md`.
 4. Build the shell and one real journey with pictures, replacements and none. Extend to every family,
    reusable layout and kit. Check insertion, edits, variations and portability on other sites.
-5. Review the rendered journeys, audit built routes and run the Builder checks. Show the author the sites,
+5. Review the rendered journeys, audit built routes and run Studio checks. Show the author the sites,
    showcase and gaps. Rate the theme and each kit at [handover](docs/CREATION.md#hand-it-over).
 
-## Trying a theme in SiteOrigin Builder
+## Trying a theme in SiteOrigin Studio
 
-See [BUILDER](docs/BUILDER.md) for choosing the app, development themes, the editor driver and import
-diagnostics. `npm run builder -- <id>` opens a local build without installing, signing or publishing it.
-`npm run builder:check -- <id>` imports projects in a separate profile, exports and opens their pages
+See [STUDIO](docs/STUDIO.md) for choosing the app, development themes, the editor driver and import
+diagnostics. `npm run studio -- <id>` opens a local build without installing, signing or publishing it.
+`npm run studio:check -- <id>` imports projects in a separate profile, exports and opens their pages
 at 1280 and 390 px (default limit 40 pages per case). Read `.tmp/theme-check/<id>/report.json` and inspect
 the screenshots. Use `--variations all` for every kit in every look and repeat with `--sample-images`.
 Preserve the report between runs. Without IDs both commands take the themes in progress.
 
-## What the Builder requires
+## What Studio requires
 
-The Builder requires more of a theme it offers than the theme contract, and `shared/builder-requirements.ts` checks it
+Studio requires more of a theme it offers than the theme contract, and `shared/builder-requirements.ts` checks it
 here, where it is cheapest to find: the release checks its `npm run build:packs` runs on every release (code that
 agrees with its manifest, a fallback on every `--so-*` read outside the core, even one the theme defines, unless the
 component sets it or the runtime supplies it, and no near miss of a core token's name, even with a fallback), and the components
 and page layouts it asks a site's theme for by name (`layout.section` with a `content` slot that takes anything,
 `shell.header`, `shell.footer`, `content.text`, `intro.page`, `media.gallery`, and the `intro`, `services`, `about`,
-`contact`, `pricing` and `faq` layouts), each in the shape the Builder writes into it. `tests/ship-readiness.test.ts`
-holds every published theme, and both releases committed to the Builder, to them and names what a theme lacks.
+`contact`, `pricing` and `faq` layouts), each in the shape Studio writes into it. `tests/ship-readiness.test.ts`
+holds every published theme, and both releases committed to Studio, to them and names what a theme lacks.
 
 ## Publishing a theme
 
@@ -233,22 +233,22 @@ Move the theme's line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/i
 to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the catalogue offers, into
 `dist/sopack/<id>/`:
 
-- `<id>-<version>.sopack`: its release, built through the pinned Builder with thumbnails, its `pack.json` signed
-  (`pack.sig`, the Builder's `npm run pack:sopack` format) and packed, then installed back through the Builder's
+- `<id>-<version>.sopack`: its release, built through the pinned Studio with thumbnails, its `pack.json` signed
+  (`pack.sig`, Studio's `npm run pack:sopack` format) and packed, then installed back through Studio's
   installed-theme path, which takes a release with Svelte code of its own only when a key it trusts signed it; and
   `<id>-<version>.sopack.sha256`;
 - `covers/` and `covers.json`: the covers of its site kits' pages (the first screen, drawn at 2×: 2560×1600 and
-  780×1688, and each again at the smaller widths the Builder makes from the same drawing, 640 and 1280 for a desktop
+  780×1688, and each again at the smaller widths Studio makes from the same drawing, 640 and 1280 for a desktop
   and 390 for a phone, `PICTURE_WIDTHS`), in each kit's own style and again in each of the theme's other style
-  variations, drawn by the Builder beside the release and never in it, and the Builder's list of them, naming the
-  release's manifest digest (`writeCovers`). The catalogue publishes them, and the Builder shows every kit picture from there, whether the theme
+  variations, drawn by Studio beside the release and never in it, and Studio's list of them, naming the
+  release's manifest digest (`writeCovers`). The catalogue publishes them, and Studio shows every kit picture from there, whether the theme
   is installed or not;
 - `captures/` and `captures.json`: the full-length capture of every kit page on both screens (the whole page at 2×,
   2560 or 780 pixels wide, and at the same smaller widths as the covers), in each kit's own style and again in each other style variation, as the covers are, drawn
-  by the Builder beside the release and never in it, and the Builder's list of them, naming the release's manifest
+  by Studio beside the release and never in it, and Studio's list of them, naming the release's manifest
   digest (`writeCaptures`);
 - `release.json`: the archive's size and SHA-256, the manifest digest a project pins, the key it was signed with,
-  `publishable`, the commits it was built from, and `offers`, what the release offers as the Builder's catalogue index
+  `publishable`, the commits it was built from, and `offers`, what the release offers as Studio's catalogue index
   lists it (`CatalogueOffers`, with each cover's `file` where the index has its URL): each site kit (ID, name,
   description, site types, tags, pages, Home, style variation, whether it has sample pictures), the default kit, each
   style variation with its swatches, the fonts, and each cover (kit, page, viewport, the style variation it is drawn in
@@ -256,21 +256,21 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   SHA-256, width and height, narrowest first), its content `counts` (components, shell parts
   aside, page layouts and patterns, as Settings → Themes counts them) and each full-length capture as a `render`
   (the same fields as a cover). It is read from the signed `pack.json` and the covers and captures beside it, each
-  checked against `covers.json` or `captures.json` (`shared/release-offers.ts`) at every width the Builder makes it
-  in, and put through the Builder's index parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
+  checked against `covers.json` or `captures.json` (`shared/release-offers.ts`) at every width Studio makes it
+  in, and put through Studio's index parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
   page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
   captures in the kit's own style.
 
-A published theme's release can attest components as rendering the same without JavaScript, which a Builder honours
+A published theme's release can attest components as rendering the same without JavaScript, which a Studio honours
 from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).
 `themes/<id>/static-html-checks.json` declares them (component ID to check: `static`, `header` or `ticker`), and the
 build records each one's code in `pack.json`. `themes/<id>/static-html.json` is the reviewed baseline: each one's check
 and the SHA-256 of its code as shipped and without the editor's markers. `npm run sopack` signs nothing whose
 attestations are not exactly the baseline: a new one, a changed check or hash, or a dropped one stops it, and prints the
 rows to commit once the component's code has been read again. Accepting a change is that commit, reviewed in its pull
-request. After signing, each attested component of the installed release goes through the Builder's own plain-HTML
+request. After signing, each attested component of the installed release goes through Studio's own plain-HTML
 check, as shipped and as the exports ship it. A theme with neither file attests nothing. Foundation's are committed like any other
-theme's: its declaration is the checks the Builder declares for it (`STATIC_HTML_CHECKS`), and `tests/static-html.test.ts`
+theme's: its declaration is the checks Studio declares for it (`STATIC_HTML_CHECKS`), and `tests/static-html.test.ts`
 holds both files to the code it ships now.
 
 `--reproducible` builds each release twice from empty caches and fails unless the archives are the same bytes. The
@@ -280,16 +280,16 @@ is new to the live catalogue gets its own build job (`scripts/published-themes.t
 A changed theme needs a new version. Foundation installs back under its own ID when built.
 The signing job gathers the builds. The default test key yields `"publishable": false`. Only a
 production dispatch from `develop` can use the `theme-release` environment's release key. The pinned
-Builder must trust it (siteorigin/builder#4978).
+Studio must trust it (siteorigin/builder#4978).
 
 GitHub's `verify` job checks the uploaded artifact by ID and digest against the planned catalogue,
-commit, Builder pin and key ID. It verifies reproducibility and each archive, cover and long capture's
+commit, Studio pin and key ID. It verifies reproducibility and each archive, cover and long capture's
 size and SHA-256. Only success produces `sopack-verification`. The
 [release skill](.agents/skills/release/SKILL.md) reads that result and the Catalogue workflow accepts
 only the verified artifact.
 
-The catalogue (`https://themes.siteorigin.com/`, an R2 bucket) is where every published theme reaches people. The
-Builder reads one address, `index.json`, which is always the latest and is cached for a minute; every archive and cover
+The catalogue (`https://themes.siteorigin.com/`, an R2 bucket) is where every published theme reaches people.
+Studio reads one address, `index.json`, which is always the latest and is cached for a minute; every archive and cover
 it names is at a content-addressed path that never changes, so a cached file is always the bytes the index's SHA-256
 expects. Its one
 signed index lists each theme's current release, and `.github/workflows/catalogue.yml` publishes to it: dispatched on `develop` with a
@@ -309,10 +309,10 @@ full-length captures it lacks (re-indexed), and keeps everything else as first p
 (`kitDebuts`): a kit the theme launched with shares the launch date, and one a later release added keeps that
 release's date (kept from the published index, else the earliest release offering it). A theme with no entry keeps
 what the published index says. A publish and a renewal both apply the file, so re-rating the catalogue or moving a
-launch date reaches the Builder at the next renewal, with no theme release. A launch date at the very instant a later
+launch date reaches Studio at the next renewal, with no theme release. A launch date at the very instant a later
 release added a kit the index keeps would make that kit look like a launch kit: a publish stops on it, and a renewal
 leaves that theme as the index had it and applies the rest. A publish also stops on a release whose theme has no entry.
-`catalogue/featured.json` is the order the Builder’s gallery leads with; a publish applies it and stops on a design no listed
+`catalogue/featured.json` is the order Studio’s gallery leads with; a publish applies it and stops on a design no listed
 release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
 the next renewal or a dispatch of the workflow with no run, with no theme release. `npm run catalogue:upload`
 (scripts/catalogue-upload.ts, shared/catalogue-upload.ts) then writes each new archive
@@ -328,9 +328,9 @@ environment (the catalogue key, never the release key), re-signs the index alone
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
 The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release, each picture through
 `srcset` and `sizes`, so a card loads a small width and the preview a large one. An index that lists widths is refused
-by a Builder from before siteorigin/builder#5652, and a release already published keeps the one width it was listed
+by a Studio from before siteorigin/builder#5652, and a release already published keeps the one width it was listed
 with (re-indexing adds its captures at full size alone); it gains the others with its next version.
-It and Builder use the signed index's `rating` for editorial order. Higher scores come first, using
+It and Studio use the signed index's `rating` for editorial order. Higher scores come first, using
 the full value. Ties keep catalogue order and unrated themes come last. Visitors see only the order.
 When adding a theme to `PUBLISHED_THEMES`, use [theme-rating](.agents/skills/theme-rating/SKILL.md)
 and add its 0–10 `rating` and agreed UTC instant `launchedAt` to `catalogue/editorial.json`. The date
@@ -340,26 +340,26 @@ every published theme and no other has both fields.
 An authorised `/release` run checks `develop`, versions, environment, key and build, dispatches production
 signing, reads the verification, publishes the exact result and checks the live catalogue.
 
-## The Builder's test releases
+## Studio's test releases
 
-The Builder keeps Foundation and its fixture as releases committed to its own repository, for its development and
+Studio keeps Foundation and its fixture as releases committed to its own repository, for its development and
 tests (a checkout loads them; nothing people install carries them, siteorigin/builder#5017), refreshed from a pushed
 commit here:
 
 1. **Here.** Commit the change to Foundation or its fixture, and push to `develop`. Nothing either imports or links to
-   reaches a theme outside `BUNDLED_THEMES`, `themes/index.ts` or an alias the Builder lacks (`@themes/*`,
+   reaches a theme outside `BUNDLED_THEMES`, `themes/index.ts` or an alias Studio lacks (`@themes/*`,
    `@builder/*`), and both are MIT-0.
-2. **In the Builder**, once Foundation's new version is released (`/release`), run
+2. **In Studio**, once Foundation's new version is released (`/release`), run
    `npm run build:packs -- --release-dir=<dir>`, `<dir>` being that production run's `sopack-release` artifact, downloaded (`gh run download
    <run> -R siteorigin/studio-themes -n sopack-release -D .tmp/sopack-release`): Foundation's committed release is
    that signed, publishable release, unpacked as it was signed, and the fixture is built from a checkout of the commit
-   it was built from (`SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside the Builder's): clean, with its
-   dependencies installed (`npm ci`, for its fonts), and with Playwright's Chromium to draw the thumbnails. It needs the
-   Builder's whole history, not a shallow clone. Without `--release-dir` it only checks the committed releases. Commit
+   it was built from (`SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside Studio's): clean, with its
+   dependencies installed (`npm ci`, for its fonts), and with Playwright's Chromium to draw the thumbnails. It needs
+   Studio's whole history, not a shallow clone. Without `--release-dir` it only checks the committed releases. Commit
    the releases and `resources/packs.lock.json` it writes.
 3. **Here, once that lands:** point the `builder` submodule at it (`git -C builder fetch` and `git -C builder checkout
    <commit>`, then commit the submodule), and `npm run setup`. `tests/themes.test.ts` holds `BUNDLED_THEMES` to the
-   pinned Builder's list: every release it commits stays listed here, as a development fixture or not as it locks it,
+   pinned Studio's list: every release it commits stays listed here, as a development fixture or not as it locks it,
    with the theme it starts new sites with first among those that are not fixtures.
 
 ## Rules that are easy to break
@@ -371,11 +371,11 @@ commit here:
   `tests/themes.test.ts` enforces it for that pair only; other themes own their components and contracts.
 - **Always Svelte.** Every component is a hand-written Svelte 5 component following `docs/SVELTE.md`: runes, scoped
   styles on the theme's tokens, one class of specificity with context in `:where()`, the manifest and the source in
-  step. It is what the Builder places and exports, what the assistant edits, and what the project's model learns from,
+  step. It is what Studio places and exports, what the assistant edits, and what the project's model learns from,
   so it is written for a reader.
-- **This repository is the source of truth** for every theme. The Builder carries only its two test releases
+- **This repository is the source of truth** for every theme. Studio carries only its two test releases
   (Foundation's and its fixture's), which its `npm run build:packs` refreshes from a pushed commit here; a change made
-  to those releases in the Builder is undone by the next refresh. Every theme change is made here first.
+  to those releases in Studio is undone by the next refresh. Every theme change is made here first.
 - **Foundation stays self-contained.** Foundation is MIT-0 and uses nothing of another theme's: no other theme's
   files, fonts or photos. Its fixture, also MIT-0, uses only Foundation's and its own. Another theme may start from
   Foundation's files (they are MIT-0), never the reverse.

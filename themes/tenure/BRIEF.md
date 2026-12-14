@@ -131,7 +131,7 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `tabs`, `media`, `layout`, `block`, `site`, `shop` | Restyled on tokens for portability: hairlines, 2px corners, serif titles; no special move. |
 
 **Not at launch: calculators.** A calculator brings disclosure, accuracy and privacy obligations; it is a capability
-for the Builder, recorded as a gap, never a theme component.
+for Studio, recorded as a gap, never a theme component.
 
 ## New components
 
@@ -231,7 +231,7 @@ Adopted:
   visible pause button with `aria-pressed`; filter as a `role="group"` of `aria-pressed` buttons with a polite count.
 
 Rejected for this theme: AUM, household counts or rankings in the hero (fabricated proof in a kit; the figures strip is
-owner-filled and hides when empty); calculators and fee sliders (a Builder capability, recorded as a gap); tinted
+owner-filled and hides when empty); calculators and fee sliders (a Studio capability, recorded as a gap); tinted
 callouts with a thick start-edge bar (DESIGN.md anti-pattern 11; disclosures use a hairline instead); sticky
 "scope of advice" banners; quote forms in the hero.
 
@@ -269,6 +269,6 @@ callouts with a thick start-edge bar (DESIGN.md anti-pattern 11; disclosures use
   kit and Foundation `business`: the plaque, the figures strip and the absence of boxes survive both.
 - **Gate B (showcase and kits):** approved by the supplied brief, 2026-12-11. Showcase built and shot at 360 and 1280;
   each kit captured with its header and footer at both widths.
-- **In the Builder:** the four kits and the showcase publish with sample pictures, 93 pages, none failed (2026-12-13).
+- **In Studio:** the four kits and the showcase publish with sample pictures, 93 pages, none failed (2026-12-13).
 - **Open:** the shop components are styled but not seen with a store; the carousel controls and the directory's
   live count are only drawn by a running page, which the capture does not hydrate.

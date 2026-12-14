@@ -54,7 +54,7 @@ import { webp } from './helpers/sharp-stand-in';
 
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
-// Stand-ins for SiteOrigin's release and catalogue keys, which the Builder trusts under their own IDs in this file only.
+// Stand-ins for SiteOrigin's release and catalogue keys, which Studio trusts under their own IDs in this file only.
 const KEYS = await vi.hoisted(async () => {
   const { generateKeyPairSync } = await import('node:crypto');
   const pair = (keyId: string) => {
@@ -104,7 +104,7 @@ const attestations = themeAttestations(theme.id, process.cwd());
 /**
  * A release run's output for Foundation at `version`: its release built, signed with `key` and packed, beside the
  * `release.json` a run writes, in `<dir>/foundation/`, with a cover of every kit page on both screens in every style
- * beside it, as the Builder writes them (writeCovers); unless `captures` is false, with a full-length capture of every
+ * beside it, as Studio writes them (writeCovers); unless `captures` is false, with a full-length capture of every
  * kit page on both screens too (writeCaptures).
  */
 async function releaseRun(key: SigningKey = testKey(), version = theme.version, { captures = true } = {}): Promise<{ dir: string; digest: string; archiveSha: string; manifest: PackManifest }> {
@@ -130,7 +130,7 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version, 
   const covers: KitCover[] = [];
   const coverBytes = new Map<string, Buffer>();
   for (const kit of manifest.siteKits!) {
-    // The kit's own style, then each other style variation of the theme, as the Builder draws them (#5133).
+    // The kit's own style, then each other style variation of the theme, as Studio draws them (#5133).
     const styles = [undefined, ...(manifest.styleVariations ?? []).map((v) => v.id).filter((id) => id !== kit.variation)];
     for (const variation of styles)
       for (const p of kit.pages)
@@ -138,7 +138,7 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version, 
           const { width, height } = coverPixels(viewport);
           const file = coverFile(kit.id, p.key, viewport, variation);
           coverBytes.set(file, marked(width, height, `${version}:${file}`));
-          // Each smaller width the Builder makes beside it (#5652), a file of its own.
+          // Each smaller width Studio makes beside it (#5652), a file of its own.
           const sizes = smallerSizes(viewport, { width, height }).map((s) => {
             const at = coverFile(kit.id, p.key, viewport, variation, s.width);
             coverBytes.set(at, marked(s.width, s.height, `${version}:${at}`));
@@ -199,7 +199,7 @@ describe('a release entered in the index', () => {
               `${kit.id}/${variation}/${page.key}/${viewport}`
             ).toHaveLength(1);
     // Every width of each cover at a content-addressed URL, uploaded with the release: its full size and each smaller
-    // width the Builder makes, narrowest first, each its own file.
+    // width Studio makes, narrowest first, each its own file.
     for (const c of s.release.offers.covers) {
       expect(c.sizes?.map((w) => [w.width, w.height]), c.url).toEqual(c.viewport === 'desktop' ? [[640, 400], [1280, 800]] : [[390, 844]]);
       for (const w of [c, ...c.sizes!]) {
@@ -210,7 +210,7 @@ describe('a release entered in the index', () => {
       }
     }
     expect(s.files[0]).toMatchObject({ key: `releases/foundation/${theme.version}/${run.archiveSha}.sopack`, sha256: run.archiveSha });
-    // What it brings, counted as the Builder counts an installed theme's: shell parts aside.
+    // What it brings, counted as Studio counts an installed theme's: shell parts aside.
     const { manifest } = run;
     expect(s.release.offers.counts).toEqual(releaseCounts(manifest));
     expect(s.release.offers.counts).toEqual({
@@ -267,7 +267,7 @@ describe('a release entered in the index', () => {
     changed[changed.length - 1] ^= 0xff;
     writeFileSync(first, changed);
     await expect(stage(run.dir)).rejects.toThrow(/is not the file covers\.json lists/);
-    // Drawn at another density than the Builder draws covers at, listed as it is.
+    // Drawn at another density than Studio draws covers at, listed as it is.
     const small = marked(1280, 800, 'half');
     writeFileSync(first, small);
     write({ ...list, covers: [{ ...list.covers[0], width: 1280, height: 800, size: small.length, sha256: sha256(small) }, ...list.covers.slice(1)] });
@@ -321,8 +321,8 @@ describe('a release entered in the index', () => {
     await expect(stage(run.dir)).rejects.toThrow(/uncommitted changes/);
   });
 
-  it('with production required, takes a release signed with a key the Builder trusts for theme code, and no other', async () => {
-    // The Builder's own install check, which packing runs, trusts the stand-in only for this test.
+  it('with production required, takes a release signed with a key Studio trusts for theme code, and no other', async () => {
+    // Studio's own install check, which packing runs, trusts the stand-in only for this test.
     const untrust = trustPackKeyForTests(KEYS.release.keyId, KEYS.release.publicKey);
     try {
       const signed = await releaseRun(signingKey({ privateKeyPem: KEYS.release.privateKey, keyId: KEYS.release.keyId }));
@@ -672,12 +672,12 @@ describe('the index', () => {
     expect(renewed.releases).toEqual(first.read.index.themes[0].releases);
   }, 120_000);
 
-  it('sets two themes released in one run apart under the Builder\'s Newest order by their launch dates', async () => {
+  it('sets two themes released in one run apart under Studio\'s Newest order by their launch dates', async () => {
     const s = await stage((await releaseRun()).dir);
     const other = asTheme(s, 'other');
     expect(other.release.publishedAt).toBe(s.release.publishedAt);
     const app = { version: '99.0.0', format: s.release.compatibility.format, schemaVersion: s.release.compatibility.schemaVersion };
-    /** The designs of the index `editorial` makes, as theme/kit, in the Builder's Newest order. */
+    /** The designs of the index `editorial` makes, as theme/kit, in Studio's Newest order. */
     const newest = (editorial?: Editorial) => {
       const { index } = publish(null, [s, other], [], NOW, { editorial }).read;
       const entries = catalogueEntries(index, app, NOW, { packs: [], committed: new Set() });
@@ -789,7 +789,7 @@ describe('the index', () => {
     expect(verifyCatalogueIndex(Buffer.from(file), { seen: null, now: NOW, keys: { [CATALOGUE_TEST_KEY_ID]: key.publicKey } }).ok).toBe(true);
   });
 
-  it('signs with SiteOrigin\'s catalogue key only when it is the one the Builder trusts, and never quietly with the test key', async () => {
+  it('signs with SiteOrigin\'s catalogue key only when it is the one Studio trusts, and never quietly with the test key', async () => {
     const production = catalogueKey({ privateKeyPem: KEYS.catalogue.privateKey, keyId: KEYS.catalogue.keyId, requireProduction: true });
     expect(production.production).toBe(true);
     const s = await stage((await releaseRun()).dir);
@@ -797,7 +797,7 @@ describe('the index', () => {
     // An app that trusts the stand-in as SiteOrigin's key accepts it.
     expect(verifyCatalogueIndex(Buffer.from(file), { seen: null, now: NOW, keys: { [KEYS.catalogue.keyId]: KEYS.catalogue.publicKey } }).ok).toBe(true);
     expect(() => catalogueKey({ requireProduction: true })).toThrow(/refuses the test key/);
-    expect(() => catalogueKey({ privateKeyPem: KEYS.release.privateKey, keyId: KEYS.catalogue.keyId })).toThrow(/not the one the pinned Builder trusts/);
+    expect(() => catalogueKey({ privateKeyPem: KEYS.release.privateKey, keyId: KEYS.catalogue.keyId })).toThrow(/not the one the pinned Studio trusts/);
     expect(() => catalogueKey({ privateKeyPem: KEYS.catalogue.privateKey, keyId: 'nobody' })).toThrow(/trusts no catalogue key/);
     expect(catalogueKey().keyId).toBe(CATALOGUE_TEST_KEY_ID);
   });

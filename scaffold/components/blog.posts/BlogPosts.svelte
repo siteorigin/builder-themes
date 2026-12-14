@@ -6,7 +6,7 @@
 	 * classes for the theme to design; Text only shows no pictures. It keeps the contract and carries no design:
 	 * redesign it in the theme's own language.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, with
+	 * Studio fills `items` from the collection, category, tag and count chosen; the component only draws them, with
 	 * an optional message when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
 	 * hidden from screen readers, which hear the title's link once.
 	 */

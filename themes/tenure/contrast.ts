@@ -17,7 +17,7 @@ export const TENURE_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `control-edge-${bg.slice(6)}`, use: `Control outlines on ${label}`, fg: 'color.text', opacity: 0.58, bg, state: 'rest', group: 'control-edge', min: 3, fixable: false })),
   // The secondary button: its text at rest and over its hover tint, and its edge (3:1, as a field's edge), on the three
   // light grounds. Untouched its text is the text around it (Primary text on these grounds) and its edge a shade of its
-  // text, which the Builder measures as such (BUTTON_INK in its contrast.ts). On dark and brand grounds they follow the
+  // text, which Studio measures as such (BUTTON_INK in its contrast.ts). On dark and brand grounds they follow the
   // text there.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `secondary-button-${bg.slice(6)}`, use: `Secondary button text on ${label}`, fg: 'color.button-secondary', bg, state: 'rest', group: 'secondary-button' })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `secondary-button-hover-${bg.slice(6)}`, use: `Secondary button text on hover on ${label}`, fg: 'color.button-secondary', bg: { mix: ['color.button-secondary', 6, bg] }, state: 'hover', group: 'secondary-button' })),

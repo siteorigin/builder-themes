@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * A single ink rule over native disclosures, each with its own dotted rule. A screen reader
-	 * can navigate the open reference list by heading. The Builder reads structuredData from
+	 * can navigate the open reference list by heading. Studio reads structuredData from
 	 * the placement independently of the way the answers appear here.
 	 */
 	import { has } from '../runtime/util.js';

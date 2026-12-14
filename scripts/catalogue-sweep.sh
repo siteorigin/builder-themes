@@ -7,7 +7,7 @@
 #   scripts/catalogue-sweep.sh --dry-run  list both, delete nothing
 #
 # What to delete is worked out afresh each run from the bucket's listing and the published index (checked as an app
-# checks it, against the keys the pinned Builder trusts), so a run that stopped part-way loses nothing. Only an archive
+# checks it, against the keys the pinned Studio trusts), so a run that stopped part-way loses nothing. Only an archive
 # (`releases/<id>/<version>/<sha256>.sopack`), a cover (`covers/<sha256>.webp`) or a render (`renders/<sha256>.webp`) is ever
 # deleted, never the index,
 # and nothing is deleted if the index changed while the run worked it out.

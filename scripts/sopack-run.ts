@@ -106,7 +106,7 @@ const picturesDir = (dir: string) => join(dir, 'pass-1-pictures');
 
 /** Build `theme`'s release (twice, with `--reproducible`) into `.tmp/sopack/<id>/`. */
 async function build(theme: AuthoredPack): Promise<void> {
-  // What the Builder's own release build checks, and the components and layouts it asks a site's theme for.
+  // What Studio's own release build checks, and the components and layouts it asks a site's theme for.
   const dir = join(work, theme.id);
   // An earlier build is gone before anything else, so a build that fails leaves nothing behind to sign.
   rmSync(dir, { recursive: true, force: true });
@@ -176,7 +176,7 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   // A release the catalogue could not list leaves nothing behind in the output folder.
   const record = await (async () => {
     // What the signed pack.json offers, and the covers and full-length captures the first pass drew beside the release,
-    // each checked against the Builder's list naming this release and copied out with it.
+    // each checked against Studio's list naming this release and copied out with it.
     const pictures = picturesDir(dir);
     const signed = releaseOffers(manifest);
     const named = { id: built.id, version: built.version, digest: packed.manifestDigest };

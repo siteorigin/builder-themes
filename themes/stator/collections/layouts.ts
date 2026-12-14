@@ -6,7 +6,7 @@
  * - `detail`: a product page, such as a use case or a workflow: the title and the picture on the stage, the text in one
  *   reading column;
  * - `feature`: the same page with one fact before the text, where the feature is available (`availability`). A layout
- *   shows only fields its collection has, since the Builder reports any other as a problem;
+ *   shows only fields its collection has, since Studio reports any other as a problem;
  * - `guide`: the text beside the command it is about (`command`) and what that prints (`output`), on the stage;
  * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
  * - `patch`: a release note read like a diff, its changes in three list fields (`added`, `changed`, `fixed`);

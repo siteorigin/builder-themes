@@ -1,12 +1,12 @@
 /**
  * The theme catalogue index (siteorigin/builder#4979): the one signed list of published releases that SiteOrigin
- * Builder fetches from the catalogue to learn which themes it may install. This module builds the next index from the
+ * Studio fetches from the catalogue to learn which themes it may install. This module builds the next index from the
  * one already published and the releases a release run signed, signs it with the catalogue key, and plans the uploads
  * that publish it (#96).
  *
- * The rules it keeps, which the Builder's verifier holds every app to as well:
+ * The rules it keeps, which Studio's verifier holds every app to as well:
  *
- * - The index lists each theme's current release alone: a new release replaces the ones before it. The Builder lets an
+ * - The index lists each theme's current release alone: a new release replaces the ones before it. Studio lets an
  *   index stop naming a release; it refuses one that names a version again with another digest, which every app that
  *   saw it remembers. A daily sweep (`sweepPlan`) then deletes from the bucket every archive and cover the index has
  *   stopped naming, 14 days after the release that replaced it, so the catalogue holds each theme's current release
@@ -20,9 +20,9 @@
  *   alone (`renew`) carries the published revocations and adds none.
  *
  * A release enters the index from its own archive: the `.sopack` must be the size and SHA-256 its `release.json`
- * records, its `pack.json` the recorded manifest digest, signed with a key the pinned Builder trusts for theme code,
+ * records, its `pack.json` the recorded manifest digest, signed with a key the pinned Studio trusts for theme code,
  * and its offers (kits, variations, fonts, counts) are read from that `pack.json`, and its covers and full-length
- * captures from beside the archive, each checked against the Builder's list of them naming that manifest digest
+ * captures from beside the archive, each checked against Studio's list of them naming that manifest digest
  * (shared/release-offers.ts). So the index describes exactly what the download holds, whatever `release.json` says.
  */
 import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'node:crypto';
@@ -50,9 +50,9 @@ import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
 import { cataloguePicture, releaseCovers, releaseOffers, releaseRenders, type ReleasePictureSize } from './release-offers';
 import { TEST_KEY_ID, installed, testKey } from './sopack';
 
-/** The key ID SiteOrigin's catalogue key signs under, which the Builder trusts (TRUSTED_CATALOGUE_KEYS). */
+/** The key ID SiteOrigin's catalogue key signs under, which Studio trusts (TRUSTED_CATALOGUE_KEYS). */
 export const CATALOGUE_KEY_ID = 'siteorigin-catalogue-2026';
-/** The key ID of this repository's catalogue test key, which no Builder trusts. */
+/** The key ID of this repository's catalogue test key, which no Studio trusts. */
 export const CATALOGUE_TEST_KEY_ID = 'builder-themes-catalogue-test';
 /** How long an index is good for: the scheduled renewal re-signs it well before then. */
 export const INDEX_LIFETIME_DAYS = 30;
@@ -75,7 +75,7 @@ export interface CatalogueKey {
   privateKey: KeyObject;
   /** SubjectPublicKeyInfo PEM. */
   publicKey: string;
-  /** SiteOrigin's catalogue key, which the pinned Builder trusts: what it signs is publishable. */
+  /** SiteOrigin's catalogue key, which the pinned Studio trusts: what it signs is publishable. */
   production: boolean;
 }
 
@@ -90,11 +90,11 @@ export function catalogueTestKey(): CatalogueKey {
 
 /**
  * The key to sign with. `privateKeyPem` is the catalogue key when there is one: an Ed25519 key whose public half is the
- * one the pinned Builder trusts under `keyId`, or this throws, so a key set up wrong is never swapped for the test key.
+ * one the pinned Studio trusts under `keyId`, or this throws, so a key set up wrong is never swapped for the test key.
  * Without one, the test key, unless `requireProduction`.
  */
 export function catalogueKey({ privateKeyPem, keyId = CATALOGUE_KEY_ID, requireProduction = false }: { privateKeyPem?: string; keyId?: string; requireProduction?: boolean } = {}): CatalogueKey {
-  if (Object.hasOwn(TRUSTED_CATALOGUE_KEYS, CATALOGUE_TEST_KEY_ID)) throw new Error(`The pinned Builder trusts the catalogue key ID "${CATALOGUE_TEST_KEY_ID}", which is this repository's public test key.`);
+  if (Object.hasOwn(TRUSTED_CATALOGUE_KEYS, CATALOGUE_TEST_KEY_ID)) throw new Error(`The pinned Studio trusts the catalogue key ID "${CATALOGUE_TEST_KEY_ID}", which is this repository's public test key.`);
   if (!privateKeyPem?.trim()) {
     if (requireProduction) throw new Error('No catalogue key was given (SOPACK_CATALOGUE_KEY or --key-file), and --require-production refuses the test key.');
     return catalogueTestKey();
@@ -107,12 +107,12 @@ export function catalogueKey({ privateKeyPem, keyId = CATALOGUE_KEY_ID, requireP
   }
   if (privateKey.asymmetricKeyType !== 'ed25519') throw new Error(`The catalogue key is ${privateKey.asymmetricKeyType ?? 'not an asymmetric key'}, not Ed25519.`);
   const trusted = Object.hasOwn(TRUSTED_CATALOGUE_KEYS, keyId) ? TRUSTED_CATALOGUE_KEYS[keyId] : undefined;
-  if (!trusted) throw new Error(`The pinned Builder trusts no catalogue key "${keyId}" (src/main/packs/catalogue-index.ts TRUSTED_CATALOGUE_KEYS).`);
-  if (!der(privateKey).equals(der(trusted))) throw new Error(`The catalogue key given is not the one the pinned Builder trusts as "${keyId}".`);
+  if (!trusted) throw new Error(`The pinned Studio trusts no catalogue key "${keyId}" (src/main/packs/catalogue-index.ts TRUSTED_CATALOGUE_KEYS).`);
+  if (!der(privateKey).equals(der(trusted))) throw new Error(`The catalogue key given is not the one the pinned Studio trusts as "${keyId}".`);
   return { keyId, privateKey, publicKey: pem(privateKey), production: true };
 }
 
-/** The keys an index signed with `key` is checked against: the Builder's own, or the test key alone. */
+/** The keys an index signed with `key` is checked against: Studio's own, or the test key alone. */
 export const verifyingKeys = (key: CatalogueKey): Readonly<Record<string, string>> => (key.production ? TRUSTED_CATALOGUE_KEYS : { [key.keyId]: key.publicKey });
 
 /** The published index: what it says, and what an app that accepted it remembers (the next index is held to it). */
@@ -170,7 +170,7 @@ async function archiveFile(archive: string, id: string, name: string, out: strin
 
 /**
  * The release in `dir` (`<dir>/release.json` and its archive), checked and described for the index. `appMin` is the
- * lowest app version it runs in: the version of the Builder it was built against. `work` is a folder of its own for the
+ * lowest app version it runs in: the version of Studio it was built against. `work` is a folder of its own for the
  * files read out of the archive. With `requireProduction`, a release that is not publishable is refused.
  */
 export async function stageRelease(
@@ -195,7 +195,7 @@ export async function stageRelease(
   if (manifest.id !== record.id || manifest.version !== record.version) fail(`its ${PACK_MANIFEST} is ${manifest.id} ${manifest.version}.`);
   const trusted = Object.hasOwn(TRUSTED_PACK_KEYS, record.keyId) ? TRUSTED_PACK_KEYS[record.keyId] : undefined;
   if (requireProduction) {
-    if (record.publishable !== true || !trusted) fail(`it is signed under "${record.keyId}", which the pinned Builder does not trust for theme code.`);
+    if (record.publishable !== true || !trusted) fail(`it is signed under "${record.keyId}", which the pinned Studio does not trust for theme code.`);
     const sig = (await archiveFile(archive, record.id, PACK_SIGNATURE, join(work, 'signature'))).toString('utf8');
     const checked = checkPackSignature(manifestBytes, sig, TRUSTED_PACK_KEYS);
     if (!checked.ok) fail(checked.reason);
@@ -203,7 +203,7 @@ export async function stageRelease(
   // The whole archive, installed as an app installs it: every file it ships, not only the ones the index describes. A
   // release signed with the test key is installed trusting that key for the moment, as the release build checks it.
   const publicKey = trusted ?? (record.keyId === TEST_KEY_ID ? testKey().publicKey : undefined);
-  if (!publicKey) fail(`it is signed under "${record.keyId}", which neither the pinned Builder nor this repository knows.`);
+  if (!publicKey) fail(`it is signed under "${record.keyId}", which neither the pinned Studio nor this repository knows.`);
   await installed(archive, { keyId: record.keyId, publicKey: publicKey!, production: !!trusted }, { id: record.id, version: record.version, manifestDigest: record.manifestDigest }).catch((e: Error) =>
     fail(e.message)
   );
@@ -272,8 +272,8 @@ export interface Revocation {
 
 /**
  * A theme's reviewed catalogue values (`catalogue/editorial.json`, #195): its editorial priority from 0 to 10, which
- * orders the Builder's gallery and the web gallery and is never shown, and its launch date, which dates it and the kits
- * it launched with under the Builder's Newest order. Both reach the signed index at every publish and renewal, so a
+ * orders Studio's gallery and the web gallery and is never shown, and its launch date, which dates it and the kits
+ * it launched with under Studio's Newest order. Both reach the signed index at every publish and renewal, so a
  * change to either needs no theme release.
  */
 export interface EditorialEntry {
@@ -318,7 +318,7 @@ export interface NextIndex {
   clashes: string[];
 }
 
-/** An instant as the index takes them: ISO 8601 in UTC, to the second or the millisecond (the Builder's own rule), and a real day and time. */
+/** An instant as the index takes them: ISO 8601 in UTC, to the second or the millisecond (Studio's own rule), and a real day and time. */
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
 const instant = (t: unknown): string | undefined =>
   typeof t === 'string' && INSTANT.test(t) && !Number.isNaN(Date.parse(t)) && new Date(t).toISOString().slice(0, 19) === t.slice(0, 19) ? t : undefined;
@@ -532,7 +532,7 @@ export const SWEEPABLE_KEY = /^(releases\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z.+-]+\/[
 
 /**
  * How long a replaced release's archive and covers stay after the release that replaced it, and how old any object
- * must be before the sweep deletes it. A running Builder installs from the index it last accepted for up to four hours
+ * must be before the sweep deletes it. A running Studio installs from the index it last accepted for up to four hours
  * (CATALOGUE_CHECK_INTERVAL_MS), and someone may have the old release's covers open for longer: two weeks covers both,
  * and keeps a replaced release fetchable for a while if the new one has to be withdrawn.
  */

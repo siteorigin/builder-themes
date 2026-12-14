@@ -1,5 +1,5 @@
 /**
- * A theme as a release, the way the Builder's own `npm run build:packs` makes one: the pack and its font files
+ * A theme as a release, the way Studio's own `npm run build:packs` makes one: the pack and its font files
  * (buildPack), its sample pictures as WebP (buildPackMedia), and optionally its thumbnails. This repository's build,
  * tests and tools all make releases through here, so the media they carry is the media the app gets.
  */

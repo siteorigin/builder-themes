@@ -5,7 +5,7 @@
 	 * the text or above it) are modifier classes for the theme to design. It keeps the contract and carries no design:
 	 * redesign it in the theme's own language.
 	 *
-	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
+	 * Studio fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it, and nothing when there is none.
 	 */
 	import { has, isDate } from '../runtime/util.js';

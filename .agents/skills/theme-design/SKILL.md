@@ -1,7 +1,7 @@
 ---
 name: theme-design
 description: >-
-  Use for any SiteOrigin Builder theme design work, from a goal, visual direction or image plan to
+  Use for any SiteOrigin Studio theme design work, from a goal, visual direction or image plan to
   improving an existing theme. Choose the right scope and provide the repository's specialist context,
   examples and capture plan for a design review. Load before framing a global /design-review of a
   theme, component, family, site kit, page, collection or style variation.
@@ -23,7 +23,7 @@ Work from the repository root. Use the paths below even if your client has no sl
 | “Start or resume an entire new theme” | [new-theme](../new-theme/SKILL.md) | A staged theme with the author's decisions and handover |
 | “Review and improve this design” | The installed global `/design-review` plus the brief below | The requested review, scoped to one named surface |
 | “Rate this theme or kit”, “which businesses can use it?” | [theme-rating](../theme-rating/SKILL.md) | Evidence and a comparable rating or the missing checks |
-| “Click through this theme” or “does it work inside Builder?” | [theme-audit](../theme-audit/SKILL.md) or [builder-test](../builder-test/SKILL.md), respectively | Browser or editor evidence, classified by cause |
+| “Click through this theme” or “does it work inside Studio?” | [theme-audit](../theme-audit/SKILL.md) or [studio-test](../studio-test/SKILL.md), respectively | Browser or editor evidence, classified by cause |
 
 For a broad improvement to an existing theme, map the affected kits, roles and families first. Fix a shared
 cause once and check its consumers. Use the relevant steps of the lead skill inline. A handoff supplies

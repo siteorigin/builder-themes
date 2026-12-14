@@ -5,7 +5,7 @@
 	 * picture the story stands on type alone, hung from a top rule, which is the version most publications show most
 	 * weeks.
 	 *
-	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
+	 * Studio fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component draws what the entry has and nothing it lacks (no empty wrappers, no stray
 	 * separators), and nothing when there is no entry. The whole card is the title's link: the link stretches over it.
 	 */

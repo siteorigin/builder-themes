@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Follow the chosen pages in the owner's order. A card shows only with both a link and a
-	 * title. The Builder fills the words and picture from that page unless the owner overrides
+	 * title. Studio fills the words and picture from that page unless the owner overrides
 	 * them here. Count the cards currently shown when sharing the last row of the board.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';

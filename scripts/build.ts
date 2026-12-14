@@ -1,7 +1,7 @@
 /**
- * Build every theme in this repository into the release folders SiteOrigin Builder loads: `dist/packs/<id>/` for
+ * Build every theme in this repository into the release folders SiteOrigin Studio loads: `dist/packs/<id>/` for
  * every theme but a development fixture, and `dist/packs-dev/<id>/` for those. Building, preview rendering and
- * validation all run through the pinned Builder's own code (`builder/`), so a release that passes here loads in the app.
+ * validation all run through the pinned Studio's own code (`builder/`), so a release that passes here loads in the app.
  *
  *   npm run build                         build every theme, drawing any thumbnail whose source changed
  *   npm run build -- --only foundation    build one theme (or several: --only foundation,<id>)

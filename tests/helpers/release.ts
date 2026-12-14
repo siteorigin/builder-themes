@@ -1,4 +1,4 @@
-/** A theme made into a release in a temporary folder and loaded back through the Builder's own pack loader. */
+/** A theme made into a release in a temporary folder and loaded back through Studio's own pack loader. */
 import { join } from 'node:path';
 import type { AuthoredPack, ThemePack } from '@catalogue/pack';
 import { writeRelease } from '@builder/main/packs/build';

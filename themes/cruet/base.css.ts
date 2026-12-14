@@ -495,7 +495,7 @@ h1, h2, h3, h4, h5, h6 { font-optical-sizing: auto; }
 }
 .so-rich--bullet li::before { width: 5px; height: 5px; border-radius: 0; top: 0.72em; background: var(--so-surface-ink, var(--so-color-olive, currentColor)); opacity: 1; }
 .so-divider { border-top-style: dotted; border-top-color: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border)); }
-/* A collection's index (its markup and layout are the Builder's) opens as every page does: the title at the display
+/* A collection's index (its markup and layout are Studio's) opens as every page does: the title at the display
    size on the opening ground, out to the window's edges. Classes are doubled to outweigh the index's own scoped ones. */
 .so-archive.so-archive:not(.so-archive ~ .so-archive):has(> .so-archive__inner > .so-archive__header) { padding-block-start: 0; }
 /* An index with a layout of its own starts straight under the title: the layout sets the room between them. */

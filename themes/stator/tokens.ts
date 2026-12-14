@@ -105,9 +105,9 @@ export const STATOR_TOKENS: TokenDef[] = [
   { id: 'picture.light', label: 'Picture brightness', group: 'container', value: '1', description: '1 shows pictures as they are; a dark look can lower it, such as 0.9.' },
   { id: 'picture.lost', label: 'Wrong address drawing', group: 'container', value: '1', description: 'How the “Page not found” page is drawn: 1 a plan, 2 a marked draft, 3 a trail, 4 a branch, 0 words alone.' },
 
-  // The site grid: the columns and the space between them that sections lay out on and the Builder's column grid
-  // shows. The Builder has no group of its own for them yet, so the count sits with the page widths and the gutter
-  // with the spacing sizes (docs/builder-gaps.md). The count is the desktop one: a section that lays out on it narrows
+  // The site grid: the columns and the space between them that sections lay out on and Studio's column grid
+  // shows. Studio has no group of its own for them yet, so the count sits with the page widths and the gutter
+  // with the spacing sizes (docs/studio-gaps.md). The count is the desktop one: a section that lays out on it narrows
   // it on tablet and phone itself, so no breakpoint rule ever overrides a site's own count.
   {
     id: 'grid.columns',

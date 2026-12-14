@@ -1,6 +1,6 @@
 <script>
 	/** The name, service area and phone number share a sign. The menu uses a native disclosure on narrow screens.
-	 * Each submenu keeps its own trigger and stays reachable before the script loads. The Builder also uses these
+	 * Each submenu keeps its own trigger and stays reachable before the script loads. Studio also uses these
 	 * hooks for search, section offsets and the controls it adds beside the menu. */
 	import { onMount, tick } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';

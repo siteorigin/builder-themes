@@ -6,8 +6,8 @@
  * moved into PUBLISHED_THEMES.
  *
  *   npm run new-theme -- <id> "<Name>"                     a theme in progress
- *   npm run new-theme -- <id> "<Name>" --license MIT        another licence for its components (SPDX; one the
- *                                                          Builder accepts for published sites)
+ *   npm run new-theme -- <id> "<Name>" --license MIT        another licence for its components (SPDX; one
+ *                                                          Studio accepts for published sites)
  */
 import { newTheme } from '../shared/scaffold';
 

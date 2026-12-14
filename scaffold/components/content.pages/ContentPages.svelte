@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Page list, plain: an eyebrow, a heading and supporting copy, then a card for each page of this site the author
-	 * chose, in their order: its picture, its title as the link and its description. The Builder fills each card from its
+	 * chose, in their order: its picture, its title as the link and its description. Studio fills each card from its
 	 * page unless the card has its own. Its options (tone, three or two columns) are modifier classes for the theme to
 	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
 	 *

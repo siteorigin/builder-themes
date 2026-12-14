@@ -1,8 +1,8 @@
 /**
  * The parts Rondo's collection layouts share, drawn differently by each kit (the close takes a shape):
  *
- * - an index opens with a lead stepped to the right half (the Builder sets the collection's name as the page's h1
- *   above it), or at the start edge under the Builder's filters when the collection shows them, then a list opened by
+ * - an index opens with a lead stepped to the right half (Studio sets the collection's name as the page's h1
+ *   above it), or at the start edge under Studio's filters when the collection shows them, then a list opened by
  *   the heavy ink rule;
  * - an entry closes with an enquiry (a sentence and one link to the kit's enquiry page), then the previous
  *   and next entries under the ink rule, the next one the large closing move: a label over its title at h2 size
@@ -78,12 +78,12 @@ export const rowCue = (b: ContentBuilder, id: string, label: string, color: stri
 
 /**
  * The index's opening: the lead (and an optional note on its own line) stepped to the right half from tablet up, the
- * full width on a phone. The collection's name is the Builder's h1 above it, so this adds no heading. The Builder's
+ * full width on a phone. The collection's name is Studio's h1 above it, so this adds no heading. Studio's
  * archive heading ends in a space.3xl padding of its own; the lead rises into it, so it sits a small step under the
  * heading (space.md) and reads with it as one opening rather than an island, then space.xl down to the list's rule.
- * An archive whose collection shows filters (`filters: true`) has the Builder's filter row between the heading and the
+ * An archive whose collection shows filters (`filters: true`) has Studio's filter row between the heading and the
  * lead; the lead is stepped the same way under it, so every index opens on the same two lines whether or not it
- * filters. It rises one spacing step (space.xl) into the Builder's space.3xl padding under the filters, so it sits
+ * filters. It rises one spacing step (space.xl) into Studio's space.3xl padding under the filters, so it sits
  * close to them rather than across a gap. The "Clear all" in the filter row is hidden until a filter is set
  * (base.css), and the rise is less than that padding, so nothing it shows reaches the lead.
  * `flush` sets it at the page's start edge instead, straight under the filters.
@@ -126,7 +126,7 @@ export type CloseShape = 'field' | 'corner' | 'line' | 'strip' | 'letter';
 
 /**
  * The enquiry an index or an entry ends on: a sentence and one action to the kit's enquiry page, in the kit's shape. It is
- * also what an index shows when its collection has no published entries (the Builder's archive loop has no empty
+ * also what an index shows when its collection has no published entries (Studio's archive loop has no empty
  * message), so an owner who clears the samples still publishes a page that leads somewhere.
  */
 function close(b: ContentBuilder, id: string, text: string, label: string, link: LinkValue, shape: CloseShape, note?: string, quiet = false): string {

@@ -137,7 +137,7 @@ describe("Foundation's splits on the site grid", () => {
     `--${name}-columns: max(2, var(--so-grid-columns));`;
   const tracks = (name: string) => `grid-template-columns: repeat(var(--${name}-columns), minmax(0, 1fr));`;
   /** A split's span: the named part's share of the count, rounded once to whole columns, never all of them, so it keeps
-   * its columns on either side (the Builder's `tracks` sizing reads the same). */
+   * its columns on either side (Studio's `tracks` sizing reads the same). */
   const span = (name: string, share: string) =>
     `--${name}-span: round(max(1, min(var(--${name}-columns) - 1, var(--${name}-columns) * ${share} / 12)), 1); --${name}-line: calc(var(--${name}-span) + 1);`;
   const flipped = (name: string) => `--${name}-line: calc(var(--${name}-columns) - var(--${name}-span) + 1);`;

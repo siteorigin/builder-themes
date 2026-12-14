@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vitest/config';
 
-// The same aliases as tsconfig.json: Builder's modules come from the pinned submodule.
+// The same aliases as tsconfig.json: Studio's modules come from the pinned submodule.
 export default defineConfig({
   resolve: {
     alias: {

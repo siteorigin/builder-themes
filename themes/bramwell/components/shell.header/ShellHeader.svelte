@@ -7,15 +7,15 @@
 	 * the one above in the submenu of the nearest top-level link, an optional phone number, and one square enquiry
 	 * button.
 	 *
-	 * It keeps the behaviour the Builder and the theme rely on. The menu is a native disclosure (.so-header__menu)
+	 * It keeps the behaviour Studio and the theme rely on. The menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
 	 * it. It shows below 1100px, where the navigation folds into a ruled panel hanging from the bar; wider, the
 	 * disclosure is hidden and the navigation lies in the bar or on a line under it. Each submenu opens from the
 	 * button beside its link. Before the script starts the button is hidden and the links are available on focus or
 	 * hover, or already open in the phone panel. The current page's link is marked, Cmd+K or Ctrl+K follows the
 	 * search link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links
-	 * to a section land below it; Stick to top is the so-header--sticky class. The so-header classes are hooks: the
-	 * Builder's header script, the Light/Dark switch and Cart button it puts before the menu button in
+	 * to a section land below it; Stick to top is the so-header--sticky class. The so-header classes are hooks:
+	 * Studio's header script, the Light/Dark switch and Cart button it puts before the menu button in
 	 * .so-header__inner, and the theme's print and scroll rules read them.
 	 */
 	import { onMount, tick } from 'svelte';
@@ -689,7 +689,7 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The Builder can add cart and light/dark buttons directly to this row. */
+	/* Studio can add cart and light/dark buttons directly to this row. */
 	:where(.so-header__inner) > :global(button) {
 		align-self: center;
 	}

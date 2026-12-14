@@ -1,6 +1,6 @@
 /**
  * Kit pictures on pull requests (#176): which published themes a change reaches, how a theme's kits are split into
- * shards, and how a picture that cannot be drawn is reported. Nothing here starts a browser: the Builder's renderer is
+ * shards, and how a picture that cannot be drawn is reported. Nothing here starts a browser: Studio's renderer is
  * stood in for where drawing is checked.
  */
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
@@ -57,7 +57,7 @@ describe('the published themes a change reaches', () => {
     expect(reach(['shared/components.ts'])).toEqual(published);
   });
 
-  it('reaches every theme through the Builder pin, the installed packages, the aliases and the drawing code', () => {
+  it('reaches every theme through Studio pin, the installed packages, the aliases and the drawing code', () => {
     for (const path of ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts', 'scripts/kit-pictures.ts', 'shared/kit-pictures.ts', 'shared/release.ts', 'shared/media.ts', 'shared/commit-time.ts'])
       expect(reach([path]), path).toEqual(published);
     expect(reach(['docs/DESIGN.md', `themes/${published[1]}/pack.ts`, 'builder'])).toEqual(published);
@@ -93,7 +93,7 @@ describe('the published themes a change reaches', () => {
     afterEach(() => rmSync(dir, { recursive: true, force: true }));
     const reachHere = (changed: string[]) => reachedThemes({ root: dir, changed, published: ['a', 'b', 'c'], publishedAtBase: ['a', 'b', 'c'] });
 
-    it('follows relative imports, re-exports and its own aliases into another theme and shared/, but not the registry or the Builder', () => {
+    it('follows relative imports, re-exports and its own aliases into another theme and shared/, but not the registry or Studio', () => {
       expect([...importClosure(dir, ['themes/c/index.ts'], (f) => f === REGISTRY)].sort()).toEqual(['themes/b/borrowed.ts', 'themes/c/index.ts', 'themes/index.ts']);
       expect(reachHere(['themes/b/borrowed.ts']).map((r) => r.id)).toEqual(['a', 'b', 'c']);
       expect(reachHere(['shared/tool.ts'])).toEqual([{ id: 'b', why: 'it imports shared/tool.ts' }]);

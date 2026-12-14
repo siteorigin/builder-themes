@@ -3,7 +3,7 @@
  * is described by what you decide with (origin, process, roast, tasting notes, grind by brew method), and the producers
  * and brewing guides are local editorial collections. It sells single purchases only: no subscriptions.
  *
- * Route plan (every path appears once; shop, collection, product and search pages stand at the addresses the Builder
+ * Route plan (every path appears once; shop, collection, product and search pages stand at the addresses Studio
  * gives its own storefront pages, so they take those pages' place until a store is connected):
  *   /                                   Home
  *   /shop/                              Shop: every category, then the filtered catalogue

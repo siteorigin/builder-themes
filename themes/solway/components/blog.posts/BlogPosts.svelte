@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * A collection’s newest articles in their editorial order. The Builder supplies the entries.
+	 * A collection’s newest articles in their editorial order. Studio supplies the entries.
 	 * Each card has one link, named by its title. The reading cue belongs to that link.
 	 */
 	import { has, isDate } from '../runtime/util.js';

@@ -2,7 +2,7 @@
  * The web fonts Tenure ships (all SIL OFL 1.1, bundled as variable WOFF2 from Fontsource): EB Garamond for headings,
  * names, figures and quotations (its italic is the theme's voice for a person speaking) and Source Sans 3 for reading,
  * labels and buttons; Newsreader and Source Serif 4, which the Spruce and Graphite looks set their headings in; and a
- * few built-in faces Site styles can offer beside them. None of these four is in the Builder's built-in list; they ship
+ * few built-in faces Site styles can offer beside them. None of these four is in Studio's built-in list; they ship
  * the same way, from their own Fontsource packages. Fraunces, Lora and Playfair are left out: other themes own them.
  */
 import type { PackFontSource } from '@catalogue/pack';

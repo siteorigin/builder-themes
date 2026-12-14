@@ -1,9 +1,9 @@
-// Start the pinned SiteOrigin Builder as a person would (so it reads the live theme catalogue), in a profile of its own,
+// Start the pinned SiteOrigin Studio as a person would (so it reads the live theme catalogue), in a profile of its own,
 // and check through its own API that the catalogue offers every expected theme, that each installs from the catalogue,
 // and that each is loaded afterwards.
 //
 // It is a launch a person makes, not an automated one (the app reads the live catalogue only then), so its window
-// shows while it runs. The Builder is the pinned submodule, installed and built (`npm ci && npm run build` in builder/).
+// shows while it runs. Studio is the pinned submodule, installed and built (`npm ci && npm run build` in builder/).
 //
 //   node .agents/skills/release/scripts/builder-live.mjs <builder dir> <work dir> <expected ids, comma-separated>
 import { spawn } from 'node:child_process';
@@ -33,7 +33,7 @@ try {
   for (let i = 0; i < 60 && !browser; i++) {
     try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`); } catch { await new Promise((r) => setTimeout(r, 1000)); }
   }
-  if (!browser) throw new Error(`the Builder never opened its debugging port:\n${log.slice(-2000)}`);
+  if (!browser) throw new Error(`Studio never opened its debugging port:\n${log.slice(-2000)}`);
   let page;
   for (let i = 0; i < 60 && !page; i++) {
     for (const p of browser.contexts().flatMap((c) => c.pages())) {
@@ -41,9 +41,9 @@ try {
     }
     if (!page) await new Promise((r) => setTimeout(r, 1000));
   }
-  if (!page) throw new Error('no editor window with the Builder API');
+  if (!page) throw new Error('no editor window with Studio API');
   const info = await page.evaluate(() => window.builder.app.info());
-  console.log(`Builder ${info.version} (${info.platform}${info.dev ? ', dev' : ''})`);
+  console.log(`Studio ${info.version} (${info.platform}${info.dev ? ', dev' : ''})`);
 
   const view = await page.evaluate(() => window.builder.app.checkThemeCatalogue());
   report.catalogue = { state: view.state, reason: view.reason ?? null, themes: view.themes.map((t) => ({ id: t.id, name: t.name, version: t.releases[0]?.version, digest: t.releases[0]?.digest, kits: t.releases[0]?.offers?.siteKits?.length ?? 0 })) };

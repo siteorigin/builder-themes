@@ -24,7 +24,7 @@ const NO_LINK = { type: 'none', target: '' } as const;
 
 const REQUEST = 'Request an appointment';
 
-/** The rows of a list, each with an ID of its own (the Builder gives new ones when the section is placed). */
+/** The rows of a list, each with an ID of its own (Studio gives new ones when the section is placed). */
 const rows = <T extends object>(prefix: string, items: T[]) => items.map((item, i) => ({ id: `${prefix}-${i + 1}`, ...item }));
 const choices = (prefix: string, labels: string[]) =>
   labels.map((label, i) => ({ id: `${prefix}-${i + 1}`, label, value: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
@@ -50,7 +50,7 @@ const ID = {
 const entryLink = (id: string) => ({ type: 'entry', target: id }) as const;
 
 type KitEntry = KitCollection['entries'][number];
-/** An entry with its fixed ID (the Builder's entry.create takes one; the kit's entry type leaves it out). */
+/** An entry with its fixed ID (Studio's entry.create takes one; the kit's entry type leaves it out). */
 const entry = (entryId: string, e: Record<string, unknown>): KitEntry => ({ entryId, draft: false, ...e }) as unknown as KitEntry;
 
 const REQUEST_LINK = { ...pageLink('location'), anchor: 'request' };

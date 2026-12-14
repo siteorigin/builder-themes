@@ -10,7 +10,7 @@ import { PACK_ID_RE } from '@catalogue/pack';
 
 /**
  * The content kinds every theme folder holds: what goes there, and the list its `index.ts` exports (`<THEME>_<list>`,
- * typed as the Builder's content types) for the theme's content.ts to gather. A new theme's lists start empty.
+ * typed as Studio's content types) for the theme's content.ts to gather. A new theme's lists start empty.
  */
 export const CONTENT_FOLDERS: Record<string, { about: string; list: string; type: string; from: string }> = {
   layouts: { about: 'Page layouts: whole pages of placed components an author starts a page from.', list: 'LAYOUTS', type: 'PageLayout', from: '@catalogue/content' },
@@ -104,7 +104,7 @@ export const ${C} = createPack({
   name: ${JSON.stringify(name)},
   version: '0.1.0',
   license: ${JSON.stringify(opts.license ?? 'MIT-0')},
-  description: ${JSON.stringify(opts.description ?? `${name}, a theme for SiteOrigin Builder.`)},
+  description: ${JSON.stringify(opts.description ?? `${name}, a theme for SiteOrigin Studio.`)},
   tokens: ${C}_TOKENS,
   contrastPairs: ${C}_CONTRAST_PAIRS,
   baseCss: ${C}_BASE_CSS,
@@ -164,7 +164,7 @@ export const ${C}_PACK: AuthoredPack = ${C}.define(loadComponents());
 /** A new theme's content.ts: its content folders' lists gathered for the pack, every one empty to start with. */
 function contentModule(name: string, C: string): string {
   return `/**
- * ${name}'s content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
+ * ${name}'s content beside its components (Studio's catalogue/content.ts): page layouts, patterns, site kits,
  * style variations, collection layouts and the sample pictures they show, each kind in its own folder. All empty to
  * start with; docs/CONTENT.md says how each is written.
  */

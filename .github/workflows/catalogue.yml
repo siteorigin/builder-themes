@@ -1,7 +1,7 @@
 name: Catalogue
 
 # Publishes signed theme releases and the signed catalogue index to the theme catalogue: the R2 bucket served at
-# https://themes.siteorigin.com/ (siteorigin/builder#4978), which SiteOrigin Builder reads its themes from.
+# https://themes.siteorigin.com/ (siteorigin/builder#4978), which SiteOrigin Studio reads its themes from.
 #
 # Publishing (a manual dispatch of `develop` naming a Sopack release run): the releases that run signed and its own
 # `verify` job verified are published as they are, never rebuilt, since a version is published once and another build
@@ -143,7 +143,7 @@ jobs:
             || { echo "::error::Artifact $id is not the bytes that were verified."; exit 1; }
           unzip -q .tmp/publish/releases.zip -d .tmp/publish/releases
           ls .tmp/publish/releases
-      # Each release was built from the run's own commit and that commit's Builder pin: release.json is not signed, so
+      # Each release was built from the run's own commit and that commit's Studio pin: release.json is not signed, so
       # what it says of its source is held to the run. And each is one the verification passed, signed under this
       # environment's key ID, with nothing published that it did not verify.
       - name: The releases are the run's own
@@ -154,9 +154,9 @@ jobs:
           pin=$(git rev-parse "$head_sha:builder")
           for record in .tmp/publish/releases/*/release.json; do
             test "$(jq -r .source.commit "$record")" = "$head_sha" || { echo "::error::$record was not built from the run's commit $head_sha."; exit 1; }
-            test "$(jq -r .source.builder "$record")" = "$pin" || { echo "::error::$record was not built on the run's Builder pin $pin."; exit 1; }
+            test "$(jq -r .source.builder "$record")" = "$pin" || { echo "::error::$record was not built on the run's Studio pin $pin."; exit 1; }
           done
-          echo "Every release was built from $head_sha on Builder $pin."
+          echo "Every release was built from $head_sha on Studio $pin."
           test -n "$SOPACK_RELEASE_KEY_ID" || { echo "::error::The environment names no SOPACK_RELEASE_KEY_ID."; exit 1; }
           node .agents/skills/release/scripts/verified.mjs .tmp/publish/verification \
             --commit "$head_sha" --builder "$pin" --key-id "$SOPACK_RELEASE_KEY_ID" --releases .tmp/publish/releases

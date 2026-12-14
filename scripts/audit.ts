@@ -1,6 +1,6 @@
 /**
  * End-to-end Playwright theme auditor: builds one or more real SvelteKit sites for a theme (its site kits, optional
- * style variations, and/or full component showcase) through the pinned Builder's generator, serves each build locally,
+ * style variations, and/or full component showcase) through the pinned Studio's generator, serves each build locally,
  * clicks through navigation and interactive controls at phone and desktop widths, and writes a JSON report and
  * screenshots to `.tmp/audit/<theme>/`.
  *

@@ -33,7 +33,7 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
 ## Materials
 
 - **Faces:** Playfair Display 500 for display, headings and figures; Inter for facts, labels, body and buttons. The
-  specification's Cormorant Garamond is not among the fonts the Builder ships, and no dependency may be added, so the
+  specification's Cormorant Garamond is not among the fonts Studio ships, and no dependency may be added, so the
   specified fallback (Playfair Display + Inter) is used. Research found Playfair's thin strokes break at small sizes
   and that Cormorant, Playfair and Montserrat now read as template defaults, so: weight 500 only, large sentence-case
   headlines of a line or two, no italic spam, no thin hairline text at small sizes (labels and prices are Inter), and
@@ -225,7 +225,7 @@ Gathered with generic design queries before any layout was written.
 | Curated property selection with explicit status, tenure and sold (VIS-07) | adopt | Six properties with tenure and Available / Under offer / Sold; the sold one stays, muted |
 | The action matches the service; no calendar-shaped control across all five (VIS-04) | adopt | Five different actions, documented above; no calendar anywhere |
 | Detail-page family with long values, missing rates, no map and a natural-ratio floorplan | adopt | Fixtures for each; the unit pages carry plans |
-| Document every action and its provider-connected and disconnected state | adopt (partly) | The action table above; a provider-connected state cannot be shown without a Builder setting (gap 6) |
+| Document every action and its provider-connected and disconnected state | adopt (partly) | The action table above; a provider-connected state cannot be shown without a Studio setting (gap 6) |
 | Paired place introduction against a single panorama | experiment | Both captured on the same content: the single panorama keeps location, facts and action on one screen and is the default in every kit; the paired `sequence` layout stays as a variant for a place with a second view |
 | Immersive tours, live feeds, universal date search | defer | Not built; they need provider or runtime work |
 | Property-feed integration | defer | Owner-maintained collections, described as such; no freshness claim |
@@ -280,7 +280,7 @@ failures, at 360 and 1280). That is the component's design, reviewed and kept, n
 | Gate A2: foundations | approved by the supplied specification | 2026-12-11 | |
 | Content | done: 5 kits, 10 layouts, 5 patterns, 5 variations, 6 collection layouts | 2026-12-11 | |
 | Gate B: showcase and kits | approved by the supplied specification | 2026-12-11 | |
-| Handover | done; `builder:check` skipped (no Builder checkout) | 2026-12-11 | |
+| Handover | done; `studio:check` skipped (no Studio checkout) | 2026-12-11 | |
 
 | Family | Status | Notes |
 | --- | --- | --- |

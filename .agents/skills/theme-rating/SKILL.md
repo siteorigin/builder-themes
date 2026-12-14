@@ -1,7 +1,7 @@
 ---
 name: theme-rating
 description: >-
-  Rate, compare or re-rate a SiteOrigin Builder theme or one complete site kit out of 10.
+  Rate, compare or re-rate a SiteOrigin Studio theme or one complete site kit out of 10.
   Use for gallery recommendations, a new theme's handover, business fit, flexibility and
   adaptation. Collect comparable evidence and calculate a v1 score without editing rankings.
 ---
@@ -40,7 +40,7 @@ It never writes to the catalogue.
 
 1. Follow the [common evidence plan](../../../docs/RATING.md#collect-comparable-evidence). Use
    [capture recipes](../theme-design/references/captures.md), the [browser audit](../theme-audit/SKILL.md)
-   and [Builder](../builder-test/SKILL.md) in assessment mode. Retain reports before rerunning.
+   and [Studio](../studio-test/SKILL.md) in assessment mode. Retain reports before rerunning.
    Record what was inspected, interacted with and actually edited. Do not repair the subject mid-rating.
 2. Fill `goal` for each kit. Give each check `pass` or `blocked` and a short evidence trail covering the
    whole scope. Leave untested fields null. For each mark supply an integer and evidence, including
@@ -65,7 +65,7 @@ to bypass a stale card. Reassess the changed scope using a fresh card.
 
 Return the following compact report. For a kit omit the theme-only lines.
 
-- **Scope and verdict.** Theme, version, commit, Builder pin, rubric version, assessment date, reviewers,
+- **Scope and verdict.** Theme, version, commit, Studio pin, rubric version, assessment date, reviewers,
   sites tested, who it suits and the most important limitation.
 - **Checks and evidence.** State what passed, was blocked or remains untested. Give reproducible paths.
 - **Kit table.** One row per kit with goal, five marks, result, strongest choice and most limiting case.

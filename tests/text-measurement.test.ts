@@ -203,7 +203,7 @@ describe('in the browser', () => {
       <p>Soft hy­phens count nothing,<br>and cáfé is four letters,<br>an emoji 👩‍👩‍👧 is one.</p>
       <p>A name <span style="display: inline-flex; flex-direction: column-reverse; vertical-align: text-bottom; margin-block-start: -2rem; line-height: normal"><span>written</span><span style="font-size: 20px">Over it</span></span> sits above,<br>a second line,<br>last.</p>
       <p>Ends with a link padded to a target <a href="#" style="display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 8px">Read more</a><br>then a second line,<br>last.</p>
-      <p dir="rtl" lang="ar">مرحبا بالعالم <span dir="ltr">Builder 2</span> هنا<br>سطر ثان<br>ثالث</p>
+      <p dir="rtl" lang="ar">مرحبا بالعالم <span dir="ltr">Studio 2</span> هنا<br>سطر ثان<br>ثالث</p>
       <p>Two lines<br>only.</p>
     </body></html>`);
     expect(rows.map((r) => r.lineChars)).toEqual([
@@ -212,7 +212,7 @@ describe('in the browser', () => {
       // A box set on the line counts with it, whatever it holds above the line.
       ['A name writtenOver it sits above,'.length, 'a second line,'.length, 'last.'.length],
       ['Ends with a link padded to a target Read more'.length, 'then a second line,'.length, 'last.'.length],
-      ['مرحبا بالعالم Builder 2 هنا'.length, 'سطر ثان'.length, 'ثالث'.length]
+      ['مرحبا بالعالم Studio 2 هنا'.length, 'سطر ثان'.length, 'ثالث'.length]
     ]);
     expect(rows[0]).toMatchObject({ index: 0, medianFullLine: 29, longestLine: 36, width: 640 });
     expect(rows.map((r) => r.index)).toEqual([0, 1, 2, 3, 4]);
@@ -274,7 +274,7 @@ describe('in the browser', () => {
       ['section-copy', 'attribute'],
       ['card-text', 'repeated item'],
       ['prose', 'rich text'],
-      // The columns of a layout holding another component, or holding what the Builder placed, are not items.
+      // The columns of a layout holding another component, or holding what Studio placed, are not items.
       ['section-copy', 'default'],
       ['section-copy', 'default']
     ]);

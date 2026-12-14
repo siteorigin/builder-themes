@@ -3,7 +3,7 @@
 [Research index](README.md) · [Write a spec](../CREATION.md#write-the-spec) · [Brief template](../../.agents/skills/new-theme/references/brief.md)
 
 A reference can show how another designer solved a problem. It takes another step to decide whether the
-solution belongs here. Write down the problem, the benefit, the cost to the owner, what the Builder can
+solution belongs here. Write down the problem, the benefit, the cost to the owner, what Studio can
 actually deliver and the case that will settle it. Keep the choices you passed over. They often answer
 the next reviewer's first question.
 

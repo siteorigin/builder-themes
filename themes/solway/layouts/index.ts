@@ -4,7 +4,7 @@
  * title, and `pageLink('<key>')` reaches the project's page at `/<key>/` (`home`: Home), or no link when there is none.
  *
  * Every page keeps Solway's pace: a short explanation, a person or a service to choose, the practical details, then one
- * appointment action. The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask
+ * appointment action. The first six keep their IDs: Studio's Add page, its assistant and the posts importer ask
  * for them by name. Every button's label says what it does ("Request an appointment" goes to an enquiry), and what
  * the placeholder words describe (a town, a session length) is plainly a sample for the owner to replace.
  */
@@ -17,7 +17,7 @@ import { clinicFacts, enquiryLinks, heroLinks, intro, muted, salonFacts, soloFac
 const passes = defaultItems('pricing.plans', 'plans', () => ({ actionLabel: 'Ask about this pass', actionLink: pageLink('contact') }));
 
 export const SOLWAY_LAYOUTS: PageLayout[] = [
-  // The page starters every theme offers by these names: the Builder asks for them.
+  // The page starters every theme offers by these names: Studio asks for them.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
   pageLayout({ id: 'services', name: 'Services', description: 'An introduction, a guide to each service (what it is, who it suits, how long and in what form) and a note on how to choose.', category: 'services', tags: ['services', 'treatments', 'what we offer', 'classes'] }, (b) => [
     intro(b),

@@ -19,7 +19,7 @@
  * republished during the forum still shows the whole programme; after the forum the owner replaces the sessions
  * (nothing here is a scheduling feature). A session's day is its `start` date-time;
  * its entry date (`publishedAt`) is the same day, because a collection feed shows an entry's own date and cannot read a
- * date field (docs/builder-gaps.md): change both together.
+ * date field (docs/studio-gaps.md): change both together.
  *
  * Setup the owner completes: the ticketing provider's link (Register), the contact form's service, the venue's real
  * address, access and transport details, and the people and sessions. Nothing here claims a provider is connected.
@@ -149,7 +149,7 @@ const TOMAS = 'en_cgftomas';
 const PRIYA = 'en_cgfpriya';
 const ELENA = 'en_cgfelena';
 
-/** A sample entry with a fixed ID, which the kit's entry type leaves out but the Builder's entry.create takes. */
+/** A sample entry with a fixed ID, which the kit's entry type leaves out but Studio's entry.create takes. */
 const entry = (entryId: string, fields: Record<string, unknown>): KitCollection['entries'][number] => ({ entryId, ...fields }) as unknown as KitCollection['entries'][number];
 
 type Session = {

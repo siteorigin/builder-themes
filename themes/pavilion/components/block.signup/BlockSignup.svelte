@@ -7,7 +7,7 @@
 	 * and the form says so in words (never a send that goes nowhere); where the block is wide the offer sits beside the
 	 * form. Its tone options (Card, Soft background, Dark) are modifier classes.
 	 *
-	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
+	 * Its behaviour is the contract's, and Studio reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
 	 * service's HTTPS endpoint (or one of the site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot
 	 * send until it is connected, while two fields share a name, or while a question has nothing to choose. Without

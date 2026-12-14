@@ -9,7 +9,7 @@
 	 * stands in the bar beside the button, so the sticky header keeps it one tap away. The masthead rule
 	 * (a heavy ink line over a hairline) runs beneath the whole header.
 	 *
-	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
+	 * It keeps the behaviour Studio and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
 	 * it. From desktop width the navigation shows in the row and the disclosure is hidden; below it the disclosure shows and
 	 * the navigation is hidden while it is closed.
@@ -17,7 +17,7 @@
 	 * button hidden) until the script starts. The current page's link is marked, Cmd+K or Ctrl+K follows the search
 	 * link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links to a
 	 * section land below it; Stick to top is the so-header--sticky class, which the theme positions. The so-header
-	 * classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the menu
+	 * classes are hooks: Studio's header script, the Light/Dark switch and Cart button it puts before the menu
 	 * button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
 	import { onMount, tick, untrack } from 'svelte';

@@ -17,7 +17,7 @@
 	 * navigation (the site's links, each link marked to show under the one above in the submenu of the nearest
 	 * top-level link), and the one action, last on the bar in reading order as on screen.
 	 *
-	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
+	 * It keeps the behaviour Studio and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
 	 * it. The disclosure is hidden at desktop width, where the navigation is a row; below it the disclosure shows and
 	 * the navigation is hidden while it is closed.
@@ -25,7 +25,7 @@
 	 * button hidden) until the script starts. The current page's link is marked, Cmd+K or Ctrl+K follows the search
 	 * link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links to a
 	 * section land below it; Stick to top is the so-header--sticky class, which the theme positions. The so-header
-	 * classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the menu
+	 * classes are hooks: Studio's header script, the Light/Dark switch and Cart button it puts before the menu
 	 * button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
 	import { onMount, tick, untrack } from 'svelte';
@@ -1341,8 +1341,8 @@
 		:where(.so-header--surface-inverse:not(.so-header--inline) .so-header__sub) > :where(.so-header__item) > :global(.so-header__link) {
 			color: inherit;
 		}
-		/* Below desktop the bar's pieces sit closer together, and when the name, the menu button, the action (and the
-		   Builder's Light/Dark switch or cart button) cannot share a row, the bar takes a second one, in reading order:
+		/* Below desktop the bar's pieces sit closer together, and when the name, the menu button, the action (and
+		   Studio's Light/Dark switch or cart button) cannot share a row, the bar takes a second one, in reading order:
 		   the action moves down rather than squeezing the name. */
 		:where(.so-header:not(.so-header--inline)) .so-header__inner {
 			flex-wrap: wrap;

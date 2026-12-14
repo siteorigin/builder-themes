@@ -29,7 +29,7 @@ if (!reached.length) console.error(`No published theme's kit pictures are reache
 
 const jobs: { theme: string; shard: string }[] = [];
 if (reached.length) {
-  // Loaded only now: a change that reaches no theme never needs the Builder.
+  // Loaded only now: a change that reaches no theme never needs Studio.
   const { PUBLISHED_THEMES } = await import('../themes/index');
   const { kitShards } = await import('../shared/kit-pictures');
   const { packOf } = await import('../shared/release');

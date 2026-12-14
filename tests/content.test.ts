@@ -1,5 +1,5 @@
 /**
- * Every theme's content (page layouts, patterns, site kits and style variations) runs through the Builder's own engine
+ * Every theme's content (page layouts, patterns, site kits and style variations) runs through Studio's own engine
  * as the app runs it: each theme is made into a release, loaded by the pack loader, registered, and every layout,
  * pattern, variation and kit of its own is then used through the same operations the editor sends (the checks in
  * helpers/theme-checks.ts). Nothing it makes may keep a placeholder, link to a page that is not there, or fail to
@@ -43,7 +43,7 @@ const pack = (id: string) => packs.find((p) => p.id === id)!;
 const FOUNDATIONS = THEMES.filter((t) => t.switchFamily === 'foundation').map((t) => t.id);
 
 describe("Foundation's content", () => {
-  it('has the page layouts the Builder asks for by name, and more of every kind', () => {
+  it('has the page layouts Studio asks for by name, and more of every kind', () => {
     const ids = FOUNDATION_PACK.pageLayouts!.map((l) => l.id);
     expect(ids.slice(0, 6)).toEqual(['intro', 'services', 'about', 'contact', 'pricing', 'faq']);
     expect(ids.length).toBeGreaterThanOrEqual(12);
@@ -384,7 +384,7 @@ describe("Broadsheet's content", () => {
     expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive'], ['contents', 'archive'], ['findings', 'archive']]);
   });
 
-  it('has the page layouts the Builder asks for by name, and one of every kind', () => {
+  it('has the page layouts Studio asks for by name, and one of every kind', () => {
     const ids = BROADSHEET_PACK.pageLayouts!.map((l) => l.id);
     expect(ids.slice(0, 6)).toEqual(['intro', 'services', 'about', 'contact', 'pricing', 'faq']);
     expect(new Set(BROADSHEET_PACK.pageLayouts!.map((l) => l.category))).toEqual(new Set(PAGE_LAYOUT_CATEGORIES));

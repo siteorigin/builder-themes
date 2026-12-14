@@ -13,7 +13,7 @@
 	 * A card without a picture keeps its place: when any entry has a picture, one without gets a typographic panel (the
 	 * title's first letter on a soft ground), and when none has, the cards are text alone with the chip inside.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them.
+	 * Studio fills `items` from the collection, category, tag and count chosen; the component only draws them.
 	 * With none it draws nothing at all, so a heading never stands over an empty space; the editor still shows the
 	 * section's words, so there is something to select and fill. The arrow follows the title's link and is hidden from screen readers, which hear
 	 * the title's link once.

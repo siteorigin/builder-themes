@@ -1,12 +1,12 @@
 /**
  * A published theme's static-HTML attestations: the components its release records in `pack.json` as checked to render
- * the same without JavaScript (ThemePack.staticHtml, siteorigin/builder#4980), which a Builder honours from a
+ * the same without JavaScript (ThemePack.staticHtml, siteorigin/builder#4980), which a Studio honours from a
  * SiteOrigin-signed release by serving a page built only from them as plain HTML, on every site that installs it. So a
  * release is signed only with attestations someone has reviewed:
  *
  * - `themes/<id>/static-html-checks.json` declares which components the theme attests, and with which check
- *   (`static`, `header` or `ticker`, as the Builder's STATIC_HTML_CHECKS declares Foundation's). The build records each
- *   one's code (the Builder's staticHtmlRecord) in the release's `pack.json`.
+ *   (`static`, `header` or `ticker`, as Studio's STATIC_HTML_CHECKS declares Foundation's). The build records each
+ *   one's code (Studio's staticHtmlRecord) in the release's `pack.json`.
  * - `themes/<id>/static-html.json` is the reviewed baseline: each attested component's check and the SHA-256 of its
  *   code as the release ships it and as the exports ship it, without the editor's markers.
  *
@@ -15,9 +15,9 @@
  * is a reviewed change to the baseline, with the component's code read again: the failure prints the rows to commit.
  * A theme with neither file attests nothing, and its pages keep their scripts.
  *
- * Once signed, the installed release is put through the Builder's own plain-HTML check (placementProblems): each
+ * Once signed, the installed release is put through Studio's own plain-HTML check (placementProblems): each
  * attested component, placed on a page that asks for plain HTML on a site made with the theme, passes as the release
- * ships it and as the exports ship it, and the header and ticker checks hold only where the Builder says they do.
+ * ships it and as the exports ship it, and the header and ticker checks hold only where Studio says they do.
  */
 import { lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -105,7 +105,7 @@ export function themeAttestations(id: string, root: string): Attestations {
   };
 }
 
-/** The rows `declared` gives for the code a pack ships, or the Builder's reasons it gives none. */
+/** The rows `declared` gives for the code a pack ships, or Studio's reasons it gives none. */
 export async function attest(pack: Pick<ThemePack, 'id' | 'components'>, declared: StaticHtmlDeclaration): Promise<StaticHtmlRecord> {
   const { record, problems } = await staticHtmlRecord(pack as ThemePack, declared);
   if (problems.length) throw new Error(`its static-HTML checks do not hold: ${problems.join(' ')}`);
@@ -172,10 +172,10 @@ function placed(pack: ThemePack, componentId: string, c: Case) {
   return { state, pageId, defId };
 }
 
-/** A placement, and what the Builder's check should say of it: plain HTML, or the reason the page keeps its scripts. */
+/** A placement, and what Studio's check should say of it: plain HTML, or the reason the page keeps its scripts. */
 type Case = { label: string; where?: 'page' | 'header'; props?: Record<string, unknown>; variants?: Record<string, string>; blocker?: string };
 
-/** The placements each check is held to: passing where the Builder says the code needs no scripts, and kept off plain HTML where it says it does. */
+/** The placements each check is held to: passing where Studio says the code needs no scripts, and kept off plain HTML where it says it does. */
 function cases(pack: ThemePack, componentId: string, check: StaticHtmlCheck): Case[] | string {
   if (check === 'header') {
     const quiet = { notice: '', sticky: true };
@@ -199,7 +199,7 @@ function cases(pack: ThemePack, componentId: string, check: StaticHtmlCheck): Ca
   return [{ label: 'as placed' }];
 }
 
-/** What the Builder says of one placement, as `source`: whether the page is plain HTML, and whether it carries the checked header's script. */
+/** What Studio says of one placement, as `source`: whether the page is plain HTML, and whether it carries the checked header's script. */
 function verdictOf(state: ProjectState, pageId: string, defId: string, source: string) {
   const checked: ProjectState = { ...state, components: { ...state.components, [defId]: { ...state.components[defId], source } } };
   const verdict = staticHtmlVerdict(checked, pageId);
@@ -207,7 +207,7 @@ function verdictOf(state: ProjectState, pageId: string, defId: string, source: s
 }
 
 /**
- * What the Builder's plain-HTML check says against a signed release's attestations, one line per failure: with the
+ * What Studio's plain-HTML check says against a signed release's attestations, one line per failure: with the
  * release registered alone, as the theme a site is made with, each attested component placed by itself on a page that
  * asks for plain HTML (and a header as the site's shared header too) must pass, or be kept off plain HTML for a header's
  * notice or a ticker, both as the release ships its code and as both exports ship it, without the editor's markers,
@@ -215,7 +215,7 @@ function verdictOf(state: ProjectState, pageId: string, defId: string, source: s
  * closes its menu. The registered packs are put back afterwards.
  */
 export async function placementProblems(pack: ThemePack): Promise<string[]> {
-  if (!pack.signed) return [`${pack.id} is not loaded as signed, so the Builder takes none of its attestations.`];
+  if (!pack.signed) return [`${pack.id} is not loaded as signed, so Studio takes none of its attestations.`];
   const problems: string[] = [];
   // Each attested component's code as the exports ship it, worked out before the registry is swapped, so the swap,
   // the verdicts and putting it back run with nothing else in between.
@@ -251,7 +251,7 @@ export async function placementProblems(pack: ThemePack): Promise<string[]> {
           const where = `${componentId} (${row.check}) ${c.label}, ${form}`;
           if (got !== (c.blocker ?? null))
             problems.push(
-              `${where}: ${got ? `keeps its scripts (${got})` : 'is served as plain HTML'}, where the Builder should ${c.blocker ? `keep its scripts (${c.blocker})` : 'serve it as plain HTML'}.`
+              `${where}: ${got ? `keeps its scripts (${got})` : 'is served as plain HTML'}, where Studio should ${c.blocker ? `keep its scripts (${c.blocker})` : 'serve it as plain HTML'}.`
             );
           else if (c.where === 'header' && !verdict.static && verdict.part !== 'header')
             problems.push(`${where}: keeps its scripts, but not for the shared header.`);

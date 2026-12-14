@@ -120,7 +120,7 @@ const SESSION_LAYOUT = collectionLayout(
         b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
         b.link('venue', pageLink('venue'), 'Getting to the Quay Hall', 'link', { name: 'Venue and travel', styles: { fontWeight: 650, customCss: TAP_TARGET } } as never)
       ]),
-      // Not previous and next: the Builder orders sessions of one day by title, not by time.
+      // Not previous and next: Studio orders sessions of one day by title, not by time.
       ...moreOfTheTrack(b)
     ]),
     comeAlong(b)
@@ -164,7 +164,7 @@ const slides = (b: ContentBuilder): string => {
 };
 
 /**
- * The programme: every session in time order (the collection sorts them by start), as an agenda. The Builder draws
+ * The programme: every session in time order (the collection sorts them by start), as an agenda. Studio draws
  * the page's heading (Programme, or the track's name on a track's page); under it a line of introduction with the
  * time zone and the routes to each track, then the sessions as the slides their own pages open on. A loop over the
  * archive cannot group by day, so every slide carries its full date along its foot.
@@ -241,7 +241,7 @@ const SPEAKER_LAYOUT = collectionLayout(
 );
 
 /**
- * The speakers: a line of introduction under the page's own heading (which the Builder draws), then the speakers
+ * The speakers: a line of introduction under the page's own heading (which Studio draws), then the speakers
  * seated behind the team component's long table, read from the collection, with a sentence while there are none.
  */
 const SPEAKERS_LAYOUT = collectionLayout(

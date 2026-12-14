@@ -562,7 +562,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           {
             title: 'Acorns',
             slug: 'acorns',
-            // The youngest group is the newest entry, so its page's neighbours run youngest to oldest (the Builder lists
+            // The youngest group is the newest entry, so its page's neighbours run youngest to oldest (Studio lists
             // entries newest first: the previous one is the younger group, the next the older).
             publishedAt: demoDate(-38),
             draft: false,

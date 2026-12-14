@@ -1,5 +1,5 @@
 /**
- * The page a wrong address shows. The Builder writes it (a heading, a sentence and a button to Home, with a search box
+ * The page a wrong address shows. Studio writes it (a heading, a sentence and a button to Home, with a search box
  * and links when a site adds them), and a look chooses how it is drawn with the token `picture.lost`. In every one the
  * button is the next thing in the drawing, so the way on is where the eye ends up:
  *
@@ -9,7 +9,7 @@
  *   3  a walk: the trail comes round and back to the button
  *   4  a branch: the words are the end of a branch, the button the main line it left
  *
- * The class is repeated because the Builder's own rules for the page carry two.
+ * The class is repeated because Studio's own rules for the page carry two.
  */
 const PAGE = '.so-not-found.so-not-found.so-not-found';
 const INNER = '.so-not-found .so-not-found__inner.so-not-found__inner';

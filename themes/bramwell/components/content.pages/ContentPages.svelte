@@ -2,7 +2,7 @@
 	/**
 	 * The strong move: an index of ruled rows. The intro sits in a start rail and the pages hang from one strong rule in
 	 * the wide column as numbered rows (a figure, the title and its description, a meta column, an optional small
-	 * picture, an arrow), the whole row a link. The Builder fills each row from its page unless the row has its own.
+	 * picture, an arrow), the whole row a link. Studio fills each row from its page unless the row has its own.
 	 * The two-column layout runs the same rows in two columns under the intro.
 	 *
 	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter

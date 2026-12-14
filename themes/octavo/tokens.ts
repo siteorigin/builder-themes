@@ -89,7 +89,7 @@ export const OCTAVO_TOKENS: TokenDef[] = [
   { id: 'container.content', label: 'Content width', group: 'container', value: '1240px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.125rem, 0.5rem + 2.6vw, 3.5rem)' },
 
-  // The site grid (docs/builder-gaps.md): the count sits with the page widths, the gutter with the spacing sizes.
+  // The site grid (docs/studio-gaps.md): the count sits with the page widths, the gutter with the spacing sizes.
   {
     id: 'grid.columns',
     label: 'Grid columns',

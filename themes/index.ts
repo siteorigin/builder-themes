@@ -1,8 +1,8 @@
 /**
  * Every theme authored in this repository but the development fixture is **published** (built and signed as a `.sopack`
- * by `npm run sopack` and listed in the catalogue the Builder installs every theme from, Foundation included) or **in
+ * by `npm run sopack` and listed in the catalogue Studio installs every theme from, Foundation included) or **in
  * progress** (still being made, built and tested here and never published). Apart from those, bundled.ts lists the two
- * releases committed to the Builder's repository for its development and tests: Foundation, and its development fixture
+ * releases committed to Studio's repository for its development and tests: Foundation, and its development fixture
  * foundation-alt, which is never published.
  *
  * `npm run build` builds them all; the tests and scripts here read them from these lists. `npm run new-theme` adds a
@@ -29,7 +29,7 @@ export { BUNDLED_THEMES, FOUNDATION_PACK };
 export { FOUNDATION_ALT_PACK } from './foundation-alt';
 
 /**
- * The published themes: `npm test` holds each to everything SiteOrigin Builder requires of a theme it offers
+ * The published themes: `npm test` holds each to everything SiteOrigin Studio requires of a theme it offers
  * (shared/builder-requirements.ts), and `npm run sopack` builds, signs and checks each one's release for the
  * catalogue. One theme a line.
  */
@@ -58,10 +58,10 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
 export const ADOPTED_COMPONENTS: Record<string, string> = { 'foundation-alt': 'foundation' };
 
 /**
- * The themes that reach the Builder, held to everything it requires, each once: the releases committed to it
+ * The themes that reach Studio, held to everything it requires, each once: the releases committed to it
  * (BUNDLED_THEMES), then the published themes not among them. Foundation is both, as one object.
  */
 export const READY_THEMES: AuthoredPack[] = [...new Set([...BUNDLED_THEMES, ...PUBLISHED_THEMES])];
 
-/** Every theme, once: those that reach the Builder, then those in progress. */
+/** Every theme, once: those that reach Studio, then those in progress. */
 export const THEMES: AuthoredPack[] = [...READY_THEMES, ...IN_PROGRESS_THEMES];

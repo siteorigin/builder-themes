@@ -4,7 +4,7 @@
  * `{pageTitle}` is the new page's title, and `pageLink('<key>')` reaches the project's page at `/<key>/` (`home`: Home),
  * or no link when there is none.
  *
- * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
+ * The first six keep their IDs: Studio's Add page, its assistant and the posts importer ask for them by name.
  * The rest are Tenure's own recipes. Every page alternates paper and linen, ends on the deep plaque that stands on the footer, and
  * works without pictures; nothing here states a figure, a client, a credential or a regulator's number, and every
  * regulated fact is worded as an example for the owner to replace.

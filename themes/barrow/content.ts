@@ -1,5 +1,5 @@
 /**
- * Barrow's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
+ * Barrow's content beside its components (Studio's catalogue/content.ts): page layouts, patterns, site kits,
  * style variations, collection layouts and the sample pictures they show, each kind in its own folder (docs/CONTENT.md).
  * Barrow is an independent theme: it declares no switch family, so a project reaches it by Redesign.
  */

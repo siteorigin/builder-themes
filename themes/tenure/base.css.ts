@@ -189,7 +189,7 @@ ${SURFACES}
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 @media (hover: hover) { :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 
-/* Linked headings and adviser names come from the Builder as bare anchors in their own text block. Give
+/* Linked headings and adviser names come from Studio as bare anchors in their own text block. Give
    the anchor itself the height of a finger, keeping the lines before and after on their usual rhythm. */
 :where(h1, h2, h3, h4, p) > a:where(:not([class]):only-child) {
   display: inline-block; vertical-align: top; min-height: 2.75rem; min-width: 2.75rem; max-width: 100%;
@@ -514,7 +514,7 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 /* Where the first section says the thing itself, very large, the title above it is only the name of the page. */
 .so-archive.so-archive:has(+ section[class*='--quiet-title']) { padding-block: var(--so-space-lg) var(--so-space-xl); }
 .so-archive:has(+ section[class*='--quiet-title']) .so-archive__heading { font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); }
-/* An archive's title (the Builder's own header, which keeps its own padding below) and the list under it are one block:
+/* An archive's title (Studio's own header, which keeps its own padding below) and the list under it are one block:
    the list adds no room of its own above. */
 .so-archive + section.so-section:not(${EXPLICIT_SPACING}):not(${['muted', 'inverse', 'brand', 'sheet'].map((tone) => ends(`--tone-${tone}`)).join(', ')}) { padding-block-start: 0; }
 `;
@@ -531,10 +531,10 @@ body { font-variant-numeric: proportional-nums; }
 .so-rich blockquote { font-family: var(--so-font-display); font-style: italic; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); padding-inline-start: 1em; border-inline-start: 1px solid currentColor; }
 .so-rich hr { border: 0; border-block-start: var(--so-border-default); }
 /* An article's own section headings are subheads inside one reading column, a step under the page's h2 so they never
-   rival the article's title (the Builder sets them in the h2 style, which it reads from here). */
+   rival the article's title (Studio sets them in the h2 style, which it reads from here). */
 .so-article-body { --so-text-h2-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); --so-text-h2-line-height: 1.2; }
 
-/* The missing address is a ledger entry. Keep the Builder's translated title, recovery links and optional search
+/* The missing address is a ledger entry. Keep Studio's translated title, recovery links and optional search
    together under one ink rule. The empty destinations for on-page links take no room in the grid. */
 .so-not-found .so-container.so-not-found__inner {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start;

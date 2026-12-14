@@ -2,9 +2,9 @@
 /**
  * Check a downloaded `sopack-release` artifact against what was meant to be released: every published theme at its
  * version (less any the live catalogue already lists at that version, which a release run does not build again), signed with the release key under the expected ID, built twice to the same bytes, from the dispatched
- * commit and the pinned Builder, with archives that match their recorded SHA-256, the site kits and covers each release
+ * commit and the pinned Studio, with archives that match their recorded SHA-256, the site kits and covers each release
  * record lists (a cover of every kit page on both screens, each beside the archive with its recorded size and SHA-256,
- * at its full size and every smaller width, and listed by the Builder's covers.json for this release), and any
+ * at its full size and every smaller width, and listed by Studio's covers.json for this release), and any
  * version the live catalogue already lists built to the digest it lists (a version is published once).
  *
  *   node .agents/skills/release/scripts/verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json> \
@@ -68,7 +68,7 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   if (r.reproducible !== true) problems.push('not built twice to the same bytes');
   if (r.source?.commit !== commit) problems.push(`built from ${r.source?.commit}, not ${commit}`);
   if (r.source?.dirty !== false) problems.push('built from a dirty checkout');
-  if (r.source?.builder !== builder) problems.push(`built on Builder ${r.source?.builder}, not ${builder}`);
+  if (r.source?.builder !== builder) problems.push(`built on Studio ${r.source?.builder}, not ${builder}`);
   const listed = catalogue[`${id}@${version}`];
   if (listed && r.manifestDigest !== listed)
     problems.push(`the catalogue already lists ${version} as manifest ${listed}, and this built ${r.manifestDigest}: give the theme a new version`);
@@ -93,7 +93,7 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
         for (const v of ['desktop', 'phone'])
           if (!r.offers.covers?.some((c) => c.kit === k.id && c.page === p.key && c.viewport === v && c.variation === style))
             problems.push(`no ${v} cover of ${k.id}/${p.key}${style ? ` in ${style}` : ''}`);
-  // The Builder's covers.json beside the archive names this release and lists exactly the covers the record does.
+  // Studio's covers.json beside the archive names this release and lists exactly the covers the record does.
   const coversList = join(dir, id, 'covers.json');
   const coverIndex = existsSync(coversList) ? JSON.parse(readFileSync(coversList, 'utf8')) : null;
   // Every width of a picture is part of its row: its full size, then each smaller one, narrowest first.
@@ -128,7 +128,7 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   }
   for (const c of r.offers?.covers ?? []) checkFiles(c, 'cover', /^covers\/[a-z0-9.-]+\.webp$/);
   // Its content counts, and a full-length capture of every page of every kit on both screens, in the kit's own style,
-  // each beside the archive with its recorded size and SHA-256 at every width, and listed by the Builder's captures.json
+  // each beside the archive with its recorded size and SHA-256 at every width, and listed by Studio's captures.json
   // for this release.
   const counts = r.offers?.counts;
   if (!counts || !['components', 'pageLayouts', 'patterns'].every((k) => Number.isInteger(counts[k]) && counts[k] >= 0)) problems.push('lists no content counts');
@@ -142,7 +142,7 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   if (!captures) problems.push('captures.json missing');
   else if (captures.theme !== id || captures.version !== version || captures.digest !== r.manifestDigest) problems.push('captures.json is not of this release');
   else {
-    // The Builder's list and the record agree, capture for capture.
+    // Studio's list and the record agree, capture for capture.
     if (!sameRows(captures.captures ?? [], r.offers?.renders ?? [])) problems.push('captures.json and release.json list different captures');
   }
   for (const c of r.offers?.renders ?? []) checkFiles(c, 'capture', /^captures\/[A-Za-z0-9._-]+\.webp$/);

@@ -2,7 +2,7 @@
 	/**
 	 * Broadsheet's contents list: a kicker, heading and italic standfirst on one start edge, then an entry for each page
 	 * the author chose, in their order: the section it belongs to (its category) in small capitals, its title in the
-	 * headline face as the link, with a small arrow after it, and its description in italic body text. The Builder
+	 * headline face as the link, with a small arrow after it, and its description in italic body text. Studio
 	 * fills each entry from its page unless the entry has its own.
 	 *
 	 * A contents row can have a department at its start and a small picture at its end. The other

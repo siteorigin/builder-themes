@@ -3,7 +3,7 @@
 	 * An opaque 64px bar with an optional notice above it. The brand leads home. Navigation, search and one action
 	 * fit in the row or open under it. Below 1024px the same links take one of five phone layouts.
 	 *
-	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
+	 * It keeps the behaviour Studio and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
 	 * it. With no styles of its own the header shows its navigation at every width, so the disclosure is hidden: a theme
 	 * that folds the navigation into it on a narrow screen shows it there and hides the navigation while it is closed.
@@ -11,7 +11,7 @@
 	 * button hidden) until the script starts. The current page's link is marked, Cmd+K or Ctrl+K follows the search
 	 * link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links to a
 	 * section land below it; Stick to top is the so-header--sticky class, which the theme positions. The so-header
-	 * classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the menu
+	 * classes are hooks: Studio's header script, the Light/Dark switch and Cart button it puts before the menu
 	 * button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
 	import { onMount, tick } from 'svelte';
@@ -295,7 +295,7 @@
 		};
 	});
 
-	// A logo, a web font or the Builder's own cart and colour controls can all change the space left for links.
+	// A logo, a web font or Studio's own cart and colour controls can all change the space left for links.
 	$effect(() => {
 		const el = header;
 		if (!el) return;
@@ -1368,7 +1368,7 @@
 		}
 	}
 
-	/* From 1024px: the row. The navigation's parts are the row's own items; whatever the Builder's script puts before
+	/* From 1024px: the row. The navigation's parts are the row's own items; whatever Studio's script puts before
 	   the menu button (the colour switch, the cart) goes to the end. */
 	@media (min-width: 1024px) {
 		.so-header__menu {

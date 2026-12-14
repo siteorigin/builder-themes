@@ -517,7 +517,7 @@ const PURLIN_RULES = `
 /* The placeholder frame for a missing picture: squared, hatched very lightly, so an empty slot reads as a frame to fill. */
 .so-img--placeholder { border-radius: var(--so-radius-md); background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, currentColor 5%, transparent) 14px 15px); }
 
-/* A collection's index opens on the sign's ground, as the theme's other pages do: the Builder draws its title, so the
+/* A collection's index opens on the sign's ground, as the theme's other pages do: Studio draws its title, so the
    board behind it is drawn here, out to both edges of the screen. */
 .so-archive.so-archive:has(.so-archive__header) { padding-block-start: 0; }
 .so-archive .so-archive__inner > .so-archive__header {

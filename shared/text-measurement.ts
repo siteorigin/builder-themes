@@ -233,7 +233,7 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
     const named = tagged && tagged.getAttribute('data-measure-role');
     if (ROLES.includes(named)) return [named, 'attribute'];
     if (p.closest('.so-rich')) return ['prose', 'rich text'];
-    // The component the paragraph is part of: the first scope class on it or above it. A paragraph the Builder placed
+    // The component the paragraph is part of: the first scope class on it or above it. A paragraph Studio placed
     // itself (an element in a slot, classed so-n-*) is no component's, and the component holding it is not its own.
     let scope;
     for (let el = p; el && !scope; el = el.parentElement) scope = scopeOf(el);

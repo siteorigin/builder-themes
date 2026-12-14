@@ -166,7 +166,7 @@ const celebration = collectionLayout(
 );
 
 /**
- * The celebrations index: a stepped lead (the Builder sets the collection's name as the page's h1 above it), then tall
+ * The celebrations index: a stepped lead (Studio sets the collection's name as the page's h1 above it), then tall
  * pictures three to a line from edge to edge, each over its title, kind, excerpt and its own example note while it has
  * one, the whole card one link to its page. A phone mounts each picture in two album corners, its words centred under it.
  */

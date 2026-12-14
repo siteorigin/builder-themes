@@ -489,7 +489,7 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 
 
 /**
- * Barrow's shop skin. The Builder's runtime draws the product card, price, options, purchase row, gallery and filters
+ * Barrow's shop skin. Studio's runtime draws the product card, price, options, purchase row, gallery and filters
  * with its own plain markup and styles; this is how Barrow dresses them wherever a Shop section is placed, so a card
  * looks like Barrow's on any Shop section. Each rule names its class three times: the runtime's own rule is its class plus Svelte's scoping class and comes
  * later in the page, so a rule must outweigh two classes to win.
@@ -780,7 +780,7 @@ const EMPTY_CART_SKIN = `.so-cart-page:has(.so-cart__empty) {
 `;
 
 /**
- * The archive page of a collection of guides or stories, which the Builder draws with its own scoped rules (two to four
+ * The archive page of a collection of guides or stories, which Studio draws with its own scoped rules (two to four
  * classes, so these name theirs more often): Barrow's flat index, as on its home pages. The cards after the lead have
  * no box; they take as many columns as there are of them, up to three, and one alone lies beside its picture (when it
  * has one) like the lead. The

@@ -4,7 +4,7 @@
  * `{pageTitle}` is the new page's title, and `pageLink('<key>')` reaches the project's page at `/<key>/` (`home`: Home),
  * or no link when there is none.
  *
- * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
+ * The first six keep their IDs: Studio's Add page, its assistant and the posts importer ask for them by name.
  * The rest are Bramwell's own recipes (home, service detail, approach, team, case study, resources, landing). Pictures
  * are used sparingly and every page works without them; nothing here states a figure, a client or a credential.
  */

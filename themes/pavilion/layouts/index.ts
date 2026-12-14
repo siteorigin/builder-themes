@@ -4,7 +4,7 @@
  * `pageLink('<key>')` reaches the project's page at `/<key>/` (`home`: Home), or no link, and no label with it, when
  * the site has no such page.
  *
- * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
+ * The first six keep their IDs: Studio's Add page, its assistant and the posts importer ask for them by name.
  * The rest are the pages an organisation with several kinds of visitor needs. Their words are sample words in plain
  * language, written for no particular organisation; none of them claims a number, a rating, or a place left, and the
  * people in them are fictional.

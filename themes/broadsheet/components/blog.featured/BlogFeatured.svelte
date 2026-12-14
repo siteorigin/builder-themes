@@ -13,7 +13,7 @@
 	 * its title across the top, the headline as large as the page allows, and a drawing running edge to edge along the
 	 * foot (the story's picture, where no drawing is given).
 	 *
-	 * The Builder fills `items` with one entry, the newest of the collection, category and tag chosen or the one `entry`
+	 * Studio fills `items` with one entry, the newest of the collection, category and tag chosen or the one `entry`
 	 * pins; the component only draws it. Its one link is the headline, a heading at the level the author gives it (a
 	 * front page's lead is its h1, the note a level below), which stretches over the story wherever a finger can tap.
 	 * The story comes before the note in the page's order, as it does on the page. Placed as the page's first section it

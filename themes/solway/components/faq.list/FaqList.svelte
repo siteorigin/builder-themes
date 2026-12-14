@@ -2,7 +2,7 @@
 	/**
 	 * A whole row opens on its answer, including without scripting. Each set of exclusive
 	 * disclosures has its own name so two lists on a page never close one another.
-	 * The Builder reads structuredData independently of how the questions are arranged.
+	 * Studio reads structuredData independently of how the questions are arranged.
 	 */
 	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';

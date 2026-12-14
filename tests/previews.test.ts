@@ -1,4 +1,4 @@
-/** The build's thumbnails are drawn with the theme's sample pictures, as the Builder's `npm run build:packs` draws them. */
+/** The build's thumbnails are drawn with the theme's sample pictures, as Studio's `npm run build:packs` draws them. */
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { previewFile } from '@catalogue/pack';

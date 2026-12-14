@@ -1,7 +1,7 @@
 # Authoring a theme's content
 
 A theme is more than its components. Beside them it ships **content**: page layouts, patterns, site kits, style
-variations, collection layouts and the sample pictures they show. The Builder offers all of it in the editor:
+variations, collection layouts and the sample pictures they show. Studio offers all of it in the editor:
 Add page offers the layouts, Insert the patterns, New project the kits, Site styles the variations, and a new blog
 starts on the entry layout. Begin with [the journey](CREATION.md#make-one-journey-work-first) and
 [theme-page](../.agents/skills/theme-page/SKILL.md). See [SVELTE](SVELTE.md) for reusable components
@@ -12,7 +12,7 @@ gathered in `themes/foundation/content.ts` and spread into its `createPack` meta
 
 ## The pieces
 
-| Kind | Folder | Builder type | Made with | Offered in |
+| Kind | Folder | Studio type | Made with | Offered in |
 | --- | --- | --- | --- | --- |
 | Page layout | `layouts/` | `PageLayout` | `pageLayout(card, (b) => roots)` | Add page |
 | Pattern | `patterns/` | `Pattern` | `pattern(card, (b) => roots)` | Insert, beside the components |
@@ -46,7 +46,7 @@ name, description, tags, site types and page titles, then check that the fonts a
   background polarity (`light` or `dark`), palette mood (e.g. warm cream, cool slate, monochrome, burnt-orange), and
   any font change (e.g. serif vs. sans-serif headings). The design finder reads and searches this directly.
 
-Choose at least one `siteTypes` value for every published kit from `SITE_TYPES` in the pinned Builder's
+Choose at least one `siteTypes` value for every published kit from `SITE_TYPES` in the pinned Studio's
 `src/catalogue/content.ts`. These are shared filters across themes. The free-text tags describe
 particular trades or features. A site's menu of dishes and a site's navigation menu have different
 search audiences. Verify the actual [business fit](RATING.md#business-reach) before adding a claim.
@@ -89,7 +89,7 @@ pageLayout({ id: 'services', name: 'Services', description: '…', category: 'se
 
 ## Placeholders
 
-Content names things a project has not got yet, and the Builder fills them in when it places the content:
+Content names things a project has not got yet, and Studio fills them in when it places the content:
 
 | Write | Becomes |
 | --- | --- |
@@ -136,7 +136,7 @@ siteKit(
   captures and this repository's own captures. Every kit has one of its own, no two the same across the themes
   (`tests/sample-names.test.ts`), matching any name its copy and email addresses already use. It never reaches a site made
   from the kit, which takes the name its author types.
-- Omit `links` on a shell placement to get automatic navigation. The Builder takes pages in order unless
+- Omit `links` on a shell placement to get automatic navigation. Studio takes pages in order unless
   `inMenu: false`, then collections with `inMenu: true`, up to that list's maximum. An explicit `links`
   property, even an empty list, takes precedence. [Conference](../themes/pavilion/kits/conference.ts)
   puts Programme and Speakers first and gives Registration its own action. Header and footer can differ.
@@ -209,13 +209,13 @@ a process, scope, example deliverable, relevant detail or honest next step inste
 
 ## Checking it
 
-Content is checked in two places. The Builder's pack loader refuses a pack whose content places a component, or uses
+Content is checked in two places. Studio's pack loader refuses a pack whose content places a component, or uses
 a page layout or sample picture, that the pack does not have; a kit that links to a page or collection it does not
 make; and a picture whose licence does not allow publishing. Placing the content refuses a prop or variant the
 component's manifest does not have.
 
 [The content tests](../tests/content.test.ts) build, load and register each theme. The suite
-then uses every layout, pattern, variation and kit through the Builder's operations, generating each result
+then uses every layout, pattern, variation and kit through Studio's operations, generating each result
 (`tests/content.test.ts`, each theme on its own content, with the checks in `tests/helpers/theme-checks.ts`; a theme
 with no content yet has nothing to fail). Whatever it makes must keep no placeholder, link to no missing page or section, and leave no
 button with a label and nowhere to go. Run the [affected checks](CREATION.md#choose-the-checks).
@@ -224,9 +224,9 @@ Compare coverage using these commands.
 ```sh
 npm run capture -- --theme pavilion --starter conference --shell
 npm run audit -- --theme pavilion --starter conference
-npm run builder:check -- pavilion --starters conference --variations none
+npm run studio:check -- pavilion --starters conference --variations none
 ```
 
 The first renders authored pages in the shipping look with sample pictures. Add `--variation <id>` or
 `--no-variation` to compare. The second opens generated routes and interacts with the built site.
-The third imports a real project without sample photos by default. [Repeat with them](BUILDER.md#checking-a-theme-agents-or-before-a-pull-request).
+The third imports a real project without sample photos by default. [Repeat with them](STUDIO.md#checking-a-theme-agents-or-before-a-pull-request).

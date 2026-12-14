@@ -12,7 +12,7 @@
 	 * (3:2 covers), Text (headlines only) and Chequerboard (from edge to edge, a picture then a square of cover ink with
 	 * its headline, the next story the other way about).
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component draws what an entry
+	 * Studio fills `items` from the collection, category, tag and count chosen; the component draws what an entry
 	 * has and nothing it lacks (no empty wrappers, no stray separators). The whole card is the title's link: the title
 	 * link stretches over the card, so a picture or a deck needs no link of its own, and the Read more cue (shown when
 	 * asked) is left out of the Tab order and hidden from screen readers, which hear the title's link once.

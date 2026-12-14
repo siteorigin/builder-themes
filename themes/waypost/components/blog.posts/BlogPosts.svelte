@@ -10,7 +10,7 @@
 	 * Storeys stacks the entries with nothing between their pictures, the first at the foot: a record of something built.
 	 * The whole entry is one link, through its title.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
+	 * Studio fills `items` from the collection, category, tag and count chosen; the component only draws them, and
 	 * nothing when there are none. The Read more cue is part of the same target. Each article offers
 	 * one link to keyboards and screen readers.
 	 */

@@ -9,7 +9,7 @@
 	 * cue (Read the story) names where the card goes. The compact layout uses a wide strip of picture, with the words beside it
 	 * from tablet up. The charity kit gives the picture a little over half the width.
 	 *
-	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
+	 * Studio fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it. With none it draws nothing at all, so a heading never stands over an
 	 * empty space; the editor still shows the section's words, so there is something to select and fill.
 	 */

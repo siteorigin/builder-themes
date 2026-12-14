@@ -11,7 +11,7 @@
 	 * Masonry lets the columns run to their own heights under the same rules; Image left, Image right and Alternating set
 	 * a 3:2 picture beside each entry's text. Pictures are optional everywhere: an entry without one reads complete.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them. With
+	 * Studio fills `items` from the collection, category, tag and count chosen; the component only draws them. With
 	 * none the visitor sees the section only if it carries the page title or a link to the archive. The editor keeps
 	 * it in view. The Read more cue is words only: the entry's one link is its headline, which stretches
 	 * over the entry wherever a finger can tap, and under a mouse while the cue shows.

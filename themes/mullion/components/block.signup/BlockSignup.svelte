@@ -4,7 +4,7 @@
 	 * heading, a line of supporting copy), then the form: labels above square-cornered fields, one primary button. Wide
 	 * enough, the offer sits at the start and the form beside it. Its behaviour is the contract's; this file only styles it.
 	 *
-	 * The Builder reads parts of this source as written (the service settings, how fields are named, the refusals, the
+	 * Studio reads parts of this source as written (the service settings, how fields are named, the refusals, the
 	 * WebMCP pieces): keep them as they are when restyling. The form sends to a form service's HTTPS endpoint (or one of the
 	 * site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot send until it is connected, while two
 	 * fields share a name, or while a question has nothing to choose. Without JavaScript it is an ordinary post the browser

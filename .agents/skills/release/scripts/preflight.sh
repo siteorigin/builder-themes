@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Everything a release run needs that can be checked before it starts, read-only: the commit it would sign, the
-# workflow on develop, the theme-release environment's guard and key ID, the pinned Builder's trust, runs already going,
+# workflow on develop, the theme-release environment's guard and key ID, the pinned Studio's trust, runs already going,
 # and the versions against the live catalogue. Prints one line per check and exits 1 if any fails.
 #
 #   bash .agents/skills/release/scripts/preflight.sh
@@ -46,16 +46,16 @@ pr_rule=$(gh api "repos/$repo/rules/branches/develop" --jq '[.[] | select(.type 
 pr_classic=$(gh api "repos/$repo/branches/develop/protection" --jq 'if .required_pull_request_reviews then 1 else 0 end' 2>/dev/null) || pr_classic=0
 if [ "${pr_rule:-0}" != 0 ] || [ "${pr_classic:-0}" != 0 ]; then ok "develop takes changes only through pull requests"; else note "develop is not protected: anyone who can push to it directly gets that commit signed with the release key"; fi
 
-# The key ID the job signs under, and whether the pinned Builder trusts it.
+# The key ID the job signs under, and whether the pinned Studio trusts it.
 key_id=$(gh variable get SOPACK_RELEASE_KEY_ID --env theme-release 2>/dev/null) || key_id=""
 published=$(npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/published.ts 2>"$out/published.err") || { bad "could not list the published themes: $(tail -3 "$out/published.err")"; published='{"themes":[],"trustedKeyIds":[]}'; }
 printf '%s\n' "$published" >"$out/published.json"
 if [ -z "$key_id" ]; then
   bad "theme-release has no SOPACK_RELEASE_KEY_ID variable"
 elif jq -e --arg id "$key_id" '.trustedKeyIds | index($id)' <<<"$published" >/dev/null; then
-  ok "the pinned Builder trusts $key_id"
+  ok "the pinned Studio trusts $key_id"
 else
-  bad "the pinned Builder trusts $(jq -r '.trustedKeyIds | join(", ")' <<<"$published"), not $key_id: the signing step would fail (move builder/ to a Builder that trusts it)"
+  bad "the pinned Studio trusts $(jq -r '.trustedKeyIds | join(", ")' <<<"$published"), not $key_id: the signing step would fail (move builder/ to a Studio that trusts it)"
 fi
 printf '%s\n' "$key_id" >"$out/key-id"
 
@@ -67,7 +67,7 @@ count=$(jq '.themes | length' <<<"$published")
 active=$(gh run list -R "$repo" --workflow sopack.yml --event workflow_dispatch --limit 20 --json databaseId,status --jq '[.[] | select(.status != "completed") | .databaseId | tostring] | join(", ")' 2>/dev/null)
 [ -z "$active" ] && ok "no release run in progress" || bad "release runs already in progress: $active (finish them, or /release --resume <run-id>)"
 
-# The live catalogue. Its signed file holds the index as base64 canonical JSON in `payload` (the Builder's
+# The live catalogue. Its signed file holds the index as base64 canonical JSON in `payload` (Studio's
 # SignedCatalogueIndex). A version it already lists is published once: a release of it now must come out as the same
 # manifest digest, which the run's verify job checks after signing; verified.mjs then holds the catalogue the run was
 # planned on to .tmp/release/catalogue-digests.json.

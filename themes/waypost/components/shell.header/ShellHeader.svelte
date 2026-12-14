@@ -8,7 +8,7 @@
 	 * so the bar is read and tabbed through in the order it is drawn: after the links on a wide bar, and where they fold
 	 * away before the menu button, whose open menu then follows it.
 	 *
-	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
+	 * It keeps the behaviour Studio and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
 	 * it. With no styles of its own the header shows its navigation at every width, so the disclosure is hidden: a theme
 	 * that folds the navigation into it on a narrow screen shows it there and hides the navigation while it is closed.
@@ -16,7 +16,7 @@
 	 * button hidden) until the script starts. The current page's link is marked, and so is the link to the section it sits in, Cmd+K or Ctrl+K follows the search
 	 * link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links to a
 	 * section land below it; Stick to top is the so-header--sticky class, which the theme positions. The so-header
-	 * classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the menu
+	 * classes are hooks: Studio's header script, the Light/Dark switch and Cart button it puts before the menu
 	 * button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
 	import { onMount, tick, untrack } from 'svelte';
@@ -928,7 +928,7 @@
 	 * row of its own above them, so the action keeps to one line (on the narrowest phones it wraps, balanced). The row
 	 * is laid from the end edge (the menu button, the action, then the rest) and wraps upwards, so the name is what moves
 	 * and the menu button never leaves the action. Each takes its order in the page, reversed, so the row still reads
-	 * (and is tabbed through) as the page has it: the brand, the search link, the action, what the Builder puts before the
+	 * (and is tabbed through) as the page has it: the brand, the search link, the action, what Studio puts before the
 	 * menu button (a Light/Dark switch, a cart), and the menu button.
 	 */
 	@media (max-width: 599.98px) {

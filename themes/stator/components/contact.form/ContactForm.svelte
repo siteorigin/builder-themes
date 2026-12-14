@@ -4,7 +4,7 @@
 	 * the end: labelled fields (short answers in pairs), an optional privacy notice and the send button, with the
 	 * form's own messages under it. Handover groups the fields in reading order and puts the reply at the end.
 	 *
-	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
+	 * Its behaviour is the contract's, and Studio reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
 	 * service's HTTPS endpoint (or one of the site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot
 	 * send until it is connected, while two fields share a name, or while a question has nothing to choose. Without
@@ -717,7 +717,7 @@
 						{:else if has(replyText)}
 							<p class={['so-form__promise', so_o?.promise]} data-so-text={so_text?.('replyText')}>{replyText}</p>
 						{/if}
-						<!-- Written out again, since the Builder finds a list's items only where the list itself stands. -->
+						<!-- Written out again, since Studio finds a list's items only where the list itself stands. -->
 						{#if hasContacts}
 							<ul class={['so-form__contacts', so_o?.contacts]}>
 								{#each contacts as contact (contact.id)}

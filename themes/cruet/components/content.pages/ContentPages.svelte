@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * A ruled index of pages, like the contents of a menu: each entry's title (the link, which covers its whole row), a
-	 * short description and an optional small 4:3 picture on a paper mat, between dotted rules. The Builder fills each
+	 * short description and an optional small 4:3 picture on a paper mat, between dotted rules. Studio fills each
 	 * entry from its page unless the entry has its own. The numbered index can leave the pictures and descriptions off for a compact contents page.
 	 *
 	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter

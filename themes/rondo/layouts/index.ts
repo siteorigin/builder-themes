@@ -3,7 +3,7 @@
  * differs from the component's own defaults, `{pageTitle}` is the new page's title, and `pageLink('<key>')` reaches the
  * project's page at `/<key>/` (`home`: Home), or no link when there is none.
  *
- * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
+ * The first six keep their IDs: Studio's Add page, its assistant and the posts importer ask for them by name.
  */
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';

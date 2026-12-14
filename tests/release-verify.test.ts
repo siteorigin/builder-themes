@@ -37,7 +37,7 @@ function writeRelease(dir: string, id: string, version: string, change: (record:
     const bytes = Buffer.from(`${id} ${folder} ${viewport}`);
     const file = `${folder}/${id}-home-${viewport}.webp`;
     writeFileSync(join(at, file), bytes);
-    // Each picture also lists its smaller width, a file of its own, as the Builder makes it.
+    // Each picture also lists its smaller width, a file of its own, as Studio makes it.
     const smallBytes = Buffer.from(`${id} ${folder} ${viewport} small`);
     const smallFile = `${folder}/${id}-home-${viewport}-640.webp`;
     writeFileSync(join(at, smallFile), smallBytes);
@@ -99,7 +99,7 @@ describe('verify.mjs, on a downloaded artifact', () => {
     const cases: [string, (a: ReturnType<typeof artifact>) => void, string][] = [
       ['key', (a) => writeRelease(a.dir, 'alpha', '1.0.0', (r) => (r.keyId = 'other')), 'signed under other'],
       ['commit', (a) => writeRelease(a.dir, 'alpha', '1.0.0', (r) => (r.source.commit = 'c'.repeat(40))), 'built from'],
-      ['builder', (a) => writeRelease(a.dir, 'alpha', '1.0.0', (r) => (r.source.builder = 'c'.repeat(40))), 'built on Builder'],
+      ['builder', (a) => writeRelease(a.dir, 'alpha', '1.0.0', (r) => (r.source.builder = 'c'.repeat(40))), 'built on Studio'],
       ['archive', (a) => writeFileSync(join(a.dir, 'alpha', 'alpha-1.0.0.sopack'), 'tampered'), 'archive SHA-256 differs'],
       ['cover', (a) => writeFileSync(join(a.dir, 'alpha', 'covers', 'alpha-home-phone.webp'), 'tampered'), 'cover covers/alpha-home-phone.webp differs'],
       ['capture', (a) => rmSync(join(a.dir, 'alpha', 'captures', 'alpha-home-desktop.webp')), 'capture captures/alpha-home-desktop.webp missing'],
@@ -204,7 +204,7 @@ describe('verified.mjs, on the verify job\'s result', () => {
     const cases: [string, (dir: string, a: ReturnType<typeof artifact>) => string[] | void, string][] = [
       ['failed', (dir) => edit(dir, (r) => ((r.ok = false), r.lines.push('FAIL  beta 2.1.0: archive missing'))), 'did not pass its verification'],
       ['commit', (dir) => edit(dir, (r) => (r.plan.commit = 'c'.repeat(40))), 'verified against commit'],
-      ['builder', (dir) => edit(dir, (r) => (r.plan.builder = 'c'.repeat(40))), 'verified against Builder'],
+      ['builder', (dir) => edit(dir, (r) => (r.plan.builder = 'c'.repeat(40))), 'verified against Studio'],
       ['key', (dir) => edit(dir, (r) => (r.plan.keyId = 'other')), 'verified against key ID other'],
       ['themes', (dir) => edit(dir, (r) => (r.plan.themes[1].version = '2.0.0')), 'verified against the themes'],
       ['no artifact', (dir) => edit(dir, (r) => delete r.artifact), 'names no sopack-release artifact'],

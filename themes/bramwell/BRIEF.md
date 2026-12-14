@@ -1,6 +1,6 @@
 # Bramwell
 
-Professional services theme for SiteOrigin Builder: consultants, accountants, law firms, financial advisers,
+Professional services theme for SiteOrigin Studio: consultants, accountants, law firms, financial advisers,
 recruiters, IT services and B2B engineering. Id `bramwell`, MIT-0, published.
 
 Source of truth for this brief: the supplied theme specification ("Ledger", renamed), the package guide and the
@@ -176,7 +176,7 @@ Classification of each recommendation (the specification and the one-way overlap
 | Transparent identities, explicit audience routes (recruitment) | Adopt | Recruitment: separate employer and candidate pages, forms and calls to action; no fake ATS or upload |
 | Proof-free page composition | Adopt | No kit contains testimonials, logos, counts or results; examples are labelled as examples |
 | Technical credibility made evaluable (engineering) | Adopt | Capability rows with processes and materials, a resources collection told through one part, a quotation form set out as a specification sheet |
-| An optional in-page contents list on long detail pages | Defer | Needs a component capability the Builder does not offer for entry layouts; logged in the handoff |
+| An optional in-page contents list on long detail pages | Defer | Needs a component capability Studio does not offer for entry layouts; logged in the handoff |
 | Persistent contact affordance | Reject for this theme | Header carries one enquiry button; no fixed bottom bar, so nothing covers focus or form errors |
 | Motion: quiet feedback, no scroll hijack, reduced-motion path | Adopt | 150 ms colour/underline feedback; default site motion is a fade-in entrance |
 | Full-screen video, animated counters, giant animated type | Reject | Static openings |

@@ -1,35 +1,35 @@
 /**
- * `npm run builder` (scripts/builder.ts, scripts/builder-launch.ts): which themes it builds, which SiteOrigin Builder it
- * starts and how, and the development theme folders it names, held against the pinned Builder's own names for them.
+ * `npm run studio` (scripts/studio.ts, scripts/studio-launch.ts): which themes it builds, which SiteOrigin Studio it
+ * starts and how, and the development theme folders it names, held against the pinned Studio's own names for them.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DEV_PACKS_ENV as BUILDER_DEV_PACKS_ENV } from '@builder/main/packs/dev-packs';
 import {
-  BUILDER_PACKAGE,
-  BUILDER_PRODUCT,
+  STUDIO_PACKAGE,
+  STUDIO_PRODUCT,
   DEV_PACKS_ENV,
   devPacksValue,
-  findBuilder,
+  findStudio,
   devPacksOut,
   launchCommand,
   parseCommandLine,
   selectThemes,
   themeCheckArgs,
   watchedFolders,
-  type FindBuilderContext
-} from '../scripts/builder-launch';
+  type FindStudioContext
+} from '../scripts/studio-launch';
 
-describe('the pinned Builder', () => {
+describe('the pinned Studio', () => {
   it('reads development theme folders from the variable the launcher sets', () => {
     expect(DEV_PACKS_ENV).toBe(BUILDER_DEV_PACKS_ENV.dirs);
   });
 
   it('is the package and product the launcher looks for', () => {
     const pkg = JSON.parse(readFileSync(join(process.cwd(), 'builder', 'package.json'), 'utf8')) as { name: string; productName: string };
-    expect(pkg.name).toBe(BUILDER_PACKAGE);
-    expect(pkg.productName).toBe(BUILDER_PRODUCT);
+    expect(pkg.name).toBe(STUDIO_PACKAGE);
+    expect(pkg.productName).toBe(STUDIO_PRODUCT);
   });
 });
 
@@ -54,12 +54,12 @@ describe('selectThemes', () => {
   });
 
   it('says how to name a theme when none is in progress', () => {
-    expect(() => selectThemes([], { all: ['foundation'], inProgress: [] })).toThrow(/npm run builder -- foundation/);
+    expect(() => selectThemes([], { all: ['foundation'], inProgress: [] })).toThrow(/npm run studio -- foundation/);
   });
 });
 
 /** A file system of these paths: a path ending in `/` is a folder, any other a file with that text. */
-function context(files: Record<string, string>, over: Partial<FindBuilderContext> = {}): FindBuilderContext {
+function context(files: Record<string, string>, over: Partial<FindStudioContext> = {}): FindStudioContext {
   return {
     root: '/work/builder-themes',
     platform: 'darwin',
@@ -70,62 +70,62 @@ function context(files: Record<string, string>, over: Partial<FindBuilderContext
     ...over
   };
 }
-const checkout = (dir: string) => ({ [`${dir}/`]: '', [`${dir}/package.json`]: JSON.stringify({ name: BUILDER_PACKAGE }) });
-const macApp = (app: string) => ({ [`${app}/`]: '', [`${app}/Contents/MacOS/${BUILDER_PRODUCT}`]: '' });
+const checkout = (dir: string) => ({ [`${dir}/`]: '', [`${dir}/package.json`]: JSON.stringify({ name: STUDIO_PACKAGE }) });
+const macApp = (app: string) => ({ [`${app}/`]: '', [`${app}/Contents/MacOS/${STUDIO_PRODUCT}`]: '' });
 
-describe('findBuilder', () => {
-  it('starts the checkout --builder names, read from this repository and from ~', () => {
-    expect(findBuilder('../SiteOriginBuilder', context(checkout('/work/SiteOriginBuilder')))).toEqual({
+describe('findStudio', () => {
+  it('starts the checkout --studio names, read from this repository and from ~', () => {
+    expect(findStudio('../SiteOriginBuilder', context(checkout('/work/SiteOriginBuilder')))).toEqual({
       target: { kind: 'checkout', dir: '/work/SiteOriginBuilder' },
-      from: '--builder'
+      from: '--studio'
     });
-    expect(findBuilder('~/src/builder', context(checkout('/Users/me/src/builder')))?.target).toEqual({ kind: 'checkout', dir: '/Users/me/src/builder' });
+    expect(findStudio('~/src/builder', context(checkout('/Users/me/src/builder')))?.target).toEqual({ kind: 'checkout', dir: '/Users/me/src/builder' });
   });
 
-  it('starts the app or executable SITEORIGIN_BUILDER names', () => {
-    const app = `/Volumes/Dev/${BUILDER_PRODUCT}.app`;
-    expect(findBuilder(undefined, context(macApp(app), { env: { SITEORIGIN_BUILDER: app } }))).toEqual({
-      target: { kind: 'app', executable: `${app}/Contents/MacOS/${BUILDER_PRODUCT}` },
-      from: 'SITEORIGIN_BUILDER'
+  it('starts the app or executable SITEORIGIN_STUDIO names', () => {
+    const app = `/Volumes/Dev/${STUDIO_PRODUCT}.app`;
+    expect(findStudio(undefined, context(macApp(app), { env: { SITEORIGIN_STUDIO: app } }))).toEqual({
+      target: { kind: 'app', executable: `${app}/Contents/MacOS/${STUDIO_PRODUCT}` },
+      from: 'SITEORIGIN_STUDIO'
     });
-    const appImage = '/opt/siteorigin-builder.AppImage';
-    expect(findBuilder(undefined, context({ [appImage]: '' }, { platform: 'linux', env: { SITEORIGIN_BUILDER: appImage } }))?.target).toEqual({
+    const appImage = '/opt/siteorigin-studio.AppImage';
+    expect(findStudio(undefined, context({ [appImage]: '' }, { platform: 'linux', env: { SITEORIGIN_STUDIO: appImage } }))?.target).toEqual({
       kind: 'app',
       executable: appImage
     });
   });
 
-  it('prefers --builder to SITEORIGIN_BUILDER', () => {
+  it('prefers --studio to SITEORIGIN_STUDIO', () => {
     const files = { ...checkout('/work/a'), ...checkout('/work/b') };
-    expect(findBuilder('/work/a', context(files, { env: { SITEORIGIN_BUILDER: '/work/b' } }))?.target).toEqual({ kind: 'checkout', dir: '/work/a' });
+    expect(findStudio('/work/a', context(files, { env: { SITEORIGIN_STUDIO: '/work/b' } }))?.target).toEqual({ kind: 'checkout', dir: '/work/a' });
   });
 
-  it('refuses a folder named that is not a Builder, rather than starting another', () => {
-    const files = { '/work/other/': '', '/work/other/package.json': JSON.stringify({ name: 'something-else' }), ...macApp(`/Applications/${BUILDER_PRODUCT}.app`) };
-    expect(() => findBuilder('/work/other', context(files))).toThrow(/not a SiteOrigin Builder checkout/);
+  it('refuses a folder named that is not a Studio, rather than starting another', () => {
+    const files = { '/work/other/': '', '/work/other/package.json': JSON.stringify({ name: 'something-else' }), ...macApp(`/Applications/${STUDIO_PRODUCT}.app`) };
+    expect(() => findStudio('/work/other', context(files))).toThrow(/not a SiteOrigin Studio checkout/);
   });
 
   it('finds a checkout named builder beside this repository before the installed app', () => {
-    const files = { ...checkout('/work/builder'), ...macApp(`/Applications/${BUILDER_PRODUCT}.app`) };
-    expect(findBuilder(undefined, context(files))).toEqual({ target: { kind: 'checkout', dir: '/work/builder' }, from: 'the checkout beside this one' });
+    const files = { ...checkout('/work/builder'), ...macApp(`/Applications/${STUDIO_PRODUCT}.app`) };
+    expect(findStudio(undefined, context(files))).toEqual({ target: { kind: 'checkout', dir: '/work/builder' }, from: 'the checkout beside this one' });
   });
 
   it('finds the installed app on macOS, in /Applications or ~/Applications', () => {
-    expect(findBuilder(undefined, context(macApp(`/Users/me/Applications/${BUILDER_PRODUCT}.app`)))).toEqual({
-      target: { kind: 'app', executable: `/Users/me/Applications/${BUILDER_PRODUCT}.app/Contents/MacOS/${BUILDER_PRODUCT}` },
+    expect(findStudio(undefined, context(macApp(`/Users/me/Applications/${STUDIO_PRODUCT}.app`)))).toEqual({
+      target: { kind: 'app', executable: `/Users/me/Applications/${STUDIO_PRODUCT}.app/Contents/MacOS/${STUDIO_PRODUCT}` },
       from: 'the installed app'
     });
   });
 
   it('finds the installed app on Windows, where its installer puts it', () => {
-    const exe = join('C:/Users/me/AppData/Local', 'Programs', BUILDER_PACKAGE, `${BUILDER_PRODUCT}.exe`);
-    const found = findBuilder(undefined, context({ [exe]: '' }, { platform: 'win32', env: { LOCALAPPDATA: 'C:/Users/me/AppData/Local' } }));
+    const exe = join('C:/Users/me/AppData/Local', 'Programs', STUDIO_PACKAGE, `${STUDIO_PRODUCT}.exe`);
+    const found = findStudio(undefined, context({ [exe]: '' }, { platform: 'win32', env: { LOCALAPPDATA: 'C:/Users/me/AppData/Local' } }));
     expect(found?.target).toEqual({ kind: 'app', executable: exe });
   });
 
   it('finds none when nothing is named, beside or installed', () => {
-    expect(findBuilder(undefined, context({ '/work/builder/': '' }))).toBeNull();
-    expect(findBuilder(undefined, context({}, { platform: 'linux' }))).toBeNull();
+    expect(findStudio(undefined, context({ '/work/builder/': '' }))).toBeNull();
+    expect(findStudio(undefined, context({}, { platform: 'linux' }))).toBeNull();
   });
 });
 
@@ -136,7 +136,7 @@ describe('launchCommand', () => {
   });
 
   it('runs an app’s executable directly, so it gets the variable', () => {
-    expect(launchCommand({ kind: 'app', executable: '/x/SiteOrigin Builder' }, 'darwin')).toEqual({ command: '/x/SiteOrigin Builder', args: [], shell: false });
+    expect(launchCommand({ kind: 'app', executable: '/x/SiteOrigin Studio' }, 'darwin')).toEqual({ command: '/x/SiteOrigin Studio', args: [], shell: false });
   });
 });
 
@@ -164,13 +164,13 @@ describe('watchedFolders', () => {
 });
 
 describe('parseCommandLine', () => {
-  const known = { flags: ['--all', '--watch'], valued: ['--builder', '--starters'] };
+  const known = { flags: ['--all', '--watch'], valued: ['--studio', '--starters'] };
 
   it('reads theme IDs, flags and options with values, in any order', () => {
-    const { named, flags, values } = parseCommandLine(['harbour', '--watch', '--builder', '../b', 'foundation', '--starters', 'business,showcase'], known);
+    const { named, flags, values } = parseCommandLine(['harbour', '--watch', '--studio', '../b', 'foundation', '--starters', 'business,showcase'], known);
     expect(named).toEqual(['harbour', 'foundation']);
     expect([...flags]).toEqual(['--watch']);
-    expect(Object.fromEntries(values)).toEqual({ '--builder': '../b', '--starters': 'business,showcase' });
+    expect(Object.fromEntries(values)).toEqual({ '--studio': '../b', '--starters': 'business,showcase' });
   });
 
   it('takes a flag on its own, and leaves out the flags not given', () => {
@@ -182,13 +182,13 @@ describe('parseCommandLine', () => {
 
   it('refuses an unknown option, and an option missing its value', () => {
     expect(() => parseCommandLine(['--wtach'], known)).toThrow(/Unknown option --wtach/);
-    expect(() => parseCommandLine(['--builder'], known)).toThrow(/--builder needs a value/);
-    expect(() => parseCommandLine(['--builder', '--watch'], known)).toThrow(/--builder needs a value/);
+    expect(() => parseCommandLine(['--studio'], known)).toThrow(/--studio needs a value/);
+    expect(() => parseCommandLine(['--studio', '--watch'], known)).toThrow(/--studio needs a value/);
   });
 });
 
 describe('themeCheckArgs', () => {
-  it('runs the Builder’s theme check on the build, writing to the theme’s report folder', () => {
+  it('runs Studio’s theme check on the build, writing to the theme’s report folder', () => {
     expect(themeCheckArgs('harbour', '/t/packs', '/t/check/harbour')).toEqual([
       join('tests', 'e2e', 'theme-check.mjs'),
       '--dev-packs',
@@ -223,7 +223,7 @@ describe('themeCheckArgs', () => {
 });
 
 describe('devPacksOut', () => {
-  it('builds a check into a folder of its own, so a Builder the launcher opened keeps its themes', () => {
+  it('builds a check into a folder of its own, so a Studio the launcher opened keeps its themes', () => {
     expect(devPacksOut('/r')).toBe(join('/r', '.tmp', 'dev-packs'));
     expect(devPacksOut('/r', 'check')).toBe(join('/r', '.tmp', 'theme-check-packs'));
   });

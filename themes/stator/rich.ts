@@ -1,5 +1,5 @@
 /**
- * Rich text for content: the block form the Builder stores (`RichText`), written with two small helpers so a kit's
+ * Rich text for content: the block form Studio stores (`RichText`), written with two small helpers so a kit's
  * answers, plan features and tab copy read as sentences, not as nested records.
  */
 

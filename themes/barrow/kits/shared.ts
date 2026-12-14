@@ -3,9 +3,9 @@
  * (a shopping header with search and the cart, a footer of shop links), the parts every shop's pages are made of (a
  * product page, a listing, a message form), and the four ways a listing opens. A kit gives each its own words, products and pictures.
  *
- * Product and collection pages here are written at the address the Builder gives its own storefront pages
+ * Product and collection pages here are written at the address Studio gives its own storefront pages
  * (/collections/<handle>/ and /products/<handle>/), so on a site that has no store yet the shop sections read the
- * handle from the address and show the kit's sample catalogue. Once a store is connected, the Builder's Product and
+ * handle from the address and show the kit's sample catalogue. Once a store is connected, Studio's Product and
  * Collection templates serve every other handle; these pages stay for the sample handles only and can be deleted.
  * Nothing here states a price, a stock level or a delivery promise: those belong to the store.
  */
@@ -18,7 +18,7 @@ import { kitPage, pageLink, sampleImage } from '@catalogue/content-dsl';
 export const NO_LINK: LinkValue = { type: 'none', target: '' };
 /**
  * A kit links its own pages: a storefront link (the store's shop, cart, collections and products) needs a connected
- * store, which a new site from a kit does not have yet (the Builder refuses it), so the kit's shop, category and
+ * store, which a new site from a kit does not have yet (Studio refuses it), so the kit's shop, category and
  * product pages stand in, at the storefront's own addresses, until the merchant connects a store.
  */
 export const SHOP_LINK: LinkValue = pageLink('shop');
@@ -41,7 +41,7 @@ export interface Nav {
   link: LinkValue;
 }
 
-/** The shopping header: the shop's name, category links and a search box that leads to the search page. The header's own search link only recognises a Site search page, not the shop's product search, and the cart is a storefront link that needs a connected store (both in the builder-gaps handoff). `menu` is the one a phone opens: its links at headline size, in the weight and spacing of the shop's headlines. */
+/** The shopping header: the shop's name, category links and a search box that leads to the search page. The header's own search link only recognises a Site search page, not the shop's product search, and the cart is a storefront link that needs a connected store (both in the studio-gaps handoff). `menu` is the one a phone opens: its links at headline size, in the weight and spacing of the shop's headlines. */
 export function shopHeader(b: ContentBuilder, links: Nav[], { menu, ...look }: { surface?: string; navPosition?: string; menu?: { scale: number; fill?: number; weight: number; tracking: string } } = {}): string[] {
   return [b.place('shell.header', { siteName: '{siteName}', links, ctaLabel: 'Search', ctaLink: pageLink('search'), ctaStyle: 'search', showSearch: true, ...look }, menu ? { overrides: { root: { base: { 'var:menuScale': menu.scale, 'var:menuFill': menu.fill ?? 0 } }, link: { phone: { fontWeight: menu.weight, letterSpacing: menu.tracking } } } } : {})];
 }

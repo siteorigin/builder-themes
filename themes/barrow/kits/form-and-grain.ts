@@ -1,7 +1,7 @@
 /**
  * Form & Grain: a fictional small homeware shop (timber, ceramic, linen), the kit for furniture, decor and interiors.
  *
- * Route plan (every path appears once; shop, collection, product and search pages stand at the addresses the Builder
+ * Route plan (every path appears once; shop, collection, product and search pages stand at the addresses Studio
  * gives its own storefront pages, so they take those pages' place until a store is connected):
  *   /                                   Home: room opening, categories, selected pieces, materials, rooms, guides, newsletter
  *   /shop/                              Shop by category: every category, then the filtered catalogue

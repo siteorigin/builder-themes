@@ -1,7 +1,7 @@
 ---
 name: theme-component
 description: >-
-  Create, redesign or repair a SiteOrigin Builder Svelte component or family in an existing theme.
+  Create, redesign or repair a SiteOrigin Studio Svelte component or family in an existing theme.
   Use for manifests, variants, editable parts, drag handles, layout slots, runtime states, sample
   defaults, fixtures and rendering on another site's tokens. Also use for the component stage of a new theme.
 ---
@@ -30,7 +30,7 @@ for the build sequence and [SVELTE](../../../docs/SVELTE.md) for the exact contr
    category, structure, defaults, label, icon, tags and position in Insert. Give a compact `block.*`
    intended for slots or columns `insertAs: "element"`. A new or changed Foundation contract also
    needs the matching [plain scaffold](../../../scaffold/README.md). Preserve switch family parity
-   and [Builder requirements](../../../shared/builder-requirements.ts).
+   and [Studio requirements](../../../shared/builder-requirements.ts).
 
 ## Design the edit before the styling
 
@@ -47,7 +47,7 @@ but does nothing is a defect.
 | Drag a divider | Preset, initial value, CSS sizing model, editor target and reading measure | Small first drag, both limits, mirrored layout, dense grid and a narrow parent |
 | Add an action | Label, actual destination and state | Neither, one field alone, both, keyboard, touch and a long label |
 
-Use Svelte 5, scoped single-class rules with contextual selectors in `:where()` and the Builder's
+Use Svelte 5, scoped single-class rules with contextual selectors in `:where()` and Studio's
 generated runtime helpers. Respect portable tokens and classes. Keep the inspector, rendered conditions
 and supplied defaults in step. For selection and reorder inspect [Rondo's tabs](../../../themes/rondo/components/tabs.showcase/).
 For fine control over a picture inspect [Mullion](../../../themes/mullion/components/hero.split/).
@@ -66,7 +66,7 @@ Borrow the test that matters to the task. Keep the theme's markup and assets its
   Use the global review when requested. Respect its verification boundaries.
 - Exercise keyboard, focus, touch, enlarged type, reduced motion, RTL and print where relevant. Check
   interactive states on the built site with [theme-audit](../theme-audit/SKILL.md). Verify actual
-  insertion, edits and export with [builder-test](../builder-test/SKILL.md) for editor changes. Review
+  insertion, edits and export with [studio-test](../studio-test/SKILL.md) for editor changes. Review
   any declared [static HTML checks](../../../AGENTS.md#publishing-a-theme) after source changes.
 - Run the [affected checks](../../../docs/CREATION.md#choose-the-checks). Inspect the Insert thumbnail
   from `npm run build -- --only <id>`. Report the contract change, affected consumers, which state and

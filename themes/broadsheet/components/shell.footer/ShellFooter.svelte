@@ -51,7 +51,7 @@
 	/** Whether a link goes to the page being shown. */
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 
-	// The Builder supplies the header's mark when the footer has none of its own. Without either, keep the name.
+	// Studio supplies the header's mark when the footer has none of its own. Without either, keep the name.
 	const logoShown = $derived(showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
 	const oneRow = $derived(variant_layout === 'minimal');

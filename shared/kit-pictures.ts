@@ -4,7 +4,7 @@
  * that cannot be made would otherwise first stop a release run (#176). scripts/kit-pictures.ts is the command, and
  * pull request CI runs it for the themes a change reaches (shared/theme-reach.ts).
  *
- * The pictures are drawn by the pinned Builder's own renderer (renderKitPictures), from the release as the release
+ * The pictures are drawn by the pinned Studio's own renderer (renderKitPictures), from the release as the release
  * build makes it (releaseOf), every kit page in each of its cover styles on both screens, exactly as `npm run sopack`
  * draws them beside a release. A large theme is drawn in shards of whole kits, so no one CI job takes half an hour.
  */
@@ -55,7 +55,7 @@ export function parseShard(value: string): { index: number; count: number } {
 }
 
 /**
- * A failure as the Builder's renderer reports it, with the theme named first and the kit's own style named where the
+ * A failure as Studio's renderer reports it, with the theme named first and the kit's own style named where the
  * renderer leaves it unsaid (it names a style only when it is not the kit's own), so every picture at fault reads as a
  * theme, kit, page, style and screen, one picture a line.
  */
@@ -79,7 +79,7 @@ export interface DrawnPictures {
 
 /**
  * Draw the covers and full-length captures of `kits` (every kit when not given) of `authored`'s release into `cacheDir`
- * with the Builder's renderer, requiring every one, as a release does. Throws with the renderer's reason, which names
+ * with Studio's renderer, requiring every one, as a release does. Throws with the renderer's reason, which names
  * the kit, page, style and screen of each picture at fault (namedFailure), or when it returns fewer pictures than the
  * kits' pages in each style on each screen.
  */

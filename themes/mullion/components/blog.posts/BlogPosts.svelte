@@ -15,7 +15,7 @@
 	 * or, with Compact rows, each entry is a row with its picture small beside its title (more of the work under an
 	 * entry, where the list leads on rather than showing the work again).
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
+	 * Studio fills `items` from the collection, category, tag and count chosen; the component only draws them, and
 	 * an optional note while the collection is empty. The Read more cue follows the title's link too, but is left out of the Tab order
 	 * and hidden from screen readers, which hear the title's link once. The text link after the entries (All projects,
 	 * say) leads on to the whole collection.
@@ -173,7 +173,7 @@
 	const indexLink = $derived(has(linkLabel) && has(link));
 	const showIntro = $derived(so_editing || entries.length || note || indexLink || (headingLevel === 'h1' && has(heading)));
 	const hasIntro = $derived(showIntro && (has(eyebrow) || has(heading) || note || has(lead)));
-	// Each entry's title is a heading a level under the section's (Heading 6 at most, in the Builder's own form), so a
+	// Each entry's title is a heading a level under the section's (Heading 6 at most, in Studio's own form), so a
 	// visitor can move from work to work by heading.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const split = $derived((has(eyebrow) || has(heading)) && (note || has(lead)));

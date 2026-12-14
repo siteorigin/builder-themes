@@ -14,7 +14,7 @@ builder's default.
 - Name the theme, component ID, visitor task, owner edit and existing placements to protect. Use the
   current issue or brief if one exists. Collect references that solve the same problem differently.
 - Keep work inside the assigned branch. For standalone implementation branch from `develop`. Make
-  Builder changes upstream and update the submodule once they land.
+  Studio changes upstream and update the submodule once they land.
 - Capture the existing result before editing. Record the source, host, viewports, variation, fixtures and
   actual pages affected, including generated ones. Use the [capture recipes](../.agents/skills/theme-design/references/captures.md).
 
@@ -41,7 +41,7 @@ The second command renders Foundation's contract on Broadsheet's site. To see Br
 use `--theme broadsheet` without `--site`. Compare actual [compositions](research/decisions.md) at the
 same width. Inspect the source of any helper or runtime state the placement list cannot describe.
 
-Record the component's strong move in one sentence and list the techniques that create it. Find the Builder
+Record the component's strong move in one sentence and list the techniques that create it. Find Studio
 equivalent for each technique (DESIGN §3.10) and record gaps under “When the editor can't do something”.
 
 ## Step 2: Decide upgrade or new, and the contract
@@ -228,8 +228,8 @@ two methods. Verify the [active area](research/README.md#which-small-boxes-actua
    Check the handles too: capture a case whose `overrides` set every size and spacing control the
    parts declare (a tall root, a wide gap, a card's padding, a square picture) and see each one
    show, the content still centred in a taller section and no column pulled off the site grid.
-   A capture proves the rendering; that the handle appears and writes that style is seen in the
-   Builder's canvas. A split (SVELTE.md, "Splits") gets a case at each end of its range, in each
+   A capture proves the rendering; that the handle appears and writes that style is seen in
+   Studio's canvas. A split (SVELTE.md, "Splits") gets a case at each end of its range, in each
    layout that mirrors it: both parts still read, and their edges still meet the grid's lines.
 4. Use [theme-design](../.agents/skills/theme-design/SKILL.md) to frame the global `/design-review`
    or a scoped in-place critique. Carry forward house taste, the author's decisions, the contract,
@@ -242,9 +242,9 @@ two methods. Verify the [active area](research/README.md#which-small-boxes-actua
 
 ## When the editor can't do something
 
-Show a minimal case in the [editor](BUILDER.md#agents-driving-the-editor) on the pinned Builder.
+Show a minimal case in the [editor](STUDIO.md#agents-driving-the-editor) on the pinned Studio.
 Separate the component's own rendering from an editing capability the app lacks. Check
-[builder-gaps](builder-gaps.md), record the missing operation, effect on owners and any working
+[studio-gaps](studio-gaps.md), record the missing operation, effect on owners and any working
 alternative. When issue filing is authorised, include the reproducer and link the upstream issue.
 
 A rule in the theme's stylesheet that reaches into one component by its class names is never the answer: that rule

@@ -1,5 +1,5 @@
 /**
- * Foundation's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
+ * Foundation's content beside its components (Studio's catalogue/content.ts): page layouts, patterns, site kits,
  * style variations, the collection layout a blog starts with, and the sample pictures they show.
  */
 import type { PackMediaSource } from '@catalogue/pack';

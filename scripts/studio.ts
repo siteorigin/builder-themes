@@ -1,20 +1,20 @@
 /**
- * Try themes in SiteOrigin Builder: build them into `.tmp/dev-packs/` and start the Builder with that folder named in
+ * Try themes in SiteOrigin Studio: build them into `.tmp/dev-packs/` and start Studio with that folder named in
  * SITEORIGIN_DEV_PACKS, so they load as development themes (siteorigin/builder#3781): unsigned, with their own Svelte
  * code, in New project, Insert and Site styles, for that launch only. Nothing is installed or published.
  *
- *   npm run builder                         the themes in progress (IN_PROGRESS_THEMES)
- *   npm run builder -- <id> [<id>…]         the themes named, published or not
- *   npm run builder -- --all                every theme
- *   npm run builder -- --watch              rebuild when a theme's files change; then App settings → Themes →
- *                                           Reload development themes, in the Builder, loads the new build
- *   npm run builder -- --no-previews        no thumbnails (they are drawn once and cached, so this saves the first run)
- *   npm run builder -- --builder <path>     the Builder to start: a checkout (runs its `npm run dev`), its macOS app or
- *                                           an executable (a Linux AppImage); SITEORIGIN_BUILDER names one for every run
- *   npm run builder -- --no-launch          build only, and print the variable to start a Builder with
+ *   npm run studio                         the themes in progress (IN_PROGRESS_THEMES)
+ *   npm run studio -- <id> [<id>…]         the themes named, published or not
+ *   npm run studio -- --all                every theme
+ *   npm run studio -- --watch              rebuild when a theme's files change; then App settings → Themes →
+ *                                           Reload development themes, in Studio, loads the new build
+ *   npm run studio -- --no-previews        no thumbnails (they are drawn once and cached, so this saves the first run)
+ *   npm run studio -- --studio <path>     Studio to start: a checkout (runs its `npm run dev`), its macOS app or
+ *                                           an executable (a Linux AppImage); SITEORIGIN_STUDIO names one for every run
+ *   npm run studio -- --no-launch          build only, and print the variable to start a Studio with
  *
- * Without --builder or SITEORIGIN_BUILDER, the Builder started is a checkout named `builder` beside this repository,
- * else the installed app (/Applications on macOS, the installer's folder on Windows). A Builder already open keeps
+ * Without --studio or SITEORIGIN_STUDIO, Studio started is a checkout named `builder` beside this repository,
+ * else the installed app (/Applications on macOS, the installer's folder on Windows). A Studio already open keeps
  * the themes it started with: quit it first.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -22,26 +22,26 @@ import { existsSync, rmSync, watch, type FSWatcher } from 'node:fs';
 import { homedir } from 'node:os';
 import { ADOPTED_COMPONENTS, IN_PROGRESS_THEMES, PUBLISHED_THEMES, THEMES } from '../themes/index';
 import {
-  BUILDER_ENV,
+  STUDIO_ENV,
   DEV_PACKS_ENV,
   buildInto,
   devPacksOut,
   devPacksValue,
-  findBuilder,
+  findStudio,
   launchCommand,
   parseCommandLine,
   realFiles,
   selectThemes,
   watchedFolders
-} from './builder-launch';
+} from './studio-launch';
 
 const root = process.cwd();
 const { named, flags, values } = parseCommandLine(process.argv.slice(2), {
   flags: ['--all', '--watch', '--no-previews', '--no-launch'],
-  valued: ['--builder']
+  valued: ['--studio']
 });
 const has = (flag: string) => flags.has(flag);
-const builderPath = values.get('--builder');
+const builderPath = values.get('--studio');
 
 const ids = selectThemes(named, { all: THEMES.map((t) => t.id), inProgress: IN_PROGRESS_THEMES.map((t) => t.id) }, { all: has('--all') });
 const out = devPacksOut(root);
@@ -67,8 +67,8 @@ const rebuild = async () => {
   building = true;
   const ok = await build();
   building = false;
-  if (ok) console.log(`\nRebuilt ${ids.join(', ')}. In SiteOrigin Builder: App settings → Themes → Reload development themes.`);
-  else console.error('\nThe rebuild failed (above): the Builder keeps the last build until one succeeds and is reloaded.');
+  if (ok) console.log(`\nRebuilt ${ids.join(', ')}. In SiteOrigin Studio: App settings → Themes → Reload development themes.`);
+  else console.error('\nThe rebuild failed (above): Studio keeps the last build until one succeeds and is reloaded.');
   if (again) {
     again = false;
     void rebuild();
@@ -91,7 +91,7 @@ function quit(code: number): never {
   process.exit(code);
 }
 
-console.log(`Building ${ids.join(', ')} for SiteOrigin Builder…`);
+console.log(`Building ${ids.join(', ')} for SiteOrigin Studio…`);
 if (!(await build())) {
   console.error('The build failed (above). Fix it and run again: a theme that does not build does not load.');
   quit(1);
@@ -101,31 +101,31 @@ const devPacks = devPacksValue(out, existsSync);
 const published = ids.filter((id) => PUBLISHED_THEMES.some((t) => t.id === id));
 if (published.length)
   console.log(
-    `\n${published.join(', ')} ${published.length === 1 ? 'is' : 'are'} published: where the Builder has the catalogue's release installed, that release keeps its ID and this build is listed as refused. Remove it in App settings → Themes to load this one.`
+    `\n${published.join(', ')} ${published.length === 1 ? 'is' : 'are'} published: where Studio has the catalogue's release installed, that release keeps its ID and this build is listed as refused. Remove it in App settings → Themes to load this one.`
   );
 
 if (!has('--no-launch')) {
-  const found = findBuilder(builderPath, { root, platform: process.platform, env: process.env, home: homedir(), ...realFiles });
+  const found = findStudio(builderPath, { root, platform: process.platform, env: process.env, home: homedir(), ...realFiles });
   if (!found) {
     console.error(
-      `\nNo SiteOrigin Builder found: none is installed, and no checkout is beside this one at ../builder. Name one with --builder <path> or ${BUILDER_ENV} (a checkout, the macOS app, or an executable), or start one yourself with:\n\n  ${DEV_PACKS_ENV}="${devPacks}"`
+      `\nNo SiteOrigin Studio found: none is installed, and no checkout is beside this one at ../builder. Name one with --studio <path> or ${STUDIO_ENV} (a checkout, the macOS app, or an executable), or start one yourself with:\n\n  ${DEV_PACKS_ENV}="${devPacks}"`
     );
     quit(1);
   }
   const { command, args: launchArgs, cwd, shell } = launchCommand(found.target, process.platform);
   console.log(
-    `\nStarting SiteOrigin Builder (${found.from}, ${found.target.kind === 'checkout' ? found.target.dir : found.target.executable}) with ${ids.join(', ')} as development themes.` +
-      '\nA SiteOrigin Builder already open keeps the themes it started with: quit it first.'
+    `\nStarting SiteOrigin Studio (${found.from}, ${found.target.kind === 'checkout' ? found.target.dir : found.target.executable}) with ${ids.join(', ')} as development themes.` +
+      '\nA SiteOrigin Studio already open keeps the themes it started with: quit it first.'
   );
   const builder = spawn(command, launchArgs, { cwd, shell, stdio: 'inherit', env: { ...process.env, [DEV_PACKS_ENV]: devPacks } });
   launched = true;
   builder.on('error', (e) => {
-    console.error(`SiteOrigin Builder did not start: ${e.message}`);
+    console.error(`SiteOrigin Studio did not start: ${e.message}`);
     quit(1);
   });
-  // A Builder that quits ends the run; one ended by a signal is not a success.
+  // A Studio that quits ends the run; one ended by a signal is not a success.
   builder.on('exit', (code) => quit(code ?? 1));
-} else console.log(`\nBuilt into ${out}. Start SiteOrigin Builder with:\n\n  ${DEV_PACKS_ENV}="${devPacks}"`);
+} else console.log(`\nBuilt into ${out}. Start SiteOrigin Studio with:\n\n  ${DEV_PACKS_ENV}="${devPacks}"`);
 
 if (has('--watch')) {
   console.log(`\nWatching ${ids.join(', ')}: a change rebuilds them. Ctrl-C stops.`);

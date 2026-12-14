@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Featured post: the newest entry of a collection, shown large, its picture and words together in the theme's wide
-	 * coloured surround. The Builder fills `items` with that one entry from
+	 * coloured surround. Studio fills `items` with that one entry from
 	 * the collection, category and tag chosen, or with the entry `entry` pins; the component only draws it.
 	 */
 	import { has, isDate } from '../runtime/util.js';

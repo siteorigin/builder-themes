@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * The Builder resolves each title, description and picture from the linked page unless
+	 * Studio resolves each title, description and picture from the linked page unless
 	 * it has an override. Give a visitor a single target per route, including the preview.
 	 * Count only complete destinations, even when a page was removed after it was picked.
 	 */

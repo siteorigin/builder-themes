@@ -32,7 +32,7 @@ export function imageSize(file: string | Buffer): { width: number; height: numbe
 
 /**
  * A theme's sample pictures as a release lists them, measured from their source files, without making the WebP copies
- * (the Builder's buildPackMedia, which needs sharp). The sizes match while a source is no more than 2400 pixels a side.
+ * (Studio's buildPackMedia, which needs sharp). The sizes match while a source is no more than 2400 pixels a side.
  */
 export function packMediaRecords(media: readonly PackMediaSource[] = []): PackMedia[] {
   return media.map(({ src, ...m }) => ({ ...m, file: mediaFile(m.id), ...imageSize(src) }));

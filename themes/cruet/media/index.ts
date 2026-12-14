@@ -6,7 +6,7 @@
 import { fileURLToPath } from 'node:url';
 import type { PackMediaSource } from '@catalogue/pack';
 
-/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+/** Public domain (NOTICE.md): the only licence Studio accepts for a first-party theme's sample picture. */
 const LICENSE = 'CC0-1.0';
 
 /** Cut out, with its own shadow: it stands on whatever colour is behind it. */

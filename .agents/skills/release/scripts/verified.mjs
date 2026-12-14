@@ -8,7 +8,7 @@
  *   node .agents/skills/release/scripts/verified.mjs <verification dir> --commit <sha> --builder <sha> --key-id <id> \
  *     [--published <published.json>] [--catalogue <catalogue-digests.json>] [--releases <dir>]
  *
- * - `--commit`, `--builder`, `--key-id`: the commit the run was dispatched on, its Builder pin, and the key ID it was
+ * - `--commit`, `--builder`, `--key-id`: the commit the run was dispatched on, its Studio pin, and the key ID it was
  *   to sign under. The result must have been verified against exactly these.
  * - `--published` (preflight.sh's `published.json`): every published theme at its version; the result's plan must be
  *   the same themes at the same versions, and each must be released or skipped exactly once.
@@ -79,7 +79,7 @@ if (result.ok !== true) {
   for (const line of result.lines) if (String(line).startsWith('FAIL')) console.log(`      ${line}`);
 }
 if (plan.commit !== flags.commit) fail(`verified against commit ${plan.commit}, not ${flags.commit}`);
-if (plan.builder !== flags.builder) fail(`verified against Builder ${plan.builder}, not ${flags.builder}`);
+if (plan.builder !== flags.builder) fail(`verified against Studio ${plan.builder}, not ${flags.builder}`);
 if (plan.keyId !== flags['key-id']) fail(`verified against key ID ${plan.keyId}, not ${flags['key-id']}`);
 const artifact = result.artifact ?? {};
 if (!/^[0-9]+$/.test(String(artifact.id ?? '')) || !/^[0-9a-f]{64}$/.test(String(artifact.digest ?? '')))

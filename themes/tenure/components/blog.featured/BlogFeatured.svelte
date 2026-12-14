@@ -5,7 +5,7 @@
 	 * in small tabular figures, and the excerpt. Without a picture the words take the whole width, the headline beside
 	 * the excerpt. The whole entry is one link (the headline's, stretched over it); hover turns the headline the brand colour.
 	 *
-	 * The Builder fills the feed. An owner can also choose particular reading in place of it. In either case
+	 * Studio fills the feed. An owner can also choose particular reading in place of it. In either case
 	 * each article needs a destination and a title, and has just one link, the headline.
 	 */
 	import { has, isDate } from '../runtime/util.js';

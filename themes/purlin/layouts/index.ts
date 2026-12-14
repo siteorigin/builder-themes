@@ -1,5 +1,5 @@
 /**
- * The Builder uses intro alone to start a page. The other layouts can stand on their own, even in a project
+ * Studio uses intro alone to start a page. The other layouts can stand on their own, even in a project
  * without a Contact page or sample pictures. A page title belongs to the first section that can carry it.
  */
 import type { PageLayout } from '@catalogue/content';

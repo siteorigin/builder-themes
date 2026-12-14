@@ -7,7 +7,7 @@ layout hides whatever an entry leaves empty (each block has a `when`, each wrapp
 collection's own `fields` keys: a layout reads `field.<name>`.
 
 An entry layout also hides a field the collection does not declare, but an **archive** layout does not: inside the
-archive's loop the Builder drops a condition on a field the collection lacks, so the block shows with its label and no
+archive's loop Studio drops a condition on a field the collection lacks, so the block shows with its label and no
 value. A collection using `service-archive` or `person-archive` declares every field that archive's card reads (listed
 below), even one it leaves empty.
 

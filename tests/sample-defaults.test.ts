@@ -1,5 +1,5 @@
 /**
- * Sample-default annotations across every theme's manifests: every mark obeys the Builder's schema rules, survives a
+ * Sample-default annotations across every theme's manifests: every mark obeys Studio's schema rules, survives a
  * pack build and load on every theme, leaves existing placements compatible across theme updates, and distinguishes
  * illustrative studio copy and item stubs from ready-to-publish UI labels.
  */

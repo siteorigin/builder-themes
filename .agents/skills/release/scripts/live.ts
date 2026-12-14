@@ -1,6 +1,6 @@
 /**
  * Check that the live catalogue lists a release run's releases, as an app reads it: the index at the catalogue's URL,
- * verified with the catalogue keys the pinned Builder trusts and usable now, listing each release in the artifact
+ * verified with the catalogue keys the pinned Studio trusts and usable now, listing each release in the artifact
  * folder at its version and manifest digest, with an archive at its URL that is the bytes the index names, the run's
  * content counts, and every cover and full-length capture the run drew, at each of its widths, each width served as the
  * index names it.

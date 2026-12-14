@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Keep the Builder's multi-picture picker and viewer. Wall, strip and numbered
+	 * Keep Studio's multi-picture picker and viewer. Wall, strip and numbered
 	 * trail share the same actions. Missing pictures leave no holes outside Edit.
 	 */
 	import { has, thumbnail } from '../runtime/util.js';

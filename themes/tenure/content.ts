@@ -1,5 +1,5 @@
 /**
- * Tenure's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
+ * Tenure's content beside its components (Studio's catalogue/content.ts): page layouts, patterns, site kits,
  * style variations, collection layouts and the sample pictures they show, each kind in its own folder. docs/CONTENT.md says
  * how each is written.
  */

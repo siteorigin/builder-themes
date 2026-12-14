@@ -142,7 +142,7 @@ function theEngagementLetter(b: ContentBuilder): string[] {
 }
 
 /** The team as the answer to "who do I ask?": a face in the line like a word, and the question to bring
- * them. Each line is a block, not a paragraph: the Builder keeps pictures out of paragraphs. */
+ * them. Each line is a block, not a paragraph: Studio keeps pictures out of paragraphs. */
 function whoToAsk(b: ContentBuilder): string[] {
   const ask = (id: string, picture: string, name: string, question: string) =>
     b.el(id, 'div', { name, styles: { base: { customCss: 'display: block; text-wrap: pretty' } } }, [

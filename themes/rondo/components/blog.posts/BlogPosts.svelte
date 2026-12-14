@@ -8,8 +8,8 @@
 	 * hole: a pair takes half the width each, a single entry sets its words beside a cover one tile wide. The first
 	 * entry's index sits on the accent tile: the place to start. Featured first runs the newest entry large across the
 	 * columns, its cover beside its words; the side by side layouts set the words beside the cover; Text only is a
-	 * numbered, ruled project index (number, display title, meta at the end, an arrow) with no thumbnails. The
-	 * Builder fills `items` from the collection, category, tag and count chosen (Full post aside: a placed list carries
+	 * numbered, ruled project index (number, display title, meta at the end, an arrow) with no thumbnails.
+	 * Studio fills `items` from the collection, category, tag and count chosen (Full post aside: a placed list carries
 	 * each entry's excerpt, not its text); the component only draws them. Every tile and row is one link, its title
 	 * stretched over it: one tab stop, the keyboard's ring round the whole tile, and the title underlined while a pointer
 	 * is anywhere over it. Entries with no covers at all are drawn as the index whatever the layout, so a site without

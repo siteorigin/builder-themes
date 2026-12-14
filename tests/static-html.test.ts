@@ -2,7 +2,7 @@
  * A published theme's release is signed only with the static-HTML attestations its reviewed baseline holds
  * (shared/static-html.ts): an unchanged attestation signs, and a changed or new one, or a reviewed one the release no
  * longer records, stops signing until the baseline is changed to hold it. Foundation is published like any other theme,
- * and its committed baseline holds what the Builder declares it attests.
+ * and its committed baseline holds what Studio declares it attests.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -93,7 +93,7 @@ describe('the reviewed baseline', () => {
     // A row whose code changed after the record was made.
     const edited = { ...manifest, components: pack.components.map((c) => (c.componentId === 'hero.split' ? { ...c, source: `${c.source}\n<!-- edited -->\n` } : c)) };
     expect(await stopsSigning(edited, reviewed(record))).toMatch(/does not record .*hero\.split changed its shipped, unmarked/);
-    // A declared check the code cannot be: the Builder's own reason.
+    // A declared check the code cannot be: Studio's own reason.
     await expect(stopsSigning(manifest, { ...reviewed(record), declared: { ...declared, 'hero.centered': 'header' } })).rejects.toThrow(/not a header the plain-HTML header check reads/);
   });
 
@@ -126,7 +126,7 @@ describe('the reviewed baseline', () => {
     await expect(themeAttestations('harbor', root).reviewed()).rejects.toThrow('themes/harbor/static-html.json must be a plain file.');
   });
 
-  it('holds Foundation’s own, committed beside it: the checks the Builder declares for it, and the code it ships now', async () => {
+  it('holds Foundation’s own, committed beside it: the checks Studio declares for it, and the code it ships now', async () => {
     const foundation = themeAttestations('foundation', process.cwd());
     expect(foundation.declared).toEqual(STATIC_HTML_CHECKS.foundation);
     expect(foundation.baseline).toBe('themes/foundation/static-html.json');

@@ -2,7 +2,7 @@
 	/**
 	 * Page list: ruled index rows linking to pages of this site, in the order the author chose. A heavy rule opens the list; each row
 	 * is its count, its title in display type, its description, a picture when requested and an arrow, and the whole row
-	 * follows the title's link. The Builder fills each row's title, description and picture from its page unless the row has its own.
+	 * follows the title's link. Studio fills each row's title, description and picture from its page unless the row has its own.
 	 * Rows that name a category get a row of pills above them that shows one category at a time. A list with no rows leaves
 	 * the published page (its heading would introduce nothing) and stays in the editor's Edit view to be filled.
 	 */

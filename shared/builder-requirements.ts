@@ -1,16 +1,16 @@
 /**
- * What SiteOrigin Builder requires of a theme it offers, checked here so a theme finds out before it reaches the Builder,
+ * What SiteOrigin Studio requires of a theme it offers, checked here so a theme finds out before it reaches Studio,
  * the most expensive place to find out:
  *
- * - the release checks the Builder's `npm run build:packs` runs on every release it commits (releaseProblems);
- * - the components and page layouts the Builder asks a site's theme for by name (siteThemeProblems): without them a new
+ * - the release checks Studio's `npm run build:packs` runs on every release it commits (releaseProblems);
+ * - the components and page layouts Studio asks a site's theme for by name (siteThemeProblems): without them a new
  *   site, Insert, Add page or a WordPress import does less, or fails;
- * - what keeps the releases committed to the Builder for its development and tests (`themes/bundled.ts`) and the pinned
- *   Builder's list of them in step (bundledListProblems), and what those themes may import, since the Builder imports
+ * - what keeps the releases committed to Studio for its development and tests (`themes/bundled.ts`) and the pinned
+ *   Studio's list of them in step (bundledListProblems), and what those themes may import, since Studio imports
  *   `themes/bundled.ts` with its own aliases (bundledImportProblems).
  *
- * The tests hold every theme that reaches the Builder (`READY_THEMES`, themes/index.ts) to the release and site-theme
- * checks, and `BUNDLED_THEMES` to the list and import checks. Build-time only: nothing here reaches a release. Paths in messages under `src/` and `scripts/` are the Builder's.
+ * The tests hold every theme that reaches Studio (`READY_THEMES`, themes/index.ts) to the release and site-theme
+ * checks, and `BUNDLED_THEMES` to the list and import checks. Build-time only: nothing here reaches a release. Paths in messages under `src/` and `scripts/` are Studio's.
  */
 import { existsSync, readdirSync, realpathSync } from 'node:fs';
 import { builtinModules } from 'node:module';
@@ -28,33 +28,33 @@ import { codeContractNames, packManifestProblems } from '@builder/main/codecheck
 import { buildFont, buildPack, packKitProblems, packTokenProblems } from '@builder/main/packs/build';
 
 type Kind = PropSchema['type'];
-/** A list the Builder writes items into, with the fields it writes in each item (any other starts as its default). */
+/** A list Studio writes items into, with the fields it writes in each item (any other starts as its default). */
 interface ListShape {
   list: Record<string, Kind>;
 }
-/** The kind of value the Builder writes into a property: one kind, either of several, or a list. */
+/** The kind of value Studio writes into a property: one kind, either of several, or a list. */
 type Shape = Kind | readonly Kind[] | ListShape;
 
 export interface ComponentRequirement {
-  /** What the Builder does with the component, and where. */
+  /** What Studio does with the component, and where. */
   use: string;
-  /** The category it must be filed under, when the Builder looks for it there too. */
+  /** The category it must be filed under, when Studio looks for it there too. */
   category?: ComponentCategory;
-  /** The properties the Builder writes, and the kind of value it writes into each. */
+  /** The properties Studio writes, and the kind of value it writes into each. */
   props?: Record<string, Shape>;
-  /** The properties the Builder writes only when the component has them, and empty: when there, of this kind, and not required. */
+  /** The properties Studio writes only when the component has them, and empty: when there, of this kind, and not required. */
   optional?: Record<string, Shape>;
-  /** The text the Builder empties when the component has it as a string (sample copy it clears, a line it rewrites): such a property is not required. */
+  /** The text Studio empties when the component has it as a string (sample copy it clears, a line it rewrites): such a property is not required. */
   cleared?: string[];
-  /** The slots the Builder fills: each takes any component, as many as it is given, and shows them. */
+  /** The slots Studio fills: each takes any component, as many as it is given, and shows them. */
   slots?: string[];
-  /** Anything else the Builder needs of it. */
+  /** Anything else Studio needs of it. */
   more?: (def: ComponentDefinition) => string[];
 }
 
 const MENU: Shape = { list: { label: 'string', link: 'link' } };
 
-/** The components the Builder asks a site's theme for by ID, and what it relies on in each. */
+/** The components Studio asks a site's theme for by ID, and what it relies on in each. */
 export const BUILDER_COMPONENTS: Record<string, ComponentRequirement> = {
   'layout.section': {
     use: 'Insert and the assistant wrap what they place at the top of a page in it, inside its content slot (src/renderer/src/lib/insert-at.ts, src/engine/apply.ts, src/agent/macros.ts).',
@@ -114,24 +114,24 @@ const article = (word: string) => (/^[aeiou]/.test(word) ? `an ${word}` : `a ${w
 const kinds = (shape: Kind | readonly Kind[]) => (typeof shape === 'string' ? [shape] : shape).map(article).join(' or ');
 
 /**
- * What is wrong with a property for the Builder to write `shape` into it, or null. `empty`: the Builder may leave it
+ * What is wrong with a property for Studio to write `shape` into it, or null. `empty`: Studio may leave it
  * empty, so it may not be required.
  */
 function shapeProblem(schema: PropSchema | undefined, shape: Shape, empty: boolean): string | null {
   if (!schema) return 'is missing';
   const wanted: readonly Kind[] = typeof shape === 'string' ? [shape] : 'list' in shape ? ['list'] : (shape as readonly Kind[]);
   if (!wanted.includes(schema.type)) return `is ${article(schema.type)}, not ${kinds(wanted)}`;
-  if (empty && schema.required) return 'is required, and the Builder may leave it empty';
-  if (empty && schema.type === 'list' && (schema.min ?? 0) > 0) return `needs at least ${schema.min} items, and the Builder may leave it empty`;
+  if (empty && schema.required) return 'is required, and Studio may leave it empty';
+  if (empty && schema.type === 'list' && (schema.min ?? 0) > 0) return `needs at least ${schema.min} items, and Studio may leave it empty`;
   if (typeof shape === 'string' || !('list' in shape) || schema.type !== 'list') return null;
   const fields = Object.entries(shape.list).flatMap(([id, kind]) => {
     const field = Object.hasOwn(schema.fields, id) ? schema.fields[id] : undefined;
     if (!field) return [`no ${id} field`];
     return field.type === kind ? [] : [`${article(field.type)} ${id} field, not ${article(kind)}`];
   });
-  // A field the Builder doesn't write starts as its default, which a required field can't leave empty.
+  // A field Studio doesn't write starts as its default, which a required field can't leave empty.
   for (const [id, field] of Object.entries(schema.fields))
-    if (!Object.hasOwn(shape.list, id) && field.required && isEmptyPropValue(field, (field as { default?: unknown }).default)) fields.push(`a required ${id} field that starts empty, which the Builder does not fill`);
+    if (!Object.hasOwn(shape.list, id) && field.required && isEmptyPropValue(field, (field as { default?: unknown }).default)) fields.push(`a required ${id} field that starts empty, which Studio does not fill`);
   return fields.length ? `is a list whose items have ${fields.join(' and ')}` : null;
 }
 
@@ -149,7 +149,7 @@ function has(value: unknown): boolean {
 
 /**
  * Whether a condition holds for a new placement of a component, which has its defaults: judged on the plain value (text,
- * number, yes/no, choice) it reads. undefined for anything else, which the Builder resolves before testing it.
+ * number, yes/no, choice) it reads. undefined for anything else, which Studio resolves before testing it.
  */
 function holdsByDefault(def: ComponentDefinition, c: Condition): boolean | undefined {
   const ref = conditionRef(c) as unknown as { $prop?: string; field?: string } | undefined;
@@ -183,7 +183,7 @@ function reached(def: ComponentDefinition, tree: NodeTree): Set<string> {
   return seen;
 }
 
-/** What is wrong with a slot for the Builder to place anything in it, or null. */
+/** What is wrong with a slot for Studio to place anything in it, or null. */
 async function slotProblem(def: ComponentDefinition, slot: string): Promise<string | null> {
   const decl = def.slots && Object.hasOwn(def.slots, slot) ? def.slots[slot] : undefined;
   if (!decl) return 'is missing';
@@ -199,8 +199,8 @@ async function slotProblem(def: ComponentDefinition, slot: string): Promise<stri
 }
 
 /**
- * Each component and page layout the Builder asks a site's theme for that this theme lacks, or has in a shape the
- * Builder cannot use, as a message naming it and saying what the Builder does with it.
+ * Each component and page layout Studio asks a site's theme for that this theme lacks, or has in a shape
+ * Studio cannot use, as a message naming it and saying what Studio does with it.
  */
 export async function siteThemeProblems(theme: Pick<AuthoredPack, 'components' | 'pageLayouts'>): Promise<string[]> {
   const out: string[] = [];
@@ -220,7 +220,7 @@ export async function siteThemeProblems(theme: Pick<AuthoredPack, 'components' |
     }
     for (const prop of want.cleared ?? []) {
       const schema = Object.hasOwn(def.properties, prop) ? def.properties[prop] : undefined;
-      if (schema?.type === 'string' && schema.required) out.push(`${id}: its ${prop} property is required, and the Builder may leave it empty. ${want.use}`);
+      if (schema?.type === 'string' && schema.required) out.push(`${id}: its ${prop} property is required, and Studio may leave it empty. ${want.use}`);
     }
     for (const slot of want.slots ?? []) {
       const problem = await slotProblem(def, slot);
@@ -238,7 +238,7 @@ export async function siteThemeProblems(theme: Pick<AuthoredPack, 'components' |
 }
 
 /**
- * The problems the Builder's `npm run build:packs` refuses a release for (scripts/build-packs.ts, `stage`), short of its
+ * The problems Studio's `npm run build:packs` refuses a release for (scripts/build-packs.ts, `stage`), short of its
  * thumbnails: a site kit that names no site type, code that disagrees with its manifest, and `--so-*` variables the
  * theme does not define read without a fallback. The release is built as build:packs builds it, with its fonts from
  * `root`.
@@ -251,13 +251,13 @@ export async function releaseProblems(authored: AuthoredPack, root: string): Pro
 type Listed = Pick<AuthoredPack, 'id' | 'license' | 'devOnly'>;
 
 /**
- * What keeps the releases committed to the Builder (BUNDLED_THEMES) and the pinned Builder's list of them in step. A
- * theme may be listed here before the Builder lists it (the Builder's build:packs needs it in a pushed commit first),
- * but every theme the Builder lists must be listed here with the same standing (a development fixture or not), and the
- * theme the Builder starts new sites with (the first it lists that is not a fixture) must be the first listed here that
- * is not a fixture. The Builder's two lists (its bundled IDs and its locked releases) must agree. Every theme committed
- * to the Builder is MIT-0, no published or in-progress theme is a fixture, and no two themes share an ID: a theme both
- * committed to the Builder and published (Foundation) is one theme, the same in both lists.
+ * What keeps the releases committed to Studio (BUNDLED_THEMES) and the pinned Studio's list of them in step. A
+ * theme may be listed here before Studio lists it (Studio's build:packs needs it in a pushed commit first),
+ * but every theme Studio lists must be listed here with the same standing (a development fixture or not), and the
+ * theme Studio starts new sites with (the first it lists that is not a fixture) must be the first listed here that
+ * is not a fixture. Studio's two lists (its bundled IDs and its locked releases) must agree. Every theme committed
+ * to Studio is MIT-0, no published or in-progress theme is a fixture, and no two themes share an ID: a theme both
+ * committed to Studio and published (Foundation) is one theme, the same in both lists.
  */
 export function bundledListProblems(
   bundled: readonly Listed[],
@@ -274,19 +274,19 @@ export function bundledListProblems(
       owner.set(t.id, { theme: t, list });
     }
   for (const id of twice) out.push(`More than one theme has the ID "${id}".`);
-  for (const t of bundled) if (t.license !== 'MIT-0') out.push(`${t.id} is committed to the Builder under the licence "${t.license}": a release committed to the Builder is MIT-0.`);
+  for (const t of bundled) if (t.license !== 'MIT-0') out.push(`${t.id} is committed to Studio under the licence "${t.license}": a release committed to Studio is MIT-0.`);
   for (const t of [...published, ...inProgress]) if (t.devOnly) out.push(`${t.id} is a development fixture, so it is in BUNDLED_THEMES alone, never published or in progress.`);
-  for (const id of builder.ids) if (!builder.locked.some((r) => r.id === id)) out.push(`The pinned Builder lists ${id} among its bundled packs (src/catalogue/pack.ts) but locks no release of it (scripts/packs/locked-releases.ts).`);
-  for (const r of builder.locked) if (!builder.ids.includes(r.id)) out.push(`The pinned Builder locks a release of ${r.id} (scripts/packs/locked-releases.ts) but does not list it among its bundled packs (src/catalogue/pack.ts).`);
-  for (const id of builder.ids) if (!bundled.some((t) => t.id === id)) out.push(`The pinned Builder commits a release of ${id}, which is not in BUNDLED_THEMES.`);
+  for (const id of builder.ids) if (!builder.locked.some((r) => r.id === id)) out.push(`The pinned Studio lists ${id} among its bundled packs (src/catalogue/pack.ts) but locks no release of it (scripts/packs/locked-releases.ts).`);
+  for (const r of builder.locked) if (!builder.ids.includes(r.id)) out.push(`The pinned Studio locks a release of ${r.id} (scripts/packs/locked-releases.ts) but does not list it among its bundled packs (src/catalogue/pack.ts).`);
+  for (const id of builder.ids) if (!bundled.some((t) => t.id === id)) out.push(`The pinned Studio commits a release of ${id}, which is not in BUNDLED_THEMES.`);
   for (const r of builder.locked) {
     const t = bundled.find((b) => b.id === r.id);
-    if (t && Boolean(t.devOnly) !== r.devOnly) out.push(`${r.id} ${t.devOnly ? 'is' : 'is not'} a development fixture here, and the pinned Builder locks it as ${r.devOnly ? 'one' : 'a theme that is not'}.`);
+    if (t && Boolean(t.devOnly) !== r.devOnly) out.push(`${r.id} ${t.devOnly ? 'is' : 'is not'} a development fixture here, and the pinned Studio locks it as ${r.devOnly ? 'one' : 'a theme that is not'}.`);
   }
   const fixture = new Set([...bundled.filter((t) => t.devOnly).map((t) => t.id), ...builder.locked.filter((r) => r.devOnly).map((r) => r.id)]);
   const builderDefault = builder.ids.find((id) => !fixture.has(id));
   const ownDefault = bundled.find((t) => !t.devOnly)?.id;
-  if (builderDefault && ownDefault !== builderDefault) out.push(`The pinned Builder starts new sites with ${builderDefault}, so it must be the first theme in BUNDLED_THEMES that is not a development fixture (it is ${ownDefault ?? 'none'}).`);
+  if (builderDefault && ownDefault !== builderDefault) out.push(`The pinned Studio starts new sites with ${builderDefault}, so it must be the first theme in BUNDLED_THEMES that is not a development fixture (it is ${ownDefault ?? 'none'}).`);
   return out;
 }
 
@@ -308,7 +308,7 @@ function linksUnder(dir: string): string[] {
 }
 
 /**
- * The files the Builder reads for a font, as its build finds them (src/main/packs/build.ts, `buildFont`): its
+ * The files Studio reads for a font, as its build finds them (src/main/packs/build.ts, `buildFont`): its
  * stylesheets and licence, under node_modules by module path, and the font files they name.
  */
 function fontFiles(font: PackFontSource, root: string): string[] {
@@ -317,7 +317,7 @@ function fontFiles(font: PackFontSource, root: string): string[] {
 }
 
 /**
- * What a bundled theme reaches that the Builder's `npm run build:packs` cannot, or must not, take with it, through an
+ * What a bundled theme reaches that Studio's `npm run build:packs` cannot, or must not, take with it, through an
  * import from any file reachable from `themes/bundled.ts`, a link among a bundled theme's files or shared/ (which it
  * reads, as its components are), a sample picture's source, or a font's files: a theme not in `themes/bundled.ts`, or
  * themes/index.ts which lists them, or anything else outside the bundled themes' folders and shared/ (and, for a font,
@@ -369,7 +369,7 @@ export function bundledImportProblems(
       }
       if (specifier.startsWith('node:') || builtins.has(specifier)) continue;
       const alias = localAliases.find((a) => specifier.startsWith(a));
-      if (alias) out.push(`${rel(file)} imports ${specifier} through ${alias}*, an alias the Builder does not have.`);
+      if (alias) out.push(`${rel(file)} imports ${specifier} through ${alias}*, an alias Studio does not have.`);
     }
   }
   // A bundled theme reads files as well as importing them: its components' sources, its sample pictures, its fonts.

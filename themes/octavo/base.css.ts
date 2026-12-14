@@ -460,7 +460,7 @@ ${ALL_PANELS()}
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 
-/* An entry's own text (the Builder's so-article-body, styled again by each entry route: hence body as the context).
+/* An entry's own text (Studio's so-article-body, styled again by each entry route: hence body as the context).
    Octavo's entry layouts set the measure on the whole column (collections/parts.ts MEASURE), so every block fills it
    and the headline, cover, text and colophon share both edges. The text opens straight under the cover or the facts,
    its section headings take room above and sit close to what they introduce, and its last paragraph ends on a small
@@ -586,7 +586,7 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 /* A collection's archive: a page of the publication's index, drawn in the front page's grammar. The heading hangs from
    the strong rule, as a section head does, and from desktop it sits in a rail beside the list (three columns to nine,
    the hung lists' split on the home pages), so the list reaches the page's edge instead of stopping two thirds across.
-   The Builder draws the archive with scoped styles, so every selector carries the archive's own classes for weight. */
+   Studio draws the archive with scoped styles, so every selector carries the archive's own classes for weight. */
 .so-archive .so-archive__inner > .so-archive__header { gap: var(--so-space-xs); padding-block-start: var(--so-space-sm); border-block-start: 1px solid currentColor; }
 .so-archive .so-archive__header .so-archive__eyebrow { display: flex; flex-wrap: wrap; align-items: center; }
 .so-archive .so-archive__header .so-archive__eyebrow a { margin-block: calc((1lh - 2.75rem) / 2); }

@@ -1,7 +1,7 @@
 /**
  * The newest version of `<theme>` the live catalogue lists, printed when it is `<version>` or later (nothing
  * otherwise): the catalogue lists each theme's current release alone, and versions only rise (shared/catalogue.ts).
- * Ordered as the Builder orders versions (comparePackVersions), so a pre-release ranks below its release.
+ * Ordered as Studio orders versions (comparePackVersions), so a pre-release ranks below its release.
  *
  *   npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/listed-newer.ts <catalogue-digests.json> <theme> <version>
  */

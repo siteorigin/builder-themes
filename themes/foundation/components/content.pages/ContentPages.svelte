@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Page list: cards linking to pages of this site, in the order the author chose. The Builder fills each card's
+	 * Page list: cards linking to pages of this site, in the order the author chose. Studio fills each card's
 	 * title, description and picture from its page unless the card has its own. Cards that name a category get a row of
 	 * pills above them that shows one category at a time.
 	 */

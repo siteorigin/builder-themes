@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Selected pages, in the owner's order. Each link takes its name from the title alone,
-	 * even when the card includes a photograph and a long description. The Builder fills
+	 * even when the card includes a photograph and a long description. Studio fills
 	 * the blanks from the page. A named external destination works too.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';

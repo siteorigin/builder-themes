@@ -99,9 +99,9 @@ export const PURLIN_TOKENS: TokenDef[] = [
   { id: 'container.content', label: 'Content width', group: 'container', value: '1200px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1rem, 0.55rem + 2vw, 2.5rem)' },
 
-  // The site grid: the columns and the space between them that sections lay out on and the Builder's column grid
-  // shows. The Builder has no group of its own for them yet, so the count sits with the page widths and the gutter
-  // with the spacing sizes (docs/builder-gaps.md). The count is the desktop one: a section that lays out on it narrows
+  // The site grid: the columns and the space between them that sections lay out on and Studio's column grid
+  // shows. Studio has no group of its own for them yet, so the count sits with the page widths and the gutter
+  // with the spacing sizes (docs/studio-gaps.md). The count is the desktop one: a section that lays out on it narrows
   // it on tablet and phone itself, so no breakpoint rule ever overrides a site's own count.
   {
     id: 'grid.columns',

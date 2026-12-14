@@ -25,7 +25,7 @@ const WIDTH = { maxWidth: tok('container.content'), marginInline: 'auto', width:
 
 /**
  * The neighbouring entries as two ruled cards, the date-led family's (dated.ts), so every detail page of the theme
- * ends on the same neighbours. The Builder lists a collection newest first: the previous entry is the newer one.
+ * ends on the same neighbours. Studio lists a collection newest first: the previous entry is the newer one.
  */
 function neighbours(b: ContentBuilder, labels: { newer: string; older: string }): string {
   return entryNeighbours(b, labels);

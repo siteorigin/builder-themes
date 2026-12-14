@@ -1,5 +1,5 @@
 /**
- * Design-review captures: render a component's cases, or a starter site's pages, through the pinned Builder's real
+ * Design-review captures: render a component's cases, or a starter site's pages, through the pinned Studio's real
  * generator and photograph them at phone, tablet and desktop widths. Writes PNGs and a measurements.json (horizontal
  * overflow, undersized touch targets, page height, line length by paragraph) to `.tmp/captures/<theme>/<subject>/`, or the folder `--out` names.
  *

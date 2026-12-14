@@ -9,7 +9,7 @@
 	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
 	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
-	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
+	 * the placement's choice, which Studio reads from it: the markup is the same either way.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';

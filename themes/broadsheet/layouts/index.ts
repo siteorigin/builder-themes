@@ -4,7 +4,7 @@
  * `{pageTitle}` is the new page's title, and `pageLink('<key>')` reaches the project's page at `/<key>/` (`home`:
  * Home), or no link and no label when there is none.
  *
- * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name. The
+ * The first six keep their IDs: Studio's Add page, its assistant and the posts importer ask for them by name. The
  * rest are the pages a publication has: three front pages (an issue, a newsletter, a research group), the index, back
  * issues, the masthead, letters, submissions, stockists, events, data, rates for sponsors, a subscription offer, a photo essay and a policy.
  *
@@ -95,7 +95,7 @@ const readerQuestions = [
 ];
 
 export const BROADSHEET_LAYOUTS: PageLayout[] = [
-  // The page starters the Builder asks every theme for by name.
+  // The page starters Studio asks every theme for by name.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title as a section front, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
   pageLayout({ id: 'services', name: 'Services', description: 'The page’s title beside what you offer, then how it works as numbered steps.', category: 'services', tags: ['services', 'what we offer', 'subscription', 'membership'] }, (b) => [
     b.place('features.grid', title, { variant: { layout: 'sticky-split', size: 'page' } }),

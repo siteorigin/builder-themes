@@ -17,11 +17,11 @@
  * local file, SHA-256, content type and cache headers.
  *
  * The catalogue key is SiteOrigin's Ed25519 key, given as PEM in SOPACK_CATALOGUE_KEY or in the file `--key-file`
- * names; it must be the key the pinned Builder trusts under `--key-id`. Without one, the index is signed with this
+ * names; it must be the key the pinned Studio trusts under `--key-id`. Without one, the index is signed with this
  * repository's catalogue test key and is not publishable: the command says so, and `--require-production` fails
  * instead. With `--require-production`, every release must also be publishable and signed with a key the pinned
- * Builder trusts for theme code. This file takes SOPACK_CATALOGUE_KEY out of the environment before any other module
- * of this repository or the Builder loads (only catalogue-key.ts, which holds it and imports nothing), then runs the
+ * Studio trusts for theme code. This file takes SOPACK_CATALOGUE_KEY out of the environment before any other module
+ * of this repository or Studio loads (only catalogue-key.ts, which holds it and imports nothing), then runs the
  * command (catalogue-run.ts).
  */
 import { holdCatalogueKey } from './catalogue-key';

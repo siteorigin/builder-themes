@@ -6,21 +6,21 @@
  * styles. Anything else it reads from a theme it reads with a fallback (`var(--so-x, <fallback>)`), or declares
  * itself. `tests/portability.test.ts` holds every theme and every component to this.
  *
- * The token list is the Builder's, and the site grid's tokens until the Builder lists them too. The classes were taken
- * from Foundation, the first theme: every class its base stylesheet defines (each one either drawn by the Builder's
+ * The token list is Studio's, and the site grid's tokens until Studio lists them too. The classes were taken
+ * from Foundation, the first theme: every class its base stylesheet defines (each one either drawn by Studio's
  * runtime or relied on by a component). A change here is a change to every theme.
  */
 import { CORE_TOKEN_IDS as BUILDER_CORE_TOKEN_IDS } from '@catalogue/pack';
 
 /**
- * The site grid (siteorigin/builder#4894): its column count and the gutter between columns, which sections and the
- * Builder's column grid share. Every theme defines them here first; once the pinned Builder lists them in its own
+ * The site grid (siteorigin/builder#4894): its column count and the gutter between columns, which sections and
+ * Studio's column grid share. Every theme defines them here first; once the pinned Studio lists them in its own
  * `CORE_TOKEN_IDS`, this list can go.
  */
 export const SITE_GRID_TOKEN_IDS = ['grid.columns', 'grid.gutter'] as const;
 
 /**
- * The tokens every theme defines: the Builder's own list (`CORE_TOKEN_IDS` in its catalogue/pack.ts) and the site
+ * The tokens every theme defines: Studio's own list (`CORE_TOKEN_IDS` in its catalogue/pack.ts) and the site
  * grid's, each once. Components may read any of them without a fallback.
  */
 export const CORE_TOKEN_IDS: readonly string[] = [...new Set([...BUILDER_CORE_TOKEN_IDS, ...SITE_GRID_TOKEN_IDS])];
@@ -29,7 +29,7 @@ export type CoreTokenId = (typeof CORE_TOKEN_IDS)[number];
 
 /**
  * The classes every theme's base stylesheet styles, by what they are for. Each group says who puts the class on the
- * page: the Builder's runtime and generator (links, images, rich text, dialogs) or the components themselves.
+ * page: Studio's runtime and generator (links, images, rich text, dialogs) or the components themselves.
  */
 export const CORE_CLASS_GROUPS = {
   /** Set on the page's root by the generated site while its script runs: the theme hides `so-state-off` content under it. */
@@ -60,7 +60,7 @@ export const CORE_CLASS_GROUPS = {
   state: ['so-state-off', 'so-visually-hidden', 'so-choice-group', 'so-choice-off', 'so-tablist', 'so-filter', 'so-filter__pill'],
   /** Forms: the hooks the theme reads to give a form its own colours and to leave its controls out of print. */
   forms: ['so-form', 'so-form__form', 'so-form__inner', 'so-form__field', 'so-form__actions', 'so-form__messages', 'so-form__trap'],
-  /** The site header: the hooks the Builder's header script and the theme's print and scroll rules read. */
+  /** The site header: the hooks Studio's header script and the theme's print and scroll rules read. */
   header: ['so-header', 'so-header__menu', 'so-header__nav', 'so-header__search', 'so-header__toggle', 'so-header__cta'],
   /** The runtime's dialogs, drawers, image viewer, carousel controls and entry navigation. */
   runtime: [

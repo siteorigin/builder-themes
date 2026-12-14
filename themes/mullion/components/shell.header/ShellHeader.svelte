@@ -3,14 +3,14 @@
 	 * A single line for the name, links and enquiry. When it needs a second line,
 	 * fold the links into a menu of ruled rows. A notice scrolls away above it.
 	 *
-	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
+	 * It keeps the behaviour Studio and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
 	 * it. Each link marked to show under the one above joins the submenu of the nearest top-level link before it; the
 	 * submenu opens from the button beside its link, as the disclosure navigation pattern does, and before the script
 	 * starts it opens under the pointer or focus (so-header--plain). The current page's link is marked (and a section's
 	 * link on the pages under it, such as Journal on an essay), Cmd+K or Ctrl+K follows the search link, and a header
 	 * that stays at the top publishes how far down it reaches (--so-header-offset), so links to a section land below it; Stick to top is the so-header--sticky class. The
-	 * so-header classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the
+	 * so-header classes are hooks: Studio's header script, the Light/Dark switch and Cart button it puts before the
 	 * menu button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
 	import { onMount, tick, untrack } from 'svelte';
@@ -136,7 +136,7 @@
 	const tablet = $derived(menuMode === 'tablet' || (fits === null && estimate > 640));
 
 	// Read the unbroken row, then restore it before the browser paints. This includes
-	// a Cart or colour switch the Builder adds alongside the menu. A focused link or
+	// a Cart or colour switch Studio adds alongside the menu. A focused link or
 	// an open sheet keeps its arrangement until its visitor leaves it.
 	function measure(el, row) {
 		const doc = el.ownerDocument;

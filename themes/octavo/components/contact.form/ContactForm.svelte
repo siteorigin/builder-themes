@@ -9,7 +9,7 @@
 	 * the form is laid on it. A question to answer puts the heading across the page as a question and gives the first
 	 * field, set large on a single line, the place under it, with a long thin picture lying between the two.
 	 *
-	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
+	 * Its behaviour is the contract's, and Studio reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
 	 * service's HTTPS endpoint (or one of the site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot
 	 * send until it is connected, while two fields share a name, or while a question has nothing to choose. Without

@@ -1,6 +1,6 @@
 /**
- * What a release run would sign, as the pinned Builder and this checkout see it: every published theme with its
- * version, and the key IDs the pinned Builder trusts. Prints JSON.
+ * What a release run would sign, as the pinned Studio and this checkout see it: every published theme with its
+ * version, and the key IDs the pinned Studio trusts. Prints JSON.
  *
  *   npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/published.ts
  */

@@ -3,7 +3,7 @@
 	 * Page list: a directory of this site's pages as ruled rows. The strong move is the row: the title as a headline, one
 	 * short line of description in the reading serif and a trailing arrow, the whole row the link, hung on 1px rules in one
 	 * column (beside the heading from desktop up) or two. A page's picture, when it has one, is a small 3:2 thumbnail at the
-	 * start of its row; a page without one is as complete. The Builder fills each row from its page unless the row has its
+	 * start of its row; a page without one is as complete. Studio fills each row from its page unless the row has its
 	 * own.
 	 *
 	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter

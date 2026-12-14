@@ -32,7 +32,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      # The Builder at its pinned commit, and nothing else: the theme's types, pack format, build and loader.
+      # Studio at its pinned commit, and nothing else: the theme's types, pack format, build and loader.
       - name: Check out the builder submodule
         run: |
           git submodule update --init --depth 1 --checkout -- builder
@@ -112,7 +112,7 @@ jobs:
           echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
 
   # One shard of one theme's kits: every page in each of its cover styles, on both screens, as a cover and a full-length
-  # capture, drawn cold by the pinned Builder's renderer. A picture that cannot be drawn fails the job with an annotation
+  # capture, drawn cold by the pinned Studio's renderer. A picture that cannot be drawn fails the job with an annotation
   # naming the theme, kit, page, style and screen.
   kit-pictures:
     name: Kit pictures (${{ matrix.theme }} ${{ matrix.shard }})

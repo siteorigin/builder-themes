@@ -40,7 +40,7 @@ describe('the foundations sheet', () => {
 
   it('measures the contrast pairs and names failing ones, missing core tokens, and escapes what the author wrote', () => {
     const passing = foundationsSheet({ id: 'f', name: 'F', tokens: FOUNDATION_TOKENS, contrastPairs: FOUNDATION_CONTRAST_PAIRS }).body;
-    // The Builder measures every pair but those that only repeat Primary text's (a `currentColor` ink at rest on a plain
+    // Studio measures every pair but those that only repeat Primary text's (a `currentColor` ink at rest on a plain
     // ground), so the sheet counts the pairs it measured.
     const measured = evaluatePairs(FOUNDATION_TOKENS, FOUNDATION_CONTRAST_PAIRS).length;
     expect(measured).toBeGreaterThan(0);

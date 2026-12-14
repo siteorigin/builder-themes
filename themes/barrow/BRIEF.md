@@ -100,7 +100,7 @@ Ask Google research (generic queries only) and the supplied trends package (`.tm
 | Finding | Decision |
 |---|---|
 | One static hero, one primary action; no carousels | Adopt |
-| 4 to 7 plain navigation links, single-row header, Search as a visible action | Adopt; cart count not possible (builder gap) |
+| 4 to 7 plain navigation links, single-row header, Search as a visible action | Adopt; cart count not possible (Studio gap) |
 | Uniform 4:5 card crops, minimal metadata, 2 columns on phones | Adopt |
 | Filters with counts, a recovery on zero results | Adopt (the runtime's) |
 | Exposed size buttons, labelled swatches, struck/dashed sold-out options | Adopt |

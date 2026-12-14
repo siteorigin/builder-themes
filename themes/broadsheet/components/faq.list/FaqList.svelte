@@ -10,7 +10,7 @@
 	 * without any script. A small
 	 * plus at the question's end, in the question's own colour (REVIEW.md D34), turns to a cross while it is open. Printed, every answer is on the sheet. Whether the
 	 * rows are offered to search engines as questions and answers (`structuredData`) is the placement's choice, which
-	 * the Builder reads from it: the markup is the same either way.
+	 * Studio reads from it: the markup is the same either way.
 	 */
 	import { onMount } from 'svelte';
 	import { fill, visitorText, visitorTextLang } from '../runtime/visitor-text.js';

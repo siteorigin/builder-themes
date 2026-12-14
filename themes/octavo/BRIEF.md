@@ -117,6 +117,6 @@ scheme.
 ## Open notes
 
 - Entries cannot seed typed relationships, so people are tag archives (`/<collection>/tag/<person>/`).
-- Archives use the Builder's ready-made presets, restyled from `base.css.ts`; their words and card fields are the
-  Builder's.
+- Archives use Studio's ready-made presets, restyled from `base.css.ts`; their words and card fields are
+  Studio's.
 - The shop family keeps a plainer treatment than the editorial families.

@@ -1,5 +1,5 @@
 /**
- * Broadsheet's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
+ * Broadsheet's content beside its components (Studio's catalogue/content.ts): page layouts, patterns, site kits,
  * style variations and collection layouts, each kind in its own folder (docs/CONTENT.md). It ships no sample pictures:
  * every picture field starts empty, and every section reads complete without one.
  */

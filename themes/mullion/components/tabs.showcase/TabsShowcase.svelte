@@ -41,7 +41,7 @@
 	};
 
 	const uid = $props.id();
-	// One level below the section, as the Builder writes it in the page outline.
+	// One level below the section, as Studio writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 
 	/** The tab the visitor chose; until then (or once it is removed) the first is open. */

@@ -89,7 +89,7 @@ const ID = {
 } as const;
 const entryLink = (id: string) => ({ type: 'entry', target: id }) as const;
 
-/** An entry with its fixed ID (the Builder's entry.create takes one; the kit's entry type leaves it out). */
+/** An entry with its fixed ID (Studio's entry.create takes one; the kit's entry type leaves it out). */
 const entry = (entryId: string, e: Record<string, unknown>): KitEntry => ({ entryId, draft: false, ...e }) as unknown as KitEntry;
 
 const PEOPLE = [

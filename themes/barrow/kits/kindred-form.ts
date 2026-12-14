@@ -2,7 +2,7 @@
  * Kindred Form: a fictional small skin and body care label, the kit for beauty and cosmetics. It is typographic and
  * plain on purpose: full ingredient lists, sizes, a routine and comparison tables, and no clinical claims.
  *
- * Route plan (every path appears once; shop, collection, product and search pages stand at the addresses the Builder
+ * Route plan (every path appears once; shop, collection, product and search pages stand at the addresses Studio
  * gives its own storefront pages, so they take those pages' place until a store is connected):
  *   /                                   Home
  *   /shop/                              Shop: every category, then the filtered catalogue

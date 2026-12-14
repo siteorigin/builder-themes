@@ -2,7 +2,7 @@
  * `npm run new-theme` and `npm run new-component`. A throwaway theme is scaffolded as an author would scaffold one, and
  * held to everything a new theme starts with: every one of Foundation's component IDs with Foundation's contract, a
  * plain rendering with none of Foundation's layout or copy that keeps to the theme contract and compiles, neutral
- * review fixtures, its content, defaults and assistant examples wired into the pack, a release the Builder loads and
+ * review fixtures, its content, defaults and assistant examples wired into the pack, a release Studio loads and
  * makes a site from, and the checks every theme's content and components are held to. A scaffolded component then
  * keeps to the contract too.
  */
@@ -62,7 +62,7 @@ function schemaShape(schema: Record<string, unknown>): Record<string, unknown> {
 }
 
 /**
- * What a placement and the Builder's features rely on: the manifest without its catalogue description (which may
+ * What a placement and Studio's features rely on: the manifest without its catalogue description (which may
  * describe a design), its examples, and each property's default copy and help. Properties, parts, slots, variant axes,
  * insertion, form and shop bindings are all kept. Of its outline (docs/SVELTE.md), which follows its own markup, only
  * whether it declares one, and for its buttons alone or the whole section. Its paint model and clipped pictures
@@ -232,17 +232,17 @@ describe('a new theme', () => {
   it('meets the theme contract, starts no button that goes nowhere, and passes the checks every theme’s components are held to', () => {
     expect(themeContractProblems(pack)).toEqual([]);
     expect(pack.components.flatMap((c) => strandedIn(Object.fromEntries(Object.entries(c.properties).map(([k, p]) => [k, (p as { default?: unknown }).default])), c.componentId!))).toEqual([]);
-    // Its forms keep the form contract the editor reads from their source, and its sample defaults the Builder's rules.
+    // Its forms keep the form contract the editor reads from their source, and its sample defaults Studio's rules.
     expect(pack.components.filter((c) => ['contact.form', 'block.signup'].includes(c.componentId!))).toHaveLength(2);
     expect(componentProblems(pack)).toEqual([]);
   });
 
-  it('builds into a release the Builder loads, and makes a site with every component placed', async () => {
+  it('builds into a release Studio loads, and makes a site with every component placed', async () => {
     const out = mkdtempSync(join(repo, '.tmp', 'scaffold-release-'));
     dirs.push(out);
     const { pack: built, files: release } = buildPack(pack, repo);
     writeRelease(join(out, built.id), built, release);
-    // Loaded as a bundled pack: the Builder's loader refuses code components in a pack a person installs.
+    // Loaded as a bundled pack: Studio's loader refuses code components in a pack a person installs.
     const loaded: ThemePack = (await loadPackDir(join(out, built.id), { dir: out, source: 'bundled' })).pack;
     expect(loaded.components.map((c) => c.componentId)).toEqual(ORDER);
     const previous = listThemes();
@@ -258,7 +258,7 @@ describe('a new theme', () => {
       Object.assign(page, tree);
       expect(placed.map((n: InstanceNode) => n.definitionId)).toEqual(ORDER.map((id) => `studio-north.${id}`));
       expect(unlinkedButtons(s, tree).map((b) => b.label)).toEqual([]);
-      // Every runtime file a template imports is one the Builder writes into the site.
+      // Every runtime file a template imports is one Studio writes into the site.
       const generated = [...generateProject(s).keys()];
       const runtime = generated.find((f) => f.endsWith('/runtime/util.js'))!.replace(/util\.js$/, '');
       const imported = [...new Set(pack.components.flatMap((c) => [...c.source!.matchAll(/from '\.\.\/runtime\/([^']+)'/g)].map((m) => m[1])))];
@@ -287,7 +287,7 @@ describe('a new theme', () => {
       const ground = (o: string) => `:where(.${block}--tone-${o}) { background-color: var(--so-color-${GROUNDS[o][0]}); color: var(--so-color-${GROUNDS[o][1]}); }`;
       // A block with nothing to load (a map, a video, an embed) marks its root empty, and shows nothing outside Edit.
       const empty = source.includes(`\`${block}--empty\``) ? [`:global(:where(html:not([data-so-editing]))) .${block}--empty { display: none !important; }`] : [];
-      // Each variable by the custom property it reads through (its `css`, which the pinned Builder's types may not name).
+      // Each variable by the custom property it reads through (its `css`, which the pinned Studio's types may not name).
       const variables = Object.entries(c.parts).flatMap(([id, p]) =>
         Object.entries(p.variables ?? {}).map(([, d]) => [id, (d as unknown as { css: string }).css, d] as const)
       );
@@ -305,7 +305,7 @@ describe('a new theme', () => {
       const row = (id: string, v: string) => {
         const { of } = handles.get(id) ?? { of: 12 };
         const space = [`flex: var(${v}) 1 0;`, `flex: calc(${of} - var(${v})) 1 0;`, `flex: 0 0 calc(100% * var(${v}) / ${of});`, 'flex: 1 1 0;'];
-        // A share no handle divides (a picture beside its text in every card of a list, which the Builder draws no
+        // A share no handle divides (a picture beside its text in every card of a list, which Studio draws no
         // divider in): the site owner sets it in the Inspector alone, so it names no `of` to check, and the plain row may
         // read it as tenths as well. Its ID, custom property, range and default are Foundation's (`contractShape`), and
         // it is set and read like any other (above and below).
@@ -345,7 +345,7 @@ describe('a new theme', () => {
       for (const axis of Object.values(c.variantAxes ?? {})) expect(source, axis.prop).toContain(axis.prop);
     });
 
-    it("shows every part and slot, and agrees with its manifest as the Builder checks the assistant's code", async () => {
+    it("shows every part and slot, and agrees with its manifest as Studio checks the assistant's code", async () => {
       const c = def(componentId);
       expect(await packManifestProblems([c])).toEqual([]);
       const names = (await codeContractNames(c.source!))!;

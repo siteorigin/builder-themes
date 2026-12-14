@@ -7,7 +7,7 @@
 	 * each entry; Grid and Masonry set the entries in columns with no boxes, the picture carrying each one.
 	 *
 	 * Every row is one link (the title's, stretched over it), so hover lands anywhere on it and turns the title the brand colour.
-	 * The Builder fills the feed. An owner can also choose particular reading in place of it. In either case
+	 * Studio fills the feed. An owner can also choose particular reading in place of it. In either case
 	 * each article needs a destination and a title, and has just one link, the headline.
 	 */
 	import { has, isDate } from '../runtime/util.js';

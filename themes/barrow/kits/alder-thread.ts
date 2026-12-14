@@ -1,7 +1,7 @@
 /**
  * Alder Thread: a fictional small label for everyday clothes in natural fibres, the kit for fashion and accessories.
  *
- * Route plan (every path appears once; the shop, collection and product pages stand at the addresses the Builder gives
+ * Route plan (every path appears once; the shop, collection and product pages stand at the addresses Studio gives
  * its own storefront pages, so they take those pages' place until a store is connected):
  *   /                              Home: opening, categories, new arrivals, the material, size and care, newsletter
  *   /shop/                         Shop: every category, then the filtered catalogue (the storefront's shop page)
@@ -15,7 +15,7 @@
  *   /delivery-and-returns/         Delivery and returns: how it works; the store's own policy supplies the figures
  *   /contact/                      Contact
  *   /search/                       Search: the product search, at the storefront's own address for it
- * The cart (/cart/) is the Builder's storefront page: a link to it needs a connected store, so the kit leaves it out
+ * The cart (/cart/) is Studio's storefront page: a link to it needs a connected store, so the kit leaves it out
  * until the merchant connects one.
  */
 import type { SiteKit } from '@catalogue/content';

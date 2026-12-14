@@ -6,7 +6,7 @@ import { collectionLink } from '@catalogue/content-dsl';
 /** A link to the archive of one term of a collection's grouping (`/articles/category/streets/`). */
 export const termLink = (collectionKey: string, taxonomy: string, id: string): LinkValue => ({ ...collectionLink(collectionKey), term: { taxonomy, id } });
 
-/** One link of a navigation list, with an id as the Builder's lists keep them. */
+/** One link of a navigation list, with an id as Studio's lists keep them. */
 export const navLink = (id: string, label: string, link: LinkValue) => ({ id, label, link });
 
 /** The same links, each shown in the masthead's submenu under the link above them (a collection's topics under it). */

@@ -2,7 +2,7 @@
 	/**
 	 * Posts: the newest entries of a collection, in one of the layouts a collection's index offers (Full post aside: a
 	 * placed list carries each entry's excerpt, not its text). Featured first holds the newest entry, picture over words,
-	 * in the theme's coloured surround, with a ruled index of the next three beside it and any more in a grid below. The Builder fills `items` from the collection, category,
+	 * in the theme's coloured surround, with a ruled index of the next three beside it and any more in a grid below. Studio fills `items` from the collection, category,
 	 * tag and count chosen; the component only draws them.
 	 */
 	import { has, isDate } from '../runtime/util.js';

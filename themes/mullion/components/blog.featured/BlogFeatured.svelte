@@ -5,7 +5,7 @@
 	 * category and date, the excerpt and the author, set from a hairline at the foot of the picture. With the
 	 * Standard layout the picture runs across and the details sit under it in two columns.
 	 *
-	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
+	 * Studio fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it, and nothing when there is none.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -50,7 +50,7 @@
 
 	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	// One level below the section, as the Builder writes it in the page outline.
+	// One level below the section, as Studio writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const sizes = $derived(variant_layout === 'standard' ? '100vw' : '(min-width: 1024px) 75vw, 100vw');
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));

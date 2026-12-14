@@ -35,7 +35,7 @@
 		class: className = ''
 	} = $props();
 
-	// One level below the section, as the Builder writes it in the page outline.
+	// One level below the section, as Studio writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const size = (n) => Number.isFinite(Number(n)) && Number(n) > 0;

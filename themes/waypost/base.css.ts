@@ -503,7 +503,7 @@ section.facts:not([class*='so-o-'], .facts--layout-overlap):has(+ section.notice
 `;
 
 /**
- * The index page of a collection with no layout of its own, which the Builder draws with its own scoped rules (two to
+ * The index page of a collection with no layout of its own, which Studio draws with its own scoped rules (two to
  * four classes, so these name theirs more often): Waypost's ruled index. The entries after the lead stand under a
  * hairline with no box round them, two to a row when there are two. A heading over a layout of
  * its own keeps only a block's room under it, so the list reads as its own.

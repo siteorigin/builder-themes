@@ -5,7 +5,7 @@
 	 * category, the title as one link stretched over the whole entry, and the excerpt. Without a picture the words take
 	 * the whole width.
 	 *
-	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
+	 * Studio fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it, and nothing when there is none.
 	 */
 	import { has, isDate } from '../runtime/util.js';

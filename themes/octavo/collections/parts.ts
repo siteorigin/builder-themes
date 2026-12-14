@@ -292,7 +292,7 @@ export function editionSignup(b: ContentBuilder): string {
 }
 
 /**
- * More from the same collection, never the entry itself (the Builder's feed leaves it out on an entry's own page)
+ * More from the same collection, never the entry itself (Studio's feed leaves it out on an entry's own page)
  * nor the two entries the previous and next links already offer: it asks for five and shows three of the rest.
  */
 export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'ledger' | 'grid' | 'board' = 'rows', count = 3, showAuthor = true, thumbnail: 'landscape' | 'square' = 'landscape', numbers = false): string {
@@ -304,7 +304,7 @@ export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'le
 }
 
 /**
- * What the previous and next links are called. The Builder's previous entry is the one listed before this one in the
+ * What the previous and next links are called. Studio's previous entry is the one listed before this one in the
  * collection's order, newest first for a dated collection, so a dated series says Newer and Older (an appearance,
  * Later and Earlier) rather than calling a newer issue "Previous"; an undated list keeps Previous and Next.
  */

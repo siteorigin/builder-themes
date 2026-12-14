@@ -1,5 +1,5 @@
 /**
- * A published theme's release, signed and packed as a `.sopack` (shared/sopack.ts), installs through the Builder's own
+ * A published theme's release, signed and packed as a `.sopack` (shared/sopack.ts), installs through Studio's own
  * installed-theme path, which takes a release with Svelte code of its own only when it is signed; two builds of it are
  * the same bytes; and the test key it is signed with when there is no release key is never taken for the release key.
  * Foundation's own release is the one built: it is published, and installs under its own ID.
@@ -28,7 +28,7 @@ import { placementProblems, stopsSigning, themeAttestations } from '../shared/st
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
-// A stand-in for SiteOrigin's release key, which the Builder's trusted keys list under its own ID for this file, so a
+// A stand-in for SiteOrigin's release key, which Studio's trusted keys list under its own ID for this file, so a
 // release key that matches can be told apart from one that does not.
 const STAND_IN = await vi.hoisted(async () => {
   const { generateKeyPairSync } = await import('node:crypto');
@@ -66,7 +66,7 @@ async function build(key = testKey()) {
 }
 
 describe('a signed release', () => {
-  it('installs through the Builder, signed, with the digest its manifest has; and two builds are the same bytes', async () => {
+  it('installs through Studio, signed, with the digest its manifest has; and two builds are the same bytes', async () => {
     const a = await build();
     const b = await build();
     expect(a.packed.manifestDigest).toBe(a.digest);
@@ -84,7 +84,7 @@ describe('a signed release', () => {
     expect(names).toEqual([PACK_MANIFEST, PACK_SIGNATURE, ...listed].map((f) => `${theme.id}/${f}`).sort());
   });
 
-  it('is refused by a Builder that does not trust the test key, and when a file is changed after signing', async () => {
+  it('is refused by a Studio that does not trust the test key, and when a file is changed after signing', async () => {
     const { file, dir } = await build();
     const refused = await installPackFile(file, temp('so-sopack-user-'), new Set<string>());
     expect(refused).toMatchObject({ ok: false });
@@ -100,11 +100,11 @@ describe('a signed release', () => {
     const tampered = join(temp('so-sopack-tampered-'), `${theme.id}.sopack`);
     writeFileSync(tampered, await zipEntries(data));
     await expect(installed(tampered, testKey(), { id: theme.id, version: '0', manifestDigest: '' })).rejects.toThrow(/does not match the hash the pack lists/);
-    // The test key is trusted only while a check runs: after one that failed, the Builder refuses it again.
+    // The test key is trusted only while a check runs: after one that failed, Studio refuses it again.
     expect(await installPackFile(file, temp('so-sopack-user-'), new Set<string>())).toMatchObject({ ok: false });
   });
 
-  it('records the attestations the reviewed baseline holds, which the Builder honours, as shipped and as exported, once installed signed', async () => {
+  it('records the attestations the reviewed baseline holds, which Studio honours, as shipped and as exported, once installed signed', async () => {
     const { dir, file, digest, version } = await build();
     const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest;
     expect(Object.keys(manifest.staticHtml ?? {}).sort()).toEqual(Object.keys(attestations.declared).sort());
@@ -114,21 +114,21 @@ describe('a signed release', () => {
     expect(await placementProblems(pack)).toEqual([]);
     // The registered packs are put back as they were.
     expect(listThemes().map((p) => p.id)).not.toContain(theme.id);
-    // A record the Builder's check does not bear out is named: a shipped digest that is not the code's keeps the page's
+    // A record Studio's check does not bear out is named: a shipped digest that is not the code's keeps the page's
     // scripts, an unmarked digest that is not the exported code's is refused, and an unsigned release vouches for nothing.
     const record = pack.staticHtml!;
     const shipped = { ...record, 'hero.split': { ...record['hero.split'], shipped: record['hero.centered'].shipped } };
     expect(await placementProblems({ ...pack, staticHtml: shipped })).toEqual([
-      'hero.split (static) as placed, as shipped: keeps its scripts (code), where the Builder should serve it as plain HTML.'
+      'hero.split (static) as placed, as shipped: keeps its scripts (code), where Studio should serve it as plain HTML.'
     ]);
     const unmarked = { ...record, 'hero.split': { ...record['hero.split'], unmarked: record['hero.split'].shipped } };
     expect(await placementProblems({ ...pack, staticHtml: unmarked })).toEqual([`hero.split: its code without the editor's markers is not the code the release records.`]);
     const strip = { ...pack, components: pack.components.map((c) => (c.componentId === 'logos.strip' ? { ...c, variantAxes: undefined } : c)) };
     expect(await placementProblems(strip)).toEqual(['logos.strip (ticker) has no layout axis passed as variant_layout, which the ticker check reads.']);
-    expect(await placementProblems({ ...pack, signed: false })).toEqual([`${theme.id} is not loaded as signed, so the Builder takes none of its attestations.`]);
+    expect(await placementProblems({ ...pack, signed: false })).toEqual([`${theme.id} is not loaded as signed, so Studio takes none of its attestations.`]);
   });
 
-  it('is signed only when every pass attests what the reviewed baseline holds, and only once the Builder’s check holds', async () => {
+  it('is signed only when every pass attests what the reviewed baseline holds, and only once Studio’s check holds', async () => {
     const { dir, digest, version } = await build();
     const passes = [{ dir, digest }];
     const reviewed = await attestations.reviewed();
@@ -142,13 +142,13 @@ describe('a signed release', () => {
     await expect(checkedManifests(passes, baseline(older))).rejects.toThrow(/logos\.strip is attested as ticker, and the baseline holds no review of it/);
     // So does a second pass that differs from the first, however its digest was recorded.
     await expect(checkedManifests([...passes, { dir, digest: '0'.repeat(64) }], attestations)).rejects.toThrow(/pass 2's release changed after it was built/);
-    // Signed with what was checked, whatever is on disk by then, it installs and passes the Builder's check.
+    // Signed with what was checked, whatever is on disk by then, it installs and passes Studio's check.
     writeFileSync(join(dir, PACK_MANIFEST), '{}');
     const packed = await signedRelease(dir, theme.id, testKey(), manifest, version);
     expect(packed.manifestDigest).toBe(digest);
     // signedRelease installed it as that digest, so the archive holds the checked bytes; the folder does again too.
     expect(readFileSync(join(dir, PACK_MANIFEST)).equals(manifest)).toBe(true);
-    // An attestation the loader takes but the Builder's check does not bear out (an unmarked digest that is not the
+    // An attestation the loader takes but Studio's check does not bear out (an unmarked digest that is not the
     // exported code's) is never published.
     const m = JSON.parse(manifest.toString('utf8')) as PackManifest;
     m.staticHtml!['hero.split'].unmarked = m.staticHtml!['hero.split'].shipped;
@@ -180,18 +180,18 @@ describe('the signing key', () => {
     expect(signingKey({ privateKeyPem: '  \n' }).production).toBe(false);
   });
 
-  it('is the release key, publishable, when the key given is the one the Builder trusts under its ID', () => {
+  it('is the release key, publishable, when the key given is the one Studio trusts under its ID', () => {
     const key = signingKey({ privateKeyPem: STAND_IN.privateKey, keyId: STAND_IN.keyId, requireProduction: true });
     expect(key).toMatchObject({ keyId: STAND_IN.keyId, production: true });
     expect(key.publicKey).toBe(STAND_IN.publicKey);
   });
 
-  it('refuses the test key when production is required, and a release key that is not the one the Builder trusts', () => {
+  it('refuses the test key when production is required, and a release key that is not the one Studio trusts', () => {
     expect(() => signingKey({ requireProduction: true })).toThrow(/refuses the test key/);
     const ed = generateKeyPairSync('ed25519').privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
-    expect(() => signingKey({ privateKeyPem: ed })).toThrow(`not the one the pinned Builder trusts as "${RELEASE_KEY_ID}"`);
-    expect(() => signingKey({ privateKeyPem: ed, keyId: STAND_IN.keyId, requireProduction: true })).toThrow(`not the one the pinned Builder trusts as "${STAND_IN.keyId}"`);
-    expect(() => signingKey({ privateKeyPem: ed, keyId: STAND_IN.keyId })).toThrow(`not the one the pinned Builder trusts as "${STAND_IN.keyId}"`);
+    expect(() => signingKey({ privateKeyPem: ed })).toThrow(`not the one the pinned Studio trusts as "${RELEASE_KEY_ID}"`);
+    expect(() => signingKey({ privateKeyPem: ed, keyId: STAND_IN.keyId, requireProduction: true })).toThrow(`not the one the pinned Studio trusts as "${STAND_IN.keyId}"`);
+    expect(() => signingKey({ privateKeyPem: ed, keyId: STAND_IN.keyId })).toThrow(`not the one the pinned Studio trusts as "${STAND_IN.keyId}"`);
     expect(() => signingKey({ privateKeyPem: ed, keyId: 'someone-else' })).toThrow(/trusts no key "someone-else"/);
     const rsa = generateKeyPairSync('rsa', { modulusLength: 1024 }).privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
     expect(() => signingKey({ privateKeyPem: rsa })).toThrow(/is rsa, not Ed25519/);
@@ -244,7 +244,7 @@ describe('the release record', () => {
     const list: KitCover[] = [];
     const bytes = new Map<string, Buffer>();
     for (const kit of manifest.siteKits!) {
-      // The kit's own style, then each other style variation of the theme, as the Builder draws them (#5133).
+      // The kit's own style, then each other style variation of the theme, as Studio draws them (#5133).
       const styles = [undefined, ...(manifest.styleVariations ?? []).map((v) => v.id).filter((id) => id !== kit.variation)];
       for (const variation of styles)
         for (const p of kit.pages)
@@ -252,7 +252,7 @@ describe('the release record', () => {
             const { width, height } = coverPixels(viewport);
             const at = coverFile(kit.id, p.key, viewport, variation);
             bytes.set(at, marked(width, height, at));
-            // Each smaller width the Builder makes beside it (#5652), a file of its own.
+            // Each smaller width Studio makes beside it (#5652), a file of its own.
             const sizes = smallerSizes(viewport, { width, height }).map((w) => {
               const file = coverFile(kit.id, p.key, viewport, variation, w.width);
               bytes.set(file, marked(w.width, w.height, file));
@@ -265,7 +265,7 @@ describe('the release record', () => {
     const pictures = temp('so-sopack-pictures-');
     const release = { id: theme.id, version: manifest.version, digest: packed.manifestDigest };
     writeCovers(pictures, { list, bytes, count: list.length, weight: 0, drawn: list.length }, release);
-    // A release record lists a picture at every width the Builder writes it in, as covers.json does.
+    // A release record lists a picture at every width Studio writes it in, as covers.json does.
     const listed = (JSON.parse(readFileSync(join(pictures, COVERS_INDEX), 'utf8')) as { covers: Listed[] }).covers;
     /** The covers beside the release with covers.json listing `change(listed)` instead, put back afterwards. */
     const coversWith = (change: (covers: Listed[]) => unknown[], offers = releaseOffers(manifest), named = release) => {
@@ -315,11 +315,11 @@ describe('the release record', () => {
     for (const kit of offers.siteKits) expect(kit.variation, kit.id).toBe(manifest.siteKits!.find((k) => k.id === kit.id)!.variation);
     expect(offers.defaultKit).toBe('business');
     expect(offers.styleVariations.map((v) => v.id)).toEqual(['night', 'dusk', 'terracotta', 'mono', 'harbour']);
-    // Surface, ink, primary and accent, as the Builder's picker shows an installed theme's variations.
+    // Surface, ink, primary and accent, as Studio's picker shows an installed theme's variations.
     expect(offers.styleVariations[0]).toEqual({ id: 'night', name: 'Night', swatches: ['#10231f', '#eef2e8', '#b4e8ce', '#e6b672'] });
     expect(offers.fonts).toEqual(['Inter', 'Fraunces', 'Lora']);
     // Every page of every kit on both screens, in its own style and in each of the theme's others (five for Business,
-    // four for Studio and Journal, each made in one of them), in the Builder's order, each the bytes beside the release
+    // four for Studio and Journal, each made in one of them), in Studio's order, each the bytes beside the release
     // that covers.json lists.
     expect(covers).toHaveLength(2 * (6 * 6 + 7 * 5 + 5 * 5));
     expect(covers.slice(0, 2).map((c) => [c.kit, c.page, c.viewport, c.variation, c.file, c.width, c.height])).toEqual([
@@ -378,7 +378,7 @@ describe('the release record', () => {
     expect(() => coversWith((c) => c.map((x, i) => (i === 0 ? { ...x, variation: 'fog' } : x)))).toThrow('in the style "fog", which is not one of the theme\'s other style variations');
   });
 
-  it('takes covers only as plain files where the Builder writes them, within their weight, whole WebPs of the size it draws', async () => {
+  it('takes covers only as plain files where Studio writes them, within their weight, whole WebPs of the size it draws', async () => {
     const { manifest, pictures, release, listed, coversWith } = await withCovers();
     const offers = releaseOffers(manifest);
     const covers = () => releaseCovers(pictures, release, offers);
@@ -455,29 +455,29 @@ describe('the release record', () => {
     cut.writeUInt32LE(cut.length - 8, 4);
     expect(() => replaced(0, cut)).toThrow('is not a WebP picture, whole');
     expect(() => replaced(0, Buffer.concat([original, Buffer.from([0, 0])]))).toThrow('is not a WebP picture, whole');
-    // Drawn a pixel off the Builder's size each way, listed as it is.
+    // Drawn a pixel off Studio's size each way, listed as it is.
     expect(() => replaced(0, marked(2559, 1600, 'narrow'), { width: 2559, height: 1600 })).toThrow(`${listed[0].file} is 2559×1600; a desktop cover is 2560×1600.`);
     expect(() => replaced(0, marked(2560, 1599, 'short'), { width: 2560, height: 1599 })).toThrow(`${listed[0].file} is 2560×1599; a desktop cover is 2560×1600.`);
     expect(covers()).toEqual(listed);
   });
 
-  it('takes every smaller width of a cover the Builder makes, each checked as the full size is, and lists each in the index', async () => {
+  it('takes every smaller width of a cover Studio makes, each checked as the full size is, and lists each in the index', async () => {
     const { manifest, pictures, release, listed, coversWith } = await withCovers();
     const offers = releaseOffers(manifest);
     /** covers.json with the first cover's smaller sizes changed by `change`. */
     const firstSizes = (change: (sizes: Listed['sizes']) => unknown) => coversWith((c) => c.map((x, i) => (i === 0 ? { ...x, sizes: change(x.sizes) } : x)));
     const shown = 'the cover of business/home on a desktop';
     // Listed with none, an empty list, or one that is not a list: a release built before pictures came in sizes.
-    expect(() => coversWith((c) => c.map((x, i) => (i === 0 ? (({ sizes: _s, ...rest }) => rest)(x) : x)))).toThrow(`covers.json lists ${shown} with no smaller sizes: build it with the pinned Builder.`);
-    expect(() => firstSizes(() => [])).toThrow(`covers.json lists ${shown} at the smaller sizes none; the Builder makes it at 640×400, 1280×800.`);
+    expect(() => coversWith((c) => c.map((x, i) => (i === 0 ? (({ sizes: _s, ...rest }) => rest)(x) : x)))).toThrow(`covers.json lists ${shown} with no smaller sizes: build it with the pinned Studio.`);
+    expect(() => firstSizes(() => [])).toThrow(`covers.json lists ${shown} at the smaller sizes none; Studio makes it at 640×400, 1280×800.`);
     expect(() => firstSizes(() => 'some')).toThrow(`covers.json lists ${shown} with no smaller sizes`);
     // A width missing, out of order, one more, the wrong height for its width, or a row that is no picture at all.
-    expect(() => firstSizes((s) => s.slice(1))).toThrow(`covers.json lists ${shown} at the smaller sizes 1280×800; the Builder makes it at 640×400, 1280×800.`);
+    expect(() => firstSizes((s) => s.slice(1))).toThrow(`covers.json lists ${shown} at the smaller sizes 1280×800; Studio makes it at 640×400, 1280×800.`);
     expect(() => firstSizes((s) => [s[1], s[0]])).toThrow('at the smaller sizes 1280×800, 640×400;');
     expect(() => firstSizes((s) => [...s, { ...s[1], width: 1920, height: 1200 }])).toThrow('at the smaller sizes 640×400, 1280×800, 1920×1200;');
     expect(() => firstSizes((s) => [{ ...s[0], height: 401 }, s[1]])).toThrow('at the smaller sizes 640×401, 1280×800;');
     expect(() => firstSizes((s) => [null, s[1]])).toThrow('at the smaller sizes null, 1280×800;');
-    // Where the Builder keeps that width, as the file the list gives, and the picture's size it lists.
+    // Where Studio keeps that width, as the file the list gives, and the picture's size it lists.
     expect(() => firstSizes((s) => [{ ...s[0], file: s[1].file }, s[1]])).toThrow(`${listed[0].sizes[1].file} is not where the 640-pixel cover of business/home on a desktop is kept.`);
     expect(() => firstSizes((s) => [{ ...s[0], size: s[0].size + 1 }, s[1]])).toThrow(`${listed[0].sizes[0].file} is not the file covers.json lists.`);
     expect(() => firstSizes((s) => [{ ...s[0], sha256: '0'.repeat(64) }, s[1]])).toThrow(`${listed[0].sizes[0].file} is not the file covers.json lists.`);
@@ -547,7 +547,7 @@ describe('the release record', () => {
     for (const id of ['blank', 'showcase']) expect(() => releaseOffers(studio(manifest, () => ({ id })))).toThrow(`The Studio site kit's ID, ${id}, is New project's ${id} site`);
   });
 
-  it('names the fonts the tokens set first, as the Builder compares families, of the theme and its variations', async () => {
+  it('names the fonts the tokens set first, as Studio compares families, of the theme and its variations', async () => {
     const { manifest } = await withCovers();
     const fonts = (body: string, display: string, variations: PackManifest['styleVariations'] = []) =>
       releaseOffers({ ...manifest, styleVariations: variations, tokens: manifest.tokens.map((t) => (t.id === 'font.body' ? { ...t, value: body } : t.id === 'font.display' ? { ...t, value: display } : t)) }).fonts;

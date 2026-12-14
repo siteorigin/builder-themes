@@ -49,7 +49,7 @@ export function each(b: B, id: string, name: string, list: unknown, row: string)
   return id;
 }
 
-/** A reference field in the record rail. The Builder supplies the titles and links in the
+/** A reference field in the record rail. Studio supplies the titles and links in the
  * order the author selected. Hide the label along with an empty reference. */
 export function linkedNames(b: B, field: string, label: string): string {
   const names = { $entry: `field.${field}.links` };
@@ -611,7 +611,7 @@ export interface ArchiveOptions {
   kind?: 'structured' | 'editorial';
   /** How the entries are set. Default `rows`. */
   form?: ArchiveForm;
-  /** The sentence under the page heading the Builder draws (the collection's name, the page's one h1). */
+  /** The sentence under the page heading Studio draws (the collection's name, the page's one h1). */
   lead?: string;
   /**
    * Where the lead stands: on a `band` under the page heading, or in the page's `rail`, four columns beside the eight the

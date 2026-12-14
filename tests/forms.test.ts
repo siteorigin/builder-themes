@@ -1,5 +1,5 @@
 /**
- * A theme's forms are code the Builder's editor reads: it finds their service settings, field names and checks by the
+ * A theme's forms are code Studio's editor reads: it finds their service settings, field names and checks by the
  * snippets their source carries. Every theme's forms (its components implementing a form contract) must keep every
  * one of them, and compile cleanly (helpers/theme-checks.ts).
  */

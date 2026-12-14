@@ -42,7 +42,7 @@
 	const opening = $derived(so_eager && people?.find((person) => has(person.portrait)));
 	const ratio = $derived(pictureShape === 'square' ? 1 : 4 / 5);
 
-	// One level below the section, as the Builder writes it in the page outline.
+	// One level below the section, as Studio writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 </script>
 

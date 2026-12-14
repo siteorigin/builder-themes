@@ -1,6 +1,6 @@
 /**
- * Following a TypeScript file's imports, as the tsx that runs this repository's scripts finds them. Kept apart from the
- * Builder's modules, so a tool that only follows imports (scripts/kit-picture-themes.ts) loads none of them.
+ * Following a TypeScript file's imports, as the tsx that runs this repository's scripts finds them. Kept apart from
+ * Studio's modules, so a tool that only follows imports (scripts/kit-picture-themes.ts) loads none of them.
  */
 import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -28,7 +28,7 @@ export function moduleSpecifiers(file: string): (string | null)[] {
   return out;
 }
 
-/** The file a relative import names, as the Builder's tsx finds it: as written, with a TypeScript extension, or a folder's index. */
+/** The file a relative import names, as Studio's tsx finds it: as written, with a TypeScript extension, or a folder's index. */
 export function resolveRelative(from: string, specifier: string): string | undefined {
   const base = join(dirname(from), specifier.replace(/[?#].*$/, ''));
   const candidates = [base, ...['.ts', '.tsx', '.mts'].map((x) => base + x), base.replace(/\.js$/, '.ts'), base.replace(/\.jsx$/, '.tsx'), base.replace(/\.mjs$/, '.mts'), join(base, 'index.ts'), join(base, 'index.tsx')];

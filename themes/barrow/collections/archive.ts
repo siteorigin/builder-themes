@@ -1,5 +1,5 @@
 /**
- * Barrow's layouts for a collection's index, beside the Builder's own cards (a lead story, then the rest in columns).
+ * Barrow's layouts for a collection's index, beside Studio's own cards (a lead story, then the rest in columns).
  * Each repeats over the entries of the page being shown; the collection's title stands over them on the campaign
  * ground, as base.css.ts sets it.
  *

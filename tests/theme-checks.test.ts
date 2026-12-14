@@ -25,7 +25,7 @@ const BROKEN = 'broken-fixture';
 
 /**
  * Buttons with a label and nowhere to go, which the site leaves out and the editor flags: one of the tree's own, and
- * one of a component's (which the Builder's check reads only in its bundled sections, so the themes' naming finds it).
+ * one of a component's (which Studio's check reads only in its bundled sections, so the themes' naming finds it).
  */
 const nowhere = (b: ContentBuilder) => [
   b.el('nowhere', 'div', {}, [b.link('nowhere-button', { type: 'none', target: '' }, 'Go nowhere', 'primary')]),

@@ -7,7 +7,7 @@ spa, never a medical portal.
 
 Source: the supplied specification (working name "Haven"; the real name is Solway, id `solway`), pre-approved by the
 author for gates A1 (brief), A2 (foundations) and B (showcase and kits). Where the spec and the repository's source
-disagree the source wins; where it names a font Builder does not bundle, its stated fallback is used.
+disagree the source wins; where it names a font Studio does not bundle, its stated fallback is used.
 
 ## Audience and mood
 
@@ -186,7 +186,7 @@ Original, fictional, AI-generated pictures declared CC0-1.0, registered in `medi
 - Gate B (showcase and kits): approved by the supplied specification.
 - Components (83): 62 redesigned from the contract and 21 of Solway's own. Additive
   contract changes are in each `component.json`; `features.grid` and `content.steps` gained `showIcons` (default off)
-  because the Builder refuses an empty icon in placed list items.
+  because Studio refuses an empty icon in placed list items.
 - Media: 65 original fictional CC0 pictures (portraits 4:5, places 3:2, salon gallery 1:1, two cut-outs), checked one by one.
 - Content: 18 page layouts, 13 patterns, 7 variations, 20 collection layouts, assistant guidance and 22 executable examples.
 - Kits: all six built with explicit route plans (table above), shared figures held once per kit so pages agree.

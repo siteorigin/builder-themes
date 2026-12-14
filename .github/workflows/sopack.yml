@@ -3,17 +3,17 @@ name: Sopack
 # Every published theme (PUBLISHED_THEMES, themes/index.ts: Foundation, and every finished theme) built into the signed
 # `.sopack` the catalogue offers, with its kits' covers and release record (`npm run sopack`, scripts/sopack.ts): built
 # twice from empty caches, and failed unless the two archives are the same bytes, each installed back under its own ID
-# through the pinned Builder's installed-theme path, which takes a release with code of its own only when it is signed.
+# through the pinned Studio's installed-theme path, which takes a release with code of its own only when it is signed.
 #
 # It runs at release time only, never on a pull request or a push: pull request CI is ci.yml's `Check`. A manual
 # dispatch without `production` builds every published theme signed with this repository's public test key, which no
-# released Builder trusts: its output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
+# released Studio trusts: its output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
 # which lives only in the `theme-release` environment, under the ID its SOPACK_RELEASE_KEY_ID variable names. That
 # environment, not this file, is what guards the key: it allows `develop` alone (siteorigin/builder#4978), since any
 # branch's copy of this file could name it. It has no required reviewer, so a release signs as soon as its build passes:
 # what reaches `develop` is what gets signed. It runs on a manual dispatch of
 # `develop` with `production` ticked, after `release-build` has built the releases and their covers in a job of its own;
-# the key reaches only its signing step, which runs no browser. Given a key the pinned Builder does not trust under that
+# the key reaches only its signing step, which runs no browser. Given a key the pinned Studio does not trust under that
 # ID, it fails.
 #
 # Each theme's release is built in a job of its own (the `themes` job lists them), so a release takes about as long as
@@ -23,7 +23,7 @@ name: Sopack
 #
 # The `verify` job checks the signed releases on GitHub, against the plan the run was given: every published theme at
 # its version, less those the catalogue snapshot the `themes` job read already lists, signed under the environment's key
-# ID, built twice to the same bytes from this commit and its Builder pin, each archive, cover and full-length capture
+# ID, built twice to the same bytes from this commit and its Studio pin, each archive, cover and full-length capture
 # its recorded size and SHA-256 (.agents/skills/release/scripts/verify.mjs, the check /release ran on a download). It
 # reads the `sopack-release` artifact by the ID the signing job uploaded it under, and its bytes by the digest that
 # upload gave, and uploads `sopack-verification` only when every check passed: `verification.json` (the result, with
@@ -283,7 +283,7 @@ jobs:
             || { echo "::error::Artifact $ARTIFACT_ID is not the bytes the signing job uploaded."; exit 1; }
           unzip -q .tmp/verify/releases.zip -d .tmp/verify/releases
           echo "ARTIFACT_DIGEST=$digest" >> "$GITHUB_ENV"
-      # The plan: every published theme at its version at this commit, the key IDs the pinned Builder trusts, and the
+      # The plan: every published theme at its version at this commit, the key IDs the pinned Studio trusts, and the
       # catalogue as the `themes` job read it when it chose what to build.
       - name: The plan
         env:
@@ -293,7 +293,7 @@ jobs:
           npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/published.ts > .tmp/verify/published.json
           test -n "$KEY_ID" || { echo "::error::The signing job names no key ID."; exit 1; }
           jq -e --arg id "$KEY_ID" '.trustedKeyIds | index($id)' .tmp/verify/published.json > /dev/null \
-            || { echo "::error::The pinned Builder does not trust $KEY_ID."; exit 1; }
+            || { echo "::error::The pinned Studio does not trust $KEY_ID."; exit 1; }
           printf '%s\n' "$CATALOGUE" > .tmp/verify/catalogue.json
           jq -e 'type == "object"' .tmp/verify/catalogue.json > /dev/null || { echo "::error::The themes job gave no catalogue snapshot."; exit 1; }
       - name: Verify the signed releases against the plan

@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Posts: the newest entries of a collection, in one of the layouts a collection's index offers (Full post aside: a
-	 * placed list carries each entry's excerpt, not its text). The Builder fills `items` from the collection, category,
+	 * placed list carries each entry's excerpt, not its text). Studio fills `items` from the collection, category,
 	 * tag and count chosen. A picture shelf follows the shop, with the same portrait crop.
 	 */
 	import { has, isDate } from '../runtime/util.js';

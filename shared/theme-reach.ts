@@ -1,7 +1,7 @@
 /**
  * Which published themes a change reaches, for pull request CI, which draws the kit covers and full-length captures of
  * those themes alone (scripts/kit-picture-themes.ts, scripts/kit-pictures.ts). It reads files and imports only, never a
- * theme or the Builder, so a pull request that reaches no theme is answered without either.
+ * theme or Studio, so a pull request that reaches no theme is answered without either.
  *
  * A theme is reached by a change to:
  * - anything in its own folder (`themes/<id>/`), which its build reads with fs as well as importing: its components,
@@ -9,8 +9,8 @@
  * - any file of this repository its `index.ts` imports, followed through relative imports and this repository's own
  *   aliases (`@themes/*`): the shared helpers it is built with, another theme's files it borrows;
  * - its line in PUBLISHED_THEMES, when the change publishes it;
- * - anything every release's pictures are drawn with (DRAWING_ENTRIES and what they import, GLOBAL_INPUTS): the
- *   Builder pin, the installed packages (fonts, Chromium, the image encoder), the aliases, the drawing code, the
+ * - anything every release's pictures are drawn with (DRAWING_ENTRIES and what they import, GLOBAL_INPUTS):
+ *   the Studio pin, the installed packages (fonts, Chromium, the image encoder), the aliases, the drawing code, the
  *   release's call to it.
  *
  * A theme's sample pictures are read from its own folder (tests/kit-pictures.test.ts holds every published theme to
@@ -25,7 +25,7 @@ import ts from 'typescript';
 import { moduleSpecifiers, resolveRelative } from './imports';
 
 /**
- * Changed paths that reach every published theme's pictures: the Builder pin, the installed packages, the aliases, and
+ * Changed paths that reach every published theme's pictures: Studio pin, the installed packages, the aliases, and
  * the release's own way of drawing them (shared/build.ts, shared/previews.ts), which the pull request check does not
  * run but a release does.
  */
@@ -66,7 +66,7 @@ export function publishedFolders(source: string, file = REGISTRY): string[] {
   });
 }
 
-/** This repository's own import aliases (`@themes/` → `themes/`), from tsconfig.json; the Builder's come with its pin. */
+/** This repository's own import aliases (`@themes/` → `themes/`), from tsconfig.json; Studio's come with its pin. */
 function localAliases(top: string): [string, string][] {
   const file = join(top, 'tsconfig.json');
   const { config, error } = ts.readConfigFile(file, ts.sys.readFile);

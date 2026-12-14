@@ -9,7 +9,7 @@ import { styles } from './styles';
 const escape = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-// A higher rating leads: the signed index's, as the Builder orders by it (catalogue/editorial.json, #195), never shown.
+// A higher rating leads: the signed index's, as Studio orders by it (catalogue/editorial.json, #195), never shown.
 // The stable sort keeps catalogue order on ties, with any unrated themes last.
 const score = (theme: CatalogueTheme) => theme.rating ?? -1;
 
@@ -214,22 +214,22 @@ export function renderPage(index: CatalogueIndex | null): string {
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free website themes · SiteOrigin Builder</title>
-<meta name="description" content="Browse free website themes for SiteOrigin Builder. Preview site kits on desktop and mobile and download a theme for your next project.">
+<title>Free website themes · SiteOrigin Studio</title>
+<meta name="description" content="Browse free website themes for SiteOrigin Studio. Preview site kits on desktop and mobile and download a theme for your next project.">
 <style>${styles}</style>
 </head>
 <body>
 <header class="wrap">
-  <a class="brand" href="/">${brand}<span>SiteOrigin <span>Builder</span></span></a>
-  <nav aria-label="Builder">
+  <a class="brand" href="/">${brand}<span>SiteOrigin <span>Studio</span></span></a>
+  <nav aria-label="Studio">
     <a href="#install">How to install</a>
-    <a class="button" href="https://github.com/siteorigin/builder#try-it">Get Builder ${arrow}</a>
+    <a class="button" href="https://github.com/siteorigin/builder#try-it">Get Studio ${arrow}</a>
   </nav>
 </header>
 <main class="wrap">
   <div class="hero">
     <h1>Find your website theme</h1>
-    <p>Explore free, customizable themes for SiteOrigin Builder.</p>
+    <p>Explore free, customizable themes for SiteOrigin Studio.</p>
     ${themes.length ? `<search>
       ${magnifier}
       <input type="search" aria-label="Search themes" placeholder="Search themes or site types" autocomplete="off">
@@ -239,12 +239,12 @@ export function renderPage(index: CatalogueIndex | null): string {
   ${themes.length ? gallery(themes) : `<p class="notice">${message}</p>`}
   <section id="install" tabindex="-1">
     <h2>How to install a theme</h2>
-    <p>Start a new project in SiteOrigin Builder and choose a theme. Builder installs it for you.</p>
-    <p>To install a download, open <strong>Settings → Themes</strong> in Builder. Select <strong>Choose file…</strong> and open the <strong>.sopack</strong> file.</p>
+    <p>Start a new project in SiteOrigin Studio and choose a theme. Studio installs it for you.</p>
+    <p>To install a download, open <strong>Settings → Themes</strong> in Studio. Select <strong>Choose file…</strong> and open the <strong>.sopack</strong> file.</p>
   </section>
 </main>
 <footer class="wrap">
-  <span>SiteOrigin Builder${index ? ` · Catalogue updated ${escape(index.issuedAt.slice(0, 10))}` : ''}</span>
+  <span>SiteOrigin Studio${index ? ` · Catalogue updated ${escape(index.issuedAt.slice(0, 10))}` : ''}</span>
   <nav aria-label="Catalogue"><a href="/themes.json">Catalogue JSON</a><a href="/index.json">Signed index</a><a href="https://github.com/siteorigin/studio-themes">GitHub ${arrow}</a></nav>
 </footer>
 ${themes.length ? `<script>${galleryScript}</script>` : ''}

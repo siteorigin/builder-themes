@@ -2,14 +2,14 @@
  * What a published theme's release offers, as its release record (`release.json`, scripts/sopack-run.ts) lists it for
  * the theme catalogue: its site kits, style variations, fonts and content counts, read from the release's own signed
  * `pack.json`, so the catalogue describes exactly what the download holds; and the covers and full-length captures of
- * its kits' pages, which travel beside the release, never in it (the Builder's writeCovers and writeCaptures), each
- * checked against the Builder's list of them, which names the release's manifest digest.
+ * its kits' pages, which travel beside the release, never in it (Studio's writeCovers and writeCaptures), each
+ * checked against Studio's list of them, which names the release's manifest digest.
  *
- * It is the Builder's catalogue index entry for the release's contents (CatalogueOffers, @catalogue/catalogue-index),
+ * It is Studio's catalogue index entry for the release's contents (CatalogueOffers, @catalogue/catalogue-index),
  * field for field, except that a cover or render, and each of its smaller sizes, names its file (its path beside the
  * release, and in the record's folder, where it is copied) where the index has the URL it is published at, and lists
  * its smaller sizes even when there are none. Kits, pages, variations, covers and
- * renders keep the Builder's order.
+ * renders keep Studio's order.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, statSync } from 'node:fs';
@@ -39,7 +39,7 @@ export type ReleasePictureSize = Omit<CataloguePictureSize, 'url'> & { file: str
 
 /**
  * A cover as the record lists it: the index's, with its file beside the release in place of its published URL, and each
- * of its smaller sizes (the Builder's smallerSizes, siteorigin/builder#5652) likewise.
+ * of its smaller sizes (Studio's smallerSizes, siteorigin/builder#5652) likewise.
  */
 export type ReleaseCover = Omit<CatalogueCover, 'url' | 'sizes'> & { file: string; sizes: ReleasePictureSize[] };
 
@@ -66,7 +66,7 @@ function tokenFonts(manifest: PackManifest): string[] {
   const names = new Set<string>();
   for (const variation of [undefined, ...(manifest.styleVariations ?? [])]) {
     for (const id of fontTokens) {
-      // The first family of the stack is the font it is set in, compared as the Builder compares them; the rest are
+      // The first family of the stack is the font it is set in, compared as Studio compares them; the rest are
       // fallbacks.
       const stack = resolve(manifest, variation?.tokens, id);
       const font = stack === undefined ? undefined : manifest.fonts.find((f) => stackLeadsWith(stack, f.family));
@@ -123,7 +123,7 @@ export function releaseOffers(manifest: PackManifest): PackOffers {
 }
 
 /**
- * What the release brings, counted as the Builder counts an installed theme's (Settings → Themes, MyThemes.tsx): its
+ * What the release brings, counted as Studio counts an installed theme's (Settings → Themes, MyThemes.tsx): its
  * components, shell parts (header, footer) aside, its page layouts and its patterns.
  */
 export function releaseCounts(manifest: PackManifest): CatalogueCounts {
@@ -134,7 +134,7 @@ export function releaseCounts(manifest: PackManifest): CatalogueCounts {
   };
 }
 
-/** One picture as the Builder lists it beside a release (writeCovers, writeCaptures). */
+/** One picture as Studio lists it beside a release (writeCovers, writeCaptures). */
 interface ListedPicture {
   kit: string;
   page: string;
@@ -155,7 +155,7 @@ interface PictureKind {
   folder: 'covers' | 'captures';
   index: string;
   what: 'cover' | 'capture';
-  /** Where the Builder keeps the picture of a kit page on a screen in a style, at its full size or one of its smaller widths. */
+  /** Where Studio keeps the picture of a kit page on a screen in a style, at its full size or one of its smaller widths. */
   fileOf: (kit: string, page: string, viewport: 'desktop' | 'phone', variation?: string, width?: number) => string;
   /** Why a picture of this size in pixels is not one, or null. */
   sizeProblem: (c: ListedPicture) => string | null;
@@ -184,12 +184,12 @@ const CAPTURES: PictureKind = {
 };
 
 /**
- * One kind of kit picture the Builder's pack build writes beside a release into `dir` (`<index>` and `<folder>/…`,
+ * One kind of kit picture Studio's pack build writes beside a release into `dir` (`<index>` and `<folder>/…`,
  * writeCovers or writeCaptures), checked and listed as the catalogue lists them: the list must name this release (its
  * theme, version and manifest digest), and each picture must be of a page of a kit `offers` lists, in the kit's own
- * style or another of the theme's style variations, once, at the file the Builder names it, a plain WebP file in the
+ * style or another of the theme's style variations, once, at the file Studio names it, a plain WebP file in the
  * folder with its listed size, SHA-256 and pixel size, within what the catalogue may list; and so must each of its
- * smaller sizes, at exactly the widths the Builder makes it in (smallerSizes) and as tall as each makes it. Throws
+ * smaller sizes, at exactly the widths Studio makes it in (smallerSizes) and as tall as each makes it. Throws
  * naming what is wrong.
  */
 function listedPictures(kind: PictureKind, dir: string, release: { id: string; version: string; digest: string }, offers: Pick<ReleaseOffers, 'siteKits' | 'styleVariations'>): (ListedPicture & { seen: string })[] {
@@ -219,7 +219,7 @@ function listedPictures(kind: PictureKind, dir: string, release: { id: string; v
     seen.add(at);
     const shown = `${c.kit}/${c.page} on a ${c.viewport}${c.variation ? ` in ${c.variation}` : ''}`;
     /**
-     * One file of the picture, at its full size or the smaller `width`, checked: where the Builder names it, inside the
+     * One file of the picture, at its full size or the smaller `width`, checked: where Studio names it, inside the
      * folder, a plain file (never a link out of the folder), within what the app fetches for one picture, the size and
      * SHA-256 the list gives it, and a whole WebP picture of the pixel size it lists.
      */
@@ -236,7 +236,7 @@ function listedPictures(kind: PictureKind, dir: string, release: { id: string; v
       const bytes = readFileSync(path);
       const sum = sha256(bytes);
       if (bytes.length !== f.size || sum !== f.sha256) throw new Error(`${f.file} is not the file ${index} lists.`);
-      // A whole WebP picture, as the Builder's loader checks one: its RIFF length is the file's, and its first chunk, which
+      // A whole WebP picture, as Studio's loader checks one: its RIFF length is the file's, and its first chunk, which
       // says its size, is inside the file (webpPixels).
       const whole = bytes.length >= 12 && bytes.subarray(0, 4).toString('latin1') === 'RIFF' && bytes.subarray(8, 12).toString('latin1') === 'WEBP' && bytes.readUInt32LE(4) + 8 === bytes.length;
       const size = whole ? webpPixels(bytes) : null;
@@ -247,14 +247,14 @@ function listedPictures(kind: PictureKind, dir: string, release: { id: string; v
     const main = checked(c);
     const wrong = kind.sizeProblem(c);
     if (wrong) throw new Error(wrong);
-    // Every smaller width the Builder makes the picture in, narrowest first, each as tall as that width makes it: one
-    // missing would leave a place fetching a wider picture than it fills, and an extra one is not the Builder's.
+    // Every smaller width Studio makes the picture in, narrowest first, each as tall as that width makes it: one
+    // missing would leave a place fetching a wider picture than it fills, and an extra one is not Studio's.
     const want = smallerSizes(c.viewport, c);
     const sizes: unknown = c.sizes;
-    if (!Array.isArray(sizes)) throw new Error(`${index} lists the ${what} of ${shown} with no smaller sizes: build it with the pinned Builder.`);
+    if (!Array.isArray(sizes)) throw new Error(`${index} lists the ${what} of ${shown} with no smaller sizes: build it with the pinned Studio.`);
     const widths = (list: unknown[]) => list.map((s) => (s && typeof s === 'object' ? `${(s as { width?: unknown }).width}×${(s as { height?: unknown }).height}` : String(s))).join(', ') || 'none';
     if (sizes.length !== want.length || want.some((w, n) => !sizes[n] || sizes[n].width !== w.width || sizes[n].height !== w.height))
-      throw new Error(`${index} lists the ${what} of ${shown} at the smaller sizes ${widths(sizes)}; the Builder makes it at ${widths(want)}.`);
+      throw new Error(`${index} lists the ${what} of ${shown} at the smaller sizes ${widths(sizes)}; Studio makes it at ${widths(want)}.`);
     const smaller = (sizes as ListedPicture['sizes']).map((s) => checked(s, s.width));
     return {
       kit: c.kit,
@@ -277,10 +277,10 @@ function listedPictures(kind: PictureKind, dir: string, release: { id: string; v
 const recorded = ({ seen: _seen, ...c }: ListedPicture & { seen: string }): ReleaseCover & ReleaseRender => c;
 
 /**
- * The covers of a release's kit pages, as the Builder's pack build writes them beside it into `dir` (`covers.json` and
+ * The covers of a release's kit pages, as Studio's pack build writes them beside it into `dir` (`covers.json` and
  * `covers/…`, writeCovers), checked as listedPictures checks them and listed as the catalogue lists them. A theme with
  * no site kit has nothing for the catalogue to show, and every kit `offers` lists needs a desktop and a phone cover of
- * each of its pages in its own style and in each other of the theme's style variations (the Builder draws a kit's
+ * each of its pages in its own style and in each other of the theme's style variations (Studio draws a kit's
  * covers all or none, in every style): otherwise this throws, naming what is lacking.
  */
 export function releaseCovers(dir: string, release: { id: string; version: string; digest: string }, offers: Pick<ReleaseOffers, 'siteKits' | 'styleVariations'>): ReleaseCover[] {
@@ -303,7 +303,7 @@ export function releaseCovers(dir: string, release: { id: string; version: strin
 }
 
 /**
- * The full-length captures of a release's kit pages, as the Builder's pack build writes them beside it into `dir`
+ * The full-length captures of a release's kit pages, as Studio's pack build writes them beside it into `dir`
  * (`captures.json` and `captures/…`, writeCaptures), checked as listedPictures checks them and listed as the catalogue
  * lists them: every page of every kit `offers` lists must have a desktop and a phone capture in the kit's own style. A
  * capture in another style is carried with its `variation`. Throws naming what is wrong.
@@ -342,7 +342,7 @@ export function catalogueOffers({ covers, renders, ...rest }: ReleaseOffers, url
 /**
  * Why the catalogue index could not list a release that offers `offers`, or null when it could: the offers, with a
  * stand-in URL for each file and stand-ins for what the index adds (when it was published, the app versions it runs in),
- * put through the Builder's own reading of an index (parseCatalogueIndex), so a record it would refuse is never
+ * put through Studio's own reading of an index (parseCatalogueIndex), so a record it would refuse is never
  * written. The index generated from the records is checked again with its real URLs when it is signed.
  */
 export function offersProblem(release: { id: string; name: string; version: string; format: number; schemaVersion: number; manifestDigest: string; offers: ReleaseOffers }): string | null {

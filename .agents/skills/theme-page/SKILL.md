@@ -1,7 +1,7 @@
 ---
 name: theme-page
 description: >-
-  Create or improve a SiteOrigin Builder theme's page, kit, pattern, page layout, collection, connected
+  Create or improve a SiteOrigin Studio theme's page, kit, pattern, page layout, collection, connected
   list, navigation, sample imagery or variation. Use when the job is a specific site or journey within a
   theme, including the content stage of a new theme. Covers composition, copy, data, pictures and links.
 ---
@@ -80,7 +80,7 @@ npm run showcase -- --theme pavilion --starter conference
   other looks. Inspect a gallery cover and the full page separately.
 - Use [theme-audit](../theme-audit/SKILL.md) on the built site. [Pavilion's four authored pages](../../../docs/research/README.md#what-the-captures-showed)
   become eighteen routes once sessions, speakers and categories are generated. Record the actual coverage.
-- Use [builder-test](../builder-test/SKILL.md) for affected imports, edits and exports. Include and omit
+- Use [studio-test](../studio-test/SKILL.md) for affected imports, edits and exports. Include and omit
   sample pictures. Verify connected changes in an actual project. Do not send a live form, create a booking
   or place an order to demonstrate the UI.
 - Run the [affected checks](../../../docs/CREATION.md#choose-the-checks). Return the route, viewing

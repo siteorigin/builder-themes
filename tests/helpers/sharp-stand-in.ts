@@ -1,11 +1,11 @@
 /**
- * A stand-in for sharp in the tests that make theme releases: the Builder's buildPackMedia encodes each sample picture
- * to WebP with sharp, and the Builder's own tests cover that encoder. Here each picture becomes the smallest file the
+ * A stand-in for sharp in the tests that make theme releases: Studio's buildPackMedia encodes each sample picture
+ * to WebP with sharp, and Studio's own tests cover that encoder. Here each picture becomes the smallest file the
  * pack loader accepts as WebP (a RIFF container with an extended header giving its size), at the source's own size,
  * so the tests need no native image library. Used with `vi.mock('sharp', () => import('./helpers/sharp-stand-in'))`.
  *
  * It has no pixels: a browser could not show it. The tests check what a release lists and that the loader accepts
- * it; the Builder's own tests and its `npm run build:packs` encode real pictures.
+ * it; Studio's own tests and its `npm run build:packs` encode real pictures.
  */
 import { imageSize } from '../../shared/media';
 

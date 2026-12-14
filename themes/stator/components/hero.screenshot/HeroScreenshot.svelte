@@ -378,7 +378,7 @@
 		object-fit: cover;
 		object-position: left top;
 	}
-	/* Quiet empty state: the frame holds a mono label instead of the Builder's bare icon. The runtime's placeholder styles
+	/* Quiet empty state: the frame holds a mono label instead of Studio's bare icon. The runtime's placeholder styles
 	   itself with one class, so these rules take two to follow the frame's size and ground. */
 	/* design-lint-allow selector-weight: restyles the runtime's own placeholder, which sets its box with one class */
 	:where(.hero__frame) :global(.hero__media.so-img--placeholder) {

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * The Builder picks one published entry, optionally pinned. Leave the section
+	 * Studio picks one published entry, optionally pinned. Leave the section
 	 * available on the canvas while the collection is empty. On a public page keep
 	 * only a deliberate empty message or the page heading.
 	 */

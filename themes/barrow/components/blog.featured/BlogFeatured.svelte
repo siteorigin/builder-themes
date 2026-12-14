@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Featured post: the newest entry of a collection, shown large. The Builder fills `items` with that one entry from
+	 * Featured post: the newest entry of a collection, shown large. Studio fills `items` with that one entry from
 	 * the collection, category and tag chosen, or with the pinned article.
 	 */
 	import { has, isDate } from '../runtime/util.js';

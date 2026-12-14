@@ -12,8 +12,8 @@
  *   and take no column span or start, and no width, of their own, which would fight the split; and it says how it
  *   sizes them: `tracks`, on a part laid out as a grid, or `space`, on one laid out as flex or grid.
  *
- * What the Builder's loader already checks of a manifest (names, bounds, presets) it checks through the pinned
- * Builder; this is what only the markup and the stylesheet can tell.
+ * What Studio's loader already checks of a manifest (names, bounds, presets) it checks through the pinned
+ * Studio; this is what only the markup and the stylesheet can tell.
  */
 import { parse } from 'svelte/compiler';
 import { readStylesheet, splitSelectors, withoutArguments, type CssDeclaration, type Stylesheet } from './css-source';

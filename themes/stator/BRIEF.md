@@ -182,7 +182,7 @@ Adopted:
   and a changelog as a dated, vertical list with a version and a short summary.
 
 Rejected: purple and indigo gradients, sparkle icons, glassmorphism, icon-in-a-tile cards, kicker pills, side-stripes,
-scroll-jacking, a serif display (Foundation's), Geist and other fonts the Builder does not bundle.
+scroll-jacking, a serif display (Foundation's), Geist and other fonts Studio does not bundle.
 
 ## Design-trends package
 
@@ -217,7 +217,7 @@ Scenarios to check: the product with one screenshot, the AI product with no live
 - The AI kit launches with a free trial; the Waitlist page layout (`landing`) turns it into a waitlist. Plan prices are
   placeholders and say so.
 - Store links are placeholders on a reserved example domain. Official store badge artwork cannot be bundled.
-- JetBrains Mono is declared by the theme because the Builder's built-in list lacks it.
+- JetBrains Mono is declared by the theme because Studio's built-in list lacks it.
 
 ## Progress
 

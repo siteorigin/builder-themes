@@ -29,7 +29,7 @@ export const BARROW_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `brand-text-${bg.slice(6)}`, use: `Brand-colored links on ${label}`, fg: 'color.brand', bg, state: 'rest', group: 'brand-text', fixable: false })),
   // The secondary button: its text at rest and over its hover tint, and its edge (3:1, as a field's edge), on the three
   // light grounds. Untouched its text is the text around it (Primary text on these grounds) and its edge a shade of its
-  // text, which the Builder measures as such (BUTTON_INK in its contrast.ts). On dark and brand grounds they follow the
+  // text, which Studio measures as such (BUTTON_INK in its contrast.ts). On dark and brand grounds they follow the
   // text there.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `secondary-button-${bg.slice(6)}`, use: `Secondary button text on ${label}`, fg: 'color.button-secondary', bg, state: 'rest', group: 'secondary-button' })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `secondary-button-hover-${bg.slice(6)}`, use: `Secondary button text on hover on ${label}`, fg: 'color.button-secondary', bg: { mix: ['color.button-secondary', 6, bg] }, state: 'hover', group: 'secondary-button' })),
@@ -47,7 +47,7 @@ export const BARROW_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-footer-links', use: 'Footer links and small print on dark panels', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark', opacity: 0.72 },
   { id: 'light-footer-links', use: 'Footer links and small print on light panels', fg: 'color.text', bg: 'color.surface-alt', state: 'rest', group: 'text', opacity: 0.86 },
   // A transparent product card reads on the page. Prices follow its text until a look or an owner
-  // gives them their own colour. The Builder skips currentColor and starts measuring on that first edit.
+  // gives them their own colour. Studio skips currentColor and starts measuring on that first edit.
   { id: 'product-title', use: 'Product names and quick add buttons on product cards', fg: 'color.text', bg: 'color.product-card', state: 'rest', group: 'text' },
   { id: 'product-meta', use: 'Vendors and regular prices on product cards', fg: 'color.muted', bg: 'color.product-card', state: 'rest', group: 'muted' },
   { id: 'product-price', use: 'Prices on product cards', fg: 'color.price', bg: 'color.product-card', state: 'rest', group: 'price' },

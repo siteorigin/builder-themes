@@ -1,4 +1,4 @@
-/** Keep source discovery scoped to the authored project and the pinned Builder. */
+/** Keep source discovery scoped to the authored project and the pinned Studio. */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +11,7 @@ const SOURCE_DIRS = ['themes', 'shared', 'scripts', 'tests'];
 const git = (...args: string[]) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' });
 
 describe('repository boundaries', () => {
-  it('keeps the public Builder as the only submodule', () => {
+  it('keeps the public Studio as the only submodule', () => {
     const settings = git('config', '--file', '.gitmodules', '--get-regexp', '^submodule\\..*\\.(path|url)$')
       .trim()
       .split('\n')

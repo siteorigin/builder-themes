@@ -3,7 +3,7 @@
  * differs from the component's own defaults (its sample copy stays the component's), `{pageTitle}` is the new page's
  * title, and `pageLink('<key>')` reaches the project's page at `/<key>/` (`home`: Home), or no link when there is none.
  *
- * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
+ * The first six keep their IDs: Studio's Add page, its assistant and the posts importer ask for them by name.
  * The rest are the pages a shop adds: a shop front, a category, a product, delivery and returns, size and care, guides.
  * None names a price, a stock level or a delivery time: those belong to the store.
  */

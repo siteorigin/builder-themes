@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * One pinned or recent article. The Builder supplies the entries.
+	 * One pinned or recent article. Studio supplies the entries.
 	 * Each card has one link, named by its title. The reading cue belongs to that link.
 	 */
 	import { has, isDate } from '../runtime/util.js';
