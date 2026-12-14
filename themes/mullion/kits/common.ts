@@ -5,8 +5,20 @@
  */
 import { sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { KitCollection } from '@catalogue/content';
 
 export const NO_LINK = { type: 'none', target: '' };
+
+type KitEntry = KitCollection['entries'][number];
+
+/**
+ * A project with an ID of its own, so a picture's caption elsewhere in the kit can name it and lead to its page. The
+ * kit type leaves an entry's ID out; Studio makes the entry under this one (`en_` and 4 to 32 letters or digits).
+ */
+export const entry = (entryId: string, e: KitEntry): KitEntry => ({ ...e, entryId }) as KitEntry;
+
+/** A link to the page of the project with that ID: it follows the project wherever the collection moves it. */
+export const entryLink = (entryId: string) => ({ type: 'entry', target: entryId }) as const;
 
 /** A short answer or form notice, as a single paragraph in the text editor. */
 export const paragraph = (text: string) => [{ type: 'p', spans: [{ text }] }];

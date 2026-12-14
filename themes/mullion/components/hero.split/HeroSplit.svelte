@@ -755,6 +755,13 @@
 			height: 0;
 			min-height: 100%;
 		}
+		/* Whole, on a mat, the work is never cut, so the words never stand on it either: it keeps to the mat beside
+		   the panel, short of it by the panel's column and the margin past it, whatever padding the mat is given.
+		   The grid is as wide as the section's measure, so its column is worked out from that. */
+		:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) .hero__figure) :global(.hero__media) {
+			justify-self: start;
+			width: calc(100% - min(0.65 * min(100cqi, var(--so-container-content)), var(--hero-cover-panel) * 1rem) + var(--hero-edge));
+		}
 		.hero__content:where(.hero--layout-cover:has(.hero__plate) *) {
 			display: flex;
 			position: relative;

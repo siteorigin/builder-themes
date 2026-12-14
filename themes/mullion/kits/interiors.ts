@@ -6,7 +6,10 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue } from './common';
+import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue, entry, entryLink } from './common';
+
+/** The room the opening picture shows, which its caption leads to. */
+const BLUE_LANDING = 'en_mullionbluelanding';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
@@ -47,7 +50,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           secondaryLink: NO_LINK,
           image: sampleImage('in-landing-1', 'A stair landing with a cobalt blue wall, an oxblood red stair and one bentwood chair'),
           captionTitle: 'Blue Landing',
-          captionLink: NO_LINK,
+          captionLink: entryLink(BLUE_LANDING),
           caption: 'Concept interior, 2026',
           detail: sampleImage('in-pink-seat', 'A worn dark green armchair against a rose pink wall, half in sun'),
           detailCaption: 'Reading Room, one pink and one green chair'
@@ -363,7 +366,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             },
             body: 'Everything that stores, cooks or washes is behind one colour, so there is one thing to look at from the sofa and nothing to tidy. The lamp is the only blue in the room. It hangs where you stand to cook.'
           },
-          {
+          entry(BLUE_LANDING, {
             title: 'Blue Landing',
             terms: { categories: ['living'] },
             publishedAt: '2026-01-30',
@@ -383,7 +386,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               ])
             },
             body: 'A study for the part of a house people only pass through. Two colours and the sun do the work, and the chair gives anyone a reason to stop.'
-          },
+          }),
           {
             title: 'Garden Flat',
             terms: { categories: ['living'] },
