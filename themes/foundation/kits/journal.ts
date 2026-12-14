@@ -250,17 +250,21 @@ const ON_PAPER = 'box-shadow: 0 0 0 1px color-mix(in srgb, var(--so-color-text) 
 /**
  * The drawer the notes used to stay in, pulled open: the first thought of each stands up out of it, struck out, and is the
  * way to the note that says what was done instead. A note with no first thought shows its title.
+ *
+ * A later slip lies over the one before it, and focus cannot raise a slip, so the focus ring is drawn inside the paper,
+ * further in than the overlap reaches. Overlap and inset are in px, as the padding around the words is, so enlarged
+ * text moves neither.
  */
 function drawer(b: ContentBuilder): string {
   const slip = b.el('slip', 'article', {
     name: 'Slip of paper',
     link: { $item: 'entryLink' },
     styles: {
-      base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0px', minHeight: '18rem', textStyle: tok('text.body'), paddingInlineStart: tok('space.lg'), paddingInlineEnd: tok('space.xl'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), background: tok('color.surface'), color: tok('color.text'), radius: tok('radius.picture'), textDecorationLine: 'none', marginInlineEnd: '-1rem', rotate: -2.5, customCss: `flex: 1 1 0; ${ON_PAPER}`, translateY: '1.5rem' },
+      base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0px', minHeight: '18rem', textStyle: tok('text.body'), paddingInlineStart: tok('space.lg'), paddingInlineEnd: tok('space.xl'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), background: tok('color.surface'), color: tok('color.text'), radius: tok('radius.picture'), textDecorationLine: 'none', marginInlineEnd: '-8px', rotate: -2.5, customCss: `flex: 1 1 0; ${ON_PAPER}`, translateY: '1.5rem' },
       'base:hover': { translateY: '0.25rem', background: 'color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface))' },
-      'base:focus': { translateY: '0.25rem', zIndex: 1, outlineOffset: '-6px' },
-      tablet: { minHeight: '14rem', paddingInlineStart: tok('space.sm'), paddingInlineEnd: tok('space.md'), paddingBlockStart: tok('space.md') },
-      phone: { minHeight: '0px', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), paddingBlockStart: tok('space.md'), paddingBlockEnd: '2.25rem', marginInlineEnd: '0px', marginBlockEnd: '-1rem', rotate: -1.5, customCss: 'flex: none', translateY: '0.75rem' }
+      'base:focus': { translateY: '0.25rem', outlineOffset: '-12px' },
+      tablet: { minHeight: '14rem', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), paddingBlockStart: tok('space.md') },
+      phone: { minHeight: '0px', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), paddingBlockStart: tok('space.md'), paddingBlockEnd: '2.25rem', marginInlineEnd: '0px', marginBlockEnd: '-8px', rotate: -1.5, customCss: 'flex: none', translateY: '0.75rem' }
     }
   }, [
     b.text('slip-crossed', 'p', { $item: 'field.crossedOut' }, { name: 'First thought', when: { $item: 'field.crossedOut' }, styles: { base: { ...BY_HAND, fontSize: 'clamp(1.375rem, 2.7vw, 2.25rem)', lineHeight: '1.2', textDecorationThickness: '2px', textDecorationLine: 'line-through', customCss: 'text-wrap: balance' }, phone: { fontSize: '1.5rem', lineHeight: '1.3' } } }),
@@ -270,7 +274,7 @@ function drawer(b: ContentBuilder): string {
   return b.el('drawer', 'section', { name: 'The drawer', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section'), overflow: 'hidden' }, phone: { paddingBlockEnd: tok('space.3xl') } } }, [
     b.el('drawer-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: '0px', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
       b.text('drawer-title', 'h2', 'All our first thoughts went in a drawer', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), maxWidth: '14em', paddingBlockEnd: tok('space.xl') } } }),
-      b.el('slips-row', 'div', { name: 'In the drawer', styles: { base: { layout: 'row', gap: '0px', align: 'stretch', paddingInlineStart: tok('space.xl'), paddingInlineEnd: 'calc(var(--so-space-xl) + 1rem)', marginBlockEnd: '-1.5rem', textStyle: tok('text.h3'), color: tok('color.brand'), fontStyle: 'italic', fontWeight: '400', lineHeight: '6rem' }, tablet: { paddingInlineStart: tok('space.md'), paddingInlineEnd: 'calc(var(--so-space-md) + 1rem)' }, phone: { layout: 'stack', gap: '0px', align: 'stretch', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), marginBlockEnd: '0px' } } }, ['slips']),
+      b.el('slips-row', 'div', { name: 'In the drawer', styles: { base: { layout: 'row', gap: '0px', align: 'stretch', paddingInlineStart: tok('space.xl'), paddingInlineEnd: 'calc(var(--so-space-xl) + 8px)', marginBlockEnd: '-1.5rem', textStyle: tok('text.h3'), color: tok('color.brand'), fontStyle: 'italic', fontWeight: '400', lineHeight: '6rem' }, tablet: { paddingInlineStart: tok('space.md'), paddingInlineEnd: 'calc(var(--so-space-md) + 8px)' }, phone: { layout: 'stack', gap: '0px', align: 'stretch', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), marginBlockEnd: '0px' } } }, ['slips']),
       // Its front, in front of the papers, with the pull it opens by.
       b.el('drawer-front', 'div', { name: 'Drawer front', styles: { base: { layout: 'stack', gap: tok('space.xl'), align: 'center', background: tok('color.inverse'), color: tok('color.on-inverse'), paddingInline: tok('space.2xl'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.3xl'), radiusEndStart: '0.75rem', radiusEndEnd: '0.75rem', position: 'relative', customCss: 'box-shadow: inset 0 0.5rem 0 color-mix(in srgb, var(--so-color-on-inverse) 22%, var(--so-color-inverse))' }, phone: { paddingInline: tok('space.md'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), gap: tok('space.lg') } } }, [
         b.el('pull', 'div', { name: 'Pull', styles: { base: { width: '11rem', height: '1.25rem', radius: tok('radius.pill'), background: tok('color.accent') }, phone: { width: '7rem', height: '1rem' } } }, []),

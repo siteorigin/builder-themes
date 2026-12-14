@@ -28,7 +28,7 @@ const BROKEN = 'broken-fixture';
  * one of a component's (which Studio's check reads only in its bundled sections, so the themes' naming finds it).
  */
 const nowhere = (b: ContentBuilder) => [
-  b.el('nowhere', 'div', {}, [b.link('nowhere-button', { type: 'none', target: '' }, 'Go nowhere', 'primary')]),
+  b.el('nowhere', 'div', { styles: { 'base:focus': { zIndex: 1 } } }, [b.link('nowhere-button', { type: 'none', target: '' }, 'Go nowhere', 'primary')]),
   b.place('hero.split', { primaryLabel: 'Start nowhere', primaryLink: { type: 'none', target: '' } })
 ];
 
@@ -93,11 +93,11 @@ function expectFaults(problems: string[], ...faults: string[]): void {
 
 describe('a broken theme', () => {
   it('fails the layout check', () => {
-    expectFaults(layoutProblems(BROKEN, loaded.pageLayouts!), `${BROKEN}: the stranded layout: /layout-under-test/: `, `${BROKEN}: the stranded layout on a site without its pages: `, '"Go nowhere" goes nowhere', `${BROKEN}.hero.split.primaryLabel "Start nowhere" has no link`);
+    expectFaults(layoutProblems(BROKEN, loaded.pageLayouts!), `${BROKEN}: the stranded layout: /layout-under-test/: `, `${BROKEN}: the stranded layout on a site without its pages: `, '"Go nowhere" goes nowhere', `${BROKEN}.hero.split.primaryLabel "Start nowhere" has no link`, 'STYLE_STATE_PROPERTY');
   });
 
   it('fails the pattern check', () => {
-    expectFaults(patternProblems(BROKEN, loaded.patterns!), `${BROKEN}: the stranded pattern: /: `, '"Go nowhere" goes nowhere', 'primaryLabel "Start nowhere" has no link');
+    expectFaults(patternProblems(BROKEN, loaded.patterns!), `${BROKEN}: the stranded pattern: /: `, '"Go nowhere" goes nowhere', 'primaryLabel "Start nowhere" has no link', 'STYLE_STATE_PROPERTY');
   });
 
   it('fails the variation check, alone and over another', () => {
@@ -116,7 +116,8 @@ describe('a broken theme', () => {
       expectFaults(
         problems.filter((p) => p.startsWith(`${BROKEN}: the stranded kit ${run} sample pictures: `)),
         '"Go nowhere" goes nowhere',
-        'primaryLabel "Start nowhere" has no link'
+        'primaryLabel "Start nowhere" has no link',
+        'STYLE_STATE_PROPERTY'
       );
   });
 
