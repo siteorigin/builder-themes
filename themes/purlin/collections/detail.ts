@@ -449,11 +449,12 @@ function workCard(b: ContentBuilder): string {
     styles: { base: { textStyle: tok('text.h3'), customCss: 'text-underline-offset: 4px' }, 'base:groupHover': { textDecorationLine: 'underline', textDecorationThickness: '1.5px' } }
   });
   const line = b.text('line', 'p', { $item: 'excerpt' }, { name: 'What was done', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: '40em' } } });
-  // The card is one link; this cue says so at rest, in the words and arrow of the theme's text links.
-  const cue = b.text('cue', 'span', 'See the work →', {
-    name: 'Cue',
-    styles: { base: { textStyle: tok('text.small'), fontWeight: 600, color: tok('color.brand'), paddingBlockStart: tok('space.2xs'), marginBlockStart: 'auto' }, 'base:groupHover': { textDecorationLine: 'underline' } }
-  });
+  // The card is one link; this cue says so at rest, in the words and arrow of the theme's text links. The hover underline
+  // is the words' alone: the arrow is a span of its own beside them, which no underline of theirs reaches.
+  const cue = b.el('cue', 'span', { name: 'Cue', styles: { base: { textStyle: tok('text.small'), fontWeight: 600, color: tok('color.brand'), paddingBlockStart: tok('space.2xs'), marginBlockStart: 'auto', customCss: 'white-space: nowrap' } } }, [
+    b.text('cue-words', 'span', 'See the work', { name: 'Cue words', styles: { base: {}, 'base:groupHover': { textDecorationLine: 'underline' } } }),
+    b.text('cue-arrow', 'span', '→', { name: 'Cue arrow', styles: { base: { marginInlineStart: tok('space.2xs') } } })
+  ]);
   // The label fills the card, so the cues of a row of cards line up at its foot however the summaries wrap.
   const body = b.el('body', 'div', { name: 'Label', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex-grow: 1' } } }, [kind, title, line, cue]);
   const card = b.el(
@@ -571,7 +572,11 @@ function noteRow(b: ContentBuilder): string {
   ]);
   const title = b.text('title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-underline-offset: 4px' }, 'base:groupHover': { textDecorationLine: 'underline', textDecorationThickness: '1.5px' } } });
   const line = b.text('line', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: '34em' } } });
-  const cue = b.text('cue', 'span', 'Read the note →', { name: 'Cue', styles: { base: { textStyle: tok('text.small'), fontWeight: 600, color: tok('color.brand'), customCss: 'white-space: nowrap' }, 'base:groupHover': { textDecorationLine: 'underline' } } });
+  // The hover underline is the words' alone: the arrow is a span of its own beside them, which no underline of theirs reaches.
+  const cue = b.el('cue', 'span', { name: 'Cue', styles: { base: { textStyle: tok('text.small'), fontWeight: 600, color: tok('color.brand'), customCss: 'white-space: nowrap' } } }, [
+    b.text('cue-words', 'span', 'Read the note', { name: 'Cue words', styles: { base: {}, 'base:groupHover': { textDecorationLine: 'underline' } } }),
+    b.text('cue-arrow', 'span', '→', { name: 'Cue arrow', styles: { base: { marginInlineStart: tok('space.2xs') } } })
+  ]);
   const words = b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 0; min-width: 0' }, phone: { customCss: 'flex: none; min-width: 0' } } }, [meta, title, line]);
   // The words and the link to read on share what the picture leaves, or the whole row when a note has no picture.
   const copy = b.el('copy', 'div', { name: 'Words and link', styles: { base: { layout: 'row', align: 'center', gap: tok('space.xl'), customCss: 'flex: 1 1 0; min-width: 0' }, tablet: { gap: tok('space.lg') }, phone: { layout: 'stack', align: 'start', gap: tok('space.sm') } } }, [words, cue]);

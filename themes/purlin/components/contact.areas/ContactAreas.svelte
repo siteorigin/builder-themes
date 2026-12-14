@@ -434,7 +434,10 @@
 	}
 	/* A linked place carries an arrow at rest, in its own ink, so it reads as a way on without a resting underline. */
 	:where(.areas__name) :global(.areas__name-link) { color: inherit; text-decoration: none; text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
-	.areas__go::after { content: '→'; content: '→' / ''; margin-inline-start: var(--so-space-xs); font-weight: var(--so-text-h3-weight); }
+	/* The arrow is a box of its own, so the hover underline stays on the words. It counts no width, so it keeps to the last
+	   word's line however the name balances, and draws in the room the link keeps at its end. */
+	:where(.areas__name) :global(.areas__name-link:where(:has(.areas__go))) { padding-inline-end: calc(var(--so-space-xs) + 1em); }
+	.areas__go::after { content: '→'; content: '→' / ''; display: inline-block; contain: inline-size; white-space: nowrap; text-indent: var(--so-space-xs); font-weight: var(--so-text-h3-weight); }
 	.areas__go:where(:dir(rtl))::after { content: '←'; content: '←' / ''; }
 	:where(.areas__name) :global(.areas__name-link)::after { content: ''; position: absolute; inset: 0; }
 	@media (hover: hover) {
@@ -517,7 +520,7 @@
 	.areas__area:where(.areas--mapped *) { border: 0; padding-block: 0 var(--so-space-lg); padding-inline-start: calc(var(--areas-terminal) + var(--so-space-md)); grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-2xs); }
 	.areas__note:where(.areas--mapped *) { grid-row: auto; grid-column: 1; }
 	.areas__area:where(.areas--mapped *)::before { pointer-events: none; content: ''; position: absolute; inset-block: 1rem auto; inset-inline-start: calc((var(--areas-terminal) - var(--areas-wire)) / 2); width: var(--areas-wire); height: 100%; background: var(--areas-ink); }
-	.areas__go:where(.areas--mapped *)::after { font-size: 0.62em; margin-inline-start: 0.35em; }
+	.areas__go:where(.areas--mapped *)::after { font-size: 0.62em; text-indent: 0.35em; }
 	.areas__area:where(.areas--mapped .areas__list > :last-child)::before { display: none; }
 	.areas__terminal { pointer-events: none; position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: var(--areas-terminal); height: var(--areas-terminal); border: var(--areas-wire) solid var(--areas-ink); border-radius: var(--so-radius-pill); background: var(--areas-ground); }
 	.areas__terminal::after { content: ''; width: 0.75rem; height: 0.75rem; background: var(--areas-ink); clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%); rotate: var(--areas-bearing); }

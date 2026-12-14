@@ -98,7 +98,7 @@
 								{#if has(item.date)}<p data-so-text={so_text?.('items.date', item.id)} class={['folio__date', so_o?.date, so_oi?.[item.id]?.date]}><bdi>{item.date}</bdi></p>{/if}
 								{#if linked}
 									<SoLink link={item.link} appearance="plain" class="folio__open" aria-label={item.title}>
-										<span class="folio__arrow" aria-hidden="true">→</span>
+										<span class="folio__arrow" aria-hidden="true"></span>
 									</SoLink>
 								{/if}
 							</li>
@@ -282,6 +282,12 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+	}
+	/* The arrow is a box of its own inside the link's grid item, so the theme's hover underline never reaches it. */
+	.folio__arrow::before {
+		content: '→';
+		content: '→' / '';
+		display: inline-block;
 	}
 	:where(:global([dir='rtl']) .folio__row) .folio__arrow {
 		display: inline-block;

@@ -408,19 +408,27 @@
 	:where(.page-list--layout-two-columns) .page-list__arrow {
 		display: none;
 	}
+	/* A box of its own, so the hover underline stays on the words. It counts no width, so it keeps to the title's last
+	   line, and draws in the room the title keeps at its end. */
+	:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__link) {
+		/* The arrow's indent and glyph (1.25em) at its 0.8em size. */
+		padding-inline-end: calc(1.25em * 0.8);
+	}
 	:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__link::after) {
-		content: '\00a0\2192';
-		content: '\00a0\2192' / '';
-		/* Inline, so the no-break space holds the arrow to the title's last word. */
+		content: '\2192';
+		content: '\2192' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: 0.25em;
 		color: var(--page-list-soft);
 		font-family: var(--so-text-small-family);
 		font-size: 0.8em;
 		font-style: normal;
-		text-decoration: none;
 	}
 	:where(.page-list--layout-two-columns .page-list__card:dir(rtl)) :global(.page-list__link::after) {
-		content: '\00a0\2190';
-		content: '\00a0\2190' / '';
+		content: '\2190';
+		content: '\2190' / '';
 	}
 	:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__link:where(:focus-visible)::after) {
 		color: var(--page-list-hover);

@@ -247,8 +247,8 @@
 		min-width: 0;
 	}
 	:where(.notice__words) :global(.notice__back) {
-		display: inline-flex;
-		align-items: center;
+		display: inline-block;
+		align-content: center;
 		align-self: start;
 		margin-block-end: auto;
 		min-width: min(100%, 44px);
@@ -257,7 +257,9 @@
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-eyebrow-weight);
 	}
+	/* A box of its own, so the hover underline stays on the words. */
 	:where(.notice__words) :global(.notice__back)::before {
+		display: inline-block;
 		margin-inline-end: var(--so-space-xs);
 		content: '←';
 		content: '←' / '';

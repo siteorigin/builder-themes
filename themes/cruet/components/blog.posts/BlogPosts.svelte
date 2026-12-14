@@ -405,12 +405,18 @@
 		font-size: var(--so-text-body-size);
 	}
 	.posts__more {
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
 		color: var(--so-surface-ink, var(--so-color-brand));
 		font-weight: var(--so-text-eyebrow-weight);
 	}
+	/* The arrow is a box of its own, so the hover underline stays on the words. It counts no width,
+	   so it keeps to the last word's line, and draws in the room the cue keeps at its end. */
 	.posts__more::after {
 		content: '→' / '';
-		margin-inline-start: var(--so-space-xs);
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 	}
 	.posts__more:where(:dir(rtl))::after {
 		content: '←' / '';

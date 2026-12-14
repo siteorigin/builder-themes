@@ -179,13 +179,15 @@
 		color: var(--so-color-brand);
 	}
 	:where(.slide__line) :global(.slide__back) {
-		display: inline-flex;
-		align-items: center;
+		display: inline-block;
+		align-content: center;
 		min-width: min(100%, 44px);
 		min-height: 44px;
 		max-width: 100%;
 	}
+	/* A box of its own, so the hover underline stays on the words. */
 	:where(.slide__line) :global(.slide__back)::before {
+		display: inline-block;
 		margin-inline-end: var(--so-space-xs);
 		content: '←';
 		content: '←' / '';

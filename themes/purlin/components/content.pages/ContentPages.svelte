@@ -189,11 +189,14 @@
 	}
 	:where(.page-list__frame) :global(.page-list__image) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 	:where(.page-list__card) :global(a.page-list__title) {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		display: block;
+		align-content: center;
 		padding-block: var(--so-space-2xs);
-		gap: var(--so-space-sm);
+		/* The arrow's room: its gap and its glyph. */
+		padding-inline-end: calc(var(--so-space-sm) + 1em);
+		/* No narrower than its longest word and the arrow's room, so a word too long for the column carries the arrow past
+		   it, as the flex row did, rather than running under it. */
+		min-inline-size: min-content;
 		min-height: 44px;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -207,14 +210,20 @@
 		color: inherit;
 	}
 	/* The title's link covers the whole row. */
-	:where(.page-list__card) :global(a.page-list__title)::before { content: ''; position: absolute; inset: 0; z-index: 1; }
-	:where(.page-list__card) :global(a.page-list__title)::after {
+	:where(.page-list__card) :global(a.page-list__title)::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words. It comes first, so it
+	   sits at the first line's end; its margins cancel its width, so it is drawn in the room the title keeps at its end
+	   and the words' lines keep their whole measure. */
+	:where(.page-list__card) :global(a.page-list__title)::before {
 		content: '\2192';
 		content: '\2192' / '';
-		flex: none;
+		float: inline-end;
+		inline-size: 1em;
+		margin-inline: var(--so-space-sm) calc(-1em - var(--so-space-sm));
+		text-align: end;
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(:dir(rtl) .page-list__card) :global(a.page-list__title)::after { transform: scaleX(-1); }
+	:where(:dir(rtl) .page-list__card) :global(a.page-list__title)::before { content: '\2190'; content: '\2190' / ''; }
 	.page-list__text {
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

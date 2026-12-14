@@ -210,7 +210,9 @@
 	.logos__arrow {
 		color: var(--logos-mark);
 	}
+	/* A box of its own inside the arrow's flex item, so the link's underline stays on the words. */
 	.logos__arrow::before {
+		display: inline-block;
 		content: '→';
 	}
 	.logos__arrow:where(:dir(rtl))::before {

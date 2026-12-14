@@ -300,11 +300,13 @@
 		color: var(--pages-accent);
 	}
 	:where(.page-list__card) :global(.page-list__title) {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--so-space-xs);
+		display: block;
 		min-height: 44px;
+		/* The arrow's room: its gap and its 0.8em glyph. */
+		padding-inline-end: calc(var(--so-space-xs) + 0.8em);
+		/* No narrower than its longest word and the arrow's room, so a word too long for the column carries the arrow past
+		   it, as the flex row did, rather than running under it. */
+		min-inline-size: min-content;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -313,21 +315,28 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-decoration: none;
 	}
-	:where(.page-list__card) :global(.page-list__title)::before {
+	:where(.page-list__card) :global(.page-list__title)::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: 1;
 	}
-	:where(.page-list__card) :global(.page-list__title)::after {
+	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words. It comes first, so it
+	   sits at the first line's end, on that line's baseline (its line as tall as the title's); its margins cancel its
+	   width, so it is drawn in the room the title keeps at its end and the words' lines keep their whole measure. */
+	:where(.page-list__card) :global(.page-list__title)::before {
 		content: '→';
 		content: '→' / '';
-		flex: none;
+		float: inline-end;
+		inline-size: 1em;
+		margin-inline: var(--so-space-xs) calc(-1em - var(--so-space-xs));
+		text-align: end;
+		line-height: 1lh;
 		font-family: var(--so-text-body-family);
 		font-size: 0.8em;
 		color: var(--pages-accent);
 	}
-	:where(.page-list__card) :global(.page-list__title:where(:dir(rtl)))::after {
+	:where(.page-list__card) :global(.page-list__title:where(:dir(rtl)))::before {
 		content: '←';
 		content: '←' / '';
 	}

@@ -531,11 +531,19 @@
 	:where(.posts--layout-sequence .posts__card) :global(.posts__image) {
 		object-position: 50% 50%;
 	}
-	/* Add a direction mark to a sequence or a title standing in for a picture. */
+	/* Add a direction mark to a sequence or a title standing in for a picture: a box of its own, so the
+	   hover underline stays on the words. It counts no width, so it keeps to the last word's line, and
+	   draws in the room the title keeps at its end. */
+	:where(.posts--layout-sequence .posts__body, .posts__card:not(:has(.posts__frame)) .posts__body) :global(.posts__title) {
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
+	}
 	:where(.posts--layout-sequence .posts__body, .posts__card:not(:has(.posts__frame)) .posts__body) :global(.posts__title)::after {
 		content: '→';
 		content: '→' / '';
-		margin-inline-start: var(--so-space-xs);
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 	}
 	:where(.posts--layout-sequence .posts__body, .posts__card:not(:has(.posts__frame)) .posts__body) :global(.posts__title:where(:dir(rtl)))::after {
 		content: '←';
@@ -543,6 +551,9 @@
 	}
 	:where(.posts--invitation .posts__body) :global(.posts__title)::after {
 		content: none;
+	}
+	:where(.posts--invitation .posts__body) :global(.posts__title) {
+		padding-inline-end: 0;
 	}
 	/* Draw one ring outside the plate. An outline around the title would cut into the picture. */
 	:where(.posts--layout-sequence .posts__body) :global(.posts__title:where(:focus-visible)) {

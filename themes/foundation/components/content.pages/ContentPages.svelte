@@ -283,12 +283,12 @@
 		padding-block-start: var(--so-space-xs);
 	}
 	:where(.page-list__card) :global(.page-list__title) {
-		display: flex;
-		align-items: center;
-		column-gap: var(--so-space-xs);
+		display: block;
+		align-content: center;
 		min-height: 44px;
 		max-width: 100%;
 		padding-block: var(--so-space-xs);
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
 		text-wrap: pretty;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -307,21 +307,26 @@
 
 	/* One tab stop with the title as its name. The pseudo-element
 	   extends that same link over the picture and summary. */
-	:where(.page-list--whole .page-list__card) :global(a.page-list__title)::after {
+	:where(.page-list--whole .page-list__card) :global(a.page-list__title)::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: 1;
 	}
-	:where(.page-list__card) :global(.page-list__title)::before {
+	/* The arrow is a box of its own, so the hover underline stays on the
+	   words. It counts no width, so it keeps to the last word's line,
+	   and draws in the room the title keeps at its end. */
+	:where(.page-list__card) :global(.page-list__title)::after {
 		content: '→' / '';
-		order: 1;
-		flex: none;
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 		font-size: 0.9em;
 		font-family: var(--so-text-body-family);
 		font-weight: var(--so-text-body-weight);
 	}
-	:where(.page-list__card) :global(.page-list__title:where(:dir(rtl)))::before {
+	:where(.page-list__card) :global(.page-list__title:where(:dir(rtl)))::after {
 		content: '←' / '';
 	}
 

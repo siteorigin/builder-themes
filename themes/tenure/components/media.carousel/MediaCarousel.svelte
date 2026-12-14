@@ -296,13 +296,22 @@
 		text-underline-offset: 0.2em;
 		text-decoration-skip-ink: auto;
 	}
+	/* The arrow is a box of its own, so the caption's underline stays on the words. It counts no width, so it keeps
+	   to the last word's line, and draws in the room the caption keeps at its end. */
+	:where(.carousel__slide) :where(:global(a.so-action:not(.so-action--image))) .carousel__caption {
+		padding-inline-end: 1.25em;
+	}
 	:where(.carousel__slide) :where(:global(a.so-action:not(.so-action--image))) .carousel__caption::after {
-		content: ' →';
-		content: ' →' / '';
+		content: '→';
+		content: '→' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: 0.25em;
 	}
 	:where(.carousel__slide:dir(rtl)) :where(:global(a.so-action:not(.so-action--image))) .carousel__caption::after {
-		content: ' ←';
-		content: ' ←' / '';
+		content: '←';
+		content: '←' / '';
 	}
 	@media (hover: hover) {
 		.carousel__figure:where(:global(.so-action:hover) > *) {

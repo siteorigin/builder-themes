@@ -153,11 +153,11 @@
 						<div class={['excerpt__controls', longControls && 'excerpt__controls--long', so_o?.controls]}>
 							<button class="excerpt__turn" type="button" disabled={selected === 0} onclick={() => turn(selected - 1)}>
 								<span class="excerpt__arrow" aria-hidden="true">←</span>
-								<span>{has(previousLabel) ? previousLabel : 'Previous'}</span>
+								<span class="excerpt__label">{has(previousLabel) ? previousLabel : 'Previous'}</span>
 							</button>
 							<span class="excerpt__count" dir="ltr">{selected + 1} / {leaves.length}</span>
 							<button class="excerpt__turn" type="button" disabled={selected === leaves.length - 1} onclick={() => turn(selected + 1)}>
-								<span>{has(nextLabel) ? nextLabel : 'Next'}</span>
+								<span class="excerpt__label">{has(nextLabel) ? nextLabel : 'Next'}</span>
 								<span class="excerpt__arrow" aria-hidden="true">→</span>
 							</button>
 						</div>
@@ -443,8 +443,9 @@
 			justify-self: center;
 		}
 	}
+	/* Under the words alone, never the arrow beside them. */
 	@media (hover: hover) {
-		.excerpt__turn:where(:enabled:hover) {
+		:where(.excerpt__turn:enabled:hover) .excerpt__label {
 			text-decoration: underline;
 			text-underline-offset: 0.2em;
 		}

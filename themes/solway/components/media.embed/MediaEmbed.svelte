@@ -207,13 +207,22 @@
 		font-weight: var(--so-text-button-weight);
 		text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
 	}
+	/* On screen the link is a line of text, its arrow a box of its own after the last word, so the underline stays on
+	   the words. The arrow counts no width, so it keeps to the last word's line, and draws in the room the link keeps at
+	   its end. */
 	@media screen {
+		.embed-section :global(a:where(.so-embed__open)) {
+			display: inline-block;
+			align-content: center;
+			padding-inline-end: calc(0.4em + 1em + 3px);
+		}
 		.embed-section :global(a:where(.so-embed__open))::after {
 			content: '↗';
 			content: '↗' / '';
-			margin-inline-start: 0.4em;
-			position: relative;
-			inset-inline-start: 0;
+			display: inline-block;
+			contain: inline-size;
+			white-space: nowrap;
+			text-indent: 0.4em;
 		}
 		.embed-section :global(a:where(.so-embed__open:dir(rtl)))::after {
 			content: '↖';
@@ -227,10 +236,10 @@
 	}
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
 		.embed-section :global(a:where(.so-embed__open))::after {
-			transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1);
+			transition: text-indent 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 		.embed-section :global(a:where(.so-embed__open:hover))::after {
-			inset-inline-start: 3px;
+			text-indent: calc(0.4em + 3px);
 		}
 	}
 </style>
