@@ -1,0 +1,70 @@
+<script>
+	/**
+	 * Callout box, plain: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
+	 * as one note. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
+	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
+	 * language.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		icon = 'info',
+		eyebrow = '',
+		heading = 'A short heading',
+		headingLevel = 'h3',
+		text = 'A sentence or two about the note, offer or next step.',
+		actionLabel = '',
+		actionLink = null,
+		variant_tone = 'default',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+</script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
+	{#if has(heading) || has(text) || has(actionLabel)}
+		<div class={['callout__content', so_o?.content]}>
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
+			{#if has(actionLabel)}
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
+			{/if}
+		</div>
+	{/if}
+</div>
+
+<style>
+	/*
+	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
+	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
+	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
+	 * the theme's to design.
+	 */
+	:where(.callout--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.callout--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.callout--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

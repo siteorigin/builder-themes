@@ -1,0 +1,157 @@
+{
+	"empty": {
+		"props": { "heading": "", "eyebrow": "", "lead": "", "notes": [] }
+	},
+	"one-item": {
+		"props": {
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 25,
+					"y": 40,
+					"title": "First detail",
+					"description": "Describe this part of the picture.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 10,
+					"y": 10,
+					"title": "Point 1",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 10,
+					"y": 10,
+					"title": "Point 2",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 10,
+					"y": 10,
+					"title": "Point 3",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-4",
+					"x": 10,
+					"y": 10,
+					"title": "Point 4",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-5",
+					"x": 10,
+					"y": 10,
+					"title": "Point 5",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-6",
+					"x": 10,
+					"y": 10,
+					"title": "Point 6",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-7",
+					"x": 10,
+					"y": 10,
+					"title": "Point 7",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-8",
+					"x": 10,
+					"y": 10,
+					"title": "Point 8",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-9",
+					"x": 10,
+					"y": 10,
+					"title": "Point 9",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-10",
+					"x": 10,
+					"y": 10,
+					"title": "Point 10",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"end": {
+		"props": { "startNote": 2 },
+		"variants": { "layout": "end" }
+	},
+	"long-copy": {
+		"props": {
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 10,
+					"y": 90,
+					"title": "The name of this detail in the picture",
+					"description": "A longer explanation of what to look for in this part of the photograph or drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		},
+		"variants": { "tone": "muted" }
+	},
+	"below": {
+		"props": { "placement": "below" },
+		"variants": { "layout": "stack" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "تفاصيل الرسم",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 20,
+					"y": 80,
+					"title": "التفصيل الأول",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	}
+}
