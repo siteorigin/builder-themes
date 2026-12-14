@@ -143,11 +143,19 @@ beforeAll(async () => {
   const fields = form.props.fields as Array<{ name: string; options?: Array<{ id: string; label: string; value: string }> }>;
   const time = fields.find((f) => f.name === 'time')!;
   time.options = [...time.options!.map((o) => (o.value === '12 noon' ? { ...o, label: 'Noon' } : o)), { id: '10-pm', label: '10 pm', value: '10 pm' }];
+  // Another date and another dropdown of times, both optional, around the ones the rules name: they take nothing over.
+  const at = fields.indexOf(time);
+  fields.splice(at, 0, { id: 'backup', label: 'Backup day', name: 'backup', type: 'date', required: false, placeholder: '' } as (typeof fields)[number]);
+  fields.splice(at + 2, 0, { id: 'callback', label: 'Best time to call', name: 'callback', type: 'select', required: false, placeholder: '', options: time.options!.filter((o) => ['5 pm', '6 pm'].includes(o.value)) } as (typeof fields)[number]);
   bundles.edited = await bundle(edited);
+  // Rules that name a question the form lacks.
+  const broken = createStarterState('juniper-table', 'Juniper Table', false, 'cruet');
+  requestForm(broken).props.weeklyChoice = 'hour';
+  bundles.broken = await bundle(broken);
 }, 180_000);
 
 /** Opens the Reservations page of a bundle in a tab of its own. */
-async function open(which: 'stock' | 'edited') {
+async function open(which: 'stock' | 'edited' | 'broken') {
   await context?.close();
   errors = [];
   sent = [];
@@ -259,6 +267,15 @@ describe('Juniper Table’s table request', () => {
     await page!.fill('[name="date"]', '2027-01-23');
     await page!.fill('[name="guests"]', '2');
     await page!.fill('[name="name"]', 'Ada');
+    // The rules hold the date and the question they name, whatever the other date and dropdown say.
+    await page!.fill('[name="date"]', '2027-01-24');
+    await page!.selectOption('[name="time"]', '9 pm');
+    expect((await said('time')).invalid).toBe(true);
+    await page!.fill('[name="backup"]', '2027-01-23');
+    expect((await said('time')).invalid).toBe(true);
+    expect(await said('backup')).toEqual(fine);
+    expect(await said('callback')).toEqual(fine);
+    await page!.fill('[name="date"]', '2027-01-23');
     await page!.fill('[name="email"]', 'ada@example.com');
     // Renamed after its rule was written: the rule still finds it by what it is sent as.
     await page!.selectOption('[name="time"]', 'Noon');
@@ -279,6 +296,17 @@ describe('Juniper Table’s table request', () => {
     await page!.keyboard.press('Enter');
     await expect.poll(() => sent.length).toBe(1);
     expect(sent[0]).toContain('9 pm');
+    expect(errors).toEqual([]);
+  });
+
+  it('says under the form when the rules name a question it lacks, and holds nothing back', async (ctx) => {
+    if (!browser) return ctx.skip();
+    await open('broken');
+    expect(await page!.locator('.so-form__status--setup').allTextContents()).toContainEqual(expect.stringContaining('The weekly times name a date or a question this form doesn’t have'));
+    await page!.fill('[name="date"]', '2027-01-18');
+    await page!.selectOption('[name="time"]', '12 noon');
+    expect(await said('date')).toEqual(fine);
+    expect(await said('time')).toEqual(fine);
     expect(errors).toEqual([]);
   });
 });

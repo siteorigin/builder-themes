@@ -389,7 +389,21 @@
 			"label": "Weekly times",
 			"default": "",
 			"multiline": true,
-			"description": "Which answers to a dropdown or single choice are offered on which days. One line each: the days, a bar, then the answer as it is sent (or its label), such as “Sat, Sun | 12 noon” or “Tuesday to Saturday | 9 pm”. Days can be names, their first three letters, runs (Tue to Sat), weekdays, weekends or every day. The rules hold the question with the most answers they name, and the date asked before it. A day with no answer offered is closed, and an answer no line names, or a line whose days can’t be read, is offered on no day. Change them with the opening hours the site shows. Empty: any answer on any day.",
+			"description": "Which answers to a question are offered on which days of its date. One line each: the days, a bar, then the answer as it is sent (or its label), such as “Sat, Sun | 12 noon” or “Tuesday to Saturday | 9 pm”. Days can be names, their first three letters, runs (Tue to Sat), weekdays, weekends or every day. A day with no answer offered is closed, and an answer no line names, or a line whose days can’t be read, is offered on no day. Change them with the opening hours the site shows. Empty: any answer on any day.",
+			"group": "Weekly times"
+		},
+		"weeklyDate": {
+			"type": "string",
+			"label": "Date field",
+			"default": "date",
+			"description": "The field name of the date the weekly times check, such as date.",
+			"group": "Weekly times"
+		},
+		"weeklyChoice": {
+			"type": "string",
+			"label": "Question field",
+			"default": "time",
+			"description": "The field name of the dropdown or single choice whose answers the weekly times give days, such as time.",
 			"group": "Weekly times"
 		},
 		"closedDayMessage": {

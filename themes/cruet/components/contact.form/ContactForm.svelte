@@ -51,6 +51,8 @@
 		privacyNotice = [],
 		redirect = null,
 		weeklyTimes = '',
+		weeklyDate = 'date',
+		weeklyChoice = 'time',
 		closedDayMessage = CLOSED_DAY,
 		unofferedTimeMessage = UNOFFERED_TIME,
 		variant_tone = 'default',
@@ -313,11 +315,11 @@
 	/**
 	 * The weekly times: which of a question's choices are offered on which days of the week, one rule a line, the days
 	 * then the choice, such as "Sat, Sun | 12 noon" or "Tuesday to Saturday | 9 pm". A rule names a choice by the value it
-	 * is sent as, or else by its label. They hold the single choice (a dropdown or radio buttons) with the most choices a
-	 * rule names, and the date asked for before it (else the first date): a day with no choice offered is closed, and a
-	 * choice is refused on a day no rule gives it. Once they hold a question, a choice no rule names, or a rule whose
-	 * days cannot be read, is offered on no day, so a mistake shows as a refusal rather than letting a closed day
-	 * through. The answers are checked as they change, again when a draft is given back, and when the form is sent.
+	 * is sent as, or else by its label. They hold the date field and the single choice (a dropdown or radio buttons) named
+	 * by weeklyDate and weeklyChoice, by field name: a day with no choice offered is closed, and a choice is refused on a
+	 * day no rule gives it. A choice no rule names, or a rule whose days cannot be read, is offered on no day, so a
+	 * mistake shows as a refusal rather than letting a closed day through, and rules naming a field the form lacks say so
+	 * under the form. The answers are checked as they change, again when a draft is given back, and when the form is sent.
 	 * Without JavaScript the published hours are the guide.
 	 */
 	const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -332,7 +334,7 @@
 		const days = new Set();
 		for (const part of String(text).split(/,|\band\b|&/i)) {
 			const words = part.trim().toLowerCase();
-			if (!words) continue;
+			if (!words) return new Set();
 			if (/^(?:every ?day|daily|all week)$/.test(words)) WEEKDAYS.forEach((_, n) => days.add(n));
 			else if (/^weekdays?$/.test(words)) [1, 2, 3, 4, 5].forEach((n) => days.add(n));
 			else if (/^weekends?$/.test(words)) [0, 6].forEach((n) => days.add(n));
@@ -360,18 +362,16 @@
 		return rules;
 	});
 	const daysOf = (choice) => weekly.get(choice.value.trim().toLowerCase()) ?? weekly.get(choice.label.trim().toLowerCase());
-	// The date and the single choice the weekly times hold, by position, or null while they hold none.
+	// The date and the single choice the weekly times hold, by position; null while there are no rules, and broken while
+	// they name a field the form lacks.
 	const schedule = $derived.by(() => {
-		if (!weekly.size) return null;
-		let time = -1;
-		let most = 0;
-		(fields ?? []).forEach((field, i) => {
-			const named = ['select', 'choice'].includes(field?.type) ? choicesOf(field).filter((choice) => daysOf(choice)).length : 0;
-			if (named > most) [time, most] = [i, named];
-		});
-		const dates = (fields ?? []).flatMap((field, i) => (field?.type === 'date' ? [i] : []));
-		const day = dates.findLast((i) => i < time) ?? dates[0];
-		return time < 0 || day === undefined ? null : { day, time };
+		if (!String(weeklyTimes ?? '').trim()) return null;
+		const at = (wanted, types) => {
+			const key = String(wanted ?? '').trim() && fieldName({ name: wanted }, 0);
+			return key ? (fields ?? []).findIndex((field, i) => types.includes(field?.type) && fieldName(field, i) === key) : -1;
+		};
+		const [day, time] = [at(weeklyDate, ['date']), at(weeklyChoice, ['select', 'choice'])];
+		return day < 0 || time < 0 ? { broken: true } : { day, time };
 	});
 	// The day of the week of a date as a date field writes it (2027-01-24), on the calendar rather than at a moment, so
 	// no time zone moves it; -1 for anything else.
@@ -386,7 +386,7 @@
 	// What the weekly times find wrong with the day or the choice they hold, or '' when nothing is. An empty answer is
 	// the browser's to judge.
 	function scheduleProblem(form, i) {
-		if (!schedule || (i !== schedule.day && i !== schedule.time)) return '';
+		if (!schedule || schedule.broken || (i !== schedule.day && i !== schedule.time)) return '';
 		const weekday = weekdayOf(controlOf(form, schedule.day)?.value ?? '');
 		if (weekday < 0) return '';
 		const offered = choicesOf(fields[schedule.time]).filter((choice) => daysOf(choice)?.has(weekday));
@@ -402,7 +402,7 @@
 	// the visitor may be on the other of the two.
 	let scheduleNote = $state('');
 	function rescheduled(form) {
-		if (!schedule || !form) return;
+		if (!schedule || schedule.broken || !form) return;
 		const said = [];
 		for (const j of [schedule.day, schedule.time]) {
 			const problem = scheduleProblem(form, j) && problemOf(form, j);
@@ -422,7 +422,7 @@
 	let rereading = 0;
 	function reread() {
 		cancelAnimationFrame(rereading);
-		rereading = requestAnimationFrame(() => schedule && rescheduled(document.getElementById(uid + '-' + schedule.day)?.form));
+		rereading = requestAnimationFrame(() => schedule && !schedule.broken && rescheduled(document.getElementById(uid + '-' + schedule.day)?.form));
 	}
 	afterNavigate(reread);
 	$effect(() => () => cancelAnimationFrame(rereading));
@@ -436,7 +436,7 @@
 	// that was wrong keeps saying what is wrong with it now, and loses its message as soon as its answer is right.
 	function edited(i, event) {
 		if (status === 'sent' || status === 'error') status = 'idle';
-		if (schedule && (i === schedule.day || i === schedule.time)) rescheduled(event.currentTarget.form);
+		if (schedule && !schedule.broken && (i === schedule.day || i === schedule.time)) rescheduled(event.currentTarget.form);
 		if (!problems[i]) return;
 		const problem = problemOf(event.currentTarget.form, i);
 		if (problem) problems[i] = problem;
@@ -741,6 +741,8 @@
 		     send yet is read before its questions; the stylesheet shows how sending goes under the form, by the button. -->
 		<div class="so-form__messages">
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+			<!-- Weekly times that name a date or a question the form lacks hold nothing, and say so to the site's owner. -->
+			{#if schedule?.broken}<p class="so-form__status so-form__status--setup">The weekly times name a date or a question this form doesn’t have, so they aren’t checked.</p>{/if}
 			<!-- What the weekly times newly find wrong with the day or the choice, read out wherever the visitor is. -->
 			<p class="so-visually-hidden" aria-live="polite">{scheduleNote}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{has(errorMessage) ? errorMessage : text().formFailed}{/if}</p>

@@ -287,6 +287,8 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           privacyNotice: privacyNotice('We use your details to check the time and reply about your table.'),
           // The times each day offers, from the hours above: the form steers a request away from Monday, weekday lunch and
           // a late Sunday table, and the owner keeps them with the hours.
+          weeklyDate: 'date',
+          weeklyChoice: 'time',
           weeklyTimes: ['Sat, Sun | 12 noon', 'Sat, Sun | 1 pm', 'Tue to Sun | 5 pm', 'Tue to Sun | 6 pm', 'Tue to Sun | 7 pm', 'Tue to Sat | 8 pm', 'Tue to Sat | 9 pm'].join('\n'),
           closedDayMessage: 'We are closed on Mondays. Please choose Tuesday to Sunday, or ring us.',
           unofferedTimeMessage: 'We don’t take tables at that time on the day you chose. That day, choose from: {times}.',
