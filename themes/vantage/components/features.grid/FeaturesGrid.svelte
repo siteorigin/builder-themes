@@ -181,14 +181,15 @@
 	.features__text { margin: 0; max-width: 36em; text-wrap: pretty; }
 	:global(.features__link) { flex: none; font-weight: var(--so-text-button-weight); }
 	/*
-	 * The name is the row's link: a target at least 44 px each way, its extra height reaching into the room around
-	 * the line so the row keeps its rhythm, and the focus ring drawn round the whole target.
+	 * The name is the row's link: a target at least 44 px each way, its extra height reaching up into the row's own
+	 * room above the line (never over the note under it, which stays selectable), so the row keeps its rhythm, and the
+	 * focus ring drawn round the whole target.
 	 */
 	:global(.features__title-link) {
 		display: inline-block;
 		min-width: 44px;
-		padding-block: max(0px, calc((44px - 1lh) / 2));
-		margin-block: min(0px, calc((1lh - 44px) / 2));
+		padding-block-start: max(0px, calc(44px - 1lh));
+		margin-block-start: min(0px, calc(1lh - 44px));
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;

@@ -208,12 +208,12 @@
 	.menu__item:where(:last-child) { border-block-end-color: transparent; }
 	:where(.menu__item > :not(.menu__name, .menu__price)) { grid-column: 1; }
 	/* An item that leads somewhere but names no link of its own (a menu read from a collection) links its name. */
-	/* A target at least 44 px each way, reaching into the room around the line so the menu keeps its rhythm. */
+	/* A target at least 44 px each way, reaching up into the room above the line, never over the words under it. */
 	:global(.menu__name-link) {
 		display: inline-block;
 		min-width: 44px;
-		padding-block: max(0px, calc((44px - 1lh) / 2));
-		margin-block: min(0px, calc((1lh - 44px) / 2));
+		padding-block-start: max(0px, calc(44px - 1lh));
+		margin-block-start: min(0px, calc(1lh - 44px));
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
