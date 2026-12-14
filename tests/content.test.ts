@@ -18,6 +18,10 @@ import { applyOperations } from '@pipeline/apply';
 import { sampleAssetId } from '@engine/theme-content';
 import { installComponent, makeInstance } from '@engine/install';
 import { unlinkedButtons } from '@generator/checks';
+import { generateProject } from '@generator/index';
+import { entryFile } from '@generator/routes';
+import { entryRoute } from '@shared/collections';
+import { validateState } from '@pipeline/validate';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
 import { loadedRelease } from './helpers/release';
 import { instances, kitProblems, layoutProblems, leftovers, pageAt, patternProblems, siteWithPages, strandedIn, variationProblems } from './helpers/theme-checks';
@@ -1102,5 +1106,53 @@ describe("Broadsheet's footer", () => {
     expect(rule('.footer__heading')).toContain('font-size: var(--so-text-label-size');
     expect(rule(':where(.footer__list) :global(.footer__link)')).toContain('color: var(--footer-quiet)');
     expect(rule('.footer__heading')).not.toMatch(/text-transform|eyebrow-(size|tracking)/);
+  });
+});
+
+describe("Mullion's Artist kit", () => {
+  const KIT = 'mullion-artist';
+  const errors = (s: ProjectState) => validateState(s).filter((d) => d.severity === 'error').map((d) => `${d.code} ${d.message}`);
+  const work = (s: ProjectState) => s.collections.work;
+  const titled = (s: ProjectState, title: string) => Object.values(work(s).entries).find((e) => e.title === title)!;
+  const entryPage = (s: ProjectState, files: Map<string, unknown>, title: string) => String(files.get(entryFile(entryRoute(work(s), titled(s, title))!)));
+  /** The status shown under an artwork on the wall: the text of the Work layout's Availability line. */
+  const shownStatus = (page: string) => [...page.matchAll(/<p class=\{\["[^"]+"\]\}>\{"(Available|Enquiry only|Edition closed|[a-z-]+)"\}<\/p>/g)].map((m) => m[1]);
+  /** The availability each entry is filtered by in the archive's browse index. */
+  const browsed = (files: Map<string, unknown>, id: string) => {
+    const index = String(files.get('src/lib/siteorigin/runtime/collections/work.js'));
+    return index.match(new RegExp(`"${id}","values":\\{[^}]*"field\\.availability":(\\[[^\\]]*\\])`))?.[1];
+  };
+
+  it.each([true, false])('opens as a new site with no problems in Project health, sample pictures %s', (samples) => {
+    const s = createStarterState(KIT, 'Rowan Vale Studio', samples, 'mullion');
+    expect(work(s).settings.fields.availability?.type).toBe('enum');
+    expect(errors(s)).toEqual([]);
+  });
+
+  it("shows each work's availability by its name, and moves a work between the available and enquiry-only views when its choice changes", () => {
+    const s = createStarterState(KIT, 'Rowan Vale Studio', false, 'mullion');
+    const wading = titled(s, 'Wading Birds, Low Tide');
+    const files = generateProject(s);
+    expect(shownStatus(entryPage(s, files, 'Wading Birds, Low Tide'))).toEqual(['Available']);
+    expect(shownStatus(entryPage(s, files, 'Strata'))).toEqual(['Enquiry only']);
+    expect(shownStatus(entryPage(s, files, 'Lantern Moths'))).toEqual(['Edition closed']);
+    const listed = String(files.get('src/routes/available/+page.svelte'));
+    expect(listed).toContain(`"id":"${wading.id}"`);
+    expect(listed).not.toContain(`"id":"${titled(s, 'Strata').id}"`);
+    expect(listed).not.toContain(`"id":"${titled(s, 'Lantern Moths').id}"`);
+    expect(browsed(files, wading.id)).toBe('["available"]');
+    const archive = String(files.get('src/routes/work/+page.svelte'));
+    expect(archive).toContain('{"key":"field.availability","kind":"choice","label":"Availability","options":[{"value":"available","label":"Available"},{"value":"enquiry-only","label":"Enquiry only"},{"value":"edition-closed","label":"Edition closed"}]}');
+
+    const r = applyOperations(s, [{ type: 'entry.update', collectionId: 'work', entryId: wading.id, values: { availability: 'enquiry-only' } }]);
+    expect(errors(r.state)).toEqual([]);
+    const after = generateProject(r.state);
+    expect(shownStatus(entryPage(r.state, after, 'Wading Birds, Low Tide'))).toEqual(['Enquiry only']);
+    const available = String(after.get('src/routes/available/+page.svelte'));
+    expect(available).not.toContain(`"id":"${wading.id}"`);
+    expect(available).toContain(`"id":"${titled(r.state, 'Long Shore').id}"`);
+    expect(available).not.toContain(`"id":"${titled(r.state, 'Lantern Moths').id}"`);
+    expect(browsed(after, wading.id)).toBe('["enquiry-only"]');
+    expect(String(after.get('src/routes/work/+page.svelte'))).toContain('"key":"field.availability"');
   });
 });
