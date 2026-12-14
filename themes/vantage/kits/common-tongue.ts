@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, visitorPages, direct } from './shared';
+import { choices, faqs, field, footer, header, intro, muted, pageLink, visitorPages, direct } from './shared';
 import { connectList, LEVEL_ROW, offerCollection } from './offers';
 
 const EMAIL = 'hello@commontongue.example';
@@ -57,10 +57,10 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
     siteTypes: ['business', 'community'],
     tags: ['language school', 'courses', 'classes', 'evening classes', 'tutoring', 'education', 'no photos', 'timetable'],
     sampleSiteName: 'Common Tongue',
-    siteDescription: '{siteName} teaches French, Spanish and Italian to adults in the evening.',
+    siteDescription: 'An evening language school teaching French, Spanish and Italian to adults.',
     variation: 'copybook',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: evening classes in French, Spanish and Italian for adults.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Evening classes in French, Spanish and Italian for adults.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Evening classes for adults',
           heading: 'Ten evenings a term.',
@@ -74,25 +74,26 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           detail: NO_IMAGE,
           detailFact: 'A1 to B1'
         }, { variant: { tone: 'muted' } }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: 'Twelve places at most in every class, so everyone speaks every evening. Each course’s evening and room are on its page.', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW, { empty: EMPTY }),
+        // The first choice straight after the opening, with no second introduction (app review A1-13).
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: '', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW, { empty: EMPTY }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Not sure of your level?',
           turn: 'Come to the open evening.',
-          lead: 'Try ten minutes of each class and talk to the teachers before you choose. The first Monday of every term, at 6 pm, and free.',
+          lead: 'Try ten minutes of each class and talk to the teachers before you choose. The first Monday of every term, at 6 pm.',
           primaryLabel: 'Tell us you’re coming',
           primaryLink: pageLink('enrol'),
           secondaryLabel: '',
           secondaryLink: NONE
         })
       ]),
-      kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'French, Spanish and Italian courses at {siteName}, by level.' }, (b) => [
-        intro(b, { heading: 'Courses by level,', turn: 'from the first word.', lead: 'The levels follow the common European scale: A1 is the first word, B1 a conversation about your week.' }),
+      kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'French, Spanish and Italian courses, by level.' }, (b) => [
+        intro(b, { heading: 'Courses by level,', turn: 'from the first word.', lead: 'The levels follow the common European scale: A1 is the first word, B1 a conversation about your week.', actionLabel: 'Enrol', actionLink: pageLink('enrol') }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW, { empty: EMPTY }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'How an evening goes',
-          lead: '',
+          lead: 'Twelve places at most in every class, so everyone speaks every evening.',
           markerStyle: 'number',
           steps: [
             { id: 's1', icon: 'message-circle', title: 'Talk', description: 'Twenty minutes in pairs on what you did this week.', timing: '', linkLabel: '', link: NONE },
@@ -103,16 +104,20 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           actionLink: NONE
         }, muted)
       ]),
-      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term at {siteName} costs, and how to pay.' }, (b) => [
-        intro(b, { heading: 'Fees.', turn: 'Paid by the term.', lead: 'One evening a week for ten weeks, with a break for tea. Each course’s evening is on its page.' }),
-        b.place('pricing.plans', {
+      // The fee policy: what a fee covers, what two courses cost together and how to pay. Each course's own fee is on its
+      // page alone, beside its evening and room, so a changed fee is one edit (app review A1-03).
+      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term’s fee covers, two courses together, and how to pay.' }, (b) => [
+        intro(b, { heading: 'Fees.', turn: 'Paid by the term.', lead: 'Each course’s fee is on its page, beside its evening and room. Here is what a fee covers, what two courses cost together, and how to pay.' }),
+        b.place('features.grid', {
           eyebrow: '',
-          heading: 'A term',
-          lead: 'Fees cover the ten evenings and the course book. The open evening is free.',
-          plans: [
-            { id: 'f1', name: 'One course', pricePrefix: '', price: '$180', period: 'a term', priceNote: '', description: 'Ten evenings of one language.', badge: '', features: bullets('The course book', 'Tea at the break', 'A certificate of attendance'), actionLabel: 'Enrol', actionLink: pageLink('enrol') },
-            { id: 'f2', name: 'Two courses', pricePrefix: '', price: '$320', period: 'a term', priceNote: '', description: 'Any two courses in the same term, in one language or two.', badge: '', features: bullets('Both course books', 'Tea at the break', 'A certificate of attendance'), actionLabel: 'Enrol', actionLink: pageLink('enrol') }
-          ]
+          heading: '',
+          lead: '',
+          items: [
+            { id: 'f1', icon: 'book-open', image: NO_IMAGE, title: 'Every fee covers', note: '', fact: '', description: 'Every evening of the term, the course book, tea at the break and a certificate of attendance.', linkLabel: 'See the courses', link: pageLink('courses') },
+            { id: 'f2', icon: 'languages', image: NO_IMAGE, title: 'Two courses in a term', note: '', fact: '$40 off', description: 'Take any two courses in the same term, in one language or two, and the second costs $40 less than its fee.', linkLabel: 'Enrol on two', link: pageLink('enrol') },
+            { id: 'f3', icon: 'calendar', image: NO_IMAGE, title: 'The open evening', note: '', fact: 'Free', description: 'Come and try the classes before you choose. Nothing to pay and nothing to sign.', linkLabel: 'Tell us you’re coming', link: pageLink('enrol') }
+          ],
+          visual: 'pictures'
         }, muted),
         b.place('faq.list', {
           eyebrow: '',
@@ -125,7 +130,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           )
         })
       ]),
-      kitPage({ key: 'teachers', title: 'Teachers', route: '/teachers/', description: 'The people who teach at {siteName}.' }, (b) => [
+      kitPage({ key: 'teachers', title: 'Teachers', route: '/teachers/', description: 'The people who teach here.' }, (b) => [
         intro(b, { heading: 'The teachers.', turn: 'Each grew up speaking it.', lead: 'Every teacher grew up speaking the language they teach.' }),
         b.place('team.grid', {
           eyebrow: '',
@@ -139,7 +144,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           ]
         }, { variant: { layout: 'directory' } })
       ]),
-      kitPage({ key: 'enrol', title: 'Enrol', route: '/enrol/', description: 'Enrol on a course at {siteName}.' }, (b) => [
+      kitPage({ key: 'enrol', title: 'Enrol', route: '/enrol/', inMenu: false, description: 'Enrol on a course, or on the open evening first.' }, (b) => [
         intro(b, { heading: 'Enrol.', turn: 'Nothing is paid until we confirm.', lead: 'Tell us which course you’d like, or that you’re coming to the open evening first.' }),
         b.place('contact.form', {
           eyebrow: '',
@@ -153,7 +158,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
             field('What would you like?', 'plan', 'choice', { required: true, options: choices('One course', 'Two courses', 'The open evening first: I’m not sure yet') }),
             // The course is named in words, as the course list names it: a fixed list here would go on offering a course
             // the list has renamed or withdrawn.
-            field('Which course?', 'course', 'text', { hint: 'As the course list names it, or two for the two-course fee. Leave blank for the open evening.' }),
+            field('Which course?', 'course', 'text', { hint: 'As the course list names it, or both names for two courses. Leave blank for the open evening.' }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'Languages you have learned before, or anything that would help in class.' })
           ],
           submitLabel: 'Send',

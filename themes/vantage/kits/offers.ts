@@ -27,7 +27,7 @@ const next = {
 };
 
 export const SERVICE_FIELDS = {
-  note: text('Short note', 'A few words under its name in the directory and over it on its page, such as “From 25 copies”.'),
+  note: text('Short note', 'A few words under its name in the directory and over it on its page, such as “Up to 200 guests”. The row’s explanation beside the name is the entry’s Excerpt (Cards and lists → Excerpt); while it has none, this note takes that place.'),
   fact: text('Fact in the circle', 'A deciding fact of a few characters, shown in the circle while it has no picture, such as “A6”. Leave it empty for no circle.'),
   closeUp,
   price: text('Price', 'What it costs, or how it is priced, in bold under its name on its page, such as “From $65 a copy”.'),
@@ -35,7 +35,7 @@ export const SERVICE_FIELDS = {
 };
 
 export const COURSE_FIELDS = {
-  level: text('Level or age', 'Who it is for, such as “A1” or “Ages 5 to 11”: over its name on its page. In a directory a short code such as A1 can stand in the circle; a phrase is a line under the name.'),
+  level: text('Level or age', 'Who it is for, such as “A1” or “Ages 5 to 11”: over its name on its page. In a directory a short code such as A1 can stand in the circle; a phrase is a line under the name. The row’s explanation beside the name is the entry’s Excerpt (Cards and lists → Excerpt).'),
   when: text('When', 'When it runs, in a few words, such as “Tuesdays, 7 to 8.30 pm”: in bold under its name on its page.'),
   place: text('Where', 'Such as “Room 1, 12 Chapel Street”.'),
   duration: text('How long', 'Such as “10 weeks”.'),
@@ -93,8 +93,11 @@ export function connectList(b: ContentBuilder, id: string, collectionId: string,
 /** A directory row read from a service entry: its name is the link to its page. */
 export const SERVICE_ROW = { title: 'title', note: 'field.note', fact: 'field.fact', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };
 
-/** A price menu's item read from a service entry: its note is the menu's group, its name the link to its page. */
-export const MENU_ROW = { category: 'field.note', name: 'title', price: 'field.price', description: 'excerpt', actionLink: 'entryLink' };
+/**
+ * A price menu's item read from a service entry: its note is the menu's group, its name the link to its page, and its
+ * fact (how long the job takes) a label beside the price, so each job's time is said once, by the job.
+ */
+export const MENU_ROW = { category: 'field.note', name: 'title', price: 'field.price', description: 'excerpt', tags: 'field.fact', actionLink: 'entryLink' };
 
 /**
  * A directory row read from a class whose ages are a phrase: when it runs, then who it is for, under its name, so one
