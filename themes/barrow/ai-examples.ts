@@ -44,7 +44,7 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'products-shelf-chosen',
     componentId: 'shop.product-grid',
     keywords: ['shelf', 'reorder', 'order', 'chosen', 'campaign', 'picture', 'window', 'home'],
-    description: 'A home page shelf under the campaign: the products the owner chooses, edge to edge in the order chosen, with no heading. A campaign picture belongs to one product, named by the last part of its address in Product it shows, and stands beside that product wherever it is placed; reorder the chosen products rather than the picture, and leave prices and links to the store',
+    description: 'A home page shelf under the campaign: the products the owner chooses, edge to edge in the order chosen, with no heading. A campaign picture belongs to one product, named by the last part of its address in Product it shows, and stands beside that product wherever it is placed among the ones shown (the first five here); reorder the chosen products rather than the picture, and leave prices and links to the store',
     variants: { layout: 'shelf' },
     props: { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 5, showBadge: true, picture: NO_IMAGE, pictureProduct: '' }
   },

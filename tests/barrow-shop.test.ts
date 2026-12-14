@@ -96,9 +96,14 @@ describe("Barrow's product shelf", () => {
     expect(linked).toMatch(/<a href="\/shop\/">(<!--[^>]*-->)*Shop all/);
   });
 
-  it('draws no empty band in an opening’s Products area: tall bays and products on a picture with nothing to read', async () => {
+  it('draws no empty band in an opening’s Products area: tall bays with nothing to read and no words of their own', async () => {
     site.__grid = grid('idle', []);
-    for (const variant_layout of ['bays', 'tag']) expect(await draw('shop.product-grid', { ...shelf, heading: '', variant_layout }), variant_layout).not.toContain('<section');
+    const bays = { ...shelf, heading: '', variant_layout: 'bays' };
+    expect((await draw('shop.product-grid', bays)).replace(/<!--[^>]*-->/g, '').trim()).toBe('');
+    // Words the owner wrote still stand, on tall bays and on products shown on a picture alike.
+    expect(await draw('shop.product-grid', { ...bays, lead: 'Chosen for the window' })).toContain('Chosen for the window');
+    expect(await draw('shop.product-grid', { ...bays, heading: 'In the window' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*In the window/);
+    expect(await draw('shop.product-grid', { ...shelf, heading: 'In the window', variant_layout: 'tag' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*In the window/);
   });
 
   it('heads each card one level under the grid’s heading, and never as a second page title when the heading is cleared', async () => {
@@ -107,6 +112,9 @@ describe("Barrow's product shelf", () => {
     expect(await draw('shop.product-grid', grid1)).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
     expect(await draw('shop.product-grid', { ...grid1, heading: '' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
     expect(await draw('shop.product-grid', { ...grid1, heading: '', headingLevel: 'h3' })).toMatch(/<h3[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+    expect(await draw('shop.product-grid', { ...grid1, headingLevel: 'h2' })).toMatch(/<h3[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+    // No level past six.
+    expect(await draw('shop.product-grid', { ...grid1, headingLevel: 'h6' })).toMatch(/<h6[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
   });
 
   describe('when the owner reorders the products', () => {
@@ -123,10 +131,16 @@ describe("Barrow's product shelf", () => {
       wide: li.includes('product-grid__item--staged')
     }));
 
+    const pictures = (html: string) => html.split('alt="The linen shirt worn"').length - 1;
+
     it('keeps the campaign picture, the link and the price with the product they belong to, in any order', async () => {
       for (const order of [[SCARF, SHIRT, TEE], [SHIRT, TEE, SCARF], [TEE, SCARF, SHIRT]]) {
         site.__grid = grid('ready', order);
-        const shown = items(await draw('shop.product-grid', campaign));
+        const html = await draw('shop.product-grid', campaign);
+        // One picture, and the shelf makes the room for it.
+        expect(pictures(html)).toBe(1);
+        expect(html).toContain('product-grid__grid--wide');
+        const shown = items(html);
         expect(shown.map((i) => i.title)).toEqual(order.map((p) => p.title));
         for (const [i, product] of order.entries()) {
           expect(shown[i]).toEqual({ link: `/products/${product.handle}/`, title: product.title, price: product.price, pictured: product === SHIRT, wide: product === SHIRT });
@@ -136,7 +150,10 @@ describe("Barrow's product shelf", () => {
 
     it('puts the picture on no other product once its own is taken off the shelf', async () => {
       site.__grid = grid('ready', [SCARF, TEE]);
-      const shown = items(await draw('shop.product-grid', campaign));
+      const html = await draw('shop.product-grid', campaign);
+      expect(pictures(html)).toBe(0);
+      expect(html).not.toContain('product-grid__grid--wide');
+      const shown = items(html);
       expect(shown.map((i) => i.title)).toEqual([SCARF.title, TEE.title]);
       expect(shown.some((i) => i.pictured || i.wide)).toBe(false);
     });

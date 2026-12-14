@@ -753,8 +753,10 @@
 		max-width: 100%;
 		margin: 0;
 	}
-	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products:where(:has(> :global(.facts))) {
+	/* Facts keep the copy's edges here too, however Stage set them beside a picture. */
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products:where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
 		max-width: 56rem;
+		padding-inline: var(--so-container-gutter);
 	}
 	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture .hero__inner:has(.hero__products > :global(*))) .hero__content {
 		padding-block: var(--so-space-xl) var(--so-space-lg);
