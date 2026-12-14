@@ -1136,7 +1136,10 @@ describe("Mullion's Artist kit", () => {
     expect(shownStatus(entryPage(s, files, 'Wading Birds, Low Tide'))).toEqual(['Available']);
     expect(shownStatus(entryPage(s, files, 'Strata'))).toEqual(['Enquiry only']);
     expect(shownStatus(entryPage(s, files, 'Lantern Moths'))).toEqual(['Edition closed']);
-    expect(String(files.get('src/routes/available/+page.svelte'))).toContain(`"id":"${wading.id}"`);
+    const listed = String(files.get('src/routes/available/+page.svelte'));
+    expect(listed).toContain(`"id":"${wading.id}"`);
+    expect(listed).not.toContain(`"id":"${titled(s, 'Strata').id}"`);
+    expect(listed).not.toContain(`"id":"${titled(s, 'Lantern Moths').id}"`);
     expect(browsed(files, wading.id)).toBe('["available"]');
     const archive = String(files.get('src/routes/work/+page.svelte'));
     expect(archive).toContain('{"key":"field.availability","kind":"choice","label":"Availability","options":[{"value":"available","label":"Available"},{"value":"enquiry-only","label":"Enquiry only"},{"value":"edition-closed","label":"Edition closed"}]}');
@@ -1148,6 +1151,7 @@ describe("Mullion's Artist kit", () => {
     const available = String(after.get('src/routes/available/+page.svelte'));
     expect(available).not.toContain(`"id":"${wading.id}"`);
     expect(available).toContain(`"id":"${titled(r.state, 'Long Shore').id}"`);
+    expect(available).not.toContain(`"id":"${titled(r.state, 'Lantern Moths').id}"`);
     expect(browsed(after, wading.id)).toBe('["enquiry-only"]');
     expect(String(after.get('src/routes/work/+page.svelte'))).toContain('"key":"field.availability"');
   });
