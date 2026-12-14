@@ -51,7 +51,12 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   `when`/`unless` that decides whether it shows. Give an element the ID of the part the markup styles on it. Leave out
   styles, pictures, icons, controls and decoration. Studio's `tests/unit/shipped-outlines.test.ts` holds the
   outlines of every release committed to it to its markup (every `data-so-text` in order, inside the same parts), so a
-  section with words and no outline needs a reason listed there.
+  section with words and no outline needs a reason listed there. Only Foundation and its fixture are committed there:
+  for every theme, `npm run outlines -- --theme <theme> --component <componentId>` renders each case of the section
+  (defaults, variant options, fixtures) and reads it as the Markdown copy reads the outline, then names each field
+  the two show differently (`theme / component / case / field: problem`): words one shows and the other does not,
+  another order, another kind of text, or a part the outline names that is not around them on the page
+  (`scripts/outline-check.ts`). `tests/section-outlines.test.ts` holds the sections it lists to that on every run.
 - `paint`: how the section paints its own text, for Studio's element contrast check (`studio/docs/themes.md`,
   "How a section paints its text"): the elements from the root to each text it shows and each slot it renders, with
   their tag, classes (own first), part hook, the words or slot each shows, the list it repeats over, and the colours,
