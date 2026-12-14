@@ -275,7 +275,7 @@ export async function renderCases(
   const files = new Map(generated);
   opts.files?.(files);
   const sheets = ['tokens.css', 'theme.css', 'components.css', 'site.css', ...(opts.shell ? ['global.css'] : [])];
-  const css = sheets.map((f) => generated.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
+  const css = sheets.map((f) => files.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
   const entries = cases.map((c, i) => {
     const { file } = casePlace(state, c);
     if (!opts.shell) return file;
@@ -364,7 +364,7 @@ export async function renderCases(
         const lang = c.lang ?? 'en';
         const dirAttr = RTL.has(lang.split('-')[0]) ? ' dir="rtl"' : '';
         // The published site can split placement overrides out of site.css. Inline only this page's own rules.
-        const pageCss = generated.get(routeCssFile(c.entry ? { kind: 'template', id: c.entry.collectionId } : { kind: 'page', id: c.pageId })) ?? '';
+        const pageCss = files.get(routeCssFile(c.entry ? { kind: 'template', id: c.entry.collectionId } : { kind: 'page', id: c.pageId })) ?? '';
         const main = opts.shell ? body : `<main id="main">${body}</main>`;
         return `<!doctype html><html lang="${lang}"${dirAttr} class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${pageCss}</style>${head}</head><body>${main}</body></html>`;
       } finally {

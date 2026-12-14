@@ -5,9 +5,10 @@
  * words, in the same order, as the same headings, list items, quotes and links, inside the parts the outline names.
  * Studio's own check (studio/tests/unit/shipped-outlines.test.ts) reads only the releases committed to it.
  *
- * Between them the sections listed cover a heading level a property chooses, a repeated list with item headings,
- * conditional actions, a heading only the Markdown reads, a panel a visitor reveals, and a part the placement hides,
- * in four themes' markup. A section is listed once all its cases agree, or differ only as ACCEPTED says, with the reason.
+ * Between them the sections listed cover a heading level a property chooses, repeated lists with item headings,
+ * conditional actions, a heading only the Markdown reads, words the outline holds itself, a panel a visitor reveals,
+ * and a part the placement hides, in five themes' markup. A section is listed once all its cases agree, or differ only
+ * as ACCEPTED says, in the case it names, with the reason.
  *
  * To reproduce a failure, or to see how any other section reads:
  *
@@ -17,41 +18,54 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { ComponentDefinition, OutlineNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
-import { listThemes, registerPacks } from '@catalogue/index';
 import { documentMarkdown } from '@generator/llms';
 import { THEMES } from '../themes/index';
 import { packOf } from '../shared/release';
-import { asPublished, findingLine, outlineFindings, outlineProject, outlineReads, outlinedComponents, type OutlineProject } from '../scripts/outline-check';
+import { keptReleases, listThemes, registerPacks } from '@catalogue/index';
+import {
+  asPublished,
+  differences,
+  findingLine,
+  outlineFindings,
+  outlineProject,
+  outlineReads,
+  outlinedComponents,
+  type OutlineProject,
+  type PageText,
+  type Read
+} from '../scripts/outline-check';
 
 const root = process.cwd();
 
 /** The sections held, by theme. */
 const HELD: Record<string, string[]> = {
   // A heading level its placement chooses, two conditional buttons, a figure with its caption.
-  broadsheet: ['hero.split', 'content.steps-media'],
-  // Another theme's markup: numbered steps, each a list item with its own heading and an action.
-  stator: ['content.steps'],
-  // Plans repeated as list items, each titled one level below the section's heading.
-  barrow: ['pricing.plans'],
-  // A guide whose panels a visitor chooses, each kept in the page until then.
+  broadsheet: ['hero.split'],
+  // Steps as list items, each with a title the Markdown copy reads as a heading and the page does not.
+  cruet: ['content.steps-media'],
+  // Plans repeated as list items, each titled one level below the section's heading, with its own button.
+  mullion: ['pricing.plans'],
+  // Facts in rows, and the words the outline holds itself for a fact with no value.
+  purlin: ['block.facts'],
+  // A guide whose panels a visitor chooses, the first shown as the page opens.
   foundation: ['media.guide']
 };
 
-/** Differences that are the design's, not the outline's: `theme / component / field: problem`, and why. */
+/** Differences that are the design's, not the outline's, each as the line it is found as, and why. */
 const ACCEPTED: Record<string, string> = {
-  'broadsheet / hero.split / caption: the page shows it, the outline does not':
+  'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does'
 };
 
-const previous = listThemes();
+const previous = { packs: listThemes(), kept: keptReleases() };
 const packs = new Map<string, ThemePack>();
 beforeAll(() => {
   for (const t of THEMES.filter((t) => Object.hasOwn(HELD, t.id))) packs.set(t.id, asPublished(packOf(t, root).pack));
   registerPacks([...packs.values()]);
 });
-afterAll(() => registerPacks(previous));
+afterAll(() => registerPacks(previous.packs, previous.kept));
 
-const accepted = (f: { theme: string; component: string; problem: string }) => Object.hasOwn(ACCEPTED, `${f.theme} / ${f.component} / ${f.problem}`);
+const accepted = (f: Parameters<typeof findingLine>[0]) => Object.hasOwn(ACCEPTED, findingLine(f));
 
 /** The findings for `project`, not accepted, as lines. */
 async function check(theme: string, project: OutlineProject): Promise<string[]> {
@@ -106,34 +120,39 @@ describe('section outlines read as their sections render', () => {
       const outlined = outlinedComponents(packs.get(theme)!).map((c) => c.componentId);
       expect(ids.filter((id) => !outlined.includes(id)), theme).toEqual([]);
     }
-    const held = new Set(Object.entries(HELD).flatMap(([theme, ids]) => ids.map((id) => `${theme} / ${id} / `)));
-    expect(Object.keys(ACCEPTED).filter((k) => ![...held].some((h) => k.startsWith(h)))).toEqual([]);
+    const held = Object.entries(HELD).flatMap(([theme, ids]) => ids.map((id) => `${theme} / ${id} / `));
+    expect(new Set(held).size).toBe(held.length);
+    expect(Object.keys(ACCEPTED).filter((k) => !held.some((h) => k.startsWith(h)))).toEqual([]);
+    // An outline of a section's buttons alone is not read as its outline.
+    expect(outlinedComponents(packs.get('broadsheet')!).map((c) => c.componentId)).not.toContain('pricing.compare');
   });
 
   it.each(Object.entries(HELD).flatMap(([theme, ids]) => ids.map((id) => ({ theme, id }))))('$theme $id', async ({ theme, id }) => {
     const project = outlineProject(root, packs.get(theme)!, [id]);
     expect(project.cases.length).toBeGreaterThan(1);
-    const found = await outlineFindings(theme, project);
-    expect(found.filter((f) => !accepted(f)).map(findingLine)).toEqual([]);
+    // Every case is read through its outline, and its defaults read something.
+    for (const c of project.cases) expect(outlineReads(project.state, c.pageId), c.name).toBeDefined();
+    expect(outlineReads(project.state, project.cases.find((c) => c.name === 'default')!.pageId)!.length).toBeGreaterThan(0);
+    const found = (await outlineFindings(theme, project)).map(findingLine);
+    expect(found.filter((f) => !Object.hasOwn(ACCEPTED, f))).toEqual([]);
     // An accepted difference that no longer shows is taken out.
-    const prefix = `${theme} / ${id} / `;
-    for (const key of Object.keys(ACCEPTED).filter((k) => k.startsWith(prefix)))
-      expect(
-        found.some((f) => `${f.theme} / ${f.component} / ${f.problem}` === key),
-        key
-      ).toBe(true);
+    for (const key of Object.keys(ACCEPTED).filter((k) => k.startsWith(`${theme} / ${id} / `))) expect(found, key).toContain(key);
   });
 
   it('reads the words the Markdown copy writes, in its order', () => {
+    let read = 0;
     const squeeze = (s: string) => s.replace(/\\(?=[^\s])/g, '').replace(/\s+/g, '');
     // The Markdown's own marks at the start of a line (headings, list and checklist items, quotes, nested) and its bold
     // item titles.
     const unmarked = (md: string) => md.replace(/^(?:[ \t]*(?:#{1,6}|[-*+](?:[ \t]+\[[ xX]\])?|\d+[.)]|>)[ \t]+)+/gm, '').replace(/\*\*/g, '');
     const words = (state: ProjectState, pageId: string) => {
-      const md = squeeze(unmarked(documentMarkdown(state, { kind: 'page', pageId }, '/')));
+      // The page's body: past its title, which a section's heading could otherwise be found in.
+      const md = squeeze(unmarked(documentMarkdown(state, { kind: 'page', pageId }, '/').replace(/^# [^\n]*\n/, '')));
       let at = 0;
+      const reads = outlineReads(state, pageId)!;
+      read += reads.length;
       // Rich text is the author's, written with Markdown's marks inside it: the outline's own words are what it holds in place.
-      return outlineReads(state, pageId)!.flatMap((r) => {
+      return reads.flatMap((r) => {
         if (r.rich) return [];
         const found = md.indexOf(squeeze(r.words), at);
         if (found < 0) return [`${r.key} after ${md.slice(Math.max(0, at - 30), at)}`];
@@ -145,6 +164,7 @@ describe('section outlines read as their sections render', () => {
       const project = outlineProject(root, packs.get(theme)!, ids);
       for (const c of project.cases) expect(words(project.state, c.pageId), `${theme} / ${c.component} / ${c.name}`).toEqual([]);
     }
+    expect(read).toBeGreaterThan(100);
   });
 
   it('leaves out what a part the placement hides holds, on the page and in the outline', async () => {
@@ -152,6 +172,74 @@ describe('section outlines read as their sections render', () => {
     const pageId = hidingPart(project, 'editorial-label', 'content');
     expect(outlineReads(project.state, pageId)!.map((r) => r.key)).toEqual(['caption']);
     expect(await check('broadsheet', project)).toEqual([]);
+  });
+
+  it('reads a button only while it leads somewhere', () => {
+    const project = outlineProject(root, packs.get('broadsheet')!, ['hero.split'], { 'hero.split': ['filled', 'no-link'] });
+    const keys = (name: string) => outlineReads(project.state, project.cases.find((c) => c.name === name)!.pageId)!.map((r) => r.key);
+    expect(keys('filled')).toContain('primaryLabel');
+    expect(keys('no-link')).not.toContain('primaryLabel');
+    expect(keys('no-link')).not.toContain('secondaryLabel');
+  });
+
+  it('holds the panel shown as the page opens, and lets the others wait for a visitor', () => {
+    const project = outlineProject(root, packs.get('foundation')!, ['media.guide'], { 'media.guide': ['default'] });
+    const reads = outlineReads(project.state, project.cases[0].pageId)!.filter((r) => r.key.startsWith('notes.description#'));
+    expect(reads.length).toBeGreaterThan(1);
+    expect(reads.map((r) => !!r.optional)).toEqual([false, ...reads.slice(1).map(() => true)]);
+  });
+});
+
+describe('comparing a reading with a page', () => {
+  const read = (key: string, words: string, more: Partial<Read> = {}): Read => ({
+    key,
+    words,
+    heading: 0,
+    list: false,
+    quote: false,
+    link: false,
+    parts: ['root'],
+    ...more
+  });
+  const page = (marked: Read[], runs: PageText['runs'] = marked.map(({ key, ...r }) => ({ ...r, key }))): PageText => ({
+    marked,
+    runs,
+    fields: new Set(marked.map((r) => r.key.split('#')[0]))
+  });
+
+  it('agrees with itself', () => {
+    const texts = [read('heading', 'Hello', { heading: 2 }), read('items.title#a', 'One', { list: true, link: true })];
+    expect(differences(texts, page(texts))).toEqual([]);
+  });
+
+  it('names other words, another kind of text, and other parts', () => {
+    expect(differences([read('lead', 'One')], page([read('lead', 'Two')]))).toEqual(['lead: the outline reads other words than the page']);
+    expect(differences([read('heading', 'A', { heading: 3 })], page([read('heading', 'A', { heading: 2 })]))).toEqual([
+      'heading: the outline reads h3, the page h2'
+    ]);
+    for (const [kind, said] of [
+      ['list', 'a list item'],
+      ['quote', 'a quote'],
+      ['link', 'a link']
+    ] as const)
+      expect(differences([read('x', 'A')], page([read('x', 'A', { [kind]: true })]))).toEqual([`x: the outline reads not a heading, the page not a heading, ${said}`]);
+    expect(differences([read('x', 'A')], page([read('x', 'A', { parts: ['container', 'root'] })]))).toEqual([
+      'x: the outline puts it in root, the page in container, root'
+    ]);
+  });
+
+  it('holds a panel the visitor reveals only when the outline says it is shown first', () => {
+    expect(differences([read('notes.description#b', 'B', { optional: true })], page([]))).toEqual([]);
+    expect(differences([read('notes.description#a', 'A')], page([]))).toEqual(['notes.description: the outline shows it, the page does not']);
+  });
+
+  it('finds words the page does not mark only as a whole text of their own', () => {
+    const free = (words: string, more: Partial<Read> = {}) => ({ ...read('', words, more), key: undefined });
+    // Inside a longer text, or in a text another field marks, they are not found.
+    expect(differences([read('label', 'Car')], page([], [free('Carpet')]))).toEqual(['label: the outline shows it, the page does not']);
+    expect(differences([read('label', 'Car')], page([], [{ ...free('Car'), key: 'title' }]))).toEqual(['label: the outline shows it, the page does not']);
+    // A text of their own, across the runs the markup splits it into, is.
+    expect(differences([read('label', 'Big car', { link: true })], page([], [free('Big', { link: true }), free(' car', { link: true })]))).toEqual([]);
   });
 });
 
@@ -210,9 +298,9 @@ describe('a section changed without its outline', () => {
     await withHero(
       (def) => {
         const { node } = nodeOf(def, 'heading');
-        (node as { tag: unknown }).tag = 'p';
+        (node as { tag: unknown }).tag = 'h3';
       },
-      async (pack) => expect(await findings(pack)).toContain('broadsheet / hero.split / editorial-label / heading: the outline reads not a heading, the page h2')
+      async (pack) => expect(await findings(pack)).toContain('broadsheet / hero.split / editorial-label / heading: the outline reads h3, the page h2')
     );
     await withHero(
       (def) => {

@@ -2,7 +2,8 @@
  * A theme's section outlines held to what its sections render (#283): `npm run outlines` (scripts/outlines.ts) and
  * tests/section-outlines.test.ts. A section's `outline` (docs/SVELTE.md) is what the site's Markdown copy reads in place
  * of its code, so the two must tell the same story: the same words, in the same order, as the same headings, list
- * items, quotes and links, inside the parts the outline names. Studio's own check reads the source of the releases
+ * items, quotes and links, inside the same parts (as Studio holds the outlines of its own releases: a part the outline
+ * leaves out is one a placement can hide on the page while the Markdown copy still reads it). Studio's own check reads the source of the releases
  * committed to it (Foundation and its fixture) without rendering it; this one renders a section's cases (its
  * defaults, each variant option and each fixture: scripts/capture-project.ts) and reads each twice:
  *
@@ -10,16 +11,18 @@
  *   editor's preview gives it to name its words and parts, and nothing else of the editor: the hook its markup marks
  *   each text with (`data-so-text`, `path` or `path#item`), and a class `so-part--<part>` on every part its markup
  *   styles. A section that reads the hook as a sign of the editor (to show a gallery's empty slots there) is not given
- *   it, and its words are found by what they say. A part the placement hides at every size hides what is in it, as
- *   Studio reads a code section's parts (codePartsHidden).
+ *   it, and its words are found by what they say: each as a whole text of its own in the case's section, not inside
+ *   another or in a text another field marks. A part the placement hides at every size, for the section or one item,
+ *   hides what is in it, as Studio reads a code section's parts (codePartsHidden).
  * - **the Markdown copy**: the same page walked as Studio's Markdown walks it (`walkRendered` through `bundledOutline`,
  *   the release registered as a signed first-party one, so its outline is what is read): its conditions, items, item
  *   headings, Markdown-only headings, and the panels a visitor reveals.
  *
- * Each text is known by its field and item, as the marker names it. A difference is `<field>: <problem>`, the field as
- * the outline binds it and without its item, so one accepted difference covers every item. What the HTML alone cannot
- * say is not checked: words the stylesheet hides (a caption whose picture is missing), and a wrapper part the outline
- * leaves out (only the parts it names are held to the page).
+ * Each text is known by its field and item, as the marker names it, and words the outline holds itself by its node
+ * (`@<node>`). A difference is `<field>: <problem>`, the field as the outline binds it and without its item. The order
+ * is held for the texts both mark. What the server's HTML cannot say is not checked: words the stylesheet hides (a
+ * caption whose picture is missing), and, in a section not given the hook, words the page shows that the outline
+ * leaves out.
  */
 import type { ComponentDefinition, GraphNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
@@ -29,10 +32,11 @@ import { richTextToPlain, toRichText } from '@shared/richtext';
 import { codePartsHidden, evaluate, hiddenInDesignEverywhere, walkRendered, type Scope } from '@generator/checks';
 import { bundledOutline, headingInMarkdownOnly, itemHeadingTag, shownWhenChosen } from '@generator/shipped-outlines';
 import { pageFile, resolveLink } from '@generator/index';
+import { isCardLink } from '@engine/card-links';
 import type { LinkValue } from '@shared/types';
 import { componentProject, renderCases, type Case, type CaptureProject } from './capture-project';
 
-/** One text: the field it shows (`path` or `path#item`), its words, and how it shows. */
+/** One text: the field it shows (`path` or `path#item`, `@<node>` for an outline's own words), its words, and how it shows. */
 export interface Read {
   key: string;
   words: string;
@@ -45,21 +49,21 @@ export interface Read {
   parts: string[];
   /** On the page: inside `aria-hidden` (a copy for the eye, such as a ticker's second run). */
   decorative?: boolean;
-  /** In the outline: inside a panel a visitor reveals, which the markup may keep out of the page until it is chosen. */
+  /**
+   * In the outline: inside a panel a visitor reveals other than the first, which the markup may keep out of the page
+   * until it is chosen.
+   */
   optional?: boolean;
   /** In the outline: rich text, which the Markdown copy writes with its own marks. */
   rich?: boolean;
+  /** On the page: the item of a list the words are in, where the markup styles a part per item. */
+  item?: string;
 }
 
 /** The field a key names, without its item: `items.title#f1` is `items.title`. */
 export const fieldOf = (key: string) => key.split('#')[0];
-/** Words as compared: entities read, and no whitespace, which markup and rich text place differently. */
-const squeeze = (s: string) =>
-  s
-    .replace(/&(?:#(\d+)|#x([\da-f]+)|(amp|lt|gt|quot|apos|nbsp));/gi, (_, d: string, h: string, n: string) =>
-      d ? String.fromCodePoint(Number(d)) : h ? String.fromCodePoint(parseInt(h, 16)) : ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' } as Record<string, string>)[n.toLowerCase()]
-    )
-    .replace(/[\s­​]+/g, '');
+/** Words as compared: without whitespace, which markup and rich text place differently. */
+const squeeze = (s: string) => s.replace(/[\s­​]+/g, '');
 const plain = (v: unknown) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : Array.isArray(v) ? richTextToPlain(toRichText(v)) : '');
 
 const HEADING = /^h([1-6])$/;
@@ -77,7 +81,8 @@ type Walked = { n: GraphNode; def?: ComponentDefinition };
 /**
  * What the Markdown copy reads of the section placed first on `pageId`: each text its outline shows, in order, as
  * Studio's Markdown walks it (generator/markdown.ts): the markup a page ships, a part its placement hides at every size
- * left out. Undefined when the section is read without an outline.
+ * left out, a button's words only while it leads somewhere, a card's words as its link's while the click follows it.
+ * Undefined when the section is read without an outline.
  */
 export function outlineReads(state: ProjectState, pageId: string): Read[] | undefined {
   const page = state.pages[pageId];
@@ -86,32 +91,47 @@ export function outlineReads(state: ProjectState, pageId: string): Read[] | unde
   let outlined = false;
   const read = (n: GraphNode, def: ComponentDefinition | undefined, scope: Scope, binding: unknown, own: Partial<Read>) => {
     if (!def || def.tree?.nodes[n.id] !== n) return;
-    const b = binding as Binding | null;
-    if (!b || typeof b !== 'object') return;
     const inside = stack.filter((f) => f.def === def).map((f) => f.n);
     const repeat = inside.findLast((a) => a.kind === 'repeat') as { list?: { $prop?: unknown } } | undefined;
     const item = scope.item && typeof scope.item.id === 'string' ? `#${scope.item.id}` : '';
+    const b = binding as Binding | string | null;
     const path =
-      typeof b.$prop === 'string'
-        ? typeof b.field === 'string'
-          ? `${b.$prop}.${b.field}`
-          : b.$prop
-        : typeof b.$item === 'string' && typeof repeat?.list?.$prop === 'string'
-          ? `${repeat.list.$prop}.${b.$item}${item}`
-          : undefined;
-    const words = plain(evaluate(b, scope));
+      typeof b === 'string'
+        ? `@${n.id}${item}`
+        : !b || typeof b !== 'object'
+          ? undefined
+          : typeof b.$prop === 'string'
+            ? typeof b.field === 'string'
+              ? `${b.$prop}.${b.field}`
+              : b.$prop
+            : typeof b.$item === 'string' && typeof repeat?.list?.$prop === 'string'
+              ? `${repeat.list.$prop}.${b.$item}${item}`
+              : undefined;
+    const words = plain(typeof b === 'string' ? b : evaluate(b, scope));
     if (!path || !words.trim()) return;
     const partOf = new Map(Object.entries(def.parts).map(([name, p]) => [p.nodeId, name]));
     const tags = inside.map((a) => (a.kind === 'element' || a.kind === 'text' ? a.tag : undefined));
+    // A card: the whole element leads somewhere while the click follows its link (engine/card-links.ts).
+    const card = (a: GraphNode) => {
+      if (a.kind !== 'element' || !isCardLink(a)) return false;
+      const action = a.action === undefined || a.action === null ? undefined : evaluate(a.action, scope);
+      return (action === undefined || action === 'link') && goes(evaluate(a.link, scope));
+    };
+    // A panel a visitor reveals is optional unless it is the first, which shows as the page opens.
+    const later = inside.some((a) => {
+      const list = shownWhenChosen(a);
+      const rows = list ? scope.props[list] : undefined;
+      return !!list && !(Array.isArray(rows) && (rows[0] as { id?: unknown } | undefined)?.id === scope.item?.id);
+    });
     reads.push({
       key: path,
       words,
       heading: 0,
       list: tags.includes('li'),
       quote: tags.includes('blockquote'),
-      link: inside.some((a) => a.kind === 'element' && a.link !== undefined && goes(evaluate(a.link, scope))),
+      link: inside.some(card),
       parts: [...new Set(inside.flatMap((a) => (partOf.has(a.id) ? [partOf.get(a.id)!] : [])))].sort(),
-      optional: inside.some((a) => !!shownWhenChosen(a)),
+      ...(later ? { optional: true } : {}),
       ...own
     });
   };
@@ -141,55 +161,86 @@ export function outlineReads(state: ProjectState, pageId: string): Read[] | unde
 }
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
-const PART = /(?:^|\s)so-part--([\w-]+)/g;
-const MARK = /\sdata-so-text="([^"]*)"/;
-
-/** What a page shows: each marked text, and every run of words with the elements around it, in order. */
-export interface PageText {
-  marked: Read[];
-  runs: Array<Omit<Read, 'key'>>;
+const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+/** Text as the browser reads it from the markup: its character references replaced. */
+const decode = (s: string) =>
+  s.replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (whole, d: string | undefined, h: string | undefined, n: string | undefined) => {
+    const code = d ? Number(d) : h ? parseInt(h, 16) : undefined;
+    if (code !== undefined) return code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    return NAMED[n!.toLowerCase()] ?? whole;
+  });
+/** A tag's attributes, by name, their values read. */
+function attributes(source: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const m of source.matchAll(/([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g))
+    out.set(m[1].toLowerCase(), decode(m[2] ?? m[3] ?? m[4] ?? ''));
+  return out;
 }
 
-/** The texts the body of a case's page shows, with the elements around each. */
+/** A run of the page's words: the field of the marked text it is in, if any, and how it shows. */
+export type Run = Omit<Read, 'key'> & { key?: string };
+/** What a case's section shows: each marked text, every run of words, in order, and the fields it marks at all. */
+export interface PageText {
+  marked: Read[];
+  runs: Run[];
+  fields: Set<string>;
+}
+
+/**
+ * The texts the section a case is for shows (the first inside the page's `<main>`, not the sections a fixture places
+ * after it), with the elements around each.
+ */
 export function pageReads(html: string): PageText {
   const body = (/<body[^>]*>([\s\S]*)<\/body>/.exec(html)?.[1] ?? html)
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
-  type Open = { tag: string; attrs: string; mark?: Read };
+  type Open = { tag: string; attrs: Map<string, string>; mark?: Read };
   const stack: Open[] = [];
   const marked: Read[] = [];
-  const runs: PageText['runs'] = [];
+  const runs: Run[] = [];
+  let section: Open | undefined;
+  let done = false;
   const context = (): Omit<Read, 'key' | 'words'> => {
     const tags = stack.map((e) => e.tag);
     return {
       heading: tags.map(level).filter(Boolean).at(-1) ?? 0,
       list: tags.includes('li'),
       quote: tags.includes('blockquote'),
-      link: stack.some((e) => e.tag === 'a' && /\shref=/.test(e.attrs)),
-      parts: [...new Set(stack.flatMap((e) => [...(/\sclass="([^"]*)"/.exec(e.attrs)?.[1] ?? '').matchAll(PART)].map((p) => p[1])))].sort(),
-      decorative: stack.some((e) => /\saria-hidden="true"/.test(e.attrs))
+      link: stack.some((e) => e.tag === 'a' && e.attrs.has('href')),
+      parts: [...new Set(stack.flatMap((e) => [...(e.attrs.get('class') ?? '').matchAll(/(?:^|\s)so-part--([\w-]+)/g)].map((p) => p[1])))].sort(),
+      item: stack.flatMap((e) => /(?:^|\s)so-item--(\S+)/.exec(e.attrs.get('class') ?? '')?.[1] ?? []).at(-1),
+      decorative: stack.some((e) => e.attrs.get('aria-hidden') === 'true')
     };
   };
+  const hasMain = /<main\b/i.test(body);
   for (const m of body.matchAll(/<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g)) {
+    if (done) break;
     if (m[4] !== undefined) {
-      if (!m[4].trim()) continue;
-      runs.push({ words: m[4], ...context() });
-      for (const e of stack) if (e.mark) e.mark.words += m[4];
+      if (!m[4].trim() || (hasMain && !section)) continue;
+      const words = decode(m[4]);
+      const mark = stack.findLast((e) => e.mark)?.mark;
+      runs.push({ words, ...context(), ...(mark ? { key: mark.key } : {}) });
+      for (const e of stack) if (e.mark) e.mark.words += words;
       continue;
     }
     const tag = m[2].toLowerCase();
     if (m[1]) {
       const i = stack.map((e) => e.tag).lastIndexOf(tag);
-      if (i >= 0) stack.length = i;
+      if (i >= 0) {
+        if (section && stack.indexOf(section) >= i) done = true;
+        stack.length = i;
+      }
       continue;
     }
     if (VOID.has(tag) || /\/\s*$/.test(m[3])) continue;
-    const open: Open = { tag, attrs: m[3] };
+    const open: Open = { tag, attrs: attributes(m[3]) };
+    if (hasMain && !section && stack.at(-1)?.tag === 'main') section = open;
     stack.push(open);
-    const key = MARK.exec(m[3])?.[1];
-    if (key) marked.push((open.mark = { key, words: '', ...context() }));
+    const key = open.attrs.get('data-so-text');
+    if (key && (section || !hasMain)) marked.push((open.mark = { key, words: '', ...context() }));
   }
-  return { marked: marked.filter((r) => r.words.trim()), runs };
+  const shown = marked.filter((r) => r.words.trim());
+  return { marked: shown, runs, fields: new Set(shown.map((r) => fieldOf(r.key))) };
 }
 
 /** Each key's first read, in order: on the page, the first a reader is given, else the first at all. */
@@ -202,18 +253,21 @@ function firsts(reads: Read[]): Map<string, Read> {
 const kindOf = (r: Omit<Read, 'key'>) =>
   [r.heading ? `h${r.heading}` : 'not a heading', r.list && 'a list item', r.quote && 'a quote', r.link && 'a link'].filter(Boolean).join(', ');
 
-/** The first run of the page's words that holds `words` (all of them, or at its start), with the elements around it. */
-function found(runs: PageText['runs'], words: string): Omit<Read, 'key'> | undefined {
+/**
+ * The first runs of the page's words, outside any marked text, that say exactly `words`: whole runs, one after
+ * another, so neither a longer text holding them nor the end of one and the start of the next counts. Their first run.
+ */
+function found(runs: Run[], words: string): Run | undefined {
   const want = squeeze(words);
   if (!want) return undefined;
-  const all = runs.map((r) => squeeze(r.words));
-  const joined = all.join('');
-  const at = joined.indexOf(want);
-  if (at < 0) return undefined;
-  let start = 0;
-  for (let i = 0; i < runs.length; i++) {
-    if (at < start + all[i].length) return runs[i];
-    start += all[i].length;
+  const free = runs.filter((r) => r.key === undefined);
+  const all = free.map((r) => squeeze(r.words));
+  for (let i = 0; i < free.length; i++) {
+    let joined = '';
+    for (let j = i; j < free.length && joined.length < want.length; j++) {
+      joined += all[j];
+      if (joined === want) return free[i];
+    }
   }
   return undefined;
 }
@@ -221,18 +275,17 @@ function found(runs: PageText['runs'], words: string): Omit<Read, 'key'> | undef
 /**
  * Where the Markdown copy's reading of a case differs from its page's, each as `<field>: <problem>`: words one shows
  * and the other does not, other words for the same field, words in another order, and words read as another kind of
- * text or inside other parts. A field the page marks nowhere is found by its words.
+ * text or inside other parts. A field the page marks nowhere, and the outline's own words, are found by what they say.
  */
 export function differences(outline: Read[], page: PageText): string[] {
   const out: string[] = [];
   const mine = firsts(outline);
   const theirs = firsts(page.marked);
-  const markedFields = new Set(page.marked.map((r) => fieldOf(r.key)));
   const compare = (key: string, a: Read, b: Omit<Read, 'key'>) => {
     if (kindOf(a) !== kindOf(b)) out.push(`${fieldOf(key)}: the outline reads ${kindOf(a)}, the page ${kindOf(b)}`);
-    // Every part the outline names around the words is around them on the page. A wrapper it leaves out is not held:
-    // an outline holds the elements that make headings, lists, quotes and links, and the parts styled on those.
-    if (a.parts.some((p) => !b.parts.includes(p)))
+    // The parts around the words, as the outline names them and as the markup styles them: a placement that hides one
+    // hides them on the page, and the Markdown copy leaves them out only for a part the outline names.
+    if (a.parts.join() !== b.parts.join())
       out.push(`${fieldOf(key)}: the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
   };
   for (const [key, a] of mine) {
@@ -243,7 +296,7 @@ export function differences(outline: Read[], page: PageText): string[] {
       continue;
     }
     // Words the markup shows without marking them (a tab's label on its button): found by what they say.
-    const unmarked = !markedFields.has(fieldOf(key)) && found(page.runs, a.words);
+    const unmarked = !page.fields.has(fieldOf(key)) && found(page.runs, a.words);
     if (unmarked) compare(key, a, unmarked);
     else if (!a.optional) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
   }
@@ -260,13 +313,22 @@ export function differences(outline: Read[], page: PageText): string[] {
  * Whether a section's code takes the editor's text hook only to mark its words: one that reads it as a sign of the
  * editor (`item.image?.src || so_text`, to show a gallery's empty slots there) would render otherwise with it.
  */
-export const marksOnly = (def: ComponentDefinition) => !/(\|\||&&|\?\?)\s*so_text\b|\bso_text\s*(\|\||&&|\?\?|\))/.test(def.source ?? '');
+export const marksOnly = (def: ComponentDefinition) =>
+  !/(\|\||&&|\?\?)\s*so_text\b|\bso_text\s*(\|\||&&|\?\?|\))/.test((def.source ?? '').replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|(?<![:"'])\/\/.*$/gm, ''));
 
-/** A class that names each part, as `so-part--<part>`, beside any the placement gives it: for `so_o`, and per item for `so_oi`. */
+/**
+ * A class that names each part, as `so-part--<part>`, beside any the placement gives it: for `so_o`, and per item for
+ * `so_oi`, where `so-item--<id>` names the item too. `$given` is the placement's own value, for the code that tests it.
+ */
 const PARTS_JS = [
-  'const so_named = (given) => new Proxy({}, { get: (_, k) => (typeof k === "string" ? [given?.[k], "so-part--" + k].filter(Boolean).join(" ") : undefined) });',
-  'const so_namedItems = (given) => new Proxy({}, { get: (_, id) => (typeof id === "string" ? so_named(given?.[id]) : undefined) });'
+  'const so_named = (given, item) => new Proxy({}, { get: (_, k) => (k === "$given" ? given : typeof k === "string" ? [given?.[k], "so-part--" + k, item && "so-item--" + item].filter(Boolean).join(" ") : undefined) });',
+  'const so_namedItems = (given) => new Proxy({}, { get: (_, id) => (typeof id === "string" ? so_named(given?.[id], id) : undefined) });'
 ].join('\n\t');
+/**
+ * Code that tests whether the placement styles a part (`!so_o?.root`, to keep an empty section's own look while it is
+ * styled) reads the placement's own value, not the named class, which is always there.
+ */
+const GIVEN = /!(\s*)so_o\?\.(\w+)/g;
 
 /**
  * Scans `source` from `from`, past quoted strings and braced expressions, to the first of `stops` outside them: its
@@ -325,6 +387,7 @@ export function nameTexts(project: CaptureProject): (files: Map<string, string>)
       source = source.slice(0, start) + tag + source.slice(end);
       files.set(path, source.replace('<script>', `<script>\n\t${PARTS_JS}`));
     }
+    for (const [path, source] of files) if (path.endsWith('.svelte') && source.search(GIVEN) >= 0) files.set(path, source.replace(GIVEN, '!$1so_o?.$given?.$2'));
   };
 }
 
@@ -360,11 +423,12 @@ export function outlineProject(root: string, pack: ThemePack, componentIds?: rea
  * nests them) hides what is in it, for an item its own styles too.
  */
 function shown(page: PageText, def: ComponentDefinition, node: GraphNode & { kind: 'instance' }): PageText {
-  const visible = (r: Omit<Read, 'key'> & { key?: string }) => {
-    const item = r.key?.split('#')[1];
+  const visible = (r: Run) => {
+    const item = r.key?.split('#')[1] ?? r.item;
     return !r.parts.some((part) => codePartsHidden(def, node, [part], item));
   };
-  return { marked: page.marked.filter(visible), runs: page.runs.filter(visible) };
+  // A field the page marks stays marked when its placement hides it: it is not looked for by its words.
+  return { marked: page.marked.filter(visible), runs: page.runs.filter(visible), fields: page.fields };
 }
 
 /** One difference in one case: theme, section, case and `<field>: <problem>`. */
