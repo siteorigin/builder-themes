@@ -9,6 +9,10 @@ import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SiteKit } from '@catalogue/content';
 import type { ThemePack } from '@catalogue/pack';
+import { registerPacks } from '@catalogue/index';
+import { createStarterState } from '@catalogue/starters';
+import { THEMES } from '@themes/index';
+import { packOf } from '../shared/release';
 import { buildKitWebsites, builtPageFile, compilerError, editorMarkupIn, failingStylesheet, KitWebsiteFailure, missingPages, shopSampleRoutes, TEMPLATE_DIR, viteConfigFor } from '../shared/kit-websites';
 
 const root = process.cwd();
@@ -29,10 +33,13 @@ describe("the template's store rule", () => {
   /** The handler the config gives the build for a page it could not make, wrapped as it is for a kit's sample shop. */
   const handler = (config: string) => {
     const added = config.slice(config.indexOf('// Added by the kit website check'));
-    const notAhead = ({ status, path, message }: { status: number; path: string; message: string }) => {
-      if (status !== 404 || !/^\/(?:products|collections)\/[\w-]+\/?$/.test(path)) throw new Error(message);
-    };
-    return new Function(`${added}\nreturn offlineSamples;`)()(notAhead) as (details: { status: number; path: string; message: string }) => void;
+    // The template's own rule, as it reads a path: after the site's base.
+    const notAhead =
+      (base: string) =>
+      ({ status, path, message }: { status: number; path: string; message: string }) => {
+        if (status !== 404 || !/^\/(?:products|collections)\/[\w-]+\/?$/.test(path.slice(base.length))) throw new Error(message);
+      };
+    return (base = '') => new Function(`${added}\nreturn offlineSamples;`)()(base, notAhead(base)) as (details: { status: number; path: string; message: string }) => void;
   };
 
   it('is left as it is for a kit with no shop', () => {
@@ -41,38 +48,57 @@ describe("the template's store rule", () => {
 
   it("is turned on for a kit's sample shop, its errors passed through the sample addresses, and nothing else changed", () => {
     const shop = viteConfigFor(source, samples);
-    expect(shop).toContain("command === 'build' && settings.deployTarget !== 'node' ? { prerender: { handleUnseenRoutes: unseenRoutes, handleHttpError: offlineSamples(notAhead(publishedBase(settings))),");
+    expect(shop).toContain(
+      "command === 'build' && settings.deployTarget !== 'node' ? { prerender: { handleUnseenRoutes: unseenRoutes, handleHttpError: offlineSamples(publishedBase(settings), notAhead(publishedBase(settings))),"
+    );
     const [head] = shop.split('\n// Added by the kit website check');
     expect(
       head
         .replace("settings.deployTarget !== 'node' ? { prerender:", "settings.storefront && settings.deployTarget !== 'node' ? { prerender:")
-        .replace('offlineSamples(notAhead(publishedBase(settings)))', 'notAhead(publishedBase(settings))')
+        .replace('offlineSamples(publishedBase(settings), notAhead(publishedBase(settings)))', 'notAhead(publishedBase(settings))')
     ).toBe(source);
+    // Exactly what was added follows it: the sample addresses and their handler, nothing else.
+    expect(shop.slice(head.length).match(/^(?:const|function) \w+/gm)).toEqual(['const OFFLINE_SAMPLES', 'function offlineSamples']);
+    // A shop with no sample addresses is still a shop: its rule is on, and lets nothing go unmade.
+    expect(viteConfigFor(source, [])).toContain('const OFFLINE_SAMPLES = new Set([]);');
   });
 
   it("lets the sample shop's own addresses alone go unmade, and fails a link to any other product or collection", () => {
-    const pass = handler(viteConfigFor(source, samples));
+    const pass = handler(viteConfigFor(source, samples))();
     expect(() => pass({ status: 404, path: '/products/sample-1/', message: '404 /products/sample-1/' })).not.toThrow();
     expect(() => pass({ status: 404, path: '/collections/sample-1', message: '404 /collections/sample-1' })).not.toThrow();
     expect(() => pass({ status: 404, path: '/products/oak-cofee-table/', message: '404 /products/oak-cofee-table/ (linked from /)' })).toThrow('404 /products/oak-cofee-table/ (linked from /)');
     // A sample's address still goes through the template's own rule: only a missing page there passes.
     expect(() => pass({ status: 500, path: '/products/sample-1/', message: '500 /products/sample-1/' })).toThrow('500 /products/sample-1/');
+    // Under a site's base, its addresses are read after the base.
+    const under = handler(viteConfigFor(source, samples))('/demo');
+    expect(() => under({ status: 404, path: '/demo/products/sample-1/', message: '404' })).not.toThrow();
+    expect(() => under({ status: 404, path: '/demo/products/sample-2/', message: '404 sample-2' })).toThrow('404 sample-2');
   });
 
   it('stops the check when the pinned template no longer has the rule, or has it more than once', () => {
     expect(() => viteConfigFor('export default {}', samples)).toThrow("the template's vite.config.js no longer sets the store's prerender rules");
     const rule = "command === 'build' && settings.storefront && settings.deployTarget !== 'node' ? { prerender:";
     expect(() => viteConfigFor(`${source}\n// ${rule}`, samples)).toThrow("no longer sets the store's prerender rules");
+    expect(() => viteConfigFor(`${source}\n// handleHttpError: notAhead(publishedBase(settings))`, samples)).toThrow("no longer sets the store's prerender rules");
     expect(() => viteConfigFor(source.replace('handleHttpError: notAhead(publishedBase(settings))', 'handleHttpError: notAhead(base)'), samples)).toThrow(
       "no longer sets the store's prerender rules"
     );
   });
 
-  it("names Studio's own sample products and collections, and the site's, by their addresses", () => {
+  it("names Studio's built-in sample products and collections for a site that supplies none, by their addresses", () => {
     const routes = shopSampleRoutes({ site: {}, assets: { assets: {} } } as unknown as Parameters<typeof shopSampleRoutes>[0]);
     expect(routes).toContain('/products/sample-1/');
     expect(routes).toContain('/collections/sample-1/');
     expect(routes.every((r) => /^\/(products|collections)\/[\w-]+\/$/.test(r))).toBe(true);
+  });
+
+  it("names a kit's own sample products and collections in place of the built-in ones it replaces", () => {
+    const barrow = THEMES.find((t) => t.id === 'barrow')!;
+    registerPacks([packOf(barrow, root).pack]);
+    const routes = shopSampleRoutes(createStarterState('form-and-grain', 'Form & Grain', false, 'barrow'));
+    expect(routes).toContain('/products/oak-coffee-table/');
+    expect(routes.filter((r) => r.endsWith('/sample-1/'))).toEqual([]);
   });
 });
 
@@ -131,7 +157,8 @@ describe("a failed build's error", () => {
     put('.svelte-kit/output/server/_app/immutable/assets/_page.css', '.a{color:red}');
     put('.svelte-kit/output/server/_app/immutable/assets/_layout.css', '.so-header__sub:where(.so-header__group:has():focus-within){display:block}');
     const found = await failingStylesheet(dir, "error during build:\n  code: 'css_expected_identifier',");
-    expect(found).toMatch(/^css_expected_identifier in \.svelte-kit\/output\/server\/_app\/immutable\/assets\/_layout\.css at \d+: …\.so-header__sub:where\(\.so-header__group:has\(\):focus-within/);
+    const css = '.so-header__sub:where(.so-header__group:has():focus-within){display:block}';
+    expect(found).toBe(`css_expected_identifier in .svelte-kit/output/server/_app/immutable/assets/_layout.css at ${css.indexOf(':has(') + 5}: …${css}…`);
     // An error that is not about CSS is not looked for in the stylesheets.
     expect(await failingStylesheet(dir, 'error during build:\nRollupError: Could not resolve')).toBeUndefined();
   });
@@ -144,7 +171,8 @@ describe("the editor's own markup in a built website", () => {
     put('build/_app/immutable/chunks/a.js', 'const x = "siteorigin-bridge";');
     put('build/_app/immutable/chunks/b.js', 'export const y = 1;');
     put('build/notes.txt', 'data-so-node="n2"');
-    expect(editorMarkupIn(dir)).toEqual(['build/_app/immutable/chunks/a.js', 'build/about/index.html']);
+    put('build/contact/index.html', '<form data-so-part="form">Contact</form>');
+    expect(editorMarkupIn(dir)).toEqual(['build/_app/immutable/chunks/a.js', 'build/about/index.html', 'build/contact/index.html']);
   });
 });
 
@@ -154,7 +182,10 @@ describe('the release', () => {
     const build = source.slice(source.indexOf('async function build('), source.indexOf('async function sign('));
     const gate = build.indexOf('await atCommitTime(root, () => buildKitWebsites(first.release');
     expect(gate).toBeGreaterThan(0);
-    expect(gate).toBeLessThan(build.indexOf("writeFileSync(join(dir, 'build.json')"));
+    const record = build.indexOf("writeFileSync(join(dir, 'build.json')");
+    expect(gate).toBeLessThan(record);
+    // Awaited as it is: a failure is not caught on the way to the record.
+    expect(build.slice(gate, record)).not.toMatch(/\.catch\(|try\s*\{/);
   });
 });
 

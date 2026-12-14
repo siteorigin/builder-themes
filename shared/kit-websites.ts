@@ -21,7 +21,7 @@
  * pull request shard's kits (shared/theme-reach.ts). `npm run test:kit-websites` (scripts/test-kit-websites.ts) proves
  * it on real builds, a broken one among them; tests/kit-websites.test.ts covers the rest without building anything.
  */
-import { spawn } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
@@ -106,13 +106,17 @@ const HOST_VARIABLES = ['SITEORIGIN_ADAPTER', 'WORKERS_CI', 'CF_PAGES', 'NETLIFY
 const STORE_RULE = "command === 'build' && settings.storefront && settings.deployTarget !== 'node' ? { prerender:";
 const OFFLINE_STORE_RULE = "command === 'build' && settings.deployTarget !== 'node' ? { prerender:";
 const STORE_ERRORS = 'handleHttpError: notAhead(publishedBase(settings))';
-const OFFLINE_STORE_ERRORS = 'handleHttpError: offlineSamples(notAhead(publishedBase(settings)))';
+const OFFLINE_STORE_ERRORS = 'handleHttpError: offlineSamples(publishedBase(settings), notAhead(publishedBase(settings)))';
 
-/** The addresses of the sample products and collections a kit's shop shows offline: Studio's own samples and the site's (siteShopSamples). */
+/**
+ * The addresses of the sample products and collections a kit's shop shows offline: the site's own (siteShopSamples),
+ * each kind in place of Studio's built-in samples, which stand in only for a kind the site supplies none of, as the
+ * shop runtime shows them.
+ */
 export function shopSampleRoutes(state: ProjectState): string[] {
   const site = siteShopSamples(state);
-  const products = [...SHOP_SAMPLES.grid.nodes, SHOP_SAMPLES.product, ...(site?.products ?? [])].map((p) => `/products/${p.handle}/`);
-  const collections = [...SHOP_SAMPLES.collections, ...(site?.collections ?? [])].map((c) => `/collections/${c.handle}/`);
+  const products = (site?.products ?? [...SHOP_SAMPLES.grid.nodes, SHOP_SAMPLES.product]).map((p) => `/products/${p.handle}/`);
+  const collections = (site?.collections ?? SHOP_SAMPLES.collections).map((c) => `/collections/${c.handle}/`);
   return [...new Set([...products, ...collections])].sort();
 }
 
@@ -128,14 +132,10 @@ export function viteConfigFor(source: string, samples: readonly string[] | null)
 // Added by the kit website check (siteorigin/studio-themes, shared/kit-websites.ts): a kit's sample shop has no store,
 // so its sample products' and collections' addresses alone may be pages the build does not make.
 const OFFLINE_SAMPLES = new Set(${JSON.stringify(samples)});
-function offlineSamples(notAheadOf) {
+function offlineSamples(base, notAheadOf) {
 	return (details) => {
-		let at = details.path;
-		try {
-			at = decodeURI(at);
-		} catch {
-			// Kept as written: no sample's address.
-		}
+		// SvelteKit gives the path decoded, under the site's base.
+		const at = details.path.startsWith(base) ? details.path.slice(base.length) : details.path;
 		if (!OFFLINE_SAMPLES.has(at.endsWith('/') ? at : \`\${at}/\`)) throw new Error(details.message);
 		return notAheadOf(details);
 	};
@@ -233,43 +233,67 @@ export async function failingStylesheet(dir: string, output: string): Promise<st
   return undefined;
 }
 
-/** The commands still running, stopped with the process that started them (an interrupted check leaves none behind). */
+/** The commands running now, each with what stops it: stopped too when this process is interrupted. */
 const running = new Set<() => void>();
-let stopsOnExit = false;
 
-/** Stop `pid` and everything it started: its process group on POSIX, its tree on Windows. */
-function stopTree(pid: number | undefined): void {
-  if (pid === undefined) return;
+/**
+ * While any command runs, an interrupt (Ctrl-C) or a request to stop stops it too, since it runs in a process group
+ * of its own that the interrupt never reaches; then the signal is raised again with this listener gone, so the host
+ * script ends as it would have. With nothing running, no listener is left behind.
+ */
+const onSignal = (signal: NodeJS.Signals) => {
+  running.forEach((stop) => stop());
+  running.clear();
+  watchSignals();
+  process.kill(process.pid, signal);
+};
+const onInterrupt = () => onSignal('SIGINT');
+const onTerminate = () => onSignal('SIGTERM');
+const onExit = () => running.forEach((stop) => stop());
+function watchSignals(): void {
+  const on = running.size > 0;
+  for (const [event, listener] of [['SIGINT', onInterrupt], ['SIGTERM', onTerminate], ['exit', onExit]] as const) {
+    process.off(event, listener);
+    if (on) process.on(event, listener);
+  }
+}
+
+/** Stop `child` and everything it started: its process group on POSIX, its tree on Windows, and it alone when that fails. */
+function stopTree(child: ChildProcess): void {
+  if (child.pid === undefined) return;
+  const alone = () => {
+    try {
+      child.kill('SIGKILL');
+    } catch {
+      /* already gone */
+    }
+  };
   try {
-    if (process.platform === 'win32') spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' }).on('error', () => {});
-    else process.kill(-pid, 'SIGKILL');
+    if (process.platform === 'win32') {
+      const taskkill = spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+      taskkill.on('error', alone);
+      taskkill.on('exit', (code) => code !== 0 && alone());
+    } else process.kill(-child.pid, 'SIGKILL');
   } catch {
-    /* already gone */
+    alone();
   }
 }
 
 /**
  * Run a command to the end, its output into `log`: resolves its exit code, or null when it was stopped for taking
- * too long. Stopped, it is given a few seconds to go, and the result does not wait on it longer than that.
+ * too long. Stopped, it is given a few seconds to go, and then let go of, so it holds neither the result nor this
+ * process.
  */
 function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEnv, log: string, timeoutMs: number): Promise<number | null> {
-  if (!stopsOnExit) {
-    stopsOnExit = true;
-    process.once('exit', () => running.forEach((stop) => stop()));
-    for (const signal of ['SIGINT', 'SIGTERM'] as const)
-      process.once(signal, () => {
-        running.forEach((stop) => stop());
-        process.exit(130);
-      });
-  }
   return new Promise((done) => {
     mkdirSync(dirname(log), { recursive: true });
     const out = createWriteStream(log);
     const win = process.platform === 'win32';
     // Its own process group on POSIX, so stopping it stops whatever it started too.
     const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], detached: !win, shell: win && command === 'npm' });
-    const stop = () => stopTree(child.pid);
+    const stop = () => stopTree(child);
     running.add(stop);
+    watchSignals();
     child.stdout.pipe(out, { end: false });
     child.stderr.pipe(out, { end: false });
     let timedOut = false;
@@ -279,6 +303,7 @@ function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEn
       if (settled) return;
       settled = true;
       running.delete(stop);
+      watchSignals();
       timers.forEach(clearTimeout);
       out.end(() => done(timedOut ? null : code));
     };
@@ -286,8 +311,15 @@ function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEn
       setTimeout(() => {
         timedOut = true;
         stop();
-        // A tree that would not stop (or streams a grandchild still holds) does not hold the check.
-        timers.push(setTimeout(() => finish(null), 10_000));
+        // A tree that would not stop, or streams a grandchild still holds, holds neither the check nor this process.
+        timers.push(
+          setTimeout(() => {
+            child.stdout.destroy();
+            child.stderr.destroy();
+            child.unref();
+            finish(null);
+          }, 10_000)
+        );
       }, timeoutMs)
     );
     child.on('error', (e) => {
