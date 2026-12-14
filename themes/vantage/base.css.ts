@@ -421,6 +421,27 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
 .so-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .so-container { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
+/*
+ * A connected list that finds nothing says so in one line, which Studio writes in a container of its own after the
+ * list's section. The line stands where the rows would: just under the section's heading (the section gives up its
+ * lower room to it), or, when the section has nothing else to show and hides itself, in a section's room of its own.
+ * The next section's own top room follows it.
+ */
+/* Weighed to outrun a component's own padding (one class and its scope), as the joins above do. */
+.so-section:has(+ .so-container > .so-collection-empty:only-child) { padding-block-end: 0; }
+:where(.so-container:has(> .so-collection-empty:only-child)) { padding-block-start: var(--so-space-xl); }
+:where(.so-section[hidden] + .so-container:has(> .so-collection-empty:only-child)) { padding-block-start: var(--so-space-section); }
+:where(.so-container > .so-collection-empty:only-child) { margin: 0; max-width: var(--so-container-reading); font-size: var(--so-text-body-size); overflow-wrap: anywhere; }
+/* After a band of mist or charcoal the line stays on the band: its ground runs on to the page's edges under it. */
+:where(.so-section${ends('--tone-muted')}:not([hidden]) + .so-container:has(> .so-collection-empty:only-child)) {
+  padding-block-end: var(--so-space-section);
+  border-image: conic-gradient(var(--so-color-surface-alt) 0 0) fill 0 // 0 100vw;
+}
+:where(.so-section${ends('--tone-inverse')}:not([hidden]) + .so-container:has(> .so-collection-empty:only-child)) {
+  padding-block-end: var(--so-space-section);
+  color: var(--so-color-on-inverse);
+  border-image: conic-gradient(var(--so-color-inverse) 0 0) fill 0 // 0 100vw;
+}
 
 /* Where scripts never run, a component's tabs would do nothing. The generator then shows every tab's panel (its rules
    hide them only under <html class="so-js">, which a script of the page's own sets), laid out as printed, and the tabs
