@@ -1,4 +1,75 @@
 {
+	"directory": {
+		"props": {
+			"heading": "What we make, and how.",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"title": "Book printing",
+					"note": "From 25 copies",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/printing"
+					},
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Kettle stitches on a book block"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Hand binding",
+					"note": "Cloth, leather, Coptic",
+					"fact": "1 copy",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/binding"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Letterpress stationery",
+					"note": "Cards and invitations",
+					"fact": "A6",
+					"description": "Business cards, wedding stationery and notecards printed on our platen press.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/letterpress"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"title": "Large format",
+					"note": "Posters to A0",
+					"fact": "A0",
+					"description": "Posters, plans and exhibition prints, on paper or canvas, ready the next working day.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/large"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -186,77 +257,6 @@
 		},
 		"variants": {
 			"layout": "sticky-split"
-		}
-	},
-	"directory": {
-		"props": {
-			"heading": "What we make, and how.",
-			"lead": "",
-			"items": [
-				{
-					"id": "a",
-					"title": "Book printing",
-					"note": "From 25 copies",
-					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
-					"linkLabel": "Details",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/printing"
-					},
-					"image": {
-						"assetId": "@media:foldwell-spine",
-						"alt": "Kettle stitches on a book block"
-					}
-				},
-				{
-					"id": "b",
-					"title": "Hand binding",
-					"note": "Cloth, leather, Coptic",
-					"fact": "1 copy",
-					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
-					"linkLabel": "Details",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/binding"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "c",
-					"title": "Letterpress stationery",
-					"note": "Cards and invitations",
-					"fact": "A6",
-					"description": "Business cards, wedding stationery and notecards printed on our platen press.",
-					"linkLabel": "Details",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/letterpress"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "d",
-					"title": "Large format",
-					"note": "Posters to A0",
-					"fact": "A0",
-					"description": "Posters, plans and exhibition prints, on paper or canvas, ready the next working day.",
-					"linkLabel": "Details",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/large"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				}
-			]
 		}
 	},
 	"cards": {

@@ -7,7 +7,7 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		heading = 'Things to do',
+		heading = 'Before you send a file',
 		headingLevel = 'h3',
 		lead = '',
 		items,

@@ -33,7 +33,7 @@
 		eyebrow = '',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'A sentence on what to include in a message and how soon you reply.',
+		lead = 'Tell us what the job is, how many copies and when you need it. We reply with a price within three working days.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',

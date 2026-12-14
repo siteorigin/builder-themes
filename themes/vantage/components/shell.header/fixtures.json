@@ -1,4 +1,92 @@
 {
+	"identity": {
+		"props": {
+			"siteName": "Foldwell Press",
+			"strapline": "Printers and bookbinders, 4 Mill Lane. Open weekdays 8 to 5.",
+			"ctaLabel": "Get a quote",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"showSearch": true,
+			"links": [
+				{
+					"id": "h1",
+					"label": "Home",
+					"link": {
+						"type": "page",
+						"target": "pg_capture16"
+					}
+				},
+				{
+					"id": "h2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "h3",
+					"label": "Book printing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/printing"
+					},
+					"sub": true
+				},
+				{
+					"id": "h4",
+					"label": "Hand binding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/binding"
+					},
+					"sub": true
+				},
+				{
+					"id": "h5",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "h6",
+					"label": "Guides",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "h7",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "h8",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					}
+				},
+				{
+					"id": "h9",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
 	"menu": {
 		"props": {
 			"links": [
@@ -492,94 +580,6 @@
 	"brand-only": {
 		"props": {
 			"links": []
-		}
-	},
-	"identity": {
-		"props": {
-			"siteName": "Foldwell Press",
-			"strapline": "Printers and bookbinders, 4 Mill Lane. Open weekdays 8 to 5.",
-			"ctaLabel": "Get a quote",
-			"ctaLink": {
-				"type": "url",
-				"target": "https://example.com/quote"
-			},
-			"showSearch": true,
-			"links": [
-				{
-					"id": "h1",
-					"label": "Home",
-					"link": {
-						"type": "page",
-						"target": "pg_capture16"
-					}
-				},
-				{
-					"id": "h2",
-					"label": "Services",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services"
-					}
-				},
-				{
-					"id": "h3",
-					"label": "Book printing",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services/printing"
-					},
-					"sub": true
-				},
-				{
-					"id": "h4",
-					"label": "Hand binding",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services/binding"
-					},
-					"sub": true
-				},
-				{
-					"id": "h5",
-					"label": "Shop",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/shop"
-					}
-				},
-				{
-					"id": "h6",
-					"label": "Guides",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/guides"
-					}
-				},
-				{
-					"id": "h7",
-					"label": "About",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/about"
-					}
-				},
-				{
-					"id": "h8",
-					"label": "News",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/news"
-					}
-				},
-				{
-					"id": "h9",
-					"label": "Contact",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				}
-			]
 		}
 	}
 }

@@ -1,4 +1,16 @@
 {
+	"kestrel-calendar": {
+		"props": {
+			"eyebrow": "Check dates",
+			"heading": "See which dates are free",
+			"lead": "Our hire calendar shows the weekends already taken. Choose a free date to send an enquiry about equipment and crew.",
+			"url": "https://cal.com/kestrel-event-hire/site-visit",
+			"title": "Kestrel Event Hire availability calendar",
+			"size": "fixed",
+			"height": 640,
+			"caption": "Prefer to talk it through? Ring the yard on 01632 960 482, Monday to Friday."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -48,18 +60,6 @@
 		},
 		"variants": {
 			"layout": "media-first"
-		}
-	},
-	"kestrel-calendar": {
-		"props": {
-			"eyebrow": "Check dates",
-			"heading": "See which dates are free",
-			"lead": "Our hire calendar shows the weekends already taken. Choose a free date to send an enquiry about equipment and crew.",
-			"url": "https://cal.com/kestrel-event-hire/site-visit",
-			"title": "Kestrel Event Hire availability calendar",
-			"size": "fixed",
-			"height": 640,
-			"caption": "Prefer to talk it through? Ring the yard on 01632 960 482, Monday to Friday."
 		}
 	},
 	"saturday-newsletter": {

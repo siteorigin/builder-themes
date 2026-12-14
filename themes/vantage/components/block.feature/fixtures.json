@@ -1,4 +1,27 @@
 {
+	"foldwell-binding": {
+		"props": {
+			"image": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
+			},
+			"title": "Case binding",
+			"badge": "From 25 copies",
+			"description": "Sewn sections in a cloth or paper case, the way a library book is made. Lies flat and lasts for decades.",
+			"linkLabel": "See binding options",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/binding"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "400px"
+				}
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -25,29 +48,6 @@
 		"props": {
 			"badge": "",
 			"description": ""
-		}
-	},
-	"foldwell-binding": {
-		"props": {
-			"image": {
-				"assetId": "@media:foldwell-sewing",
-				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
-			},
-			"title": "Case binding",
-			"badge": "From 25 copies",
-			"description": "Sewn sections in a cloth or paper case, the way a library book is made. Lies flat and lasts for decades.",
-			"linkLabel": "See binding options",
-			"link": {
-				"type": "url",
-				"target": "https://example.com/binding"
-			}
-		},
-		"overrides": {
-			"root": {
-				"base": {
-					"maxWidth": "400px"
-				}
-			}
 		}
 	},
 	"kestrel-icon-muted": {

@@ -22,7 +22,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Who makes your book",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Three people and one room: the book is printed, sewn and bound where you can see it being made.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -113,7 +113,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Name",
+					"default": "Finisher",
 					"required": true,
 					"sampleDefault": true,
 					"maxLength": 128
@@ -147,9 +147,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Printer",
+					"role": "Book printing and large format",
+					"bio": "Checks every file by hand before a sheet is run, and runs the digital press.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -161,9 +161,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Binder",
+					"role": "Hand binding and repairs",
+					"bio": "Sews and cases each hardback on the frame by the window, and mends books that are falling apart.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -175,9 +175,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Letterpress printer",
+					"role": "Cards and invitations",
+					"bio": "Prints stationery on the platen press, one sheet at a time.",
 					"link": {
 						"type": "none",
 						"target": ""

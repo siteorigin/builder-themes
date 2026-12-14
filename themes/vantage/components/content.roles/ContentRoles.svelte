@@ -9,11 +9,11 @@
 
 	let {
 		eyebrow = '',
-		heading = 'The process',
+		heading = 'Who does what',
 		headingLevel = 'h2',
 		lead = '',
-		firstLabel = 'First role',
-		secondLabel = 'Second role',
+		firstLabel = 'You',
+		secondLabel = 'The workshop',
 		stages,
 		numbered = false,
 		repeatLabels = false,

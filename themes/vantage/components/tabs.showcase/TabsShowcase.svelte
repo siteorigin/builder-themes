@@ -12,9 +12,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Pick a trade',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Each one is priced before anything is printed, and checked by hand before it leaves.',
 		tabIcons = true,
 		tabs,
 		startTab = 1,

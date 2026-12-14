@@ -1,4 +1,81 @@
 {
+	"foldwell-services": {
+		"props": {
+			"eyebrow": "What we make",
+			"heading": "Printed, sewn and finished in one workshop",
+			"lead": "Three kinds of work under one roof, so a book, its launch cards and the poster for the window can come from the same proof.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Book printing",
+					"title": "Short runs of real books, from your PDF",
+					"text": "Sewn or perfect bound, in cloth or card, from twenty copies. We check your file and send a printed proof before the run.",
+					"image": {
+						"assetId": "@media:foldwell-horizon",
+						"alt": "A row of cloth-bound books on a workshop bench"
+					},
+					"detail": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "The kettle stitches across a sewn spine"
+					},
+					"side": "auto",
+					"linkLabel": "Book printing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/books"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Letterpress",
+					"title": "Cards and invitations you can feel",
+					"text": "Set and printed on our platen press, one colour at a time, on heavy cotton board.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A cast-iron platen press beside a stack of printed cards"
+					},
+					"detail": {
+						"assetId": null,
+						"alt": ""
+					},
+					"fact": "A6",
+					"side": "auto",
+					"linkLabel": "Letterpress cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/letterpress"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Large format",
+					"title": "Posters and banners for the window, the stand and the hall",
+					"text": "Printed while you wait for most sizes up to A0, on paper, vinyl or fabric.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large poster"
+					},
+					"detail": {
+						"assetId": null,
+						"alt": ""
+					},
+					"fact": "",
+					"side": "auto",
+					"linkLabel": "Large format",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/large-format"
+					},
+					"caption": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "alternate"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -129,83 +206,6 @@
 		"props": {
 			"lead": "",
 			"items": []
-		}
-	},
-	"foldwell-services": {
-		"props": {
-			"eyebrow": "What we make",
-			"heading": "Printed, sewn and finished in one workshop",
-			"lead": "Three kinds of work under one roof, so a book, its launch cards and the poster for the window can come from the same proof.",
-			"items": [
-				{
-					"id": "r1",
-					"eyebrow": "Book printing",
-					"title": "Short runs of real books, from your PDF",
-					"text": "Sewn or perfect bound, in cloth or card, from twenty copies. We check your file and send a printed proof before the run.",
-					"image": {
-						"assetId": "@media:foldwell-horizon",
-						"alt": "A row of cloth-bound books on a workshop bench"
-					},
-					"detail": {
-						"assetId": "@media:foldwell-spine",
-						"alt": "The kettle stitches across a sewn spine"
-					},
-					"side": "auto",
-					"linkLabel": "Book printing",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services/books"
-					},
-					"caption": ""
-				},
-				{
-					"id": "r2",
-					"eyebrow": "Letterpress",
-					"title": "Cards and invitations you can feel",
-					"text": "Set and printed on our platen press, one colour at a time, on heavy cotton board.",
-					"image": {
-						"assetId": "@media:foldwell-letterpress",
-						"alt": "A cast-iron platen press beside a stack of printed cards"
-					},
-					"detail": {
-						"assetId": null,
-						"alt": ""
-					},
-					"fact": "A6",
-					"side": "auto",
-					"linkLabel": "Letterpress cards",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services/letterpress"
-					},
-					"caption": ""
-				},
-				{
-					"id": "r3",
-					"eyebrow": "Large format",
-					"title": "Posters and banners for the window, the stand and the hall",
-					"text": "Printed while you wait for most sizes up to A0, on paper, vinyl or fabric.",
-					"image": {
-						"assetId": "@media:foldwell-large-format",
-						"alt": "A wide-format printer feeding out a large poster"
-					},
-					"detail": {
-						"assetId": null,
-						"alt": ""
-					},
-					"fact": "",
-					"side": "auto",
-					"linkLabel": "Large format",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services/large-format"
-					},
-					"caption": ""
-				}
-			]
-		},
-		"variants": {
-			"layout": "alternate"
 		}
 	},
 	"saturday-courses-muted": {

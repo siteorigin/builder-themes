@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A title for this page",
+			"default": "What we make,",
 			"sampleDefault": true,
 			"maxLength": 180,
 			"group": "Text",
@@ -36,7 +36,7 @@
 		"turn": {
 			"type": "string",
 			"label": "Title turn",
-			"default": "",
+			"default": "priced before it’s printed.",
 			"group": "Text",
 			"maxLength": 80,
 			"description": "An optional second part of the title, set bold on a line of its own: what the page comes to."
@@ -77,11 +77,12 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence that says what this page covers.",
+			"default": "Each price is for the plainest version. Your job is quoted before anything is made.",
 			"multiline": true,
 			"sampleDefault": true,
 			"maxLength": 520,
-			"group": "Text"
+			"group": "Text",
+			"description": "A sentence that says what this page covers."
 		},
 		"detail": {
 			"type": "image",
@@ -96,10 +97,10 @@
 		"detailFact": {
 			"type": "string",
 			"label": "Fact in the circle",
-			"default": "",
+			"default": "1 copy",
 			"group": "Media",
-			"maxLength": 16,
-			"description": "A short, true fact shown in an ink circle when there is no detail picture, such as \"A5\" or \"45 min\"."
+			"maxLength": 60,
+			"description": "A short, true fact about the page. A code of up to about six characters (A5, 45 min, B1) stands in an ink circle on the band’s edge when there is no detail picture; anything longer, such as a day and time, is a line under the title instead."
 		},
 		"titleSize": {
 			"type": "enum",

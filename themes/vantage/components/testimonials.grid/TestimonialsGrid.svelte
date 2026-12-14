@@ -9,9 +9,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Why it’s done this way',
 		headingLevel = 'h2',
-		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
+		lead = '',
 		items,
 		variant_tone = 'muted',
 		so_text,

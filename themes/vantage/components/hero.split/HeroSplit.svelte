@@ -20,14 +20,14 @@
 		turn = 'A real book.',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'Say in a sentence or two what you do, for whom, and where. The picture above shows the place or the work.',
+		lead = 'We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel. Every job is priced before anything is printed.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
 		detail = { src: null, alt: '' },
-		detailFact = '',
+		detailFact = 'Books from 25 copies',
 		pictureFormat = 'horizon',
 		variant_tone = 'default',
 		so_text,
@@ -244,7 +244,7 @@
 		--hero-field: var(--so-color-surface-alt);
 	}
 	.hero:where(.hero--format-words.hero--tone-muted) { --hero-ground: var(--so-color-background); }
-	:where(.hero--format-words.hero--tone-inverse) { --hero-field: var(--so-color-inverse); }
+	.hero:where(.hero--format-words.hero--tone-inverse) { --hero-field: var(--so-color-inverse); }
 	:where(.hero--format-words) .hero__container { padding-block-start: var(--so-space-section); }
 	:where(.hero--format-words) .hero__content { position: relative; z-index: 0; }
 	:where(.hero--format-words) .hero__content::before {

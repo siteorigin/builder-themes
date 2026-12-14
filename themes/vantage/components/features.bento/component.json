@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From one copy to a pallet",
 			"group": "Introduction",
 			"sampleDefault": true,
 			"maxLength": 180
@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Five ways in, from a single hand-sewn book to a run of five hundred paperbacks.",
 			"multiline": true,
 			"group": "Introduction",
 			"sampleDefault": true,
@@ -81,14 +81,14 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "The featured item",
+					"default": "Book printing",
 					"sampleDefault": true,
 					"maxLength": 170
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
+					"default": "Paperbacks and hardbacks printed from your file, on cream or white paper with a matte or gloss cover.",
 					"multiline": true,
 					"sampleDefault": true,
 					"maxLength": 740
@@ -118,8 +118,8 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "Book printing",
+				"description": "Paperbacks and hardbacks printed from your file, on cream or white paper with a matte or gloss cover. You hold a printed, bound proof before the run is made.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -140,17 +140,18 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "Proof copies",
 					"sampleDefault": true,
 					"maxLength": 170
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this is and who it is for, in a sentence or two.",
+					"default": "One printed, bound copy to check before the run is made.",
 					"multiline": true,
 					"sampleDefault": true,
-					"maxLength": 740
+					"maxLength": 740,
+					"description": "What this is and who it is for, in a sentence or two."
 				},
 				"image": {
 					"type": "image",
@@ -179,8 +180,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Hand binding",
+					"description": "Single copies and small editions sewn and cased in cloth or leather.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -193,8 +194,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Letterpress stationery",
+					"description": "Cards and invitations printed one sheet at a time on thick cotton card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -207,8 +208,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Large format",
+					"description": "Posters and plans up to A0, ready the next working day.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -221,8 +222,8 @@
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Book repairs",
+					"description": "Loose pages, broken spines and worn covers mended and resewn.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -235,8 +236,8 @@
 				},
 				{
 					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Paper samples",
+					"description": "A pack of the papers and cloths we use, sent with your quote.",
 					"image": {
 						"assetId": null,
 						"alt": ""

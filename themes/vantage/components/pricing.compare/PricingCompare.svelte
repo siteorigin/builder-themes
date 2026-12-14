@@ -15,9 +15,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Which binding?',
 		headingLevel = 'h2',
-		lead = 'A sentence on what every plan has in common.',
+		lead = 'Every binding comes with a printed proof and is checked by hand before it leaves.',
 		planOne = { name: 'Plan one', price: '$20', period: 'per month', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Plan two', price: '$40', period: 'per month', actionLabel: '', actionLink: null },
 		planThree = { name: 'Plan three', price: 'Custom', period: 'per month', actionLabel: '', actionLink: null },
@@ -26,7 +26,7 @@
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'A short note on what the prices leave out.',
+		note = 'Prices are for 25 copies of an A5 book of 120 pages. Colour pages and special papers are quoted.',
 		variant_tone = 'default',
 		variant_highlight = 'two',
 		so_text,

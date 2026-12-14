@@ -15,13 +15,13 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Prices',
+		heading = 'Prices from',
 		headingLevel = 'h2',
-		lead = 'A sentence on how prices are set and what they include.',
+		lead = 'Each price is for the plainest version. Your job is quoted before anything is printed.',
 		items,
 		priceStyle = 'default',
 		leader = 'none',
-		note = '',
+		note = 'Colour pages, cloth covers and special papers are quoted with the job.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

@@ -1,4 +1,42 @@
 {
+	"foldwell-figures": {
+		"props": {
+			"eyebrow": "Book printing",
+			"heading": "What a short run looks like",
+			"lead": "",
+			"items": [
+				{
+					"id": "f1",
+					"value": "1",
+					"unit": "copy",
+					"label": "Smallest order we bind",
+					"context": "A thesis, a journal or a gift"
+				},
+				{
+					"id": "f2",
+					"value": "10",
+					"unit": "working days",
+					"label": "Usual time for 100 books",
+					"context": "From an approved proof"
+				},
+				{
+					"id": "f3",
+					"value": "A6–A3",
+					"unit": "",
+					"label": "Page sizes",
+					"context": "Portrait or landscape"
+				},
+				{
+					"id": "f4",
+					"value": "24",
+					"unit": "hours",
+					"label": "To reply to a quote request",
+					"context": "Monday to Friday"
+				}
+			],
+			"note": "Times are for paperbacks and sewn hardbacks on papers we keep in stock."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -112,44 +150,6 @@
 			"eyebrow": "",
 			"items": [],
 			"note": ""
-		}
-	},
-	"foldwell-figures": {
-		"props": {
-			"eyebrow": "Book printing",
-			"heading": "What a short run looks like",
-			"lead": "",
-			"items": [
-				{
-					"id": "f1",
-					"value": "1",
-					"unit": "copy",
-					"label": "Smallest run we print",
-					"context": "A single proof or a gift"
-				},
-				{
-					"id": "f2",
-					"value": "10",
-					"unit": "working days",
-					"label": "Usual time for 100 books",
-					"context": "From an approved proof"
-				},
-				{
-					"id": "f3",
-					"value": "A6–A3",
-					"unit": "",
-					"label": "Page sizes",
-					"context": "Portrait or landscape"
-				},
-				{
-					"id": "f4",
-					"value": "24",
-					"unit": "hours",
-					"label": "To reply to a quote request",
-					"context": "Monday to Friday"
-				}
-			],
-			"note": "Times are for paperbacks and sewn hardbacks on papers we keep in stock."
 		}
 	},
 	"kestrel-split-inverse": {

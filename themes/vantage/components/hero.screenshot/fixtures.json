@@ -1,4 +1,28 @@
 {
+	"foldwell-guide": {
+		"props": {
+			"eyebrow": "File preparation",
+			"heading": "Set up your file",
+			"turn": "once, properly.",
+			"lead": "Our guide shows bleed, margins and spine width for every size we bind, with a template to download.",
+			"primaryLabel": "Read the guide",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			},
+			"secondaryLabel": "Get a quote",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"image": {
+				"assetId": "@media:foldwell-letterpress",
+				"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+			},
+			"frameTitle": "Foldwell Press · Workshop",
+			"caption": "The platen press we use for cards and invitations."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -42,30 +66,6 @@
 		},
 		"variants": {
 			"layout": "stacked"
-		}
-	},
-	"foldwell-guide": {
-		"props": {
-			"eyebrow": "File preparation",
-			"heading": "Set up your file",
-			"turn": "once, properly.",
-			"lead": "Our guide shows bleed, margins and spine width for every size we bind, with a template to download.",
-			"primaryLabel": "Read the guide",
-			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/guides"
-			},
-			"secondaryLabel": "Get a quote",
-			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/contact#quote"
-			},
-			"image": {
-				"assetId": "@media:foldwell-letterpress",
-				"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
-			},
-			"frameTitle": "Foldwell Press · Workshop",
-			"caption": "The platen press we use for cards and invitations."
 		}
 	},
 	"morrow-edge": {

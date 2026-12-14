@@ -9,7 +9,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Downloads',
+		heading = 'Guides and templates',
 		headingLevel = 'h3',
 		files,
 		variant_tone = 'default',

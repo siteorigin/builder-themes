@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Downloads"
+			"default": "Guides and templates"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,7 +62,7 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "File name",
+					"default": "Paper samples list",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -97,10 +97,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First file",
+					"title": "Preparing a file for print",
 					"format": "PDF",
 					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"description": "Bleed, margins and the gutter, and how to check them before you send a file.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -108,10 +108,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
+					"title": "A5 book templates",
+					"format": "ZIP",
+					"size": "2.4 MB",
+					"description": "Page and cover templates with the bleed and margins already set.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -119,9 +119,9 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third file",
+					"title": "Price list",
 					"format": "PDF",
-					"size": "2.4 MB",
+					"size": "64 KB",
 					"description": "",
 					"file": {
 						"type": "none",

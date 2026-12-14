@@ -12,9 +12,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'How a hardback is sewn',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Three stages on the frame, each one by hand, so the finished book opens flat.',
 		steps,
 		startStep = 1,
 		numbered = true,

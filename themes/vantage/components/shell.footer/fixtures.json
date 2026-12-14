@@ -1,4 +1,111 @@
 {
+	"foldwell": {
+		"props": {
+			"siteName": "Foldwell Press.",
+			"tagline": "Bring the file.",
+			"linksHeading": "What we make",
+			"links2Heading": "The workshop",
+			"links": [
+				{
+					"id": "a",
+					"label": "Book printing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book-printing"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Hand binding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hand-binding"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Letterpress",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/letterpress"
+					}
+				},
+				{
+					"id": "d",
+					"label": "Large format",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/large-format"
+					}
+				},
+				{
+					"id": "e",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "f",
+					"label": "Guides",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					},
+					"column": "2"
+				},
+				{
+					"id": "g",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				}
+			],
+			"contactHeading": "Visit",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "4 Mill Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "hello@foldwell.example",
+					"link": {
+						"type": "email",
+						"target": "hello@foldwell.example"
+					}
+				}
+			],
+			"copyright": "\u00a9 {year} Foldwell Press",
+			"legal": [
+				{
+					"id": "l1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			]
+		}
+	},
 	"full": {
 		"props": {
 			"linksHeading": "Pages",
@@ -401,113 +508,6 @@
 			"contact": [],
 			"legal": [],
 			"social": []
-		}
-	},
-	"foldwell": {
-		"props": {
-			"siteName": "Foldwell Press.",
-			"tagline": "Bring the file.",
-			"linksHeading": "What we make",
-			"links2Heading": "The workshop",
-			"links": [
-				{
-					"id": "a",
-					"label": "Book printing",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/book-printing"
-					}
-				},
-				{
-					"id": "b",
-					"label": "Hand binding",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/hand-binding"
-					}
-				},
-				{
-					"id": "c",
-					"label": "Letterpress",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/letterpress"
-					}
-				},
-				{
-					"id": "d",
-					"label": "Large format",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/large-format"
-					}
-				},
-				{
-					"id": "e",
-					"label": "About",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/about"
-					},
-					"column": "2"
-				},
-				{
-					"id": "f",
-					"label": "Guides",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/guides"
-					},
-					"column": "2"
-				},
-				{
-					"id": "g",
-					"label": "News",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/news"
-					},
-					"column": "2"
-				}
-			],
-			"contactHeading": "Visit",
-			"contact": [
-				{
-					"id": "c1",
-					"label": "4 Mill Lane",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/visit"
-					}
-				},
-				{
-					"id": "c2",
-					"label": "hello@foldwell.example",
-					"link": {
-						"type": "email",
-						"target": "hello@foldwell.example"
-					}
-				}
-			],
-			"copyright": "\u00a9 {year} Foldwell Press",
-			"legal": [
-				{
-					"id": "l1",
-					"label": "Privacy",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/privacy"
-					}
-				},
-				{
-					"id": "l2",
-					"label": "Terms",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/terms"
-					}
-				}
-			]
 		}
 	}
 }

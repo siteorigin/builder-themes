@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "book"
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "Hand binding",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,15 +71,16 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
+			"default": "From 1 copy",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "What this is and who it is for, in a sentence or two."
 		},
 		"linkLabel": {
 			"type": "string",

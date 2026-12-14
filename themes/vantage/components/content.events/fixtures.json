@@ -1,4 +1,89 @@
 {
+	"morrow-rides": {
+		"props": {
+			"eyebrow": "Rides and classes",
+			"heading": "Coming up at Morrow",
+			"lead": "Rides leave from the shop and come back to it. Classes are small, so ask before you come.",
+			"events": [
+				{
+					"id": "ride-1",
+					"date": "Saturday 7 March",
+					"time": "8:30",
+					"title": "Café loop",
+					"group": "Group ride",
+					"summary": "A steady 40 km through the lanes to the farm café and back. No one is dropped.",
+					"place": "Meets at the shop",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:morrow-ride",
+						"alt": "Five cyclists riding single file along a quiet country lane"
+					},
+					"actionLabel": "Join this ride",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				},
+				{
+					"id": "ride-2",
+					"date": "Wednesday 11 March",
+					"time": "18:30",
+					"title": "Fix your own puncture",
+					"group": "Workshop class",
+					"summary": "Take a wheel out, find the hole, patch the tube and seat the tyre. Bring your own bike.",
+					"place": "Morrow workshop",
+					"cost": "£15",
+					"image": {
+						"assetId": "@media:morrow-workshop",
+						"alt": "A mechanic in a canvas apron truing a wheel in a truing stand"
+					},
+					"actionLabel": "Ask about a place",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				},
+				{
+					"id": "ride-3",
+					"date": "Sunday 22 March",
+					"time": "9:00",
+					"title": "Hill reps for beginners",
+					"group": "Group ride",
+					"summary": "Three climbs on Beacon Lane at your own pace, with a coffee at the top.",
+					"place": "Meets at the shop",
+					"cost": "Free",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "Join this ride",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				},
+				{
+					"id": "ride-4",
+					"date": "Every Thursday",
+					"time": "19:00",
+					"title": "Open workshop night",
+					"group": "Workshop class",
+					"summary": "Use the stands and tools with a mechanic on hand.",
+					"place": "Morrow workshop",
+					"cost": "£5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"empty": {
 		"props": {
 			"heading": "",
@@ -591,91 +676,6 @@
 					"place": "",
 					"summary": "",
 					"cost": "",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
-		}
-	},
-	"morrow-rides": {
-		"props": {
-			"eyebrow": "Rides and classes",
-			"heading": "Coming up at Morrow",
-			"lead": "Rides leave from the shop and come back to it. Classes are small, so ask before you come.",
-			"events": [
-				{
-					"id": "ride-1",
-					"date": "Saturday 7 March",
-					"time": "8:30",
-					"title": "Café loop",
-					"group": "Group ride",
-					"summary": "A steady 40 km through the lanes to the farm café and back. No one is dropped.",
-					"place": "Meets at the shop",
-					"cost": "Free",
-					"image": {
-						"assetId": "@media:morrow-ride",
-						"alt": "Five cyclists riding single file along a quiet country lane"
-					},
-					"actionLabel": "Join this ride",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/rides"
-					}
-				},
-				{
-					"id": "ride-2",
-					"date": "Wednesday 11 March",
-					"time": "18:30",
-					"title": "Fix your own puncture",
-					"group": "Workshop class",
-					"summary": "Take a wheel out, find the hole, patch the tube and seat the tyre. Bring your own bike.",
-					"place": "Morrow workshop",
-					"cost": "£15",
-					"image": {
-						"assetId": "@media:morrow-workshop",
-						"alt": "A mechanic in a canvas apron truing a wheel in a truing stand"
-					},
-					"actionLabel": "Ask about a place",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/rides"
-					}
-				},
-				{
-					"id": "ride-3",
-					"date": "Sunday 22 March",
-					"time": "9:00",
-					"title": "Hill reps for beginners",
-					"group": "Group ride",
-					"summary": "Three climbs on Beacon Lane at your own pace, with a coffee at the top.",
-					"place": "Meets at the shop",
-					"cost": "Free",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"actionLabel": "Join this ride",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/rides"
-					}
-				},
-				{
-					"id": "ride-4",
-					"date": "Every Thursday",
-					"time": "19:00",
-					"title": "Open workshop night",
-					"group": "Workshop class",
-					"summary": "Use the stands and tools with a mechanic on hand.",
-					"place": "Morrow workshop",
-					"cost": "£5",
 					"image": {
 						"assetId": null,
 						"alt": ""

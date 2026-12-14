@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The process",
+			"default": "Who does what",
 			"sampleDefault": true,
 			"group": "Introduction",
 			"maxLength": 180
@@ -79,7 +79,7 @@
 		"firstLabel": {
 			"type": "string",
 			"label": "First role",
-			"default": "First role",
+			"default": "You",
 			"sampleDefault": true,
 			"maxLength": 72,
 			"group": "Roles"
@@ -87,7 +87,7 @@
 		"secondLabel": {
 			"type": "string",
 			"label": "Second role",
-			"default": "Second role",
+			"default": "The workshop",
 			"sampleDefault": true,
 			"maxLength": 72,
 			"group": "Roles"
@@ -100,7 +100,7 @@
 				"title": {
 					"type": "string",
 					"label": "Stage title",
-					"default": "Stage",
+					"default": "The run",
 					"sampleDefault": true,
 					"maxLength": 160
 				},
@@ -128,17 +128,17 @@
 			},
 			"default": [
 				{
-					"title": "First stage",
-					"first": "First task",
-					"second": "Second task",
-					"outcome": "First result",
+					"title": "The quote",
+					"first": "Describe the book: its size, its pages, how many copies and when you need them.",
+					"second": "Suggest a paper, a size and a binding, and price it within three working days.",
+					"outcome": "A price and a date",
 					"id": "stage-1"
 				},
 				{
-					"title": "Next stage",
-					"first": "Another task",
-					"second": "A further task",
-					"outcome": "Next result",
+					"title": "The proof",
+					"first": "Send the print-ready PDF.",
+					"second": "Check the file by hand and print one bound copy.",
+					"outcome": "A proof in your hands",
 					"id": "stage-2"
 				}
 			],

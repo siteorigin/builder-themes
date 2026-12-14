@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "How a hardback is sewn",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 180
@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Three stages on the frame, each one by hand, so the finished book opens flat.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
@@ -82,7 +82,7 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Press overnight",
 					"sampleDefault": true,
 					"maxLength": 160,
 					"description": "A published step needs a title and either a description, a picture or a link."
@@ -90,10 +90,11 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "The cased book is left under the press overnight so its boards dry flat.",
 					"multiline": true,
 					"sampleDefault": true,
-					"maxLength": 900
+					"maxLength": 900,
+					"description": "What happens at this step and what the client gets from it."
 				},
 				"image": {
 					"type": "image",
@@ -121,8 +122,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "Fold and pierce",
+					"description": "The printed sheets are folded into sections and pierced along the fold, ready for the thread.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -135,8 +136,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Sew on the frame",
+					"description": "Each section is sewn to the next with linen thread, tied at the head and foot with a kettle stitch.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -149,8 +150,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "Glue, line and case",
+					"description": "The spine is glued and lined, then cased in cloth or leather and pressed overnight.",
 					"image": {
 						"assetId": null,
 						"alt": ""

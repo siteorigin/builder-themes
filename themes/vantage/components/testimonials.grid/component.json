@@ -22,7 +22,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Why it’s done this way",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,9 +60,8 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample quotes: replace them with your clients’ own words, used with their permission.",
-			"multiline": true,
-			"sampleDefault": true
+			"default": "",
+			"multiline": true
 		},
 		"items": {
 			"type": "list",
@@ -72,7 +71,7 @@
 				"quote": {
 					"type": "string",
 					"label": "Quote",
-					"default": "A short quote from a client, in their own words.",
+					"default": "A client’s own words about their job, quoted with their permission.",
 					"multiline": true,
 					"required": true,
 					"sampleDefault": true
@@ -112,9 +111,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
+					"quote": "Send the file as it is if you’re not sure. Every one is checked by hand before a sheet is run, and we’ll tell you what to change.",
+					"name": "The printer",
+					"role": "Book printing",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -124,9 +123,9 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
-					"role": "Their role, organisation",
+					"quote": "A sewn book opens flat on the table and keeps its pages. That’s why every hardback here is sewn.",
+					"name": "The binder",
+					"role": "Hand binding",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -136,33 +135,9 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
-					"source": "",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"featured": false
-				},
-				{
-					"id": "item-4",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fourth client",
-					"role": "Their role, organisation",
-					"source": "",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"featured": false
-				},
-				{
-					"id": "item-5",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fifth client",
-					"role": "Their role, organisation",
+					"quote": "One colour on thick cotton card, one sheet at a time. You can feel the letters with a fingertip.",
+					"name": "The letterpress printer",
+					"role": "Stationery",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -173,7 +148,8 @@
 			],
 			"max": 12,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Quotes in someone’s own words: a client’s, used with their permission, or your own people’s on how the work is done. Say where a client’s quote came from in Source."
 		}
 	},
 	"copyFields": [

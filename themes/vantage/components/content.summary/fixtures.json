@@ -1,4 +1,43 @@
 {
+	"foldwell-hanging": {
+		"props": {
+			"heading": "Before you send a file",
+			"numbered": true,
+			"showRules": true,
+			"points": [
+				{
+					"id": "f1",
+					"title": "Add 3 mm of bleed.",
+					"text": "Anything that runs off the edge of the page needs to carry on past it, so the trim never leaves a white line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"title": "Keep text 10 mm inside the trim.",
+					"text": "Sewn books lose a little at the gutter; the margin keeps every line readable.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f3",
+					"title": "Export a PDF.",
+					"text": "With fonts embedded and images at 300 ppi.",
+					"linkLabel": "Read the file guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				}
+			]
+		}
+	},
 	"empty": {
 		"props": {
 			"points": [],
@@ -350,45 +389,6 @@
 		"variants": {
 			"layout": "ledger",
 			"tone": "muted"
-		}
-	},
-	"foldwell-hanging": {
-		"props": {
-			"heading": "Before you send a file",
-			"numbered": true,
-			"showRules": true,
-			"points": [
-				{
-					"id": "f1",
-					"title": "Add 3 mm of bleed.",
-					"text": "Anything that runs off the edge of the page needs to carry on past it, so the trim never leaves a white line.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "f2",
-					"title": "Keep text 10 mm inside the trim.",
-					"text": "Sewn books lose a little at the gutter; the margin keeps every line readable.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "f3",
-					"title": "Export a PDF.",
-					"text": "With fonts embedded and images at 300 ppi.",
-					"linkLabel": "Read the file guide",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/guides"
-					}
-				}
-			]
 		}
 	}
 }

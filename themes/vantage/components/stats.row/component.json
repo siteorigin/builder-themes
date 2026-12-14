@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Before you ask",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "Short runs, quick answers",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,7 +72,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
+					"default": "A0",
 					"sampleDefault": true
 				},
 				"unit": {
@@ -83,7 +83,7 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts",
+					"default": "The largest poster we print",
 					"sampleDefault": true
 				},
 				"context": {
@@ -95,31 +95,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"value": "25",
+					"unit": "copies",
+					"label": "The smallest run of printed books",
+					"context": "Hand binding starts at one"
 				},
 				{
 					"id": "item-2",
-					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"value": "3",
+					"unit": "days",
+					"label": "To price a job",
+					"context": "Working days from your description"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"value": "10",
+					"unit": "days",
+					"label": "For most paperback runs",
+					"context": "Working days after you approve the proof"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"value": "1",
+					"unit": "day",
+					"label": "For a large format print",
+					"context": "Send the file by noon"
 				}
 			],
 			"max": 8,
@@ -129,7 +129,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "Times are working days, counted from when we have what we need.",
 			"multiline": true,
 			"sampleDefault": true
 		}

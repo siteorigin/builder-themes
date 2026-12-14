@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Sewn by hand, where it matters",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 180
@@ -73,7 +73,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "A sewn book opens flat and lasts. Every hardback, and every book that will be read often, is sewn on a frame by the window."
 						}
 					]
 				},
@@ -81,7 +81,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Long runs are printed on a digital press and bound by machine; short ones, and every repair, by hand."
 						}
 					]
 				}
@@ -122,7 +122,7 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short detail worth checking off",
+					"default": "Pressed overnight under weight",
 					"sampleDefault": true,
 					"maxLength": 260
 				}
@@ -130,15 +130,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Opens flat on the table"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Sewn with linen thread"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "Cased in cloth, leather or a Coptic binding"
 				}
 			],
 			"max": 6,
@@ -176,7 +176,7 @@
 		"fact": {
 			"type": "string",
 			"label": "Fact in the circle",
-			"default": "",
+			"default": "1 copy",
 			"maxLength": 12,
 			"group": "Picture",
 			"description": "A short, true fact (A5, 2 days, From 25) shown in the circle when there is no close-up."

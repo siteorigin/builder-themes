@@ -11,9 +11,9 @@
 	let {
 		icon = 'info',
 		eyebrow = '',
-		heading = 'A short heading',
+		heading = 'Not sure about the file?',
 		headingLevel = 'h3',
-		text = 'A sentence or two about the note, offer or next step.',
+		text = 'Send it as it is. Every file is checked by hand, and we’ll tell you what to change before a sheet is run.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',

@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "Short runs of books, printed, sewn and bound.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -163,7 +163,7 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Street address, Town",
+					"label": "4 Mill Lane, Riverside",
 					"link": {
 						"type": "none",
 						"target": ""

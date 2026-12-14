@@ -24,7 +24,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What we make, and how.",
 			"sampleDefault": true,
 			"maxLength": 180
 		},
@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every job is quoted before anything is printed, and checked by hand before it leaves.",
 			"multiline": true,
 			"sampleDefault": true,
 			"maxLength": 520
@@ -76,7 +76,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "sparkles"
+					"default": "book"
 				},
 				"image": {
 					"type": "image",
@@ -90,7 +90,7 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Service",
+					"default": "Book repairs",
 					"sampleDefault": true,
 					"maxLength": 150
 				},
@@ -105,16 +105,17 @@
 					"type": "string",
 					"label": "Fact in the circle",
 					"default": "",
-					"maxLength": 12,
-					"description": "A short, true fact shown in the circle when there is no picture, such as A6 or 1 day."
+					"maxLength": 60,
+					"description": "A short fact about this row. A code of up to about six characters (A6, 1 copy, B1) stands in the circle when there is no picture; anything longer, such as a day and time, is a line under the name instead."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what this service includes and who it is for.",
+					"default": "Loose pages, broken spines and worn covers mended and resewn.",
 					"multiline": true,
 					"sampleDefault": true,
-					"maxLength": 600
+					"maxLength": 600,
+					"description": "What this includes and who it is for."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -135,93 +136,71 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Book printing",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"note": "From 25 copies",
+					"fact": ""
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Hand binding",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"note": "Cloth, leather, Coptic",
+					"fact": "1 copy"
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Letterpress stationery",
+					"description": "Business cards, wedding stationery and notecards printed on a platen press, one sheet at a time.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"note": "Cards and invitations",
+					"fact": "A6"
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "image",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Large format",
+					"description": "Posters, plans and exhibition prints on paper or canvas, ready the next working day.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"icon": "sparkles",
-					"image": {
-						"assetId": null,
-						"alt": ""
 					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"icon": "sparkles",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
+					"note": "Posters to A0",
+					"fact": ""
 				}
 			],
 			"max": 12,

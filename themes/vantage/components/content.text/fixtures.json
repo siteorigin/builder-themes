@@ -1,4 +1,61 @@
 {
+	"foldwell-binding": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How we bind a book",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Every book we bind is sewn. We fold the printed sheets into sections, sew them together through the fold with linen thread, and glue a cloth-covered case around the block."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Sewn books open flat and last for decades. A run of fifty takes about two weeks from an approved proof; a single copy of a family history can be ready in five working days."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What you send us"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A print-ready PDF with 3 mm bleed"
+							}
+						],
+						[
+							{
+								"text": "Your choice of cloth and endpaper, or ask us to suggest one"
+							}
+						],
+						[
+							{
+								"text": "The wording for the spine"
+							}
+						]
+					]
+				}
+			],
+			"actionLabel": "Read the file guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -78,63 +135,6 @@
 	"pinned": {
 		"variants": {
 			"layout": "pinned"
-		}
-	},
-	"foldwell-binding": {
-		"props": {
-			"eyebrow": "",
-			"heading": "How we bind a book",
-			"body": [
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "Every book we bind is sewn. We fold the printed sheets into sections, sew them together through the fold with linen thread, and glue a cloth-covered case around the block."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "Sewn books open flat and last for decades. A run of fifty takes about two weeks from an approved proof; a single copy of a family history can be ready in five working days."
-						}
-					]
-				},
-				{
-					"type": "h3",
-					"spans": [
-						{
-							"text": "What you send us"
-						}
-					]
-				},
-				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A print-ready PDF with 3 mm bleed"
-							}
-						],
-						[
-							{
-								"text": "Your choice of cloth and endpaper, or ask us to suggest one"
-							}
-						],
-						[
-							{
-								"text": "The wording for the spine"
-							}
-						]
-					]
-				}
-			],
-			"actionLabel": "Read the file guide",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/guides"
-			}
 		}
 	},
 	"saturday-stacked-muted": {

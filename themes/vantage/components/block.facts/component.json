@@ -21,7 +21,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "Book printing at a glance"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,14 +63,14 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Label",
+					"default": "Proof",
 					"required": true,
 					"sampleDefault": true
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "Value",
+					"default": "One printed, bound copy",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -87,8 +87,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "Smallest run",
+					"value": "25 copies",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +96,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "Ready",
+					"value": "Ten working days after you approve the proof",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +105,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"label": "Paper",
+					"value": "Cream or white, matte or gloss cover",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,8 +114,8 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Price",
+					"value": "$9 a copy for 25, $4 a copy for 500",
 					"link": {
 						"type": "none",
 						"target": ""

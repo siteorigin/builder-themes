@@ -25,7 +25,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Printed proofs",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 100
@@ -33,7 +33,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Headline",
-			"default": "What the work looks like,",
+			"default": "See the book,",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 120,
@@ -42,7 +42,7 @@
 		"turn": {
 			"type": "string",
 			"label": "Headline turn",
-			"default": "shown whole.",
+			"default": "before the run is made.",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 80,
@@ -101,11 +101,12 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "Every book starts with one printed, bound copy for you to check: the paper, the margins and the cover, in your hands.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
-			"maxLength": 520
+			"maxLength": 520,
+			"description": "Say in a sentence or two who it is for and what they can do with it."
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -152,7 +153,7 @@
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Window title",
+			"default": "Proof, A5, 120 pages",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true,
@@ -199,7 +200,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
+			"default": "A proof is printed on the paper you chose, from the file you sent.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true,

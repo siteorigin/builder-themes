@@ -9,7 +9,7 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'Names we work with',
+		heading = 'What we print on',
 		logos,
 		speed = 'standard',
 		direction = 'start',

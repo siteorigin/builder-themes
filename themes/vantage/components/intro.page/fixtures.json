@@ -1,4 +1,16 @@
 {
+	"foldwell-binding": {
+		"props": {
+			"heading": "Book printing",
+			"turn": "and hand binding.",
+			"lead": "Short runs of sewn, cloth-bound books, from twenty-five copies of a family history to a thousand of a novel.",
+			"detail": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+			}
+		},
+		"after": [{ "component": "content.text" }]
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -21,18 +33,6 @@
 	"columns": {
 		"props": { "showBreadcrumbs": true },
 		"variants": { "layout": "split" }
-	},
-	"foldwell-binding": {
-		"props": {
-			"heading": "Book printing",
-			"turn": "and hand binding.",
-			"lead": "Short runs of sewn, cloth-bound books, from twenty-five copies of a family history to a thousand of a novel.",
-			"detail": {
-				"assetId": "@media:foldwell-sewing",
-				"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
-			}
-		},
-		"after": [{ "component": "content.text" }]
 	},
 	"kestrel-fact": {
 		"props": {

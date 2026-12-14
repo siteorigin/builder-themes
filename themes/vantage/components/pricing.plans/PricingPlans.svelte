@@ -14,9 +14,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Book printing',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'For a plain 120-page paperback, A5, on cream paper. Colour, cloth and special papers are quoted.',
 		plans,
 		variant_tone = 'default',
 		so_text,

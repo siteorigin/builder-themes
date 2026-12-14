@@ -1,4 +1,96 @@
 {
+	"foldwell-press": {
+		"props": {
+			"eyebrow": "Foldwell Press",
+			"heading": "Everything printed and bound in one room",
+			"lead": "Books, cards, posters and repairs: bring the job and we will tell you plainly what it takes.",
+			"featured": {
+				"title": "Short-run books from your PDF",
+				"description": "Sewn on tapes and cased in cloth or card, from ten copies. We check your file and send a proof copy before the run.",
+				"image": {
+					"assetId": "@media:foldwell-sewing",
+					"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+				},
+				"linkLabel": "Get a quote",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/contact#quote"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Letterpress cards",
+					"description": "Wedding stationery and business cards pressed by hand on heavy cotton board.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"linkLabel": "See papers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Large format",
+					"description": "Posters, plans and banners up to 1.1 m wide, the same day for files in before ten.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Book repairs",
+					"description": "Loose pages, broken spines and family bibles mended and rebound.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "File preparation guide",
+					"description": "Margins, bleed and paper weights explained before you send anything.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Workshops",
+					"description": "Saturday mornings at the bench: sew a notebook and take it home.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -156,98 +248,6 @@
 		"props": {
 			"lead": "",
 			"items": []
-		}
-	},
-	"foldwell-press": {
-		"props": {
-			"eyebrow": "Foldwell Press",
-			"heading": "Everything printed and bound in one room",
-			"lead": "Books, cards, posters and repairs: bring the job and we will tell you plainly what it takes.",
-			"featured": {
-				"title": "Short-run books from your PDF",
-				"description": "Sewn on tapes and cased in cloth or card, from ten copies. We check your file and send a proof copy before the run.",
-				"image": {
-					"assetId": "@media:foldwell-sewing",
-					"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
-				},
-				"linkLabel": "Get a quote",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/contact#quote"
-				}
-			},
-			"items": [
-				{
-					"id": "item-1",
-					"title": "Letterpress cards",
-					"description": "Wedding stationery and business cards pressed by hand on heavy cotton board.",
-					"image": {
-						"assetId": "@media:foldwell-letterpress",
-						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
-					},
-					"linkLabel": "See papers",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/shop"
-					}
-				},
-				{
-					"id": "item-2",
-					"title": "Large format",
-					"description": "Posters, plans and banners up to 1.1 m wide, the same day for files in before ten.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"title": "Book repairs",
-					"description": "Loose pages, broken spines and family bibles mended and rebound.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"title": "File preparation guide",
-					"description": "Margins, bleed and paper weights explained before you send anything.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "Read the guide",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/guides"
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Workshops",
-					"description": "Saturday mornings at the bench: sew a notebook and take it home.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
 		}
 	},
 	"kestrel-banner-dark": {

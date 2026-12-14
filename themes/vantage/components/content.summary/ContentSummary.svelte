@@ -11,7 +11,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Key points',
+		heading = 'What every job includes',
 		headingLevel = 'h2',
 		lead = '',
 		points,

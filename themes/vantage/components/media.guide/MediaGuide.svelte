@@ -14,7 +14,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Picture guide',
+		heading = 'The parts of a sewn book',
 		headingLevel = 'h2',
 		lead = '',
 		image = { src: null, alt: '' },

@@ -68,11 +68,12 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "Tell us what the job is, how many copies and when you need it. We reply with a price within three working days.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
-			"maxLength": 520
+			"maxLength": 520,
+			"description": "A sentence on what to include in a message and how soon you reply."
 		},
 		"directHeading": {
 			"type": "string",

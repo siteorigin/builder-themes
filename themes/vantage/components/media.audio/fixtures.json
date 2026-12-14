@@ -1,4 +1,37 @@
 {
+	"saturday-episode": {
+		"props": {
+			"eyebrow": "From the studio",
+			"heading": "A morning on the wheel",
+			"lead": "Our pottery tutor talks through a beginners' class, from wedging the clay to the first pot that stays upright.",
+			"title": "Wheel-throwing for beginners, start to finish",
+			"artist": "The Saturday School · Recorded in the art room",
+			"audio": {
+				"url": "https://example.com/saturday-school/wheel-throwing.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We start every class by wedging the clay, pressing and turning it on the bench until there are no air bubbles left. Then each of you centres a ball on the wheel. It takes most people three or four tries, and that is fine."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "By the end of the morning you will have opened, pulled and trimmed one pot. We fire it in the kiln that week, and you collect it the Saturday after."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the transcript",
+			"showDownload": true,
+			"downloadLabel": "Download the recording"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -85,39 +118,6 @@
 				"url": ""
 			},
 			"transcript": []
-		}
-	},
-	"saturday-episode": {
-		"props": {
-			"eyebrow": "From the studio",
-			"heading": "A morning on the wheel",
-			"lead": "Our pottery tutor talks through a beginners' class, from wedging the clay to the first pot that stays upright.",
-			"title": "Wheel-throwing for beginners, start to finish",
-			"artist": "The Saturday School · Recorded in the art room",
-			"audio": {
-				"url": "https://example.com/saturday-school/wheel-throwing.mp3"
-			},
-			"transcript": [
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "We start every class by wedging the clay, pressing and turning it on the bench until there are no air bubbles left. Then each of you centres a ball on the wheel. It takes most people three or four tries, and that is fine."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "By the end of the morning you will have opened, pulled and trimmed one pot. We fire it in the kiln that week, and you collect it the Saturday after."
-						}
-					]
-				}
-			],
-			"transcriptLabel": "Read the transcript",
-			"showDownload": true,
-			"downloadLabel": "Download the recording"
 		}
 	},
 	"foldwell-inverse": {

@@ -1,4 +1,21 @@
 {
+	"foldwell-tour": {
+		"props": {
+			"eyebrow": "In the bindery",
+			"heading": "How a book is sewn",
+			"lead": "Folded sections, linen thread and a sewing frame: watch one of our binders sew a book block by hand before it goes into its case.",
+			"title": "Sewing a book block at Foldwell Press",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "Filmed in the bindery at Foldwell Press. No sound, captions on."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -51,23 +68,6 @@
 		},
 		"variants": {
 			"layout": "media-first"
-		}
-	},
-	"foldwell-tour": {
-		"props": {
-			"eyebrow": "In the bindery",
-			"heading": "How a book is sewn",
-			"lead": "Folded sections, linen thread and a sewing frame: watch one of our binders sew a book block by hand before it goes into its case.",
-			"title": "Sewing a book block at Foldwell Press",
-			"url": {
-				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-			},
-			"poster": {
-				"assetId": "@media:foldwell-sewing",
-				"alt": "",
-				"decorative": true
-			},
-			"caption": "Filmed in the bindery at Foldwell Press. No sound, captions on."
 		}
 	},
 	"kestrel-beside": {

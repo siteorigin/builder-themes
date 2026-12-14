@@ -1,4 +1,11 @@
 {
+	"kestrel-hire-search": {
+		"props": {
+			"heading": "Find kit to hire",
+			"lead": "Search the lighting, sound and staging we deliver across the region.",
+			"placeholder": "Uplighters, lecterns, PA…"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -32,13 +39,6 @@
 		"props": {
 			"heading": "",
 			"lead": ""
-		}
-	},
-	"kestrel-hire-search": {
-		"props": {
-			"heading": "Find kit to hire",
-			"lead": "Search the lighting, sound and staging we deliver across the region.",
-			"placeholder": "Uplighters, lecterns, PA…"
 		}
 	}
 }

@@ -14,13 +14,13 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Visit us',
+		heading = 'Visit the workshop',
 		headingLevel = 'h2',
 		lead = '',
 		image = { assetId: null, alt: '' },
 		detail = { assetId: null, alt: '' },
 		detailFact = '',
-		address = 'Your street address',
+		address = '4 Mill Lane\nRiverside',
 		directionsLabel = '',
 		directionsLink = null,
 		access = '',

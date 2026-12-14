@@ -1,4 +1,13 @@
 {
+	"foldwell-visit": {
+		"props": {
+			"url": "https://cal.com/foldwell-press/workshop-visit",
+			"title": "Book a half-hour visit to the workshop",
+			"size": "fixed",
+			"height": 560,
+			"caption": "Come and handle the papers and bindings before you order. Visits are on weekdays between 8 and 5."
+		}
+	},
 	"titled-empty": {
 		"props": {
 			"title": "A short title for the embedded content",
@@ -21,10 +30,16 @@
 		}
 	},
 	"caption-above": {
-		"props": { "captionAlign": "center" },
-		"variants": { "layout": "above" }
+		"props": {
+			"captionAlign": "center"
+		},
+		"variants": {
+			"layout": "above"
+		}
 	},
 	"caption-beside": {
-		"variants": { "layout": "beside" }
+		"variants": {
+			"layout": "beside"
+		}
 	}
 }

@@ -1,4 +1,51 @@
 {
+	"foldwell-guides": {
+		"props": {
+			"heading": "File preparation guides",
+			"files": [
+				{
+					"id": "f1",
+					"title": "Setting up a book for print",
+					"format": "PDF",
+					"size": "1.2 MB",
+					"description": "Page sizes, margins, bleed and how to export a print-ready PDF.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/book-setup.pdf"
+					}
+				},
+				{
+					"id": "f2",
+					"title": "Cover template, 148 × 210 mm",
+					"format": "INDD",
+					"size": "640 KB",
+					"description": "With guides for a spine of 6 to 24 mm.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/cover.indd"
+					}
+				},
+				{
+					"id": "f3",
+					"title": "Paper and cloth samples list",
+					"format": "XLSX",
+					"size": "48 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "640px"
+				}
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -60,53 +107,6 @@
 		"props": {
 			"heading": "",
 			"files": []
-		}
-	},
-	"foldwell-guides": {
-		"props": {
-			"heading": "File preparation guides",
-			"files": [
-				{
-					"id": "f1",
-					"title": "Setting up a book for print",
-					"format": "PDF",
-					"size": "1.2 MB",
-					"description": "Page sizes, margins, bleed and how to export a print-ready PDF.",
-					"file": {
-						"type": "url",
-						"target": "https://example.com/book-setup.pdf"
-					}
-				},
-				{
-					"id": "f2",
-					"title": "Cover template, 148 × 210 mm",
-					"format": "INDD",
-					"size": "640 KB",
-					"description": "With guides for a spine of 6 to 24 mm.",
-					"file": {
-						"type": "url",
-						"target": "https://example.com/cover.indd"
-					}
-				},
-				{
-					"id": "f3",
-					"title": "Paper and cloth samples list",
-					"format": "XLSX",
-					"size": "48 KB",
-					"description": "",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
-		},
-		"overrides": {
-			"root": {
-				"base": {
-					"maxWidth": "640px"
-				}
-			}
 		}
 	},
 	"saturday-dark": {

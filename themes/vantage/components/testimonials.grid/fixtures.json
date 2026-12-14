@@ -1,4 +1,61 @@
 {
+	"workshop": {
+		"props": {
+			"eyebrow": "From the bench",
+			"heading": "Why it’s done this way",
+			"lead": "",
+			"items": [
+				{
+					"id": "w1",
+					"quote": "Send the file as it is if you’re not sure. Every one is checked by hand before a sheet is run, and we’ll tell you what to change.",
+					"name": "The printer",
+					"role": "Book printing",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "w2",
+					"quote": "A sewn book opens flat on the table and keeps its pages. That’s why every hardback here is sewn.",
+					"name": "The binder",
+					"role": "Hand binding",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "w3",
+					"quote": "One colour on thick cotton card, one sheet at a time. You can feel the letters with a fingertip.",
+					"name": "The letterpress printer",
+					"role": "Stationery",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "w4",
+					"quote": "A poster sent by noon is on the rack the next working day, rolled and ready to collect.",
+					"name": "The printer",
+					"role": "Large format",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",

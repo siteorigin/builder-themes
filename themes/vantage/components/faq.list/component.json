@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Before you send a file",
 			"sampleDefault": true,
 			"maxLength": 180
 		},
@@ -66,10 +66,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "What people ask before their first job, and the answers.",
 			"multiline": true,
 			"sampleDefault": true,
-			"maxLength": 520
+			"maxLength": 520,
+			"description": "A sentence or two that introduces the questions and says who they are for."
 		},
 		"items": {
 			"type": "list",
@@ -79,7 +80,7 @@
 				"question": {
 					"type": "string",
 					"label": "Question or title",
-					"default": "Question?",
+					"default": "Do you print in colour?",
 					"required": true,
 					"sampleDefault": true,
 					"maxLength": 260
@@ -92,7 +93,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Answer."
+									"text": "Yes, on the same press. Colour pages are quoted with the job."
 								}
 							]
 						}
@@ -105,13 +106,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "What file do you need?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "A print-ready PDF with 3 mm of bleed on every side and the fonts embedded. Send it as it is if you’re not sure, and we’ll tell you what to change."
 								}
 							]
 						}
@@ -119,13 +120,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "How long does a job take?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "Most paperback runs leave the workshop ten working days after you approve the proof. Hand binding depends on the book; you get a date with the quote."
 								}
 							]
 						}
@@ -133,13 +134,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "What is the smallest run you print?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "Twenty-five copies of a printed book. Hand binding starts at a single copy."
 								}
 							]
 						}
@@ -147,13 +148,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "Can I see the paper first?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
+									"text": "Yes. Ask for a sample pack with your quote, or come and handle the papers at the workshop."
 								}
 							]
 						}
@@ -161,13 +162,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Fifth question?",
+					"question": "Do you deliver?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "Collect from the workshop, or we pack and post it. A large run can come on a pallet."
 								}
 							]
 						}

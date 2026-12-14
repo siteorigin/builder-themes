@@ -1,4 +1,129 @@
 {
+	"foldwell-trade": {
+		"props": {
+			"eyebrow": "Trade accounts",
+			"heading": "Print for the studio, billed as you prefer",
+			"lead": "For designers and small publishers who send us work every month. Annual billing takes two months off.",
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Studio",
+					"description": "For a designer sending a few jobs a month.",
+					"badge": "",
+					"monthlyPrice": "£18",
+					"monthlyNote": "per month",
+					"annualPrice": "£180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "8% off every print job"
+									}
+								],
+								[
+									{
+										"text": "Proofs posted the next day"
+									}
+								],
+								[
+									{
+										"text": "Files checked before printing"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Open an account",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Publisher",
+					"description": "For small presses with regular short runs.",
+					"badge": "Recommended",
+					"monthlyPrice": "£42",
+					"monthlyNote": "per month",
+					"annualPrice": "£420",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "12% off every print and binding job"
+									}
+								],
+								[
+									{
+										"text": "Proofs posted the next day"
+									}
+								],
+								[
+									{
+										"text": "Files checked before printing"
+									}
+								],
+								[
+									{
+										"text": "Storage for up to 500 copies"
+									}
+								],
+								[
+									{
+										"text": "Monthly invoice"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Open an account",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Bindery partner",
+					"description": "For studios that send us binding work for their own clients.",
+					"badge": "",
+					"monthlyPrice": "By quote",
+					"monthlyNote": "",
+					"annualPrice": "By quote",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Agreed prices for each binding"
+									}
+								],
+								[
+									{
+										"text": "A named binder for your work"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -303,131 +428,6 @@
 			"eyebrow": "",
 			"lead": "",
 			"plans": []
-		}
-	},
-	"foldwell-trade": {
-		"props": {
-			"eyebrow": "Trade accounts",
-			"heading": "Print for the studio, billed as you prefer",
-			"lead": "For designers and small publishers who send us work every month. Annual billing takes two months off.",
-			"plans": [
-				{
-					"id": "plan-1",
-					"name": "Studio",
-					"description": "For a designer sending a few jobs a month.",
-					"badge": "",
-					"monthlyPrice": "£18",
-					"monthlyNote": "per month",
-					"annualPrice": "£180",
-					"annualNote": "per year",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "8% off every print job"
-									}
-								],
-								[
-									{
-										"text": "Proofs posted the next day"
-									}
-								],
-								[
-									{
-										"text": "Files checked before printing"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Open an account",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				},
-				{
-					"id": "plan-2",
-					"name": "Publisher",
-					"description": "For small presses with regular short runs.",
-					"badge": "Recommended",
-					"monthlyPrice": "£42",
-					"monthlyNote": "per month",
-					"annualPrice": "£420",
-					"annualNote": "per year",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "12% off every print and binding job"
-									}
-								],
-								[
-									{
-										"text": "Proofs posted the next day"
-									}
-								],
-								[
-									{
-										"text": "Files checked before printing"
-									}
-								],
-								[
-									{
-										"text": "Storage for up to 500 copies"
-									}
-								],
-								[
-									{
-										"text": "Monthly invoice"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Open an account",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				},
-				{
-					"id": "plan-3",
-					"name": "Bindery partner",
-					"description": "For studios that send us binding work for their own clients.",
-					"badge": "",
-					"monthlyPrice": "By quote",
-					"monthlyNote": "",
-					"annualPrice": "By quote",
-					"annualNote": "",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "Agreed prices for each binding"
-									}
-								],
-								[
-									{
-										"text": "A named binder for your work"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Talk to us",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				}
-			]
 		}
 	}
 }

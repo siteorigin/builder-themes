@@ -1,4 +1,65 @@
 {
+	"foldwell-bindery": {
+		"props": {
+			"eyebrow": "The bindery",
+			"heading": "From folded sheets to a finished book",
+			"lead": "Every book we bind is sewn by hand on the frame, cased in cloth and pressed overnight.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:foldwell-horizon",
+						"alt": ""
+					},
+					"caption": "A run of cloth-bound notebooks, finished and pressed",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": ""
+					},
+					"caption": "Sewing sections onto tapes on the frame",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": ""
+					},
+					"caption": "Kettle stitches across the spine of a book block",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": ""
+					},
+					"caption": "Wedding cards on the platen press",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -224,67 +285,6 @@
 			"heading": "A heading for this section",
 			"lead": "A sentence or two that introduces this section.",
 			"images": []
-		}
-	},
-	"foldwell-bindery": {
-		"props": {
-			"eyebrow": "The bindery",
-			"heading": "From folded sheets to a finished book",
-			"lead": "Every book we bind is sewn by hand on the frame, cased in cloth and pressed overnight.",
-			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": "@media:foldwell-horizon",
-						"alt": ""
-					},
-					"caption": "A run of cloth-bound notebooks, finished and pressed",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": "@media:foldwell-sewing",
-						"alt": ""
-					},
-					"caption": "Sewing sections onto tapes on the frame",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": "@media:foldwell-spine",
-						"alt": ""
-					},
-					"caption": "Kettle stitches across the spine of a book block",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": "@media:foldwell-letterpress",
-						"alt": ""
-					},
-					"caption": "Wedding cards on the platen press",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
 		}
 	},
 	"two-pictures": {

@@ -1,4 +1,91 @@
 {
+	"foldwell-work": {
+		"props": {
+			"eyebrow": "What we make",
+			"heading": "One press, three kinds of work",
+			"lead": "Bring a file, a box of letters or a wall to fill. We print, sew and finish everything in the same room.",
+			"tabs": [
+				{
+					"id": "tab-1",
+					"label": "Books",
+					"icon": "book-open",
+					"heading": "Sewn and cased books from your PDF",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short runs from ten copies, sewn on tapes and cased in cloth or card. We check every file before it goes to press and send a proof copy first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Get a book quote",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact#quote"
+					},
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"caption": ""
+				},
+				{
+					"id": "tab-2",
+					"label": "Letterpress",
+					"icon": "printer",
+					"heading": "Cards and invitations, pressed by hand",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Wedding stationery, business cards and small editions on our platen press, in one or two colours on heavy cotton board."
+								}
+							]
+						}
+					],
+					"actionLabel": "See card papers",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					},
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"caption": ""
+				},
+				{
+					"id": "tab-3",
+					"label": "Large format",
+					"icon": "image",
+					"heading": "Posters and banners up to 1.1 m wide",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Exhibition posters, plans and banners on matt or satin stock, printed the same day when the file arrives before ten."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and grey poster print"
+					},
+					"caption": ""
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -314,93 +401,6 @@
 		},
 		"variants": {
 			"layout": "media-first"
-		}
-	},
-	"foldwell-work": {
-		"props": {
-			"eyebrow": "What we make",
-			"heading": "One press, three kinds of work",
-			"lead": "Bring a file, a box of letters or a wall to fill. We print, sew and finish everything in the same room.",
-			"tabs": [
-				{
-					"id": "tab-1",
-					"label": "Books",
-					"icon": "book-open",
-					"heading": "Sewn and cased books from your PDF",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "Short runs from ten copies, sewn on tapes and cased in cloth or card. We check every file before it goes to press and send a proof copy first."
-								}
-							]
-						}
-					],
-					"actionLabel": "Get a book quote",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/contact#quote"
-					},
-					"image": {
-						"assetId": "@media:foldwell-sewing",
-						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
-					},
-					"caption": ""
-				},
-				{
-					"id": "tab-2",
-					"label": "Letterpress",
-					"icon": "printer",
-					"heading": "Cards and invitations, pressed by hand",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "Wedding stationery, business cards and small editions on our platen press, in one or two colours on heavy cotton board."
-								}
-							]
-						}
-					],
-					"actionLabel": "See card papers",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/shop"
-					},
-					"image": {
-						"assetId": "@media:foldwell-letterpress",
-						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
-					},
-					"caption": ""
-				},
-				{
-					"id": "tab-3",
-					"label": "Large format",
-					"icon": "image",
-					"heading": "Posters and banners up to 1.1 m wide",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "Exhibition posters, plans and banners on matt or satin stock, printed the same day when the file arrives before ten."
-								}
-							]
-						}
-					],
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					},
-					"image": {
-						"assetId": "@media:foldwell-large-format",
-						"alt": "A wide-format printer feeding out a large blue and grey poster print"
-					},
-					"caption": ""
-				}
-			]
 		}
 	},
 	"kestrel-index-muted": {

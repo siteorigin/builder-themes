@@ -1,4 +1,89 @@
 {
+	"foldwell-directory": {
+		"props": {
+			"eyebrow": "Services",
+			"heading": "What we print and bind",
+			"lead": "Every job starts with a conversation and ends with a proof you can hold.",
+			"showImages": true,
+			"showGroup": false,
+			"showFilters": false,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/book-printing"
+					},
+					"title": "Book printing",
+					"description": "Short runs of sewn, cased or paperback books from your PDF, with a proof copy first.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"group": "Printing"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/letterpress"
+					},
+					"title": "Letterpress cards",
+					"description": "Wedding, business and greetings cards printed on cotton board from your artwork.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"group": "Printing"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/binding"
+					},
+					"title": "Binding and repairs",
+					"description": "Theses, logbooks and family bibles rebound or repaired by hand.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"group": "Bindery"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/large-format"
+					},
+					"title": "Posters and large format",
+					"description": "Exhibition posters and plans up to A0, on matt, satin or mounting board.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and grey poster print"
+					},
+					"group": "Printing"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					},
+					"title": "File preparation guides",
+					"description": "How to set bleed, margins and spine width before you send a file.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Guides"
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -589,91 +674,6 @@
 		},
 		"variants": {
 			"layout": "rows"
-		}
-	},
-	"foldwell-directory": {
-		"props": {
-			"eyebrow": "Services",
-			"heading": "What we print and bind",
-			"lead": "Every job starts with a conversation and ends with a proof you can hold.",
-			"showImages": true,
-			"showGroup": false,
-			"showFilters": false,
-			"items": [
-				{
-					"id": "item-1",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/services/book-printing"
-					},
-					"title": "Book printing",
-					"description": "Short runs of sewn, cased or paperback books from your PDF, with a proof copy first.",
-					"image": {
-						"assetId": "@media:foldwell-spine",
-						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
-					},
-					"group": "Printing"
-				},
-				{
-					"id": "item-2",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/services/letterpress"
-					},
-					"title": "Letterpress cards",
-					"description": "Wedding, business and greetings cards printed on cotton board from your artwork.",
-					"image": {
-						"assetId": "@media:foldwell-letterpress",
-						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
-					},
-					"group": "Printing"
-				},
-				{
-					"id": "item-3",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/services/binding"
-					},
-					"title": "Binding and repairs",
-					"description": "Theses, logbooks and family bibles rebound or repaired by hand.",
-					"image": {
-						"assetId": "@media:foldwell-sewing",
-						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
-					},
-					"group": "Bindery"
-				},
-				{
-					"id": "item-4",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/services/large-format"
-					},
-					"title": "Posters and large format",
-					"description": "Exhibition posters and plans up to A0, on matt, satin or mounting board.",
-					"image": {
-						"assetId": "@media:foldwell-large-format",
-						"alt": "A wide-format printer feeding out a large blue and grey poster print"
-					},
-					"group": "Printing"
-				},
-				{
-					"id": "item-5",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/guides"
-					},
-					"title": "File preparation guides",
-					"description": "How to set bleed, margins and spine width before you send a file.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": "Guides"
-				}
-			]
-		},
-		"variants": {
-			"layout": "directory"
 		}
 	},
 	"foldwell-directory-plain": {

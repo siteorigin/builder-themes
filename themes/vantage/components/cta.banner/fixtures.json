@@ -1,4 +1,28 @@
 {
+	"foldwell-quote": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Send us your file.",
+			"turn": "We'll send back a price.",
+			"lead": "Tell us the size, the paper and how many copies. A real person replies within three working days.",
+			"fact": "3 day quotes",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"secondaryLabel": "How to prepare a file",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			}
+		},
+		"after": [
+			{
+				"component": "content.text"
+			}
+		]
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -48,30 +72,6 @@
 			"layout": "stacked",
 			"tone": "inverse"
 		}
-	},
-	"foldwell-quote": {
-		"props": {
-			"eyebrow": "",
-			"heading": "Send us your file.",
-			"turn": "We'll send back a price.",
-			"lead": "Tell us the size, the paper and how many copies. A real person replies within three working days.",
-			"fact": "3 day quotes",
-			"primaryLabel": "Get a quote",
-			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/contact#quote"
-			},
-			"secondaryLabel": "How to prepare a file",
-			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/guides"
-			}
-		},
-		"after": [
-			{
-				"component": "content.text"
-			}
-		]
 	},
 	"kestrel-dark": {
 		"props": {

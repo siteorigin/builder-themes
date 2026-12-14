@@ -1,4 +1,21 @@
 {
+	"foldwell-sewing-beside": {
+		"props": {
+			"title": "Sewing a book block",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=example1234"
+			},
+			"poster": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes"
+			},
+			"caption": "Two minutes at the sewing frame: how the sections of a case-bound book are joined before it goes into its cover."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "card"
+		}
+	},
 	"titled-empty": {
 		"props": {
 			"title": "A short title for the video",
@@ -22,23 +39,6 @@
 	"caption-beside": {
 		"variants": {
 			"layout": "beside"
-		}
-	},
-	"foldwell-sewing-beside": {
-		"props": {
-			"title": "Sewing a book block",
-			"url": {
-				"url": "https://www.youtube.com/watch?v=example1234"
-			},
-			"poster": {
-				"assetId": "@media:foldwell-sewing",
-				"alt": "Hands sewing folded sections onto tapes"
-			},
-			"caption": "Two minutes at the sewing frame: how the sections of a case-bound book are joined before it goes into its cover."
-		},
-		"variants": {
-			"layout": "beside",
-			"tone": "card"
 		}
 	}
 }

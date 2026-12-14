@@ -28,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key points",
+			"default": "What every job includes",
 			"sampleDefault": true,
 			"group": "Introduction",
 			"maxLength": 180
@@ -82,7 +82,7 @@
 				"title": {
 					"type": "string",
 					"label": "Opening words",
-					"default": "Opening words",
+					"default": "Collected or posted.",
 					"sampleDefault": true,
 					"maxLength": 160,
 					"description": "Emphasised at the beginning of the sentence. Include any punctuation."
@@ -90,7 +90,7 @@
 				"text": {
 					"type": "string",
 					"label": "Details",
-					"default": "The rest of the point.",
+					"default": "From the workshop, or packed and sent to you.",
 					"sampleDefault": true,
 					"maxLength": 760,
 					"multiline": true
@@ -112,8 +112,8 @@
 			},
 			"default": [
 				{
-					"title": "First point",
-					"text": "A sentence with the details.",
+					"title": "A person checks the file.",
+					"text": "Every file is opened and checked by hand before a sheet is run.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -122,14 +122,24 @@
 					"id": "point-1"
 				},
 				{
-					"title": "Second point",
-					"text": "A little more detail about this point.",
+					"title": "A printed proof.",
+					"text": "You hold one bound copy before the run is made.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
 					},
 					"id": "point-2"
+				},
+				{
+					"title": "A price first.",
+					"text": "Nothing is printed until you have agreed the quote.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "point-3"
 				}
 			],
 			"max": 16,

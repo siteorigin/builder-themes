@@ -1,4 +1,15 @@
 {
+	"morrow-workshop": {
+		"props": {
+			"eyebrow": "Morrow Cycle Co.",
+			"heading": "Search the workshop guides",
+			"lead": "Find a service, a part or a ride by name.",
+			"placeholder": "Brake bleed, tubeless, Saturday ride"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
 	"own-words": {
 		"props": {
 			"eyebrow": "Short label",
@@ -44,17 +55,6 @@
 	"inverse": {
 		"variants": {
 			"tone": "inverse"
-		}
-	},
-	"morrow-workshop": {
-		"props": {
-			"eyebrow": "Morrow Cycle Co.",
-			"heading": "Search the workshop guides",
-			"lead": "Find a service, a part or a ride by name.",
-			"placeholder": "Brake bleed, tubeless, Saturday ride"
-		},
-		"variants": {
-			"tone": "muted"
 		}
 	}
 }

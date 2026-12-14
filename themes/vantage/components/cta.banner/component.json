@@ -19,15 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "",
 			"group": "Text",
-			"sampleDefault": true,
 			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Statement",
-			"default": "A closing line",
+			"default": "Not sure what you need?",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 120,
@@ -36,7 +35,7 @@
 		"turn": {
 			"type": "string",
 			"label": "Turn",
-			"default": "that asks for the next step.",
+			"default": "Bring the file.",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 100,
@@ -78,16 +77,17 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what happens when someone gets in touch.",
+			"default": "Tell us what the book is for and who will read it. We’ll suggest a paper, a size and a binding, and price it before anything is printed.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
-			"maxLength": 520
+			"maxLength": 520,
+			"description": "A sentence on what happens when someone gets in touch."
 		},
 		"fact": {
 			"type": "string",
 			"label": "Fact in the disc",
-			"default": "",
+			"default": "3 day quotes",
 			"group": "Text",
 			"maxLength": 16,
 			"description": "A short, true fact shown in a disc on the band's lower edge, such as \"3 day quotes\" or \"From £25\". Leave it empty for none."

@@ -1,4 +1,42 @@
 {
+	"foldwell-book": {
+		"props": {
+			"eyebrow": "Printing a book with us",
+			"heading": "Who does what, from file to finished copy",
+			"lead": "You know the book; we know the press. Each stage is shared, and nothing goes to print without your yes.",
+			"firstLabel": "You",
+			"secondLabel": "Foldwell Press",
+			"numbered": true,
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Your file",
+					"first": "Send a print-ready PDF, or the Word file and pictures if you want us to set it.",
+					"second": "Check page size, margins, bleed and picture resolution, and tell you plainly what needs changing.",
+					"outcome": "A file we are both happy to print from"
+				},
+				{
+					"id": "stage-2",
+					"title": "Proof copy",
+					"first": "Read the proof copy, mark anything you want changed and sign it off.",
+					"second": "Print and sew one copy in the paper and cloth you chose, and post it within five working days.",
+					"outcome": "A signed proof"
+				},
+				{
+					"id": "stage-3",
+					"title": "The run",
+					"first": "Nothing, unless you want to visit the bench while your books are sewn.",
+					"second": "Print, sew, case and pack the run, and send tracking when it leaves.",
+					"outcome": "Your books, delivered"
+				}
+			],
+			"actionLabel": "Get a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			}
+		}
+	},
 	"compact": {
 		"props": {
 			"stages": [
@@ -69,44 +107,6 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": ""
-		}
-	},
-	"foldwell-book": {
-		"props": {
-			"eyebrow": "Printing a book with us",
-			"heading": "Who does what, from file to finished copy",
-			"lead": "You know the book; we know the press. Each stage is shared, and nothing goes to print without your yes.",
-			"firstLabel": "You",
-			"secondLabel": "Foldwell Press",
-			"numbered": true,
-			"stages": [
-				{
-					"id": "stage-1",
-					"title": "Your file",
-					"first": "Send a print-ready PDF, or the Word file and pictures if you want us to set it.",
-					"second": "Check page size, margins, bleed and picture resolution, and tell you plainly what needs changing.",
-					"outcome": "A file we are both happy to print from"
-				},
-				{
-					"id": "stage-2",
-					"title": "Proof copy",
-					"first": "Read the proof copy, mark anything you want changed and sign it off.",
-					"second": "Print and sew one copy in the paper and cloth you chose, and post it within five working days.",
-					"outcome": "A signed proof"
-				},
-				{
-					"id": "stage-3",
-					"title": "The run",
-					"first": "Nothing, unless you want to visit the bench while your books are sewn.",
-					"second": "Print, sew, case and pack the run, and send tracking when it leaves.",
-					"outcome": "Your books, delivered"
-				}
-			],
-			"actionLabel": "Get a quote",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/contact#quote"
-			}
 		}
 	},
 	"morrow-service-compact": {

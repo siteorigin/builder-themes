@@ -7,12 +7,12 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A few figures worth knowing',
+		eyebrow = 'Before you ask',
+		heading = 'Short runs, quick answers',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'A short note, such as where these figures come from or what they leave out.',
+		note = 'Times are working days, counted from when we have what we need.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

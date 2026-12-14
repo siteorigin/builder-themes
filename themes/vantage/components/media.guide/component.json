@@ -32,7 +32,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Picture guide",
+			"default": "The parts of a sewn book",
 			"sampleDefault": true,
 			"group": "Introduction"
 		},
@@ -99,7 +99,7 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Detail",
+					"default": "Endpaper",
 					"sampleDefault": true,
 					"required": true
 				},
@@ -148,8 +148,8 @@
 					"id": "note-1",
 					"x": 25,
 					"y": 40,
-					"title": "First detail",
-					"description": "Describe this part of the picture.",
+					"title": "Kettle stitch",
+					"description": "The knot at the head and foot of each section that ties it to the next.",
 					"actionLabel": "",
 					"actionLink": {
 						"type": "none",
@@ -158,10 +158,10 @@
 				},
 				{
 					"id": "note-2",
-					"x": 65,
-					"y": 55,
-					"title": "Second detail",
-					"description": "Describe another point of interest.",
+					"x": 25,
+					"y": 40,
+					"title": "Headband",
+					"description": "The band at the top of the spine that covers the ends of the sections.",
 					"actionLabel": "",
 					"actionLink": {
 						"type": "none",

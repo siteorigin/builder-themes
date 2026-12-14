@@ -97,11 +97,12 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Say in a sentence or two what you do, for whom, and where. The picture above shows the place or the work.",
+			"default": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel. Every job is priced before anything is printed.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
-			"maxLength": 520
+			"maxLength": 520,
+			"description": "Say in a sentence or two what you do, for whom and where."
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -142,7 +143,8 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "A wide photograph of the place or the work. Across the top (Horizon) it is cropped to a central strip the width of the page, so keep the subject in the middle: a portrait upload keeps only a band about a fifth of its height. When you change it, change or clear the detail too."
 		},
 		"detail": {
 			"type": "image",
@@ -152,15 +154,15 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A close-up of the work, shown in the circle on the picture's edge. Leave it empty to show the fact instead."
+			"description": "A close-up of something you can see in the main picture, enlarged in the circle on the picture’s edge. Change or clear it together with the main picture, so the circle never shows something the picture no longer has. With no detail picture the circle shows the fact instead."
 		},
 		"detailFact": {
 			"type": "string",
 			"label": "Fact in the circle",
-			"default": "",
+			"default": "Books from 25 copies",
 			"group": "Media",
 			"maxLength": 24,
-			"description": "A short, true fact shown in an ink circle when there is no detail picture, such as \"Since 1987\" or \"3 day quotes\"."
+			"description": "A short, true fact shown in an ink circle when there is no detail picture, such as “Books from 25 copies” or “Quotes in 3 days”. It is also the circle when there is no picture at all."
 		},
 		"pictureFormat": {
 			"type": "enum",

@@ -13,10 +13,10 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A table with named columns',
+		heading = 'Prices and times',
 		headingLevel = 'h2',
 		lead = '',
-		caption = 'What the table lists',
+		caption = 'Prices from, and how long each job takes',
 		table,
 		rowHeaders = false,
 		shortLabels = false,

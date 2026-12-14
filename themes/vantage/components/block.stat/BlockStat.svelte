@@ -8,10 +8,10 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '0',
-		unit = '',
-		label = 'What this figure measures',
-		footnote = 'Where the figure comes from, or when it was measured.',
+		value = '3',
+		unit = 'days',
+		label = 'To price a job',
+		footnote = 'Working days from the day we have the details.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

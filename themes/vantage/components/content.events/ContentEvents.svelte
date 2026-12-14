@@ -18,7 +18,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Events',
+		heading = 'In the workshop',
 		headingLevel = 'h2',
 		lead = '',
 		events,

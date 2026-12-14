@@ -10,14 +10,14 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		quote = 'A short quote from a client, in their own words.',
-		name = 'Client name',
-		role = 'What they had done',
+		quote = 'A sewn book opens flat on the table and keeps its pages. That’s why every hardback here is sewn by hand.',
+		name = 'The binder',
+		role = 'Hand binding',
 		portrait = { src: null, alt: '' },
-		initials = 'CN',
+		initials = 'B',
 		sourceLabel = '',
 		sourceLink = null,
-		disclosure = 'A sample quote: replace it with a client’s own words, used with their permission.',
+		disclosure = '',
 		variant_size = 'default',
 		variant_tone = 'default',
 		so_text,

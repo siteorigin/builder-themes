@@ -10,9 +10,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'From one copy to a pallet',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Five ways in, from a single hand-sewn book to a run of five hundred paperbacks.',
 		featured = {
 			title: 'The featured item',
 			description: 'A few sentences about the item that leads the grid.',

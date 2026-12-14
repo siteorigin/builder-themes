@@ -21,13 +21,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "Trade accounts",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Print for the studio, billed as you prefer",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,10 +67,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "For designers and small publishers who send work every month. Annual billing takes two months off.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A sentence or two that introduces the plans and says who they are for."
 		},
 		"monthlyLabel": {
 			"type": "string",
@@ -99,7 +100,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Account",
 					"sampleDefault": true
 				},
 				"description": {
@@ -143,7 +144,7 @@
 							"items": [
 								[
 									{
-										"text": "A feature"
+										"text": "Files checked before printing"
 									}
 								]
 							]
@@ -170,12 +171,12 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"name": "Studio",
+					"description": "For a designer sending a few jobs a month.",
 					"badge": "",
-					"monthlyPrice": "$10",
+					"monthlyPrice": "$18",
 					"monthlyNote": "per month",
-					"annualPrice": "$100",
+					"annualPrice": "$180",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -183,23 +184,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "8% off every print job"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Proofs posted the next day"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Files checked before printing"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Open an account",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -207,12 +208,12 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
+					"name": "Publisher",
+					"description": "For small presses with regular short runs.",
 					"badge": "Recommended",
-					"monthlyPrice": "$20",
+					"monthlyPrice": "$42",
 					"monthlyNote": "per month",
-					"annualPrice": "$200",
+					"annualPrice": "$420",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -220,28 +221,28 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "12% off every print and binding job"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Proofs posted the next day"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Files checked before printing"
 									}
 								],
 								[
 									{
-										"text": "Fourth feature"
+										"text": "A monthly invoice"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Open an account",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -249,36 +250,31 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"name": "Bindery partner",
+					"description": "For studios that send binding work for their own clients.",
 					"badge": "",
-					"monthlyPrice": "$40",
-					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year",
+					"monthlyPrice": "By quote",
+					"monthlyNote": "",
+					"annualPrice": "By quote",
+					"annualNote": "",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Agreed prices for each binding"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "A named binder for your work"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about it",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

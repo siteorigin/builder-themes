@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "A short quote from a client, in their own words.",
+			"default": "A sewn book opens flat on the table and keeps its pages. That’s why every hardback here is sewn by hand.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Client name",
+			"default": "The binder",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "What they had done",
+			"default": "Hand binding",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -45,7 +45,7 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
+			"default": "B",
 			"description": "Shown in place of the portrait when there is none.",
 			"sampleDefault": true
 		},
@@ -66,9 +66,9 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote: replace it with a client’s own words, used with their permission.",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true
+			"description": "A line under the quote, such as saying it is shared with the client’s permission."
 		}
 	},
 	"copyFields": [

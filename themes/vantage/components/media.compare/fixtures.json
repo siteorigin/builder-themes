@@ -1,4 +1,24 @@
 {
+	"morrow-wheel": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "A wheel before and after truing",
+			"lead": "Drag across the picture to compare. A full service includes truing both wheels and replacing worn spokes.",
+			"firstImage": {
+				"assetId": "@media:morrow-workshop",
+				"alt": "A wheel in the truing stand before it is trued"
+			},
+			"firstLabel": "Booked in",
+			"firstCaption": "A buckled rear wheel with two loose spokes.",
+			"secondImage": {
+				"assetId": "@media:morrow-hub",
+				"alt": "The same wheel's hub after the rebuild"
+			},
+			"secondLabel": "Collected",
+			"secondCaption": "Rebuilt on the original hub, trued and tensioned.",
+			"startPosition": 45
+		}
+	},
 	"empty": {
 		"props": {
 			"heading": "",
@@ -60,26 +80,6 @@
 		"props": {},
 		"variants": {
 			"layout": "split"
-		}
-	},
-	"morrow-wheel": {
-		"props": {
-			"eyebrow": "Workshop",
-			"heading": "A wheel before and after truing",
-			"lead": "Drag across the picture to compare. A full service includes truing both wheels and replacing worn spokes.",
-			"firstImage": {
-				"assetId": "@media:morrow-workshop",
-				"alt": "A wheel in the truing stand before it is trued"
-			},
-			"firstLabel": "Booked in",
-			"firstCaption": "A buckled rear wheel with two loose spokes.",
-			"secondImage": {
-				"assetId": "@media:morrow-hub",
-				"alt": "The same wheel's hub after the rebuild"
-			},
-			"secondLabel": "Collected",
-			"secondCaption": "Rebuilt on the original hub, trued and tensioned.",
-			"startPosition": 45
 		}
 	},
 	"foldwell-split-muted": {

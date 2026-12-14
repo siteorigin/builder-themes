@@ -10,9 +10,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'From your file to a box of books',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Nothing is printed until you have held a proof and said yes.',
 		steps,
 		actionLabel = '',
 		actionLink = null,

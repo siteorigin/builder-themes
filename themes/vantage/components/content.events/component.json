@@ -31,7 +31,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Events",
+			"default": "In the workshop",
 			"sampleDefault": true,
 			"group": "Introduction"
 		},
@@ -83,7 +83,7 @@
 				"title": {
 					"type": "string",
 					"label": "Event name",
-					"default": "Event",
+					"default": "Open workshop",
 					"sampleDefault": true,
 					"required": true,
 					"description": "Give every event a name. Only named events are published."
@@ -155,11 +155,11 @@
 			"default": [
 				{
 					"id": "event-1",
-					"date": "Monday",
-					"time": "1pm",
-					"title": "First event",
+					"date": "First Saturday",
+					"time": "10 am",
+					"title": "Bookbinding for beginners",
 					"group": "Class",
-					"place": "Location",
+					"place": "At the bench",
 					"summary": "",
 					"cost": "",
 					"image": {
@@ -174,10 +174,10 @@
 				},
 				{
 					"id": "event-2",
-					"date": "Friday",
-					"time": "Noon",
-					"title": "Second event",
-					"group": "Meeting",
+					"date": "Every Thursday",
+					"time": "4 pm",
+					"title": "Bring a file: print advice",
+					"group": "Drop-in",
 					"place": "",
 					"summary": "",
 					"cost": "",

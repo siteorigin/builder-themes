@@ -22,14 +22,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Preparing a file",
 			"sampleDefault": true,
 			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Bleed, margins and the gutter",
 			"sampleDefault": true,
 			"maxLength": 180
 		},
@@ -81,7 +81,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "Bleed is the 3 mm of picture that runs past the edge of the page, so that nothing white shows when the book is trimmed."
 						}
 					]
 				},
@@ -89,7 +89,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Leave margins of at least 12 mm, and more on the inside of the page, where the gutter swallows some of it when the book is bound. If you’re not sure, send the file anyway: every one is checked by hand before a sheet is run."
 						}
 					]
 				}

@@ -12,9 +12,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'What we make, and how.',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Every job is quoted before anything is printed, and checked by hand before it leaves.',
 		items = [],
 		visual = 'default',
 		imageShape = 'default',

@@ -9,7 +9,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Key facts',
+		heading = 'Book printing at a glance',
 		headingLevel = 'h3',
 		items,
 		variant_tone = 'default',

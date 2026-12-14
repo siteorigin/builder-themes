@@ -1,4 +1,16 @@
 {
+	"morrow-rides-muted": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"eyebrow": "Saturday rides",
+			"heading": "Hear about the next ride",
+			"lead": "One email a month with the route, the pace and where we stop for coffee.",
+			"submitLabel": "Sign up"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
 	"connected": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample"
@@ -187,18 +199,6 @@
 		},
 		"variants": {
 			"layout": "stacked"
-		}
-	},
-	"morrow-rides-muted": {
-		"props": {
-			"endpoint": "https://forms.example.com/f/sample",
-			"eyebrow": "Saturday rides",
-			"heading": "Hear about the next ride",
-			"lead": "One email a month with the route, the pace and where we stop for coffee.",
-			"submitLabel": "Sign up"
-		},
-		"variants": {
-			"tone": "muted"
 		}
 	},
 	"foldwell-dark-privacy": {

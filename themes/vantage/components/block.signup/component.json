@@ -28,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Get our newsletter",
+			"default": "Workshop news",
 			"group": "Text",
 			"maxLength": 180
 		},
@@ -68,11 +68,12 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what people receive when they sign up, and how often.",
+			"default": "A short letter when there is a new guide or a new paper in the workshop, about once a month.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
-			"maxLength": 520
+			"maxLength": 520,
+			"description": "A sentence on what people receive when they sign up, and how often."
 		},
 		"fields": {
 			"type": "list",

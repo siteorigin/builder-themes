@@ -11,12 +11,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A closing line',
-		turn = 'that asks for the next step.',
+		eyebrow = '',
+		heading = 'Not sure what you need?',
+		turn = 'Bring the file.',
 		headingLevel = 'h2',
-		lead = 'A sentence on what happens when someone gets in touch.',
-		fact = '',
+		lead = 'Tell us what the book is for and who will read it. We’ll suggest a paper, a size and a binding, and price it before anything is printed.',
+		fact = '3 day quotes',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',

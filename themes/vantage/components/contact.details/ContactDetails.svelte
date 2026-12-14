@@ -11,9 +11,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Contact details',
+		heading = 'Ways to reach us',
 		headingLevel = 'h2',
-		lead = 'A sentence on the best way to reach you and how soon you reply.',
+		lead = 'Ring before you come with a large job, and we’ll have the papers out.',
 		items,
 		actionLabel = '',
 		actionLink = null,

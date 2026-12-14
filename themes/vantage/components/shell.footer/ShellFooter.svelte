@@ -25,7 +25,7 @@
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
-		tagline = 'A line about what this site is for.',
+		tagline = 'Short runs of books, printed, sewn and bound.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',

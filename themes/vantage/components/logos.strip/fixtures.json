@@ -1,4 +1,54 @@
 {
+	"kestrel-rooms": {
+		"props": {
+			"heading": "Rooms we set up in",
+			"logos": [
+				{
+					"id": "r1",
+					"name": "Village halls",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r2",
+					"name": "Marquees",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r3",
+					"name": "Barns",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r4",
+					"name": "School halls",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r5",
+					"name": "Open fields",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -93,56 +143,6 @@
 		"variants": {
 			"layout": "ticker",
 			"tone": "inverse"
-		}
-	},
-	"kestrel-rooms": {
-		"props": {
-			"heading": "Rooms we set up in",
-			"logos": [
-				{
-					"id": "r1",
-					"name": "Village halls",
-					"logo": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "r2",
-					"name": "Marquees",
-					"logo": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "r3",
-					"name": "Barns",
-					"logo": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "r4",
-					"name": "School halls",
-					"logo": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "r5",
-					"name": "Open fields",
-					"logo": {
-						"assetId": null,
-						"alt": ""
-					}
-				}
-			]
-		},
-		"variants": {
-			"tone": "muted"
 		}
 	}
 }

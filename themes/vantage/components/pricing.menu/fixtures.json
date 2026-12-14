@@ -1,4 +1,118 @@
 {
+	"morrow-workshop": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "Service menu",
+			"lead": "Labour prices. We quote for parts before fitting anything, and most jobs are ready the same day.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Servicing",
+					"name": "Safety check",
+					"price": "£25",
+					"description": "Brakes, gears, tyres and bolts checked and adjusted.",
+					"tags": "30 min",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Servicing",
+					"name": "Standard service",
+					"price": "£65",
+					"description": "Everything in the safety check, with wheels trued and the drivetrain cleaned.",
+					"tags": "Same day",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Servicing",
+					"name": "Full overhaul",
+					"price": "£140",
+					"description": "Stripped, cleaned and rebuilt, with every bearing serviced.",
+					"tags": "2–3 days",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Wheels and tyres",
+					"name": "Puncture repair",
+					"price": "£12",
+					"description": "Inner tube fitted while you wait; the tube is extra.",
+					"tags": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "Wheels and tyres",
+					"name": "Wheel true",
+					"price": "£18",
+					"description": "",
+					"tags": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"category": "Wheels and tyres",
+					"name": "Tubeless set-up",
+					"price": "£30 per wheel",
+					"description": "Tape, valve and sealant included.",
+					"tags": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"category": "Brakes",
+					"name": "Hydraulic brake bleed",
+					"price": "£22 per brake",
+					"description": "",
+					"tags": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"category": "Brakes",
+					"name": "Pads fitted",
+					"price": "£10",
+					"description": "Pads from £18 a pair.",
+					"tags": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Electric bikes add £15 to any service. Prices include VAT."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -132,120 +246,6 @@
 		},
 		"variants": {
 			"layout": "reading"
-		}
-	},
-	"morrow-workshop": {
-		"props": {
-			"eyebrow": "Workshop",
-			"heading": "Service menu",
-			"lead": "Labour prices. We quote for parts before fitting anything, and most jobs are ready the same day.",
-			"items": [
-				{
-					"id": "item-1",
-					"category": "Servicing",
-					"name": "Safety check",
-					"price": "£25",
-					"description": "Brakes, gears, tyres and bolts checked and adjusted.",
-					"tags": "30 min",
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"category": "Servicing",
-					"name": "Standard service",
-					"price": "£65",
-					"description": "Everything in the safety check, with wheels trued and the drivetrain cleaned.",
-					"tags": "Same day",
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"category": "Servicing",
-					"name": "Full overhaul",
-					"price": "£140",
-					"description": "Stripped, cleaned and rebuilt, with every bearing serviced.",
-					"tags": "2–3 days",
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"category": "Wheels and tyres",
-					"name": "Puncture repair",
-					"price": "£12",
-					"description": "Inner tube fitted while you wait; the tube is extra.",
-					"tags": "",
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"category": "Wheels and tyres",
-					"name": "Wheel true",
-					"price": "£18",
-					"description": "",
-					"tags": "",
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"category": "Wheels and tyres",
-					"name": "Tubeless set-up",
-					"price": "£30 per wheel",
-					"description": "Tape, valve and sealant included.",
-					"tags": "",
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"category": "Brakes",
-					"name": "Hydraulic brake bleed",
-					"price": "£22 per brake",
-					"description": "",
-					"tags": "",
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-8",
-					"category": "Brakes",
-					"name": "Pads fitted",
-					"price": "£10",
-					"description": "Pads from £18 a pair.",
-					"tags": "",
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			],
-			"note": "Electric bikes add £15 to any service. Prices include VAT."
 		}
 	},
 	"morrow-columns-muted": {

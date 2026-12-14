@@ -11,9 +11,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Who makes your book',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Three people and one room: the book is printed, sewn and bound where you can see it being made.',
 		people,
 		portraitShape = 'portrait',
 		variant_tone = 'default',

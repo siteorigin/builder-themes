@@ -1,4 +1,59 @@
 {
+	"saturday-tutors": {
+		"props": {
+			"eyebrow": "Tutors",
+			"heading": "Who teaches on Saturdays",
+			"lead": "Each course is taught by someone who makes the thing for a living.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:saturday-thumbprint",
+						"alt": "Stand-in for a tutor’s portrait"
+					},
+					"name": "Ana Ferreira",
+					"role": "Pottery and wheel-throwing",
+					"bio": "Runs the beginners’ wheel course and the glazing afternoons. Teaches in the clay room.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tutors/ana"
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:saturday-painting",
+						"alt": "Stand-in for a tutor’s portrait"
+					},
+					"name": "Tom Ellery",
+					"role": "Watercolour",
+					"bio": "Takes the evening watercolour class and the summer landscape walks.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Natarajan",
+					"role": "Kitchen garden",
+					"bio": "Looks after the school garden and teaches the seasonal growing course.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "default"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -215,61 +270,6 @@
 		},
 		"variants": {
 			"layout": "two-columns"
-		}
-	},
-	"saturday-tutors": {
-		"props": {
-			"eyebrow": "Tutors",
-			"heading": "Who teaches on Saturdays",
-			"lead": "Each course is taught by someone who makes the thing for a living.",
-			"people": [
-				{
-					"id": "p1",
-					"portrait": {
-						"assetId": "@media:saturday-thumbprint",
-						"alt": "Stand-in for a tutor’s portrait"
-					},
-					"name": "Ana Ferreira",
-					"role": "Pottery and wheel-throwing",
-					"bio": "Runs the beginners’ wheel course and the glazing afternoons. Teaches in the clay room.",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/tutors/ana"
-					}
-				},
-				{
-					"id": "p2",
-					"portrait": {
-						"assetId": "@media:saturday-painting",
-						"alt": "Stand-in for a tutor’s portrait"
-					},
-					"name": "Tom Ellery",
-					"role": "Watercolour",
-					"bio": "Takes the evening watercolour class and the summer landscape walks.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "p3",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"name": "Priya Natarajan",
-					"role": "Kitchen garden",
-					"bio": "Looks after the school garden and teaches the seasonal growing course.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
-		},
-		"variants": {
-			"layout": "directory",
-			"tone": "default"
 		}
 	},
 	"foldwell-cards-muted": {

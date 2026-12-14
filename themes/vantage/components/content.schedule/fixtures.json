@@ -1,4 +1,58 @@
 {
+	"saturday-timetable": {
+		"props": {
+			"eyebrow": "Spring term",
+			"heading": "This month’s Saturdays",
+			"lead": "Sessions start on time; arrive ten minutes early on your first morning to find your table.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday 14 March",
+					"time": "9:30–12:30",
+					"title": "Wheel-throwing for beginners",
+					"details": "Centring, opening and pulling your first cylinders.",
+					"place": "Studio 1, ground floor"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday 14 March",
+					"time": "10:00–13:00",
+					"title": "Watercolour landscapes",
+					"details": "Washes, skies and a small finished painting to take home.",
+					"place": "Painting room"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday 14 March",
+					"time": "14:00–16:30",
+					"title": "Linocut printing",
+					"details": "Cut and print a two-colour card on the press.",
+					"place": "Print room, first floor"
+				},
+				{
+					"id": "item-4",
+					"day": "Saturday 21 March",
+					"time": "9:30–12:30",
+					"title": "Wheel-throwing for beginners",
+					"details": "Trimming last week’s pots and adding handles.",
+					"place": "Studio 1, ground floor"
+				},
+				{
+					"id": "item-5",
+					"day": "Saturday 21 March",
+					"time": "13:30–16:00",
+					"title": "Raised-bed gardening",
+					"details": "Sowing, spacing and watering for a small plot.",
+					"place": "School garden"
+				}
+			],
+			"actionLabel": "Find a course",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/courses"
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -369,60 +423,6 @@
 			"eyebrow": "",
 			"lead": "",
 			"items": []
-		}
-	},
-	"saturday-timetable": {
-		"props": {
-			"eyebrow": "Spring term",
-			"heading": "This month’s Saturdays",
-			"lead": "Sessions start on time; arrive ten minutes early on your first morning to find your table.",
-			"items": [
-				{
-					"id": "item-1",
-					"day": "Saturday 14 March",
-					"time": "9:30–12:30",
-					"title": "Wheel-throwing for beginners",
-					"details": "Centring, opening and pulling your first cylinders.",
-					"place": "Studio 1, ground floor"
-				},
-				{
-					"id": "item-2",
-					"day": "Saturday 14 March",
-					"time": "10:00–13:00",
-					"title": "Watercolour landscapes",
-					"details": "Washes, skies and a small finished painting to take home.",
-					"place": "Painting room"
-				},
-				{
-					"id": "item-3",
-					"day": "Saturday 14 March",
-					"time": "14:00–16:30",
-					"title": "Linocut printing",
-					"details": "Cut and print a two-colour card on the press.",
-					"place": "Print room, first floor"
-				},
-				{
-					"id": "item-4",
-					"day": "Saturday 21 March",
-					"time": "9:30–12:30",
-					"title": "Wheel-throwing for beginners",
-					"details": "Trimming last week’s pots and adding handles.",
-					"place": "Studio 1, ground floor"
-				},
-				{
-					"id": "item-5",
-					"day": "Saturday 21 March",
-					"time": "13:30–16:00",
-					"title": "Raised-bed gardening",
-					"details": "Sowing, spacing and watering for a small plot.",
-					"place": "School garden"
-				}
-			],
-			"actionLabel": "Find a course",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/courses"
-			}
 		}
 	}
 }

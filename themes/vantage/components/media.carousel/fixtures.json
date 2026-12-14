@@ -1,4 +1,61 @@
 {
+	"kestrel-jobs": {
+		"props": {
+			"eyebrow": "Recent jobs",
+			"heading": "Rooms we have set up this year",
+			"lead": "Sound, light and staging for halls, marquees and warehouses, delivered and run by our own crew.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:kestrel-horizon",
+						"alt": ""
+					},
+					"caption": "A warehouse launch: low stage, lighting rig and PA for 300",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:kestrel-hall",
+						"alt": ""
+					},
+					"caption": "A village hall wedding reception with festoon lights",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:kestrel-staging",
+						"alt": ""
+					},
+					"caption": "Truss going up beside a marquee for a summer fête",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:kestrel-faders",
+						"alt": ""
+					},
+					"caption": "Front-of-house desk for a charity concert",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -129,63 +186,6 @@
 			"heading": "A heading for this section",
 			"lead": "A sentence or two that introduces this section.",
 			"slides": []
-		}
-	},
-	"kestrel-jobs": {
-		"props": {
-			"eyebrow": "Recent jobs",
-			"heading": "Rooms we have set up this year",
-			"lead": "Sound, light and staging for halls, marquees and warehouses, delivered and run by our own crew.",
-			"slides": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": "@media:kestrel-horizon",
-						"alt": ""
-					},
-					"caption": "A warehouse launch: low stage, lighting rig and PA for 300",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": "@media:kestrel-hall",
-						"alt": ""
-					},
-					"caption": "A village hall wedding reception with festoon lights",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": "@media:kestrel-staging",
-						"alt": ""
-					},
-					"caption": "Truss going up beside a marquee for a summer fête",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": "@media:kestrel-faders",
-						"alt": ""
-					},
-					"caption": "Front-of-house desk for a charity concert",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
 		}
 	},
 	"saturday-one-inverse": {

@@ -1,4 +1,31 @@
 {
+	"foldwell-news": {
+		"props": {
+			"eyebrow": "News",
+			"heading": "From the workshop",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/lay-flat"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the news"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -43,33 +70,6 @@
 		},
 		"variants": {
 			"layout": "text"
-		}
-	},
-	"foldwell-news": {
-		"props": {
-			"eyebrow": "News",
-			"heading": "From the workshop",
-			"items": [
-				{
-					"id": "post-1",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/news/lay-flat"
-					},
-					"title": "New: lay-flat binding for photo books and menus",
-					"date": "2026-11-24",
-					"dateLabel": "24 November 2026",
-					"byline": "Foldwell Press",
-					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
-					"image": {
-						"assetId": "@media:foldwell-sewing",
-						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
-					},
-					"category": "Bindery"
-				}
-			],
-			"showReadMore": true,
-			"readMoreLabel": "Read the news"
 		}
 	},
 	"kestrel-standard-inverse": {

@@ -1,4 +1,19 @@
 {
+	"foldwell-turnaround": {
+		"props": {
+			"value": "5",
+			"unit": "working days",
+			"label": "Usual turnaround for a run of 50 case-bound books",
+			"footnote": "From approved proof to collection, spring 2026."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"value": "1,250",
@@ -17,21 +32,6 @@
 		"props": {
 			"label": "",
 			"footnote": ""
-		}
-	},
-	"foldwell-turnaround": {
-		"props": {
-			"value": "5",
-			"unit": "working days",
-			"label": "Usual turnaround for a run of 50 case-bound books",
-			"footnote": "From approved proof to collection, spring 2026."
-		},
-		"overrides": {
-			"root": {
-				"base": {
-					"maxWidth": "320px"
-				}
-			}
 		}
 	},
 	"saturday-muted": {

@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From your file to a box of books",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 180
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Nothing is printed until you have held a proof and said yes.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
@@ -86,17 +86,18 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Approve the proof",
 					"sampleDefault": true,
 					"maxLength": 165
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "Check the printed copy and tell us to go ahead, or what to change.",
 					"multiline": true,
 					"sampleDefault": true,
-					"maxLength": 650
+					"maxLength": 650,
+					"description": "What happens at this step and what the client gets from it."
 				},
 				"timing": {
 					"type": "string",
@@ -123,9 +124,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"icon": "message-circle",
+					"title": "Describe the job",
+					"description": "What the book is, how many copies, and who will read it.",
 					"timing": "",
 					"linkLabel": "",
 					"link": {
@@ -135,9 +136,9 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"icon": "clipboard-check",
+					"title": "Get a price",
+					"description": "Paper, size and binding suggested and priced within three working days.",
 					"timing": "",
 					"linkLabel": "",
 					"link": {
@@ -147,9 +148,9 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"icon": "upload",
+					"title": "Send the file, see a proof",
+					"description": "Email the PDF, then hold one printed and bound copy before the run is made.",
 					"timing": "",
 					"linkLabel": "",
 					"link": {
@@ -159,9 +160,9 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step.",
+					"icon": "package",
+					"title": "Collect or have it sent",
+					"description": "From the workshop, or packed and posted.",
 					"timing": "",
 					"linkLabel": "",
 					"link": {

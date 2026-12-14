@@ -10,8 +10,8 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A heading for this section',
+		eyebrow = 'Preparing a file',
+		heading = 'Bleed, margins and the gutter',
 		headingLevel = 'h2',
 		opening = '',
 		body = [],

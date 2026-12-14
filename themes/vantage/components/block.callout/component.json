@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "Not sure about the file?",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,9 +68,10 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "Send it as it is. Every file is checked by hand, and we’ll tell you what to change before a sheet is run.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A sentence or two about the note, offer or next step."
 		},
 		"actionLabel": {
 			"type": "string",

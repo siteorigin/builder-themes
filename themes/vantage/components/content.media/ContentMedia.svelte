@@ -13,7 +13,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Sewn by hand, where it matters',
 		headingLevel = 'h2',
 		body = [],
 		points,
@@ -24,7 +24,7 @@
 		link = null,
 		caption = '',
 		detail = { src: null, alt: '' },
-		fact = '',
+		fact = '1 copy',
 		pictureFormat = 'default',
 		pictureFrame = 'default',
 		mobileOrder = 'default',

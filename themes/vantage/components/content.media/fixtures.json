@@ -1,4 +1,52 @@
 {
+	"foldwell-bindery": {
+		"props": {
+			"eyebrow": "The bindery",
+			"heading": "Every book sewn by hand, in the room behind the shop",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We fold, sew and case each book at the bench, so a run of twenty gets the same care as a run of two hundred. Send us your PDF and we will tell you what it will make."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "Sewn bindings that open flat and last"
+				},
+				{
+					"id": "p2",
+					"text": "Cloth, paper or leather covers, foil-blocked on the spine"
+				},
+				{
+					"id": "p3",
+					"text": "Proof copy in your hand before the run"
+				}
+			],
+			"image": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
+			},
+			"detail": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches across a sewn spine"
+			},
+			"actionLabel": "Get a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"linkLabel": "Preparing your file",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -98,54 +146,6 @@
 	"empty": {
 		"props": {
 			"points": []
-		}
-	},
-	"foldwell-bindery": {
-		"props": {
-			"eyebrow": "The bindery",
-			"heading": "Every book sewn by hand, in the room behind the shop",
-			"body": [
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "We fold, sew and case each book at the bench, so a run of twenty gets the same care as a run of two hundred. Send us your PDF and we will tell you what it will make."
-						}
-					]
-				}
-			],
-			"points": [
-				{
-					"id": "p1",
-					"text": "Sewn bindings that open flat and last"
-				},
-				{
-					"id": "p2",
-					"text": "Cloth, paper or leather covers, foil-blocked on the spine"
-				},
-				{
-					"id": "p3",
-					"text": "Proof copy in your hand before the run"
-				}
-			],
-			"image": {
-				"assetId": "@media:foldwell-sewing",
-				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
-			},
-			"detail": {
-				"assetId": "@media:foldwell-spine",
-				"alt": "Close up of the kettle stitches across a sewn spine"
-			},
-			"actionLabel": "Get a quote",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/contact#quote"
-			},
-			"linkLabel": "Preparing your file",
-			"link": {
-				"type": "url",
-				"target": "https://example.com/guides"
-			}
 		}
 	},
 	"morrow-workshop-end": {

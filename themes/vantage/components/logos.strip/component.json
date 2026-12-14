@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Names we work with",
+			"default": "What we print on",
 			"sampleDefault": true
 		},
 		"logos": {
@@ -31,7 +31,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company",
+					"default": "Recycled board",
 					"sampleDefault": true
 				},
 				"logo": {
@@ -46,7 +46,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Cotton card",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +54,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Cream bookwove",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,7 +62,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Bookcloth",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +70,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Linen thread",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -78,7 +78,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Kraft board",
 					"logo": {
 						"assetId": null,
 						"alt": ""

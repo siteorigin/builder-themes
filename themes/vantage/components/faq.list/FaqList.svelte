@@ -14,9 +14,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Before you send a file',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'What people ask before their first job, and the answers.',
 		items,
 		startOpen = 'none',
 		oneAtATime = false,

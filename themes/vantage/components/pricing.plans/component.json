@@ -22,7 +22,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Book printing",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,9 +60,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "For a plain 120-page paperback, A5, on cream paper. Colour, cloth and special papers are quoted.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A sentence or two that introduces the plans and says who they are for."
 		},
 		"plans": {
 			"type": "list",
@@ -72,7 +73,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Hardback",
 					"sampleDefault": true
 				},
 				"pricePrefix": {
@@ -84,7 +85,7 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0",
+					"default": "By quote",
 					"sampleDefault": true
 				},
 				"period": {
@@ -120,7 +121,7 @@
 							"items": [
 								[
 									{
-										"text": "A feature"
+										"text": "A printed proof"
 									}
 								]
 							]
@@ -147,10 +148,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "25 copies",
+					"price": "$9",
+					"period": "a copy",
+					"description": "For a family history, a memoir or a gift.",
 					"badge": "",
 					"features": [
 						{
@@ -158,74 +159,35 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A printed proof"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Matte or gloss cover"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Collected or posted"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask for a quote",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"pricePrefix": "from"
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"name": "100 copies",
+					"price": "$6",
+					"period": "a copy",
+					"description": "For a launch, a reading or a shop’s first order.",
 					"badge": "",
 					"features": [
 						{
@@ -233,27 +195,64 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A printed proof"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Matte or gloss cover"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Shrink-wrapped in tens"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask for a quote",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"pricePrefix": "from"
+				},
+				{
+					"id": "item-3",
+					"name": "500 copies",
+					"price": "$4",
+					"period": "a copy",
+					"description": "For a novel or a club’s handbook.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A printed proof"
+									}
+								],
+								[
+									{
+										"text": "Any cover finish"
+									}
+								],
+								[
+									{
+										"text": "Delivered on a pallet"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a quote",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					},
+					"pricePrefix": "from"
 				}
 			],
 			"max": 6,

@@ -11,9 +11,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Three trades under one roof',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Each one priced before anything is made, and checked by hand before it leaves.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',

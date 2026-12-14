@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Visit us",
+			"default": "Visit the workshop",
 			"sampleDefault": true,
 			"group": "Introduction"
 		},
@@ -105,7 +105,7 @@
 		"address": {
 			"type": "string",
 			"label": "Street address",
-			"default": "Your street address",
+			"default": "4 Mill Lane\nRiverside",
 			"sampleDefault": true,
 			"group": "Location",
 			"multiline": true,
@@ -172,13 +172,13 @@
 			"default": [
 				{
 					"id": "hours-1",
-					"day": "Weekdays",
-					"time": "9am – 5pm",
+					"day": "Monday to Friday",
+					"time": "8 am to 5 pm",
 					"note": ""
 				},
 				{
 					"id": "hours-2",
-					"day": "Weekends",
+					"day": "Saturday and Sunday",
 					"time": "Closed",
 					"note": ""
 				}

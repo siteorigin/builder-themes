@@ -34,11 +34,11 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Job"
 					},
 					{
 						"id": "col_when",
-						"label": "When"
+						"label": "Ready"
 					},
 					{
 						"id": "col_price",
@@ -52,17 +52,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "First item"
+									"text": "25 paperbacks, A5"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Mondays"
+									"text": "10 working days"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$10"
+									"text": "From $9 a copy"
 								}
 							]
 						}
@@ -72,17 +72,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Second item"
+									"text": "Cloth-bound thesis"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Wednesdays"
+									"text": "A week"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$20"
+									"text": "From $65"
 								}
 							]
 						}
@@ -92,17 +92,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Third item"
+									"text": "A1 poster"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Saturdays"
+									"text": "Next working day"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$40"
+									"text": "From $18"
 								}
 							]
 						}

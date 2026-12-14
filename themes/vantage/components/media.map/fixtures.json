@@ -1,4 +1,21 @@
 {
+	"morrow-workshop": {
+		"props": {
+			"eyebrow": "The workshop",
+			"heading": "Bring your bike to the shop",
+			"lead": "Drop-offs are at the workshop door on the side street. Book in first and we will have a stand ready for you.",
+			"provider": "openstreetmap",
+			"address": "Morrow Cycle Co., 14 Mill Lane, Hebden Bridge HX7 8AB",
+			"latitude": "53.7417",
+			"longitude": "-2.0119",
+			"title": "Morrow Cycle Co. on Mill Lane",
+			"caption": "Bike racks by the door. The nearest pay-and-display car park is on New Road, two minutes away.",
+			"align": "start"
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -42,23 +59,6 @@
 		},
 		"variants": {
 			"layout": "media-first"
-		}
-	},
-	"morrow-workshop": {
-		"props": {
-			"eyebrow": "The workshop",
-			"heading": "Bring your bike to the shop",
-			"lead": "Drop-offs are at the workshop door on the side street. Book in first and we will have a stand ready for you.",
-			"provider": "openstreetmap",
-			"address": "Morrow Cycle Co., 14 Mill Lane, Hebden Bridge HX7 8AB",
-			"latitude": "53.7417",
-			"longitude": "-2.0119",
-			"title": "Morrow Cycle Co. on Mill Lane",
-			"caption": "Bike racks by the door. The nearest pay-and-display car park is on New Road, two minutes away.",
-			"align": "start"
-		},
-		"variants": {
-			"layout": "split"
 		}
 	},
 	"saturday-inverse": {

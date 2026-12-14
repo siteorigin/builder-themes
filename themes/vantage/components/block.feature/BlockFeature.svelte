@@ -10,12 +10,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'sparkles',
+		icon = 'book',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'Hand binding',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = 'From 1 copy',
+		description = 'Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

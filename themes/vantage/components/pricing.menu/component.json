@@ -31,7 +31,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices",
+			"default": "Prices from",
 			"maxLength": 180
 		},
 		"headingLevel": {
@@ -69,10 +69,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on how prices are set and what they include.",
+			"default": "Each price is for the plainest version. Your job is quoted before anything is printed.",
 			"multiline": true,
 			"sampleDefault": true,
-			"maxLength": 520
+			"maxLength": 520,
+			"description": "A sentence on how prices are set and what they include."
 		},
 		"items": {
 			"type": "list",
@@ -89,7 +90,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Item name",
+					"default": "Book repair",
 					"required": true,
 					"sampleDefault": true,
 					"maxLength": 160
@@ -134,51 +135,51 @@
 			"default": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"category": "Book printing",
+					"name": "25 paperbacks",
+					"price": "From $9 a copy",
+					"description": "A5, 120 pages, on cream paper with a matte or gloss cover.",
+					"tags": "Printed proof"
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"category": "Book printing",
+					"name": "100 paperbacks",
+					"price": "From $6 a copy",
+					"description": "The same book, shrink-wrapped in tens.",
+					"tags": ""
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$30",
-					"description": "A sentence or two about the third item.",
+					"category": "Book printing",
+					"name": "500 paperbacks",
+					"price": "From $4 a copy",
+					"description": "Any cover finish, delivered on a pallet.",
 					"tags": ""
 				},
 				{
 					"id": "item-4",
-					"category": "Second group",
-					"name": "Fourth item",
-					"price": "$40",
-					"description": "A sentence or two about the fourth item.",
-					"tags": ""
+					"category": "Binding and print",
+					"name": "Cloth-bound thesis",
+					"price": "From $65",
+					"description": "Sewn and cased in cloth, ready in a week.",
+					"tags": "1 copy"
 				},
 				{
 					"id": "item-5",
-					"category": "Second group",
-					"name": "Fifth item",
-					"price": "$50",
-					"description": "A sentence or two about the fifth item.",
-					"tags": ""
+					"category": "Binding and print",
+					"name": "100 letterpress notecards",
+					"price": "From $140",
+					"description": "A6, one colour on thick cotton card, with the plate.",
+					"tags": "A6"
 				},
 				{
 					"id": "item-6",
-					"category": "Second group",
-					"name": "Sixth item",
-					"price": "By quote",
-					"description": "A sentence or two about the sixth item.",
-					"tags": ""
+					"category": "Binding and print",
+					"name": "A1 poster",
+					"price": "From $18",
+					"description": "Matte or satin paper. Send the file by noon, collect it the next working day.",
+					"tags": "Next day"
 				}
 			],
 			"max": 100,
@@ -188,7 +189,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "",
+			"default": "Colour pages, cloth covers and special papers are quoted with the job.",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
 			"maxLength": 480

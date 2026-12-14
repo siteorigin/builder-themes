@@ -12,9 +12,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Schedule',
+		heading = 'A day of bookbinding',
 		headingLevel = 'h2',
-		lead = 'A sentence on what the schedule covers and where it happens.',
+		lead = 'A one-day class at the bench in the workshop: you leave with a sewn notebook of your own.',
 		items,
 		actionLabel = '',
 		actionLink = null,

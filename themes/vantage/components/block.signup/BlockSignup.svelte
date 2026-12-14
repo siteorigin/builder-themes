@@ -29,9 +29,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Get our newsletter',
+		heading = 'Workshop news',
 		headingLevel = 'h3',
-		lead = 'A sentence on what people receive when they sign up, and how often.',
+		lead = 'A short letter when there is a new guide or a new paper in the workshop, about once a month.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',

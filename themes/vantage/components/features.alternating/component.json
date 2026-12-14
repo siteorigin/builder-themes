@@ -28,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Three trades under one roof",
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 180
@@ -69,7 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Each one priced before anything is made, and checked by hand before it leaves.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
@@ -89,7 +89,7 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "Large format",
 					"required": true,
 					"sampleDefault": true,
 					"maxLength": 170
@@ -97,10 +97,11 @@
 				"text": {
 					"type": "string",
 					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
+					"default": "Posters, plans and exhibition prints up to A0, ready the next working day.",
 					"multiline": true,
 					"sampleDefault": true,
-					"maxLength": 750
+					"maxLength": 750,
+					"description": "What this is and why it matters, in two or three sentences."
 				},
 				"image": {
 					"type": "image",
@@ -171,9 +172,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"eyebrow": "From 25 copies",
+					"title": "Book printing",
+					"text": "Paperbacks and hardbacks printed on a digital press from your PDF, on cream or white paper. You hold a printed, bound proof before the run is made.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -193,9 +194,9 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"eyebrow": "From one copy",
+					"title": "Hand binding",
+					"text": "Sewn on the frame and cased in cloth, leather or a Coptic binding with an open spine. Books that are falling apart are mended too.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -211,13 +212,13 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"fact": ""
+					"fact": "1 copy"
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
+					"eyebrow": "Cards and invitations",
+					"title": "Letterpress stationery",
+					"text": "Printed one sheet at a time, in one or two colours on thick cotton card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -233,7 +234,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"fact": ""
+					"fact": "A6"
 				}
 			],
 			"max": 6,
