@@ -223,3 +223,38 @@ an editable suggestion. Connect the form service before publishing. The pattern 
 page can redirect file preparation to Pricing. The sample shop routes, development Insert with a second
 Foundation pack and incomplete development search extraction also need central verification. These decisions
 do not settle Gate B or assign a new grade.
+
+### Repair after App 04 · 15 December 2026
+
+**R51. Keep the visitor’s answer.** A fresh enquiry link suggests the selected name once. The form
+leaves history returns and reloads to the browser and Studio’s draft keeper. A cleared field stays
+empty. The site never puts the visitor’s correction into the link. Check a changed answer, a blank,
+a direct arrival and a second choice on each kit, including a framing commission on another host.
+
+**R52. Match the invitation to the rows.** On Spoke, link the three short choices by name. Keep the
+Home price list connected to all published jobs. Set Items in a preview to four and point Full list
+destination to Workshop. The link appears only when another row exists. Without the link the menu
+shows everything it receives. At zero, offer a quote and directions to the shop. The standard service
+distinguishes weekday turnaround from Saturday pickup. Ask for the collection time with the repair.
+
+**R53. Put the two services first.** In Copybook a Service heading marks a starting choice. Home
+explains these choices. Languages shows the same destinations as short links before the pairs. Put a
+new pair’s direction in Short note, its work in Excerpt and leave Service heading empty. This keeps
+the spoken and written routes ahead of even the newest pair. Use the full list view for an ordinary
+directory that follows collection order.
+
+**R54. Check the inside edge.** In Foldwell the directory keeps the stitch detail. The work page
+shows two open sample books beside the run prices and proof check. At phone width read the price
+basis, see both spreads together and then check where the line ends. The text explains the difference
+without a photograph. The new sample illustrates binding behaviour and makes no customer claim.
+
+**R55. Distinguish the two pottery classes.** Keep the thumbprint on the Orchard opening. The glazed
+bowl belongs to Wheel. Each course’s featured picture now supplies its opening, both listings and
+the tutor’s list. Check the small circle when replacing it. Removing it leaves the outcome, time and
+fee in words. Ask names the date in the link and puts current courses beside it. The preferred date
+stays open to a different request. A copied date says nothing about availability.
+
+**R56. Give a search miss a next step.** On After Hours, a search without results offers the Packages
+page. Owners edit the plan there once. Development search extraction still needs a shared fix. Keep
+R50 open for the browser showcase and Studio. These delegated changes await independent verification
+and the author’s Gate B review, including both new sample pictures.
