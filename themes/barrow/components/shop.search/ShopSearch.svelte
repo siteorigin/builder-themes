@@ -59,6 +59,9 @@
 	let short = $state(false);
 	const outcome = $derived(short ? text().searchShort : !settled ? '' : total === 0 ? emptyMessage.trim() || text().browseNone : total === 1 ? text().browseOne : fill(text().browseMany, { count: counted }));
 
+	// Each result sits one level under the search's own heading, so the outline has no gap.
+	const cardLevel = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
+
 	// Back from a product brings the search back, with what it found.
 	onMount(() => (input ? rememberSearch(input, search.history) : undefined));
 
@@ -118,7 +121,7 @@
 						</ul>
 					{:else if products.length}
 						<ul role="list" class={['shop-search__grid', so_o?.grid]}>
-							{#each products as product (product.id)}<li><ShopCard {product} sample={found.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} quickAddLabel={quickAddLabel.trim()} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>{/each}
+							{#each products as product (product.id)}<li><ShopCard {product} heading={cardLevel} sample={found.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} quickAddLabel={quickAddLabel.trim()} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>{/each}
 						</ul>
 					{/if}
 				{/if}
