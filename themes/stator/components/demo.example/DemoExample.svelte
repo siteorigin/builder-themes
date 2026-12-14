@@ -59,12 +59,11 @@
 
 	// The output is capped only once the page's script has measured it as taller than the limit.
 	let inner = $state(null);
-	let clip = $state(null);
 	let capped = $state(false);
 	$effect(() => {
 		// Terminal output scrolls inside its own region instead (below), so it is never cut; and an output is cut only
 		// when a link to the full example follows it, so nothing is hidden with no way to read it.
-		if (!inner || !clip || !limit || so_editing || code || !more) {
+		if (!inner || !limit || so_editing || code || !more) {
 			capped = false;
 			return;
 		}
@@ -80,12 +79,11 @@
 				return;
 			}
 			// With a check beside the draft, the marked words are what the example is for: the draft is cut only when every
-			// line of every mark ends above the fade. The fade (the clip's ::after) is drawn only once the draft is cut, and
-			// is never more than half the cut's height, so until then that half stands for it.
-			const drawn = parseFloat(getComputedStyle(clip, '::after').height);
-			const fade = Number.isFinite(drawn) ? Math.min(cap / 2, drawn) : cap / 2;
-			const top = node.getBoundingClientRect().top;
-			const hidden = checks && [...node.querySelectorAll('strong')].some((mark) => [...mark.getClientRects()].some((line) => line.bottom - top > cap - fade));
+			// line of every mark ends in the cut's upper half, which the fade (at most half its height) never reaches. Lines
+			// are measured on screen and brought back to the page's own pixels, in case something around it is scaled.
+			const box = node.getBoundingClientRect();
+			const scale = box.height / node.offsetHeight || 1;
+			const hidden = checks && [...node.querySelectorAll('strong')].some((mark) => [...mark.getClientRects()].some((line) => (line.bottom - box.top) / scale > cap / 2));
 			capped = !hidden;
 		};
 		measure();
@@ -134,7 +132,7 @@
 						<div class={['example__output-column', !checks && so_o?.outputColumn]}>
 							<div class={['example__output', so_o?.outputPanel]}>
 								{#if has(outputLabel)}<p data-so-text={so_text?.('outputLabel')} class={['example__label', so_o?.outputLabel]}>{outputLabel}</p>{/if}
-								<div class={['example__clip', capped && 'example__clip--capped']} bind:this={clip} style="--example-cap: {limit}">
+								<div class={['example__clip', capped && 'example__clip--capped']} style="--example-cap: {limit}">
 									<!-- Terminal output keeps its lines whole: a line wider than the panel scrolls, in a region a keyboard can reach. -->
 									<div
 										class={['example__inner', code && wrapOutput && 'example__inner--wrap']}

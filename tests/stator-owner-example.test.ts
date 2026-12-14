@@ -34,14 +34,17 @@ const STUB_COMPONENTS: Record<string, string> = {
   '../runtime/Link.svelte': `<script>let { children, link = null, appearance = '', ...rest } = $props();</script><a href={link?.href ?? '#'} {...rest}>{@render children?.()}</a>`,
   // Rich text as paragraphs of spans, bold where a span is strong.
   '../runtime/RichText.svelte': `<script>let { value = [], ...rest } = $props();</script>
-    <div {...rest}>{#each value as block}<p>{#each block.spans as span}{#if span.strong}<strong>{span.text}</strong>{:else}{span.text}{/if}{/each}</p>{/each}</div>`
+    <div {...rest}>{#each value as block}<p>{#each block.spans as span}{#if span.strong}<strong>{span.text}</strong>{:else}{span.text}{/if}{/each}</p>{/each}</div>`,
+  // The example's output as state of its own, every other prop fixed, so a test can change the draft of the mounted
+  // example and nothing else, as a page passing each prop on its own does.
+  harness: `<script>import Example from ${JSON.stringify(SOURCE)}; const fixed = window.initialProps; let output = $state(fixed.output); window.setExampleOutput = (next) => { output = next; };</script><Example {...fixed} {output} />`
 };
 
 async function bundle(): Promise<string> {
   const entry = [
     `import { mount } from 'svelte';`,
-    `import Example from ${JSON.stringify(SOURCE)};`,
-    `window.mountExample = (props) => { mount(Example, { target: document.getElementById('app'), props }); };`
+    `import Harness from 'harness';`,
+    `window.mountExample = (props) => { window.initialProps = props; mount(Harness, { target: document.getElementById('app') }); };`
   ].join('\n');
   const out = await build({
     configFile: false,
@@ -205,9 +208,26 @@ describe("Stator's worked example", () => {
     });
   }
 
-  it('cuts a long draft with no check as before', async (ctx) => {
+  it('follows the mark when the owner moves it in a draft of the same height', async (ctx) => {
     if (!browser) return ctx.skip();
-    const { page } = await open(1280, { ...example([para(FILLER), para(FILLER), para(FILLER), para(FILLER), para(FILLER), para(FILLER), para(FILLER), para(FILLER)]), checkQuote: '', check: '' });
+    const body = [para(FILLER), para(FILLER), para(FILLER), para(FILLER), para(FILLER)];
+    const { page, errors } = await open(1280, example([marked('Summary: ', MARK, '.'), ...body, para(`Next: ${MARK}.`)]));
+    expect((await state(page)).capped, 'cut while the mark is at the start').toBe(true);
+    const height = () => page.evaluate(() => (document.querySelector('.example__inner') as HTMLElement).offsetHeight);
+    const before = await height();
+    // The same words, so the draft keeps its height: only the bold moves to the last line.
+    await page.evaluate((next) => (window as unknown as { setExampleOutput: (o: unknown) => void }).setExampleOutput(next), [para(`Summary: ${MARK}.`), ...body, marked('Next: ', MARK, '.')]);
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    expect(await height(), 'the edit keeps the draft its height, so nothing is resized').toBe(before);
+    const { capped, marks } = await state(page);
+    expect(capped, 'the whole draft, once the mark is at its end').toBe(false);
+    expect(marks[0]).toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
+  });
+
+  it('cuts a long draft with no check as before, bold words and all', async (ctx) => {
+    if (!browser) return ctx.skip();
+    const { page } = await open(1280, { ...example([para(FILLER), para(FILLER), para(FILLER), para(FILLER), para(FILLER), para(FILLER), para(FILLER), marked('And ', 'a bold phrase near the end', '.')]), checkQuote: '', check: '' });
     expect((await state(page)).capped).toBe(true);
   });
 });

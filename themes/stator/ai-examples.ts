@@ -133,7 +133,7 @@ export const STATOR_EXAMPLES: AiExample[] = [
     props: {
       eyebrow: 'A worked example',
       heading: 'What went in, what came back',
-      lead: 'A project update: four points in the brief, and one meeting the draft added.',
+      lead: 'A project update: two points in the brief, and one meeting the draft added.',
       exampleLabel: 'Static example',
       provenance: 'Written by hand to show the format. Not a live result.',
       inputLabel: 'Brief',

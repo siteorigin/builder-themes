@@ -452,7 +452,8 @@
 		}
 	}
 
-	/* A picture of its own for phones, shown whole at its own proportions in place of the wide one. */
+	/* A picture of its own for phones, shown whole at its own proportions in place of the wide one. One taller than the
+	   height limit is drawn smaller inside it, still whole, rather than cut at its foot. */
 	@media (max-width: 767.98px) {
 		:where(.hero__frame) :global(.hero__media--wide) {
 			display: none;
@@ -460,6 +461,8 @@
 		:where(.hero__frame) :global(.hero__media--phone) {
 			height: auto;
 			max-height: 52rem;
+			object-fit: contain;
+			object-position: 50% 0%;
 		}
 	}
 	@media (min-width: 768px) {
