@@ -39,6 +39,8 @@ describe.each(withSelects.map((t) => [t.id, t] as const))("%s contact form's dro
     const readback = source.match(/\{#if chosen\[i\](?: && !problems\[i\])?\}<span class="so-form__chosen" aria-hidden="true">\{chosen\[i\]\}<\/span>\{\/if\}/);
     expect(readback).not.toBeNull();
     expect(readback!.index!).toBeGreaterThan(source.indexOf('</select>'));
+    // Rondo's paired fields share one row between the readback and an error: the error takes it.
+    if (theme.id === 'rondo') expect(readback![0]).toContain('&& !problems[i]');
     expect(readingCode(source)).not.toBe('');
     const rule = source.match(/\n\t\.so-form__chosen \{[^}]*\}/)?.[0] ?? '';
     expect(rule).toContain('display: block');
@@ -115,14 +117,30 @@ const run = (code: string) =>
     line.style.cssText = 'position: absolute; white-space: pre; font: 16px/1.5 sans-serif';
     line.textContent = 'Not sure';
     document.body.append(line);
-    select.style.width = `${line.offsetWidth + 15 + 56 + 2}px`;
+    const short = line.offsetWidth;
     line.remove();
+    select.style.width = `${short + 15 + 56 + 2}px`;
     pick('short');
     out.drawn = chosen[0];
     select.style.appearance = 'auto';
     pick('short');
     out.native = chosen[0];
+    // With room for the system's arrow too, its answer is not repeated.
+    select.style.width = `${short + 45 + 56 + 2}px`;
+    pick('short');
+    out.nativeRoomy = chosen[0];
     select.style.appearance = 'none';
+    // Inside a form drawn at half size, the answer is measured at the size the dropdown is laid out at: one that needs
+    // three quarters again of the room is cut short, however small it is drawn.
+    line.textContent = LONG;
+    document.body.append(line);
+    const long = line.offsetWidth;
+    line.remove();
+    select.style.width = `${Math.round(long * 0.75) + 56 + 2}px`;
+    document.body.style.transform = 'scale(0.5)';
+    pick('long');
+    out.scaled = chosen[0];
+    document.body.style.transform = '';
     select.style.width = '240px';
     // A dropdown that grows with its answer is cut short only where it cannot grow.
     select.style.setProperty('field-sizing', 'content');
@@ -169,6 +187,8 @@ describe.each(withSelects.map((t) => [t.id, t] as const))("%s contact form's dro
       spaced: 'Not sure',
       drawn: '',
       native: 'Not sure',
+      nativeRoomy: '',
+      scaled: LONG,
       grown: '',
       capped: LONG,
       popped: LONG,
