@@ -39,6 +39,42 @@
 	// Longer words need the full measure. On a phone the hand comes up under the sentence.
 	const sentence = $derived(`${before ?? ''} ${after ?? ''}`.trim());
 	const long = $derived(sentence.length > 36 || sentence.split(/\s+/).some((word) => word.length > 8));
+
+	/**
+	 * Gives the facts' band as much room above them as the section leaves below: its padding, an owner's own too, and
+	 * its share of a Minimum Height's spare room. Without scripts, the theme's own padding stands.
+	 */
+	function centreFacts(list) {
+		if (typeof ResizeObserver !== 'function') return;
+		const section = list.closest('section');
+		let frame = 0;
+		const match = () => {
+			// On a phone the facts stand in the column, with no band of their own.
+			if (getComputedStyle(list).display !== 'flex') return;
+			const scale = section.getBoundingClientRect().height / section.offsetHeight || 1;
+			// Spare height is shared above and below, so room added above takes some from below: it settles in a few steps.
+			for (let step = 0; step < 12; step++) {
+				const below = (section.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom) / scale;
+				// The clip takes one pixel off the top of the band.
+				if (Math.abs(parseFloat(getComputedStyle(list).paddingTop) - 1 - below) < 0.25) break;
+				list.style.setProperty('--hand-foot', `${Math.max(0, below)}px`);
+			}
+		};
+		const schedule = () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(match);
+		};
+		// A new padding changes the border box; under a Minimum Height, only the content box.
+		const observers = ['border-box', 'content-box'].map((box) => {
+			const observer = new ResizeObserver(schedule);
+			observer.observe(section, { box });
+			return observer;
+		});
+		return () => {
+			cancelAnimationFrame(frame);
+			observers.forEach((observer) => observer.disconnect());
+		};
+	}
 </script>
 
 {#if has(before) || has(after) || has(title) || has(lead) || shown.length || primary || secondary || so_editing}
@@ -71,7 +107,7 @@
 			</div>
 		{/if}
 		{#if shown.length}
-			<ul role="list" class={['hand__facts', so_o?.facts]}>
+			<ul role="list" class={['hand__facts', so_o?.facts]} {@attach centreFacts}>
 				{#each facts ?? [] as fact (fact.id)}
 					{#if shown.includes(fact)}
 						<li class={['hand__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
@@ -301,8 +337,8 @@
 			display: flex;
 			flex-wrap: wrap;
 			justify-content: center;
-			/* As much room as the section's padding leaves below them, and the pixel the clip takes off the top. */
-			padding-block-start: calc(var(--so-space-xl) + 1px);
+			/* As much room as is left below them (centreFacts), and the pixel the clip takes off the top. */
+			padding-block-start: calc(var(--hand-foot, var(--so-space-xl)) + 1px);
 			background: var(--so-color-background);
 			box-shadow: 0 0 0 100rem var(--so-color-background);
 			clip-path: inset(1px -100rem -100rem);
