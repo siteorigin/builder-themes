@@ -14,6 +14,7 @@ import { createStarterState } from '@catalogue/starters';
 import { documentMarkdown } from '@generator/llms';
 import { applyOperations } from '@pipeline/apply';
 import { TENURE_PACK } from '../themes/tenure';
+import { TENURE_EXAMPLES } from '../themes/tenure/ai-examples';
 import { renderCases } from '../scripts/capture-project';
 import { loadedRelease } from './helpers/release';
 import { siteWithPages } from './helpers/theme-checks';
@@ -233,4 +234,23 @@ describe('what a fee or a figure says in Markdown, as the section shows it', () 
     expect(after).not.toContain('£20,000');
     expect(after).toContain('Before');
   });
+});
+
+describe('an assistant example on the fee side', () => {
+  it('places the risk warning as the example gives it, on the page and in Markdown', async () => {
+    const example = TENURE_EXAMPLES.find((e) => e.id === 'block-disclosure-risk')!;
+    let s = siteWithPages('tenure', []);
+    const owner = { kind: 'page' as const, id: s.site.homePageId };
+    s = applyOperations(s, [{ type: 'node.insert', owner, componentId: example.componentId }]).state;
+    const nodeId = s.pages[owner.id].rootIds.at(-1)!;
+    s = applyOperations(s, [
+      ...Object.entries(example.props).map(([prop, value]) => ({ type: 'instance.setProp' as const, owner, nodeId, prop, value })),
+      ...Object.entries(example.variants ?? {}).map(([axis, value]) => ({ type: 'instance.setVariant' as const, owner, nodeId, axis, variant: value as string }))
+    ]).state;
+    const text = example.props.text as string;
+    expect(await html(s, owner.id)).toContain(text);
+    const md = pageMarkdown(s, owner.id);
+    expect(md).toContain(example.props.label as string);
+    expect(md).toContain(text);
+  }, 120_000);
 });
