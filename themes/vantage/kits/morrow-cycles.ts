@@ -73,7 +73,7 @@ const SERVICES = offerCollection({
     slug: w.slug,
     draft: false,
     excerpt: w.description,
-    values: { note: w.category, fact: w.time, price: w.price, next: BOOK, nextLabel: 'Arrange a service' },
+    values: { note: w.category, fact: w.time, price: w.price, carry: true, next: BOOK, nextLabel: 'Arrange a service' },
     body: [w.more]
   }))
 });
@@ -144,6 +144,7 @@ export const MORROW_KIT: SiteKit = siteKit(
         connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop jobs', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW, { empty: EMPTY }),
         // A request, never a booking (BRIEF): the day is the shop's to confirm, by email.
         b.place('contact.form', {
+          enquiryField: 'work',
           eyebrow: '',
           heading: 'Arrange a service',
           lead: 'Request a day below. We’ll confirm by email or offer another day. For Saturday collection, agree a time before you travel.',
@@ -157,7 +158,7 @@ export const MORROW_KIT: SiteKit = siteKit(
             field('Anything we should know?', 'message', 'textarea', { hint: 'A noise, a wobble, a gear that slips, or the parts you have in mind.' })
           ],
           submitLabel: 'Ask for the day',
-          successMessage: 'Thank you. We’ll reply by email to confirm the day or offer another.',
+          successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to arrange the service. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
         }, { ...muted, anchor: 'book' })
       ]),

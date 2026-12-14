@@ -31,6 +31,7 @@
 
 	let {
 		eyebrow = '',
+		enquiryField = '',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
 		lead = 'Tell us what the job is, how many copies and when you need it. We reply with a price within three working days.',
@@ -461,6 +462,7 @@
 			name={names[i]}
 			data-field={i}
 			data-draft-field={field.id ?? i}
+			value={live && enquiryField && field.type === 'text' && names[i] === enquiryField ? page.url.searchParams.get('enquiry')?.slice(0, 180) ?? '' : undefined}
 			required={field.required}
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}

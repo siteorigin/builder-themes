@@ -13,6 +13,7 @@
 		headingLevel = 'h3',
 		files,
 		sheetTitle = '',
+		showSheet = true,
 		saveLabel = 'Download sheet (TXT)',
 		sheet = '',
 		variant_tone = 'default',
@@ -40,7 +41,7 @@
 	{/if}
 	{#if has(sheet)}
 		<div class="download__sheet">
-			<p class="download__copy" data-so-text={so_text?.('sheet')}>{sheet}</p>
+			{#if showSheet}<p class="download__copy" data-so-text={so_text?.('sheet')}>{sheet}</p>{/if}
 			{#if has(saveLabel)}
 				<a class="so-btn so-btn--secondary" href={`data:text/plain;charset=utf-8,${encodeURIComponent(documentText)}`} download={`${filename}.txt`} data-so-text={so_text?.('saveLabel')}>{saveLabel}</a>
 			{/if}

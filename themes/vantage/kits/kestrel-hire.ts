@@ -65,7 +65,7 @@ const HIRE_ITEMS = offerCollection({
     draft: false,
     excerpt: t.excerpt,
     ...(t.image ? { featuredImage: sampleRef(t.image) } : {}),
-    values: { note: t.note, fact: t.fact, ...(t.image ? { closeUp: sampleRef(t.image) } : {}), price: t.price, next: pageLink('quote'), nextLabel: 'Check a date' },
+    values: { note: t.note, fact: t.fact, ...(t.image ? { closeUp: sampleRef(t.image) } : {}), price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
     body: t.body
   }))
 });
@@ -167,11 +167,12 @@ export const KESTREL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'packages', title: 'Packages', route: '/packages/', description: 'Hire packages by occasion, with what each includes and where its price holds.' }, (b) => [
         intro(b, { heading: 'Packages.', turn: 'Quoted for your date and place.', lead: 'Starting points by occasion. Tell us the room and the guests, and we’ll fit the kit to them.' }),
-        b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, plans: PACKAGES })
+        b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, carryTitle: true, plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', inMenu: false, description: 'Ask whether a date is free and what it costs.' }, (b) => [
         intro(b, { heading: 'Check a date.', turn: 'Free or not, and a price.', lead: 'Tell us about the event and we’ll reply with both within two working days.' }),
         b.place('contact.form', {
+          enquiryField: 'needs',
           eyebrow: '',
           heading: 'The event',
           lead: '',
@@ -188,7 +189,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
             field('Tell us more', 'message', 'textarea', { hint: 'Seated or standing? Include the room size, access and what’s on stage.' })
           ],
           submitLabel: 'Check the date',
-          successMessage: 'Thank you. We’ll reply by email.',
+          successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this event. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
         })
       ]),

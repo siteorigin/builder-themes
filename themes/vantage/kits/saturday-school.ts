@@ -69,13 +69,13 @@ const COURSES = offerCollection({
     values: {
       level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
       ...(s.closeUp ? { closeUp: sampleRef(s.closeUp) } : {}),
-      next: pageLink('contact'), nextLabel: ASK
+      carry: true, next: pageLink('contact'), nextLabel: ASK
     }
   }))
 });
 
 const rows = SESSIONS.map((s) => ({
-  id: s.slug, icon: 'palette', title: s.title, note: s.level, fact: s.when, description: s.excerpt,
+  id: s.slug, icon: 'palette', title: s.title, note: s.level, fact: s.when, duration: s.duration, fee: s.fee, description: s.excerpt,
   image: s.closeUp ? sampleImage(s.closeUp) : NO_IMAGE, linkLabel: '', link: { type: 'entry', target: s.id }
 }));
 
@@ -97,10 +97,10 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           image: sampleImage('saturday-pinch'), detail: sampleImage('saturday-thumbprint'), detailFact: 'Adults', pictureFormat: 'horizon'
         }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { empty: EMPTY }),
-        b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Read how each tutor runs a session and see their upcoming courses.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Meet the people who teach here and see how they run a session.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
-        intro(b, { heading: 'Courses for adults.', turn: 'What will you make?', lead: 'Check the date and the skills you’ll need below. Open a course for its fee, tutor and take-home sheet.', actionLabel: ASK, actionLink: pageLink('contact') }),
+        intro(b, { heading: 'Courses for adults.', turn: 'What will you make?', lead: 'New to the subject? Ask us where to start. Each session includes materials and a practice sheet.', actionLabel: ASK, actionLink: pageLink('contact') }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { empty: EMPTY }),
         b.place('faq.list', { eyebrow: '', heading: 'Before you come', lead: '', items: faqs(
           ['How do I pay?', 'We send payment details when we offer you a place. Each course lists its own fee and materials.'],
@@ -108,7 +108,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         ) }, muted)
       ]),
       kitPage({ key: 'tutors', title: 'Tutors', route: '/tutors/', description: 'How the tutors teach and which courses they lead.' }, (b) => [
-        intro(b, { heading: 'Meet the tutors.', turn: 'How we teach.', lead: 'Choose a name to see what a session with that tutor is like and when you can join them.', actionLabel: 'All courses', actionLink: pageLink('courses') }),
+        intro(b, { heading: 'Meet the tutors.', turn: 'How we teach.', lead: 'Ask about the way we teach or tell us what you’d like to learn.', actionLabel: 'All courses', actionLink: pageLink('courses') }),
         connectList(b, b.place('features.grid', {
           eyebrow: '', heading: '', lead: '', visual: 'none',
           items: TUTORS.map((t) => ({ id: t.slug, title: t.title, description: t.excerpt, link: { type: 'entry', target: t.entryId }, linkLabel: '' }))
@@ -117,6 +117,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
         intro(b, { heading: 'Ask about a place.', turn: 'Which Saturday?', lead: 'Give us the course name and date, or tell us what you’d like to learn. We’ll check for space and reply by email. A request doesn’t reserve a place.' }),
         b.place('contact.form', {
+          enquiryField: 'course',
           eyebrow: '', heading: 'Your enquiry', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
@@ -125,7 +126,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
             field('Preferred date', 'date', 'date', { minDate: 'today' }),
             field('What would you like to ask?', 'message', 'textarea', { hint: 'Tell us about your experience if you’re unsure where to start.' })
           ],
-          submitLabel: 'Send enquiry', successMessage: 'Thank you. We’ll check for space and reply by email.',
+          submitLabel: 'Send enquiry', successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry. ' }, { text: 'How we use your details', link: pageLink('privacy') }] }]
         }),
         b.place('contact.visit', {

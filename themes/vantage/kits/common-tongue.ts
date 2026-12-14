@@ -58,7 +58,7 @@ const SERVICES = offerCollection({
   entries: OFFERS.map((o) => ({
     entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
     values: {
-      note: o.note, price: o.turn,
+      note: o.note, price: o.turn, carry: !o.written && o.id !== 'en_interpreting',
       next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? 'Get a translation quote' : REQUEST
     }
   }))
@@ -91,9 +91,9 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           eyebrow: 'Translation and interpreting',
           heading: 'Good morning.',
           turn: 'Bonjour.',
-          lead: 'Bring two languages to the same table. We interpret your conversation and translate the words you put in writing.',
+          lead: 'An interpreter for a meeting or a translation of a document?',
           primaryLabel: 'Languages and services', primaryLink: pageLink('languages'),
-          secondaryLabel: '', secondaryLink: NONE,
+          secondaryLabel: 'Quote for a document', secondaryLink: pageLink('rates'),
           image: NO_IMAGE, detail: NO_IMAGE, detailFact: 'EN → FR'
         }, muted),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }, muted), 'languages', SERVICE_ROW, { empty: EMPTY }),
@@ -104,7 +104,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'languages', title: 'Languages and services', route: '/languages/', description: 'Which languages we work between, in which direction and for what kind of work.' }, (b) => [
-        intro(b, { heading: 'Languages and services.', turn: 'Which way?', lead: 'Find your pair below. For a conversation, look for interpreting in both directions. For a document, start with the language it’s written in.', actionLabel: REQUEST, actionLink: pageLink('contact') }),
+        intro(b, { heading: 'Languages and services.', turn: 'Which way?', lead: 'For a conversation, tell us who needs to understand whom. For a document, ask for a quote on Rates.', actionLabel: REQUEST, actionLink: pageLink('contact') }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures' }), 'languages', SERVICE_ROW, { empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'What will it cost?', turn: 'Start with the rates.', lead: '', primaryLabel: 'How we quote', primaryLink: pageLink('rates'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
@@ -125,6 +125,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
       kitPage({ key: 'contact', title: REQUEST, route: '/request/', inMenu: false, description: 'Ask about an interpreter for your languages, meeting place and date.' }, (b) => [
         intro(b, { heading: 'Request an interpreter.', turn: 'Is your date free?', lead: 'Include both languages, the date, times and place. We’ll reply with availability and a quote. Your meeting is only reserved once we confirm it in writing.' }),
         b.place('contact.form', {
+          enquiryField: 'languages',
           eyebrow: '', heading: 'Your meeting', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
@@ -136,11 +137,11 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
             field('Venue or video platform', 'place', 'text', { required: true }),
             field('What will you discuss?', 'message', 'textarea', { hint: 'A short outline is enough. Leave out private details.' })
           ],
-          submitLabel: 'Ask about availability', successMessage: 'Thank you. We’ll check the date and reply by email.',
+          submitLabel: 'Ask about availability', successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to prepare your quote. ' }, { text: 'How we use your details', link: pageLink('privacy') }] }]
         })
       ]),
-      ...visitorPages({ search: 'Find a language, a service or a rate.', purpose: 'We use your enquiry to match the languages and date with an interpreter or translator and prepare a quote.', email: EMAIL })
+      ...visitorPages({ search: 'Search for a language or service by name. For prices, see Rates.', purpose: 'We use your enquiry to match the languages and date with an interpreter or translator and prepare a quote.', email: EMAIL })
     ],
     collections: [SERVICES]
   },

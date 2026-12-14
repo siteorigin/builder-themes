@@ -15,6 +15,7 @@
 
 	let {
 		eyebrow = '',
+		carryTitle = false,
 		heading = 'Page title',
 		turn = '',
 		headingLevel = 'h1',
@@ -62,6 +63,14 @@
 	const textLang = visitorTextLang();
 	const uid = $props.id();
 	const nameId = `so-crumbs:${uid}`;
+
+	// Only a local enquiry link receives a suggested subject. Keep the destination’s fragment.
+	function enquiry(link, title) {
+		if (!carryTitle || !has(title) || !link?.href?.startsWith('/') || link.href.startsWith('//')) return link;
+		const [path, hash] = link.href.split('#');
+		const separator = path.includes('?') ? '&' : '?';
+		return { ...link, href: path + separator + 'enquiry=' + encodeURIComponent(title) + (hash ? '#' + hash : '') };
+	}
 </script>
 
 <section
@@ -107,7 +116,7 @@
 					<div class={['intro__description', so_o?.description]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if acting}
-							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('actionLabel')} link={enquiry(actionLink, heading)} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}

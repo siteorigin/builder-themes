@@ -54,7 +54,7 @@ const fact = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], id: stri
  * The entry's way on (a quote, a date, a place) is the arrival's button, beside its description: the next step stands in
  * the first screen with the answer, rather than after the prose (app review A1-13).
  */
-const nextStep = { actionLabel: { $entry: 'field.nextLabel' }, actionLink: { $entry: 'field.next' } };
+const nextStep = { carryTitle: { $entry: 'field.carry' }, actionLabel: { $entry: 'field.nextLabel' }, actionLink: { $entry: 'field.next' } };
 
 /**
  * A service, or an item for hire: the page a directory row leads to. Its name and, in the bold turn, its price; the
@@ -123,22 +123,23 @@ export const COURSE_LAYOUT = collectionLayout(
   {
     id: 'course',
     name: 'Course or class',
-    description: 'An inner page for one course: its prerequisites over its name, with when it runs in bold under it, its summary and the way to ask for a place beside them, and its picture in a disc on the opening’s edge; then its place, length, fee and linked tutor, its description and a take-home sheet.',
+    description: 'An inner page for one course: its prerequisites over its name, its summary and the way to ask for a place beside them, and its picture in a disc on the opening’s edge; then its place, length, fee and linked tutor, its description and a take-home sheet.',
     tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: { $entry: 'field.when' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const intro = b.place('intro.page', { eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
     const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
+      fact(b, 'date', 'When', 'field.when'),
       fact(b, 'place', 'Where', 'field.place'),
       fact(b, 'duration', 'How long', 'field.duration'),
       fact(b, 'fee', 'Fee', 'field.fee'),
       fact(b, 'tutor', 'Tutor and courses', 'field.tutor', true)
     ]);
     const sheet = b.place('block.download', {
-      heading: 'Take-home sheet', headingLevel: 'h2', files: [], sheetTitle: { $entry: 'title' }, sheet: { $entry: 'field.sheet' }
-    }, { variant: { tone: 'muted' } });
+      heading: '', files: [], showSheet: false, sheetTitle: { $entry: 'title' }, sheet: { $entry: 'field.sheet' }
+    });
     // Continue the arrival’s split. A narrow screen puts the sheet after the session details.
     const details = b.el('details', 'div', {
       name: 'Session details', collapseEmpty: true,
@@ -154,7 +155,14 @@ export const COURSE_LAYOUT = collectionLayout(
           base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', gap: tok('grid.gutter'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
           tablet: { gridTemplate: 'minmax(0, 1fr)' }
         }
-      }, [details, b.el('practice', 'div', { name: 'Practice sheet', when: { $entry: 'field.sheet' } }, [sheet])])
+      }, [details, b.el('practice', 'div', {
+        name: 'Practice sheet', when: { $entry: 'field.sheet' },
+        styles: { base: { layout: 'stack', gap: tok('space.md'), borderBlockStart: tok('border.default'), paddingBlock: tok('space.lg') } }
+      }, [
+        b.text('sheet-title', 'h2', 'Take-home sheet', { name: 'Heading', styles: { textStyle: tok('text.h3'), customCss: 'margin: 0' } }),
+        b.text('instructions', 'p', { $entry: 'field.sheet' }, { name: 'Practice', styles: { textStyle: tok('text.body'), customCss: 'margin: 0; white-space: pre-line' } }),
+        sheet
+      ])])
     ]);
     return [b.el('course', 'article', { name: 'Course' }, [intro, content, neighbours(b)])];
   }

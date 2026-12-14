@@ -22,6 +22,7 @@ const text = (label: string, description: string) => ({ type: 'string', label, d
  */
 const closeUp = { type: 'image', label: 'Close view', default: { assetId: null, alt: '' }, description: 'A detail shown in the directory row’s circle, such as hands at work or a part of the thing. Leave it empty and the row shows the fact, or no circle.' };
 const next = {
+  carry: { type: 'boolean', label: 'Pass the title to the form', default: true, description: 'Pre-fill the enquiry with this name. Turn off for links to other pages.' },
   next: { type: 'link', label: 'Next step', default: NO_LINK, description: 'Where its page sends a visitor who wants it: a quote, a date or a place. Leave it empty and the page has no button.' },
   nextLabel: text('Next step’s words', 'The button’s words, such as “Ask about a binding”.')
 };
@@ -45,7 +46,7 @@ const WORK_FIELDS = {
 
 export const COURSE_FIELDS = {
   level: text('Prerequisites', 'Skills needed, or “No experience needed”. In Cards and lists → Excerpt, describe what you make and the materials included.'),
-  when: text('When', 'Date, year and start time, such as “16 Jan 2027, 10 am”. Shown in both directories and in bold on the course page.'),
+  when: text('When', 'Date, year and start time, such as “16 Jan 2027, 10 am”. Shown in the directories and the session details.'),
   place: text('Where', 'The room or meeting point.'),
   duration: text('How long', 'Such as “3 hours”.'),
   fee: text('Fee', 'The full session fee, including materials.'),
@@ -110,4 +111,4 @@ export const SERVICE_ROW = { title: 'title', note: 'field.note', fact: 'field.fa
 export const MENU_ROW = { category: 'field.note', name: 'title', price: 'field.price', description: 'excerpt', tags: 'field.fact', actionLink: 'entryLink' };
 
 /** The date and prerequisites stay visible together, even when the circle holds a close view. */
-export const TIMETABLE_ROW = { title: 'title', fact: 'field.when', note: 'field.level', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };
+export const TIMETABLE_ROW = { title: 'title', fact: 'field.when', note: 'field.level', duration: 'field.duration', fee: 'field.fee', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };

@@ -204,6 +204,12 @@
 					}
 				}
 			]
+		},
+		"carryTitle": {
+			"type": "boolean",
+			"default": false,
+			"label": "Pass title to enquiry",
+			"description": "For a local form with an enquiry field. Visitors can edit the suggested subject."
 		}
 	},
 	"copyFields": [

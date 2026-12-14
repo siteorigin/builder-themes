@@ -152,6 +152,12 @@
 			"label": "Save sheet label",
 			"default": "Download sheet (TXT)",
 			"description": "Leave blank to show the sheet without a download link."
+		},
+		"showSheet": {
+			"type": "boolean",
+			"default": true,
+			"label": "Show sheet text",
+			"description": "Turn off when the same instructions already appear beside the download."
 		}
 	},
 	"copyFields": [

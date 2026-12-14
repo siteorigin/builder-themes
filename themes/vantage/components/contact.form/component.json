@@ -467,6 +467,13 @@
 			},
 			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
 			"group": "Messages"
+		},
+		"enquiryField": {
+			"type": "string",
+			"default": "",
+			"label": "Enquiry field name",
+			"description": "Submission name of a short text field to fill from an incoming enquiry link. Leave empty to start blank.",
+			"group": "Messages"
 		}
 	},
 	"copyFields": [

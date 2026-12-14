@@ -14,6 +14,7 @@
 
 	let {
 		eyebrow = '',
+		carryTitle = false,
 		heading = 'Book printing',
 		headingLevel = 'h2',
 		lead = 'For a plain 120-page paperback, A5, on cream paper. Colour, cloth and special papers are quoted.',
@@ -39,6 +40,14 @@
 		const length = Array.from(String(price ?? '').trim()).length;
 		return length <= 4 ? 'short' : length <= 6 ? 'medium' : length <= 8 ? 'long' : 'text';
 	};
+
+	// Only a local enquiry link receives a suggested subject. Keep the destination’s fragment.
+	function enquiry(link, title) {
+		if (!carryTitle || !has(title) || !link?.href?.startsWith('/') || link.href.startsWith('//')) return link;
+		const [path, hash] = link.href.split('#');
+		const separator = path.includes('?') ? '&' : '?';
+		return { ...link, href: path + separator + 'enquiry=' + encodeURIComponent(title) + (hash ? '#' + hash : '') };
+	}
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -88,7 +97,7 @@
 									</div>
 								{/if}
 								{#if has(plan.actionLabel)}
-									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={enquiry(plan.actionLink, plan.name)} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}

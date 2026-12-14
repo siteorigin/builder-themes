@@ -69,7 +69,7 @@ const SERVICES = offerCollection({
     excerpt: t.excerpt,
     featuredImage: sampleRef(t.image),
     // Only the kettle stitches are a close view; the other rows show their fact, or no circle (REVIEW.md R6).
-    values: { note: t.note, fact: t.fact, ...(t.slug === 'book-printing' ? { closeUp: sampleRef('foldwell-spine') } : {}), price: t.price, secondPrice: t.secondPrice ?? '', thirdPrice: t.thirdPrice ?? '', basis: t.basis ?? '', next: pageLink('quote'), nextLabel: t.nextLabel },
+    values: { note: t.note, fact: t.fact, ...(t.slug === 'book-printing' ? { closeUp: sampleRef('foldwell-spine') } : {}), price: t.price, secondPrice: t.secondPrice ?? '', thirdPrice: t.thirdPrice ?? '', basis: t.basis ?? '', carry: true, next: pageLink('quote'), nextLabel: t.nextLabel },
     body: t.body
   }))
 });
@@ -216,6 +216,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
       kitPage({ key: 'quote', title: 'Get a quote', route: '/quote/', inMenu: false, description: 'Ask the workshop for a price and a date.' }, (b) => [
         intro(b, { heading: 'Get a quote.', turn: 'A price in three working days.', lead: 'Describe the job and we’ll reply with a paper, a binding and a price. Nothing is printed until you say so.' }),
         b.place('contact.form', {
+          enquiryField: 'kind',
           eyebrow: '',
           heading: 'About the job',
           lead: 'Don’t attach the file yet: when we reply, send the PDF by email, or bring it to the workshop.',
@@ -230,7 +231,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
             field('Tell us about it', 'message', 'textarea', { required: true, hint: 'Size, number of pages, the paper you have in mind, and when you need it.' })
           ],
           submitLabel: 'Ask for a quote',
-          successMessage: 'Thank you. We’ll reply with a price by email.',
+          successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this job. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
         })
       ]),
