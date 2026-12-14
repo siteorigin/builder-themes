@@ -74,6 +74,9 @@
 	 * its note across the edge, so the row reads as finished rather than half empty. Keep the same marker and position while editing.
 	 */
 	const promoted = (item) => (variant_layout === 'default' || variant_layout === 'ledger') && !described(item) && has(item.note);
+	// Title-only shortcuts share a line. Adding any detail brings back the full cards.
+	const shortcuts = $derived(variant_layout === 'three-columns' && visual === 'none' && !hasIntro &&
+		items?.every((item) => has(item.title) && !has(item.kicker) && !has(item.note) && !has(item.fact) && !has(item.fee) && !has(item.duration) && !described(item)));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -83,7 +86,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
+	class={['features', 'so-section', shortcuts && 'features--shortcuts', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	hidden={!so_editing && !hasRows && (!hasIntro || !!profile)}
 >
@@ -116,7 +119,7 @@
 								<div class="features__name">
 									<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>
 									{#if has(item.link) && !so_editing}
-										<SoLink link={item.link} appearance="text">{item.linkLabel || item.title || item.kicker}</SoLink>
+										<SoLink link={item.link} appearance="plain" class="features__choice">{item.linkLabel || item.title || item.kicker}</SoLink>
 									{:else}
 										<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
 									{/if}
@@ -424,11 +427,61 @@
 	:where(.features--layout-default .features__grid:not(:has(.features__card--start ~ .features__card--start))) .features__card {
 		grid-column: 1 / -1;
 	}
+	/* A short index keeps the two starting links side by side. Full explanations still stack. */
+	:where(.features--layout-default.features--index) .features__card:where(.features__card--start) {
+		background: var(--features-column);
+	}
+	:where(.features--index .features__card--start) .features__name {
+		padding: var(--so-space-sm) var(--so-space-md);
+		min-height: 0;
+	}
+	:where(.features--index) .features__kicker { margin: 0; }
+	:global(.features__choice) {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		overflow-wrap: anywhere;
+	}
 	@media (max-width: 767.98px) {
-		:where(.features--layout-default) .features__grid:where(:has(.features__card--start)) { grid-template-columns: minmax(0, 1fr); }
+		:where(.features--layout-default:not(.features--index)) .features__grid:where(:has(.features__card--start)) { grid-template-columns: minmax(0, 1fr); }
+		:where(.features--index) .features__grid { column-gap: var(--so-space-sm); }
+		:where(.features--index .features__card--start) .features__name { padding: var(--so-space-sm) var(--so-space-xs) 0; }
+		.features:where(.features--index) { padding-block-start: var(--so-space-lg); }
+	}
+	@media (max-width: 21rem) {
+		:where(.features--layout-default.features--index) .features__grid { grid-template-columns: minmax(0, 1fr); }
 	}
 	:where(.features--layout-default .features__card--start) .features__body {
 		padding: var(--so-space-md) var(--so-space-lg);
 		border: 0;
+	}
+
+	/* Compact opening navigation. Long names wrap as units, then within their own line. */
+	.features:where(.features--shortcuts) { padding-block: var(--so-space-md); }
+	:where(.features--shortcuts) .features__grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-md);
+		border-block-start: 2px solid currentColor;
+	}
+	:where(.features--shortcuts) .features__card {
+		flex: 1 1 auto;
+		border: 0;
+		padding: 0;
+	}
+	:where(.features--shortcuts) .features__title {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.features--shortcuts) :global(.features__title-link) {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		margin: 0;
+		padding-block: var(--so-space-xs);
 	}
 </style>

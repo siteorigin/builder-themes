@@ -1,4 +1,4 @@
-/** A words-only firm. The opening translates its own greeting. Only the directory promises coverage. */
+/** A words-only firm. The opening illustrates direction without advertising a particular language pair. */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
 import { choices, direct, faqs, field, footer, header, intro, muted, pageLink, visitorPages } from './shared';
@@ -7,9 +7,9 @@ import { connectList, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './off
 const EMAIL = 'hello@commontongue.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
-const EMPTY = 'No services are listed at the moment. Send your languages and date through Request an interpreter.';
 const WRITTEN = 'Get a translation quote';
 const REQUEST = 'Request an interpreter';
+const EMPTY = `No services are listed at the moment. For a meeting, choose “${REQUEST}”. For a document, choose “${WRITTEN}”.`;
 
 // A pair says which work it covers. No second list in the copy, rate policy or form.
 const OFFERS = [
@@ -34,7 +34,7 @@ const OFFERS = [
   },
   {
     id: 'en_french', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
-    excerpt: 'Interpreting and translation. We can follow a meeting with a written version of the minutes.',
+    excerpt: 'Interpreting for meetings and translation of documents, including minutes.',
     turn: 'In the room or on paper.',
     body: ['If the minutes will circulate afterwards, include their approximate length in your request. We’ll quote for the conversation and the written record separately.']
   },
@@ -94,12 +94,12 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Find a language pair for your next meeting or document.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Translation and interpreting',
-          heading: 'Good morning.',
-          turn: 'Bonjour.',
+          heading: 'One message.',
+          turn: 'Two languages.',
           lead: 'An interpreter for a meeting or a translation of a document?',
           primaryLabel: 'Languages and services', primaryLink: pageLink('languages'),
-          secondaryLabel: 'Quote for a document', secondaryLink: pageLink('rates'),
-          image: NO_IMAGE, detail: NO_IMAGE, detailFact: 'EN → FR'
+          secondaryLabel: WRITTEN, secondaryLink: pageLink('rates'),
+          image: NO_IMAGE, detail: NO_IMAGE, detailFact: 'A → B'
         }, muted),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'starts', visual: 'pictures' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
         b.place('cta.banner', {
@@ -109,9 +109,9 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'languages', title: 'Languages and services', route: '/languages/', description: 'Which languages we work between, in which direction and for what kind of work.' }, (b) => [
-        intro(b, { heading: 'Languages and services.', turn: 'Which way?', lead: 'Choose a service or find your languages below.', actionLabel: REQUEST, actionLink: pageLink('contact'), otherLabel: WRITTEN, otherLink: pageLink('rates') }),
+        intro(b, { heading: 'Languages and services.', turn: 'Which way?', showRule: false }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'index', visual: 'pictures' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
-        b.place('cta.banner', { eyebrow: '', heading: 'What will it cost?', turn: 'Start with the rates.', lead: '', primaryLabel: 'How we quote', primaryLink: pageLink('rates'), secondaryLabel: '', secondaryLink: NONE }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'Which languages?', turn: 'Tell us what you need.', lead: '', primaryLabel: REQUEST, primaryLink: pageLink('contact'), secondaryLabel: WRITTEN, secondaryLink: pageLink('rates') }, muted)
       ]),
       kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [
         intro(b, { heading: 'Rates.', turn: 'By time or by word.', lead: 'For a written quote, email the two languages, the word count and the deadline. Leave any private documents out of your first message.', actionLabel: 'Email for a translation quote', actionLink: { type: 'email', target: EMAIL } }),

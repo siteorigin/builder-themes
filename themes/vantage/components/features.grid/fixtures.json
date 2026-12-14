@@ -510,5 +510,109 @@
 				}
 			]
 		}
+	},
+	"shortcuts": {
+		"variants": {
+			"layout": "three-columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"visual": "none",
+			"items": [
+				{
+					"id": "0",
+					"title": "Workshop",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					}
+				},
+				{
+					"id": "1",
+					"title": "Bikes",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "2",
+					"title": "Saturday rides",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				}
+			]
+		}
+	},
+	"long-shortcuts": {
+		"variants": {
+			"layout": "three-columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"visual": "none",
+			"items": [
+				{
+					"id": "0",
+					"title": "Workshop repairs and servicing",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					}
+				},
+				{
+					"id": "1",
+					"title": "Bikes for commuting and touring",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "2",
+					"title": "Saturday rides and route changes",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				}
+			]
+		}
 	}
 }
