@@ -755,12 +755,19 @@
 			height: 0;
 			min-height: 100%;
 		}
-		/* Whole, on a mat, the work is never cut, so the words never stand on it either: it keeps to the mat beside
-		   the panel, short of it by the panel's column and the margin past it, whatever padding the mat is given.
-		   The grid is as wide as the section's measure, so its column is worked out from that. */
+		/* Whole, on a mat, the work is never cut, so the words never stand on it either. The mat still runs under the
+		   panel, but it takes the opening's own columns, and the work keeps to the first, a mat's width short of the
+		   words: wherever the panel's column ends, whatever width the opening or padding the mat is given. */
+		.hero__figure:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *) {
+			grid-template-columns: subgrid;
+		}
+		.hero__figure:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *)::before {
+			grid-column: 1 / -1;
+		}
 		:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) .hero__figure) :global(.hero__media) {
 			justify-self: start;
-			width: calc(100% - min(0.65 * min(100cqi, var(--so-container-content)), var(--hero-cover-panel) * 1rem) + var(--hero-edge));
+			width: calc(100% - clamp(1.75rem, 5vw, var(--so-space-mat, 4rem)));
+			min-width: min(100%, 8rem);
 		}
 		.hero__content:where(.hero--layout-cover:has(.hero__plate) *) {
 			display: flex;

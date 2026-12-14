@@ -53,7 +53,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           captionLink: entryLink(BLUE_LANDING),
           caption: 'Concept interior, 2026',
           detail: sampleImage('in-pink-seat', 'A worn dark green armchair against a rose pink wall, half in sun'),
-          detailCaption: 'Reading Room, one pink and one green chair'
+          detailCaption: 'Reading Room, a green armchair against a pink wall'
         }, {
           // The blue room leads; the pink one is clearly the second.
           overrides: {

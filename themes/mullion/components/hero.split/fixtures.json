@@ -857,5 +857,71 @@
 			},
 			"caption": "The harbour swimmers, from the wall, 2025"
 		}
+	},
+	"cover-mat-narrow-opening": {
+		"variants": {
+			"layout": "cover",
+			"mat": "mat"
+		},
+		"props": {
+			"eyebrow": "Portrait and commercial photography",
+			"heading": "Just after the pose",
+			"lead": "",
+			"primaryLabel": "Enquire about a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three older swimmers in red, white and yellow caps floating with their heads together in dark water, all laughing"
+			},
+			"captionTitle": "Cold Water",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/work/cold-water"
+			},
+			"caption": "The harbour swimmers, from the wall, 2025"
+		},
+		"overrides": {
+			"measure": {
+				"base": {
+					"maxWidth": "30rem"
+				}
+			}
+		}
+	},
+	"cover-mat-picture-width": {
+		"variants": {
+			"layout": "cover",
+			"mat": "mat"
+		},
+		"props": {
+			"eyebrow": "Portrait and commercial photography",
+			"heading": "Just after the pose",
+			"lead": "",
+			"primaryLabel": "Enquire about a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:ph-chapter-1",
+				"alt": "An older man in a thick cardigan by a window, holding a mug and smiling at the camera"
+			},
+			"captionTitle": "Chapter Two",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/work/chapter-two"
+			},
+			"caption": "Three people who moved house in their sixties, photographed in the rooms they chose, each beside the first thing they unpacked: a chair, a radio and a bookcase that had to come too. 2026. Photograph: Mira Field"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"maxWidth": "40rem"
+				}
+			}
+		}
 	}
 }
