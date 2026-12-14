@@ -70,6 +70,11 @@
 	});
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
+	/*
+	 * The sign-off's full stop is the footer's, not the name's: the name stays exactly the site's name, so a rename
+	 * reaches it. A name that ends in its own stop ("Crumb & Co.") gets no second one.
+	 */
+	const stopped = $derived(named && has(tagline) && !/[.!?…]$/.test(String(siteName).trim()));
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
@@ -77,7 +82,7 @@
 		<div class={['footer__columns', so_o?.columns]}>
 			<div class={['footer__brand', so_o?.brandStack]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+				<p class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}><span data-so-text={so_text?.('siteName')}>{siteName}</span>{#if stopped}<span aria-hidden="true">.</span>{/if}</p>
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">

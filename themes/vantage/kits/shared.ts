@@ -38,16 +38,23 @@ export const direct = (email: string, phone?: { label: string; link: { type: str
   { id: 'direct-email', label: email, link: { type: 'email', target: email } }
 ];
 
-/** The header every kit uses: the name, a practical line, search, and one action. */
-export const header = (strapline: string, ctaLabel: string, ctaKey: string) => (b: ContentBuilder) => [
-  b.place('shell.header', { siteName: '{siteName}', strapline, showSearch: true, ctaLabel, ctaLink: pageLink(ctaKey), ctaStyle: 'primary' })
+/**
+ * The header every kit uses: the name, a practical line, search, and one action. The practical line is a place, never
+ * hours or prices, which the page that keeps them says once (app review A1-01 to A1-04).
+ */
+export const header = (strapline: string, ctaLabel: string, ctaKey: string, anchor?: string) => (b: ContentBuilder) => [
+  b.place('shell.header', { siteName: '{siteName}', strapline, showSearch: true, ctaLabel, ctaLink: anchor ? { ...pageLink(ctaKey), anchor } : pageLink(ctaKey), ctaStyle: 'primary' })
 ];
 
 type FooterOptions = { tagline: string; contact: Array<{ label: string; link: { type: string; target: string } }>; legal?: Array<{ label: string; link: { type: string; target: string } }> };
-/** The footer every kit uses: the name signing off with its tagline turned bold, the menu, the ways to get in touch. */
+/**
+ * The footer every kit uses: the name signing off with its tagline turned bold, the menu, the ways to get in touch. The
+ * name is the site's name exactly, so a rename reaches it (Studio follows a label that is the name, not one with a full
+ * stop after it); the footer itself sets the full stop after it.
+ */
 export const footer = ({ tagline, contact, legal = [] }: FooterOptions) => (b: ContentBuilder) => [
   b.place('shell.footer', {
-    siteName: '{siteName}.',
+    siteName: '{siteName}',
     tagline,
     linksHeading: 'Pages',
     contactHeading: 'Get in touch',
@@ -59,10 +66,11 @@ export const footer = ({ tagline, contact, legal = [] }: FooterOptions) => (b: C
 
 /** The search and privacy pages every kit has, kept out of the main menu. */
 export const visitorPages = ({ search, purpose, email }: { search: string; purpose: string; email: string }) => [
-  kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.', inMenu: false }, (b) => [
-    b.place('site.search', { heading: 'Search {siteName}', headingLevel: 'h1', lead: search })
+  // No site name in the page's own words: an import writes it in as text, and a rename would leave the old one here.
+  kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search this site.', inMenu: false }, (b) => [
+    b.place('site.search', { heading: 'Search this site', headingLevel: 'h1', lead: search })
   ]),
-  kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How {siteName} uses the details you send.', inMenu: false }, (b) => [
+  kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How we use the details you send.', inMenu: false }, (b) => [
     intro(b, { lead: 'What happens to the details you send us, in plain words.' }),
     b.place('content.text', {
       eyebrow: '',
