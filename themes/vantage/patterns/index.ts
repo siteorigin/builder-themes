@@ -6,7 +6,6 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
-
 import { field } from '../kits/shared';
 
 const NONE = { type: 'none', target: '' };
@@ -34,13 +33,13 @@ export const VANTAGE_PATTERNS: Pattern[] = [
   pattern({ id: 'framing-project', name: 'Framing project', description: 'Show a complete work beside its title. Add the picture and describe the framing choice. Create Commission first to pass the title to the enquiry.', category: 'content', tags: ['work', 'detail', 'art', 'portfolio', 'framing'] }, (b) => [
     b.place('hero.split', {
       eyebrow: 'Frame study', heading: '{pageTitle}', turn: '',
-      lead: 'A wide mount leaves the edge of the print in view. The narrow outer frame follows the dark line of the drawing.',
+      lead: 'The narrow frame leaves room for the print on a small wall. Mark out the outside edges with paper tape to check the size before you hang it.',
       image: NO_IMAGE, detail: NO_IMAGE, detailFact: '', pictureFormat: 'beside-start', pictureFit: 'contain', circle: 'none',
       primaryLabel: 'Commission a frame', primaryLink: pageLink('commission'), carryTitle: true,
       secondaryLabel: 'Compare frames', secondaryLink: pageLink('home')
     })
   ]),
-  pattern({ id: 'framing-enquiry', name: 'Framing enquiry', description: 'On Commission, collect the work, measurements and finish for a quote. Connect your form service before publishing.', category: 'contact', tags: ['framing', 'quote', 'commission', 'form'] }, (b) => [
+  pattern({ id: 'framing-enquiry', name: 'Framing enquiry', description: 'On Commission, collect the work, measurements and finish for a quote. Connect your form service before publishing.', category: 'conversion', tags: ['framing', 'quote', 'commission', 'form'] }, (b) => [
     b.place('intro.page', { heading: 'Commission a frame.', turn: 'Start with the work.', lead: 'Give the measurements you know. If you’re unsure, ask for a measuring appointment.' }),
     b.place('contact.form', {
       eyebrow: '', heading: 'Request a quote', lead: 'Include the units and say where the frame will hang. We’ll discuss the finish and cost before cutting.',

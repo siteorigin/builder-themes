@@ -415,6 +415,10 @@
 					"title": "Cards on handmade paper"
 				},
 				{
+					"id": "body",
+					"description": "Bring the paper and a sample of the finish you have in mind."
+				},
+				{
 					"id": "note",
 					"title": "Restoration and conservation of eighteenth-century family albums",
 					"note": "By appointment"
@@ -427,6 +431,33 @@
 					"description": "Make a small bowl. Clay and firing are included.",
 					"duration": "3 hours",
 					"fee": "$85"
+				}
+			]
+		}
+	},
+	"routes": {
+		"props": {
+			"heading": "Choose the work",
+			"lead": "",
+			"visual": "none",
+			"items": [
+				{
+					"id": "talk",
+					"kicker": "Meetings",
+					"title": "Interpreting",
+					"description": "Questions and answers in both languages."
+				},
+				{
+					"id": "text",
+					"kicker": "Documents",
+					"title": "Translation",
+					"description": "Editable text for your layout."
+				},
+				{
+					"id": "pair",
+					"title": "English and French",
+					"note": "Both directions",
+					"description": "Meetings and documents."
 				}
 			]
 		}
