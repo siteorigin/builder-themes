@@ -361,14 +361,28 @@
 													"children": [
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "md-label-link",
 															"link": {
 																"$item": "link"
 															},
 															"label": {
 																"$item": "label"
 															},
-															"appearance": "plain"
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-label-plain",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"unless": {
+																"$item": "link"
+															}
 														}
 													]
 												},

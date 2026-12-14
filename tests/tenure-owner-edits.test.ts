@@ -117,6 +117,42 @@ describe('Planner Home: the ways in, reordered and lengthened', () => {
   }, 120_000);
 });
 
+describe('Estate practice Home: the urgent door and the ordinary one', () => {
+  it('keeps each door’s words and destination, reordered and lengthened, on the page and in Markdown', async () => {
+    let s = kit('estate-practice');
+    const home = s.site.homePageId;
+    const { owner, nodeId, node } = placed(s, home, 'hero.split');
+    const [ahead, died] = node.props.routes as Way[];
+    expect([ahead.label, died.label]).toEqual(['I want to plan ahead', 'Someone has died']);
+    const URGENT = 'Someone has died, and the funeral or the house cannot wait';
+    s = applyOperations(s, [
+      { type: 'instance.listMove', owner, nodeId, prop: 'routes', itemId: died.id, index: 0 },
+      { type: 'instance.setProp', owner, nodeId, prop: 'routes', itemId: died.id, field: 'label', value: URGENT }
+    ]).state;
+    const page = await html(s, home);
+    const routes = page.slice(page.indexOf('class="hero__routes'));
+    expect(routes.indexOf(URGENT)).toBeGreaterThan(0);
+    expect(routes.indexOf(URGENT)).toBeLessThan(routes.indexOf('I want to plan ahead'));
+    expect(routes).toMatch(new RegExp(`href="[^"]*/after-a-death/"[^>]*>(?:(?!</a>)[\\s\\S])*${URGENT}`));
+    const md = pageMarkdown(s, home);
+    expect(md).toContain(
+      `- [${URGENT}](./after-a-death/)\n  What needs doing first, and what can wait\n- [I want to plan ahead](./planning-ahead/)\n  Wills, lasting powers of attorney and trusts`
+    );
+    // A door with no destination reads as a note, in Markdown as on the page.
+    s = applyOperations(s, [{ type: 'instance.setProp', owner, nodeId, prop: 'routes', itemId: ahead.id, field: 'link', value: { type: 'none', target: '' } }]).state;
+    expect(pageMarkdown(s, home)).toContain(`- I want to plan ahead\n  Wills, lasting powers of attorney and trusts`);
+  }, 120_000);
+
+  it('keeps an unlinked way’s name in Planner Home’s Markdown', () => {
+    let s = kit('planner');
+    const home = s.site.homePageId;
+    const { owner, nodeId, node } = placed(s, home, 'hero.routes');
+    const [first] = node.props.items as Way[];
+    s = applyOperations(s, [{ type: 'instance.setProp', owner, nodeId, prop: 'items', itemId: first.id, field: 'link', value: { type: 'none', target: '' } }]).state;
+    expect(pageMarkdown(s, home)).toContain(`- ${first.label}\n  ${first.text}\n- [`);
+  });
+});
+
 describe('a service’s fee, and the page that explains it', () => {
   it.each(['planner', 'private-office', 'estate-practice'])('leads from every %s service’s Fee fact to its Fees page', async (id) => {
     const s = kit(id);
