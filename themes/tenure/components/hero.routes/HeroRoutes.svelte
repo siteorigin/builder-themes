@@ -361,8 +361,10 @@
 		}
 	}
 	/* The shared picture sits beside the names. A rising path runs to the edge and into the distance. */
+	/* The section measures itself for the climb below, so it takes its placement's whole width rather than its own. */
 	.ways:where(.ways--climb) {
 		container: ways / inline-size;
+		width: 100%;
 		overflow: clip;
 	}
 	:where(.ways--path) :global(.ways__path) {
@@ -428,6 +430,10 @@
 		.ways:where(.ways--climb) {
 			--ways-path: min(72vw, 84rem);
 			padding-block-end: 0;
+		}
+		/* Stacked under the picture, the last name keeps room for its focus ring above the section's edge. */
+		.ways__list:where(.ways--climb .ways__list) {
+			padding-block-end: var(--so-space-lg);
 		}
 		/* Climb only where the section has room for the path and the farthest name beside it, so a placement in a
 		   narrow column keeps its routes stacked under the picture instead of clipping them. */
