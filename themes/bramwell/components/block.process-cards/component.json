@@ -1,0 +1,368 @@
+{
+	"componentId": "block.process-cards",
+	"contractVersion": 1,
+	"name": "Process cards",
+	"description": "The steps of one process in order, as square pictures with an instruction in large type and the step's name under each, each card one link to its own page. In a collection's entry layout, connect the cards to the collection and bind This step to the entry's slug: the step the page is for stays in the sequence, marked as the current step and not linked.",
+	"category": "content",
+	"tags": [
+		"process",
+		"steps",
+		"sequence",
+		"cards",
+		"pictures",
+		"capabilities",
+		"related",
+		"current page",
+		"collection"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"items": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Step",
+					"sampleDefault": true,
+					"maxLength": 120
+				},
+				"instruction": {
+					"type": "string",
+					"label": "Instruction",
+					"default": "Say what happens at this step.",
+					"multiline": true,
+					"sampleDefault": true,
+					"maxLength": 240
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "The step's own page. The whole card links there."
+				},
+				"slug": {
+					"type": "string",
+					"label": "Slug",
+					"default": "",
+					"description": "Matched against This step to mark the step the page is for. A collection's cards fill it from each entry."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"slug": "",
+					"title": "Cut",
+					"instruction": "Cut the blank to length.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"slug": "",
+					"title": "Machine",
+					"instruction": "Turn the bore and face both ends.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"slug": "",
+					"title": "Fit",
+					"instruction": "Press in the pin and check it turns.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"slug": "",
+					"title": "Inspect",
+					"instruction": "Measure the bore and record it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"min": 1,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"current": {
+			"type": "string",
+			"label": "This step",
+			"default": "",
+			"group": "Current step",
+			"description": "The slug of the step the page is for, which shows as the current step with no link. In a collection's entry layout, bind it to the entry's slug."
+		},
+		"currentLabel": {
+			"type": "string",
+			"label": "Current step label",
+			"default": "You are here",
+			"group": "Current step",
+			"maxLength": 40
+		},
+		"titleLevel": {
+			"type": "enum",
+			"label": "Step name level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where each step's name sits in the page outline that screen readers navigate: one level below the section's heading. It does not change how the name looks."
+		}
+	},
+	"copyFields": [
+		"currentLabel",
+		"items.image",
+		"items.instruction",
+		"items.title"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "ol",
+			"children": [
+				{
+					"kind": "repeat",
+					"id": "md-items",
+					"list": "items",
+					"children": [
+						{
+							"kind": "element",
+							"id": "step",
+							"tag": "li",
+							"children": [
+								{
+									"kind": "text",
+									"id": "instruction",
+									"tag": "p",
+									"text": {
+										"$item": "instruction"
+									},
+									"when": {
+										"$item": "instruction"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": {
+										"$prop": "titleLevel"
+									},
+									"text": {
+										"$item": "title"
+									},
+									"when": {
+										"$item": "title"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Steps",
+			"styleControls": [
+				"columnGap",
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			],
+			"list": "items"
+		},
+		"here": {
+			"nodeId": "here",
+			"label": "Current step label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		},
+		"instruction": {
+			"nodeId": "instruction",
+			"label": "Instruction",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"insertAs": "element",
+	"examples": [],
+	"paint": {
+		"tag": "ol",
+		"classes": [
+			"process"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "li",
+				"classes": [
+					"process__step"
+				],
+				"part": "step",
+				"each": "items",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"process__card"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"process__here"
+								],
+								"part": "here",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "currentLabel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"process__instruction"
+								],
+								"part": "instruction",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"field": "instruction"
+								}
+							},
+							{
+								"tag": "h3",
+								"classes": [
+									"process__title"
+								],
+								"part": "title",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									}
+								},
+								"text": {
+									"field": "title",
+									"tagProp": "titleLevel"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

@@ -1,0 +1,241 @@
+{
+	"current-step": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"slug": "cnc-machining",
+					"title": "CNC machining",
+					"instruction": "Turn the outside to 30.",
+					"image": {
+						"assetId": "@media:cut-roller",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/cnc-machining/"
+					}
+				},
+				{
+					"id": "item-2",
+					"slug": "sheet-metal-fabrication",
+					"title": "Sheet-metal fabrication",
+					"instruction": "Fold it to 42 inside.",
+					"image": {
+						"assetId": "@media:fold-bracket",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/sheet-metal-fabrication/"
+					}
+				},
+				{
+					"id": "item-3",
+					"slug": "assembly",
+					"title": "Assembly",
+					"instruction": "Fit the pin. Leave 2 to move.",
+					"image": {
+						"assetId": "@media:fit-pin",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/assembly/"
+					}
+				},
+				{
+					"id": "item-4",
+					"slug": "inspection-and-finishing",
+					"title": "Inspection and finishing",
+					"instruction": "Coat it. Then measure it again.",
+					"image": {
+						"assetId": "@media:check-opening",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/inspection-and-finishing/"
+					}
+				}
+			],
+			"current": "assembly"
+		}
+	},
+	"first-step-current": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"slug": "cnc-machining",
+					"title": "CNC machining",
+					"instruction": "Turn the outside to 30.",
+					"image": {
+						"assetId": "@media:cut-roller",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/cnc-machining/"
+					}
+				},
+				{
+					"id": "item-2",
+					"slug": "sheet-metal-fabrication",
+					"title": "Sheet-metal fabrication",
+					"instruction": "Fold it to 42 inside.",
+					"image": {
+						"assetId": "@media:fold-bracket",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/sheet-metal-fabrication/"
+					}
+				},
+				{
+					"id": "item-3",
+					"slug": "assembly",
+					"title": "Assembly",
+					"instruction": "Fit the pin. Leave 2 to move.",
+					"image": {
+						"assetId": "@media:fit-pin",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/assembly/"
+					}
+				},
+				{
+					"id": "item-4",
+					"slug": "inspection-and-finishing",
+					"title": "Inspection and finishing",
+					"instruction": "Coat it. Then measure it again.",
+					"image": {
+						"assetId": "@media:check-opening",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/inspection-and-finishing/"
+					}
+				}
+			],
+			"current": "cnc-machining",
+			"currentLabel": "This page"
+		}
+	},
+	"no-current-step": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"slug": "cnc-machining",
+					"title": "CNC machining",
+					"instruction": "Turn the outside to 30.",
+					"image": {
+						"assetId": "@media:cut-roller",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/cnc-machining/"
+					}
+				},
+				{
+					"id": "item-2",
+					"slug": "sheet-metal-fabrication",
+					"title": "Sheet-metal fabrication",
+					"instruction": "Fold it to 42 inside.",
+					"image": {
+						"assetId": "@media:fold-bracket",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/sheet-metal-fabrication/"
+					}
+				},
+				{
+					"id": "item-3",
+					"slug": "assembly",
+					"title": "Assembly",
+					"instruction": "Fit the pin. Leave 2 to move.",
+					"image": {
+						"assetId": "@media:fit-pin",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/assembly/"
+					}
+				},
+				{
+					"id": "item-4",
+					"slug": "inspection-and-finishing",
+					"title": "Inspection and finishing",
+					"instruction": "Coat it. Then measure it again.",
+					"image": {
+						"assetId": "@media:check-opening",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/inspection-and-finishing/"
+					}
+				}
+			],
+			"current": ""
+		}
+	},
+	"three-without-pictures": {
+		"props": {
+			"current": "elsewhere",
+			"items": [
+				{
+					"id": "item-1",
+					"slug": "a",
+					"title": "A longer step name that runs onto a second line",
+					"instruction": "A longer instruction that runs over two or three lines in a narrow card, to show how the words wrap under one another.",
+					"image": {
+						"assetId": "@media:cut-roller",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/a/"
+					}
+				},
+				{
+					"id": "item-2",
+					"slug": "b",
+					"title": "No picture",
+					"instruction": "This step has no picture of its own.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "/capabilities/b/"
+					}
+				},
+				{
+					"id": "item-3",
+					"slug": "c",
+					"title": "No link",
+					"instruction": "This step goes nowhere.",
+					"image": {
+						"assetId": "@media:fit-pin",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}
