@@ -42,19 +42,21 @@ describe('Tenure team.directory at a table', () => {
     const rendered = await renderCases(project);
     try {
       const tables = project.cases.map((c, i) => ({ name: c.name, html: rendered.html(i) })).filter(({ html }) => html.includes('class="dir__table'));
-      expect(tables.map((t) => t.name)).toEqual(expect.arrayContaining(['layout-table', 'at-a-table', 'at-a-table-untitled', 'eight-at-a-table']));
+      expect(tables.map((t) => t.name)).toEqual(expect.arrayContaining(['layout-table', 'at-a-table', 'at-a-table-long', 'at-a-table-untitled', 'eight-at-a-table', 'arabic-table']));
       for (const { name, html } of tables) {
         const table = html.slice(html.indexOf('class="dir__table'));
         const headings = headingsOf(table);
         const names = headings.filter((h) => /\bdir__name\b/.test(h.classes));
         const title = headings.find((h) => /\bdir__heading\b/.test(h.classes));
+        // One name heading for every seat at the table.
+        expect(names.length, name).toBe(table.match(/class="dir__seat\b/g)?.length);
         expect(names.length, name).toBeGreaterThan(1);
+        expect(Boolean(title), `${name} shows its heading`).toBe(name !== 'at-a-table-untitled');
         expect(seatsOf(html), name).toEqual(['far', 'near']);
         if (title) {
           expect(headings[0], name).toBe(title);
           for (const n of names) expect(n.level, `${name}: ${n.text}`).toBe(title.level + 1);
         } else {
-          expect(name, 'only the untitled case shows no heading').toBe('at-a-table-untitled');
           for (const n of names) expect(n.level, `${name}: ${n.text}`).toBe(2);
         }
         // The top, with its heading, comes before both sides of the table.
