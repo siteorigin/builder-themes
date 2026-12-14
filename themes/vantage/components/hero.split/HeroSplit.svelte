@@ -21,11 +21,13 @@
 		headingLevel = 'h1',
 		headingEntrance = 'none',
 		lead = 'We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel. Every job is priced before anything is printed.',
+		carryTitle = false,
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		detailSource = null,
 		detail = { src: null, alt: '' },
 		detailFact = '',
 		pictureFit = 'auto',
@@ -45,13 +47,21 @@
 	const pictured = $derived(!!image?.src);
 	// A portrait or panorama loses its subject in the horizon strip. Keep it whole and use the fact
 	// until the owner chooses a matching close-up. A deliberate pair works with either crop.
-	const upright = $derived(Number(image?.width) > 0 && Number(image?.height) > Number(image?.width));
+	const upright = $derived(Number(image?.width) > 0 && Number(image?.height) >= Number(image?.width));
 	const wide = $derived(Number(image?.height) > 0 && Number(image?.width) > 2 * Number(image?.height));
 	const whole = $derived(pictured && (pictureFit === 'contain' || (pictureFit === 'auto' && (upright || wide))));
-	const detailPictured = $derived(pictured && !!detail?.src && (circleChoice === 'detail' || (circleChoice === 'auto' && !whole)));
+	// A new landscape can have the very same dimensions. Compare the resolved files, never the aspect ratio.
+	const paired = $derived(pictured && image.src === detailSource?.src);
+	const detailPictured = $derived(pictured && !!detail?.src && (circleChoice === 'detail' || (circleChoice === 'auto' && paired && !whole)));
 	const fact = $derived(circleChoice !== 'none' && !detailPictured && has(detailFact));
 	const format = $derived(pictured ? (pictureFormat === 'horizon' && upright ? 'beside' : pictureFormat) : 'words');
 	const beside = $derived(format === 'beside' || format === 'beside-start');
+
+	function projectLink(link) {
+		if (!carryTitle || !has(heading) || !link?.href?.startsWith('/') || link.href.startsWith('//')) return link;
+		const [path, hash] = link.href.split('#');
+		return { ...link, href: path + (path.includes('?') ? '&' : '?') + 'enquiry=' + encodeURIComponent(heading) + (hash ? '#' + hash : '') };
+	}
 </script>
 
 {#snippet circle()}
@@ -89,7 +99,7 @@
 			{#if has(primaryLabel) || has(secondaryLabel)}
 				<div class={['hero__actions', so_o?.actions]}>
 					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={projectLink(primaryLink)} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
 					{#if has(secondaryLabel)}
 						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', 'hero__action--text', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>

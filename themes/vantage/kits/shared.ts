@@ -7,6 +7,12 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 
 export { pageLink, collectionLink, sampleImage };
 
+// The same asset initially owns the main picture and the close-up’s reference.
+export function pairedPicture(id: string) {
+  const image = sampleImage(id);
+  return { image, detailSource: image };
+}
+
 export const muted = { variant: { tone: 'muted' } };
 export const dark = { variant: { tone: 'inverse' } };
 

@@ -7,6 +7,8 @@
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
 
+import { field } from '../kits/shared';
+
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 const muted = { variant: { tone: 'muted' } };
@@ -15,6 +17,44 @@ const muted = { variant: { tone: 'muted' } };
 const row = (id: string, title: string, note: string, fact: string, description: string) => ({ id, icon: 'book-open', image: NO_IMAGE, title, note, fact, description, linkLabel: '', link: NONE });
 
 export const VANTAGE_PATTERNS: Pattern[] = [
+  pattern({ id: 'framing-comparison', name: 'Framing comparison', description: 'Start on Home. Create Moonlit garden, Round mirror and Commission first so the two projects and enquiry link up. Edit the rows to match your work.', category: 'content', tags: ['compare', 'framing', 'portfolio', 'projects'] }, (b) => [
+    b.place('intro.page', {
+      heading: 'Made to fit.', turn: 'Paper or glass?',
+      lead: 'A mount keeps a print away from the glass. A mirror needs a deeper frame to take the weight. See how each sits in its frame.',
+      actionLabel: 'Commission a frame', actionLink: pageLink('commission')
+    }),
+    b.place('features.grid', {
+      eyebrow: '', heading: '', headingLevel: 'h1', lead: '', visual: 'pictures',
+      items: [
+        { ...row('garden', 'Moonlit garden', 'Print on paper', '', 'Allow for the margin around the print. Measure the sheet, including the edges you want the mount to cover.'), link: pageLink('moonlit-garden') },
+        { ...row('mirror', 'Round mirror', 'Mirror glass', '', 'Check the wall space and the fixing. Measure the diameter of the glass and its thickness at the rim.'), link: pageLink('round-mirror') }
+      ]
+    })
+  ]),
+  pattern({ id: 'framing-project', name: 'Framing project', description: 'Show a complete work beside its title. Add the picture and describe the framing choice. Create Commission first to pass the title to the enquiry.', category: 'content', tags: ['work', 'detail', 'art', 'portfolio', 'framing'] }, (b) => [
+    b.place('hero.split', {
+      eyebrow: 'Frame study', heading: '{pageTitle}', turn: '',
+      lead: 'A wide mount leaves the edge of the print in view. The narrow outer frame follows the dark line of the drawing.',
+      image: NO_IMAGE, detail: NO_IMAGE, detailFact: '', pictureFormat: 'beside-start', pictureFit: 'contain', circle: 'none',
+      primaryLabel: 'Commission a frame', primaryLink: pageLink('commission'), carryTitle: true,
+      secondaryLabel: 'Compare frames', secondaryLink: pageLink('home')
+    })
+  ]),
+  pattern({ id: 'framing-enquiry', name: 'Framing enquiry', description: 'On Commission, collect the work, measurements and finish for a quote. Connect your form service before publishing.', category: 'contact', tags: ['framing', 'quote', 'commission', 'form'] }, (b) => [
+    b.place('intro.page', { heading: 'Commission a frame.', turn: 'Start with the work.', lead: 'Give the measurements you know. If you’re unsure, ask for a measuring appointment.' }),
+    b.place('contact.form', {
+      eyebrow: '', heading: 'Request a quote', lead: 'Include the units and say where the frame will hang. We’ll discuss the finish and cost before cutting.',
+      enquiryField: 'piece', formName: 'framing', direct: [], privacyNotice: [], successMessage: '',
+      fields: [
+        field('Your name', 'name', 'text', { required: true }),
+        field('Email', 'email', 'email', { required: true }),
+        field('Work to frame or example you liked', 'piece', 'text', { required: true }),
+        field('Measurements and units', 'dimensions', 'text'),
+        field('Location, finish or questions', 'details', 'textarea')
+      ],
+      submitLabel: 'Request a quote'
+    })
+  ]),
   pattern({ id: 'course-comparison', name: 'Course comparison', description: 'Courses as directory rows, each with its level in the circle and its evening under the name, then a band inviting the unsure to try a class first.', category: 'content', tags: ['courses', 'classes', 'levels', 'school', 'timetable', 'compare'] }, (b) => [
     b.place('features.grid', {
       eyebrow: '',

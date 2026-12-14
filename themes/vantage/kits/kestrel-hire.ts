@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
+import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct, pairedPicture } from './shared';
 import { connectList, offerCollection, SERVICE_ROW } from './offers';
 
 const EMAIL = 'bookings@kestrelhire.example';
@@ -103,7 +103,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           primaryLink: pageLink('quote'),
           secondaryLabel: 'See the packages',
           secondaryLink: pageLink('packages'),
-          image: sampleImage('kestrel-horizon'),
+          ...pairedPicture('kestrel-horizon'),
           detail: sampleImage('kestrel-lamp'),
           // Shown only when the pictures are taken away: what every hire includes.
           detailFact: 'Crew included',

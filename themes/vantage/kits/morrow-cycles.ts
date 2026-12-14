@@ -7,7 +7,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct, pairedPicture } from './shared';
 import { connectList, MENU_ROW, offerCollection } from './offers';
 
 const EMAIL = 'shop@morrowcycles.example';
@@ -99,7 +99,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           primaryLink: BOOK,
           secondaryLabel: 'Saturday’s ride',
           secondaryLink: pageLink('rides'),
-          image: sampleImage('morrow-horizon'),
+          ...pairedPicture('morrow-horizon'),
           detail: sampleImage('morrow-truing'),
           // Shown only when the pictures are taken away: the weekly ride, which the rides page also lists.
           detailFact: 'Rides every Saturday',

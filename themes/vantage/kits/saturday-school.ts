@@ -1,7 +1,7 @@
 /** Adult short courses in Orchard. Dates, prerequisites, materials and sheets travel with the course. */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages } from './shared';
+import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, pairedPicture } from './shared';
 import { connectList, offerCollection, TIMETABLE_ROW } from './offers';
 
 const EMAIL = 'hello@saturdayschool.example';
@@ -94,7 +94,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           eyebrow: '', heading: 'Learn something', turn: 'on Saturday.',
           lead: 'Short courses for adults at St Anne’s Hall.',
           primaryLabel: 'Find a course', primaryLink: pageLink('courses'), secondaryLabel: '', secondaryLink: NONE,
-          image: sampleImage('saturday-pinch'), detail: sampleImage('saturday-thumbprint'), detailFact: 'Adults', pictureFormat: 'horizon'
+          ...pairedPicture('saturday-pinch'), detail: sampleImage('saturday-thumbprint'), detailFact: 'Adults', pictureFormat: 'horizon'
         }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Meet the people who teach here and see how they run a session.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)

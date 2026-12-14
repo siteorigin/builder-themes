@@ -21,6 +21,10 @@
 			"detail": {
 				"assetId": "@media:foldwell-spine",
 				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+			},
+			"detailSource": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
 			}
 		}
 	},
@@ -121,7 +125,11 @@
 				"assetId": "@media:morrow-hub",
 				"alt": "Close up of a polished wheel hub with its spokes laced around it"
 			},
-			"pictureFormat": "beside"
+			"pictureFormat": "beside",
+			"detailSource": {
+				"assetId": "@media:morrow-horizon",
+				"alt": "Bicycles hanging in a row along a white brick wall, a bike on a repair stand by a workbench"
+			}
 		}
 	},
 	"beside-start-inverse": {
@@ -147,7 +155,11 @@
 				"assetId": "@media:kestrel-faders",
 				"alt": "A finger resting on one fader of a mixing desk, its level meters lit"
 			},
-			"pictureFormat": "beside-start"
+			"pictureFormat": "beside-start",
+			"detailSource": {
+				"assetId": "@media:kestrel-horizon",
+				"alt": "Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor"
+			}
 		},
 		"variants": {
 			"tone": "inverse"
@@ -178,7 +190,11 @@
 			},
 			"pictureFit": "contain",
 			"circle": "auto",
-			"detailFact": "A5"
+			"detailFact": "A5",
+			"detailSource": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			}
 		}
 	},
 	"whole-with-detail": {
@@ -206,7 +222,11 @@
 			},
 			"pictureFit": "contain",
 			"circle": "detail",
-			"detailFact": "A5"
+			"detailFact": "A5",
+			"detailSource": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			}
 		}
 	},
 	"no-circle": {
@@ -234,6 +254,40 @@
 			},
 			"pictureFit": "cover",
 			"circle": "none",
+			"detailFact": "A5",
+			"detailSource": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			}
+		}
+	},
+	"replacement": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:kestrel-horizon",
+				"alt": "A stage"
+			},
+			"detail": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+			},
+			"detailSource": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
 			"detailFact": "A5"
 		}
 	}

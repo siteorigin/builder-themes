@@ -190,7 +190,7 @@
 					"label": "No circle"
 				}
 			],
-			"description": "Automatic uses the fact with a whole picture or no picture, and the detail with a cropped picture. Check the pair when the subject changes."
+			"description": "Automatic uses the detail only with its original cropped picture. After changing the picture, check the fact or choose Use detail to keep a matching close-up."
 		},
 		"detail": {
 			"type": "image",
@@ -230,6 +230,23 @@
 				}
 			],
 			"description": "Horizon runs the picture across the window above the words. Beside puts it at the end of the row on wide screens, out to the window's edge."
+		},
+		"detailSource": {
+			"type": "image",
+			"label": "Original picture for Automatic",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "Reference for the close-up. Automatic compares this file to the main picture. Clear to use the fact, or select the new matching picture here."
+		},
+		"carryTitle": {
+			"type": "boolean",
+			"default": false,
+			"label": "Pass title to enquiry",
+			"description": "For a local form with an enquiry field. Visitors can edit the suggested subject.",
+			"group": "Text"
 		}
 	},
 	"copyFields": [

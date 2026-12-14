@@ -5,7 +5,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct, pairedPicture } from './shared';
 import { connectList, offerCollection, SERVICE_ROW } from './offers';
 
 const EMAIL = 'hello@foldwell.example';
@@ -95,7 +95,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           primaryLink: pageLink('quote'),
           secondaryLabel: '',
           secondaryLink: NONE,
-          image: sampleImage('foldwell-horizon'),
+          ...pairedPicture('foldwell-horizon'),
           detail: sampleImage('foldwell-spine'),
           // Shown only when the pictures are taken away: the workshop's promise, which no price or run size depends on.
           detailFact: 'A5',

@@ -84,6 +84,7 @@
 	// Route IDs ("/about") do not depend on the base path the site is published under.
 	const current = $derived(page.route.id);
 	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
+	const isParent = (link) => link?.href?.startsWith('/') && link.href !== '/' && current?.startsWith(route(link.href) + '/');
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
 
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once; a
@@ -448,7 +449,7 @@
 		dir={item.dir}
 		data-siteorigin-event={item.link?.event}
 		onclick={item.link?.href ? chose : undefined}
-		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
+		class={['so-header__link', so_o?.link, isParent(item.link) && 'so-header__link--parent', isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
 	>
 {/snippet}
 
@@ -775,5 +776,11 @@
 	}
 	@media (forced-colors: active) {
 		:where(.so-header__list > .so-header__item--current) > :global(.so-header__link) { outline: 2px solid CanvasText; outline-offset: -2px; }
+	}
+	/* The visitor is in this section, but the link itself leads elsewhere. */
+	:global(.so-header__link--parent) {
+		text-decoration: underline;
+		text-underline-offset: 0.35em;
+		text-decoration-thickness: 0.1em;
 	}
 </style>
