@@ -183,6 +183,8 @@ describe('the release', () => {
     const build = source.slice(source.indexOf('async function build('), source.indexOf('async function sign('));
     const gate = build.indexOf('await atCommitTime(root, () => buildKitWebsites(first.release');
     expect(gate).toBeGreaterThan(0);
+    // A statement of its own, whatever the build was asked for: nothing on its line before it makes it conditional.
+    expect(build.slice(build.lastIndexOf('\n', gate) + 1, gate)).toMatch(/^\s*$/);
     const record = build.indexOf("writeFileSync(join(dir, 'build.json')");
     expect(gate).toBeLessThan(record);
     // Awaited as it is: a failure is not caught on the way to the record.

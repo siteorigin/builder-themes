@@ -309,7 +309,11 @@ async function install(dir: string, logs: string, timeoutMs: number): Promise<{ 
   if (existsSync(marker) && readFileSync(marker, 'utf8') === key) return { ok: true };
   rmSync(join(dir, 'node_modules'), { recursive: true, force: true });
   const log = join(logs, 'install.log');
-  const code = await run('npm', ['ci', '--include=dev', '--include=optional', '--no-audit', '--no-fund'], dir, cleanEnv({ NODE_ENV: 'development' }), log, timeoutMs);
+  // npm's own CLI run by this Node.js where npm started this process (npm run, npx), so no shell stands between the
+  // install and a stop for its time; the npm on the PATH otherwise.
+  const ci = ['ci', '--include=dev', '--include=optional', '--no-audit', '--no-fund'];
+  const cli = process.env.npm_execpath && /\.c?js$/.test(process.env.npm_execpath) && existsSync(process.env.npm_execpath) ? process.env.npm_execpath : undefined;
+  const code = await (cli ? run(process.execPath, [cli, ...ci], dir, cleanEnv({ NODE_ENV: 'development' }), log, timeoutMs) : run('npm', ci, dir, cleanEnv({ NODE_ENV: 'development' }), log, timeoutMs));
   if (code !== 0) return { ok: false, detail: code === null ? `npm ci took longer than ${timeoutMs / 1000}s` : compilerError(readFileSync(log, 'utf8')), log };
   // Its compilers' native builds load, or the install is not kept: a build would fail for want of them.
   const probe = join(logs, 'install-probe.log');
