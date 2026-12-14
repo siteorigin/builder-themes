@@ -19,6 +19,7 @@ import { formRefusesClashes, formRefusesUnchoosable, isFormContract, namesFormFi
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
 import { generateProject } from '@generator/index';
+import { validateState } from '@pipeline/validate';
 import { missingSectionLinks, unlinkedButtons, unlinkedMenuLinks } from '@generator/checks';
 import { sampleAssetId } from '@engine/theme-content';
 
@@ -76,6 +77,12 @@ export function leftovers(s: ProjectState): string[] {
   return out;
 }
 
+/**
+ * The styles Project health refuses on a site the content made (a property a state cannot take, say): the site still
+ * exports, so nothing else notices, and whoever opens it is asked to repair the theme.
+ */
+const styleErrors = (s: ProjectState): string[] => validateState(s).filter((d) => d.severity === 'error' && d.code.startsWith('STYLE_')).map((d) => `${d.code} ${d.message}`);
+
 /** A blank site on the theme with pages at `/<key>/` for `keys`, so content's links to them are made rather than cleared. */
 export function siteWithPages(themeId: string, keys: readonly string[] = ['about', 'contact', 'pricing']): ProjectState {
   const s = createStarterState('blank', 'Harbor Studio', false, themeId);
@@ -118,7 +125,7 @@ export function layoutProblems(themeId: string, layouts: readonly PageLayout[]):
       const page = r.state.pages[r.results[0]?.pageId as string];
       if (!page) return ['made no page'];
       const roots = page.rootIds.length === layout.tree.rootIds.length ? [] : [`made ${page.rootIds.length} sections of its ${layout.tree.rootIds.length}`];
-      return [...roots, ...leftovers(r.state), ...publishes(r.state, page.route)];
+      return [...roots, ...leftovers(r.state), ...styleErrors(r.state), ...publishes(r.state, page.route)];
     }))
   );
 }
@@ -134,7 +141,7 @@ export function patternProblems(themeId: string, patterns: readonly Pattern[]): 
       const out: string[] = [];
       if (ids.length !== p.tree.rootIds.length) out.push(`inserted ${ids.length} sections of its ${p.tree.rootIds.length}`);
       if (!isDeepStrictEqual(r.state.pages[home].rootIds, ids)) out.push('is not what the page holds');
-      return [...out, ...leftovers(r.state), ...publishes(r.state, '/')];
+      return [...out, ...leftovers(r.state), ...styleErrors(r.state), ...publishes(r.state, '/')];
     }))
   );
 }
@@ -199,7 +206,7 @@ export function kitProblems(themeId: string, kits: readonly SiteKit[], layouts: 
         const titles = s.site.pageOrder.map((id) => s.pages[id].title);
         if (!isDeepStrictEqual(titles, kit.pages.map((p) => p.title))) out.push(`titles its pages ${titles.join(', ')}`);
         if (!isDeepStrictEqual(s.manifest.starterKit, { theme: themeId, kit: kit.id })) out.push(`records the starter kit as ${JSON.stringify(s.manifest.starterKit)}`);
-        out.push(...leftovers(s));
+        out.push(...leftovers(s), ...styleErrors(s));
         if (!samples && Object.keys(s.assets.assets).length) out.push(`has pictures: ${Object.keys(s.assets.assets).join(', ')}`);
         // With them, every sample picture it shows is in the site's library.
         const named = layouts.filter((l) => kit.pages.some((p) => p.layout === l.id));

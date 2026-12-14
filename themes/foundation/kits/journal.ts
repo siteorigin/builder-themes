@@ -258,7 +258,7 @@ function drawer(b: ContentBuilder): string {
     styles: {
       base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0px', minHeight: '18rem', textStyle: tok('text.body'), paddingInlineStart: tok('space.lg'), paddingInlineEnd: tok('space.xl'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), background: tok('color.surface'), color: tok('color.text'), radius: tok('radius.picture'), textDecorationLine: 'none', marginInlineEnd: '-1rem', rotate: -2.5, customCss: `flex: 1 1 0; ${ON_PAPER}`, translateY: '1.5rem' },
       'base:hover': { translateY: '0.25rem', background: 'color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface))' },
-      'base:focus': { translateY: '0.25rem', zIndex: 1, outlineOffset: '-6px' },
+      'base:focus': { translateY: '0.25rem', outlineOffset: '-1.25rem' },
       tablet: { minHeight: '14rem', paddingInlineStart: tok('space.sm'), paddingInlineEnd: tok('space.md'), paddingBlockStart: tok('space.md') },
       phone: { minHeight: '0px', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), paddingBlockStart: tok('space.md'), paddingBlockEnd: '2.25rem', marginInlineEnd: '0px', marginBlockEnd: '-1rem', rotate: -1.5, customCss: 'flex: none', translateY: '0.75rem' }
     }
