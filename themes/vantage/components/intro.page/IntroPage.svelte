@@ -10,6 +10,7 @@
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
@@ -20,6 +21,8 @@
 		lead = 'Each price is for the plainest version. Your job is quoted before anything is made.',
 		detail = { src: null, alt: '' },
 		detailFact = '',
+		actionLabel = '',
+		actionLink = null,
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
 		variant_layout = 'default',
@@ -34,6 +37,7 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -42,7 +46,9 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	const titled = $derived(has(heading) || has(turn));
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || (!detail?.src && has(detailFact)));
+	// The page's next step sits with its description, so the arrival answers and offers the way on in one screen.
+	const acting = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || (!detail?.src && has(detailFact)));
 	const pictured = $derived(!!detail?.src);
 	/*
 	 * The disc holds a short code (A1, 1 copy, 6 kW) and nothing longer, which it would cut or shrink: a longer fact is
@@ -97,9 +103,12 @@
 						{#if factLine}<p data-so-text={so_text?.('detailFact')} class={['intro__fact', so_o?.detail]}>{detailFact}</p>{/if}
 					</div>
 				{/if}
-				{#if has(lead)}
+				{#if has(lead) || acting}
 					<div class={['intro__description', so_o?.description]}>
-						<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if acting}
+							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>
+						{/if}
 					</div>
 				{/if}
 			</div>
@@ -211,6 +220,9 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-wrap: pretty;
 	}
+
+	/* The next step under the description, the one primary action of the arrival. */
+	.intro__description { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-lg); }
 
 	.intro__rule { margin: var(--so-space-2xl) 0 0; border: 0; border-block-start: 2px solid; }
 

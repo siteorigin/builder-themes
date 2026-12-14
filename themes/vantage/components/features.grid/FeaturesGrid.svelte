@@ -50,6 +50,13 @@
 		return text.length > 0 && text.length <= 7 && text.split(/\s+/).length <= 2;
 	};
 	const factLine = (item) => has(item.fact) && !inDisc(item.fact);
+	// A row's white column holds its description and its destination's words.
+	const described = (item) => has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing));
+	/*
+	 * A directory row with nothing for its white column (an entry with no excerpt, as a newly added one often is) moves
+	 * its note across the edge, so the row reads as finished rather than half empty. In the editor the note stays put.
+	 */
+	const promoted = (item) => !so_editing && (variant_layout === 'default' || variant_layout === 'ledger') && !described(item) && has(item.note);
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -93,7 +100,7 @@
 									<svelte:element this={itemHeading} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if titleLinked(item)}<SoLink link={item.link} appearance="plain" class="features__title-link" data-so-text={so_text?.('items.title', item.id)}>{item.title}</SoLink>{:else}<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>{/if}</svelte:element>
 								{/if}
 								{#if factLine(item)}<p data-so-text={so_text?.('items.fact', item.id)} class="features__note features__note--fact">{item.fact}</p>{/if}
-								{#if has(item.note)}<p data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</p>{/if}
+								{#if has(item.note) && !promoted(item)}<p data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</p>{/if}
 								{#if pictures && has(item.image)}
 									<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
 										<SoImage
@@ -111,8 +118,11 @@
 									</div>
 								{/if}
 							</div>
-							{#if has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing))}
+							{#if described(item) || promoted(item)}
 								<div class="features__body">
+									{#if promoted(item)}
+										<p data-so-text={so_text?.('items.note', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{item.note}</p>
+									{/if}
 									{#if has(item.description)}
 										<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
 									{/if}

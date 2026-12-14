@@ -102,6 +102,23 @@
 			"maxLength": 60,
 			"description": "A short, true fact about the page. A code of up to about six characters (A5, 45 min, B1) stands in an ink circle on the band’s edge when there is no detail picture; anything longer, such as a day and time, is a line under the title instead."
 		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 92,
+			"description": "The page's next step, beside its description: the one thing a visitor who has read this far does next, such as “Check a date” or “Enrol”. Leave it empty for no button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
 		"titleSize": {
 			"type": "enum",
 			"label": "Title size",
@@ -196,7 +213,8 @@
 		"turn",
 		"lead",
 		"detail",
-		"detailFact"
+		"detailFact",
+		"actionLabel"
 	],
 	"parts": {
 		"root": {
@@ -312,6 +330,20 @@
 			"label": "Detail circle",
 			"styleControls": [
 				"hidden"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
