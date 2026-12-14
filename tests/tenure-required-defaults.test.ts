@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { ListProp, ProjectState } from '@shared/types';
+import type { InstanceNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
@@ -54,23 +54,26 @@ describe("Tenure's required values", () => {
     const placed = applyOperations(start, [{ type: 'node.insert', newNodeId: 'n-fees', owner, parentId: null, index: 0, componentId: 'pricing.menu' }]);
     expect(emptyRequired(placed.state)).toEqual([]);
 
-    const items = installedItems(placed.state);
-    // A new row takes each field's own default, as the editor's Add does.
-    const added = { id: 'item-new', ...Object.fromEntries(Object.entries(items.fields!).map(([key, field]) => [key, field.default])) };
-    const set = (state: ProjectState, value: unknown[]) =>
-      applyOperations(state, [{ type: 'instance.setProp', owner, nodeId: 'n-fees', prop: 'items', value }]).state;
+    // The operations the Inspector's Add, field edits and Remove send.
+    const list = { owner, nodeId: 'n-fees', prop: 'items' } as const;
+    const added = applyOperations(placed.state, [{ type: 'instance.listInsert', ...list }]);
+    const itemId = added.results[0].itemId as string;
+    const row = (state: ProjectState) => rowsOf(state, 'n-fees', owner.id).find((r) => r.id === itemId);
+    expect(row(added.state)).toMatchObject({ name: 'Service name', price: '' });
+    expect(emptyRequired(added.state)).toEqual([]);
 
-    const rows = items.default as Array<Record<string, unknown>>;
-    const withRow = set(placed.state, [...rows, added]);
-    expect(emptyRequired(withRow)).toEqual([]);
-    const edited = set(withRow, [...rows, { ...added, name: 'Will review' }]);
+    const edit = (value: string) => applyOperations(added.state, [{ type: 'instance.setProp', ...list, itemId, field: 'name', value }]).state;
+    const edited = edit('Will review');
+    expect(row(edited)).toMatchObject({ name: 'Will review' });
     expect(emptyRequired(edited)).toEqual([]);
-    expect(emptyRequired(set(edited, rows))).toEqual([]);
-    expect(() => set(edited, [...rows, { ...added, name: '' }])).toThrow(/Name is required/);
+    expect(() => edit('')).toThrow(/Name is required/);
+
+    const removed = applyOperations(edited, [{ type: 'instance.listRemove', ...list, itemId }]).state;
+    expect(row(removed)).toBeUndefined();
+    expect(emptyRequired(removed)).toEqual([]);
   });
 });
 
-function installedItems(state: ProjectState): ListProp {
-  const def = Object.values(state.components).find((d) => d.componentId === 'pricing.menu')!;
-  return def.properties.items as ListProp;
+function rowsOf(state: ProjectState, nodeId: string, pageId: string): Array<Record<string, unknown>> {
+  return (state.pages[pageId].nodes[nodeId] as InstanceNode).props.items as Array<Record<string, unknown>>;
 }
