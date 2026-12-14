@@ -84,6 +84,9 @@
 							{#if manual}<span data-so-text={so_text?.('selection.title', item.id)}>{item.title}</span>{:else}{item.title}{/if}
 						</SoLink>
 					</svelte:element>
+					{#if manual && so_editing && !has(item.pageLink)}
+						<p class="featured-post__note">Choose a link to show this publication on the website.</p>
+					{/if}
 					{#if dated || authored}
 						<p class={['featured-post__meta', so_o?.cardMeta]}>
 							{#if dated}
@@ -272,6 +275,14 @@
 	:where(.featured-post__body) :global(.featured-post__title:where(:focus-visible))::after {
 		outline: 2px solid currentColor;
 		outline-offset: 2px;
+	}
+	/* Only in the editor, under a hand-picked title that has no destination yet. */
+	.featured-post__note {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--featured-quiet);
 	}
 	.featured-post__meta {
 		display: flex;
