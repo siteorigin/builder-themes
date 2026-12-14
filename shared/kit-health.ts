@@ -115,13 +115,20 @@ export function withOnly<T>(pack: ThemePack, check: () => T): T {
   }
 }
 
-/** The errors a new site from each kit of the release `pack` starts with, each naming its kit and place (`withOnly`). */
-export function kitHealthProblems(pack: ThemePack, kits?: readonly Pick<SiteKit, 'id'>[]): string[] {
-  return withOnly(pack, () =>
-    kitStarts(pack, kits).flatMap(({ label, state, wrong }) =>
-      wrong ? [`${label}: ${wrong}`] : newSiteHealth(state!).errors.map((d) => `${label}: reports ${describeDiagnostic(state!, d)}`)
-    )
+/**
+ * The errors a new site from each kit of the registered release `pack` starts with, each naming its kit and place,
+ * with the themes registered as the caller has them: beside others, Studio may lend a kit's collection another
+ * theme's layout.
+ */
+export function kitStartErrors(pack: ThemePack, kits?: readonly Pick<SiteKit, 'id'>[]): string[] {
+  return kitStarts(pack, kits).flatMap(({ label, state, wrong }) =>
+    wrong ? [`${label}: ${wrong}`] : newSiteHealth(state!).errors.map((d) => `${label}: reports ${describeDiagnostic(state!, d)}`)
   );
+}
+
+/** The errors a new site from each kit of the release `pack` starts with, registered alone (`withOnly`). */
+export function kitHealthProblems(pack: ThemePack, kits?: readonly Pick<SiteKit, 'id'>[]): string[] {
+  return withOnly(pack, () => kitStartErrors(pack, kits));
 }
 
 /** The errors a new site from each kit of the release in `dir` starts with, loaded as the app loads a theme. */

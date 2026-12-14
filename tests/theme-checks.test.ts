@@ -18,7 +18,7 @@ import { FOUNDATION_PACK } from '@themes/index';
 import { loadedRelease } from './helpers/release';
 import { createStarterState } from '@catalogue/starters';
 import { generateProject } from '@generator/index';
-import { kitHealthProblems, kitStarts, NEW_SITE_NAME, newSiteHealth, releaseKitHealthProblems, withOnly } from '../shared/kit-health';
+import { kitHealthProblems, kitStartErrors, kitStarts, NEW_SITE_NAME, newSiteHealth, releaseKitHealthProblems, withOnly } from '../shared/kit-health';
 import { descriptionProblems, formProblems, kitProblems, layoutProblems, patternProblems, sampleDefaultProblems, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
@@ -206,6 +206,9 @@ describe('a broken theme', () => {
       withOnly(loaded, () => seen.push(listThemes().map((t) => t.id)));
       expect(seen).toEqual([[BROKEN]]);
       expect(kitHealthProblems(loaded, [{ id: 'setup-only' }])).toEqual([]);
+      expect(listThemes()).toEqual([other, loaded]);
+      // Beside the others, as the themes are registered.
+      expectFaults(kitStartErrors(loaded, [{ id: 'bad-binding' }]), 'reports BINDING_SCOPE', 'reports LINK_SECTION_MISSING');
       expect(listThemes()).toEqual([other, loaded]);
     } finally {
       registerPacks([loaded]);

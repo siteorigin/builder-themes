@@ -25,6 +25,7 @@ import { entryRoute } from '@shared/collections';
 import { validateState } from '@pipeline/validate';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
 import { loadedRelease } from './helpers/release';
+import { kitStartErrors } from '../shared/kit-health';
 import { instances, kitProblems, layoutProblems, leftovers, pageAt, patternProblems, siteWithPages, strandedIn, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
@@ -136,6 +137,10 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('%s content', (themeId, the
 
   it('makes a whole site from each of its kits, with and without sample pictures', () => {
     expect(kitProblems(pack(themeId), theme.siteKits ?? [], theme.pageLayouts ?? [])).toEqual([]);
+  });
+
+  it('starts each kit’s new site with no error in Project health beside every other theme, which may lend it layouts', () => {
+    expect(kitStartErrors(pack(themeId), theme.siteKits ?? [])).toEqual([]);
   });
 });
 
