@@ -49,7 +49,7 @@
 	const words = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 	/** What a chosen picture says of itself. */
 	const altOf = (item) => (item.image?.src && !item.image.decorative ? words(item.image.alt) : '');
-	/** A caption that only repeats the picture's words is left out of the link's name, so it is said once. */
+	/** A caption that only repeats the picture's words is left out of the link's name, so it is said once (the editor, which types into it, keeps it). */
 	const repeats = (item) => wrapped(item) && !!altOf(item) && altOf(item) === words(item.caption);
 	/** With neither words for the picture nor a caption, a page link is named by where it goes. */
 	const unnamed = (item) => !!hrefOf(item) && !altOf(item) && !words(item.caption);
@@ -84,7 +84,7 @@
 												data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
 											/>
 										</div>
-										{#if has(item.caption)}<figcaption aria-hidden={repeats(item) ? 'true' : undefined} data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+										{#if has(item.caption)}<figcaption aria-hidden={!so_text && repeats(item) ? 'true' : undefined} data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 										{#if unnamed(item)}<span class="so-visually-hidden">{hrefOf(item)}</span>{/if}
 									</figure>
 								</SoAction>

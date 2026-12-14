@@ -139,7 +139,7 @@ const OPENED: Picture[] = [
 ];
 const INERT: Picture[] = [
   { alt: 'The boot room', caption: 'The boot room', action: 'none' },
-  { alt: 'The back stair', caption: 'Stairs', action: 'link', missing: true }
+  { alt: 'Stairs', caption: 'Stairs', action: 'link', missing: true }
 ];
 
 // The markup is checked everywhere; the names Chromium computes from it, wherever Chromium is installed.
