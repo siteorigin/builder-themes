@@ -159,8 +159,8 @@
 	/* Each tone paints its ground; the chosen tab takes the same ground, so it reads as part of the panel under it. */
 	.tabs {
 		--tabs-ground: var(--so-color-background);
-		--tabs-strip: var(--so-color-band, var(--so-color-inverse));
-		--tabs-on-strip: var(--so-color-on-band, var(--so-color-on-inverse));
+		--tabs-strip: var(--so-color-menubar, var(--so-color-inverse));
+		--tabs-on-strip: var(--so-color-on-menubar, var(--so-color-on-inverse));
 		--tabs-ring: var(--so-color-brand);
 		align-content: center;
 		background-color: var(--tabs-ground);

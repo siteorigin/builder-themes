@@ -57,6 +57,8 @@
 		return [plain, ...named].filter((g) => g.items.length);
 	});
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** One list of prices with no category sits beside the introduction when there is room, split by Heading width. */
+	const beside = $derived(hasIntro && groups.length === 1 && !has(groups[0].label));
 </script>
 
 <section
@@ -65,7 +67,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
-		<div class={['menu__ledger', so_o?.ledger]}>
+		<div class={['menu__ledger', beside && 'menu__ledger--beside', so_o?.ledger]}>
 			{#if hasIntro}
 				<div class={['menu__side', so_o?.introSide]}>
 					<div class={['menu__intro', so_o?.intro]}>
@@ -136,6 +138,22 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	/*
+	 * The ledger: the introduction, the prices and the note, one under the other; one list of prices with no category
+	 * goes beside the introduction from 768 px in the standard and two-column layouts, the introduction taking
+	 * --menu-split of twelve columns (Heading width) and the prices the rest.
+	 */
+	.menu__ledger { --menu-split: 5; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+	@media (min-width: 768px) {
+		.menu__ledger:where(.menu__ledger--beside):where(:not(.menu--layout-reading *)) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.menu__ledger--beside:not(.menu--layout-reading *)) > .menu__side { grid-column: 1 / span var(--menu-split); }
+		:where(.menu__ledger--beside:not(.menu--layout-reading *)) > .menu__groups { grid-column: calc(var(--menu-split) + 1) / -1; }
+		:where(.menu__ledger--beside:not(.menu--layout-reading *)) > .menu__note { grid-column: calc(var(--menu-split) + 1) / -1; }
+	}
 	/* How many of twelve columns each category's name takes beside its items. */
 	.menu__groups { --menu-category-split: 4; display: grid; gap: var(--so-space-xl); }
 	:where(.menu--layout-reading) .menu__ledger { max-width: var(--so-container-reading); margin-inline: auto; }
@@ -151,6 +169,12 @@
 		:where(.menu--layout-default, .menu--layout-columns) .menu__intro-title { grid-column: span 7; }
 		:where(.menu--layout-default, .menu--layout-columns) .menu__lead { grid-column: span 5; }
 		:where(.menu--layout-default, .menu--layout-columns) :where(.menu__intro) > .menu__lead:where(:only-child) { grid-column: 1 / -1; }
+	}
+	/* Beside one list of prices, the introduction stacks in its own columns. */
+	@media (min-width: 768px) {
+		:where(.menu__ledger--beside:not(.menu--layout-reading *)) .menu__intro { grid-template-columns: minmax(0, 1fr); margin-block-end: 0; }
+		:where(.menu__ledger--beside:not(.menu--layout-reading *)) .menu__intro-title,
+		:where(.menu__ledger--beside:not(.menu--layout-reading *)) .menu__lead { grid-column: 1 / -1; }
 	}
 
 	/* A category: its name on a column of mist beside its items (standard), or over them with a rule. */

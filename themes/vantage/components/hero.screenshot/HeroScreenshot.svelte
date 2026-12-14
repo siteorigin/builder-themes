@@ -181,8 +181,8 @@
 	.hero__frame-title {
 		margin: 0;
 		padding: var(--so-space-xs) var(--so-space-md);
-		background: var(--so-color-band, var(--so-color-inverse));
-		color: var(--so-color-on-band, var(--so-color-on-inverse));
+		background: var(--so-color-menubar, var(--so-color-inverse));
+		color: var(--so-color-on-menubar, var(--so-color-on-inverse));
 		font-size: var(--so-text-small-size);
 		font-weight: 600;
 		line-height: var(--so-text-small-line-height);

@@ -50,10 +50,10 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-filter-edge', use: 'Edges of filters in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'brand-control-edge', use: 'Edges of filters and carousel steps on action blue', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   // The navigation band: its links, the light-blue current page and focus ring on it, and the footer, which is charcoal.
-  { id: 'band-text', use: 'Menu links on the navigation band', fg: 'color.on-band', bg: 'color.band', state: 'rest', group: 'band' },
-  { id: 'band-quiet', use: 'Quiet menu text on the navigation band', fg: 'color.on-band', bg: 'color.band', opacity: 0.78, state: 'rest', group: 'band' },
-  { id: 'band-accent', use: 'The current page and marks on the navigation band', fg: 'color.accent', bg: 'color.band', state: 'rest', group: 'band', fixable: false },
-  { id: 'band-focus', use: 'Keyboard focus outline on the navigation band', fg: 'color.accent', bg: 'color.band', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'band-text', use: 'Menu links on the navigation band', fg: 'color.on-menubar', bg: 'color.menubar', state: 'rest', group: 'band' },
+  { id: 'band-quiet', use: 'Quiet menu text on the navigation band', fg: 'color.on-menubar', bg: 'color.menubar', opacity: 0.78, state: 'rest', group: 'band' },
+  { id: 'band-accent', use: 'The current page and marks on the navigation band', fg: 'color.accent', bg: 'color.menubar', state: 'rest', group: 'band', fixable: false },
+  { id: 'band-focus', use: 'Keyboard focus outline on the navigation band', fg: 'color.accent', bg: 'color.menubar', state: 'rest', group: 'focus', fixable: false, min: 3 },
   { id: 'dark-field-edge-ground', use: 'Edges of fields and checkboxes in dark sections, against the section', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
   // A dark form's fields are the page's own fill boxed in light ink, or underlines drawn on the charcoal itself, whose
   // hints are the light ink at 80% and whose errors are the error colour for dark grounds (below).

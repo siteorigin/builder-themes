@@ -76,14 +76,14 @@ export const VANTAGE_TOKENS: TokenDef[] = [
     description: 'The fact written in a detail disc.'
   },
   {
-    id: 'color.band',
+    id: 'color.menubar',
     label: 'Navigation band',
     group: 'color',
     value: { token: 'color.inverse' },
     description: 'The band under the name that holds the menu. Follows Charcoal until it is given a color.'
   },
   {
-    id: 'color.on-band',
+    id: 'color.on-menubar',
     label: 'Text on the navigation band',
     group: 'color',
     value: { token: 'color.on-inverse' },
