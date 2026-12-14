@@ -32,7 +32,8 @@
 	const across = $derived(count % 4 === 0 ? 4 : count % 3 === 0 ? 3 : Math.min(count, 4));
 	/** The step this page is for: only an exact, non-empty match, so a card on any other page stays a link. */
 	const isHere = (item) => has(current) && typeof item.slug === 'string' && item.slug === current;
-	/** A card goes somewhere when its link has a destination and the card has words to name it by. */
+	/** A card goes somewhere when its link has a destination and the card has a name: its words, or its picture's alt text. */
+	const named = (item) => has(item.title) || has(item.instruction) || (has(item.image) && has(item.image?.alt));
 	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
 </script>
 
@@ -47,7 +48,7 @@
 	{#each items as item (item.id)}
 		{#if steps.includes(item)}
 			{@const here = isHere(item)}
-			{@const linked = !here && goes(item.link) && (has(item.title) || has(item.instruction))}
+			{@const linked = !here && goes(item.link) && named(item)}
 			<li class={['process__step', here && 'process__step--current', linked && 'process__step--linked', so_o?.step, so_oi?.[item.id]?.step]} aria-current={here ? 'step' : undefined}>
 				<SoLink link={linked ? item.link : null} card="div" class="process__card">
 					{#if has(item.image) || (here && has(currentLabel))}
