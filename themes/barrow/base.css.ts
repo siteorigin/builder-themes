@@ -757,6 +757,12 @@ const CART_SKIN = `.so-cart-page {
 .so-cart__title, .so-cart__variant, .so-cart__status { grid-column: 1 / -1; }
 .so-cart__actions { grid-column: 1; margin-block-start: var(--so-space-xs); }
 .so-cart__price { grid-column: 2; align-self: start; display: flex; align-items: center; justify-content: end; min-height: 44px; margin-block-start: var(--so-space-xs); text-align: end; overflow-wrap: anywhere; }
+/* In a cart narrower than a quantity and a price side by side (a small phone, or larger text), the price takes its own
+   row under the quantity, still at the end. Measured in rem, so larger text reaches it sooner. */
+.so-cart { container-type: inline-size; }
+@container (width < 18rem) {
+  .so-cart__price { grid-column: 1 / -1; order: 1; margin-block-start: 0; }
+}
 .so-cart__title { font-weight: 500; overflow-wrap: anywhere; }
 .so-cart__variant {
   justify-self: start; max-width: 100%; padding: 0.125rem var(--so-space-xs); border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt);

@@ -179,23 +179,27 @@ const overlap = (a: Box, b: Box) => Math.min(a.right, b.right) - Math.max(a.left
 const spread = (values: number[]) => Math.max(...values) - Math.min(...values);
 
 /**
- * Each buying line: its price on its quantity's row at the line's inline end, the quantity at the row's start, and no
- * two of the name, option, quantity, remove button and price on top of each other or outside the line.
+ * Each buying line: its price on its quantity's row at the line's inline end, the quantity at the row's start (or, in
+ * a cart too narrow for both, the price on its own row under the quantity, still at the end), and no two of the name,
+ * option, quantity, remove button and price on top of each other or outside the line.
  */
-function expectLinesReadAcross(lines: Measured[], dir: 'ltr' | 'rtl') {
+function expectLinesReadAcross(lines: Measured[], dir: 'ltr' | 'rtl', stacked = false) {
   expect(lines.length).toBeGreaterThan(0);
   for (const l of lines) {
     const price = l.price!;
     const quantity = l.quantity!;
     const middle = (price.top + price.bottom) / 2;
-    expect(middle).toBeGreaterThan(quantity.top);
-    expect(middle).toBeLessThan(quantity.bottom);
+    if (stacked) expect(price.top).toBeGreaterThanOrEqual(quantity.bottom);
+    else {
+      expect(middle).toBeGreaterThan(quantity.top);
+      expect(middle).toBeLessThan(quantity.bottom);
+    }
     if (dir === 'ltr') {
       expect(Math.abs(price.right - l.details.right)).toBeLessThanOrEqual(1);
-      expect(quantity.right).toBeLessThanOrEqual(price.left);
+      if (!stacked) expect(quantity.right).toBeLessThanOrEqual(price.left);
     } else {
       expect(Math.abs(price.left - l.details.left)).toBeLessThanOrEqual(1);
-      expect(quantity.left).toBeGreaterThanOrEqual(price.right);
+      if (!stacked) expect(quantity.left).toBeGreaterThanOrEqual(price.right);
     }
     const parts = [l.title, l.variant, price, quantity, l.remove].filter((b): b is Box => !!b);
     for (const [i, a] of parts.entries()) {
@@ -315,7 +319,8 @@ describe('Barrow’s cart page', () => {
     const full = await band(cartPage(THREE));
     expect(full.background).toBe(full.campaign);
     expect(full.shadow).toContain(full.campaign);
-    expect(full.clip).not.toBe('none');
+    // The band reaches above the title into the page's top padding, and out past the screen's edges.
+    expect(full.clip).toMatch(/^inset\(-\d/);
     const empty = await band(emptyPage);
     expect(empty.background).toBe('rgba(0, 0, 0, 0)');
     expect(empty.shadow).toBe('none');
@@ -324,7 +329,20 @@ describe('Barrow’s cart page', () => {
 
 describe('Barrow’s cart drawer', () => {
   it.for([
-    [320, 'ltr'],
+    [320, ''],
+    [390, 'html { font-size: 200%; }']
+  ] as const)('sets each price under its quantity when the drawer is too narrow for both, at %ipx %s', async ([width, text], ctx) => {
+    if (!browser) return ctx.skip();
+    const page = await draw(width, `<style>${text}</style>${drawer([...LONG, { title: 'Merino crew', variant: '8', price: '123.456.789 ₫', quantity: 100 }])}`);
+    try {
+      expectLinesReadAcross(await measure(page, '.so-cart-drawer'), 'ltr', true);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it.for([
+    [360, 'ltr'],
     [390, 'rtl'],
     [1280, 'ltr']
   ] as const)('stays one compact column, each price at the end of its quantity’s row, at %ipx (%s)', async ([width, dir], ctx) => {
