@@ -75,6 +75,20 @@ describe('the example check', () => {
     expect(lines[0]).toMatch(/^rondo features\.grid services-with-a-pen props\.items\[0\]\.icon: .*"pen" is not an available icon/);
   });
 
+  it('reports a dropped example even when a valid one shares its ID', () => {
+    const valid: AiExample = {
+      id: 'services-shared-id',
+      componentId: 'features.grid',
+      keywords: ['services'],
+      description: 'A valid record',
+      props: { items: [{ icon: 'pen-tool', title: 'Identity design', description: 'A mark and the rules for using it.' }] }
+    };
+    const pen: AiExample = { ...valid, description: 'The same ID, with an icon Studio does not have', props: { items: [{ icon: 'pen', title: 'Identity design', description: 'A mark.' }] } };
+    const lines = withExamples('rondo', [valid, pen], (pack) => reportLines(rejectedExamples(pack, kitStates(pack))));
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^rondo features\.grid services-shared-id props\.items\[0\]\.icon: .*"pen" is not an available icon/);
+  });
+
   it('accepts an example in the explicit context it needs when no kit tried offers it', () => {
     const foundation = packs.find((p) => p.id === 'foundation')!;
     const feed = foundation.components.find((c) => c.category !== 'shell' && c.insertAs !== 'element' && listsEntries(c));

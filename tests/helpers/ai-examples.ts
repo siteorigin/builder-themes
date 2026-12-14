@@ -22,7 +22,7 @@ export interface ExampleRejection {
   pack: string;
   componentId: string;
   example: string;
-  /** Each rejected field and Studio's reason, from the first state tried. */
+  /** Each rejected field and Studio's reason, with the states it was rejected in. */
   fields: Array<{ field: string; message: string }>;
 }
 
@@ -39,8 +39,15 @@ export function whyLeftOut(state: ProjectState, ex: AiExample): Array<{ field: s
 }
 
 /**
- * The examples of `pack` that no state offers. `contexts` adds states for named examples (by example ID) that need
- * something no kit of the theme has.
+ * Whether Studio offers this very record in `state`. `examplesFor` hands back the theme's own record, or a copy placed
+ * in a host section that keeps its props, so a match by ID alone would let a valid record hide another with its ID.
+ */
+const offers = (state: ProjectState, ex: AiExample) =>
+  examplesFor(state, ex.componentId).some((e) => e.id === ex.id && e.props === ex.props);
+
+/**
+ * The examples of `pack` that no state offers. `pack` must be the registered pack whose examples Studio reads.
+ * `contexts` adds states for named examples (by example ID) that need something no kit of the theme has.
  */
 export function rejectedExamples(
   pack: ThemePack,
@@ -50,16 +57,21 @@ export function rejectedExamples(
   const out: ExampleRejection[] = [];
   for (const ex of pack.aiProfile.examples ?? []) {
     const tried = [...states, ...(contexts[ex.id] ?? [])];
-    const offered = tried.some(({ state }) => examplesFor(state, ex.componentId).some((e) => e.id === ex.id));
-    if (offered) continue;
-    const first = tried[0];
-    const fields = first ? whyLeftOut(first.state, ex) : [{ field: 'state', message: 'no state to offer it in' }];
-    out.push({
-      pack: pack.id,
-      componentId: ex.componentId,
-      example: ex.id,
-      fields: fields.length ? fields.map((f) => ({ ...f, message: `${f.message} (${first!.name})` })) : [{ field: '?', message: `left out of every state tried (${tried.map((s) => s.name).join(', ')})` }]
-    });
+    if (tried.some(({ state }) => offers(state, ex))) continue;
+    // Each distinct reason, with every state that gave it: the kit an example was written for may fail differently.
+    const reasons = new Map<string, { field: string; message: string; where: string[] }>();
+    for (const { name, state } of tried) {
+      const found = whyLeftOut(state, ex);
+      for (const f of found.length ? found : [{ field: '?', message: 'left out by examplesFor for no reason the check repeats' }]) {
+        const key = `${f.field}\0${f.message}`;
+        if (!reasons.has(key)) reasons.set(key, { ...f, where: [] });
+        reasons.get(key)!.where.push(name);
+      }
+    }
+    const fields = tried.length
+      ? [...reasons.values()].map((r) => ({ field: r.field, message: `${r.message} (${r.where.join(', ')})` }))
+      : [{ field: 'state', message: 'no state to offer it in' }];
+    out.push({ pack: pack.id, componentId: ex.componentId, example: ex.id, fields });
   }
   return out;
 }
