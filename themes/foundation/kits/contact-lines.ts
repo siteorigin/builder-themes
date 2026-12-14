@@ -5,7 +5,7 @@
  * footer's do. Plain links and texts would keep the samples: Studio leaves what an author typed into them alone.
  */
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import type { InstanceNode, LinkValue, ResponsiveStyles } from '@shared/types';
+import type { InstanceNode, ItemStyles, LinkValue, ResponsiveStyles } from '@shared/types';
 import { SAMPLE_CONTACT } from '@shared/sample-contact';
 
 export type ContactLine = 'phone' | 'email' | 'address' | 'hours';
@@ -50,14 +50,12 @@ export function contactLines(b: ContentBuilder, lines: ContactLine[], { layout, 
     },
     { variant: { layout, ...(tone ? { tone } : {}) }, name, overrides }
   );
-  const each = (styles: Partial<Record<ContactLine, ResponsiveStyles>> | undefined) =>
-    styles && { list: 'items', items: Object.fromEntries(lines.flatMap((line) => (styles[line] ? [[line, styles[line]]] : []))) };
-  const itemOverrides = Object.fromEntries(
-    [
-      ['value', each(values)],
-      ['method', each(rows)]
-    ].filter(([, styles]) => styles)
-  );
+  const itemOverrides: Record<string, ItemStyles> = {};
+  for (const [part, styles] of [['value', values], ['method', rows]] as const) {
+    const items: Record<string, ResponsiveStyles> = {};
+    for (const line of lines) if (styles?.[line]) items[line] = styles[line];
+    if (Object.keys(items).length) itemOverrides[part] = { list: 'items', items };
+  }
   if (Object.keys(itemOverrides).length) (b.nodes[id] as InstanceNode).itemOverrides = itemOverrides;
   return id;
 }
