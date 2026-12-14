@@ -26,7 +26,7 @@ export const VANTAGE_MEDIA: PackMediaSource[] = [
   // Morrow Cycle Co.: bikes, workshop and rides
   photo('morrow-horizon', 'The shop', 'Bicycles hanging in a row along a white brick wall, a bike on a repair stand by a workbench'),
   photo('morrow-hub', 'Hub', 'Close up of a polished wheel hub with its spokes laced around it'),
-  photo('morrow-truing', 'Truing a wheel on the stand', 'A mechanic turning a spoke key on a wheel held in a blue repair stand'),
+  photo('morrow-truing', 'Truing a wheel on the stand', 'A hand turning a red spoke key on a spoke nipple at the rim of a wheel held in a blue repair stand'),
   photo('morrow-workshop', 'Truing a wheel', 'A mechanic in a canvas apron truing a wheel in a truing stand'),
   photo('morrow-ride', 'Saturday ride', 'Five cyclists riding single file along a quiet country lane between hedgerows'),
   // The Saturday School: classes for children and adults
