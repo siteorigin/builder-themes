@@ -169,93 +169,6 @@
 		"secondaryLabel",
 		"image"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "content",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
-									"kind": "element",
-									"id": "actions",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -413,6 +326,17 @@
 				"radius",
 				"shadow"
 			]
+		}
+	},
+	"slots": {
+		"supplement": {
+			"label": "Supporting block",
+			"description": "One block under the words and buttons, beside the picture: Key facts, or a Feature card for a project.",
+			"componentIds": [
+				"block.facts",
+				"block.feature"
+			],
+			"max": 1
 		}
 	},
 	"handles": [
