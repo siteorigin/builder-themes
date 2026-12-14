@@ -34,6 +34,15 @@ export const SERVICE_FIELDS = {
   ...next
 };
 
+// A work page can be just an image and its story. Price lines belong to the work, never to a separate page.
+const WORK_FIELDS = {
+  ...SERVICE_FIELDS,
+  price: text('Price', 'The price including quantity and unit, for example “25 copies from $9 each”. Leave all price fields blank for a portfolio.'),
+  secondPrice: text('Second price', 'Another quantity and its unit price, if applicable.'),
+  thirdPrice: text('Third price', 'A further quantity and its unit price, if applicable.'),
+  basis: text('Price basis', 'Describe the specification these prices cover and what costs extra.')
+};
+
 export const COURSE_FIELDS = {
   level: text('Prerequisites', 'Skills needed, or “No experience needed”. In Cards and lists → Excerpt, describe what you make and the materials included.'),
   when: text('When', 'Date, year and start time, such as “16 Jan 2027, 10 am”. Shown in both directories and in bold on the course page.'),
@@ -54,7 +63,7 @@ export function offerCollection(o: {
   name: string;
   singularName: string;
   route: string;
-  kind: 'service' | 'course';
+  kind: 'service' | 'work' | 'course';
   description: string;
   entries: Entry[];
 }): KitCollection {
@@ -66,7 +75,7 @@ export function offerCollection(o: {
       route: o.route,
       kind: 'structured',
       description: o.description,
-      fields: o.kind === 'service' ? SERVICE_FIELDS : COURSE_FIELDS,
+      fields: o.kind === 'work' ? WORK_FIELDS : o.kind === 'service' ? SERVICE_FIELDS : COURSE_FIELDS,
       pages: { detail: true, archive: false }
     } as KitCollection['settings'],
     entryLayout: o.kind,

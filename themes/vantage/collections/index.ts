@@ -78,6 +78,46 @@ export const SERVICE_LAYOUT = collectionLayout(
   }
 );
 
+/**
+ * A complete view of a piece alongside the materials, process and optional prices. Keep the owner’s original
+ * proportions. At phone width put the decision before the photograph, even for a very tall print.
+ */
+export const WORK_LAYOUT = collectionLayout(
+  {
+    id: 'work', name: 'Work and materials', target: 'entry', kind: 'structured',
+    description: 'A complete picture beside the story of the work, with optional prices for different quantities and a way to commission a piece.',
+    tags: ['portfolio', 'work', 'commission', 'service', 'prices']
+  },
+  (b) => {
+    const intro = b.place('intro.page', {
+      eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, headingLevel: 'h1', turn: '',
+      lead: { $entry: 'excerpt' }, showBreadcrumbs: true, detailFact: { $entry: 'field.fact' }, ...nextStep
+    } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const prices = ['price', 'secondPrice', 'thirdPrice'].map((key, index) =>
+      b.text('price-' + index, 'p', { $entry: 'field.' + key } as never, {
+        name: 'Price ' + (index + 1), when: { $entry: 'field.' + key } as never,
+        styles: { base: { textStyle: tok('text.h3'), paddingBlock: tok('space.md'), borderBlockEnd: tok('border.default'), customCss: 'margin: 0; font-variant-numeric: tabular-nums' } }
+      })
+    );
+    const copy = b.el('copy', 'div', { name: 'Terms and process', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.reading'), customCss: 'min-width: 0' } } }, [
+      b.el('prices', 'div', { name: 'Prices', collapseEmpty: true }, prices),
+      b.text('basis', 'p', { $entry: 'field.basis' }, { name: 'Price basis', when: { $entry: 'field.basis' }, styles: { textStyle: tok('text.small'), customCss: 'margin: 0' } }),
+      b.rich('body', { $entry: 'body' }, { name: 'Process', when: { $entry: 'body' } })
+    ]);
+    const picture = b.image('work-picture', { $entry: 'featuredImage' }, {
+      name: 'Complete work', when: { $entry: 'featuredImage' },
+      styles: { base: { width: 'fill', objectFit: 'contain', customCss: 'height: auto; max-height: 80svh' } }
+    });
+    const work = b.el('work', 'div', { name: 'Work and materials', collapseEmpty: true, styles: {
+      base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
+    } }, [b.el('measure', 'div', { name: 'Work width', collapseEmpty: true, styles: {
+      base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
+      tablet: { gridTemplate: 'minmax(0, 1fr)' }, phone: { gridTemplate: 'minmax(0, 1fr)' }
+    } }, [copy, picture])]);
+    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, neighbours(b)])];
+  }
+);
+
 /** A dated course. The tutor is a reference and the optional practice sheet comes from the course itself. */
 export const COURSE_LAYOUT = collectionLayout(
   {
@@ -202,4 +242,4 @@ export const DIRECTORY_LAYOUT = collectionLayout(
   }
 );
 
-export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];
+export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, WORK_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];
