@@ -165,8 +165,10 @@ address, cite { font-style: normal; }
 :where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
 /* Dark and brand sections supply the ink for links, buttons and focus outlines. */
 ${SURFACES}
-/* Let the outline follow the actual corners of a pill, picture or field, including corners the site changed. */
-:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
+/* Let the outline follow the actual corners of a pill, picture or field, including corners the site changed. The
+   offset weighs nothing, so an element's own stands: a published page's rules can load before these. */
+:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); }
+:where(:focus-visible) { outline-offset: 3px; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
