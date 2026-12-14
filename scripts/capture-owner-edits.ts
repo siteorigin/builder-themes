@@ -153,17 +153,27 @@ export async function ownerEditProject<M>(root: string, subject: OwnerEditSubjec
   return { state: reloaded, cases };
 }
 
-/** CSS as compared here: without its font faces, which follow the site's content, and with its spacing collapsed. */
-const sheetText = (css: string) =>
+/** A stylesheet as the pieces between its font faces, which follow the site's content: each exactly as generated. */
+const pieces = (css: string) =>
   css
-    .replace(/@font-face\s*\{[^}]*\}/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .split(/@font-face\s*\{[^}]*\}/)
+    .map((piece) => piece.trim())
+    .filter(Boolean);
+/** Whether `html` holds every piece of a stylesheet, in order. */
+const holds = (html: string, sheet: string[]) => {
+  let at = 0;
+  for (const piece of sheet) {
+    const found = html.indexOf(piece, at);
+    if (found < 0) return false;
+    at = found + piece.length;
+  }
+  return true;
+};
 
-/** What a blank site on `themeId` is drawn with: its tokens.css and its base styles, theme.css, each whole. */
-function siteSheets(themeId: string): { tokens: string; theme: string } {
+/** What a blank site on `themeId` is drawn with: its tokens.css and its base styles, theme.css. */
+function siteSheets(themeId: string): { tokens: string[]; theme: string[] } {
   const files = generateProject(createStarterState('blank', 'Owner Edits', false, themeId));
-  return { tokens: sheetText(files.get(`${STYLES_DIR}/tokens.css`) ?? ''), theme: sheetText(files.get(`${STYLES_DIR}/theme.css`) ?? '') };
+  return { tokens: pieces(files.get(`${STYLES_DIR}/tokens.css`) ?? ''), theme: pieces(files.get(`${STYLES_DIR}/theme.css`) ?? '') };
 }
 
 /**
@@ -177,10 +187,10 @@ export async function checkOwnerEdits<M>(root: string, browser: Browser, subject
   const problems: string[] = [];
   // The pages draw with the host's tokens and base styles, and never the source theme's own stylesheet.
   const own = siteSheets(hostId);
-  if (!own.tokens || !own.theme) throw new Error(`${hostId}: a blank site is generated without its tokens or base styles.`);
-  const foreign = sourceId === hostId ? undefined : siteSheets(sourceId).theme;
+  if (!own.tokens.length || !own.theme.length) throw new Error(`${hostId}: a blank site is generated without its tokens or base styles.`);
+  const foreign = sourceId === hostId ? undefined : siteSheets(sourceId).theme.join('\n');
   // Only a source stylesheet the host's own does not already contain can tell the two apart.
-  const telling = foreign && !own.theme.includes(foreign) ? foreign : undefined;
+  const telling = foreign && !own.theme.join('\n').includes(foreign) ? foreign : undefined;
   const rendered = await renderCases(project).catch((error: unknown) => {
     throw new Error(`${where(subject, hostId, subject.cases.map((c) => c.name).join(', '))}: the pages read back do not render: ${message(error)}`);
   });
@@ -201,10 +211,9 @@ export async function checkOwnerEdits<M>(root: string, browser: Browser, subject
         }
       })();
       if (html === undefined) continue;
-      const drawn = sheetText(html);
       for (const [sheet, name] of [[own.tokens, 'tokens'], [own.theme, 'base styles']] as const)
-        if (!drawn.includes(sheet)) problems.push(`${where(subject, hostId, c.name)}: the page is not drawn with ${hostId}'s ${name}.`);
-      if (telling && drawn.includes(telling)) problems.push(`${where(subject, hostId, c.name)}: the page loads ${sourceId}'s stylesheet.`);
+        if (!holds(html, sheet)) problems.push(`${where(subject, hostId, c.name)}: the page is not drawn with ${hostId}'s ${name}.`);
+      if (telling && html.includes(telling)) problems.push(`${where(subject, hostId, c.name)}: the page loads ${sourceId}'s stylesheet.`);
       const expect = subject.cases[i].expect;
       const widths = [...new Set(expect.flatMap((e) => e.widths))].sort((a, b) => a - b);
       for (const width of widths) {

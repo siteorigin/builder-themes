@@ -98,7 +98,7 @@ const HELPERS = `
         const w = (within || el).getBoundingClientRect();
         if (r.left < w.left - 1 || r.right > w.right + 1 || r.top + r.height / 2 < w.top || r.top + r.height / 2 > w.bottom) return 'spills out of its box';
         const hit = document.elementFromPoint(...centre(r));
-        if (!hit || !el.contains(hit)) return 'hidden, cut off or covered';
+        if (!hit || !el.contains(hit) || !opaque(hit)) return 'hidden, cut off or covered';
       }
     }
     return '';
@@ -108,11 +108,11 @@ const HELPERS = `
     into(el.getBoundingClientRect());
     const r = el.getBoundingClientRect();
     const [x, y] = centre(r);
-    const inset = Math.min(3, r.width / 4, r.height / 4);
+    const inset = Math.min(1, r.width / 4, r.height / 4);
     return [[x, y], [x, r.top + inset], [x, r.bottom - inset], [r.left + inset, y], [r.right - inset, y]].every(([px, py]) => { const hit = document.elementFromPoint(px, py); return !!hit && el.contains(hit); });
   };
-  // Whether nothing between the element and \`until\` makes it fully transparent.
-  const opaque = (el, until) => { for (let e = el; e && e !== until; e = e.parentElement) if (getComputedStyle(e).opacity === '0') return false; return true; };
+  // Whether nothing from the element up to the page makes it fully transparent.
+  const opaque = (el) => { for (let e = el; e; e = e.parentElement) if (getComputedStyle(e).opacity === '0') return false; return true; };
   const overflow = Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth);
 `;
 const measure = <M>(body: string) => (page: Page) => page.evaluate(`(() => {${HELPERS}${body}})()`) as Promise<M>;
@@ -167,7 +167,7 @@ const measureSheet = measure<Sheet>(`
       return {
         shown: shown(panel),
         box: box(panel),
-        pictures: [...panel.querySelectorAll('img')].map((img) => ({ alt: img.alt, src: img.currentSrc, loaded: img.complete && img.naturalWidth > 0, shown: shown(img) && opaque(img, root) })),
+        pictures: [...panel.querySelectorAll('img')].map((img) => ({ alt: img.alt, src: img.currentSrc && new URL(img.currentSrc).pathname, loaded: img.complete && img.naturalWidth > 0, shown: shown(img) && opaque(img) })),
         plates: panel.querySelectorAll('.floorplan__plate').length,
         plaqueShown: shown(panel.querySelector('.floorplan__plaque')),
         name: (panel.querySelector('.floorplan__name') || { textContent: '' }).textContent.trim(),
