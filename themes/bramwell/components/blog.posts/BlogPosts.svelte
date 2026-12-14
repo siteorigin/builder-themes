@@ -57,8 +57,8 @@
 	const shape = $derived(SHAPES.includes(imageShape) ? imageShape :
 		imageShape === 'original' || variant_layout === 'masonry' ? 'original' : '3/2');
 	const more = $derived(showReadMore && has(readMoreLabel));
-	/** A hand-picked publication with no destination yet: shown while editing, left off the published page. */
-	const unlinked = (item) => manual && so_editing && !has(item.pageLink);
+	/** A hand-picked publication with a title but no destination yet: shown while editing, left off the published page. */
+	const unlinked = (item) => manual && so_editing && has(item.title) && !has(item.pageLink);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 	const sizes = (first) => {

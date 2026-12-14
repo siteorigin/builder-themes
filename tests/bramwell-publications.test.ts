@@ -55,11 +55,36 @@ function placed(s: ProjectState, component: string): { owner: OwnerRef; pageId: 
 const asksFor = (s: ProjectState) =>
   coreValidation(s).core.filter((d) => d.code === 'PROP_REQUIRED_EMPTY' || d.code === 'PROP_REQUIRED_MAYBE_EMPTY').map((d) => d.message);
 
-/** The published page the placement is on, as HTML. */
-async function published(s: ProjectState, pageId: string): Promise<string> {
-  const [html] = await renderSitePages(generateProject(s), s, [pageId]);
+/** Each component's root class: its one section, which it leaves out of a published page when it has nothing to show. */
+const ROOT = { 'blog.posts': 'posts', 'blog.featured': 'featured-post' } as const;
+const NOTE = 'Choose a link to show this publication on the website.';
+const TITLE = 'A note from the practice';
+
+/**
+ * The page the placement is on, as HTML: as published, or with the component drawn as the editor's preview draws it
+ * in Edit, where its placement passes it `so_editing` true (a published page passes none).
+ */
+async function rendered(s: ProjectState, pageId: string, component: keyof typeof ROOT, editing = false): Promise<string> {
+  const files = generateProject(s);
+  if (editing) {
+    const own = [...files].filter(([, source]) => source.includes(`'${ROOT[component]}',`) && /^\t\tso_editing,$/m.test(source));
+    if (own.length !== 1) throw new Error(`found ${own.length} sources of ${component} to draw in Edit`);
+    files.set(own[0][0], own[0][1].replace(/^\t\tso_editing,$/m, '\t\tso_editing = true,'));
+  }
+  const [html] = await renderSitePages(files, s, [pageId]);
   return html;
 }
+
+/** The component's section in a rendered page, or undefined when the page leaves it out. */
+const section = (html: string, component: keyof typeof ROOT) =>
+  new RegExp(`<section\\b[^>]*\\bclass="${ROOT[component]}\\s[^"]*"[\\s\\S]*?</section>`).exec(html)?.[0];
+
+/** Each link in a piece of HTML: its own href, and its text. */
+const links = (html: string) =>
+  [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attrs, inner]) => ({
+    href: /(?:^|\s)href="([^"]*)"/.exec(attrs)?.[1],
+    text: inner.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
+  }));
 
 describe("Bramwell's reading lists", () => {
   describe.each(KITS)('the %s kit', (kit, component) => {
@@ -71,7 +96,9 @@ describe("Bramwell's reading lists", () => {
 
     it('still asks for nothing once the site has a description and is generated', () => {
       const s = applyOperations(site(kit), [{ type: 'site.update', description: 'Advice for owner-led businesses.' }]).state;
-      expect(generateProject(s).size).toBeGreaterThan(0);
+      expect(s.site.description).toBe('Advice for owner-led businesses.');
+      const { pageId } = placed(s, component);
+      expect(generateProject(s).has(`src/routes${s.pages[pageId].route}+page.svelte`)).toBe(true);
       expect(asksFor(s)).toEqual([]);
     });
   });
@@ -80,48 +107,60 @@ describe("Bramwell's reading lists", () => {
     ['consultant', 'blog.posts'],
     ['law-firm', 'blog.featured']
   ] as const)('on the %s kit, %s', (kit, component) => {
-    it('lists the collection’s entries, each linked to its own page', async () => {
+    it('lists the collection’s entries, each title linked to its own page', async () => {
       const s = site(kit);
       const { node, pageId } = placed(s, component);
       expect(node.props.manual ?? false).toBe(false);
-      const html = await published(s, pageId);
       const collection = s.collections[node.props.collection as string];
-      const linked = Object.values(collection.entries).filter((e) => html.includes(`href="${entryRoute(collection, e)}"`) && html.includes(e.title));
-      expect(linked.length).toBeGreaterThan(0);
+      const routes = new Map(Object.values(collection.entries).map((e) => [entryRoute(collection, e), e.title]));
+      const shown = links(section(await rendered(s, pageId, component), component) ?? '');
+      expect(shown).toHaveLength(component === 'blog.posts' ? Math.min(node.props.count as number, routes.size) : 1);
+      for (const { href, text } of shown) expect(routes.get(href)).toBe(text);
     });
 
-    it('takes a hand-picked list from empty, to a new publication, to one with a page, without asking for anything', async () => {
+    it('takes a hand-picked list from empty, to a new publication, to one with a page and back, without asking for anything', async () => {
       const start = site(kit);
       const { owner, node, pageId } = placed(start, component);
       const at = { owner, nodeId: node.id };
+      const selection = (s: ProjectState) => (s.pages[pageId].nodes[node.id] as InstanceNode).props.selection;
+      // The section is on the page as the kit makes it.
+      expect(section(await rendered(start, pageId, component), component)).toBeDefined();
 
-      // An empty selection: nothing to fill in, and nothing of it published.
+      // An empty selection: nothing to fill in, no collection entries in its place, and no section published.
       const empty = applyOperations(start, [{ type: 'instance.setProp', ...at, prop: 'manual', value: true }]).state;
+      expect(selection(empty) ?? []).toEqual([]);
       expect(asksFor(empty)).toEqual([]);
-      expect(await published(empty, pageId)).not.toContain('A note from the practice');
+      expect(section(await rendered(empty, pageId, component), component)).toBeUndefined();
 
-      // A new publication starts with the sample title and no destination: it is accepted, asks for nothing, and is
-      // left off the published page until it has one.
+      // A new publication starts with the sample title and no destination: it is accepted and asks for nothing. The
+      // editor shows it with a note asking for a link, and the published page leaves it off until it has one.
       const added = applyOperations(empty, [{ type: 'instance.listInsert', ...at, prop: 'selection' }]);
       const itemId = (added.results[0] as { itemId: string }).itemId;
-      const item = (added.state.pages[pageId].nodes[node.id] as InstanceNode).props.selection as Array<Record<string, unknown>>;
-      expect(item).toEqual([expect.objectContaining({ id: itemId, title: 'A note from the practice', pageLink: { type: 'none', target: '' } })]);
+      expect(selection(added.state)).toEqual([expect.objectContaining({ id: itemId, title: TITLE, pageLink: { type: 'none', target: '' } })]);
       expect(asksFor(added.state)).toEqual([]);
-      expect(await published(added.state, pageId)).not.toContain('A note from the practice');
+      expect(section(await rendered(added.state, pageId, component), component)).toBeUndefined();
+      const editing = section(await rendered(added.state, pageId, component, true), component) ?? '';
+      expect(editing).toContain(TITLE);
+      expect(editing).toContain(NOTE);
 
-      // Given a page, it links there.
-      const contact = Object.values(added.state.pages).find((p) => p.route === '/contact/')!;
+      // Given a page, its title links there, and the note goes.
+      const about = Object.values(added.state.pages).find((p) => p.route !== '/' && p.id !== pageId)!;
       const linked = applyOperations(added.state, [
-        { type: 'instance.setProp', ...at, prop: 'selection', itemId, field: 'pageLink', value: { type: 'page', target: contact.id } }
+        { type: 'instance.setProp', ...at, prop: 'selection', itemId, field: 'pageLink', value: { type: 'page', target: about.id } }
       ]).state;
       expect(asksFor(linked)).toEqual([]);
-      expect(await published(linked, pageId)).toMatch(new RegExp(`href="${contact.route}"[^>]*>(?:(?!</a>)[\\s\\S])*A note from the practice`));
+      expect(links(section(await rendered(linked, pageId, component), component) ?? '')).toEqual([{ href: about.route, text: TITLE }]);
+      expect(section(await rendered(linked, pageId, component, true), component)).not.toContain(NOTE);
 
-      // Clearing the destination again is allowed, and takes it off the published page.
+      // Clearing the destination again is allowed: the publication keeps its title, asks for nothing, is left off the
+      // published page, and has its note again in the editor.
       const cleared = applyOperations(linked, [
         { type: 'instance.setProp', ...at, prop: 'selection', itemId, field: 'pageLink', value: { type: 'none', target: '' } }
       ]).state;
-      expect(await published(cleared, pageId)).not.toContain('A note from the practice');
+      expect(selection(cleared)).toEqual([expect.objectContaining({ id: itemId, title: TITLE, pageLink: { type: 'none', target: '' } })]);
+      expect(asksFor(cleared)).toEqual([]);
+      expect(section(await rendered(cleared, pageId, component), component)).toBeUndefined();
+      expect(section(await rendered(cleared, pageId, component, true), component)).toContain(NOTE);
     });
   });
 });

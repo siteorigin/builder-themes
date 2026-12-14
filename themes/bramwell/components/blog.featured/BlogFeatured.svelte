@@ -84,7 +84,7 @@
 							{#if manual}<span data-so-text={so_text?.('selection.title', item.id)}>{item.title}</span>{:else}{item.title}{/if}
 						</SoLink>
 					</svelte:element>
-					{#if manual && so_editing && !has(item.pageLink)}
+					{#if manual && so_editing && has(item.title) && !has(item.pageLink)}
 						<p class="featured-post__note">Choose a link to show this publication on the website.</p>
 					{/if}
 					{#if dated || authored}
