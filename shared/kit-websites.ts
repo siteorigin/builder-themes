@@ -21,7 +21,7 @@
  * pull request shard's kits (shared/theme-reach.ts). `npm run test:kit-websites` (scripts/test-kit-websites.ts) proves
  * it on real builds, a broken one among them; tests/kit-websites.test.ts covers the rest without building anything.
  */
-import { spawn, type ChildProcess } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
@@ -233,67 +233,17 @@ export async function failingStylesheet(dir: string, output: string): Promise<st
   return undefined;
 }
 
-/** The commands running now, each with what stops it: stopped too when this process is interrupted. */
-const running = new Set<() => void>();
-
-/**
- * While any command runs, an interrupt (Ctrl-C) or a request to stop stops it too, since it runs in a process group
- * of its own that the interrupt never reaches; then the signal is raised again with this listener gone, so the host
- * script ends as it would have. With nothing running, no listener is left behind.
- */
-const onSignal = (signal: NodeJS.Signals) => {
-  running.forEach((stop) => stop());
-  running.clear();
-  watchSignals();
-  process.kill(process.pid, signal);
-};
-const onInterrupt = () => onSignal('SIGINT');
-const onTerminate = () => onSignal('SIGTERM');
-const onExit = () => running.forEach((stop) => stop());
-function watchSignals(): void {
-  const on = running.size > 0;
-  for (const [event, listener] of [['SIGINT', onInterrupt], ['SIGTERM', onTerminate], ['exit', onExit]] as const) {
-    process.off(event, listener);
-    if (on) process.on(event, listener);
-  }
-}
-
-/** Stop `child` and everything it started: its process group on POSIX, its tree on Windows, and it alone when that fails. */
-function stopTree(child: ChildProcess): void {
-  if (child.pid === undefined) return;
-  const alone = () => {
-    try {
-      child.kill('SIGKILL');
-    } catch {
-      /* already gone */
-    }
-  };
-  try {
-    if (process.platform === 'win32') {
-      const taskkill = spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-      taskkill.on('error', alone);
-      taskkill.on('exit', (code) => code !== 0 && alone());
-    } else process.kill(-child.pid, 'SIGKILL');
-  } catch {
-    alone();
-  }
-}
-
 /**
  * Run a command to the end, its output into `log`: resolves its exit code, or null when it was stopped for taking
- * too long. Stopped, it is given a few seconds to go, and then let go of, so it holds neither the result nor this
- * process.
+ * too long. It stays in this process's group, so an interrupt (Ctrl-C) reaches it as it reaches the script that
+ * started it; the template's build is Vite itself, a child of no shell, so stopping it stops the build. Stopped for
+ * its time, it is given a few seconds to go, then let go of, so it holds neither the result nor this process.
  */
 function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEnv, log: string, timeoutMs: number): Promise<number | null> {
   return new Promise((done) => {
     mkdirSync(dirname(log), { recursive: true });
     const out = createWriteStream(log);
-    const win = process.platform === 'win32';
-    // Its own process group on POSIX, so stopping it stops whatever it started too.
-    const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], detached: !win, shell: win && command === 'npm' });
-    const stop = () => stopTree(child);
-    running.add(stop);
-    watchSignals();
+    const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' && command === 'npm' });
     child.stdout.pipe(out, { end: false });
     child.stderr.pipe(out, { end: false });
     let timedOut = false;
@@ -302,16 +252,17 @@ function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEn
     const finish = (code: number | null) => {
       if (settled) return;
       settled = true;
-      running.delete(stop);
-      watchSignals();
       timers.forEach(clearTimeout);
       out.end(() => done(timedOut ? null : code));
     };
     timers.push(
       setTimeout(() => {
         timedOut = true;
-        stop();
-        // A tree that would not stop, or streams a grandchild still holds, holds neither the check nor this process.
+        try {
+          child.kill('SIGKILL');
+        } catch {
+          /* already gone, or cannot be stopped: let go of below */
+        }
         timers.push(
           setTimeout(() => {
             child.stdout.destroy();
@@ -324,7 +275,8 @@ function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEn
     );
     child.on('error', (e) => {
       out.write(`\n${e.message}\n`);
-      finish(1);
+      // Once it is out of time, only its going (or the grace period) settles it.
+      if (!timedOut) finish(1);
     });
     // `close`, not `exit`: both streams have ended, so the log holds everything it printed.
     child.on('close', (code) => finish(code ?? 1));

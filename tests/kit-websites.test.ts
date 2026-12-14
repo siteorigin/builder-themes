@@ -172,7 +172,8 @@ describe("the editor's own markup in a built website", () => {
     put('build/_app/immutable/chunks/b.js', 'export const y = 1;');
     put('build/notes.txt', 'data-so-node="n2"');
     put('build/contact/index.html', '<form data-so-part="form">Contact</form>');
-    expect(editorMarkupIn(dir)).toEqual(['build/_app/immutable/chunks/a.js', 'build/about/index.html', 'build/contact/index.html']);
+    put('build/_app/immutable/nodes/3.js', 'const t = `<div data-so-part="card">`;');
+    expect(editorMarkupIn(dir)).toEqual(['build/_app/immutable/chunks/a.js', 'build/_app/immutable/nodes/3.js', 'build/about/index.html', 'build/contact/index.html']);
   });
 });
 
@@ -185,7 +186,7 @@ describe('the release', () => {
     const record = build.indexOf("writeFileSync(join(dir, 'build.json')");
     expect(gate).toBeLessThan(record);
     // Awaited as it is: a failure is not caught on the way to the record.
-    expect(build.slice(gate, record)).not.toMatch(/\.catch\(|try\s*\{/);
+    expect(build.slice(gate, record)).not.toMatch(/\.catch\s*\(|\.then\s*\(|try\s*\{/);
   });
 });
 
