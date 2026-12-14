@@ -7,8 +7,7 @@
  * - courses (a class or a course): level, when, where, how long, the fee, who teaches it, and the next step.
  *
  * Entries have pages of their own under the directory page's address and no index of their own: the directory page
- * is the index, and an entry's breadcrumb leads back to it. They are listed in the collection's own order, which the
- * owner changes by dragging.
+ * is the index, and an entry's breadcrumb leads back to it. Courses follow their start times. Other lists keep collection order.
  */
 import type { KitCollection } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
@@ -52,7 +51,7 @@ const WORK_FIELDS = {
 
 export const COURSE_FIELDS = {
   level: text('Prerequisites', 'Skills needed, or “No experience needed”. In Cards and lists → Excerpt, describe what you make and the materials included.'),
-  when: text('When', 'Date, year and start time, such as “16 Jan 2027, 10 am”. Shown in the directories and the session details.'),
+  when: { type: 'date', time: true, label: 'When', description: 'Check the tutor and room are free for the whole session. Home, Courses and tutor pages list the earliest start first. Check the new order after a move.' },
   place: text('Where', 'The room or meeting point.'),
   duration: text('How long', 'Such as “3 hours”.'),
   fee: text('Fee', 'The full session fee, including materials.'),
@@ -93,15 +92,15 @@ export function offerCollection(o: {
 
 
 /**
- * Connect a placed list to a collection's published entries, in the collection's own order. The section keeps its
+ * Connect a placed list to a collection's published entries, in collection order unless a field sets the sequence. The section keeps its
  * authored rows for previews and for the day it is disconnected. `empty` is what the list says with no entry
  * published (BRIEF: empty states): one line naming the kit's own page or channel to ask through, since each kit's is
  * different.
  */
-export function connectList(b: ContentBuilder, id: string, collectionId: string, fields: ListConnection['fields'], o: { prop?: string; limit?: number; empty: string }): string {
+export function connectList(b: ContentBuilder, id: string, collectionId: string, fields: ListConnection['fields'], o: { prop?: string; limit?: number; sortBy?: string; empty: string }): string {
   const node = b.nodes[id];
   if (node?.kind !== 'instance') throw new Error(`Expected a placed section at ${id}`);
-  const query = { collectionId, sort: [{ field: 'entryOrder', direction: 'asc' as const }], ...(o.limit ? { limit: o.limit } : {}) };
+  const query = { collectionId, sort: [{ field: o.sortBy ?? 'entryOrder', direction: 'asc' as const }], ...(o.limit ? { limit: o.limit } : {}) };
   node.listSources = { ...node.listSources, [o.prop ?? 'items']: { query, fields, empty: o.empty } };
   return id;
 }

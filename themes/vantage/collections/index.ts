@@ -192,7 +192,7 @@ export const TUTOR_LAYOUT = collectionLayout(
     const profile = column(b, [b.rich('body', { $entry: 'body' }, { name: 'About the tutor', when: { $entry: 'body' } })]);
     const courses = connectList(b, b.place('features.grid', {
       eyebrow: '', heading: 'Courses with this tutor', lead: '', items: [], visual: 'pictures', relatedSlug: { $entry: 'slug' }
-    }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { empty: 'No dates are listed yet.' });
+    }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: 'No dates are listed yet.' });
     return [intro, profile, courses, neighbours(b)];
   }
 );
