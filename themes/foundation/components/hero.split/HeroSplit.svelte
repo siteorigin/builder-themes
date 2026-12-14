@@ -189,6 +189,8 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
+		/* Line breaks typed into the field are meant: hours, an address. Long lines still wrap. */
+		white-space: pre-line;
 	}
 	:where(.hero--tone-muted) .hero__lead {
 		color: var(--so-color-text);

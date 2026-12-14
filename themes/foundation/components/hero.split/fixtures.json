@@ -1068,5 +1068,11 @@
     },
     "variants": { "layout": "default", "tone": "default" },
     "overrides": { "container": { "base": { "var:copyShare": 8 } } }
+  },
+  "opening-hours": {
+    "props": {
+      "lead": "Mon – Fri 9–5\nSat 10–2\nSun closed\n\nVisits outside these hours are arranged by appointment, so call or write and we will find a time that suits you.",
+      "image": { "assetId": "@media:hero", "alt": "A bright living room with oak furniture and linen curtains" }
+    }
   }
 }
