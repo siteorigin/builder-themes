@@ -63,7 +63,7 @@
 
 <section
 	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, `menu--style-${priceStyle}`, `menu--leader-${leader}`, so_o?.root, className]}
-	hidden={!so_editing && !hasIntro && !groups.length && !has(note)}
+	hidden={!so_editing && !hasIntro && !groups.length}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
@@ -110,7 +110,8 @@
 					</div>
 				{/each}
 			</div>
-			{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+			<!-- The note qualifies the prices: with none listed (a connected menu whose entries are all withdrawn) it goes too. -->
+			{#if has(note) && (groups.length || so_editing)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
 		</div>
 	</div>
 </section>
