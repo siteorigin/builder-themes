@@ -274,6 +274,77 @@
 		else delete problems[i];
 	}
 
+	// A closed dropdown shows its answer on one line. An answer too long for it is written out in full under it, so the
+	// visitor reads what they chose without opening it again; screen readers hear it from the dropdown itself.
+	let chosen = $state({});
+	// What sets the width of a line of text, copied from a dropdown to a hidden line of its answer to measure it.
+	const TYPE = ['font-family', 'font-size', 'font-style', 'font-weight', 'font-stretch', 'font-variant', 'font-feature-settings', 'font-variation-settings', 'font-kerning', 'font-size-adjust', 'letter-spacing', 'word-spacing', 'text-transform', 'direction'];
+	// Whether a choice's label is wider than the closed dropdown's room for it, in the dropdown's own type and language,
+	// in layout pixels (a scaled form scales both alike). The browser keeps a few pixels of its own inside the padding,
+	// and more for an arrow it draws itself (Safari's dropdowns, or forced colours), so a label within them of the edge
+	// counts as cut short too. A dropdown the theme draws that grows with its answer (field-sizing: content) holds just
+	// its answer, so only a label wider than that is cut short.
+	function cutShort(select, label) {
+		if (!select.getClientRects().length) return false;
+		const style = getComputedStyle(select);
+		const line = document.createElement('span');
+		for (const name of TYPE) line.style.setProperty(name, style.getPropertyValue(name));
+		line.style.cssText += '; position: absolute; inset-block-start: 0; inset-inline-start: 0; visibility: hidden; white-space: pre;';
+		line.textContent = label;
+		select.after(line);
+		const width = line.offsetWidth;
+		line.remove();
+		const kept = style.appearance && style.appearance !== 'none' ? 36 : style.getPropertyValue('field-sizing') === 'content' ? -2 : 6;
+		return width > select.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd) - kept;
+	}
+	// Reads a dropdown's answer again whenever it may have changed or lost room: a choice, the form cleared, its choices
+	// edited, a new width, a font arriving, and an answer given back by the draft keeper (which picks it with no event)
+	// on Back or Forward or on arriving at the page again, which happens after afterNavigate and before the next frame.
+	const readers = new Set();
+	afterNavigate(() => readers.forEach((read) => read()));
+	const readBack = (i) => (select) => {
+		let frame = 0;
+		let gone = false;
+		const read = () => {
+			if (gone) return;
+			const option = select.selectedOptions[0];
+			const label = option?.value ? option.label.trim() : '';
+			const shown = label && cutShort(select, label) ? label : '';
+			if (chosen[i] !== shown) chosen[i] = shown;
+		};
+		const later = () => {
+			cancelAnimationFrame(frame);
+			if (!gone) frame = requestAnimationFrame(read);
+		};
+		const sized = new ResizeObserver(later);
+		const edits = new MutationObserver(later);
+		const form = select.form;
+		const fonts = document.fonts;
+		sized.observe(select);
+		edits.observe(select, { childList: true, subtree: true, characterData: true });
+		select.addEventListener('change', read);
+		form?.addEventListener('reset', later);
+		window.addEventListener('pageshow', later);
+		window.addEventListener('popstate', later);
+		fonts?.addEventListener?.('loadingdone', later);
+		fonts?.ready?.then(later);
+		readers.add(later);
+		later();
+		return () => {
+			gone = true;
+			cancelAnimationFrame(frame);
+			sized.disconnect();
+			edits.disconnect();
+			select.removeEventListener('change', read);
+			form?.removeEventListener('reset', later);
+			window.removeEventListener('pageshow', later);
+			window.removeEventListener('popstate', later);
+			fonts?.removeEventListener?.('loadingdone', later);
+			readers.delete(later);
+			delete chosen[i];
+		};
+	};
+
 	// An email address pasted with a space at either end would fail the browser's check, so the field drops it when
 	// the visitor moves on. Only the ends: the address's own case and characters are left as typed.
 	function trimmed(i, event) {
@@ -423,6 +494,7 @@
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			oninput={(event) => edited(i, event)}
+			{@attach readBack(i)}
 		>
 			<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
 			<option value="">{has(field.label) && field.placeholder || text().formChoose}</option>
@@ -430,6 +502,7 @@
 				<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
 			{/each}
 		</select>
+		{#if chosen[i]}<span class="so-form__chosen" aria-hidden="true">{chosen[i]}</span>{/if}
 	{:else if field.type === 'file'}
 		<input
 			class={['so-form__control', so_o?.field]}
@@ -882,6 +955,16 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}
+	/* The whole of an answer its closed dropdown cuts short, on the lines under it: the answer itself, so in the
+	   field's own ink, where the hint is quiet. */
+	.so-form__chosen {
+		display: block;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		overflow-wrap: anywhere;
+	}
 	.so-form__error {
 		color: var(--form-error);
 		font-family: var(--so-text-small-family);
@@ -1310,7 +1393,7 @@
 	.so-form__control:where(.so-form--layout-letter .so-form__control[aria-invalid='true']) {
 		border-color: var(--form-error);
 	}
-	:is(.so-form__hint, .so-form__error):where(.so-form--layout-letter *) {
+	:is(.so-form__chosen, .so-form__hint, .so-form__error):where(.so-form--layout-letter *) {
 		flex-basis: 100%;
 	}
 	/* The greeting opens the letter at display size. */
