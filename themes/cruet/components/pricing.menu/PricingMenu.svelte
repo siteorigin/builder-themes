@@ -290,9 +290,13 @@
 		--menu-index-gap: var(--so-space-sm);
 		/* The menu's own type keeps its order when the site's type scale changes (a scale sets the headings and text,
 		   not the menu's styles): a course name stays below the menu's title, at most halfway between Heading 2 and
-		   Heading 3, and a dish name, which its price matches, stays a step below its course. */
+		   Heading 3, and a dish name, which its price matches, stays a step below its course and, where there is room,
+		   a step above the descriptions. */
 		--menu-course-size: min(var(--so-text-menu-category-size, var(--so-text-h3-size)), (var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
-		--menu-dish-size: min(var(--so-text-menu-item-size, var(--so-text-h3-size)), var(--menu-course-size) * 0.85);
+		--menu-dish-size: min(
+			var(--so-text-menu-item-size, var(--so-text-h3-size)),
+			max(var(--menu-course-size) * 0.85, min(var(--so-text-body-size) * 1.1, var(--menu-course-size) * 0.95))
+		);
 	}
 	:where(.menu--tone-default) {
 		background-color: var(--so-color-background);

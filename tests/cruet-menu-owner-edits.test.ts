@@ -4,7 +4,8 @@
  * server-rendered and opened in Chromium, and read as a visitor's browser lays them out.
  *
  * A type scale sets a site's headings and text but not Cruet's menu styles, so the menu keeps its own order of sizes
- * under every scale: its title, then a course's name, then a dish's name, its price the dish's size. And a menu set in
+ * under every scale: its title, then a course's name, then a dish's name (its price the dish's size), then the
+ * description. And a menu set in
  * two columns on screen prints in two, on A4 and Letter paper, where the screen's breakpoints leave it one column.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -20,14 +21,16 @@ const ORIGIN = 'http://cruet-menu.local';
 const previous = listThemes();
 const theme = THEMES.find((t) => t.id === 'cruet')!;
 const cruet = packOf(theme, root);
+/** An unlike host: Mullion's light sans headings and larger body text. */
+const mullion = packOf(THEMES.find((t) => t.id === 'mullion')!, root);
 const CASES = ['owner-revised-default', 'owner-revised-folio'];
 
 let browser: Browser | undefined;
-let rendered: Rendered | undefined;
+const rendered: Record<'cruet' | 'mullion', Rendered | undefined> = { cruet: undefined, mullion: undefined };
 const cases: string[] = [];
 
 beforeAll(async () => {
-  registerPacks([cruet.pack]);
+  registerPacks([cruet.pack, mullion.pack]);
   const { chromium } = await import('playwright');
   try {
     browser = await chromium.launch();
@@ -38,12 +41,14 @@ beforeAll(async () => {
   }
   const project = componentProject(root, cruet.pack, 'cruet', 'pricing.menu', { only: CASES });
   cases.push(...project.cases.map((c) => c.name));
-  rendered = await renderCases(project);
+  rendered.cruet = await renderCases(project);
+  rendered.mullion = await renderCases(componentProject(root, cruet.pack, 'mullion', 'pricing.menu', { only: CASES }));
 });
 
 afterAll(async () => {
   await browser?.close();
-  rendered?.dispose();
+  rendered.cruet?.dispose();
+  rendered.mullion?.dispose();
   registerPacks(previous);
 });
 
@@ -56,11 +61,16 @@ const scaleCss = (id: TypeScaleId) =>
     })
     .join('')}}`;
 
-/** A case opened at a width, in a type scale or the theme's own sizes, on screen or printed. */
-async function open<T>(name: string, width: number, opts: { scale?: TypeScaleId; print?: boolean }, read: (page: Page) => Promise<T>): Promise<T> {
+/** A case opened at a width on Cruet's site or Mullion's, in a type scale or the theme's own sizes, on screen or printed. */
+async function open<T>(
+  name: string,
+  width: number,
+  opts: { site?: 'cruet' | 'mullion'; scale?: TypeScaleId; print?: boolean },
+  read: (page: Page) => Promise<T>
+): Promise<T> {
   const page = await browser!.newPage({ viewport: { width, height: 900 } });
   try {
-    let html = rendered!.html(cases.indexOf(name));
+    let html = rendered[opts.site ?? 'cruet']!.html(cases.indexOf(name));
     if (opts.scale) html = html.replace('</head>', `<style>${scaleCss(opts.scale)}</style></head>`);
     await page.route('**/*', (route) => {
       const url = new URL(route.request().url());
@@ -75,11 +85,17 @@ async function open<T>(name: string, width: number, opts: { scale?: TypeScaleId;
   }
 }
 
-/** The rendered size of the menu's title, its first course's name, its first dish's name and that dish's price. */
+/** The rendered size of the menu's title, its first course's name, and its first dish's name, price and description. */
 const sizes = (page: Page) =>
   page.evaluate(() => {
     const size = (selector: string) => parseFloat(getComputedStyle(document.querySelector(selector)!).fontSize);
-    return { title: size('.menu__heading'), course: size('.menu__category'), dish: size('.menu__name'), price: size('.menu__price') };
+    return {
+      title: size('.menu__heading'),
+      course: size('.menu__category'),
+      dish: size('.menu__name'),
+      price: size('.menu__price'),
+      description: size('.menu__description')
+    };
   });
 
 describe('Cruet’s menu after the owner changes the type scale', () => {
@@ -91,12 +107,23 @@ describe('Cruet’s menu after the owner changes the type scale', () => {
         const s = await open(name, width, { scale }, sizes);
         expect(s.course, `${name}: course name against the menu's title (${JSON.stringify(s)})`).toBeLessThan(s.title);
         expect(s.dish, `${name}: dish name against its course (${JSON.stringify(s)})`).toBeLessThan(s.course);
+        expect(s.dish, `${name}: dish name against its description (${JSON.stringify(s)})`).toBeGreaterThan(s.description);
       }
       // In the default layout the price is the dish's size, so the two read as one line.
       const s = await open('owner-revised-default', width, { scale }, sizes);
       expect(s.price).toBe(s.dish);
     }
   );
+
+  it.for([360, 1280])('keeps the same order on Mullion’s site at %ipx', async (width, ctx) => {
+    if (!browser) return ctx.skip();
+    for (const name of CASES) {
+      const s = await open(name, width, { site: 'mullion' }, sizes);
+      expect(s.course, `${name}: ${JSON.stringify(s)}`).toBeLessThan(s.title);
+      expect(s.dish, `${name}: ${JSON.stringify(s)}`).toBeLessThan(s.course);
+      expect(s.dish, `${name}: ${JSON.stringify(s)}`).toBeGreaterThan(s.description);
+    }
+  });
 
   it.for([360, 768, 1280])('draws the theme’s own menu styles unchanged at %ipx', async (width, ctx) => {
     if (!browser) return ctx.skip();
