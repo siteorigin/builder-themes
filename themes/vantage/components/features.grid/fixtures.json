@@ -464,5 +464,51 @@
 				}
 			]
 		}
+	},
+	"new-pair-first": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"visual": "none",
+			"routeView": "index",
+			"items": [
+				{
+					"id": "pair",
+					"kicker": "",
+					"title": "English and British Sign Language",
+					"note": "Both directions",
+					"description": "Interpreting for meetings.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pair"
+					}
+				},
+				{
+					"id": "meeting",
+					"kicker": "Meetings",
+					"title": "Interpreting",
+					"note": "In person or by video",
+					"description": "Allow time for both voices.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				},
+				{
+					"id": "document",
+					"kicker": "Documents",
+					"title": "Translation",
+					"note": "Written work",
+					"description": "Send a word count.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/document"
+					}
+				}
+			]
+		}
 	}
 }

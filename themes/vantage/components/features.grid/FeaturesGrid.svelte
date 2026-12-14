@@ -41,19 +41,11 @@
 	const matches = (item) => !profile || item.related?.some((block) =>
 		block.spans?.some(({ link }) => link?.href?.split(/[?#]/, 1)[0].replace(/\/$/, '').endsWith('/' + profile))
 	);
-	// Keep the collection order within each group, including keyboard order. On the index,
-	// the opening links give just the two names (route and service) before the detailed rows.
-	const rows = $derived.by(() => {
-		const list = (items ?? []).filter(matches);
-		if (routeView === 'all') return list;
-		const starts = list.filter((item) => has(item.kicker));
-		if (routeView === 'starts') return starts;
-		return [
-			...starts.map(({ id, kicker, title, link, linkLabel }) => ({ id, kicker, title, link, linkLabel })),
-			...list.filter((item) => !has(item.kicker))
-		];
-	});
-	const hasRows = $derived(rows.length > 0);
+	// A list of starting choices can stand alone on Home. In the directory their short links
+	// precede the detailed rows in reading and keyboard order, even after a new item is added.
+	const start = (item) => has(item.kicker);
+	const inList = (item) => matches(item) && (routeView === 'all' || start(item) === (routeView === 'starts'));
+	const hasRows = $derived(items?.some((item) => matches(item) && (routeView !== 'starts' || start(item))));
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -117,8 +109,24 @@
 		{/if}
 		{#if hasRows}
 			<ul class={['features__grid', so_o?.grid]}>
-				{#each rows as item, i (item.id)}
-					{#if (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || has(item.fee) || has(item.duration) || references(item).length || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
+				{#if routeView === 'index'}
+					{#each items as item (item.id)}
+						{#if matches(item) && start(item)}
+							<li class={['features__card', 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
+								<div class="features__name">
+									<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>
+									{#if has(item.link) && !so_editing}
+										<SoLink link={item.link} appearance="text">{item.linkLabel || item.title || item.kicker}</SoLink>
+									{:else}
+										<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+									{/if}
+								</div>
+							</li>
+						{/if}
+					{/each}
+				{/if}
+				{#each items as item, i (item.id)}
+					{#if inList(item) && (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || has(item.fee) || has(item.duration) || references(item).length || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
 						<li class={['features__card', has(item.kicker) && 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
 							<div class="features__name">
 								{#if has(item.kicker)}<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>{/if}
