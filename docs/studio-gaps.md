@@ -19,6 +19,12 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
 
 ## Boundaries that still matter
 
+- **Line breaks and typing on the canvas.** A component keeps the breaks of a multiline field with
+  `white-space: pre-line` ([Foundation's Split hero](../themes/foundation/components/hero.split/HeroSplit.svelte)).
+  Editing that text on the canvas still joins it into one line: the pinned Studio's
+  [inline editor](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/runtime/bridge/inline-text.js)
+  collapses all whitespace in a plain-text field when it commits, and in pasted text. Edit such a field in
+  the Inspector.
 - **Catalogue ordering.** [Studio's priority rules](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/catalogue/design-priority.ts)
   support an optional theme rating ([#5566](https://github.com/siteorigin/studio/issues/5566)).
   The [publisher](../scripts/catalogue-run.ts) and [index builder](../shared/catalogue.ts) apply

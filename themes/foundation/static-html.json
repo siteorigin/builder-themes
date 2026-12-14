@@ -6,8 +6,8 @@
 	},
 	"hero.split": {
 		"check": "static",
-		"shipped": "408463e4ac8024a9514f5432accad9d698f1f81ce50ebc1e473a76d4bff74ded",
-		"unmarked": "474ab35650edaba5371ae8a10ce093f66e081cb41f6f140e4bf63f7f5c18bece"
+		"shipped": "1b54d79ba4ff550778f221ea1f147583f57c09dec5ace489347e1a926262b00e",
+		"unmarked": "16b589be09f13138230e9b55355aa8f0d6f521adffaed784046b04b71b5dbfed"
 	},
 	"hero.screenshot": {
 		"check": "static",
