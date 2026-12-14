@@ -244,24 +244,27 @@ no section needs a slot or a set number of controls. Two examples show the diffe
   `work` and `details` slots. On Circuit Electrical's Lighting page the owner swaps the contact facts for
   another block while the checklist stays put, and details still follow work on a phone.
 - **A design left fixed.** Waypost's [floorplan sheet](../themes/waypost/components/floorplan.sheet/component.json)
-  offers plan rows and three layouts (Tabs, Side by side, Down the page), but no slot or crop. Each drawing keeps its own proportions
-  with its caption and download beside it, so walls stay visible and facts stay with the right floor.
+  offers plan rows and three layouts (Tabs, Side by side, Down the page), but no slot or crop. The owner
+  replaces a drawing or rewrites a caption; each drawing keeps its proportions, with its caption and any
+  download below it, so walls stay visible and facts stay with the right floor.
 
 For each family, and once for the IDs that share a decision, check and record in the brief's Progress:
 
 1. **The edit.** Make the owner edit through the support named and follow it to the rendering and reset
    ([theme-component](../.agents/skills/theme-component/SKILL.md#design-the-edit-before-the-styling)).
-2. **What Studio reads.** `copyFields` changes only words, a picture or rich text, never a destination or an
-   ID ([#284](https://github.com/siteorigin/studio-themes/issues/284)). The `outline` matches the rendering
-   in the fixtures that hide a part, repeat a list or change a heading level
-   ([#283](https://github.com/siteorigin/studio-themes/issues/283)). The manifest's visibility conditions (`shownWhen`)
-   match the markup. The rules are in [SVELTE](SVELTE.md).
-3. **Assistant examples.** Each example in `ai-examples.ts` is offered in a kit that has the route,
-   collection or host slot it needs. Studio drops one that does not validate
-   ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
-4. **Rebuild.** Record what the pinned Studio's `rebuildRefusal` (`studio/src/shared/theme-rebuild.ts`) says
-   about Make it my own: offered, excluded for a reason the theme accepts (a shell part, form, store, block,
-   live list or player), or refused as unreviewed. Until
+2. **What Studio reads.** Compare `copyFields` with every use in the markup both ways: each declared field
+   shows only as words, a picture or rich text, never a destination or an ID, and no such copy is left
+   out ([#284](https://github.com/siteorigin/studio-themes/issues/284)). Where the section has an outline
+   (a section with slots has none), it matches the rendering in fixtures that hide a part, repeat a list
+   or change a heading level ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why
+   a section with words and no slots has none. `shownWhen` names the text the markup shows only in some states. The
+   rules are in [SVELTE](SVELTE.md) and the pinned `studio/docs/themes.md`.
+3. **Assistant examples.** Open a project from a kit that has the route, collection or host slot each
+   example in `ai-examples.ts` needs, and record whether Studio's example lookup returns it. Studio drops
+   one that does not validate ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
+4. **Rebuild.** Record the reason the pinned Studio's `rebuildRefusal` (`studio/src/shared/theme-rebuild.ts`)
+   gives for Make it my own: offered, excluded for a reason the theme accepts (a shell part, form, store,
+   block, live list, player, or behaviour only its code has), or refused as unreviewed. Until
    [siteorigin/studio#6330](https://github.com/siteorigin/studio/issues/6330) gives other themes a review path,
    the last is a Studio limitation, not the theme's.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there

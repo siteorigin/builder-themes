@@ -131,8 +131,8 @@ Run [theme-page](../theme-page/SKILL.md) across the planned sites. Complete thei
 pictures and notices, collection and page layouts, reusable patterns, variations, defaults and metadata.
 Check all [Studio-required IDs](../../../shared/builder-requirements.ts). Keep unsupported integrations
 honest. Reconcile the actual components and sites against `aiProfile.guidance` and `ai-examples.ts`.
-Give every kit in the pack a row in Progress, including kits added after the brief. Resolve each
-assistant example in a kit that offers what it needs.
+Give every kit in the pack a row in Progress, including kits added after the brief. Check that Studio
+returns each assistant example in a kit that offers what it needs, and record the kit.
 
 Exercise each kit, not just the default. Run the relevant content, names, media and portability checks.
 Capture every kit with the shell. Use [theme-audit](../theme-audit/SKILL.md) on built routes and
