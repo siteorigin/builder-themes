@@ -1,12 +1,12 @@
 /**
- * Kestrel Event Hire, staging, sound and lighting for halls and fields, in After Hours. The opening sets the picture
- * first beside the words, the faders close on its edge; what they hire is a directory, the packages are rows with their
+ * Kestrel Event Hire, staging, sound and lighting for halls and fields, in After Hours. The opening is the warehouse
+ * stage under its truss of lamps, one lamp brought close on its edge; what they hire is a directory, the packages are rows with their
  * price on the edge, and the way a hire runs is four numbered steps. The visitor's first job is a quote for a date;
  * the second is to see what a package includes.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages } from './shared';
+import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
 
 const EMAIL = 'bookings@kestrelhire.example';
 const PHONE = { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } };
@@ -18,7 +18,23 @@ const HIRE = [
   { title: 'Sound', note: 'With an engineer', fact: '', image: sampleImage('kestrel-faders', 'A finger on a fader of a mixing desk'), description: 'Speakers, microphones and a desk for speeches, a band or a DJ, set up and run by us.' },
   { title: 'Lighting', note: 'Warm or coloured', icon: 'lightbulb', fact: '', image: NO_IMAGE, description: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.' },
   { title: 'Power', note: 'Quiet generators', fact: '6 kW', image: NO_IMAGE, description: 'For a field or a barn with no supply, with every cable run safely and taped down.' }
-].map((item, i) => ({ id: `hire-${i + 1}`, icon: 'mic', linkLabel: '', link: NONE, ...item }));
+].map((item, i) => ({ id: `hire-${i + 1}`, icon: 'mic', linkLabel: 'What comes with it', link: pageLink('hire'), ...item }));
+
+/**
+ * The same kit on the Hire page, each with what comes with it and how it is priced, and the way to check a date for it.
+ * Nothing here is a package: the Packages page prices the usual combinations.
+ */
+const HIRE_DETAILS = HIRE.map((item, i) => ({
+  ...item,
+  description: [
+    'Decks set at 40 or 60 cm, with steps, handrails and a black skirt, built level on a hall floor or a sloping field. Priced by the deck.',
+    'Speakers sized to the room, two radio microphones, a desk and an engineer who stays until the last song. Priced by the evening.',
+    'Festoon lights strung across a hall or a marquee, wash lights for a stage, and someone to run them. Priced by the evening.',
+    'A quiet 6 kW generator, fuel for the event and every cable run safely and taped down. Priced by the day.'
+  ][i],
+  linkLabel: 'Check a date',
+  link: pageLink('quote')
+}));
 
 /** Where the package prices hold, said the same way wherever the prices are. */
 const PRICES_APPLY = 'Each price is for the plainest version. Delivery is included within 30 miles of Harrowfield and quoted from 30 to 60 miles; we don’t travel further. Every event is quoted for its date and place.';
@@ -43,18 +59,20 @@ export const KESTREL_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: staging, sound and lighting, set up and run by our crew.' }, (b) => [
         b.place('hero.split', {
           eyebrow: '',
-          heading: 'The stage, the sound, the light.',
+          heading: 'Stage, sound and light.',
           turn: 'Set up by nine.',
-          lead: 'We bring staging, sound and lighting to village halls, marquees and fields around Harrowfield, build it before your guests arrive and take it away when they’ve gone.',
+          lead: 'For village halls, marquees and fields around Harrowfield: built before your guests arrive, taken away when they’ve gone.',
           primaryLabel: 'Check a date',
           primaryLink: pageLink('quote'),
           secondaryLabel: 'See the packages',
           secondaryLink: pageLink('packages'),
           image: sampleImage('kestrel-horizon'),
-          detail: sampleImage('kestrel-faders'),
-          pictureFormat: 'beside-start'
+          detail: sampleImage('kestrel-lamp'),
+          // Shown only when the pictures are taken away: what every hire includes.
+          detailFact: 'Crew included',
+          pictureFormat: 'horizon'
         }),
-        b.place('features.grid', { eyebrow: '', heading: 'What we hire', lead: 'Everything comes with the people to set it up and run it.', items: HIRE }),
+        b.place('features.grid', { eyebrow: '', heading: 'What we hire', lead: 'Everything comes with the people to set it up and run it.', items: HIRE, visual: 'pictures' }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Three packages',
@@ -87,8 +105,8 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Staging, sound, lighting and power from {siteName}.' }, (b) => [
-        intro(b, { heading: 'What we hire', lead: 'Every item is delivered, set up and collected by our crew.' }),
-        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE }),
+        intro(b, { heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'Every item is delivered, set up and collected by our crew.' }),
+        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE_DETAILS, visual: 'pictures' }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you book',
@@ -101,15 +119,17 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'packages', title: 'Packages', route: '/packages/', description: 'Packages and prices from {siteName}.' }, (b) => [
-        intro(b, { heading: 'Packages', lead: PRICES_APPLY }),
-        b.place('pricing.plans', { eyebrow: '', heading: '', lead: '', plans: PACKAGES })
+        intro(b, { heading: 'Packages.', turn: 'Quoted for your date and place.', lead: 'Three starting points. Tell us the room and the guests, and we’ll fit the kit to them.' }),
+        b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', description: 'Ask {siteName} whether a date is free and what it costs.' }, (b) => [
-        intro(b, { heading: 'Check a date', lead: 'Tell us about the event. We’ll reply with whether we’re free and a price.' }),
+        intro(b, { heading: 'Check a date.', turn: 'Free or not, and a price.', lead: 'Tell us about the event and we’ll reply with both.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'The event',
           lead: '',
+          directHeading: 'Or ring or write to us',
+          direct: direct(EMAIL, PHONE),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
@@ -122,18 +142,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           submitLabel: 'Check the date',
           successMessage: 'Thank you. We’ll reply within two working days.',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this event. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Or talk to us',
-          lead: '',
-          items: [
-            { id: 'c1', icon: 'phone', label: 'Phone', value: PHONE.label, link: PHONE.link },
-            { id: 'c2', icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
-          ],
-          actionLabel: '',
-          actionLink: NONE
-        }, muted)
+        })
       ]),
       ...visitorPages({ search: 'Find a piece of kit, a package or an answer.', purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })
     ]

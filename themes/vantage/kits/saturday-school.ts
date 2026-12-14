@@ -1,11 +1,11 @@
 /**
  * The Saturday School, art and garden classes for children and adults, in Orchard. The art room's long table opens the
- * site with a thumbprinted pot on its edge; the classes are a directory with their ages on the edge, then Saturday's
+ * site with a thumb pressing a pinch pot on its edge; the classes are a directory with their ages on the edge, then Saturday's
  * timetable and the term's fees. A parent's first job is to find a class for their child's age; the second is to book.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages } from './shared';
+import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
 
 const EMAIL = 'hello@saturdayschool.example';
 const NONE = { type: 'none', target: '' };
@@ -13,10 +13,26 @@ const NO_IMAGE = { assetId: null, alt: '' };
 
 const CLASSES = [
   { title: 'Clay', note: 'Ages 5 to 11', fact: '', image: sampleImage('saturday-thumbprint', 'A clay pinch pot with thumbprints'), description: 'Pinch pots, coil pots and tiles, fired in our kiln and taken home at the end of term.' },
-  { title: 'Painting and drawing', note: 'Ages 7 to 14', fact: '7–14', image: NO_IMAGE, description: 'Looking closely and drawing what is there, then colour, in pencil, ink and watercolour.' },
-  { title: 'Garden club', note: 'Ages 5 to 11', fact: '5–11', image: NO_IMAGE, description: 'Sowing, planting and picking in the raised beds behind the hall, whatever the weather.' },
-  { title: 'Evening watercolour', note: 'Adults', fact: 'Adults', image: NO_IMAGE, description: 'A quiet two hours on a Thursday, for beginners and for those coming back to it.' }
-].map((item, i) => ({ id: `class-${i + 1}`, icon: 'palette', linkLabel: '', link: NONE, ...item }));
+  { title: 'Painting and drawing', note: 'Ages 7 to 14', fact: '', image: NO_IMAGE, description: 'Looking closely and drawing what is there, then colour, in pencil, ink and watercolour.' },
+  { title: 'Garden club', note: 'Ages 5 to 11', fact: '', image: NO_IMAGE, description: 'Sowing, planting and picking in the raised beds behind the hall, whatever the weather.' },
+  { title: 'Evening watercolour', note: 'Adults', fact: '', image: NO_IMAGE, description: 'A quiet two hours on a Thursday, for beginners and for those coming back to it.' }
+].map((item, i) => ({ id: `class-${i + 1}`, icon: 'palette', linkLabel: 'Times and fees', link: pageLink('classes'), ...item }));
+
+/**
+ * The same classes on the Classes page, each with what a parent decides by: when and where it is, what a term costs,
+ * and the way to book it. The times are the class timetable's, the fees the Fees page's.
+ */
+const CLASS_DETAILS = CLASSES.map((item, i) => ({
+  ...item,
+  description: [
+    'Saturdays at 9.30 am, in the art room: pinch pots, coil pots and tiles, fired in our kiln. $120 a term.',
+    'Saturdays at 11 am, in the art room: drawing what is there, then colour in pencil, ink and watercolour. $120 a term.',
+    'Saturdays at 9.30 am, in the garden: sowing, planting and picking in the raised beds. $120 a term.',
+    'Thursdays, 7 to 9 pm, in the art room, with tea. For beginners and those coming back to it. $150 a term.'
+  ][i],
+  linkLabel: 'Book a place',
+  link: pageLink('book')
+}));
 
 export const SATURDAY_KIT: SiteKit = siteKit(
   {
@@ -40,10 +56,12 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           secondaryLabel: 'Find a class',
           secondaryLink: pageLink('classes'),
           image: sampleImage('saturday-horizon'),
-          detail: sampleImage('saturday-thumbprint'),
+          detail: sampleImage('saturday-pinch'),
+          // Shown only when the pictures are taken away: who the classes are for, as the class list says.
+          detailFact: 'Ages 5 to adult',
           pictureFormat: 'horizon'
         }),
-        b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: 'Small groups, a teacher and a helper in every class.', items: CLASSES }),
+        b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: 'Small groups, a teacher and a helper in every class.', items: CLASSES, visual: 'pictures' }),
         b.place('content.schedule', {
           eyebrow: '',
           heading: 'Class times',
@@ -60,8 +78,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Not sure which class?', turn: 'Come and try one.', lead: 'The first session of any class is free, so your child can see whether they like it before you book the term.', primaryLabel: 'Book a free session', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE })
       ]),
       kitPage({ key: 'classes', title: 'Classes', route: '/classes/', description: 'Clay, painting, garden club and evening watercolour at {siteName}.' }, (b) => [
-        intro(b, { heading: 'Classes', lead: 'Each class runs for ten weeks of the term. Aprons, tools and materials are provided.' }),
-        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: CLASSES }),
+        intro(b, { heading: 'Classes,', turn: 'from age 5 to adult.', lead: 'Each class runs for ten weeks of the term. Aprons, tools and materials are provided.' }),
+        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: CLASS_DETAILS, visual: 'pictures' }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'A garden behind the hall',
@@ -90,7 +108,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
       ]),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term at {siteName} costs.' }, (b) => [
-        intro(b, { heading: 'Fees', lead: 'Paid by the term. If the cost would keep your child away, ask us about a free place.' }),
+        intro(b, { heading: 'Fees.', turn: 'Paid by the term.', lead: 'If the cost would keep your child away, ask us about a free place.' }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'A term of ten weeks',
@@ -113,11 +131,13 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'book', title: 'Book a place', route: '/book/', description: 'Book a place in a class at {siteName}.' }, (b) => [
-        intro(b, { heading: 'Book a place', lead: 'Book a free first session, or the whole term. Nothing is paid until after the first session, and we confirm every place by email.' }),
+        intro(b, { heading: 'Book a place.', turn: 'The first session is free.', lead: 'Book it, or the whole term. Nothing is paid until after the first session, and we confirm every place by email.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'The class',
           lead: '',
+          directHeading: 'Or write to us',
+          direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),

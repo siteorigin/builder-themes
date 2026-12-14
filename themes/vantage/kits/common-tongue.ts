@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, visitorPages } from './shared';
+import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, visitorPages, direct } from './shared';
 
 const EMAIL = 'hello@commontongue.example';
 const NONE = { type: 'none', target: '' };
@@ -60,7 +60,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'French, Spanish and Italian courses at {siteName}, by level.' }, (b) => [
-        intro(b, { heading: 'Courses by level', lead: 'The levels follow the common European scale: A1 is the first word, B1 a conversation about your week.' }),
+        intro(b, { heading: 'Courses by level,', turn: 'from the first word to B1.', lead: 'The levels follow the common European scale: A1 is the first word, B1 a conversation about your week.' }),
         b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: COURSES, visual: 'icons' }),
         b.place('content.steps', {
           eyebrow: '',
@@ -77,7 +77,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'fees', title: 'Timetable and fees', route: '/fees/', description: 'When each course at {siteName} runs, and what a term costs.' }, (b) => [
-        intro(b, { heading: 'Timetable and fees', lead: 'Ten evenings a term, one a week, from 7 to 8.30 pm with a break for tea.' }),
+        intro(b, { heading: 'Timetable and fees.', turn: 'Ten evenings, 7 to 8.30 pm.', lead: 'One evening a week for a term, with a break for tea.' }),
         b.place('content.schedule', {
           eyebrow: '',
           heading: 'The week',
@@ -112,7 +112,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'teachers', title: 'Teachers', route: '/teachers/', description: 'The people who teach at {siteName}.' }, (b) => [
-        intro(b, { heading: 'The teachers', lead: 'Every teacher grew up speaking the language they teach.' }),
+        intro(b, { heading: 'The teachers.', turn: 'Each grew up speaking it.', lead: 'Every teacher grew up speaking the language they teach.' }),
         b.place('team.grid', {
           eyebrow: '',
           heading: '',
@@ -126,11 +126,13 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'directory' } })
       ]),
       kitPage({ key: 'enrol', title: 'Enrol', route: '/enrol/', description: 'Enrol on a course at {siteName}.' }, (b) => [
-        intro(b, { heading: 'Enrol', lead: 'Tell us which course you’d like, or that you’re coming to the open evening first. Nothing is paid until we confirm your place.' }),
+        intro(b, { heading: 'Enrol.', turn: 'Nothing is paid until we confirm.', lead: 'Tell us which course you’d like, or that you’re coming to the open evening first.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Your place',
           lead: '',
+          directHeading: 'Or write to us',
+          direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),

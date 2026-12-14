@@ -5,7 +5,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { bullets, choices, collectionLink, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages } from './shared';
+import { bullets, choices, collectionLink, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
 
 const EMAIL = 'hello@foldwell.example';
 const PHONE = { label: '+1 555 0119', link: { type: 'tel', target: '+15550119' } };
@@ -19,7 +19,7 @@ const MAKES = [
   { title: 'Book printing', note: 'From 25 copies', fact: '', image: sampleImage('foldwell-spine', 'Kettle stitches across the spine of a sewn book block'), description: 'Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.', linkLabel: 'Book printing', link: service('book-printing') },
   { title: 'Hand binding', note: 'Cloth, leather, Coptic', fact: '1 copy', image: { assetId: null, alt: '' }, description: 'Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.', linkLabel: 'Hand binding', link: service('hand-binding') },
   { title: 'Letterpress stationery', note: 'Cards and invitations', fact: 'A6', image: { assetId: null, alt: '' }, description: 'Business cards, wedding stationery and notecards printed on our platen press.', linkLabel: 'Letterpress', link: service('letterpress') },
-  { title: 'Large format', note: 'Posters to A0', fact: 'A0', image: { assetId: null, alt: '' }, description: 'Posters, plans and exhibition prints on paper or canvas, ready the next working day.', linkLabel: 'Large format', link: service('large-format') }
+  { title: 'Large format', note: 'Posters to A0', fact: '', image: { assetId: null, alt: '' }, description: 'Posters, plans and exhibition prints on paper or canvas, ready the next working day.', linkLabel: 'Large format', link: service('large-format') }
 ].map((item, i) => ({ id: `make-${i + 1}`, icon: 'book-open', ...item }));
 
 export const FOLDWELL_KIT: SiteKit = siteKit(
@@ -45,10 +45,12 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('services'),
           image: sampleImage('foldwell-horizon'),
           detail: sampleImage('foldwell-spine'),
+          // Shown only when the pictures are taken away: where book printing starts, as the directory says.
+          detailFact: 'Books from 25 copies',
           pictureFormat: 'horizon'
         }),
         // What the workshop makes, and how: four rows, each with its one fact on the edge.
-        b.place('features.grid', { eyebrow: '', heading: 'What we make, and how.', lead: 'Every job is quoted before anything is printed, and checked by hand before it leaves.', items: MAKES, linkStyle: 'text' }),
+        b.place('features.grid', { eyebrow: '', heading: 'What we make, and how.', lead: 'Every job is quoted before anything is printed, and checked by hand before it leaves.', items: MAKES, linkStyle: 'text', visual: 'pictures' }),
         // How a job goes, from the file to the parcel.
         b.place('content.steps', {
           eyebrow: '',
@@ -79,8 +81,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         b.place('blog.posts', { eyebrow: '', heading: 'From the workshop', lead: '', collection: 'guides', count: 4, showExcerpt: true, showDate: true, showAuthor: false, showCategories: false }, { variant: { layout: 'featured' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Book printing, hand binding, letterpress and large format at {siteName}, with prices from.' }, (b) => [
-        intro(b, { heading: 'What we make', lead: 'Four trades under one roof. Every price here is for the plainest version, and every job is quoted before it is made.' }),
-        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES }),
+        intro(b, { heading: 'What we make,', turn: 'priced before it’s printed.', lead: 'Four trades under one roof. Each price below is for the plainest version; your job is quoted before anything is made.' }),
+        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES, visual: 'pictures' }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Book printing',
@@ -145,7 +147,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The workshop on Mill Lane and the people who run it.' }, (b) => [
-        intro(b, { heading: 'A workshop on Mill Lane', lead: 'Printing, sewing and binding in one room, so a book is never sent away to be finished.' }),
+        intro(b, { heading: 'A workshop on Mill Lane.', turn: 'Printed, sewn and bound in one room.', lead: 'So a book is never sent away to be finished, and you can see yours being made.' }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'Sewn by hand, where it matters',
@@ -174,7 +176,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'How to reach {siteName}, and when the workshop is open.' }, (b) => [
-        intro(b, { heading: 'Visit or write', lead: 'The workshop is open on weekdays. Ring before you come with a large job, and we’ll have the papers out.' }),
+        intro(b, { heading: 'Visit or write.', turn: '4 Mill Lane, weekdays 8 to 5.', lead: 'Ring before you come with a large job, and we’ll have the papers out.' }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Ways to reach us',
@@ -206,11 +208,13 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'quote', title: 'Get a quote', route: '/quote/', description: 'Ask {siteName} for a price for your book or print job.' }, (b) => [
-        intro(b, { heading: 'Get a quote', lead: 'Describe the job here and we’ll reply with a price within three working days. Nothing is printed until you say so.' }),
+        intro(b, { heading: 'Get a quote.', turn: 'A price in three working days.', lead: 'Describe the job and we’ll reply with a paper, a binding and a price. Nothing is printed until you say so.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'About the job',
-          lead: 'Don’t attach the file yet: when we reply, send the PDF to ' + EMAIL + ', or bring it to the workshop.',
+          lead: 'Don’t attach the file yet: when we reply, send the PDF by email, or bring it to the workshop.',
+          directHeading: 'Or ring or write to us',
+          direct: direct(EMAIL, PHONE),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
@@ -234,6 +238,10 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         key: 'guides',
         settings: { name: 'Guides and news', singularName: 'Guide', route: '/guides/', kind: 'editorial', archivePreset: { layout: 'grid', show: { author: false } } },
         entryLayout: 'article',
+        // The guides listed as the directory, the old circle blog; the photographic grid stays the owner's alternative.
+        archiveLayout: 'directory',
+        // Guides are what people come back for before they send a file: in the menu, not beside the privacy notice.
+        inMenu: true,
         entries: [
           {
             title: 'How to prepare a file for printing: bleed, margins and the gutter',
@@ -274,8 +282,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         { label: '4 Mill Lane, Riverside', link: { type: 'page', target: '@page:contact' } },
         { label: EMAIL, link: { type: 'email', target: EMAIL } },
         PHONE
-      ],
-      legal: [{ label: 'Guides', link: collectionLink('guides') }]
+      ]
     })
   }
 );

@@ -22,8 +22,21 @@ export const faqs = (...pairs: Array<[string, string]>) => pairs.map(([question,
 export const bullets = (...items: string[]) => [{ type: 'check', items: items.map((text) => [{ text }]) }];
 
 /** An inner page's opening: its title in light type with its bold turn, on mist, with a sentence under it. */
+/**
+ * An inner page's opening: its title set light with a bold turn that answers the visitor's first question (a price
+ * basis, a deadline, an address), and a sentence beside it, on a compact mist band.
+ */
 export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, variant: { tone?: string; layout?: string } = {}) =>
-  b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone: 'muted', ...variant } });
+  b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone: 'muted', layout: 'split', ...variant } });
+
+/**
+ * The direct ways to reach a business beside its form: what a visitor uses while the form is not yet connected to a
+ * form service, and a quiet second way once it is. Only the channels the kit already gives in its footer.
+ */
+export const direct = (email: string, phone?: { label: string; link: { type: string; target: string } }) => [
+  ...(phone ? [{ id: 'direct-phone', label: phone.label, link: phone.link }] : []),
+  { id: 'direct-email', label: email, link: { type: 'email', target: email } }
+];
 
 /** The header every kit uses: the name, a practical line, search, and one action. */
 export const header = (strapline: string, ctaLabel: string, ctaKey: string) => (b: ContentBuilder) => [

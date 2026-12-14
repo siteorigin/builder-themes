@@ -1,12 +1,13 @@
 /**
  * Morrow Cycle Co., a bike shop with a workshop and Saturday rides, in Spoke. Three routes from one Home: bikes to buy,
- * a service to book and a ride to join. The opening is the shop wall of bikes with a laced hub on its edge; the
+ * a service to book and a ride to join. The opening is the shop with a wheel on the repair stand, and that wheel being
+ * trued brought close on its edge; the
  * workshop's prices are a plain list; the rides are dated rows. A visitor's first job is to book a service; the
  * second is to find Saturday's ride.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages } from './shared';
+import { choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
 
 const EMAIL = 'shop@morrowcycles.example';
 const PHONE = { label: '+1 555 0163', link: { type: 'tel', target: '+15550163' } };
@@ -16,7 +17,7 @@ const NO_IMAGE = { assetId: null, alt: '' };
 const ROUTES = [
   { title: 'Bikes', note: 'Town, touring and gravel', fact: '', image: sampleImage('morrow-hub', 'A polished wheel hub with its spokes'), description: 'A small range we ride ourselves, sized to you on the shop floor and set up before you take it home.', linkLabel: 'See the bikes', link: pageLink('bikes') },
   { title: 'Workshop', note: 'Services, repairs, wheels', fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Services, repairs and wheel building, booked by the day and usually ready the same evening.', linkLabel: 'Book a service', link: pageLink('workshop') },
-  { title: 'Saturday rides', note: 'Free, every week', fact: 'Sat', image: NO_IMAGE, description: 'A slow social ride from the shop at 9, about 30 miles with a café stop. Any bike, any pace.', linkLabel: 'Rides and dates', link: pageLink('rides') }
+  { title: 'Saturday rides', note: 'Free, every week', fact: '', image: NO_IMAGE, description: 'A slow social ride from the shop at 9, about 30 miles with a café stop. Any bike, any pace.', linkLabel: 'Rides and dates', link: pageLink('rides') }
 ].map((item, i) => ({ id: `route-${i + 1}`, icon: 'bike', ...item }));
 
 /** What's coming up: on Home and again, with the weekly rides, on Rides. */
@@ -57,10 +58,12 @@ export const MORROW_KIT: SiteKit = siteKit(
           secondaryLabel: 'Saturday’s ride',
           secondaryLink: pageLink('rides'),
           image: sampleImage('morrow-horizon'),
-          detail: sampleImage('morrow-hub'),
+          detail: sampleImage('morrow-truing'),
+          // Shown only when the pictures are taken away: the weekly ride, which the rides page also lists.
+          detailFact: 'Rides every Saturday',
           pictureFormat: 'horizon'
         }),
-        b.place('features.grid', { eyebrow: '', heading: 'Three reasons to come in', lead: '', items: ROUTES }),
+        b.place('features.grid', { eyebrow: '', heading: 'Three reasons to come in', lead: '', items: ROUTES, visual: 'pictures' }),
         b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: 'Parts are extra and always agreed first.', items: PRICES.slice(0, 4), note: 'Book online or drop in before 10 am for a same-day service.' }, muted),
         b.place('content.events', {
           eyebrow: '',
@@ -73,16 +76,18 @@ export const MORROW_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Bike making a noise?', turn: 'Bring it in.', lead: 'Most services are ready the same evening. Book a day and drop it off on your way to work.', primaryLabel: 'Book a service', primaryLink: pageLink('workshop'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'bikes', title: 'Bikes', route: '/bikes/', description: 'The bikes {siteName} sells, and how we fit them.' }, (b) => [
-        intro(b, { heading: 'Bikes we sell', lead: 'A small range we ride ourselves. Come in to try one; we’ll set it up to fit you.' }),
+        intro(b, { heading: 'Bikes we sell,', turn: 'fitted before you ride away.', lead: 'A small range we ride ourselves. Come in to try one; we’ll set it up to fit you.' }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
           lead: '',
           items: [
-            { id: 'b1', icon: 'bike', image: NO_IMAGE, title: 'Town bikes', note: 'From $550', fact: 'Town', description: 'Upright, with mudguards, a rack and lights that charge from the wheel.', linkLabel: '', link: NONE },
-            { id: 'b2', icon: 'bike', image: NO_IMAGE, title: 'Touring bikes', note: 'From $1,100', fact: 'Tour', description: 'Steel frames with low gears and room for luggage, for a week away.', linkLabel: '', link: NONE },
-            { id: 'b3', icon: 'bike', image: NO_IMAGE, title: 'Gravel bikes', note: 'From $1,400', fact: 'Gravel', description: 'Wide tyres and drop bars, for lanes, tracks and the canal path.', linkLabel: '', link: NONE }
-          ]
+            { id: 'b1', icon: 'bike', image: NO_IMAGE, title: 'Town bikes', note: 'From $550', fact: '', description: 'Upright, with mudguards, a rack and lights that charge from the wheel.', linkLabel: '', link: NONE },
+            { id: 'b2', icon: 'bike', image: NO_IMAGE, title: 'Touring bikes', note: 'From $1,100', fact: '', description: 'Steel frames with low gears and room for luggage, for a week away.', linkLabel: '', link: NONE },
+            { id: 'b3', icon: 'bike', image: NO_IMAGE, title: 'Gravel bikes', note: 'From $1,400', fact: '', description: 'Wide tyres and drop bars, for lanes, tracks and the canal path.', linkLabel: '', link: NONE }
+          ],
+          // A row's circle is a picture or a deciding fact; the prices are in the names' notes, so no row needs one.
+          visual: 'pictures'
         }),
         b.place('content.media', {
           eyebrow: '',
@@ -99,12 +104,14 @@ export const MORROW_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'workshop', title: 'Workshop', route: '/workshop/', description: 'Services, repairs and wheel building at {siteName}, with prices.' }, (b) => [
-        intro(b, { heading: 'The workshop', lead: 'Book a day, drop the bike off before 10 am and collect it after 5. Parts are always agreed first.' }),
+        intro(b, { heading: 'The workshop.', turn: 'In by 10, ready after 5.', lead: 'Book a day and drop the bike off on your way to work. Parts are always agreed first.' }),
         b.place('pricing.menu', { eyebrow: '', heading: 'Prices', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Book a service',
           lead: 'Pick a day and we’ll confirm it by email.',
+          directHeading: 'Or ring or write to the shop',
+          direct: direct(EMAIL, PHONE),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
@@ -118,7 +125,7 @@ export const MORROW_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'rides', title: 'Rides', route: '/rides/', description: 'Saturday rides and workshop evenings at {siteName}.' }, (b) => [
-        intro(b, { heading: 'Rides and evenings', lead: 'Every ride leaves from the shop. No one is left behind.' }),
+        intro(b, { heading: 'Rides and evenings.', turn: 'Saturdays at 9, from the shop.', lead: 'About 30 miles at a chatty pace. No one is left behind.' }),
         b.place('content.schedule', {
           eyebrow: '',
           heading: 'Every week',
@@ -143,7 +150,7 @@ export const MORROW_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'contact', title: 'Visit', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
-        intro(b, { heading: 'Visit the shop', lead: 'On Ferry Road, by the bridge. Bike parking at the door.' }),
+        intro(b, { heading: 'Visit the shop.', turn: '27 Ferry Road, by the bridge.', lead: 'Open Tuesday to Saturday. Bike parking at the door.' }),
         b.place('contact.visit', {
           eyebrow: '',
           heading: 'Opening hours',
