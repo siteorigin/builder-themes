@@ -274,7 +274,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           lead: 'We are closed on Mondays. If the time you want is full, we will offer the nearest one we have. For tonight, ring +1 555 0142.',
           fields: [
             field('Day', 'date', 'date', { required: true, minDate: 'today', group: 'Your table' }),
-            field('Time', 'time', 'select', { required: true, options: choices('12 noon', '1 pm', '5 pm', '6 pm', '7 pm', '8 pm', '9 pm'), placeholder: 'Choose a time', hint: 'Lunch at weekends. Dinner from 5 pm, until 7 pm on Sundays and 9 pm Tuesday to Saturday.' }),
+            field('Time', 'time', 'select', { required: true, options: choices('12 noon', '1 pm', '5 pm', '6 pm', '7 pm', '8 pm', '9 pm'), placeholder: 'Choose a time', hint: 'Lunch at weekends. Dinner from 5 pm; the last table is at 7 pm on Sundays and 9 pm Tuesday to Saturday.' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '1', maxNumber: '6' }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),

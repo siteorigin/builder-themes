@@ -1721,7 +1721,7 @@
 					"label": "Time",
 					"required": true,
 					"placeholder": "Choose a time",
-					"hint": "Lunch at weekends; dinner from 5 pm, until 7 pm on Sundays.",
+					"hint": "Lunch at weekends. The last dinner table is at 7 pm on Sundays and 9 pm Tuesday to Saturday.",
 					"options": [
 						{
 							"id": "12-noon",

@@ -30,6 +30,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
+	// What the weekly times say when a message is left empty: a rule holds whatever its words.
+	const CLOSED_DAY = 'That day is closed. Please choose another day.';
+	const UNOFFERED_TIME = 'That time is not offered on the day you chose. That day, choose from: {times}.';
+
 	let {
 		eyebrow = 'Catering and private dining',
 		heading = 'Tell us about your event',
@@ -47,8 +51,8 @@
 		privacyNotice = [],
 		redirect = null,
 		weeklyTimes = '',
-		closedDayMessage = 'That day is closed. Please choose another day.',
-		unofferedTimeMessage = 'That time is not offered on the day you chose. That day, choose from: {times}.',
+		closedDayMessage = CLOSED_DAY,
+		unofferedTimeMessage = UNOFFERED_TIME,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -309,10 +313,12 @@
 	/**
 	 * The weekly times: which of a question's choices are offered on which days of the week, one rule a line, the days
 	 * then the choice, such as "Sat, Sun | 12 noon" or "Tuesday to Saturday | 9 pm". A rule names a choice by the value it
-	 * is sent as, or else by its label. They hold the form's first date and its first single choice whose choices a rule
-	 * names: a day with no choice offered is closed, and a choice is refused on a day its rule leaves out. A choice no
-	 * rule names is offered every day. The answers are checked as they change, again when a draft is given back, and
-	 * when the form is sent. Without JavaScript the published hours are the guide.
+	 * is sent as, or else by its label. They hold the single choice (a dropdown or radio buttons) with the most choices a
+	 * rule names, and the date asked for before it (else the first date): a day with no choice offered is closed, and a
+	 * choice is refused on a day no rule gives it. Once they hold a question, a choice no rule names, or a rule whose
+	 * days cannot be read, is offered on no day, so a mistake shows as a refusal rather than letting a closed day
+	 * through. The answers are checked as they change, again when a draft is given back, and when the form is sent.
+	 * Without JavaScript the published hours are the guide.
 	 */
 	const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 	// A day of the week by its name or at least its first three letters (Mon, Tues, Thursday), or -1.
@@ -321,7 +327,7 @@
 		return name.length < 3 ? -1 : WEEKDAYS.findIndex((day) => day.startsWith(name));
 	}
 	// The days a rule's list names: days, runs of days (Tue to Sat, Fri-Sun, which may wrap past Sunday), weekdays,
-	// weekends and every day. Null when a part names no day, so a mistyped rule holds nothing back.
+	// weekends and every day. None when any part names no day, or a run lacks an end.
 	function daysNamed(text) {
 		const days = new Set();
 		for (const part of String(text).split(/,|\band\b|&/i)) {
@@ -331,9 +337,9 @@
 			else if (/^weekdays?$/.test(words)) [1, 2, 3, 4, 5].forEach((n) => days.add(n));
 			else if (/^weekends?$/.test(words)) [0, 6].forEach((n) => days.add(n));
 			else {
-				const run = words.split(/\s*(?:-|–|—|\bto\b|\bthrough\b|\buntil\b)\s*/).filter(Boolean);
-				const [from, to] = [weekdayNamed(run[0] ?? ''), weekdayNamed(run[run.length - 1] ?? '')];
-				if (run.length > 2 || from < 0 || to < 0) return null;
+				const run = words.split(/\s*(?:-|–|—|\bto\b|\bthrough\b|\buntil\b)\s*/);
+				const [from, to] = [weekdayNamed(run[0]), weekdayNamed(run[run.length - 1])];
+				if (run.length > 2 || from < 0 || to < 0) return new Set();
 				for (let n = from; ; n = (n + 1) % 7) {
 					days.add(n);
 					if (n === to) break;
@@ -342,16 +348,14 @@
 		}
 		return days;
 	}
-	// Each named choice's days, by its name in lower case. A line that is not a rule is left out.
+	// Each named choice's days, by its name in lower case.
 	const weekly = $derived.by(() => {
 		const rules = new Map();
 		for (const line of String(weeklyTimes ?? '').split('\n')) {
 			const cut = line.indexOf('|');
-			if (cut < 0) continue;
 			const choice = line.slice(cut + 1).trim().toLowerCase();
-			const days = daysNamed(line.slice(0, cut));
-			if (!choice || !days) continue;
-			rules.set(choice, new Set([...(rules.get(choice) ?? []), ...days]));
+			if (cut < 0 || !choice) continue;
+			rules.set(choice, new Set([...(rules.get(choice) ?? []), ...daysNamed(line.slice(0, cut))]));
 		}
 		return rules;
 	});
@@ -359,38 +363,49 @@
 	// The date and the single choice the weekly times hold, by position, or null while they hold none.
 	const schedule = $derived.by(() => {
 		if (!weekly.size) return null;
-		const day = (fields ?? []).findIndex((field) => field?.type === 'date');
-		const time = (fields ?? []).findIndex((field) => ['select', 'choice'].includes(field?.type) && choicesOf(field).some((choice) => daysOf(choice)));
-		return day < 0 || time < 0 ? null : { day, time };
+		let time = -1;
+		let most = 0;
+		(fields ?? []).forEach((field, i) => {
+			const named = ['select', 'choice'].includes(field?.type) ? choicesOf(field).filter((choice) => daysOf(choice)).length : 0;
+			if (named > most) [time, most] = [i, named];
+		});
+		const dates = (fields ?? []).flatMap((field, i) => (field?.type === 'date' ? [i] : []));
+		const day = dates.findLast((i) => i < time) ?? dates[0];
+		return time < 0 || day === undefined ? null : { day, time };
 	});
 	// The day of the week of a date as a date field writes it (2027-01-24), on the calendar rather than at a moment, so
-	// no time zone moves it.
+	// no time zone moves it; -1 for anything else.
 	function weekdayOf(value) {
-		const [year, month, date] = String(value).split('-').map(Number);
-		return isDate(String(value)) ? new Date(year, month - 1, date, 12).getDay() : -1;
+		const parts = /^(\d{4,6})-(\d{2})-(\d{2})$/.exec(String(value));
+		if (!parts) return -1;
+		const [year, month, date] = parts.slice(1).map(Number);
+		const day = new Date(0);
+		day.setUTCFullYear(year, month - 1, date);
+		return day.getUTCMonth() === month - 1 && day.getUTCDate() === date ? day.getUTCDay() : -1;
 	}
-	// What is wrong with the day or the choice the weekly times hold, or '' when nothing is. An empty answer is the
-	// browser's to judge, and a day it already refuses says so in its own words.
+	// What the weekly times find wrong with the day or the choice they hold, or '' when nothing is. An empty answer is
+	// the browser's to judge.
 	function scheduleProblem(form, i) {
 		if (!schedule || (i !== schedule.day && i !== schedule.time)) return '';
 		const weekday = weekdayOf(controlOf(form, schedule.day)?.value ?? '');
 		if (weekday < 0) return '';
-		const offered = choicesOf(fields[schedule.time]).filter((choice) => daysOf(choice)?.has(weekday) ?? true);
-		if (i === schedule.day) return offered.length ? '' : closedDayMessage;
+		const offered = choicesOf(fields[schedule.time]).filter((choice) => daysOf(choice)?.has(weekday));
+		if (i === schedule.day) return offered.length ? '' : has(closedDayMessage) ? closedDayMessage : CLOSED_DAY;
 		const control = controlOf(form, i);
 		const value = control?.type === 'radio' ? (control.closest('fieldset')?.querySelector(':checked')?.value ?? '') : (control?.value ?? '');
 		if (!value || !offered.length || offered.some((choice) => choice.value === value)) return '';
-		return fill(unofferedTimeMessage, { times: offered.map((choice) => choice.label).join(', ') });
+		return fill(has(unofferedTimeMessage) ? unofferedTimeMessage : UNOFFERED_TIME, { times: offered.map((choice) => choice.label).join(', ') });
 	}
-	// The day or the choice changed, or was given back: each of the two says at once what the weekly times make wrong
-	// with it, and a problem it had goes once its answer is right. A question still to answer is not called missing yet.
-	// What newly went wrong is read out, since the visitor may be on the other of the two.
+	// The day or the choice changed, or was given back: each of the two says at once what is wrong with it once the
+	// weekly times find something (the browser's own word first, as when it is sent), and a problem it had goes once its
+	// answer is right. A question still to answer is not called missing yet. What newly went wrong is read out, since
+	// the visitor may be on the other of the two.
 	let scheduleNote = $state('');
 	function rescheduled(form) {
 		if (!schedule || !form) return;
 		const said = [];
 		for (const j of [schedule.day, schedule.time]) {
-			const problem = scheduleProblem(form, j);
+			const problem = scheduleProblem(form, j) && problemOf(form, j);
 			if (problem) {
 				if (problems[j] !== problem) said.push(problem);
 				problems[j] = problem;
@@ -407,7 +422,7 @@
 	let rereading = 0;
 	function reread() {
 		cancelAnimationFrame(rereading);
-		if (schedule) rereading = requestAnimationFrame(() => rescheduled(document.getElementById(uid + '-' + schedule.day)?.form));
+		rereading = requestAnimationFrame(() => schedule && rescheduled(document.getElementById(uid + '-' + schedule.day)?.form));
 	}
 	afterNavigate(reread);
 	$effect(() => () => cancelAnimationFrame(rereading));

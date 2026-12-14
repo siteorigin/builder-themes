@@ -389,7 +389,7 @@
 			"label": "Weekly times",
 			"default": "",
 			"multiline": true,
-			"description": "Which answers to the form’s first dropdown or single choice are offered on which days, for its first date. One line each: the days, a bar, then the answer as it is sent, such as “Sat, Sun | 12 noon” or “Tuesday to Saturday | 9 pm”. Days can be names, the first three letters, runs (Tue to Sat), weekdays, weekends or every day. A day with no answer offered is closed, and an answer no line names is offered every day. Change them with the opening hours the site shows. Empty: any answer on any day.",
+			"description": "Which answers to a dropdown or single choice are offered on which days. One line each: the days, a bar, then the answer as it is sent (or its label), such as “Sat, Sun | 12 noon” or “Tuesday to Saturday | 9 pm”. Days can be names, their first three letters, runs (Tue to Sat), weekdays, weekends or every day. The rules hold the question with the most answers they name, and the date asked before it. A day with no answer offered is closed, and an answer no line names, or a line whose days can’t be read, is offered on no day. Change them with the opening hours the site shows. Empty: any answer on any day.",
 			"group": "Weekly times"
 		},
 		"closedDayMessage": {
@@ -397,7 +397,7 @@
 			"label": "Closed day message",
 			"default": "That day is closed. Please choose another day.",
 			"multiline": true,
-			"description": "Shown under the date when the weekly times offer nothing that day.",
+			"description": "Shown under the date when the weekly times offer nothing that day. Empty: a plain English message.",
 			"group": "Weekly times"
 		},
 		"unofferedTimeMessage": {
@@ -405,7 +405,7 @@
 			"label": "Unoffered answer message",
 			"default": "That time is not offered on the day you chose. That day, choose from: {times}.",
 			"multiline": true,
-			"description": "Shown under the answer when the weekly times don’t offer it on the chosen day. {times} lists the answers that day offers.",
+			"description": "Shown under the answer when the weekly times don’t offer it on the chosen day. {times} lists the answers that day offers. Empty: a plain English message.",
 			"group": "Weekly times"
 		},
 		"privacyNotice": {

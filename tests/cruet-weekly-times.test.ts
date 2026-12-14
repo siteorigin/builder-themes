@@ -2,8 +2,9 @@
  * Juniper Table's table requests keep to the published week (siteorigin/studio-themes#241). Cruet's contact form takes
  * weekly times, which choices are offered on which days: a closed day is refused on the date, a choice that day does
  * not offer is refused on the choice, again whenever the day changes, and again when a draft is given back with no
- * event (Back). The other answers stay. The fresh starter's Reservations page, built by Studio's generator, runs in
- * Chromium in a time zone west of UTC, where reading a date as UTC would land it on the day before.
+ * event (Back). The other answers stay, and a connected form sends nothing until the day and the choice agree. The
+ * starter's Reservations page, built by Studio's generator, runs in Chromium in a time zone west of UTC, where reading
+ * a date as UTC would land it on the day before; each case opens it afresh.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -11,7 +12,8 @@ import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 import { compile, compileModule } from 'svelte/compiler';
 import { build, type Rolldown } from 'vite';
-import type { Browser, Page } from 'playwright';
+import type { Browser, BrowserContext, Page } from 'playwright';
+import type { ProjectState } from '@shared/types';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { validateState } from '@pipeline/validate';
@@ -19,10 +21,12 @@ import { STYLES_DIR, generateProject, pageFile } from '@generator/index';
 import { publishedState } from '@engine/published-state';
 import { THEMES } from '@themes/index';
 import { loadedRelease } from './helpers/release';
+import { instances } from './helpers/theme-checks';
 
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const ORIGIN = 'http://weekly-times.local';
+const ENDPOINT = 'https://forms.example.com/f/table';
 const GEN = '\0gen:';
 const previous = listThemes();
 const root = mkdtempSync(join(tmpdir(), 'so-cruet-weekly-'));
@@ -50,20 +54,15 @@ const APP: Record<string, string> = {
 };
 
 let browser: Browser | undefined;
+let context: BrowserContext | undefined;
 let page: Page | undefined;
 let errors: string[] = [];
+let sent: string[] = [];
+const bundles: Record<string, string> = {};
+let html = '';
 
-beforeAll(async () => {
-  const { chromium } = await import('playwright');
-  try {
-    browser = await chromium.launch();
-  } catch (err) {
-    // PR CI runs without `npx playwright install chromium`: the browser tests are skipped there, and nothing is built.
-    if (!String(err).includes("Executable doesn't exist")) throw err;
-    return;
-  }
-  registerPacks([await loadedRelease(THEMES.find((t) => t.id === 'foundation')!, root), await loadedRelease(THEMES.find((t) => t.id === 'cruet')!, root)]);
-  const state = createStarterState('juniper-table', 'Juniper Table', false, 'cruet');
+/** The Reservations page of a Juniper Table starter, bundled for the browser with Studio's generated site around it. */
+async function bundle(state: ProjectState): Promise<string> {
   expect(validateState(state).filter((d) => d.severity === 'error').map((d) => `${d.code}: ${d.message}`)).toEqual([]);
   const files = generateProject(publishedState(state));
   const reservations = Object.values(state.pages).find((p) => p.route === '/reservations/')!;
@@ -113,22 +112,64 @@ document.documentElement.dataset.ready = '';`;
   })) as Rolldown.RolldownOutput | Rolldown.RolldownOutput[];
   const chunk = (Array.isArray(out) ? out[0] : out).output.find((o) => o.type === 'chunk');
   if (!chunk || chunk.type !== 'chunk') throw new Error('The page did not bundle.');
-  const css = ['tokens.css', 'theme.css', 'components.css', 'site.css', 'global.css'].map((f) => files.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
-  const html = `<!doctype html><html lang="en" class="so-js"><head><meta charset="utf-8"><style>${css}</style><script type="module" src="/app.js"></script></head><body></body></html>`;
-  const context = await browser.newContext({ viewport: { width: 390, height: 900 }, timezoneId: 'America/Los_Angeles', locale: 'en-US' });
+  if (!html) {
+    const css = ['tokens.css', 'theme.css', 'components.css', 'site.css', 'global.css'].map((f) => files.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
+    html = `<!doctype html><html lang="en" class="so-js"><head><meta charset="utf-8"><style>${css}</style><script type="module" src="/app.js"></script></head><body></body></html>`;
+  }
+  return chunk.code;
+}
+
+/** The starter's table request form, to change as an owner would. */
+const requestForm = (state: ProjectState) => {
+  const reservations = Object.values(state.pages).find((p) => p.route === '/reservations/')!;
+  return instances(state, reservations.id).find((n) => n.definitionId.endsWith('contact.form'))!;
+};
+
+beforeAll(async () => {
+  const { chromium } = await import('playwright');
+  try {
+    browser = await chromium.launch();
+  } catch (err) {
+    // PR CI runs without `npx playwright install chromium`: the browser tests are skipped there, and nothing is built.
+    if (!String(err).includes("Executable doesn't exist")) throw err;
+    return;
+  }
+  registerPacks([await loadedRelease(THEMES.find((t) => t.id === 'foundation')!, root), await loadedRelease(THEMES.find((t) => t.id === 'cruet')!, root)]);
+  bundles.stock = await bundle(createStarterState('juniper-table', 'Juniper Table', false, 'cruet'));
+  // Connected, with a time the owner added and named in no rule, and another whose label was changed after it was named.
+  const edited = createStarterState('juniper-table', 'Juniper Table', false, 'cruet');
+  const form = requestForm(edited);
+  form.props.endpoint = ENDPOINT;
+  const fields = form.props.fields as Array<{ name: string; options?: Array<{ id: string; label: string; value: string }> }>;
+  const time = fields.find((f) => f.name === 'time')!;
+  time.options = [...time.options!.map((o) => (o.value === '12 noon' ? { ...o, label: 'Noon' } : o)), { id: '10-pm', label: '10 pm', value: '10 pm' }];
+  bundles.edited = await bundle(edited);
+}, 180_000);
+
+/** Opens the Reservations page of a bundle in a tab of its own. */
+async function open(which: 'stock' | 'edited') {
+  await context?.close();
+  errors = [];
+  sent = [];
+  context = await browser!.newContext({ viewport: { width: 390, height: 900 }, timezoneId: 'America/Los_Angeles', locale: 'en-US' });
   page = await context.newPage();
   // Before the reservation days, so the earliest date ("today") lets every one of them through.
   await page.clock.setFixedTime(new Date('2027-01-10T18:00:00-08:00'));
   page.on('pageerror', (err) => errors.push(String(err)));
   await page.route('**/*', (route) => {
-    const url = new URL(route.request().url());
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.href === ENDPOINT) {
+      sent.push(request.postData() ?? '');
+      return route.fulfill({ contentType: 'application/json', body: '{"ok":true}' });
+    }
     if (url.origin !== ORIGIN) return route.abort();
-    if (url.pathname === '/app.js') return route.fulfill({ contentType: 'text/javascript', body: chunk.code });
+    if (url.pathname === '/app.js') return route.fulfill({ contentType: 'text/javascript', body: bundles[which] });
     return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
   });
   await page.goto(`${ORIGIN}/reservations/`);
   await page.waitForSelector('html[data-ready] form');
-}, 120_000);
+}
 
 afterAll(async () => {
   await browser?.close();
@@ -151,51 +192,93 @@ const note = () => page!.evaluate(() => document.querySelector('[aria-live="poli
 
 describe('Juniper Table’s table request', () => {
   it('refuses a Monday, and a weekend lunch on a weekday, keeping the other answers', async (ctx) => {
-    if (!page) return ctx.skip();
-    expect(errors).toEqual([]);
-    await page.fill('[name="guests"]', '4');
-    await page.fill('[name="name"]', 'Ada');
-    await page.selectOption('[name="time"]', '12 noon');
+    if (!browser) return ctx.skip();
+    await open('stock');
+    await page!.fill('[name="guests"]', '4');
+    await page!.fill('[name="name"]', 'Ada');
+    await page!.selectOption('[name="time"]', '12 noon');
     expect(await said('time')).toEqual(fine);
-    await page.fill('[name="date"]', '2027-01-18');
+    await page!.fill('[name="date"]', '2027-01-18');
     expect(await said('date')).toEqual({ invalid: true, error: 'We are closed on Mondays. Please choose Tuesday to Sunday, or ring us.' });
     // A closed day says so on the day alone.
     expect(await said('time')).toEqual(fine);
-    expect(await note()).toContain('closed on Mondays');
-    await page.fill('[name="date"]', '2027-01-19');
+    expect(await note()).toBe('We are closed on Mondays. Please choose Tuesday to Sunday, or ring us.');
+    await page!.fill('[name="date"]', '2027-01-19');
     expect(await said('date')).toEqual(fine);
     expect(await said('time')).toEqual({ invalid: true, error: 'We don’t take tables at that time on the day you chose. That day, choose from: 5 pm, 6 pm, 7 pm, 8 pm, 9 pm.' });
-    expect(await note()).toContain('choose from: 5 pm');
-    expect(await page.inputValue('[name="time"]')).toBe('12 noon');
-    expect(await page.inputValue('[name="guests"]')).toBe('4');
-    expect(await page.inputValue('[name="name"]')).toBe('Ada');
-    // From the keyboard: the time takes focus and its new answer clears it.
-    await page.focus('[name="time"]');
-    await page.selectOption('[name="time"]', '5 pm');
+    expect(await note()).toBe('We don’t take tables at that time on the day you chose. That day, choose from: 5 pm, 6 pm, 7 pm, 8 pm, 9 pm.');
+    expect(await page!.inputValue('[name="time"]')).toBe('12 noon');
+    expect(await page!.inputValue('[name="guests"]')).toBe('4');
+    expect(await page!.inputValue('[name="name"]')).toBe('Ada');
+    // Saturday takes the lunch, and the time's problem goes with the day's change alone.
+    await page!.fill('[name="date"]', '2027-01-23');
     expect(await said('time')).toEqual(fine);
+    expect(errors).toEqual([]);
   });
 
-  it('rechecks a late time when the day moves to Sunday, on the calendar day in any time zone', async (ctx) => {
-    if (!page) return ctx.skip();
-    await page.fill('[name="date"]', '2027-01-23');
-    await page.selectOption('[name="time"]', '9 pm');
-    expect(await said('time')).toEqual(fine);
-    await page.fill('[name="date"]', '2027-01-24');
+  it('rechecks a late time as the day moves to Sunday and back, on the calendar day in any time zone', async (ctx) => {
+    if (!browser) return ctx.skip();
+    await open('stock');
+    await page!.fill('[name="date"]', '2027-01-24');
+    await page!.selectOption('[name="time"]', '9 pm');
     expect(await said('time')).toEqual({ invalid: true, error: 'We don’t take tables at that time on the day you chose. That day, choose from: 12 noon, 1 pm, 5 pm, 6 pm, 7 pm.' });
-    await page.selectOption('[name="time"]', '7 pm');
+    await page!.fill('[name="date"]', '2027-01-23');
+    expect(await said('time')).toEqual(fine);
+    expect(await page!.inputValue('[name="time"]')).toBe('9 pm');
+    await page!.fill('[name="date"]', '2027-01-24');
+    expect((await said('time')).invalid).toBe(true);
+    await page!.selectOption('[name="time"]', '7 pm');
     expect(await said('time')).toEqual(fine);
     expect(await said('date')).toEqual(fine);
+    expect(errors).toEqual([]);
   });
 
   it('checks a draft given back with no event, as on Back', async (ctx) => {
-    if (!page) return ctx.skip();
-    await page.evaluate(() => {
+    if (!browser) return ctx.skip();
+    await open('stock');
+    await page!.evaluate(() => {
       (document.querySelector('[name="date"]') as HTMLInputElement).value = '2027-01-24';
       (document.querySelector('[name="time"]') as HTMLSelectElement).value = '9 pm';
       window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
     });
-    await page.waitForFunction(() => document.querySelector('[name="time"]')?.getAttribute('aria-invalid') === 'true');
-    expect((await said('time')).error).toContain('choose from: 12 noon');
+    await page!.waitForFunction(() => document.querySelector('[name="time"]')?.getAttribute('aria-invalid') === 'true');
+    expect((await said('time')).error).toContain('choose from: 12 noon, 1 pm, 5 pm, 6 pm, 7 pm.');
+    // Given back again, now right: the problem goes.
+    await page!.evaluate(() => {
+      (document.querySelector('[name="time"]') as HTMLSelectElement).value = '6 pm';
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await page!.waitForFunction(() => document.querySelector('[name="time"]')?.getAttribute('aria-invalid') !== 'true');
+    expect(await said('time')).toEqual(fine);
+    expect(errors).toEqual([]);
+  });
+
+  it('sends nothing, connected, until the day and time agree; a time no rule names is offered on no day', async (ctx) => {
+    if (!browser) return ctx.skip();
+    await open('edited');
+    await page!.fill('[name="date"]', '2027-01-23');
+    await page!.fill('[name="guests"]', '2');
+    await page!.fill('[name="name"]', 'Ada');
+    await page!.fill('[name="email"]', 'ada@example.com');
+    // Renamed after its rule was written: the rule still finds it by what it is sent as.
+    await page!.selectOption('[name="time"]', 'Noon');
+    expect(await said('time')).toEqual(fine);
+    await page!.selectOption('[name="time"]', '10 pm');
+    expect(await said('time')).toEqual({ invalid: true, error: 'We don’t take tables at that time on the day you chose. That day, choose from: Noon, 1 pm, 5 pm, 6 pm, 7 pm, 8 pm, 9 pm.' });
+    // A Monday given back with no event, then sent from the keyboard: nothing goes, and the day has the focus.
+    await page!.evaluate(() => ((document.querySelector('[name="date"]') as HTMLInputElement).value = '2027-01-18'));
+    await page!.focus('[name="email"]');
+    await page!.keyboard.press('Enter');
+    await page!.waitForFunction(() => document.activeElement?.getAttribute('name') === 'date');
+    expect((await said('date')).invalid).toBe(true);
+    expect(sent).toEqual([]);
+    await page!.fill('[name="date"]', '2027-01-23');
+    await page!.selectOption('[name="time"]', '9 pm');
+    expect(await said('time')).toEqual(fine);
+    await page!.focus('[name="email"]');
+    await page!.keyboard.press('Enter');
+    await expect.poll(() => sent.length).toBe(1);
+    expect(sent[0]).toContain('9 pm');
     expect(errors).toEqual([]);
   });
 });
