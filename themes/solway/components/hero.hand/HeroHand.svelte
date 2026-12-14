@@ -301,7 +301,8 @@
 			display: flex;
 			flex-wrap: wrap;
 			justify-content: center;
-			padding-block-start: var(--so-space-md);
+			/* As much room as the section's padding leaves below them, and the pixel the clip takes off the top. */
+			padding-block-start: calc(var(--so-space-xl) + 1px);
 			background: var(--so-color-background);
 			box-shadow: 0 0 0 100rem var(--so-color-background);
 			clip-path: inset(1px -100rem -100rem);
