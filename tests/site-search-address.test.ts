@@ -184,6 +184,8 @@ describe.each(sources)("%s's site search", (theme, file) => {
 
     // A search sent from an empty box lets go of whatever the address still names.
     await box.fill('');
+    // Emptying the box may ask for a write of its own: it lands before the stale words are put back.
+    await address(page);
     await page.evaluate(() => history.replaceState(null, '', '/search/?q=stale&from=news#top'));
     await box.press('Enter');
     expect(await address(page), 'an empty search').toEqual(onScreen(null));
