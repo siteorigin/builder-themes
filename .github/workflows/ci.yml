@@ -178,6 +178,6 @@ jobs:
           if [ "$DRAWN" = skipped ] && [ "$JOBS" = '[]' ]; then
             echo "The change reaches no published theme's kit pictures."
           elif [ "$DRAWN" != success ]; then
-            echo "::error title=Kit pictures::A theme's kit pictures could not all be drawn ($DRAWN): see the Kit pictures jobs."
+            echo "::error title=Kit pictures::A theme's kit pictures could not all be drawn, or a kit did not build as a website ($DRAWN): see the Kit pictures jobs."
             exit 1
           fi

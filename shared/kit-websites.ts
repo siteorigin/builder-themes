@@ -35,6 +35,7 @@ import { sampleAssetId } from '@engine/theme-content';
 import { publishedState } from '@engine/published-state';
 import { generateProject, packFileCopies, webMcpFormFile } from '@generator/index';
 import { usesShop } from '@generator/commerce/index';
+import { SHOP_SAMPLES, siteShopSamples } from '@generator/commerce/samples';
 import { declaresFormTool } from '@generator/webmcp';
 import { defFile } from '@shared/component-paths';
 import { todayDate } from '@shared/dates';
@@ -43,6 +44,7 @@ import { reviewPages } from '@shared/review-edition';
 import { webMcpOn } from '@shared/webmcp';
 import { coverSiteName } from '@builder-scripts/packs/previews';
 import { withoutCodeMarkers } from '@builder/main/codecheck';
+import { carriesCodeMarker } from '@builder/main/export';
 import { SiteIconMaker, setSiteIconRenderer } from '@builder/main/project/site-icons';
 import { renderSiteIcons } from '@builder/main/project/image-variants';
 
@@ -97,17 +99,48 @@ const HOST_VARIABLES = ['SITEORIGIN_ADAPTER', 'WORKERS_CI', 'CF_PAGES', 'NETLIFY
 
 /**
  * The template's rule for a store's product or collection page, which a static build of a shop may find no page of
- * (its `notAhead` and `unseenRoutes`), turned on for a site with no store connected: it is what lets a kit's sample
- * shop build offline, as it does for a store's product published since. It relaxes nothing else.
+ * (its `notAhead` and `unseenRoutes`), turned on for a kit's sample shop, which has no store: it is what lets the shop
+ * build offline. Only the sample products' and collections' own addresses may be pages the build does not make; a link
+ * to any other product or collection address still fails the build, as it would on a site with no store.
  */
 const STORE_RULE = "command === 'build' && settings.storefront && settings.deployTarget !== 'node' ? { prerender:";
 const OFFLINE_STORE_RULE = "command === 'build' && settings.deployTarget !== 'node' ? { prerender:";
+const STORE_ERRORS = 'handleHttpError: notAhead(publishedBase(settings))';
+const OFFLINE_STORE_ERRORS = 'handleHttpError: offlineSamples(notAhead(publishedBase(settings)))';
 
-/** The template's Vite config, its store rule turned on for an offline shop when `shop`; throws when the template no longer has the rule where it is expected. */
-export function viteConfigFor(source: string, shop: boolean): string {
-  if (!shop) return source;
-  if (source.split(STORE_RULE).length !== 2) throw new Error("the template's vite.config.js no longer sets the store's prerender rules where the kit website check expects them.");
-  return source.replace(STORE_RULE, OFFLINE_STORE_RULE);
+/** The addresses of the sample products and collections a kit's shop shows offline: Studio's own samples and the site's (siteShopSamples). */
+export function shopSampleRoutes(state: ProjectState): string[] {
+  const site = siteShopSamples(state);
+  const products = [...SHOP_SAMPLES.grid.nodes, SHOP_SAMPLES.product, ...(site?.products ?? [])].map((p) => `/products/${p.handle}/`);
+  const collections = [...SHOP_SAMPLES.collections, ...(site?.collections ?? [])].map((c) => `/collections/${c.handle}/`);
+  return [...new Set([...products, ...collections])].sort();
+}
+
+/**
+ * The template's Vite config for a kit: as it is with no shop (`samples` null), else with its store rule on for the
+ * sample shop's addresses alone. Throws when the template no longer has the rule where it is expected.
+ */
+export function viteConfigFor(source: string, samples: readonly string[] | null): string {
+  if (!samples) return source;
+  if (source.split(STORE_RULE).length !== 2 || source.split(STORE_ERRORS).length !== 2)
+    throw new Error("the template's vite.config.js no longer sets the store's prerender rules where the kit website check expects them.");
+  return `${source.replace(STORE_RULE, OFFLINE_STORE_RULE).replace(STORE_ERRORS, OFFLINE_STORE_ERRORS)}
+// Added by the kit website check (siteorigin/studio-themes, shared/kit-websites.ts): a kit's sample shop has no store,
+// so its sample products' and collections' addresses alone may be pages the build does not make.
+const OFFLINE_SAMPLES = new Set(${JSON.stringify(samples)});
+function offlineSamples(notAheadOf) {
+	return (details) => {
+		let at = details.path;
+		try {
+			at = decodeURI(at);
+		} catch {
+			// Kept as written: no sample's address.
+		}
+		if (!OFFLINE_SAMPLES.has(at.endsWith('/') ? at : \`\${at}/\`)) throw new Error(details.message);
+		return notAheadOf(details);
+	};
+}
+`;
 }
 
 /** The built website's file for the public page at `route`: the template builds every page as a folder's index.html (trailingSlash 'always'). */
@@ -124,6 +157,26 @@ export function missingPages(dir: string, expected: readonly string[]): string[]
       return true;
     }
   });
+}
+
+/**
+ * Built files that carry the editor's own markup, which Studio's export refuses (verifyExport): its identity attributes
+ * or bridge in a page, the same or a template writing them in a script, or a code component's editor marker in either.
+ */
+export function editorMarkupIn(dir: string): string[] {
+  const build = join(dir, 'build');
+  if (!existsSync(build)) return [];
+  const page = /<[a-zA-Z][^<>]*\sdata-so-(?:ctx|node)="|siteorigin-bridge/;
+  const script = /siteorigin-bridge|data-so-ctx/;
+  return readdirSync(build, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile() && /\.(html|m?js|cjs)$/.test(e.name))
+    .flatMap((e) => {
+      const path = join(e.parentPath, e.name);
+      const text = readFileSync(path, 'utf8');
+      const editor = (e.name.endsWith('.html') ? page : script).test(text) || carriesCodeMarker(text);
+      return editor ? [relative(dir, path).split(sep).join('/')] : [];
+    })
+    .sort();
 }
 
 const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
@@ -180,30 +233,63 @@ export async function failingStylesheet(dir: string, output: string): Promise<st
   return undefined;
 }
 
-/** Run a command to the end, its output into `log`: resolves its exit code (null when it was stopped for taking too long). */
+/** The commands still running, stopped with the process that started them (an interrupted check leaves none behind). */
+const running = new Set<() => void>();
+let stopsOnExit = false;
+
+/** Stop `pid` and everything it started: its process group on POSIX, its tree on Windows. */
+function stopTree(pid: number | undefined): void {
+  if (pid === undefined) return;
+  try {
+    if (process.platform === 'win32') spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' }).on('error', () => {});
+    else process.kill(-pid, 'SIGKILL');
+  } catch {
+    /* already gone */
+  }
+}
+
+/**
+ * Run a command to the end, its output into `log`: resolves its exit code, or null when it was stopped for taking
+ * too long. Stopped, it is given a few seconds to go, and the result does not wait on it longer than that.
+ */
 function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEnv, log: string, timeoutMs: number): Promise<number | null> {
+  if (!stopsOnExit) {
+    stopsOnExit = true;
+    process.once('exit', () => running.forEach((stop) => stop()));
+    for (const signal of ['SIGINT', 'SIGTERM'] as const)
+      process.once(signal, () => {
+        running.forEach((stop) => stop());
+        process.exit(130);
+      });
+  }
   return new Promise((done) => {
     mkdirSync(dirname(log), { recursive: true });
     const out = createWriteStream(log);
     const win = process.platform === 'win32';
     // Its own process group on POSIX, so stopping it stops whatever it started too.
     const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], detached: !win, shell: win && command === 'npm' });
+    const stop = () => stopTree(child.pid);
+    running.add(stop);
     child.stdout.pipe(out, { end: false });
     child.stderr.pipe(out, { end: false });
     let timedOut = false;
-    const timer = setTimeout(() => {
-      timedOut = true;
-      try {
-        if (win) spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-        else process.kill(-child.pid!, 'SIGKILL');
-      } catch {
-        /* already gone */
-      }
-    }, timeoutMs);
+    let settled = false;
+    const timers: NodeJS.Timeout[] = [];
     const finish = (code: number | null) => {
-      clearTimeout(timer);
+      if (settled) return;
+      settled = true;
+      running.delete(stop);
+      timers.forEach(clearTimeout);
       out.end(() => done(timedOut ? null : code));
     };
+    timers.push(
+      setTimeout(() => {
+        timedOut = true;
+        stop();
+        // A tree that would not stop (or streams a grandchild still holds) does not hold the check.
+        timers.push(setTimeout(() => finish(null), 10_000));
+      }, timeoutMs)
+    );
     child.on('error', (e) => {
       out.write(`\n${e.message}\n`);
       finish(1);
@@ -214,20 +300,38 @@ function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEn
 }
 
 const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
-/** The file in `node_modules` that records which lockfile it was installed from. */
-const INSTALLED = join('node_modules', '.kit-websites-lock');
+/** The file in `node_modules` that records which lockfile, Node.js and platform it was installed for. */
+const INSTALLED = join('node_modules', '.kit-websites-install');
 
-/** Put the template's packages in `dir`, from its lockfile, unless they are already installed from that lockfile. */
+/**
+ * The environment a command runs in: this process's, without what would change how the template's packages are
+ * installed or run (Node.js options and preloads meant for this repository's own tools, npm told to leave packages
+ * out, a host's build variables), with `extra` on top.
+ */
+function cleanEnv(extra: Record<string, string>): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...process.env };
+  for (const name of Object.keys(env)) if (name === 'NODE_OPTIONS' || /^npm_config_(omit|include|production|only|optional)$/i.test(name) || HOST_VARIABLES.includes(name)) delete env[name];
+  return { ...env, ...extra };
+}
+
+/**
+ * Put the template's packages in `dir`, from its lockfile with every optional package (the compilers' native
+ * builds for this platform), unless they are already installed from that lockfile for this Node.js and platform.
+ * The record of it is written only once the packages' own build tools load.
+ */
 async function install(dir: string, logs: string, timeoutMs: number): Promise<{ ok: true } | { ok: false; detail: string; log: string }> {
-  const lock = sha256(readFileSync(join(dir, 'package-lock.json')));
+  const key = sha256(`${sha256(readFileSync(join(dir, 'package-lock.json')))} ${process.version} ${process.platform} ${process.arch}`);
   const marker = join(dir, INSTALLED);
-  if (existsSync(marker) && readFileSync(marker, 'utf8') === lock) return { ok: true };
+  if (existsSync(marker) && readFileSync(marker, 'utf8') === key) return { ok: true };
   rmSync(join(dir, 'node_modules'), { recursive: true, force: true });
   const log = join(logs, 'install.log');
-  const env = { ...process.env, NODE_ENV: 'development' };
-  const code = await run('npm', ['ci', '--include=dev', '--no-audit', '--no-fund'], dir, env, log, timeoutMs);
+  const code = await run('npm', ['ci', '--include=dev', '--include=optional', '--no-audit', '--no-fund'], dir, cleanEnv({ NODE_ENV: 'development' }), log, timeoutMs);
   if (code !== 0) return { ok: false, detail: code === null ? `npm ci took longer than ${timeoutMs / 1000}s` : compilerError(readFileSync(log, 'utf8')), log };
-  writeFileSync(marker, lock);
+  // Its compilers' native builds load, or the install is not kept: a build would fail for want of them.
+  const probe = join(logs, 'install-probe.log');
+  const loads = await run(process.execPath, ['--input-type=module', '-e', "await import('rolldown'); await import('lightningcss'); await import('vite');"], dir, cleanEnv({}), probe, timeoutMs);
+  if (loads !== 0) return { ok: false, detail: `the template's build tools do not load after npm ci: ${loads === null ? 'they took too long' : compilerError(readFileSync(probe, 'utf8'))}`, log: probe };
+  writeFileSync(marker, key);
   return { ok: true };
 }
 
@@ -240,8 +344,10 @@ async function stage(dir: string, root: string, release: KitWebsiteRelease, kit:
   // One day and one moment for the files, the pages the site must have, and the build, as an export has (#4227, #5504).
   const at = Date.now();
   const day = todayDate(new Date(at));
-  const files = generateProject(state, { instrument: false, shopSamples: true, today: day, at });
-  const routes = inGenerationDay(day, () => reviewPages(publishedState(state)).map((p) => p.route), at);
+  // The website as an export makes it: without drafts or entries not yet due (leaveOutDrafts), on that day.
+  const live = inGenerationDay(day, () => publishedState(state), at);
+  const files = generateProject(live, { instrument: false, shopSamples: true, today: day, at });
+  const routes = inGenerationDay(day, () => reviewPages(live).map((p) => p.route), at);
 
   mkdirSync(dir, { recursive: true });
   for (const entry of readdirSync(dir)) if (entry !== 'node_modules') rmSync(join(dir, entry), { recursive: true, force: true });
@@ -252,21 +358,21 @@ async function stage(dir: string, root: string, release: KitWebsiteRelease, kit:
   };
   const template = join(root, TEMPLATE_DIR);
   for (const f of readdirSync(template)) put(f, readFileSync(join(template, f)));
-  put('vite.config.js', viteConfigFor(readFileSync(join(template, 'vite.config.js'), 'utf8'), usesShop(state)));
+  put('vite.config.js', viteConfigFor(readFileSync(join(template, 'vite.config.js'), 'utf8'), usesShop(live) ? shopSampleRoutes(live) : null));
   // The editor's markers come out of the code components' files, as an export takes them out (stripCodeMarkers).
   const code = new Set(
-    Object.values(state.components).flatMap((def) => (def.kind === 'code' ? [defFile(def), ...(webMcpOn(state.site) && declaresFormTool(def) ? [webMcpFormFile(def)] : [])] : []))
+    Object.values(live.components).flatMap((def) => (def.kind === 'code' ? [defFile(def), ...(webMcpOn(live.site) && declaresFormTool(def) ? [webMcpFormFile(def)] : [])] : []))
   );
   for (const [rel, content] of files) put(rel, code.has(rel) ? await withoutCodeMarkers(content) : content);
   // The release's own font files, where the generated stylesheet looks for them.
-  for (const copy of packFileCopies(state)) {
+  for (const copy of packFileCopies(live)) {
     const from = release.files.get(copy.file);
     if (!from) throw new Error(`the release has no font file ${copy.file} for ${copy.path}`);
     put(copy.path, readFileSync(from));
   }
   // Each sample picture as the release carries it, where the site's library keeps it.
   const byAsset = new Map((pack.media ?? []).map((m) => [sampleAssetId(pack.id, m.id), m.file] as const));
-  for (const asset of Object.values(state.assets.assets)) {
+  for (const asset of Object.values(live.assets.assets)) {
     const file = byAsset.get(asset.id);
     const bytes = file ? release.bytes.get(file) : undefined;
     if (!bytes) throw new Error(`the release carries no picture for the site's ${asset.id}`);
@@ -274,7 +380,7 @@ async function stage(dir: string, root: string, release: KitWebsiteRelease, kit:
   }
   // The favicon and home-screen icons, which every page links to, drawn as every save in the app draws them.
   setSiteIconRenderer(async (data, mime, icons, opts) => ({ ok: true, icons: await renderSiteIcons(data, mime, icons, opts) }));
-  const made = await new SiteIconMaker().make(dir, state, 60_000);
+  const made = await new SiteIconMaker().make(dir, live, 60_000);
   for (const [rel, bytes] of made.files ?? []) put(rel.startsWith('static/') ? rel : `static/${rel}`, bytes);
   return { state, day, routes };
 }
@@ -313,8 +419,7 @@ export async function buildKitWebsites(release: KitWebsiteRelease, options: KitW
       installed = true;
     }
     const log = join(logs, `${kit.id}.log`);
-    const env: NodeJS.ProcessEnv = { ...process.env, NODE_ENV: 'production', MIMALLOC_PURGE_DELAY: '0', SITEORIGIN_BUILD_DAY: staged.day };
-    for (const name of HOST_VARIABLES) delete env[name];
+    const env = cleanEnv({ NODE_ENV: 'production', MIMALLOC_PURGE_DELAY: '0', SITEORIGIN_BUILD_DAY: staged.day });
     const code = await run(process.execPath, [join(dir, 'node_modules', 'vite', 'bin', 'vite.js'), 'build'], dir, env, log, timeoutMs);
     if (code !== 0) {
       if (code === null) throw fail('build', `the build took longer than ${timeoutMs / 1000}s`, log);
@@ -324,6 +429,8 @@ export async function buildKitWebsites(release: KitWebsiteRelease, options: KitW
     }
     const missing = missingPages(dir, staged.routes);
     if (missing.length) throw fail('pages', `the built website has no page at ${missing.join(', ')}`, log);
+    const editor = editorMarkupIn(dir);
+    if (editor.length) throw fail('pages', `the built website carries the editor's own markup, which an export refuses, in ${editor.join(', ')}`, log);
     const seconds = (Date.now() - started) / 1000;
     built.push({ kit: kit.id, routes: staged.routes, seconds });
     options.log?.(`  ${pack.id} ${kit.id}: built as a website with its ${staged.routes.length} public pages in ${seconds.toFixed(1)}s`);

@@ -7,7 +7,8 @@
  * 1. Broadsheet's Weekly kit, fixed in #230, builds, with every public page it has.
  * 2. Barrow's Form & Grain kit, which has a shop, builds offline from its sample products.
  * 3. Broadsheet's release with the header's submenu rules put back as #230 found them (`:has(> a)`) fails at its
- *    build stage, naming the theme, the kit and Lightning CSS's own error.
+ *    build stage, naming the theme, the kit, the error Svelte's CSS parser gave SvelteKit's build, and the built
+ *    stylesheet with the empty `:has()` Lightning CSS minified the rule to.
  *
  * It needs the template's packages once (network), in `.tmp/kit-websites/proof/`, and nothing else: no account, no
  * store, no key.
@@ -16,7 +17,7 @@ import { join } from 'node:path';
 import type { AuthoredPack } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
-import { buildKitWebsites, KitWebsiteFailure } from '../shared/kit-websites';
+import { buildKitWebsites, KitWebsiteFailure, missingPages } from '../shared/kit-websites';
 
 process.env.TZ = 'UTC';
 const root = process.cwd();
@@ -56,7 +57,8 @@ for (const [id, kit, expected] of [
 ] as const) {
   try {
     const [built] = await buildKitWebsites(await releaseOf(theme(id), root), { work: join(work, id), kits: [kit], root, log: console.log });
-    const missing = expected.filter((route) => !built.routes.includes(route));
+    // Read from the built website itself, not from the list of pages the check expected.
+    const missing = [...new Set([...expected.filter((route) => !built.routes.includes(route)), ...missingPages(join(work, id, 'site'), [...expected, ...built.routes])])];
     check(!missing.length, `${id} ${kit} builds as a website with ${built.routes.length} public pages${missing.length ? `, but not ${missing.join(', ')}` : ''}`);
   } catch (e) {
     check(false, `${id} ${kit} does not build: ${(e as Error).message}`);
@@ -67,7 +69,14 @@ try {
   await buildKitWebsites(await releaseOf(brokenBroadsheet(), root), { work: join(work, 'broadsheet-broken'), kits: ['weekly'], root });
   check(false, 'the broken Broadsheet header built, and would qualify');
 } catch (e) {
-  const named = e instanceof KitWebsiteFailure && e.theme === 'broadsheet' && e.kit.id === 'weekly' && e.stage === 'build' && /css_expected_identifier/.test(e.message);
+  // Svelte's CSS parser's own error, as SvelteKit's build printed it, and the stylesheet the check found it in.
+  const named =
+    e instanceof KitWebsiteFailure &&
+    e.theme === 'broadsheet' &&
+    e.kit.id === 'weekly' &&
+    e.stage === 'build' &&
+    /InternalCompileError: Expected a valid CSS identifier/.test(e.message) &&
+    /css_expected_identifier in \.svelte-kit\/output\/.+\.css at \d+: .*:has\(\)/.test(e.message);
   check(named, `the broken Broadsheet header stops the release${named ? '' : `, but not as expected: ${(e as Error).message}`}`);
   if (named) console.log(`  It reads: broadsheet: ${(e as Error).message.split('\n').slice(0, 4).join('\n  ')}`);
 }
