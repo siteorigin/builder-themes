@@ -138,7 +138,7 @@
 	}
 
 	/* Each day: its name over a rule, then its rows. */
-	.schedule__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-2xl); }
+	.schedule__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-xl); }
 	.schedule__day { align-self: stretch; min-width: 0; }
 	.schedule__day-heading { margin: 0; padding-block: var(--so-space-md); border-block-start: 2px solid currentColor; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
 
@@ -152,7 +152,7 @@
 	.schedule__title { margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
 	.schedule__details { margin: 0; max-width: 40em; color: var(--schedule-quiet); text-wrap: pretty; }
 	.schedule__place { margin: 0; color: var(--schedule-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
-	:global(.schedule__action) { margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl)); }
+	:global(.schedule__action) { margin-block-start: calc(var(--so-space-lg) - var(--so-space-xl)); }
 
 	@media (min-width: 1024px) {
 		.schedule__items { --schedule-split: 2; }

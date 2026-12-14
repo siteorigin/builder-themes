@@ -13,9 +13,9 @@ const NO_IMAGE = { assetId: null, alt: '' };
 
 const CLASSES = [
   { title: 'Clay', note: 'Ages 5 to 11', fact: '', image: sampleImage('saturday-thumbprint', 'A clay pinch pot with thumbprints'), description: 'Pinch pots, coil pots and tiles, fired in our kiln and taken home at the end of term.' },
-  { title: 'Painting and drawing', note: 'Ages 7 to 14', fact: '7+', image: NO_IMAGE, description: 'Looking closely and drawing what is there, then colour, in pencil, ink and watercolour.' },
-  { title: 'Garden club', note: 'Ages 5 to 11', fact: '5+', image: NO_IMAGE, description: 'Sowing, planting and picking in the raised beds behind the hall, whatever the weather.' },
-  { title: 'Evening watercolour', note: 'Adults', fact: '18+', image: NO_IMAGE, description: 'A quiet two hours on a Thursday, for beginners and for those coming back to it.' }
+  { title: 'Painting and drawing', note: 'Ages 7 to 14', fact: '7–14', image: NO_IMAGE, description: 'Looking closely and drawing what is there, then colour, in pencil, ink and watercolour.' },
+  { title: 'Garden club', note: 'Ages 5 to 11', fact: '5–11', image: NO_IMAGE, description: 'Sowing, planting and picking in the raised beds behind the hall, whatever the weather.' },
+  { title: 'Evening watercolour', note: 'Adults', fact: 'Adults', image: NO_IMAGE, description: 'A quiet two hours on a Thursday, for beginners and for those coming back to it.' }
 ].map((item, i) => ({ id: `class-${i + 1}`, icon: 'palette', linkLabel: '', link: NONE, ...item }));
 
 export const SATURDAY_KIT: SiteKit = siteKit(
@@ -46,8 +46,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: 'Small groups, a teacher and a helper in every class.', items: CLASSES }),
         b.place('content.schedule', {
           eyebrow: '',
-          heading: 'A Saturday',
-          lead: 'Doors open ten minutes before each class.',
+          heading: 'Class times',
+          lead: 'Saturday mornings, and one evening for adults. Doors open ten minutes before each class.',
           items: [
             { id: 'd1', day: 'Saturday', time: '9.30 am', title: 'Clay', details: 'Ages 5 to 11', place: 'The art room' },
             { id: 'd2', day: 'Saturday', time: '9.30 am', title: 'Garden club', details: 'Ages 5 to 11', place: 'The garden' },
@@ -113,7 +113,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'book', title: 'Book a place', route: '/book/', description: 'Book a place in a class at {siteName}.' }, (b) => [
-        intro(b, { heading: 'Book a place', lead: 'We’ll confirm the place by email, with the details for paying.' }),
+        intro(b, { heading: 'Book a place', lead: 'Book a free first session, or the whole term. Nothing is paid until after the first session, and we confirm every place by email.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'The class',
@@ -122,6 +122,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
             field('Class', 'class', 'select', { required: true, options: choices(...CLASSES.map((c) => c.title)) }),
+            field('What would you like?', 'booking', 'choice', { required: true, options: choices('A free first session', 'The whole term') }),
             field('Child’s first name and age', 'child', 'text', { hint: 'Leave blank for evening watercolour.' }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'Allergies, or anything that would help your child settle in.' })
           ],

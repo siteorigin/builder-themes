@@ -162,10 +162,10 @@
 		margin-inline: auto;
 		padding: clamp(3.5rem, 2.8rem + 3vw, 5rem) var(--so-container-gutter) var(--so-space-lg);
 	}
-	/* The name takes four of twelve columns; the link groups share the rest, each as wide as it needs. */
+	/* The name takes twice a link group's share, so a group is wide enough for an ordinary email address on one line. */
 	.footer__columns {
 		display: grid;
-		grid-template-columns: minmax(0, 4fr) repeat(auto-fit, minmax(9rem, 1fr));
+		grid-template-columns: minmax(0, 2fr) repeat(auto-fit, minmax(11rem, 1fr));
 		gap: var(--so-space-xl) var(--so-grid-gutter);
 	}
 	.footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-sm); padding-inline-end: var(--so-space-lg); }

@@ -15,9 +15,16 @@ const NO_IMAGE = { assetId: null, alt: '' };
 
 const ROUTES = [
   { title: 'Bikes', note: 'Town, touring and gravel', fact: '', image: sampleImage('morrow-hub', 'A polished wheel hub with its spokes'), description: 'A small range we ride ourselves, sized to you on the shop floor and set up before you take it home.', linkLabel: 'See the bikes', link: pageLink('bikes') },
-  { title: 'Workshop', note: 'Services from $45', fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Services, repairs and wheel building, booked by the day and usually ready the same evening.', linkLabel: 'Book a service', link: pageLink('workshop') },
-  { title: 'Saturday rides', note: 'Free, every week', fact: 'Sat', image: NO_IMAGE, description: 'A slow social ride from the shop at 9, about 30 miles with a café stop. Any bike, any pace.', linkLabel: 'This month’s rides', link: pageLink('rides') }
+  { title: 'Workshop', note: 'Standard service $45', fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Services, repairs and wheel building, booked by the day and usually ready the same evening.', linkLabel: 'Book a service', link: pageLink('workshop') },
+  { title: 'Saturday rides', note: 'Free, every week', fact: 'Sat', image: NO_IMAGE, description: 'A slow social ride from the shop at 9, about 30 miles with a café stop. Any bike, any pace.', linkLabel: 'Rides and dates', link: pageLink('rides') }
 ].map((item, i) => ({ id: `route-${i + 1}`, icon: 'bike', ...item }));
+
+/** What's coming up: on Home and again, with the weekly rides, on Rides. */
+const EVENTS = [
+  { id: 'e1', title: 'Saturday social ride', date: '19 December', time: '9 am', place: 'From the shop', group: 'Rides', summary: 'About 30 miles at a chatty pace, with a café stop.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
+  { id: 'e3', title: 'New Year gravel ride', date: '2 January', time: '10 am', place: 'From the shop', group: 'Rides', summary: 'A slower ride on the canal path and forest tracks.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
+  { id: 'e2', title: 'Fix a puncture evening', date: '7 January', time: '7 pm', place: 'The workshop', group: 'Workshop', summary: 'Bring your bike and learn to change a tube in an hour.', image: NO_IMAGE, cost: '$10', actionLabel: '', actionLink: NONE }
+];
 
 const PRICES = [
   ['Services', 'Safety check', '$25', 'Brakes, gears, tyres and bolts checked and adjusted.'],
@@ -61,11 +68,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           lead: '',
           showFilters: false,
           showImages: false,
-          events: [
-            { id: 'e1', title: 'Saturday social ride', date: '19 December', time: '9 am', place: 'From the shop', group: 'Rides', summary: 'About 30 miles at a chatty pace, with a café stop.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
-            { id: 'e3', title: 'New Year gravel ride', date: '2 January', time: '10 am', place: 'From the shop', group: 'Rides', summary: 'A slower ride on the canal path and forest tracks.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
-            { id: 'e2', title: 'Fix a puncture evening', date: '7 January', time: '7 pm', place: 'The workshop', group: 'Workshop', summary: 'Bring your bike and learn to change a tube in an hour.', image: NO_IMAGE, cost: '$10', actionLabel: '', actionLink: NONE }
-          ]
+          events: EVENTS
         }),
         b.place('cta.banner', { eyebrow: '', heading: 'Bike making a noise?', turn: 'Bring it in.', lead: 'Most services are ready the same evening. Book a day and drop it off on your way to work.', primaryLabel: 'Book a service', primaryLink: pageLink('workshop'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
@@ -127,6 +130,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NONE
         }),
+        b.place('content.events', { eyebrow: '', heading: 'Coming up', lead: 'Rides and evenings with a date of their own.', showFilters: false, showImages: false, events: EVENTS }, muted),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before your first ride',
@@ -136,7 +140,7 @@ export const MORROW_KIT: SiteKit = siteKit(
             ['How fast do you go?', 'At the pace of the slowest rider. We wait at the top of every hill.'],
             ['Is it free?', 'Yes. Bring money for the café.']
           )
-        }, muted)
+        })
       ]),
       kitPage({ key: 'contact', title: 'Visit', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
         intro(b, { heading: 'Visit the shop', lead: 'On Ferry Road, by the bridge. Bike parking at the door.' }),

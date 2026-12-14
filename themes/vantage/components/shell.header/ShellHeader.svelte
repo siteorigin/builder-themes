@@ -584,6 +584,11 @@
 	/* The current page: a white tab, the page's own ground, joined to the page under it. */
 	:where(.so-header__list > .so-header__item--current) > :global(.so-header__link) { background: var(--so-color-background); color: var(--so-color-text); }
 	:where(.so-header__list) :global(.so-header__link):where(:focus-visible) { outline-color: var(--so-color-accent); outline-offset: -4px; }
+	/* On the white tab and in the white submenus the accent is too light to see: there the ring is the focus colour. */
+	@media (min-width: 1024px) {
+		:where(.so-header__list > .so-header__item--current) > :global(.so-header__link):where(:focus-visible),
+		:where(.so-header__sub) :global(.so-header__link):where(:focus-visible) { outline-color: var(--so-color-focus); }
+	}
 	@media (hover: hover) {
 		:where(.so-header__list > .so-header__item:not(.so-header__item--current)) > :global(.so-header__link):where(:hover) { background: color-mix(in srgb, var(--so-header-on-band) 12%, transparent); }
 	}
@@ -665,6 +670,7 @@
 		border-radius: var(--so-radius-button);
 		font-size: var(--so-text-small-size);
 		font-weight: 600;
+		white-space: nowrap;
 		list-style: none;
 		cursor: pointer;
 	}
@@ -687,7 +693,9 @@
 			color: var(--so-header-on-band);
 		}
 		.so-header__inner { display: flex; align-items: center; gap: var(--so-space-sm); min-height: 64px; }
-		.so-header__brand { min-height: 64px; margin-inline-end: auto; }
+		.so-header__brand { min-width: 0; min-height: 64px; margin-inline-end: auto; }
+		/* The controls keep their size; a long name wraps beside them instead. */
+		.so-header__menu, .so-header__search { flex-shrink: 0; }
 		.so-header__name { font-size: calc(var(--so-text-h3-size) * 0.9); }
 		.so-header__strapline { display: none; }
 		.so-header__menu { display: block; }

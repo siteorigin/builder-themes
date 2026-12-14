@@ -67,6 +67,14 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .join(',\n');
 
 /**
+ * The same join after an opening whose picture stands beside the words and runs to its lower edge (from 768 px, where it
+ * stands beside them): there the next section keeps its own room, or its heading would sit on the picture's edge.
+ */
+const AFTER_BESIDE = ['default', 'muted', 'inverse', 'brand']
+  .map((tone) => `${SECTION_ROOT}:is(.hero--format-beside, .hero--format-beside-start)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .join(',\n');
+
+/**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
  * `root` where no script runs. (Pricing's billing switch leaves itself out in both, in its own styles.)
  */
@@ -518,6 +526,9 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+@media (min-width: 768px) {
+${AFTER_BESIDE} { padding-block-start: var(--so-space-section); }
+}
 `;
 
 /**

@@ -16,14 +16,14 @@ const NO_IMAGE = { assetId: null, alt: '' };
 const HIRE = [
   { title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', image: sampleImage('kestrel-staging', 'Two crew carrying aluminium truss across a field'), description: 'Level, skirted stage decks with steps and handrails, built on any floor or field.' },
   { title: 'Sound', note: 'With an engineer', fact: '', image: sampleImage('kestrel-faders', 'A finger on a fader of a mixing desk'), description: 'Speakers, microphones and a desk for speeches, a band or a DJ, set up and run by us.' },
-  { title: 'Lighting', note: 'Warm or coloured', fact: '', image: NO_IMAGE, description: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.' },
+  { title: 'Lighting', note: 'Warm or coloured', icon: 'lightbulb', fact: '', image: NO_IMAGE, description: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.' },
   { title: 'Power', note: 'Quiet generators', fact: '6 kW', image: NO_IMAGE, description: 'For a field or a barn with no supply, with every cable run safely and taped down.' }
 ].map((item, i) => ({ id: `hire-${i + 1}`, icon: 'mic', linkLabel: '', link: NONE, ...item }));
 
 const PACKAGES = [
-            { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: '', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a desk', 'Festoon lights', 'Set up and collected'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
-            { id: 'k2', name: 'Wedding reception', pricePrefix: 'from', price: '$1,200', period: '', priceNote: '', description: 'Speeches, a first dance and a band or DJ.', badge: '', features: bullets('Sound for speeches and a band', 'Warm lighting for the room', 'An engineer all evening'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
-            { id: 'k3', name: 'Outdoor stage', pricePrefix: 'from', price: '$2,400', period: '', priceNote: '', description: 'A stage in a field for a fair or a festival.', badge: '', features: bullets('A 6 by 4 m covered stage', 'Sound and lighting', 'Power and a crew of three'), actionLabel: 'Check a date', actionLink: pageLink('quote') }
+            { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: 'an evening', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a desk', 'Festoon lights', 'Set up and collected'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
+            { id: 'k2', name: 'Wedding reception', pricePrefix: 'from', price: '$1,200', period: 'an evening', priceNote: '', description: 'Speeches, a first dance and a band or DJ.', badge: '', features: bullets('Sound for speeches and a band', 'Warm lighting for the room', 'An engineer all evening'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
+            { id: 'k3', name: 'Outdoor stage', pricePrefix: 'from', price: '$2,400', period: 'a day', priceNote: '', description: 'A stage in a field for a fair or a festival.', badge: '', features: bullets('A 6 by 4 m covered stage', 'Sound and lighting', 'Power and a crew of three'), actionLabel: 'Check a date', actionLink: pageLink('quote') }
 ];
 
 export const KESTREL_KIT: SiteKit = siteKit(
@@ -42,7 +42,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'The stage, the sound, the light.',
           turn: 'Set up by nine.',
-          lead: 'We bring staging, sound and lighting to village halls, marquees and fields, build it before your guests arrive and take it away when they’ve gone.',
+          lead: 'We bring staging, sound and lighting to village halls, marquees and fields around Harrowfield, build it before your guests arrive and take it away when they’ve gone.',
           primaryLabel: 'Check a date',
           primaryLink: pageLink('quote'),
           secondaryLabel: 'See the packages',
@@ -55,7 +55,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Three packages',
-          lead: 'Prices are from, for a venue within 30 miles. We quote every event for its date and place.',
+          lead: 'Each price is for the plainest version, at a venue within 30 miles of Harrowfield. We quote every event for its date and place.',
           plans: PACKAGES
         }, muted),
         b.place('content.steps', {
@@ -91,7 +91,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           heading: 'Before you book',
           lead: '',
           items: faqs(
-            ['How far do you travel?', 'Anywhere within 60 miles. Within 30 miles the delivery is in the price.'],
+            ['How far do you travel?', 'Anywhere within 60 miles of our yard in Harrowfield. Within 30 miles the delivery is in the price.'],
             ['What if it rains?', 'Our outdoor stage is covered and our cables are rated for outdoor use. We’ll talk through the plan for wet weather when we visit.'],
             ['Do you need power at the venue?', 'For a hall, a normal socket is enough for the smaller packages. For a field we bring a quiet generator.']
           )
@@ -136,7 +136,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: header('Staging, sound and lighting hire, set up and run by our crew.', 'Check a date', 'quote'),
+    header: header('Staging, sound and lighting hire from Harrowfield, set up and run by our crew.', 'Check a date', 'quote'),
     footer: footer({ tagline: 'Set up by nine.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
   }
 );

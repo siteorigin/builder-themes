@@ -97,6 +97,9 @@
 		color: var(--so-color-text);
 	}
 	.cta:where(.cta--tone-default) { --cta-ground: var(--so-color-background); }
+	/* An edge-to-edge band in a colour is the section's ground: no white room above or below it, so it meets its neighbours
+	   as any coloured section does and the next one keeps its own single gap. */
+	.cta:where(.cta--frame-band:not(.cta--tone-default)) { padding-block: 0; }
 	.cta:where(.cta--tone-inverse) { --cta-ground: var(--so-color-inverse); }
 	.cta:where(.cta--frame-panel) { --cta-pad: var(--so-space-3xl); }
 	.cta:where(.cta--layout-compact) { --cta-pad: var(--so-space-2xl); }

@@ -180,12 +180,15 @@
 		:where(.hero--format-beside-start.hero--detailed) .hero__content { padding-block-start: var(--so-space-section); padding-inline-start: calc(var(--hero-detail) / 2); }
 	}
 
-	/* No picture: the words alone, the fact disc at their end. */
-	:where(.hero--format-words) .hero__container { display: flex; align-items: center; gap: var(--so-space-2xl); padding-block-start: var(--so-space-section); }
-	:where(.hero--format-words) .hero__content { flex: 1; }
-	:where(.hero--format-words) .hero__detail { position: relative; flex: none; width: calc(var(--hero-detail) * 0.8); box-shadow: none; }
+	/* No picture: the words on the opening's ground, and the fact disc on its lower edge at the end, half over the section
+	   below, as the circle crosses a picture's edge. On a ground of its own (mist) the edge it crosses is plain to see. */
+	:where(.hero--format-words) .hero__container { padding-block-start: var(--so-space-section); }
+	:where(.hero--format-words) .hero__detail { inset-block-end: calc(var(--hero-detail) * -0.3); inset-inline-end: var(--so-container-gutter); width: calc(var(--hero-detail) * 0.6); }
+	:where(.hero--format-words) .hero__detail--fact { padding: calc(var(--hero-detail) * 0.08); font-size: calc(var(--hero-detail) * 0.09); }
+	:where(.hero--format-words.hero--detailed) .hero__content { padding-inline-end: calc(var(--hero-detail) * 0.6 + var(--so-space-xl)); }
 	@media (max-width: 767.98px) {
-		:where(.hero--format-words) .hero__container { flex-direction: column-reverse; align-items: flex-start; }
+		:where(.hero--format-words.hero--detailed) .hero__content { padding-inline-end: 0; }
+		:where(.hero--format-words.hero--detailed) .hero__container { padding-block-end: calc(var(--so-space-section) + var(--hero-detail) * 0.3); }
 	}
 
 	/* The words. */

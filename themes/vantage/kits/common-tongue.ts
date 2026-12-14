@@ -1,7 +1,8 @@
 /**
- * Common Tongue, an evening language school, in Copybook: no photographs at all. The opening is words and an ink disc
- * reading EN → FR; the courses are a directory with their levels on the edge, then the term's timetable and the fees.
- * A visitor's first job is to find their level; the second is to enrol.
+ * Common Tongue, an evening language school, in Copybook: no photographs at all. The opening is words on cream with an
+ * ink disc on its edge naming the levels taught; the courses are a directory with each one's level on the edge. The
+ * week's timetable sits with the fees. A visitor's first job is to find their level; the second is to enrol or, when
+ * unsure, to come to the open evening.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
@@ -41,28 +42,15 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('fees'),
           image: NO_IMAGE,
           detail: NO_IMAGE,
-          detailFact: 'EN → FR'
-        }),
-        b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: 'Each course has twelve places at most, so everyone speaks every evening.', items: COURSES, visual: 'icons' }),
-        b.place('content.schedule', {
-          eyebrow: '',
-          heading: 'The week',
-          lead: 'Every class runs from 7 to 8.30 pm, with a break for tea.',
-          items: [
-            { id: 'w1', day: 'Monday', time: '7 to 8.30 pm', title: 'Spanish from the start', details: 'Room 1', place: 'Chapel Street' },
-            { id: 'w2', day: 'Tuesday', time: '7 to 8.30 pm', title: 'French from the start', details: 'Room 1', place: 'Chapel Street' },
-            { id: 'w3', day: 'Wednesday', time: '7 to 8.30 pm', title: 'French, carrying on', details: 'Room 2', place: 'Chapel Street' },
-            { id: 'w4', day: 'Thursday', time: '7 to 8.30 pm', title: 'Italian conversation', details: 'Room 2', place: 'Chapel Street' }
-          ],
-          actionLabel: 'Enrol',
-          actionLink: pageLink('enrol')
-        }, muted),
+          detailFact: 'A1 to B1'
+        }, { variant: { tone: 'muted' } }),
+        b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: 'Every class runs from 7 to 8.30 pm on Chapel Street, with twelve places at most, so everyone speaks every evening.', items: COURSES, visual: 'icons' }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Not sure of your level?',
           turn: 'Come to the open evening.',
-          lead: 'Try ten minutes of each class and talk to the teachers before you enrol. The first Monday of every term, at 6 pm.',
-          primaryLabel: 'Enrol',
+          lead: 'Try ten minutes of each class and talk to the teachers before you choose. The first Monday of every term, at 6 pm, and free.',
+          primaryLabel: 'Tell us you’re coming',
           primaryLink: pageLink('enrol'),
           secondaryLabel: '',
           secondaryLink: NONE
@@ -85,17 +73,30 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           actionLink: NONE
         }, muted)
       ]),
-      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term at {siteName} costs.' }, (b) => [
-        intro(b, { heading: 'Timetable and fees', lead: 'Fees are for a whole term of ten evenings, with the course book.' }),
+      kitPage({ key: 'fees', title: 'Timetable and fees', route: '/fees/', description: 'When each course at {siteName} runs, and what a term costs.' }, (b) => [
+        intro(b, { heading: 'Timetable and fees', lead: 'Ten evenings a term, one a week, from 7 to 8.30 pm with a break for tea.' }),
+        b.place('content.schedule', {
+          eyebrow: '',
+          heading: 'The week',
+          lead: 'Rooms 1 and 2 are upstairs at 12 Chapel Street, above the library.',
+          items: [
+            { id: 'w1', day: '', time: 'Monday', title: 'Spanish from the start', details: 'A1, Room 1', place: '' },
+            { id: 'w2', day: '', time: 'Tuesday', title: 'French from the start', details: 'A1, Room 1', place: '' },
+            { id: 'w3', day: '', time: 'Wednesday', title: 'French, carrying on', details: 'A2, Room 2', place: '' },
+            { id: 'w4', day: '', time: 'Thursday', title: 'Italian conversation', details: 'B1, Room 2', place: '' }
+          ],
+          actionLabel: '',
+          actionLink: NONE
+        }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'A term',
-          lead: '',
+          lead: 'Fees cover the ten evenings and the course book. The open evening is free.',
           plans: [
             { id: 'f1', name: 'One course', pricePrefix: '', price: '$180', period: 'a term', priceNote: '', description: 'Ten evenings of one language.', badge: '', features: bullets('The course book', 'Tea at the break', 'A certificate of attendance'), actionLabel: 'Enrol', actionLink: pageLink('enrol') },
             { id: 'f2', name: 'Two courses', pricePrefix: '', price: '$320', period: 'a term', priceNote: '', description: 'Two evenings a week, in one language or two.', badge: '', features: bullets('Both course books', 'Tea at the break', 'A certificate of attendance'), actionLabel: 'Enrol', actionLink: pageLink('enrol') }
           ]
-        }),
+        }, muted),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',
@@ -105,7 +106,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
             ['What if I miss an evening?', 'Each week’s notes are sent to everyone by email, so you can catch up before the next class.'],
             ['Can I change course?', 'Yes, in the first two weeks, if there is a place in the other class.']
           )
-        }, muted)
+        })
       ]),
       kitPage({ key: 'teachers', title: 'Teachers', route: '/teachers/', description: 'The people who teach at {siteName}.' }, (b) => [
         intro(b, { heading: 'The teachers', lead: 'Every teacher grew up speaking the language they teach.' }),
@@ -122,7 +123,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'directory' } })
       ]),
       kitPage({ key: 'enrol', title: 'Enrol', route: '/enrol/', description: 'Enrol on a course at {siteName}.' }, (b) => [
-        intro(b, { heading: 'Enrol', lead: 'Tell us which course you’d like. We’ll confirm your place and send the details for paying.' }),
+        intro(b, { heading: 'Enrol', lead: 'Tell us which course you’d like, or that you’re coming to the open evening first. Nothing is paid until we confirm your place.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Your place',
@@ -130,11 +131,11 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('Course', 'course', 'select', { required: true, options: choices(...COURSES.map((c) => c.title)) }),
+            field('Course', 'course', 'select', { required: true, options: choices('Not sure yet: I’ll come to the open evening', ...COURSES.map((c) => c.title)) }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'Languages you have learned before, or anything that would help in class.' })
           ],
-          submitLabel: 'Ask for a place',
-          successMessage: 'Thank you. We’ll confirm your place by email within two days.',
+          submitLabel: 'Send',
+          successMessage: 'Thank you. We’ll reply by email within two days, with your place or the open evening’s details.',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to arrange your place. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
         })
       ]),
