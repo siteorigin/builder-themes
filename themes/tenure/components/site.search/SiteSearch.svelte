@@ -5,7 +5,8 @@
 	 */
 	import SoLink from '../runtime/Link.svelte';
 	import { onDestroy, onMount } from 'svelte';
-	import { page } from '$app/state';
+	import { replaceState } from '$app/navigation';
+	import { navigating, page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import { searchSite, searchWords } from '../runtime/site-search.js';
@@ -81,6 +82,16 @@
 		found = null;
 	}
 
+	// The address names the search sent, so a reload or a copied link runs that one, and none once it is cleared. The
+	// entry is replaced, never added to, so Back stays as it was.
+	function address(searched) {
+		if (navigating.type) return;
+		const url = new URL(location.href);
+		if (searched) url.searchParams.set('q', searched);
+		else url.searchParams.delete('q');
+		if (url.href !== location.href) replaceState(url, page.state);
+	}
+
 	// Suggestions are themselves text on the page. Fetch a spare result so
 	// excluding a match on this page still leaves room for a full list.
 	const path = (url) => url.pathname.replace(/\/+$/, '');
@@ -117,17 +128,20 @@
 	// A draft must not keep showing the previous query's results. This also
 	// covers a browser or mobile keyboard clearing a search field on its own.
 	function draft(event) {
+		if (!event.currentTarget.value) address('');
 		if (status !== 'idle' && event.currentTarget.value.trim() !== sent) reset();
 	}
 
 	function suggest(words) {
 		query = words.trim();
 		input?.focus({ preventScroll: true });
+		address(query.trim());
 		search(query);
 	}
 
 	function submit(event) {
 		event.preventDefault();
+		address(query.trim());
 		search();
 	}
 
@@ -138,12 +152,14 @@
 		event.preventDefault();
 		query = '';
 		reset();
+		address('');
 	}
 
 	// The clear button empties the box and hands the focus back to it.
 	function clear() {
 		query = '';
 		reset();
+		address('');
 		input?.focus();
 	}
 

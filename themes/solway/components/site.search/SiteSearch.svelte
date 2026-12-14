@@ -11,7 +11,8 @@
 	 * so search services that index the site leave them out (data-search-ignore).
 	 */
 	import { onDestroy, onMount } from 'svelte';
-	import { page } from '$app/state';
+	import { replaceState } from '$app/navigation';
+	import { navigating, page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
@@ -87,6 +88,16 @@
 		found = null;
 	}
 
+	// The address names the search sent, so a reload or a copied link runs that one, and none once it is cleared. The
+	// entry is replaced, never added to, so Back stays as it was.
+	function address(searched) {
+		if (navigating.type) return;
+		const url = new URL(location.href);
+		if (searched) url.searchParams.set('q', searched);
+		else url.searchParams.delete('q');
+		if (url.href !== location.href) replaceState(url, page.state);
+	}
+
 	async function search(words = query.trim()) {
 		const mine = ++run;
 		stopAsking();
@@ -113,11 +124,13 @@
 
 	function suggest(words) {
 		query = words.trim();
+		address(query.trim());
 		search();
 	}
 
 	function submit(event) {
 		event.preventDefault();
+		address(query.trim());
 		search();
 	}
 
@@ -128,12 +141,14 @@
 		event.preventDefault();
 		query = '';
 		reset();
+		address('');
 	}
 
 	// The clear button empties the box and hands the focus back to it.
 	function clear() {
 		query = '';
 		reset();
+		address('');
 		input?.focus();
 	}
 
@@ -230,7 +245,10 @@
 						bind:value={query}
 						dir="auto"
 						oninput={(event) => {
-							if (!event.currentTarget.value) reset();
+							if (!event.currentTarget.value) {
+								reset();
+								address('');
+							}
 						}}
 						onkeydown={keydown}
 					/>
