@@ -12,8 +12,8 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
 import { validateState } from '@pipeline/validate';
-import { generateProject } from '@generator/index';
 import { CRUET_PACK } from '../themes/cruet';
+import { renderCases } from '../scripts/capture-project';
 import { loadedRelease } from './helpers/release';
 import { siteWithPages } from './helpers/theme-checks';
 
@@ -38,30 +38,41 @@ describe('the Split hero’s practical links on Cruet', () => {
       for (const samples of [true, false]) expect(missing(createStarterState(kit.id, 'Harbor Studio', samples, 'cruet')), `${kit.id} ${samples}`).toEqual([]);
   });
 
-  it('takes a fresh hero with no links, a link added and the link removed again', () => {
+  it('takes a fresh hero with no links, and shows only a link with a label and a destination', async () => {
     const blank = siteWithPages('cruet', []);
     const owner = { kind: 'page' as const, id: blank.site.homePageId };
     let r = applyOperations(blank, [{ type: 'node.insert', owner, componentId: 'hero.split' }]);
     const nodeId = r.state.pages[owner.id].rootIds.at(-1)!;
-    const links = () => (r.state.pages[owner.id].nodes[nodeId] as InstanceNode).props.links as { id: string }[] | undefined;
-    const home = () => generateProject(r.state).get('src/routes/+page.svelte');
-    expect(links() ?? []).toEqual([]);
+    const links = () => (r.state.pages[owner.id].nodes[nodeId] as InstanceNode).props.links as { id: string }[];
+    expect(links()).toEqual([]);
     expect(missing(r.state)).toEqual([]);
 
     // A row as Insert adds it, before it has a label or a destination.
-    r = applyOperations(r.state, [{ type: 'instance.listInsert', owner, nodeId, prop: 'links' }]);
-    expect(links()).toHaveLength(1);
+    const add = () => (r = applyOperations(r.state, [{ type: 'instance.listInsert', owner, nodeId, prop: 'links' }]));
+    add();
+    add();
+    expect(links()).toHaveLength(2);
     expect(missing(r.state)).toEqual([]);
 
-    const itemId = links()![0].id;
+    const [full, unlabelled] = links().map((l) => l.id);
+    const set = (itemId: string, field: string, value: unknown) =>
+      ({ type: 'instance.setProp', owner, nodeId, prop: 'links', itemId, field, value }) as const;
     r = applyOperations(r.state, [
-      { type: 'instance.setProp', owner, nodeId, prop: 'links', itemId, field: 'linkLabel', value: 'Hours and directions' },
-      { type: 'instance.setProp', owner, nodeId, prop: 'links', itemId, field: 'link', value: { type: 'url', target: 'https://example.com/visit' } }
+      set(full, 'linkLabel', 'Hours and directions'),
+      set(full, 'link', { type: 'url', target: 'https://example.com/visit' }),
+      set(unlabelled, 'link', { type: 'url', target: 'https://example.com/unlabelled' })
     ]);
     expect(missing(r.state)).toEqual([]);
-    expect(home()).toContain('Hours and directions');
+    const rendered = await renderCases({ state: r.state, cases: [{ name: 'home', pageId: owner.id }] });
+    const html = rendered.html(0);
+    rendered.dispose();
+    expect(html).toMatch(/<a [^>]*href="https:\/\/example\.com\/visit"[^>]*>(?:(?!<\/a>)[\s\S])*Hours and directions/);
+    expect(html).not.toContain('href="https://example.com/unlabelled"');
 
-    r = applyOperations(r.state, [{ type: 'instance.listRemove', owner, nodeId, prop: 'links', itemId }]);
+    r = applyOperations(r.state, [{ type: 'instance.listRemove', owner, nodeId, prop: 'links', itemId: unlabelled }]);
+    expect(links().map((l) => l.id)).toEqual([full]);
+    expect(missing(r.state)).toEqual([]);
+    r = applyOperations(r.state, [{ type: 'instance.listRemove', owner, nodeId, prop: 'links', itemId: full }]);
     expect(links()).toEqual([]);
     expect(missing(r.state)).toEqual([]);
   });
