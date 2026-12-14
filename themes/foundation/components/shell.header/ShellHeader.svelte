@@ -73,6 +73,8 @@
 	});
 	// Route IDs ("/about") do not depend on the base path the site is published under.
 	const current = $derived(page.route.id);
+	/** A path without the slash that ends it, but the root's. */
+	const trimSlash = (path) => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once.
 	const name = $derived(typeof siteName === 'string' ? siteName.trim() : '');
 	const nameShown = $derived(!!name && (showSiteName || !logo?.src));
@@ -105,7 +107,7 @@
 	 */
 	const searchPage = visitorSearch();
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
-	const onSearchPage = $derived(!!searchRoute && (searchRoute.length > 1 && searchRoute.endsWith('/') ? searchRoute.slice(0, -1) : searchRoute) === current);
+	const onSearchPage = $derived(!!searchRoute && trimSlash(searchRoute) === current);
 	let searchLink = $state();
 
 	/**
@@ -439,9 +441,10 @@
 	// (whose position SvelteKit has restored) keeps that position, and a header shown again later in the visit
 	// leaves the page where it is.
 	let stopReveal;
-	afterNavigate(({ type }) => {
+	afterNavigate(({ type, event }) => {
 		// Arriving on another page folds the menu away; the page the visit starts on keeps it as the visitor left it.
 		if (type !== 'enter') closeMenu();
+		arriveAtSearch(event);
 		stopReveal?.();
 		stopReveal = undefined;
 		const win = header?.ownerDocument.defaultView;
@@ -449,10 +452,14 @@
 		if (win.performance.getEntriesByType?.('navigation')[0]?.type !== 'navigate' || win.history.scrollRestoration === 'manual') return;
 		stopReveal = revealBookmark(header);
 	});
-	// Leaving the page, the outgoing one stays put until the next one renders.
-	beforeNavigate(() => {
+	// Leaving the page, the outgoing one stays put until the next one renders. A visit the visitor sets off themself
+	// (a press on a link, Back), or one that heads anywhere but the search page, overtakes the shortcut's.
+	beforeNavigate(({ to, event }) => {
 		stopReveal?.();
 		stopReveal = undefined;
+		const win = header?.ownerDocument.defaultView;
+		const note = win && readSearchNote(win);
+		if (note && (event?.isTrusted || note.path !== trimSlash(to?.url.pathname ?? ''))) takeSearchNote(win);
 	});
 	onMount(() => () => stopReveal?.());
 	// A menu opened before the script started, which focus has since left for the page, folds away as it starts.
@@ -519,11 +526,73 @@
 		if (!(event.key === 'k' || event.key === 'K') || event.ctrlKey === event.metaKey || typing(event)) return false;
 		const doc = link.ownerDocument;
 		if (!shown(link) || [...doc.querySelectorAll('dialog[open], [aria-modal="true"]')].some(shown)) return false;
-		const box = onSearchPage ? [...doc.querySelectorAll('input[type="search"]')].find((el) => !el.matches(':disabled') && !el.closest('[inert]') && shown(el)) : null;
+		const box = onSearchPage ? searchBox(doc) : null;
 		event.preventDefault();
 		if (box) box.focus();
-		else link.click();
+		else {
+			leaveSearchNote(doc.defaultView, link);
+			link.click();
+		}
 		return true;
+	}
+
+	/** The search box on the page the visitor can type in: a Site search's query first, else any search field shown. */
+	function searchBox(doc) {
+		const usable = (el) => !el.matches(':disabled') && !el.closest('[inert]') && shown(el);
+		const boxes = [...doc.querySelectorAll('input[type="search"]')].filter(usable);
+		return boxes.find((el) => el.name === 'q') ?? boxes[0];
+	}
+
+	/**
+	 * Cmd+K or Ctrl+K from another page leaves a note for the page it leads to, as the visit sets off: there the search
+	 * box takes the focus, so the visitor can type straight away. The note is kept in the tab's session storage, so it
+	 * holds across a visit that loads a whole new page (as every link does on a site with password protected pages),
+	 * and in memory only where that storage is refused. It names the page and the time, the page the visit arrives at
+	 * reads it once, and a visit that heads anywhere else, or that the visitor sets off themself, drops it. A visit by
+	 * the link itself leaves none, so the focus stays where the page puts it, as on any other visit. A page served as
+	 * plain HTML follows the link with a script of its own, which leaves no note.
+	 */
+	const SEARCH_NOTE = 'so-search-key';
+	const SEARCH_NOTE_MS = 60_000;
+	let searchNote = null;
+	function leaveSearchNote(win, link) {
+		const note = { path: trimSlash(link.pathname), at: Date.now() };
+		try {
+			win.sessionStorage.setItem(SEARCH_NOTE, JSON.stringify(note));
+			searchNote = null;
+		} catch {
+			searchNote = note;
+		}
+	}
+	function readSearchNote(win) {
+		try {
+			const kept = JSON.parse(win.sessionStorage.getItem(SEARCH_NOTE) ?? 'null');
+			if (typeof kept?.path === 'string' && typeof kept.at === 'number') return kept;
+		} catch {}
+		return searchNote;
+	}
+	function takeSearchNote(win) {
+		const note = readSearchNote(win);
+		searchNote = null;
+		try {
+			win.sessionStorage.removeItem(SEARCH_NOTE);
+		} catch {}
+		return note;
+	}
+
+	/**
+	 * Arriving by Cmd+K or Ctrl+K, the search box takes the focus that the visit has just put back at the start of the
+	 * page. Focus the new page has put somewhere itself stays there, and a visit the visitor set off themself (one that
+	 * overtook the shortcut's while it loaded) only uses the note up.
+	 */
+	function arriveAtSearch(event) {
+		const win = header?.ownerDocument.defaultView;
+		const note = win && takeSearchNote(win);
+		const age = note ? Date.now() - note.at : -1;
+		if (!note || event?.isTrusted || age < 0 || age > SEARCH_NOTE_MS || note.path !== trimSlash(win.location.pathname)) return;
+		const doc = win.document;
+		if (doc.activeElement && doc.activeElement !== doc.body) return;
+		searchBox(doc)?.focus();
 	}
 
 	// A press outside the open submenu's link and list closes it; one outside the header closes the phone menu.
