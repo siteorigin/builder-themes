@@ -159,26 +159,29 @@
 	}
 	:where(.steps__step:last-child) > .steps__track::before { display: none; }
 
-	/* The disc: a number in the figures face or an icon, ink on the ground's ring. */
+	/*
+	 * The marker: a plain figure (or an icon) on the section's ground, cut out of the rule that joins the steps. The
+	 * circle is kept for details and deciding facts, so a sequence reads by its numbers alone.
+	 */
 	.steps__marker {
 		position: relative;
 		z-index: 1;
 		display: grid;
-		place-items: center;
-		width: var(--steps-disc);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--steps-ring) var(--steps-ground);
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
-		font-family: var(--so-font-figures, var(--so-font-body));
-		font-size: calc(var(--so-text-h3-size) * 1.05);
-		font-weight: var(--so-text-turn-weight, 750);
-		font-variant-numeric: tabular-nums;
+		place-items: center start;
+		width: max-content;
+		min-width: 1.5ch;
+		min-height: var(--steps-disc);
+		padding-inline-end: var(--so-space-sm);
+		background: var(--steps-ground);
+		color: inherit;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		font-variant-numeric: tabular-nums lining-nums;
 		line-height: 1;
 	}
-	:where(.steps--tone-inverse) .steps__marker { background: var(--so-color-accent); color: var(--so-color-inverse); }
-	:global(.steps__icon) { width: 42%; height: 42%; }
+	:where(.steps__step) .steps__marker:where([data-marker='icon'] *) { color: var(--so-surface-ink, var(--so-color-brand)); }
+	:global(.steps__icon) { width: calc(var(--steps-disc) * 0.5); height: calc(var(--steps-disc) * 0.5); }
 
 	/* The words of a step. */
 	.steps__body { min-width: 0; padding-block: calc(var(--steps-disc) / 2 - 0.75em) 0; }
@@ -222,7 +225,7 @@
 	:where(.steps--layout-cards.steps--tone-inverse) .steps__step { background: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse)); }
 	:where(.steps--layout-cards) .steps__track { margin-block-start: calc(var(--steps-disc) / -2); }
 	:where(.steps--layout-cards) .steps__track::before { display: none; }
-	:where(.steps--layout-cards) .steps__marker { box-shadow: none; }
+	:where(.steps--layout-cards) .steps__marker { background: none; }
 	:where(.steps--layout-cards) .steps__body { padding-block-start: 0; }
 	:where(.steps--layout-cards) .steps__step:where(:not(:has(.steps__track))) { padding-block-start: var(--so-space-lg); }
 

@@ -117,13 +117,15 @@
 	.features {
 		--features-ground: var(--so-color-background);
 		--features-column: var(--so-color-surface-alt);
-		--features-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
+		/* A row's mark is a little under the detail size, so rings on neighbouring rows never touch. */
+		--features-disc: calc(var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem)) * 0.85);
 		--features-ring: var(--so-space-detail-ring, 6px);
 		--features-rule: var(--so-color-border);
 		background-color: var(--features-ground);
 		color: var(--so-color-text);
 		padding-block: var(--so-space-section);
 	}
+	.features:where(.features--tone-default) { --features-column: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface-alt)); }
 	.features:where(.features--tone-muted) { --features-ground: var(--so-color-surface-alt); --features-column: var(--so-color-background); }
 	.features:where(.features--tone-inverse) {
 		--features-ground: var(--so-color-inverse);
@@ -133,7 +135,6 @@
 	}
 	.features__inner {
 		--features-split: 4;
-		--features-intro-split: 7;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
@@ -141,11 +142,12 @@
 
 	/* The opening: the heading at the start, a sentence beside it at the end of the row. */
 	.features__intro { margin-block-end: var(--so-space-2xl); }
-	.features__intro-split { display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; }
+	.features__intro-split { --features-intro-split: 7; display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; }
 	.features__eyebrow { margin: 0 0 var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	.features__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.features__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
-	@media (min-width: 768px) {
+	/* Beside each other from desktop width only: on a tablet a long sentence would rise above a short heading. */
+	@media (min-width: 1024px) {
 		.features__intro-split { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 		:where(.features__intro-split) > .features__intro-title { grid-column: span var(--features-intro-split); }
 		:where(.features__intro-split) > .features__intro-copy { grid-column: span calc(12 - var(--features-intro-split)); }
@@ -159,7 +161,7 @@
 	.features__note { margin: var(--so-space-2xs) 0 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); font-weight: 600; line-height: 1.35; }
 	:where(.features--tone-inverse) .features__note { color: color-mix(in srgb, currentColor 78%, transparent); }
 	.features__text { margin: 0; max-width: 36em; text-wrap: pretty; }
-	:global(.features__link) { flex: none; }
+	:global(.features__link) { flex: none; font-weight: var(--so-text-button-weight); }
 
 	/* The circle: a picture, a fact or an icon, ringed in the section's ground. */
 	.features__frame, .features__mark {
@@ -203,11 +205,13 @@
 	}
 	:where(.features--layout-ledger) .features__name { padding-inline-start: 0; }
 	:where(.features--layout-default, .features--layout-ledger) :is(.features__frame, .features__mark) { position: absolute; z-index: 1; inset-block-start: 50%; inset-inline-end: calc(var(--features-disc) / -2); translate: 0 -50%; }
+	/* The description, then its destination right under it, where the eye already is. */
 	:where(.features--layout-default, .features--layout-ledger) .features__body {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--so-space-sm) var(--so-space-xl);
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: var(--so-space-xs);
 		padding-block: var(--so-space-lg);
 		padding-inline: calc(var(--features-disc) / 2 + var(--so-space-lg)) 0;
 		border-block-end: 1px solid var(--features-rule);

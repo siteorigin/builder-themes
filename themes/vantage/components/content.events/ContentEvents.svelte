@@ -2,12 +2,13 @@
 	/**
 	 * Vantage's events: a list of dated activities to filter by kind, each with its booking link. In the Date list each
 	 * event is a row of a directory: its date and time on a continuous column of mist, a small circle on the column's
-	 * edge holding the event's picture or, without one, an ink disc with the day's number over its month, and what it
+	 * edge holding the event's picture (none without one), and what it
 	 * is, where and what it costs on the page's ground. Photo columns sets each event under its picture, the date disc
 	 * crossing the picture's foot; Short rows keeps to ruled lines with no circle.
 	 *
-	 * The disc is drawn only from a date that names a day's number and a month ("Sat 14 March", "June 3"); the date
-	 * itself is always written out in the column, so the disc repeats it for the eye alone.
+	 * The disc is drawn only on a poster, from a date that names a day's number and a month ("Sat 14 March", "June 3"),
+	 * over its picture; the date itself is always written out. In the list an event without a picture has no circle: its
+	 * date, set large in the column, is the fact, so the circle is kept for a real close view.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
 	import { rememberSearch } from '../runtime/search-history.js';
@@ -101,7 +102,7 @@
 				{#each events as item (item.id)}
 					{#if has(item.title) || so_editing}
 						{@const pictured = showImages && has(item.image)}
-						{@const disc = leaf(item.date)}
+						{@const disc = variant_layout === 'posters' ? leaf(item.date) : null}
 						<li class={['events__event', active !== null && filterKey(item.group) !== active && 'so-state-off', (pictured || disc) && 'events__event--marked', so_o?.event, so_oi?.[item.id]?.event]}>
 							{#if has(item.date) || has(item.time) || pictured || disc}
 								<div class="events__when">
@@ -193,6 +194,7 @@
 	.events__list { margin: 0; padding: 0; list-style: none; }
 	.events__event { position: relative; min-width: 0; }
 	.events__date { margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
+	:where(.events--layout-default, .events--layout-compact) .events__date { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-turn-weight, 750); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); overflow-wrap: normal; }
 	.events__time { margin: 0; color: var(--events-quiet); font-family: var(--so-font-figures, var(--so-font-body)); font-size: var(--so-text-small-size); font-variant-numeric: tabular-nums lining-nums; line-height: var(--so-text-small-line-height); }
 	.events__description { display: flex; flex-direction: column; gap: var(--so-space-2xs); min-width: 0; }
 	.events__group { order: -1; margin: 0; color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
