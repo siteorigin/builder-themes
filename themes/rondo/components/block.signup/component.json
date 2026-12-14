@@ -345,16 +345,7 @@
 			"type": "boolean",
 			"label": "Join button to field",
 			"default": true,
-			"description": "A single short field can share a line with the button when there’s room. A privacy notice or verification step keeps the button below.",
-			"conditionalDefaults": [
-				{
-					"when": {
-						"axis": "layout",
-						"equals": "stacked"
-					},
-					"value": false
-				}
-			]
+			"description": "A single short field can share a line with the button when there’s room. A privacy notice or verification step keeps the button below."
 		}
 	},
 	"parts": {

@@ -15,11 +15,11 @@ import { toRichText } from '@shared/richtext';
 import { sampleDefaultProblem } from '@shared/sample-defaults';
 import { evaluatePairs, isFailing } from '@shared/contrast';
 import { followedText } from '@shared/styles';
-import { formRefusesClashes, formRefusesUnchoosable, isFormContract, namesFormFields, offersFormChoices, readsFormServices } from '@shared/form-contract';
+import { formRefusesClashes, formRefusesUnchoosable, isFormContract, namesFormFields, offersFormChoices, readsFormServices, sendsFormMessages } from '@shared/form-contract';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
-import { generateProject } from '@generator/index';
 import { validateState } from '@pipeline/validate';
+import { generateProject } from '@generator/index';
 import { missingSectionLinks, unlinkedButtons, unlinkedMenuLinks } from '@generator/checks';
 import { sampleAssetId } from '@engine/theme-content';
 import { collectionSourceProblems } from '@engine/collection-sources';
@@ -194,6 +194,8 @@ export function variationProblems(pack: ThemePack, variations: readonly StyleVar
 /**
  * Each of the theme's site kits makes a whole site, with and without sample pictures: its pages in order, nothing
  * left behind, no pictures without samples and with them every one it or the layouts it names (`layouts`) shows, every menu page in the header's menu, and a site that generates.
+ * Nor does the fresh site hold a property rule or conditional default Studio's project health refuses
+ * (`validateState`), so its owner has no component's settings to repair before the first edit.
  */
 export function kitProblems(themeId: string, kits: readonly SiteKit[], layouts: readonly PageLayout[] = []): string[] {
   return kits.flatMap((kit) =>
@@ -210,6 +212,7 @@ export function kitProblems(themeId: string, kits: readonly SiteKit[], layouts: 
         out.push(...leftovers(s), ...styleErrors(s));
         // Every list it connects to a collection passes Studio's own check, so the new site has nothing to repair.
         for (const p of collectionSourceProblems(s)) out.push(`${p.label}: ${p.message}`);
+        for (const d of validateState(s)) if (d.code === 'PROP_RULE_INVALID') out.push(`reports ${d.code}: ${d.message}`);
         if (!samples && Object.keys(s.assets.assets).length) out.push(`has pictures: ${Object.keys(s.assets.assets).join(', ')}`);
         // With them, every sample picture it shows is in the site's library.
         const named = layouts.filter((l) => kit.pages.some((p) => p.layout === l.id));
@@ -242,10 +245,19 @@ export function contentProblems(pack: ThemePack): string[] {
 
 /**
  * Each of the theme's forms (a component implementing one of Studio's form contracts) keeps the source the
- * editor recognises, and compiles for the server and the browser without warnings.
+ * editor recognises, and compiles for the server and the browser without warnings. Every component Studio counts as
+ * a form, whatever its ID, gives each setting one default: where a form sends visitors' messages is checked against
+ * that default, so Studio refuses one that follows a choice wherever the form is placed (`validateState`).
  */
 export function formProblems(theme: { id: string; components: readonly ComponentDefinition[] }): string[] {
-  return theme.components
+  const following = theme.components.filter(sendsFormMessages).flatMap((def) =>
+    checked(theme.id, def.componentId, () =>
+      Object.entries(def.properties ?? {})
+        .filter(([, schema]) => Array.isArray(schema.conditionalDefaults) && schema.conditionalDefaults.length)
+        .map(([name]) => `gives ${name} a default that follows a choice`)
+    )
+  );
+  return [...following, ...theme.components
     .filter((c) => isFormContract(c.componentId))
     .flatMap((def) =>
       checked(theme.id, def.componentId, () => {
@@ -258,7 +270,7 @@ export function formProblems(theme: { id: string; components: readonly Component
         }
         return out;
       })
-    );
+    )];
 }
 
 /** Lists whose seeded rows are real, ready-to-publish form fields rather than illustrative content. */

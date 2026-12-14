@@ -321,15 +321,6 @@
 			"type": "boolean",
 			"label": "Full-width button",
 			"default": false,
-			"conditionalDefaults": [
-				{
-					"when": {
-						"axis": "layout",
-						"equals": "stacked"
-					},
-					"value": true
-				}
-			],
 			"group": "Messages",
 			"description": "A narrow card always uses a full-width button."
 		},
