@@ -26,17 +26,26 @@ const KITCHEN: Shot = {
   count: '2 of 5'
 };
 
+const PANORAMA: Shot = { width: 4000, height: 1000, caption: 'The estuary at low tide.', count: '1 of 4' };
+
 const UPRIGHT = { width: 390, height: 780 };
 const SIDEWAYS = { width: 780, height: 390 };
+const DESKTOP = { width: 1280, height: 800 };
 
-/** Each case, its screen, and the smallest photo it must show (before #246, sideways: 306 × 204, the plan 302 wide). */
+/**
+ * Each case, its screen, and the smallest photo it must show (before #246, sideways: 306 × 204, the plan 302 wide; on a
+ * desktop, the garden 920 × 613).
+ */
 const CASES = [
   { name: 'the garden upright', shot: GARDEN, screen: UPRIGHT, min: { width: 360, height: 240 } },
   { name: 'the garden sideways', shot: GARDEN, screen: SIDEWAYS, min: { width: 430, height: 285 } },
   { name: 'the plan upright', shot: PLAN, screen: UPRIGHT, min: { width: 360, height: 320 } },
   { name: 'the plan sideways', shot: PLAN, screen: SIDEWAYS, min: { width: 400, height: 355 } },
   { name: 'the kitchen upright', shot: KITCHEN, screen: UPRIGHT, min: { width: 250, height: 380 } },
-  { name: 'the kitchen sideways', shot: KITCHEN, screen: SIDEWAYS, min: { width: 130, height: 200 } }
+  { name: 'the kitchen sideways', shot: KITCHEN, screen: SIDEWAYS, min: { width: 130, height: 200 } },
+  { name: 'the panorama upright', shot: PANORAMA, screen: UPRIGHT, min: { width: 360, height: 90 } },
+  { name: 'the panorama sideways', shot: PANORAMA, screen: SIDEWAYS, min: { width: 600, height: 150 } },
+  { name: 'the garden on a desktop', shot: GARDEN, screen: DESKTOP, min: { width: 1000, height: 666 } }
 ];
 
 const previous = listThemes();
@@ -79,7 +88,7 @@ function html(css: string, s: Shot, dir: string): string {
 }
 
 type Box = { left: number; top: number; right: number; bottom: number; width: number; height: number };
-type Measured = { picture: Box; caption?: Box; count?: Box; close: Box; previous?: Box; next?: Box };
+type Measured = { fit: string; picture: Box; figure: Box; caption?: Box; count?: Box; close: Box; previous?: Box; next?: Box };
 
 /** What the viewer draws: the photo inside its contained image box, and each of the other parts' boxes. */
 async function measure(page: Page): Promise<Measured> {
@@ -91,7 +100,8 @@ async function measure(page: Page): Promise<Measured> {
     const width = img.naturalWidth * scale, height = img.naturalHeight * scale;
     const left = b.left + (b.width - width) / 2, top = b.top + (b.height - height) / 2;
     return {
-      picture: { left, top, right: left + width, bottom: top + height, width, height },
+      fit: getComputedStyle(img).objectFit + ' ' + getComputedStyle(img).objectPosition,
+      picture: { left, top, right: left + width, bottom: top + height, width, height }, figure: box(document.querySelector('.so-viewer__figure')),
       caption: box(document.querySelector('.so-viewer__caption')),
       count: box(document.querySelector('.so-viewer__count')), close: box(document.querySelector('.so-viewer__close')),
       previous: box(document.getElementById('previous')), next: box(document.getElementById('next'))
@@ -99,11 +109,13 @@ async function measure(page: Page): Promise<Measured> {
   })()`);
 }
 
+const middle = (top: number, bottom: number) => (top + bottom) / 2;
 const overlaps = (a: Box, b: Box) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
 
 describe('the full-size image viewer', () => {
   it.for(THEMES.map((t) => [t.id, t] as const))('%s keeps the photo large, with its caption and controls, upright and sideways', { timeout: 120_000 }, async ([id, theme], ctx) => {
     if (!browser) return ctx.skip();
+    expect(tokens.get(id)).toContain('--so-color-');
     const css = `${tokens.get(id)}\n${theme.baseCss}`;
     const problems: string[] = [];
     for (const c of CASES) {
@@ -115,6 +127,8 @@ describe('the full-size image viewer', () => {
           await page.evaluate(`(async () => { await document.querySelector('.so-viewer__img').decode(); await document.fonts.ready; document.querySelector('dialog').showModal(); })()`);
           const m = await measure(page);
           const { picture: p } = m;
+          // The photo is measured inside its image box, which holds it whole and centred.
+          if (m.fit !== 'contain 50% 50%') problems.push(`${name}: the photo is drawn with object-fit and position ${m.fit}`);
           if (p.width < c.min.width - 0.5 || p.height < c.min.height - 0.5) problems.push(`${name}: the photo is ${Math.round(p.width)} × ${Math.round(p.height)}, under ${c.min.width} × ${c.min.height}`);
           if (m.caption && (m.caption.top < p.bottom - 0.5 || m.caption.top - p.bottom > 16)) problems.push(`${name}: the caption is ${Math.round(m.caption.top - p.bottom)}px from the photo`);
           const parts = Object.entries({ photo: p, caption: m.caption, count: m.count, Close: m.close, Previous: m.previous, Next: m.next }).filter((e): e is [string, Box] => !!e[1]);
@@ -127,14 +141,23 @@ describe('the full-size image viewer', () => {
           for (const [part, b] of parts.filter(([part]) => ['Close', 'Previous', 'Next'].includes(part))) {
             if (b.width < 43.5 || b.height < 43.5) problems.push(`${name}: ${part} is ${Math.round(b.width)} × ${Math.round(b.height)}, under 44 × 44`);
           }
-          // Previous at the start and Next at the end: sideways, either side of the photo.
+          // Previous at the start and Next at the end: on a landscape screen, either side of the photo.
           if (m.previous && m.next) {
             const [start, end] = dir === 'ltr' ? [m.previous, m.next] : [m.next, m.previous];
             if (start.left >= end.left) problems.push(`${name}: Previous is not at the start`);
-            if (c.screen === SIDEWAYS && !(start.right <= p.left && end.left >= p.right)) problems.push(`${name}: the arrows are not either side of the photo`);
+            if (c.screen.width > c.screen.height && !(start.right <= p.left && end.left >= p.right)) problems.push(`${name}: the arrows are not either side of the photo`);
           }
-          // Sideways, Close takes no row of its own above the photo: it sits beside it.
-          if (c.screen === SIDEWAYS && !(m.close.right <= p.left || m.close.left >= p.right)) problems.push(`${name}: Close is not beside the photo`);
+          if (c.shot.count && !(m.count && m.count.height > 0)) problems.push(`${name}: the count is not shown`);
+          // Close at the end, on landscape screens beside the photo rather than in a row of its own above it.
+          if (dir === 'ltr' ? m.close.left < c.screen.width / 2 : m.close.right > c.screen.width / 2) problems.push(`${name}: Close is not at the end`);
+          const wide = c.screen.width > c.screen.height;
+          if (wide && !(m.close.right <= p.left || m.close.left >= p.right)) problems.push(`${name}: Close is not beside the photo`);
+          // The photo and its caption read as one with the arrows: upright they rest on the arrows, sideways they sit
+          // centred between them. A photo alone, with neither, is centred in its room.
+          const group = { top: p.top, bottom: m.caption?.bottom ?? p.bottom };
+          if (m.previous && !wide && m.previous.top - group.bottom > 24) problems.push(`${name}: the photo is ${Math.round(m.previous.top - group.bottom)}px above the arrows`);
+          if (m.previous && wide && Math.abs(middle(group.top, group.bottom) - middle(m.previous.top, m.previous.bottom)) > 24) problems.push(`${name}: the photo is not centred between the arrows`);
+          if (!m.previous && !m.caption && Math.abs(middle(p.top, p.bottom) - middle(m.figure.top, m.figure.bottom)) > 1) problems.push(`${name}: the photo alone is not centred`);
         } finally {
           await page.close();
         }

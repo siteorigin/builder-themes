@@ -251,14 +251,15 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .so-viewer :focus-visible { outline-color: #fff; }
 /* The photo takes the room the controls leave it. A caption sits just under it, and the two rest on the arrows below, so
-   the picture, its words and the way on read as one; alone, the photo is centred. The caption takes at most half the
-   figure and scrolls within it, so a long caption never squeezes the photo away. */
+   the picture, its words and the way on read as one, and a photo keeps its place as a gallery steps past captions; a
+   photo alone, with neither, is centred. The caption takes at most half the figure and scrolls within it, so a long
+   caption never squeezes the photo away. */
 .so-viewer__figure {
   display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: fit-content(max(0px, 50% - var(--so-viewer-figure-gap)));
   place-items: center; gap: var(--so-viewer-figure-gap); min-height: 0;
 }
 .so-viewer__img { align-self: end; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-.so-viewer__img:where(:only-child) { align-self: center; }
+.so-viewer:where(:not(:has(.so-viewer__nav))) .so-viewer__img:where(:only-child) { align-self: center; }
 .so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: rgb(244 244 245 / 0.86); }
 .so-viewer__caption:focus-visible { outline-offset: 2px; }
 .so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
@@ -266,13 +267,14 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
 .so-viewer__count { unicode-bidi: plaintext; min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-@media (width >= 768px) and (height > 500px) { .so-viewer { padding: min(1.5rem, 24px); } }
-/* A short landscape screen, a phone turned sideways: Close and the arrows move to the sides, so the photo has the whole
-   height, with its caption and the count under it. Previous stays at the start, Close and Next at the end. */
-@media (orientation: landscape) and (width >= 480px) and (height <= 500px) {
+@media (min-width: 768px) and (min-height: 501px) { .so-viewer { padding: min(1.5rem, 24px); } }
+/* A landscape screen, a phone turned sideways among them: Close and the arrows move to the sides, so the photo has the
+   whole height, with its caption and the count under it, and the photo and caption are centred between the arrows.
+   Previous stays at the start, Close and Next at the end. */
+@media (orientation: landscape) and (min-width: 480px) {
   .so-viewer[open] { grid-template-columns: var(--so-viewer-control) minmax(0, 1fr) var(--so-viewer-control); grid-template-rows: minmax(0, 1fr); gap: 0.25rem var(--so-viewer-figure-gap); }
   .so-viewer__close { grid-area: 1 / 3; align-self: start; }
-  .so-viewer__figure { grid-area: 1 / 2; }
+  .so-viewer__figure { grid-area: 1 / 2; grid-template-rows: minmax(0, auto); align-content: center; }
   .so-viewer__nav { display: contents; }
   .so-viewer__step { grid-row: 1 / span 2; align-self: center; }
   .so-viewer__step:where(:first-child) { grid-column: 1; }
