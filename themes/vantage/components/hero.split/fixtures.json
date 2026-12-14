@@ -21,12 +21,136 @@
 			"lead": ""
 		}
 	},
-	"portrait-first": {
-		"props": { "pictureFormat": "portrait" },
-		"variants": { "layout": "media-start" }
+	"foldwell": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
+			"detail": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+			}
+		}
 	},
-	"panorama": {
-		"props": { "pictureFormat": "panorama" },
-		"variants": { "layout": "wide-start" }
+	"fact": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
+			"detail": {
+				"assetId": null,
+				"alt": ""
+			},
+			"detailFact": "3 day quotes"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"detail": {
+				"assetId": null,
+				"alt": ""
+			},
+			"detailFact": "Since 1987"
+		}
+	},
+	"beside": {
+		"props": {
+			"heading": "Bikes, built and mended.",
+			"turn": "Ridden on Saturdays.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:morrow-horizon",
+				"alt": "Bicycles hanging in a row along a white brick wall, a bike on a repair stand by a workbench"
+			},
+			"detail": {
+				"assetId": "@media:morrow-hub",
+				"alt": "Close up of a polished wheel hub with its spokes laced around it"
+			},
+			"pictureFormat": "beside"
+		}
+	},
+	"beside-start-inverse": {
+		"props": {
+			"heading": "The stage, the sound, the light.",
+			"turn": "Set up by nine.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:kestrel-horizon",
+				"alt": "Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor"
+			},
+			"detail": {
+				"assetId": "@media:kestrel-faders",
+				"alt": "A finger resting on one fader of a mixing desk, its level meters lit"
+			},
+			"pictureFormat": "beside-start"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

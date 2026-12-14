@@ -2,34 +2,47 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening for a page with a large image: an eyebrow, a heading, supporting copy and up to two actions, the image placed first or last.",
+	"description": "Vantage's opening: a wide photograph with one detail brought close in a circle on its edge, then a two-part headline (a light statement and its bold turn), a sentence and the actions. Horizon puts the picture across the window above the words; Beside puts it at the end of the row.",
 	"category": "hero",
 	"tags": [
-		"hero",
 		"banner",
+		"circle",
+		"detail",
+		"hero",
+		"horizon",
 		"image",
-		"media",
-		"split",
 		"intro",
-		"photo"
+		"media",
+		"opening",
+		"photo",
+		"split"
 	],
 	"icon": "panel-right",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "",
 			"group": "Text",
-			"sampleDefault": true,
 			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
-			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"label": "Headline",
+			"default": "Your PDF.",
 			"group": "Text",
 			"sampleDefault": true,
-			"maxLength": 180
+			"maxLength": 120,
+			"description": "The statement, set light. Keep it short: the turn under it makes the point."
+		},
+		"turn": {
+			"type": "string",
+			"label": "Headline turn",
+			"default": "A real book.",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 80,
+			"description": "The headline's second part, set bold on a line of its own: what the statement comes to."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -84,7 +97,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Say in a sentence or two what you do, for whom, and where. The picture above shows the place or the work.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
@@ -124,138 +137,64 @@
 		},
 		"image": {
 			"type": "image",
-			"label": "Image",
+			"label": "Picture",
 			"default": {
 				"assetId": null,
 				"alt": ""
 			},
 			"group": "Media"
 		},
+		"detail": {
+			"type": "image",
+			"label": "Detail",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A close-up of the work, shown in the circle on the picture's edge. Leave it empty to show the fact instead."
+		},
+		"detailFact": {
+			"type": "string",
+			"label": "Fact in the circle",
+			"default": "",
+			"group": "Media",
+			"maxLength": 24,
+			"description": "A short, true fact shown in an ink circle when there is no detail picture, such as \"Since 1987\" or \"3 day quotes\"."
+		},
 		"pictureFormat": {
 			"type": "enum",
 			"label": "Picture layout",
-			"default": "edge",
+			"default": "horizon",
+			"group": "Media",
 			"options": [
 				{
-					"value": "edge",
-					"label": "To the edge"
+					"value": "horizon",
+					"label": "Horizon, across the top"
 				},
 				{
-					"value": "inset",
-					"label": "Inset landscape"
+					"value": "beside",
+					"label": "Beside the words"
 				},
 				{
-					"value": "portrait",
-					"label": "Inset portrait"
-				},
-				{
-					"value": "natural",
-					"label": "Original proportions"
-				},
-				{
-					"value": "panorama",
-					"label": "Full-width panorama"
+					"value": "beside-start",
+					"label": "Beside, picture first"
 				}
 			],
-			"group": "Media",
-			"description": "A panorama runs above or below the words. The other layouts sit beside them on wide screens. Choose Original proportions for a picture that must stay whole."
+			"description": "Horizon runs the picture across the window above the words. Beside puts it at the end of the row on wide screens, out to the window's edge."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"turn",
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
-		"image"
+		"image",
+		"detail",
+		"detailFact"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "content",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
-									"kind": "element",
-									"id": "actions",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -284,7 +223,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 5,
+					"default": 6,
 					"presets": [
 						{
 							"value": 4,
@@ -413,12 +352,27 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "Headline turn",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail circle",
+			"styleControls": [
+				"hidden"
+			]
 		}
 	},
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Copy and picture",
+			"label": "Words and picture (Beside)",
 			"part": "container",
 			"variable": "copyShare",
 			"between": [
@@ -443,22 +397,6 @@
 				},
 				"inverse": {
 					"label": "Dark"
-				}
-			}
-		},
-		"layout": {
-			"label": "Order",
-			"prop": "variant_layout",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Words first"
-				},
-				"media-start": {
-					"label": "Picture first"
-				},
-				"wide-start": {
-					"label": "Picture first on desktop"
 				}
 			}
 		}

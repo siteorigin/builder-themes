@@ -1,4 +1,35 @@
-/** Vantage's sample media: none yet (docs/CONTENT.md). */
+/**
+ * Vantage's sample pictures: original, fictional, AI-generated photographs in the public domain (see NOTICE.md), shown
+ * by its site kits, layouts and patterns through `sampleImage('<id>')`. Each kit has a wide horizon for its opening and
+ * a close detail for the circle on its edge, then a few pictures of its work. Every kit also works without them.
+ */
+import { fileURLToPath } from 'node:url';
 import type { PackMediaSource } from '@catalogue/pack';
 
-export const VANTAGE_MEDIA: PackMediaSource[] = [];
+/** Public domain (NOTICE.md): the only licence Studio accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+
+export const VANTAGE_MEDIA: PackMediaSource[] = [
+  // Foldwell Press: printers and bookbinders
+  photo('foldwell-horizon', 'Books on the bench', 'A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them'),
+  photo('foldwell-spine', 'Sewn spine', 'Close up of the kettle stitches sewn across the spine of a book block'),
+  photo('foldwell-letterpress', 'Platen press', 'A small cast-iron letterpress platen beside a stack of freshly printed cream cards'),
+  photo('foldwell-sewing', 'Sewing a book', 'Hands sewing folded sections onto tapes on a bookbinder’s sewing frame'),
+  photo('foldwell-large-format', 'Large format', 'A wide-format printer feeding out a large blue and grey poster print'),
+  // Kestrel Event Hire: staging, sound and lighting
+  photo('kestrel-horizon', 'Setting up a stage', 'Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor'),
+  photo('kestrel-faders', 'Faders', 'A finger resting on one fader of a mixing desk, its level meters lit'),
+  photo('kestrel-staging', 'Truss in a field', 'Two crew members carrying a length of aluminium truss across a field beside a marquee at sunset'),
+  photo('kestrel-hall', 'Hall dressed for a reception', 'A village hall with long dressed tables, festoon lights and two speakers on stands at dusk'),
+  // Morrow Cycle Co.: bikes, workshop and rides
+  photo('morrow-horizon', 'The shop', 'Bicycles hanging in a row along a white brick wall, a bike on a repair stand by a workbench'),
+  photo('morrow-hub', 'Hub', 'Close up of a polished wheel hub with its spokes laced around it'),
+  photo('morrow-workshop', 'Truing a wheel', 'A mechanic in a canvas apron truing a wheel in a truing stand'),
+  photo('morrow-ride', 'Saturday ride', 'Five cyclists riding single file along a quiet country lane between hedgerows'),
+  // The Saturday School: classes for children and adults
+  photo('saturday-horizon', 'Saturday class', 'Children and adults making pots and painting around a long table in a bright art room'),
+  photo('saturday-thumbprint', 'Pinch pot', 'A small unglazed clay pinch pot with thumbprints pressed into its rim'),
+  photo('saturday-painting', 'Evening watercolour', 'Adults painting watercolour landscapes at easels under warm lamps'),
+  photo('saturday-garden', 'School garden', 'Raised vegetable beds with watering cans and trowels in a school garden')
+];

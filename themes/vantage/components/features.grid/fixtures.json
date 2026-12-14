@@ -155,19 +155,206 @@
 		}
 	},
 	"columns": {
-		"props": { "visual": "pictures", "imageShape": "wide", "linkStyle": "secondary" },
-		"variants": { "layout": "four-columns" }
+		"props": {
+			"visual": "pictures",
+			"imageShape": "wide",
+			"linkStyle": "secondary"
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
 	},
 	"ledger": {
-		"props": { "visual": "marks" },
-		"variants": { "layout": "ledger" }
+		"props": {
+			"visual": "marks"
+		},
+		"variants": {
+			"layout": "ledger"
+		}
 	},
 	"type-only": {
-		"props": { "visual": "none" },
-		"variants": { "tone": "muted" }
+		"props": {
+			"visual": "none"
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"icons": {
-		"props": { "visual": "icons" },
-		"variants": { "layout": "sticky-split" }
+		"props": {
+			"visual": "icons"
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"directory": {
+		"props": {
+			"heading": "What we make, and how.",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"title": "Book printing",
+					"note": "From 25 copies",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/printing"
+					},
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Kettle stitches on a book block"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Hand binding",
+					"note": "Cloth, leather, Coptic",
+					"fact": "1 copy",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/binding"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Letterpress stationery",
+					"note": "Cards and invitations",
+					"fact": "A6",
+					"description": "Business cards, wedding stationery and notecards printed on our platen press.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/letterpress"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"title": "Large format",
+					"note": "Posters to A0",
+					"fact": "A0",
+					"description": "Posters, plans and exhibition prints, on paper or canvas, ready the next working day.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/large"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"cards": {
+		"props": {
+			"heading": "What we make",
+			"items": [
+				{
+					"id": "a",
+					"title": "Book printing",
+					"note": "From 25 copies",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/printing"
+					},
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Kettle stitches on a book block"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Hand binding",
+					"note": "Cloth, leather, Coptic",
+					"fact": "1 copy",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/binding"
+					},
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing sections onto tapes"
+					}
+				},
+				{
+					"id": "c",
+					"title": "Letterpress stationery",
+					"note": "Cards and invitations",
+					"fact": "A6",
+					"description": "Business cards, wedding stationery and notecards printed on our platen press.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/letterpress"
+					},
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A platen press beside printed cards"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns"
+		}
+	},
+	"directory-inverse": {
+		"props": {
+			"heading": "What we hire",
+			"items": [
+				{
+					"id": "a",
+					"title": "Staging",
+					"note": "Decks to 12 m",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/printing"
+					},
+					"image": {
+						"assetId": "@media:kestrel-faders",
+						"alt": "Faders"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Sound",
+					"note": "PA and engineer",
+					"fact": "2 kW",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/binding"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

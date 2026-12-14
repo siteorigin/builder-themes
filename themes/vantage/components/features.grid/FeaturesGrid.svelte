@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Services grid, plain: an eyebrow, a heading and supporting copy, then a list of cards, each with its own picture
-	 * or an icon, a title, a description and an optional link. Its layout options (two, three or four columns, or the
-	 * heading beside the cards) are modifier classes for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Vantage's directory of what a business offers. In the Directory layout each offer is a row: its name (and a short
+	 * note under it) on a continuous mist column, its description and link on the page's ground, and a small circle on
+	 * the edge between the two holding a close picture, a short fact ("A6", "From 25") or an icon. The other layouts
+	 * set the same entries as cards in two, three or four columns, a ruled list, or beside a pinned heading.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -73,28 +73,37 @@
 				{#each items as item, i (item.id)}
 					{#if so_editing || has(item.title) || has(item.description) || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link))}
 						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
-							{#if pictures && has(item.image)}
-								<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
-									<SoImage
-										image={item.image}
-										eager={so_eager && i === 0}
-										sizes={visual === 'marks' ? 'auto, 10rem' : 'auto, (min-width: 768px) 50vw, 100vw'}
-										class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
-									/>
+							<div class="features__name">
+								{#if has(item.title)}
+									<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+								{/if}
+								{#if has(item.note)}<p data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</p>{/if}
+								{#if pictures && has(item.image)}
+									<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
+										<SoImage
+											image={item.image}
+											eager={so_eager && i === 0}
+											sizes={visual === 'marks' ? 'auto, 10rem' : variant_layout === 'default' || variant_layout === 'ledger' ? '6rem' : 'auto, (min-width: 768px) 50vw, 100vw'}
+											class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
+										/>
+									</div>
+								{:else if has(item.fact) && visual !== 'none'}
+									<p data-so-text={so_text?.('items.fact', item.id)} class="features__mark features__mark--fact">{item.fact}</p>
+								{:else if icons && has(item.icon)}
+									<div class="features__mark">
+										<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+									</div>
+								{/if}
+							</div>
+							{#if has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing))}
+								<div class="features__body">
+									{#if has(item.description)}
+										<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+									{/if}
+									{#if has(item.linkLabel) && (has(item.link) || so_editing)}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={linkStyle} class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
+									{/if}
 								</div>
-							{:else if icons && has(item.icon)}
-								<div class="features__mark">
-									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
-								</div>
-							{/if}
-							{#if has(item.title)}
-								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-							{/if}
-							{#if has(item.description)}
-								<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
-							{/if}
-							{#if has(item.linkLabel) && (has(item.link) || so_editing)}
-								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={linkStyle} class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
 							{/if}
 						</li>
 					{/if}
@@ -105,58 +114,150 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.features--tone-default) {
-		background-color: var(--so-color-background);
+	.features {
+		--features-ground: var(--so-color-background);
+		--features-column: var(--so-color-surface-alt);
+		--features-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
+		--features-ring: var(--so-space-detail-ring, 6px);
+		--features-rule: var(--so-color-border);
+		background-color: var(--features-ground);
 		color: var(--so-color-text);
+		padding-block: var(--so-space-section);
 	}
-	:where(.features--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.features--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.features:where(.features--tone-muted) { --features-ground: var(--so-color-surface-alt); --features-column: var(--so-color-background); }
+	.features:where(.features--tone-inverse) {
+		--features-ground: var(--so-color-inverse);
+		--features-column: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--features-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Container's split, in the sticky-split layout: how many of twelve columns the heading takes beside the
-	 * cards. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.features__inner) {
-		--features-split: 5;
-	}
-	:where(.features__intro-split) {
+	.features__inner {
+		--features-split: 4;
 		--features-intro-split: 7;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The opening: the heading at the start, a sentence beside it at the end of the row. */
+	.features__intro { margin-block-end: var(--so-space-2xl); }
+	.features__intro-split { display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; }
+	.features__eyebrow { margin: 0 0 var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
+	.features__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.features__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+	@media (min-width: 768px) {
+		.features__intro-split { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+		:where(.features__intro-split) > .features__intro-title { grid-column: span var(--features-intro-split); }
+		:where(.features__intro-split) > .features__intro-copy { grid-column: span calc(12 - var(--features-intro-split)); }
+		:where(.features__intro-split) > :only-child { grid-column: 1 / -1; }
+	}
+
+	.features__grid { margin: 0; padding: 0; list-style: none; }
+	.features__card { position: relative; min-width: 0; }
+	.features__name { position: relative; }
+	.features__title { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
+	.features__note { margin: var(--so-space-2xs) 0 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); font-weight: 600; line-height: 1.35; }
+	:where(.features--tone-inverse) .features__note { color: color-mix(in srgb, currentColor 78%, transparent); }
+	.features__text { margin: 0; max-width: 36em; text-wrap: pretty; }
+	:global(.features__link) { flex: none; }
+
+	/* The circle: a picture, a fact or an icon, ringed in the section's ground. */
+	.features__frame, .features__mark {
+		width: var(--features-disc);
+		aspect-ratio: 1;
+		margin: 0;
+		overflow: hidden;
+		border-radius: 50%;
+		box-shadow: 0 0 0 var(--features-ring) var(--features-ground);
+	}
+	:global(.features__image) { display: block; width: 100%; height: 100%; object-fit: cover; }
+	:where(.features--visual-marks) :global(.features__image) { object-fit: contain; padding: 14%; background: var(--so-color-background); }
+	.features__mark {
+		display: grid;
+		place-items: center;
+		padding: calc(var(--features-disc) * 0.12);
+		background: var(--so-color-disc, var(--so-color-inverse));
+		color: var(--so-color-on-disc, var(--so-color-on-inverse));
+		font-family: var(--so-font-display);
+		font-size: calc(var(--features-disc) * 0.22);
+		font-weight: var(--so-text-turn-weight, 750);
+		line-height: 1;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+	:where(.features--tone-inverse) .features__mark { background: var(--so-color-accent); color: var(--so-color-inverse); }
+	:global(.features__icon) { width: 42%; height: 42%; }
+
+	/* Directory and ruled list: one row per entry, the name's column, the circle on its edge, the description after. */
+	:where(.features--layout-default, .features--layout-ledger) .features__card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+	:where(.features--layout-default, .features--layout-ledger) .features__name { grid-column: 1 / span var(--features-split); }
+	:where(.features--layout-default, .features--layout-ledger) .features__body { grid-column: calc(var(--features-split) + 1) / -1; }
+	:where(.features--layout-default) .features__name { background: var(--features-column); }
+	:where(.features--layout-default, .features--layout-ledger) .features__name {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding-block: var(--so-space-lg);
+		padding-inline: var(--so-space-lg) calc(var(--features-disc) / 2 + var(--so-space-md));
+	}
+	:where(.features--layout-ledger) .features__name { padding-inline-start: 0; }
+	:where(.features--layout-default, .features--layout-ledger) :is(.features__frame, .features__mark) { position: absolute; z-index: 1; inset-block-start: 50%; inset-inline-end: calc(var(--features-disc) / -2); translate: 0 -50%; }
+	:where(.features--layout-default, .features--layout-ledger) .features__body {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-sm) var(--so-space-xl);
+		padding-block: var(--so-space-lg);
+		padding-inline: calc(var(--features-disc) / 2 + var(--so-space-lg)) 0;
+		border-block-end: 1px solid var(--features-rule);
+	}
+	:where(.features--layout-default, .features--layout-ledger) :where(.features__card:last-child) > .features__body { border-block-end-color: transparent; }
+	:where(.features--layout-ledger) .features__card { border-block-start: 1px solid var(--features-rule); }
+	:where(.features--layout-ledger) .features__body { border-block-end: 0; }
+	/* An entry with no circle closes its space. */
+	:where(.features--layout-default, .features--layout-ledger) .features__name:where(:not(:has(.features__frame, .features__mark))) { padding-inline-end: var(--so-space-lg); }
+	:where(.features--layout-default, .features--layout-ledger) :where(.features__card:not(:has(.features__frame, .features__mark))) > .features__body { padding-inline-start: var(--so-space-lg); }
+	@media (max-width: 767.98px) {
+		/* On a phone the name is a band of mist, the circle on its lower edge at the end, the description under it. */
+		:where(.features--layout-default, .features--layout-ledger) .features__card { grid-template-columns: minmax(0, 1fr); }
+		:where(.features--layout-default, .features--layout-ledger) :is(.features__name, .features__body) { grid-column: 1; }
+		:where(.features--layout-default, .features--layout-ledger) .features__name { min-height: calc(var(--features-disc) * 0.75); padding-block: var(--so-space-md); padding-inline: var(--so-space-md) calc(var(--features-disc) + var(--so-space-lg)); }
+		:where(.features--layout-ledger) .features__name { padding-inline-start: 0; }
+		:where(.features--layout-default, .features--layout-ledger) :is(.features__frame, .features__mark) { inset-block-start: 100%; inset-inline-end: var(--so-space-md); }
+		:where(.features--layout-default, .features--layout-ledger) .features__body { display: block; padding: calc(var(--features-disc) / 2 + var(--so-space-xs)) var(--so-space-md) var(--so-space-xl); }
+		:where(.features--layout-ledger) .features__body { padding-inline-start: 0; }
+		:where(.features--layout-default, .features--layout-ledger) :global(.features__link) { margin-block-start: var(--so-space-xs); }
+	}
+
+	/* Cards: the picture square-cornered across the column, or the circle on its own, then the name and the words. */
+	:where(.features--layout-two-columns, .features--layout-four-columns, .features--layout-three-columns, .features--layout-sticky-split) .features__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		gap: var(--so-space-2xl) var(--so-grid-gutter);
 	}
 	@media (min-width: 768px) {
-		:where(.features--layout-sticky-split .features__inner) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-		:where(.features--layout-sticky-split .features__inner > .features__intro) {
-			grid-column: span var(--features-split);
-			min-width: 0;
-		}
-		:where(.features--layout-sticky-split .features__inner > .features__grid) {
-			grid-column: span calc(12 - var(--features-split));
-			min-width: 0;
-		}
-		:where(.features:not(.features--layout-sticky-split) .features__intro-split) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-		:where(.features:not(.features--layout-sticky-split) .features__intro-split > .features__intro-title) {
-			grid-column: span var(--features-intro-split);
-			min-width: 0;
-		}
-		:where(.features:not(.features--layout-sticky-split) .features__intro-split > .features__intro-copy) {
-			grid-column: span calc(12 - var(--features-intro-split));
-			min-width: 0;
-		}
+		:where(.features--layout-two-columns) .features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		:where(.features--layout-three-columns) .features__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1024px) {
+		:where(.features--layout-four-columns) .features__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	:where(.features--layout-two-columns, .features--layout-four-columns, .features--layout-three-columns, .features--layout-sticky-split) .features__card { display: flex; flex-direction: column; gap: var(--so-space-sm); padding-block-start: var(--so-space-md); border-block-start: 2px solid currentColor; }
+	:where(.features--layout-two-columns, .features--layout-four-columns, .features--layout-three-columns, .features--layout-sticky-split) .features__name { display: flex; flex-direction: column; }
+	:where(.features--layout-two-columns, .features--layout-four-columns, .features--layout-three-columns, .features--layout-sticky-split) :is(.features__frame, .features__mark) { order: -1; margin-block-end: var(--so-space-md); box-shadow: none; }
+	:where(.features--layout-two-columns, .features--layout-four-columns, .features--layout-three-columns, .features--layout-sticky-split) .features__frame:where(:not(.features--visual-marks *)) { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--so-radius-picture, 0); }
+	:where(.features--shape-wide) .features__frame { aspect-ratio: 16 / 9; }
+	:where(.features--shape-square) .features__frame { aspect-ratio: 1; }
+	:where(.features--shape-portrait) .features__frame { aspect-ratio: 4 / 5; }
+	:where(.features--layout-two-columns, .features--layout-four-columns, .features--layout-three-columns, .features--layout-sticky-split) .features__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-sm); }
+
+	/* The heading pinned beside the cards. */
+	@media (min-width: 768px) {
+		:where(.features--layout-sticky-split) .features__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
+		:where(.features--layout-sticky-split) .features__intro { position: sticky; inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl)); grid-column: span var(--features-split); }
+		:where(.features--layout-sticky-split) .features__intro-split { display: block; }
+		:where(.features--layout-sticky-split) .features__lead { margin-block-start: var(--so-space-md); }
+		:where(.features--layout-sticky-split) .features__grid { grid-column: span calc(12 - var(--features-split)); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
 </style>

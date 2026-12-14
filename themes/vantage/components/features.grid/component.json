@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "Services and benefits in open columns, ruled rows or beside a pinned heading. Use icons, a shared photo crop, small logos or type on its own.",
+	"description": "A directory of what you offer: each entry's name on a column of mist, its description and link beside it, and a small circle on the edge between them holding a close picture, a short fact or an icon. Or the same entries as cards in two, three or four columns, a ruled list, or beside a pinned heading.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -93,6 +93,20 @@
 					"default": "Service",
 					"sampleDefault": true,
 					"maxLength": 150
+				},
+				"note": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"maxLength": 60,
+					"description": "A short line under the name: from what price, how long, for whom."
+				},
+				"fact": {
+					"type": "string",
+					"label": "Fact in the circle",
+					"default": "",
+					"maxLength": 12,
+					"description": "A short, true fact shown in the circle when there is no picture, such as A6 or 1 day."
 				},
 				"description": {
 					"type": "string",
@@ -249,11 +263,11 @@
 			"options": [
 				{
 					"value": "default",
-					"label": "Landscape 4∶3"
+					"label": "Landscape 4\u22363"
 				},
 				{
 					"value": "wide",
-					"label": "Wide 16∶9"
+					"label": "Wide 16\u22369"
 				},
 				{
 					"value": "square",
@@ -261,7 +275,7 @@
 				},
 				{
 					"value": "portrait",
-					"label": "Portrait 4∶5"
+					"label": "Portrait 4\u22365"
 				}
 			],
 			"rules": [
@@ -316,11 +330,13 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead",
-		"items.image",
-		"items.title",
 		"items.description",
-		"items.linkLabel"
+		"items.fact",
+		"items.image",
+		"items.linkLabel",
+		"items.note",
+		"items.title",
+		"lead"
 	],
 	"outline": {
 		"root": {
@@ -459,7 +475,7 @@
 					"min": 3,
 					"max": 7,
 					"step": 1,
-					"default": 5,
+					"default": 4,
 					"presets": [
 						{
 							"value": 4,
@@ -684,6 +700,9 @@
 			"default": "default",
 			"options": {
 				"default": {
+					"label": "Directory"
+				},
+				"three-columns": {
 					"label": "Three columns"
 				},
 				"two-columns": {
