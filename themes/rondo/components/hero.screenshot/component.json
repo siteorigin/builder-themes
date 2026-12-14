@@ -130,7 +130,7 @@
 			"label": "Picture",
 			"default": {
 				"assetId": null,
-				"alt": "Printed identity, packaging and a website for one project, laid out together"
+				"alt": ""
 			},
 			"description": "A wide project photograph, screenshot or spread. Check the picture focus on a phone, where a taller crop shows.",
 			"group": "Picture"

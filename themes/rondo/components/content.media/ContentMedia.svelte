@@ -24,7 +24,7 @@
 		crop = 'landscape',
 		board = 'field',
 		boardColor = 'var(--so-color-brand)',
-		image = { src: null, alt: 'Two people reviewing printed logo sketches at a table' },
+		image = { src: null, alt: '' },
 		actionLabel = '',
 		actionLink = null,
 		linkLabel = '',

@@ -6,13 +6,13 @@
 	},
 	"hero.split": {
 		"check": "static",
-		"shipped": "abc7cfd66c49a192fb914ebc81644f47d181a4a1911d392387d4a8ec376e0c56",
-		"unmarked": "8f7004936add20636f28669c172d2a42cca528e311a655f3aadf21eb6f8f87a4"
+		"shipped": "408463e4ac8024a9514f5432accad9d698f1f81ce50ebc1e473a76d4bff74ded",
+		"unmarked": "474ab35650edaba5371ae8a10ce093f66e081cb41f6f140e4bf63f7f5c18bece"
 	},
 	"hero.screenshot": {
 		"check": "static",
-		"shipped": "3f2c80edf0e6f04ff8692c96d7b1790938e408dbd5652e178d3b66af7735f8e7",
-		"unmarked": "6b2d7248e43873c583fe529d12d69d08179f73d3d783458b0a82c871eabb665d"
+		"shipped": "319f8e34676b4a8df944bf78c8311189868df1dc466fc1d4a1f70e267d5382ed",
+		"unmarked": "ed6a81453e572bad63b99488fece5f2c75a5ad0ff4940e14e78cefaa2ab3f67b"
 	},
 	"intro.page": {
 		"check": "static",
@@ -26,8 +26,8 @@
 	},
 	"content.media": {
 		"check": "static",
-		"shipped": "f72fb1ca15a32ba41e03552e5f9dc93c3583d3718a307f47d56fbef4863a4db0",
-		"unmarked": "46f24a5fd79eeaada22fa7558083503de19b272f2fe39fe8db4db1761a3af866"
+		"shipped": "76e2e9b0d35f75df72a69c2c1957d10e0d56ef176baded89699cd913bb115cd4",
+		"unmarked": "a9e5fc7308c0749a247fd6a036f99fa8b0aea3299cc72756311c6635b44b5376"
 	},
 	"content.steps": {
 		"check": "static",
@@ -46,8 +46,8 @@
 	},
 	"features.bento": {
 		"check": "static",
-		"shipped": "44ceb5d245bd1e8953ef057418101d8865d2a7e15ba35bf083f3ebde4dd9296c",
-		"unmarked": "120c25b1789421fe2d04aef5f21d8c9e5aaaa3caa43f25036132c33c57427ef0"
+		"shipped": "622246401745fa7a25898d1197413dfc7cb0361dffb57a64775f73656c593cc0",
+		"unmarked": "5a9d132c05d1bb422f26025a24eff6e0fefebcd16693d2a754bbf93b6a06cd8c"
 	},
 	"features.alternating": {
 		"check": "static",

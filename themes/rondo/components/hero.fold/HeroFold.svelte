@@ -19,7 +19,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'A large print of cut-paper shapes' },
+		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_back = 'register',
 		backColor = 'var(--so-color-brand)',

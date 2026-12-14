@@ -26,7 +26,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'Printed identity, packaging and stationery laid out together on one table' },
+		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

@@ -17,7 +17,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'A floor plan laid out with fabric, timber and stone samples for one room' },
+		image = { src: null, alt: '' },
 		frameTitle = 'Living room · Materials',
 		caption = 'Oak, linen and stone laid out beside the floor plan to see how the colours work together.',
 		imageCrop = 'adaptive',

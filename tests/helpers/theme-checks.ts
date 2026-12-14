@@ -7,7 +7,7 @@
  * The content checks run on a theme loaded from its release and registered (`registerPacks`), as the app has it.
  */
 import { isDeepStrictEqual } from 'node:util';
-import { compile } from 'svelte/compiler';
+import { compile, parse } from 'svelte/compiler';
 import type { ComponentDefinition, InstanceNode, LinkValue, ProjectState } from '@shared/types';
 import type { PageLayout, Pattern, SiteKit, StyleVariation } from '@catalogue/content';
 import type { ThemePack } from '@catalogue/pack';
@@ -302,5 +302,61 @@ export function sampleDefaultProblems(theme: { id: string; components: readonly 
   );
 }
 
+/**
+ * Where a value holds a description and no picture, as manifests and content write an image (`assetId`) and component
+ * code does (`src`). The editor keeps such words when a picture is chosen, so they would describe whatever it is.
+ */
+function orphanedIn(v: unknown, where: string): string[] {
+  if (Array.isArray(v)) return v.flatMap((x, i) => orphanedIn(x, `${where}[${i}]`));
+  if (!v || typeof v !== 'object') return [];
+  const o = v as Record<string, unknown>;
+  // An image written with no `assetId` at all is still an image with no picture.
+  const image = 'assetId' in o || 'src' in o || Object.keys(o).every((k) => k === 'alt' || k === 'decorative');
+  const none = image && !o.assetId && !o.src;
+  const own = none && typeof o.alt === 'string' && o.alt.trim() ? [`${where} describes no picture: "${o.alt}"`] : [];
+  return [...own, ...Object.entries(o).flatMap(([k, x]) => orphanedIn(x, `${where}.${k}`))];
+}
+
+/** The same in a component's code, where a property's starting value is written as an object literal. */
+function orphanedInSource(source: string): string[] {
+  type Node = { type?: string; properties?: Node[]; key?: { name?: string; value?: unknown }; value?: unknown };
+  const out: string[] = [];
+  const walk = (v: unknown): void => {
+    if (Array.isArray(v)) return v.forEach(walk);
+    if (!v || typeof v !== 'object') return;
+    const node = v as Node;
+    if (node.type === 'ObjectExpression') {
+      // Every key, so only an object that is wholly an image reads as one: what is not written out counts as given.
+      const object = Object.fromEntries(
+        (node.properties ?? []).map((p) => {
+          const value = p.value as Node | undefined;
+          return [p.key?.name ?? String(p.key?.value), value?.type === 'Literal' ? value.value : p];
+        })
+      );
+      out.push(...orphanedIn(object, 'its code').filter((problem) => problem.startsWith('its code describes')));
+    }
+    Object.values(v).forEach(walk);
+  };
+  walk(parse(source, { modern: true }));
+  return out;
+}
+
+/**
+ * No image in a theme carries a description without its picture: not a component's defaults, list items, examples or
+ * code, and not its content. A sample photograph's description goes with the photograph (`@media:`).
+ */
+export function descriptionProblems(theme: { id: string; components: readonly ComponentDefinition[] }): string[] {
+  const { components, ...content } = theme;
+  return [
+    ...components.flatMap((def) =>
+      checked(theme.id, def.componentId, () => {
+        const { source, ...manifest } = def as ComponentDefinition & { source?: string };
+        return [...orphanedIn(manifest, 'its manifest'), ...orphanedInSource(source ?? '')];
+      })
+    ),
+    ...checked(theme.id, 'content', () => orphanedIn(content, 'the theme'))
+  ];
+}
+
 /** Every check of a theme's own components. */
-export const componentProblems = (theme: { id: string; components: readonly ComponentDefinition[] }): string[] => [...formProblems(theme), ...sampleDefaultProblems(theme)];
+export const componentProblems = (theme: { id: string; components: readonly ComponentDefinition[] }): string[] => [...formProblems(theme), ...sampleDefaultProblems(theme), ...descriptionProblems(theme)];
