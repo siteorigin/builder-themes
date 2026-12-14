@@ -81,7 +81,7 @@
 					"type": "string",
 					"label": "Minutes",
 					"default": "30",
-					"description": "A number of minutes draws the length of the appointment. Add a unit here (“30 min”, “1 hour”) to use it instead of the shared word. A range or other words (“30–40”, “by arrangement”) are shown as written, with no line.",
+					"description": "A number of minutes draws the length of the appointment. Add a unit here (“30 min”, “1 hour”) to use it instead of the shared word. A range (“30–40”) has no line and takes the shared word; other words (“by arrangement”) are shown as written, with no line.",
 					"sampleDefault": true
 				},
 				"price": {
