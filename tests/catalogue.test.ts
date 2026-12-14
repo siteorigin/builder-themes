@@ -113,7 +113,9 @@ async function releaseRun(
   { captures = true, authored = {} }: { captures?: boolean; authored?: Partial<typeof theme> } = {}
 ): Promise<{ dir: string; digest: string; archiveSha: string; manifest: PackManifest }> {
   const built = join(temp('so-cat-build-'), theme.id);
-  await buildRelease({ ...theme, ...authored, version }, process.cwd(), built, undefined, attestations.declared);
+  // Each component says which release it comes from, so a release at another version says that version.
+  const components = theme.components.map((c) => (c.provenance ? { ...c, provenance: { ...c.provenance, packVersion: version } } : c));
+  await buildRelease({ ...theme, components, ...authored, version }, process.cwd(), built, undefined, attestations.declared);
   const manifest = JSON.parse(readFileSync(join(built, PACK_MANIFEST), 'utf8')) as PackManifest;
   const packed = await packRelease(built, theme.id, key);
   const run = temp('so-cat-run-');
