@@ -530,7 +530,7 @@
 							<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 							     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 							     group is required: a required checkbox would have to be ticked itself. -->
-							<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+							<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-required={field.type === 'choice' && field.required ? 'true' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 								<legend class={['so-form__label', so_o?.label]}>{fieldLabel(field, i)}{@render required(field)}</legend>
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<label class="so-form__option">

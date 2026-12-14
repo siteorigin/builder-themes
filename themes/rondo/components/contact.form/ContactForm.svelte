@@ -690,7 +690,7 @@
 			<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 			<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 			     problem. A group of checkboxes is a group by its legend. -->
-			<fieldset class={['so-form__field so-form__choices', variant_layout === 'marks' && field.required && 'so-form__field--marked']} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending' || !ready}>
+			<fieldset class={['so-form__field so-form__choices', variant_layout === 'marks' && field.required && 'so-form__field--marked']} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-required={field.type === 'choice' && field.required ? 'true' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending' || !ready}>
 				<legend class={['so-form__label', so_o?.label]}>{labelFor(field, i)}{@render required(field)}</legend>
 				{@render star(field)}
 				<div class="so-form__options">
