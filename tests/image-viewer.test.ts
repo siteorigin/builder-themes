@@ -1,9 +1,10 @@
 /**
  * The full-size image viewer keeps the photo, its caption and its controls together, and gives the photo the room, on a
- * phone held upright and turned sideways (#246). Drawn in Chromium with each theme's base stylesheet and its own
- * tokens, in the markup Studio's runtime writes for it: a landscape photo with a short caption and the arrows, a floor
- * plan alone, and a portrait photo with a long caption. Upright, the caption sits just under the photo; sideways, Close
- * and the arrows leave the photo the whole height, and a plan opens larger than the page showed it (386 px wide).
+ * phone held upright and turned sideways (#246), and on a tablet and a desktop. Drawn in Chromium with each theme's
+ * base stylesheet and its own tokens, in the markup Studio's runtime writes for it: photos with a caption and the
+ * arrows, floor plans alone and among others, a portrait photo with a long caption and a panorama. Upright, the caption
+ * sits just under the photo; on a screen wider than a 3:2 photo, Close and the arrows leave the photo the whole height,
+ * and a plan opens larger than the page showed it (386 px wide).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser, Page } from 'playwright';
@@ -26,15 +27,19 @@ const KITCHEN: Shot = {
   count: '2 of 5'
 };
 
+const PHOTO: Shot = { width: 1800, height: 1200, caption: '', count: '' };
+const PLANS: Shot = { width: 2400, height: 2146, caption: '', count: '2 of 3' };
 const PANORAMA: Shot = { width: 4000, height: 1000, caption: 'The estuary at low tide.', count: '1 of 4' };
 
 const UPRIGHT = { width: 390, height: 780 };
 const SIDEWAYS = { width: 780, height: 390 };
+const SMALL_SIDEWAYS = { width: 568, height: 320 };
 const DESKTOP = { width: 1280, height: 800 };
+const TABLET = { width: 1024, height: 768 };
 
 /**
  * Each case, its screen, and the smallest photo it must show (before #246, sideways: 306 × 204, the plan 302 wide; on a
- * desktop, the garden 920 × 613).
+ * desktop, the garden 920 × 613; on a 4:3 tablet, a photo alone 976 × 651).
  */
 const CASES = [
   { name: 'the garden upright', shot: GARDEN, screen: UPRIGHT, min: { width: 360, height: 240 } },
@@ -45,7 +50,10 @@ const CASES = [
   { name: 'the kitchen sideways', shot: KITCHEN, screen: SIDEWAYS, min: { width: 130, height: 200 } },
   { name: 'the panorama upright', shot: PANORAMA, screen: UPRIGHT, min: { width: 360, height: 90 } },
   { name: 'the panorama sideways', shot: PANORAMA, screen: SIDEWAYS, min: { width: 600, height: 150 } },
-  { name: 'the garden on a desktop', shot: GARDEN, screen: DESKTOP, min: { width: 1000, height: 666 } }
+  { name: 'the garden on a small phone sideways', shot: GARDEN, screen: SMALL_SIDEWAYS, min: { width: 340, height: 225 } },
+  { name: 'a plan among others upright', shot: PLANS, screen: UPRIGHT, min: { width: 360, height: 320 } },
+  { name: 'the garden on a desktop', shot: GARDEN, screen: DESKTOP, min: { width: 1000, height: 666 } },
+  { name: 'a photo alone on a tablet', shot: PHOTO, screen: TABLET, min: { width: 960, height: 640 } }
 ];
 
 const previous = listThemes();
@@ -141,19 +149,20 @@ describe('the full-size image viewer', () => {
           for (const [part, b] of parts.filter(([part]) => ['Close', 'Previous', 'Next'].includes(part))) {
             if (b.width < 43.5 || b.height < 43.5) problems.push(`${name}: ${part} is ${Math.round(b.width)} × ${Math.round(b.height)}, under 44 × 44`);
           }
-          // Previous at the start and Next at the end: on a landscape screen, either side of the photo.
+          // Previous at the start and Next at the end, level: on a screen wider than a 3:2 photo, either side of it.
           if (m.previous && m.next) {
             const [start, end] = dir === 'ltr' ? [m.previous, m.next] : [m.next, m.previous];
             if (start.left >= end.left) problems.push(`${name}: Previous is not at the start`);
-            if (c.screen.width > c.screen.height && !(start.right <= p.left && end.left >= p.right)) problems.push(`${name}: the arrows are not either side of the photo`);
+            if (Math.abs(m.previous.top - m.next.top) > 0.5) problems.push(`${name}: the arrows are not level`);
+            if (c.screen.width >= 1.5 * c.screen.height && !(start.right <= p.left && end.left >= p.right)) problems.push(`${name}: the arrows are not either side of the photo`);
           }
           if (c.shot.count && !(m.count && m.count.height > 0)) problems.push(`${name}: the count is not shown`);
-          // Close at the end, on landscape screens beside the photo rather than in a row of its own above it.
+          // Close at the end; on a screen wider than a 3:2 photo, beside the photo rather than in a row of its own above it.
           if (dir === 'ltr' ? m.close.left < c.screen.width / 2 : m.close.right > c.screen.width / 2) problems.push(`${name}: Close is not at the end`);
-          const wide = c.screen.width > c.screen.height;
+          const wide = c.screen.width >= 1.5 * c.screen.height;
           if (wide && !(m.close.right <= p.left || m.close.left >= p.right)) problems.push(`${name}: Close is not beside the photo`);
-          // The photo and its caption read as one with the arrows: upright they rest on the arrows, sideways they sit
-          // centred between them. A photo alone, with neither, is centred in its room.
+          // The photo and its caption read as one with the arrows: with the arrows below, they rest on them; with the
+          // arrows at the sides, they sit centred between them. A photo alone, with neither, is centred in its room.
           const group = { top: p.top, bottom: m.caption?.bottom ?? p.bottom };
           if (m.previous && !wide && m.previous.top - group.bottom > 24) problems.push(`${name}: the photo is ${Math.round(m.previous.top - group.bottom)}px above the arrows`);
           if (m.previous && wide && Math.abs(middle(group.top, group.bottom) - middle(m.previous.top, m.previous.bottom)) > 24) problems.push(`${name}: the photo is not centred between the arrows`);

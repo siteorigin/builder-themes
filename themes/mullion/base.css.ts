@@ -218,9 +218,9 @@ ${SURFACES}
 html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer {
   /* Close and the arrows keep a 44 px target but stop growing with the visitor's text size once the screen is small,
-     and the padding stays put, so enlarged text leaves the photo its room. */
+     and the padding follows the screen's shorter side, never the text, so enlarged text leaves the photo its room. */
   --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: 1.25rem; --so-viewer-figure-gap: 0.75rem;
-  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: min(0.75rem, 12px);
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: clamp(min(0.75rem, 12px), 3vmin, min(1.5rem, 24px));
   border: 0; background: rgb(12 12 14 / 0.94); color: #f4f4f5; font-family: var(--so-font-body);
 }
 /* One column no wider than the screen: nothing inside can widen the viewer and make it pan sideways. */
@@ -251,11 +251,11 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
 .so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-@media (min-width: 768px) and (min-height: 501px) { .so-viewer { padding: min(1.5rem, 24px); } }
-/* A landscape screen, a phone turned sideways among them: Close and the arrows move to the sides, so the photo has the
-   whole height, with its caption and the count under it, and the photo and caption are centred between the arrows.
-   Previous stays at the start, Close and Next at the end. */
-@media (orientation: landscape) and (min-width: 480px) {
+/* A screen wider than a 3:2 photo, a phone turned sideways or a widescreen display, where a photo runs out of height
+   first: Close and the arrows move to the sides, so the photo has the whole height, with its caption and the count
+   under it, and the photo and caption are centred between the arrows. Previous stays at the start, Close and Next at
+   the end. */
+@media (min-aspect-ratio: 3/2) {
   .so-viewer[open] { grid-template-columns: var(--so-viewer-control) minmax(0, 1fr) var(--so-viewer-control); grid-template-rows: minmax(0, 1fr); gap: 0.25rem var(--so-viewer-figure-gap); }
   .so-viewer__close { grid-area: 1 / 3; align-self: start; }
   .so-viewer__figure { grid-area: 1 / 2; grid-template-rows: minmax(0, auto); align-content: center; }
