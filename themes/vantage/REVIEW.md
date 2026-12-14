@@ -42,3 +42,36 @@ Revision: the repair-01 commits on `theme/vantage` after `ef35d04aa`.
 | R7 | **Directory to detail and back.** Foldwell's Guides use a Directory index (date column, small circle, title link) and are in the menu; an entry's picture is the opening's circle; Saturday's and Kestrel's Home rows lead to their Classes and Hire pages, where each row carries time, place, fee or basis and the way to book | R5-08: the index fell back to framed tiles | A collection per kit; would have replaced pages with thin entries |
 | R8 | **After hours: three grounds in the header.** `color.menubar` #2A343E so the name row, the band and the current tab differ | The prep check: the band and the tab merged | Lighter tab; it broke the tab's join with the page |
 | R9 | **Tablet stacks split introductions** (`intro.page` split, `features.grid` introduction) below 1024 px | R5-07: a long lead rose above a short heading at 768 | Start-align at 768; the sentence still outran the heading |
+
+## Delegated refinements, repair-01b (2026-12-14)
+
+Made unattended on the instructions that followed repair-01, within the brief's scope. None is the author's approval;
+each is open at Gate B. Revision: the repair-01b commits on `theme/vantage` after `0e2667969`.
+
+| ID | Refinement and scope | Rationale | Alternative considered |
+|---|---|---|---|
+| R10 | **One collection per directory** (supersedes R7's alternative). Foldwell `services` (`/services/…`), Kestrel `hire` (`/hire/…`), Morrow `services` (`/workshop/…`), Saturday `classes` (`/classes/…`), Common Tongue `courses` (`/courses/…`): entries with pages under the directory page and no index of their own (the directory page is the index, and the trail leads back to it), in the collection's own order. The rows on Home and the directory page, and Morrow's two price menus, are connected to it; the authored rows stay for a disconnected list. Foldwell's three detail sections move onto their trades' pages; entry text says only what the kit said, trimmed so the lead and body don't repeat | BRIEF Journeys: entry pages from a connected collection, and one edit reaches both | Keep separate sections per offer (Foldwell's), which repeated each offer's text and left the other kits' rows going nowhere |
+| R11 | **Service and course entry layouts.** `service`: name with price in the turn, note over it, picture (else fact) in the circle, description, the next step. `course`: name with when in the turn, level in the circle when there is no picture, then level, where, how long, fee and tutor as a short list (a field left empty drops its row), description, the next step. They replace the unused `offer` layout | The inner page keeps the theme's arrival (R4) and answers with the facts a visitor decides by | A shared offer layout with every field; it showed empty facts for services |
+| R12 | **A connected row links its name.** In `features.grid` and `pricing.menu`, a row with a destination and no link words of its own (as a connected row is) makes its name the link, underlined; rows with link words and every row in the editor are unchanged | Rows read from a collection carry the entry's page and no words for it | A fixed "More" label on every row; a vague link repeated four to six times |
+| R13 | **The directory circle reads a close view field.** Services and courses have a `closeUp` image for the row's circle; the entry's own picture fills its page's circle. Only the close views of repair-01 fill rows (Foldwell's spine, Kestrel's staging and faders, Saturday's thumbprint) | R6: a list's circle carries a close-up or a deciding fact | Read the entry's featured image in the row; every row got a circle of a wide scene |
+| R14 | **An empty directory says so where its rows would be.** Studio's one-line message (`listSources.empty`, "Nothing is listed here yet. Ask us on the Contact page what we can do.") sits under the section's heading at reading size, on the band's ground when the band is mist or charcoal; a directory with no introduction and no rows hides itself | BRIEF empty states | Leave Studio's default placement: the line fell after a full section's room, on the wrong ground |
+| R15 | **The band's focus ring.** The header's ring colour and offset tied with the base stylesheet's focus rule, which comes later, so the band's ring was action blue (2.2:1 on charcoal) and the selected tab's ring fell outside the tab, on the band (1.8 to 2.2:1). The band now sets its ground's ink and the base rule reads `--so-focus-offset`, so each ring sits inside its tab: 7.2 to 10.6:1 on the band, 6.5 to 10.1:1 on the selected tab, in all five looks | Capture gap from repair-01: focus with the selected tab, without colour | Give the header's own rule more weight; DESIGN keeps one class of specificity |
+
+**D1, measured (correcting repair-01).** repair-01 reported that two same-ground sections were separated by both
+paddings. That was wrong: the theme's base stylesheet already joins a section to a neighbour on the same tone (and a
+call-to-action band to a default section before it), keyed on the components' own classes, so every kit and any
+section an owner inserts follows it. Measured on every page of the five kits at 360 and 1280, 74 renders at
+`0e2667969` and 118 now (`.tmp/new-theme/vantage/repair-01b/pace-all-*.json`): every same-ground join is one
+`space.section` (60 px at 360, 103 at 1280) before and after this pass; different grounds keep both edges' room (120/206), a compact introduction band
+then a section 108/151, and a statement band on the tone before it one interval (60/103), so bands, the statement band
+and a compact band after a detailed introduction still read as separate grounds. Homes are shorter because connected
+rows link their names instead of carrying a link line: Foldwell 3,797 → 3,679 px at 1280 and 5,258 → 5,050 at 360.
+
+**Open after repair-01b.**
+
+- Studio gap: `listSources.empty` is plain text, so an empty directory names the Contact page but cannot link to it.
+- After Hours: the selected tab (the page's ink ground) differs from the band by 1.4:1 in luminance; in greyscale it
+  reads as a notch joined to the page, not a clear tab. R8's three grounds hold in colour.
+- Morrow's workshop entries have no picture, fact or body: each page is the arrival band and the booking button. They
+  say what the menu says and nothing is invented to fill them.
+- The brief's Journeys still name the businesses the kits were first briefed as (BRIEF Progress, open row).
