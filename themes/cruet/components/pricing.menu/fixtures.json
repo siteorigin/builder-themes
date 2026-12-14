@@ -2497,11 +2497,11 @@
 				},
 				{
 					"id": "j8",
-					"category": "Small plates",
-					"name": "Grilled flatbread with whipped feta, soft herbs and chilli oil",
-					"price": "$14",
-					"description": "For the table to share while you choose.",
-					"tags": "Vegetarian, Shareable"
+					"category": "To share",
+					"name": "Slow-roasted pork shoulder for two to share",
+					"price": "$32",
+					"description": "Fennel pollen, pickled quince and burnt-honey jus, with the cooking juices in a jug.",
+					"tags": "Shareable"
 				},
 				{
 					"id": "j9",
@@ -2615,11 +2615,11 @@
 				},
 				{
 					"id": "j8",
-					"category": "Small plates",
-					"name": "Grilled flatbread with whipped feta, soft herbs and chilli oil",
-					"price": "$14",
-					"description": "For the table to share while you choose.",
-					"tags": "Vegetarian, Shareable"
+					"category": "To share",
+					"name": "Slow-roasted pork shoulder for two to share",
+					"price": "$32",
+					"description": "Fennel pollen, pickled quince and burnt-honey jus, with the cooking juices in a jug.",
+					"tags": "Shareable"
 				},
 				{
 					"id": "j9",
@@ -2655,6 +2655,66 @@
 				}
 			],
 			"note": "The kitchen takes last orders 30 minutes before we close. Please tell your server about any allergies before you order."
+		},
+		"variants": {}
+	},
+	"owner-revised-lunch": {
+		"props": {
+			"eyebrow": "Saturday and Sunday",
+			"heading": "Lunch",
+			"lead": "From 12 noon to 3 pm.",
+			"showNav": false,
+			"items": [
+				{
+					"id": "l0",
+					"category": "Weekend lunch",
+					"name": "Soup of the day with bread",
+					"price": "$9",
+					"description": "Ask what is on; always with the day’s bread.",
+					"tags": ""
+				},
+				{
+					"id": "l1",
+					"category": "Weekend lunch",
+					"name": "Grilled flatbread with greens",
+					"price": "$14",
+					"description": "Whipped feta, herbs and chilli oil.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "l2",
+					"category": "Weekend lunch",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				},
+				{
+					"id": "l3",
+					"category": "Weekend lunch",
+					"name": "Pappardelle, small",
+					"price": "$16",
+					"description": "The dinner pasta in a lunch-sized bowl.",
+					"tags": ""
+				},
+				{
+					"id": "l4",
+					"category": "Weekend lunch",
+					"name": "Catch of the day, grilled",
+					"price": "Market price",
+					"description": "Whatever came in this morning, with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "l5",
+					"category": "Weekend lunch",
+					"name": "Olive oil cake",
+					"price": "$9",
+					"description": "Candied citrus and a spoon of crème fraîche.",
+					"tags": ""
+				}
+			],
+			"note": "Please tell your server about any allergy before you order."
 		},
 		"variants": {}
 	}

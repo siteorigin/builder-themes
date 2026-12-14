@@ -8,7 +8,7 @@
  */
 import type { StyleVariation } from '@catalogue/content';
 import { styleVariation } from '@catalogue/content-dsl';
-import { CRUET_TOKENS } from '../tokens';
+import { CRUET_TOKENS, menuCategorySize, menuItemSize } from '../tokens';
 
 /** Each look's display face, as the text styles take it. */
 const BRICOLAGE = "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif";
@@ -63,8 +63,8 @@ const VARIATIONS: StyleVariation[] = [
       'text.h1': type('text.h1', { size: 'clamp(2.6rem, 1.6rem + 4vw, 4.9rem)', weight: 500, tracking: '-0.015em' }),
       'text.h2': type('text.h2', { size: 'clamp(2.2rem, 1.6rem + 2.3vw, 3.5rem)', weight: 500, tracking: '-0.012em' }),
       'text.h3': type('text.h3', { size: 'clamp(1.55rem, 1.4rem + 0.55vw, 1.85rem)', weight: 550 }),
-      'text.menu-category': type('text.menu-category', { size: 'clamp(1.85rem, 1.6rem + 0.95vw, 2.4rem)', weight: 500 }),
-      'text.menu-item': type('text.menu-item', { size: 'clamp(1.4rem, 1.3rem + 0.4vw, 1.65rem)', weight: 550 }),
+      'text.menu-category': type('text.menu-category', { size: menuCategorySize('clamp(1.85rem, 1.6rem + 0.95vw, 2.4rem)'), weight: 500 }),
+      'text.menu-item': type('text.menu-item', { size: menuItemSize('clamp(1.4rem, 1.3rem + 0.4vw, 1.65rem)'), weight: 550 }),
       'text.wordmark': type('text.wordmark', { size: 'clamp(1.8rem, 1.6rem + 0.9vw, 2.45rem)', weight: 550, tracking: '-0.01em' }),
       // The light shadows' warm brown is paler than this page, so on it a shadow would lighten; these are black.
       'shadow.sm': '0 1px 2px rgb(0 0 0 / 0.35), 0 1px 1px rgb(0 0 0 / 0.2)',
@@ -145,8 +145,8 @@ const VARIATIONS: StyleVariation[] = [
       'text.h1': type('text.h1', { size: 'clamp(2.6rem, 1.6rem + 4vw, 4.9rem)', weight: 480, tracking: '-0.018em' }),
       'text.h2': type('text.h2', { size: 'clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem)', weight: 480, tracking: '-0.015em' }),
       'text.h3': type('text.h3', { size: 'clamp(1.55rem, 1.4rem + 0.55vw, 1.85rem)', weight: 520 }),
-      'text.menu-category': type('text.menu-category', { size: 'clamp(1.85rem, 1.6rem + 0.95vw, 2.4rem)', weight: 480 }),
-      'text.menu-item': type('text.menu-item', { size: 'clamp(1.4rem, 1.3rem + 0.4vw, 1.65rem)', weight: 520 }),
+      'text.menu-category': type('text.menu-category', { size: menuCategorySize('clamp(1.85rem, 1.6rem + 0.95vw, 2.4rem)'), weight: 480 }),
+      'text.menu-item': type('text.menu-item', { size: menuItemSize('clamp(1.4rem, 1.3rem + 0.4vw, 1.65rem)'), weight: 520 }),
       'text.wordmark': type('text.wordmark', { size: 'clamp(1.8rem, 1.6rem + 0.9vw, 2.45rem)', weight: 500, tracking: '-0.01em' }),
       'space.section': 'clamp(3.5rem, 2rem + 5.4vw, 6.75rem)',
       'space.mat': '0px',
@@ -190,7 +190,7 @@ const VARIATIONS: StyleVariation[] = [
       'text.h2': type('text.h2', { weight: 780, lineHeight: '1', tracking: '-0.028em' }),
       'text.h3': type('text.h3', { weight: 720, tracking: '-0.025em' }),
       'text.menu-category': type('text.menu-category', { weight: 780, tracking: '-0.035em' }),
-      'text.menu-item': type('text.menu-item', { size: 'clamp(1.2rem, 1.14rem + 0.3vw, 1.4rem)', weight: 680, tracking: '-0.02em' }),
+      'text.menu-item': type('text.menu-item', { size: menuItemSize('clamp(1.2rem, 1.14rem + 0.3vw, 1.4rem)'), weight: 680, tracking: '-0.02em' }),
       'text.wordmark': type('text.wordmark', { weight: 800, tracking: '-0.05em' }),
       'space.section': 'clamp(3rem, 2rem + 3.4vw, 5rem)',
       'space.mat': '0px',

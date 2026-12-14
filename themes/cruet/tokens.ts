@@ -4,6 +4,16 @@ import type { TokenDef } from '@shared/types';
 const display = { token: 'font.display' };
 const body = { token: 'font.body' };
 
+/**
+ * Cruet's menu sizes, held under the site's headings. A type scale sets the headings and text but not these, so each
+ * keeps its order under any scale: a course name at most halfway between Heading 2 and Heading 3 (so below a menu's
+ * title), and a dish name a step below its course and, where there is room, a step above the text describing it. In
+ * Cruet's own looks neither limit is reached. A size given in Site styles replaces the whole value, limits included.
+ */
+export const menuCategorySize = (size: string) => `min(${size}, (var(--so-text-h2-size) + var(--so-text-h3-size)) / 2)`;
+export const menuItemSize = (size: string) =>
+  `min(${size}, max(var(--so-text-menu-category-size) * 0.85, min(var(--so-text-body-size) * 1.1, var(--so-text-menu-category-size) * 0.95)))`;
+
 export const CRUET_TOKENS: TokenDef[] = [
   // Colors
   { id: 'color.background', label: 'Background', group: 'color', value: '#FBECCD' },
@@ -70,8 +80,8 @@ export const CRUET_TOKENS: TokenDef[] = [
 
   // Cruet's own menu type (read with the heading styles as their fallback, so any theme's site still draws a menu):
   // a category heading over its items, and the item name at the head of a menu row.
-  { id: 'text.menu-category', label: 'Menu category', group: 'text', value: { family: display, size: 'clamp(1.7rem, 1.5rem + 0.8vw, 2.125rem)', lineHeight: '1.12', weight: 620, tracking: '-0.012em' } },
-  { id: 'text.menu-item', label: 'Menu item', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem)', lineHeight: '1.22', weight: 600, tracking: '-0.006em' } },
+  { id: 'text.menu-category', label: 'Menu category', group: 'text', value: { family: display, size: menuCategorySize('clamp(1.7rem, 1.5rem + 0.8vw, 2.125rem)'), lineHeight: '1.12', weight: 620, tracking: '-0.012em' } },
+  { id: 'text.menu-item', label: 'Menu item', group: 'text', value: { family: display, size: menuItemSize('clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem)'), lineHeight: '1.22', weight: 600, tracking: '-0.006em' } },
 
   // The business's own name in the header: larger than a card title, so the bar reads as a menu's masthead.
   { id: 'text.wordmark', label: 'Site name', group: 'text', value: { family: display, size: 'clamp(1.6rem, 1.45rem + 0.65vw, 2.125rem)', lineHeight: '1.05', weight: 650, tracking: '-0.02em' } },

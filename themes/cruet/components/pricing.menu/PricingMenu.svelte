@@ -288,14 +288,12 @@
 		/* The space after the masthead and after the course links: tighter on phones, so the first dish comes sooner. */
 		--menu-lead-gap: var(--so-space-lg);
 		--menu-index-gap: var(--so-space-sm);
-		/* The menu's own type keeps its order when the site's type scale changes (a scale sets the headings and text,
-		   not the menu's styles): a course name stays below the menu's title, at most halfway between Heading 2 and
-		   Heading 3, and a dish name, which its price matches, stays a step below its course and, where there is room,
-		   a step above the descriptions. */
-		--menu-course-size: min(var(--so-text-menu-category-size, var(--so-text-h3-size)), (var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
-		--menu-dish-size: min(
-			var(--so-text-menu-item-size, var(--so-text-h3-size)),
-			max(var(--menu-course-size) * 0.85, min(var(--so-text-body-size) * 1.1, var(--menu-course-size) * 0.95))
+		/* The menu's own type (Cruet's, which keeps its order under any type scale). On a site whose theme has none, the
+		   course names take Heading 3 and a dish name a step below it and, where there is room, above its description. */
+		--menu-course-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
+		--menu-dish-size: var(
+			--so-text-menu-item-size,
+			max(var(--so-text-h3-size) * 0.85, min(var(--so-text-body-size) * 1.1, var(--so-text-h3-size) * 0.95))
 		);
 	}
 	:where(.menu--tone-default) {
@@ -1674,8 +1672,9 @@
 	/* Printed, the menu is a sheet to read at the table. The course links only move about the screen, so they are left
 	   out. A menu set in two columns on screen prints in two, whatever the paper's width: its courses become one
 	   stream that fills the first column of a page and then the second before turning over, so a long menu still reads
-	   in order and a short one keeps to one sheet. No dish is cut from its price, and no course name is left at the foot
-	   of a column. The folio's fold is a rule between the columns. */
+	   in order and takes fewer sheets. Paper too narrow for two columns of a dish and its price (a column under 15rem)
+	   keeps one. No dish is cut from its price, and no course name is left at the foot of a column. The folio's fold is
+	   a rule between the columns. */
 	@media print {
 		.menu__nav {
 			display: none;
@@ -1683,7 +1682,7 @@
 		.menu__columns:where(.menu__columns--two) {
 			display: block;
 			max-inline-size: none;
-			columns: 2;
+			columns: 2 15rem;
 			column-gap: var(--so-space-2xl);
 		}
 		:where(.menu__columns--two) .menu__page,
@@ -1704,13 +1703,13 @@
 			column-rule: 1px solid var(--menu-rule);
 		}
 		/* A column is a phone's width, so a price in words goes under its dish's name, as it does on a phone. */
-		.menu__line--priced:where(:is(.menu--layout-default, .menu--layout-columns) .menu__columns--two :is(.menu__line--worded, .menu__line--long)) {
+		.menu__line--priced:where(:is(.menu--layout-default, .menu--layout-columns) :is(.menu__columns--two, .menu__items--flow) :is(.menu__line--worded, .menu__line--long)) {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		:where(:is(.menu--layout-default, .menu--layout-columns) .menu__columns--two :is(.menu__line--worded, .menu__line--long)) .menu__name::after {
+		:where(:is(.menu--layout-default, .menu--layout-columns) :is(.menu__columns--two, .menu__items--flow) :is(.menu__line--worded, .menu__line--long)) .menu__name::after {
 			content: none;
 		}
-		:where(:is(.menu--layout-default, .menu--layout-columns) .menu__columns--two :is(.menu__line--worded, .menu__line--long)) .menu__price {
+		:where(:is(.menu--layout-default, .menu--layout-columns) :is(.menu__columns--two, .menu__items--flow) :is(.menu__line--worded, .menu__line--long)) .menu__price {
 			grid-row: auto;
 			grid-column: 1;
 			margin-block-start: var(--so-space-2xs);
@@ -1720,7 +1719,7 @@
 			line-height: var(--so-text-body-line-height);
 		}
 		:where(.menu--layout-default, .menu--layout-columns) .menu__items--flow {
-			columns: 2;
+			columns: 2 15rem;
 			column-gap: var(--so-space-2xl);
 		}
 		.menu__category {
