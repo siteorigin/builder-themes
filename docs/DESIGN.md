@@ -232,14 +232,18 @@ text, sized in em so it stays a step above whatever text it sits in.
 - **Tracking tightens as size grows [Theme].** Tracking lives in the tokens, never in a
   component. A literal `letter-spacing` in a component escapes the theme's right-to-left reset
   of the tokens' tracking.
-- **Measure [Component].** Paragraphs sit inside 45 to 70 characters. `ch` is the width of the
-  "0", so `65ch` holds about 84 average Inter characters and `68ch` about 88.
-  Bound paragraphs in `em` (about `30em` for body, `34em` for a lead) and count rendered lines,
-  not the value. A paragraph across a 1200 px container fails.
-- **Measure roles [Component].** Line length is judged by what a paragraph is for: prose (rich
-  text read at length), a lead, section copy, or card text. `npm run capture` decides each
-  paragraph's role in this order, first match wins, and records how in `measurements.json`
-  (`roleFrom`):
+- **Measure, by role [Component].** Line length follows what a paragraph is for (its role,
+  below), and barely the kind of site. On the median full line at 1280 px: prose 65 to 90
+  characters (target 76), a lead 45 to 75 (target 60), section copy 40 to 65, card text 25 to
+  50. At 390 px all running text sits at 35 to 50, set by the gutter and the size. These are the
+  ranges to design to; §7 gives the wider limits a review fails. Count rendered lines, not the
+  CSS value: faces differ in width (an average character runs from 0.39 em in a Garamond to
+  0.49 em; serif median 0.44, sans 0.46), so the same count is about a quarter wider in the
+  widest face than in the narrowest, and `ch` is the width of the "0" (`65ch` holds about 84
+  average Inter characters, `68ch` about 88). A paragraph across a 1200 px container fails.
+- **Measure roles [Component].** The four roles are prose (rich text read at length), a lead,
+  section copy and card text. `npm run capture` decides each paragraph's role in this order,
+  first match wins, and records how in `measurements.json` (`roleFrom`):
   1. `data-measure-role="prose|lead|section-copy|card-text"` on the paragraph or an ancestor:
      the component's own word, for text the rules below would read wrongly (Foundation's FAQ
      answers and alternating rows are section copy).
@@ -251,9 +255,18 @@ text, sized in em so it stays a step above whatever text it sits in.
   4. A lead: set by a rule whose `font-size` reads `--so-text-lead-size`, at that size.
   5. Section copy: everything else.
 
-  A theme's measure starts from its body face: the foundations sheet (`npm run foundations`)
-  prints the face's average character width in em, measured from `text.body` in the browser,
-  and the prose and lead measures it gives (target characters × width ÷ 0.95).
+- **How a theme sets the measure [Theme, Component].** Prose and lead measures are the theme's
+  own tokens in `em`: target characters × the face's average character width ÷ 0.95, the share
+  of the box a median line fills. They are outside the core, so a component reads each with a
+  usable `em` fallback (it still has a measure on a site whose theme lacks the token) and its
+  manifest names only core tokens. The width is measured from the theme's own `text.body` in the browser, never taken
+  from a table: the foundations sheet (`npm run foundations`) prints it, with the prose and lead
+  measures it gives. Prose and leads are capped by that measure and sit free in the container;
+  they take a grid span only when one lies within 5% of it. Section copy and card text take a
+  grid span, and the span is checked against the role's range. Two worked estimates: Broadsheet
+  sets Newsreader (about 0.40 em) at 20 px, so 76 characters is about 32 em, 640 px; Foundation's
+  `30em` cap on `content.text` holds about 61 Inter characters on the median line, below the
+  prose range of 65 to 90 (the shortest prose measure among the sites #102 benchmarked is 62).
 - **Wrap [Theme].** The theme's stylesheet balances headings, sets paragraphs `text-wrap: pretty`
   and lets long words break (`overflow-wrap: anywhere`). Keep it.
 - **Numbers [Component].** Prices, statistics, times and counts that sit in a column or are
@@ -331,8 +344,9 @@ Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md
   neighbouring section has a different ground. Sections on one ground share one gap. The footer
   takes `space.section` at its top and ends on its small-print row at `space.xl`: the page's foot,
   not a section.
-- **Containers [Theme].** `container.content` (1200 px) for sections, `container.reading`
-  (720 px) for prose, `container.gutter` at the edges. Every element inside a section starts
+- **Containers [Theme].** `container.content` (1200 px in Foundation) for sections,
+  `container.reading` (720 px in Foundation) for a reading column, `container.gutter` at the
+  edges. Prose and lead measures follow §3.1. Every element inside a section starts
   on the same start edge.
 - **Density.** Marketing controls are 44 to 48 px tall (the shared `.so-btn` is 46).
 
@@ -559,8 +573,9 @@ columns uses container queries instead, at below 480 px, 480 to 720 px and above
   or lets a grid squash, is capped at 6.
 - At 360 px: no horizontal overflow with any content, buttons span the width when their labels
   are long, touch targets clear 44 px, the strong move survives in some form.
-- At 1280 px: no paragraph past 70 characters, no control stretched to a width it does not
-  need, the composition uses the width rather than centring a phone layout in it.
+- At 1280 px: the median full line of every paragraph of three lines or more inside its role's
+  limits (§7), no line past 100 characters, no control stretched to a width it does not need, the composition uses the width
+  rather than centring a phone layout in it.
 
 ### Family notes
 
@@ -743,9 +758,14 @@ or a height change from a screenshot.
   than three, or adjacent weights paired, is a finding.
 - **Literal scan.** Any hex colour, literal font size or literal `letter-spacing` in the
   component's styles is a finding (§6.21).
-- **Measure.** Read each paragraph's longest line at 1280 px in `measurements.json`
-  (`paragraphs`: every paragraph of three lines or more, with its role, `lineChars`,
-  `medianFullLine`, `longestLine` and width) rather than counting by eye. Over 70 fails.
+- **Measure.** Read each paragraph's lines in `measurements.json` (`paragraphs`: every
+  paragraph of three lines or more, with its role, `lineChars`, `medianFullLine`, `longestLine`
+  and width) rather than counting by eye, and judge its median full line by its role. At
+  1280 px prose fails below 60 or above 95 characters (51 of the 59 prose sites #102 measured
+  pass), a lead below 40 or above 80, section copy below 35 or above 70, card text below 20 or
+  above 55. At 390 px any role fails below 30 or above 55. At 1280 px any line over 100 fails,
+  whatever the role and however short the paragraph: `longestLine` for those recorded, the
+  screen for paragraphs of one or two lines, which have no median and are not recorded.
 - **Radius nesting.** For every element inside a rounded container, inner ≤ outer − padding.
 - **Shadow audit.** Every shadow is a shadow token, or a literal with two or more layers whose
   offsets all point down.
@@ -790,7 +810,7 @@ Foundation's `faq.list` as it shipped at 0.1.0, against this document, is a 6:
 - Composition: no move beyond a list. The section is a 720 px reading column centred in the
   page, so at 1280 px the questions float in the middle of a wide band.
 - Typography: questions at `text.h3` with a literal weight of 550 beside the token's 600; the
-  answers bounded at `68ch`, about 88 characters a line.
+  answers, section copy, bounded at `68ch`, about 88 characters a line.
 - Spacing: eyebrow, heading and lead all sit `space.md` apart, so the eyebrow does not belong to
   the heading any more than the lead does.
 - Surfaces: hairline dividers between rows, the right separation. Good.

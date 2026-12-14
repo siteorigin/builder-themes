@@ -220,7 +220,8 @@ Preserve the report between runs. Without IDs both commands take the themes in p
 
 The Builder requires more of a theme it offers than the theme contract, and `shared/builder-requirements.ts` checks it
 here, where it is cheapest to find: the release checks its `npm run build:packs` runs on every release (code that
-agrees with its manifest, no `--so-*` variable the theme doesn't define, even read with a fallback), and the components
+agrees with its manifest, a fallback on every `--so-*` read outside the core, even one the theme defines, unless the
+component sets it or the runtime supplies it, and no near miss of a core token's name, even with a fallback), and the components
 and page layouts it asks a site's theme for by name (`layout.section` with a `content` slot that takes anything,
 `shell.header`, `shell.footer`, `content.text`, `intro.page`, `media.gallery`, and the `intro`, `services`, `about`,
 `contact`, `pricing` and `faq` layouts), each in the shape the Builder writes into it. `tests/ship-readiness.test.ts`

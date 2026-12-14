@@ -96,8 +96,8 @@ npm run capture -- --theme broadsheet --starter review --shell --widths 360,390,
 1. Read `.tmp/foundations/broadsheet/type.json`. Check the intended body face actually loaded.
    The sheet estimates measure from its average advance, target characters and line fill.
    It uses 76 characters for prose and 60 for a lead. These are starting widths. Apply the
-   [house rule](../../../../docs/DESIGN.md#7-measuring-it-the-review-rubric) to the **actual** longest
-   lines at 1280. An estimated measure can still produce lines over 70.
+   [house rule](../../../../docs/DESIGN.md#7-measuring-it-the-review-rubric) to the **actual** median
+   and longest lines at 1280, by role. An estimated measure can still land outside its role's range.
 2. In `measurements.json` open `cases["letters--1280"].paragraphs` and find the lead beginning
    “Agree, disagree”. Compare the same text at 390. Verify the [role](../../../../docs/DESIGN.md#31-typography)
    and `roleFrom` first. Use `data-measure-role` only to correct a wrong classification.
