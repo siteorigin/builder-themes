@@ -82,7 +82,8 @@
 	 * or removing another, never moves a detail onto a different drawing. A reference no plan carries, or more than one
 	 * does, enlarges nothing.
 	 */
-	const reference = (value) => String(value ?? '').normalize('NFC').trim().toLowerCase();
+	// Upper case folds every case form of a letter together (Greek final and medial sigma included).
+	const reference = (value) => String(value ?? '').normalize('NFC').trim().toUpperCase();
 	const planOf = (d) => {
 		const wanted = reference(d?.plan);
 		const found = wanted ? (plans ?? []).filter((plan) => reference(plan?.reference) === wanted) : [];

@@ -504,7 +504,7 @@
 								"$item": "area"
 							},
 							"when": {
-								"$item": "area"
+								"$item": "image"
 							}
 						}
 					]
