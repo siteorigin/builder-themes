@@ -1,179 +1,151 @@
-/**
- * Common Tongue, an evening language school, in Copybook: no photographs at all. The opening is words on cream with an
- * ink disc on its edge naming the levels taught; the courses are a directory with each one's level on the edge. The
- * week's timetable sits with the fees. A visitor's first job is to find their level; the second is to enrol or, when
- * unsure, to come to the open evening.
- */
+/** A words-only firm. The opening translates its own greeting. Only the directory promises coverage. */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { choices, faqs, field, footer, header, intro, muted, pageLink, visitorPages, direct } from './shared';
-import { connectList, LEVEL_ROW, offerCollection } from './offers';
+import { choices, direct, faqs, field, footer, header, intro, muted, pageLink, visitorPages } from './shared';
+import { connectList, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
 
 const EMAIL = 'hello@commontongue.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
-/** What a list of offers says with none published: where to ask instead. */
-const EMPTY = 'No courses are listed for this term yet. Write to us from the Enrol page and we’ll send the dates when they are set.';
+const EMPTY = 'No services are listed at the moment. Send your languages and date through Request an interpreter.';
+const REQUEST = 'Request an interpreter';
 
-/**
- * This term's courses, kept once in the Courses collection: the directory on Home and on Courses lists them, and each
- * has its own page with its level, evening, room, fee and teacher and the way to enrol. Nothing else on the site names
- * a course, its evening or its level, so an edit to the entry is the whole edit: the fees are rules, the teachers say
- * which language they teach, and the enrolment form asks for the course in words. The authored rows below are what a
- * disconnected list shows.
- */
-const TERM = [
-  { id: 'en_frenchstart', slug: 'french-from-the-start', title: 'French from the start', day: 'Tuesdays', room: 'Room 1', level: 'A1', tutor: 'Claire Moreau', excerpt: 'For complete beginners: greetings, numbers, ordering and asking the way.' },
-  { id: 'en_frenchon', slug: 'french-carrying-on', title: 'French, carrying on', day: 'Wednesdays', room: 'Room 2', level: 'A2', tutor: 'Claire Moreau', excerpt: 'For those who know the present tense and want to talk about the past.' },
-  { id: 'en_spanishstart', slug: 'spanish-from-the-start', title: 'Spanish from the start', day: 'Mondays', room: 'Room 1', level: 'A1', tutor: 'Javier Ortega', excerpt: 'For complete beginners, with a week on the sounds before anything else.' },
-  { id: 'en_italiantalk', slug: 'italian-conversation', title: 'Italian conversation', day: 'Thursdays', room: 'Room 2', level: 'B1', tutor: 'Giulia Ferri', excerpt: 'An evening of talk on a set subject, for those who can already hold a conversation.' }
+// A pair says which work it covers. No second list in the copy, rate policy or form.
+const OFFERS = [
+  {
+    id: 'en_interpreting', slug: 'interpreting', title: 'Interpreting', note: 'In person or by video',
+    excerpt: 'For a meeting where everyone needs to ask questions and hear the answers in their own language.',
+    turn: 'Can we be there?',
+    body: [
+      'Send both languages, the date, start and finish times and the venue or video platform. We check who can be there for the whole meeting and reply with availability and a quote.',
+      'For a conversation, pause after each point so the interpreter can give it in the other language. Allow time for both voices when you plan the agenda.'
+    ]
+  },
+  {
+    id: 'en_translation', slug: 'translation', title: 'Translation', note: 'Written documents',
+    excerpt: 'For a letter, report or set of instructions that someone needs to read and use.',
+    turn: 'From draft to proof.',
+    body: [
+      'Tell us the original language, the language you need, the word count and your deadline. A description is enough for the first email.',
+      'We agree how to handle names and specialist terms before we start. You receive an editable text so you can check the wording in your layout.'
+    ],
+    written: true
+  },
+  {
+    id: 'en_french', slug: 'english-and-french', title: 'English and French', note: 'Both directions',
+    excerpt: 'Interpreting and translation. We can follow a meeting with a written version of the minutes.',
+    turn: 'In the room or on paper.',
+    body: ['If the minutes will circulate afterwards, include their approximate length in your request. We’ll quote for the conversation and the written record separately.']
+  },
+  {
+    id: 'en_spanish', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
+    excerpt: 'Interpreting for conversations, from a one-to-one appointment to a group discussion.',
+    turn: 'For conversation.',
+    body: ['Tell us where the participants are joining from and which varieties of Spanish they speak. For a group, include the number of people taking part.']
+  },
+  {
+    id: 'en_italian', slug: 'italian-to-english', title: 'Italian to English', note: 'One direction',
+    excerpt: 'Translation of written Italian into English, including captions, letters and reports.',
+    turn: 'For readers.',
+    body: ['For captions, include any limits on space. For a report, tell us whether the tables, figure labels and footnotes also need translating.'],
+    written: true
+  }
 ];
 
-const COURSES = TERM.map((c, i) => ({ id: `course-${i + 1}`, icon: 'languages', image: NO_IMAGE, title: c.title, note: `${c.day}, 10 weeks`, fact: c.level, description: c.excerpt, linkLabel: '', link: { type: 'entry', target: c.id } }));
-
-const COURSE_LIST = offerCollection({
-  key: 'courses',
-  name: 'Courses',
-  singularName: 'Course',
-  route: '/courses/',
-  kind: 'course',
-  description: 'This term’s courses, each with its level, evening, fee and teacher.',
-  entries: TERM.map((c) => ({
-    entryId: c.id,
-    title: c.title,
-    slug: c.slug,
-    draft: false,
-    excerpt: c.excerpt,
-    values: { level: c.level, when: `${c.day}, 7 to 8.30 pm`, place: `${c.room}, 12 Chapel Street`, duration: '10 weeks', fee: '$180 a term', tutor: c.tutor, next: pageLink('enrol'), nextLabel: 'Enrol' }
+const SERVICES = offerCollection({
+  key: 'languages', name: 'Languages and services', singularName: 'Service', route: '/languages/', kind: 'service',
+  description: 'Add a language pair as a service. Give the direction in Short note and the work available in Excerpt.',
+  entries: OFFERS.map((o) => ({
+    entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
+    values: {
+      note: o.note, price: o.turn,
+      next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? 'Get a translation quote' : REQUEST
+    }
   }))
 });
 
+// Keep the service layout’s bold line, with a prompt appropriate to a pair. Prices belong to Rates.
+SERVICES.settings.fields = {
+  ...SERVICE_FIELDS,
+  note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available.' },
+  price: { ...SERVICE_FIELDS.price, label: 'Headline ending', description: 'A short line under the name on the entry page. Keep rates on Rates.' }
+} as typeof SERVICES.settings.fields;
+
+const rows = OFFERS.map((o) => ({
+  id: o.slug, title: o.title, note: o.note, description: o.excerpt, image: NO_IMAGE, icon: 'languages',
+  fact: '', linkLabel: '', link: { type: 'entry', target: o.id }
+}));
 
 export const COMMON_TONGUE_KIT: SiteKit = siteKit(
   {
-    id: 'common-tongue',
-    name: 'Common Tongue',
-    description: 'An evening language school with courses by level, the term’s timetable, fees, the teachers and an enrolment form. Made without photographs.',
-    siteTypes: ['business', 'community'],
-    tags: ['language school', 'courses', 'classes', 'evening classes', 'tutoring', 'education', 'no photos', 'timetable'],
+    id: 'common-tongue', name: 'Common Tongue',
+    description: 'A translation and interpreting firm. Compare language pairs and directions, check rates and request an interpreter for a date. Designed without photographs.',
+    siteTypes: ['business'],
+    tags: ['translation', 'interpreting', 'interpreter', 'language services', 'professional services', 'no photos'],
     sampleSiteName: 'Common Tongue',
-    siteDescription: 'An evening language school teaching French, Spanish and Italian to adults.',
+    siteDescription: 'Translation for documents and interpreting for meetings in person or by video.',
     variation: 'copybook',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Evening classes in French, Spanish and Italian for adults.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Find a language pair for your next meeting or document.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Evening classes for adults',
-          heading: 'Ten evenings a term.',
-          turn: 'Order dinner in Lyon.',
-          lead: 'Small classes in French, Spanish and Italian, from the first word to a real conversation, in a room above the library on Chapel Street.',
-          primaryLabel: 'Find your level',
-          primaryLink: pageLink('courses'),
-          secondaryLabel: 'Fees',
-          secondaryLink: pageLink('fees'),
-          image: NO_IMAGE,
-          detail: NO_IMAGE,
-          detailFact: 'A1 to B1'
-        }, { variant: { tone: 'muted' } }),
-        // The first choice straight under the opening, as Foldwell's: no heading or introduction of its own, so the first row
-        // is in the first screen (app review A1-13). The rows are the page's second level, under the opening's title.
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: COURSES, visual: 'pictures' }, muted), 'courses', LEVEL_ROW, { empty: EMPTY }),
-        b.place('cta.banner', {
-          eyebrow: '',
-          heading: 'Not sure of your level?',
-          turn: 'Come to the open evening.',
-          lead: 'Try ten minutes of each class and talk to the teachers before you choose. The first Monday of every term, at 6 pm.',
-          primaryLabel: 'Tell us you’re coming',
-          primaryLink: pageLink('enrol'),
-          secondaryLabel: '',
-          secondaryLink: NONE
-        })
-      ]),
-      kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'French, Spanish and Italian courses, by level.' }, (b) => [
-        intro(b, { heading: 'Courses by level,', turn: 'from the first word.', lead: 'The levels follow the common European scale: A1 is the first word, B1 a conversation about your week.', actionLabel: 'Enrol', actionLink: pageLink('enrol') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW, { empty: EMPTY }),
-        b.place('content.steps', {
-          eyebrow: '',
-          heading: 'How an evening goes',
-          lead: 'Twelve places at most in every class, so everyone speaks every evening.',
-          markerStyle: 'number',
-          steps: [
-            { id: 's1', icon: 'message-circle', title: 'Talk', description: 'Twenty minutes in pairs on what you did this week.', timing: '', linkLabel: '', link: NONE },
-            { id: 's2', icon: 'book-open', title: 'Learn', description: 'One new piece of grammar or vocabulary, on the board.', timing: '', linkLabel: '', link: NONE },
-            { id: 's3', icon: 'users', title: 'Use it', description: 'A short role play: a shop, a station, a doctor’s.', timing: '', linkLabel: '', link: NONE }
-          ],
-          actionLabel: '',
-          actionLink: NONE
-        }, muted)
-      ]),
-      // The fee policy: what a fee covers, what two courses cost together and how to pay. Each course's own fee is on its
-      // page alone, beside its evening and room, so a changed fee is one edit (app review A1-03).
-      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term’s fee covers, two courses together, and how to pay.' }, (b) => [
-        intro(b, { heading: 'Fees.', turn: 'Paid by the term.', lead: 'Each course’s fee is on its page, beside its evening and room. Here is what a fee covers, what two courses cost together, and how to pay.' }),
-        b.place('features.grid', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { id: 'f1', icon: 'book-open', image: NO_IMAGE, title: 'Every fee covers', note: '', fact: '', description: 'Every evening of the term, the course book, tea at the break and a certificate of attendance.', linkLabel: 'See the courses', link: pageLink('courses') },
-            { id: 'f2', icon: 'languages', image: NO_IMAGE, title: 'Two courses in a term', note: '', fact: '$40 off', description: 'Take any two courses in the same term, in one language or two, and the second costs $40 less than its fee.', linkLabel: 'Enrol on two', link: pageLink('enrol') },
-            { id: 'f3', icon: 'calendar', image: NO_IMAGE, title: 'The open evening', note: '', fact: 'Free', description: 'Come and try the classes before you choose. Nothing to pay and nothing to sign.', linkLabel: 'Tell us you’re coming', link: pageLink('enrol') }
-          ],
-          visual: 'pictures'
+          eyebrow: 'Translation and interpreting',
+          heading: 'Good morning.',
+          turn: 'Bonjour.',
+          lead: 'Bring two languages to the same table. We interpret your conversation and translate the words you put in writing.',
+          primaryLabel: 'Languages and services', primaryLink: pageLink('languages'),
+          secondaryLabel: '', secondaryLink: NONE,
+          image: NO_IMAGE, detail: NO_IMAGE, detailFact: 'EN → FR'
         }, muted),
-        b.place('faq.list', {
-          eyebrow: '',
-          heading: 'Questions about fees',
-          lead: '',
-          items: faqs(
-            ['Can I pay in instalments?', 'Yes: half when you enrol and half by the fifth evening.'],
-            ['What if I miss an evening?', 'Each week’s notes are sent to everyone by email, so you can catch up before the next class.'],
-            ['Can I change course?', 'Yes, in the first two weeks, if there is a place in the other class.']
-          )
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }, muted), 'languages', SERVICE_ROW, { empty: EMPTY }),
+        b.place('cta.banner', {
+          eyebrow: '', heading: 'Planning a meeting?', turn: 'Check the date first.',
+          lead: 'Tell us who needs to understand whom, where you’ll meet and when.',
+          primaryLabel: REQUEST, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: NONE
         })
       ]),
-      kitPage({ key: 'teachers', title: 'Teachers', route: '/teachers/', description: 'The people who teach here.' }, (b) => [
-        intro(b, { heading: 'The teachers.', turn: 'Each grew up speaking it.', lead: 'Every teacher grew up speaking the language they teach.' }),
-        b.place('team.grid', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          portraitShape: 'round',
-          people: [
-            { id: 't1', portrait: NO_IMAGE, name: 'Claire Moreau', role: 'French', bio: 'Grew up in Lyon. Teaches French.', link: NONE },
-            { id: 't2', portrait: NO_IMAGE, name: 'Javier Ortega', role: 'Spanish', bio: 'Grew up in Valladolid. Teaches Spanish.', link: NONE },
-            { id: 't3', portrait: NO_IMAGE, name: 'Giulia Ferri', role: 'Italian', bio: 'Grew up in Bologna. Teaches Italian.', link: NONE }
-          ]
-        }, { variant: { layout: 'directory' } })
+      kitPage({ key: 'languages', title: 'Languages and services', route: '/languages/', description: 'Which languages we work between, in which direction and for what kind of work.' }, (b) => [
+        intro(b, { heading: 'Languages and services.', turn: 'Which way?', lead: 'Find your pair below. For a conversation, look for interpreting in both directions. For a document, start with the language it’s written in.', actionLabel: REQUEST, actionLink: pageLink('contact') }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures' }), 'languages', SERVICE_ROW, { empty: EMPTY }),
+        b.place('cta.banner', { eyebrow: '', heading: 'What will it cost?', turn: 'Start with the rates.', lead: '', primaryLabel: 'How we quote', primaryLink: pageLink('rates'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
-      kitPage({ key: 'enrol', title: 'Enrol', route: '/enrol/', inMenu: false, description: 'Enrol on a course, or on the open evening first.' }, (b) => [
-        intro(b, { heading: 'Enrol.', turn: 'Nothing is paid until we confirm.', lead: 'Tell us which course you’d like, or that you’re coming to the open evening first.' }),
+      kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [
+        intro(b, { heading: 'Rates.', turn: 'By time or by word.', lead: 'For a written quote, email the two languages, the word count and the deadline. Leave any private documents out of your first message.', actionLabel: 'Email for a translation quote', actionLink: { type: 'email', target: EMAIL } }),
+        b.place('features.grid', {
+          eyebrow: '', heading: '', lead: '', visual: 'pictures',
+          items: [
+            { id: 'meeting', icon: 'clock', image: NO_IMAGE, title: 'Meetings', note: 'Per hour', fact: '$85', description: 'We quote for the time reserved. For an in-person meeting, we list any travel costs separately.', linkLabel: REQUEST, link: pageLink('contact') },
+            { id: 'document', icon: 'book', image: NO_IMAGE, title: 'Documents', note: 'Per original word', fact: '$0.18', description: 'We count the words in your original. We agree any extra work on diagrams or page layout before we begin.', linkLabel: '', link: NONE }
+          ]
+        }),
+        b.place('faq.list', { eyebrow: '', heading: 'Before you ask', lead: '', items: faqs(
+          ['My document is a scan. How do I count the words?', 'Send the number of pages and tell us how much of each page is text. We’ll confirm the count when we see the document.'],
+          ['What if the meeting runs over?', 'We’ll check whether the interpreter can stay and agree the extra cost with you before going on.']
+        ) }, muted)
+      ]),
+      kitPage({ key: 'contact', title: REQUEST, route: '/request/', inMenu: false, description: 'Ask about an interpreter for your languages, meeting place and date.' }, (b) => [
+        intro(b, { heading: 'Request an interpreter.', turn: 'Is your date free?', lead: 'Include both languages, the date, times and place. We’ll reply with availability and a quote. Your meeting is only reserved once we confirm it in writing.' }),
         b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Your place',
-          lead: '',
-          directHeading: 'Or write to us',
-          direct: direct(EMAIL),
+          eyebrow: '', heading: 'Your meeting', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('What would you like?', 'plan', 'choice', { required: true, options: choices('One course', 'Two courses', 'The open evening first: I’m not sure yet') }),
-            // The course is named in words, as the course list names it: a fixed list here would go on offering a course
-            // the list has renamed or withdrawn.
-            field('Which course?', 'course', 'text', { hint: 'As the course list names it, or both names for two courses. Leave blank for the open evening.' }),
-            field('Anything we should know?', 'message', 'textarea', { hint: 'Languages you have learned before, or anything that would help in class.' })
+            field('Which two languages?', 'languages', 'text', { required: true, hint: 'Include any dialect or regional preference.' }),
+            field('Meeting date', 'date', 'date', { required: true, minDate: 'today' }),
+            field('Start and finish times', 'times', 'text', { required: true, hint: 'Include your time zone.' }),
+            field('How will you meet?', 'format', 'choice', { required: true, options: choices('In person', 'By video') }),
+            field('Venue or video platform', 'place', 'text', { required: true }),
+            field('What will you discuss?', 'message', 'textarea', { hint: 'A short outline is enough. Leave out private details.' })
           ],
-          submitLabel: 'Send',
-          successMessage: 'Thank you. We’ll reply by email within two days, with your place or the open evening’s details.',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to arrange your place. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
+          submitLabel: 'Ask about availability', successMessage: 'Thank you. We’ll check the date and reply by email.',
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to prepare your quote. ' }, { text: 'How we use your details', link: pageLink('privacy') }] }]
         })
       ]),
-      ...visitorPages({ search: 'Find a course, a level or an answer about fees.', purpose: 'When you enrol we use your name and email address to hold your place and send the term’s details.', email: EMAIL })
+      ...visitorPages({ search: 'Find a language, a service or a rate.', purpose: 'We use your enquiry to match the languages and date with an interpreter or translator and prepare a quote.', email: EMAIL })
     ],
-    collections: [COURSE_LIST]
+    collections: [SERVICES]
   },
   {
-    header: header('Evening classes in French, Spanish and Italian. Chapel Street.', 'Enrol', 'enrol'),
-    footer: footer({ tagline: 'Say it out loud.', contact: [{ label: '12 Chapel Street, upstairs', link: { type: 'none', target: '' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    header: header('12 Chapel Street', REQUEST, 'contact'),
+    footer: footer({ tagline: 'In your own words.', contact: [{ label: REQUEST, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );
-

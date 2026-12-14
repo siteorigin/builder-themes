@@ -104,6 +104,3 @@ export const MENU_ROW = { category: 'field.note', name: 'title', price: 'field.p
  * row answers whether a child can come and when; its close view in the circle.
  */
 export const TIMETABLE_ROW = { title: 'title', fact: 'field.when', note: 'field.level', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };
-
-/** A directory row read from a course whose level is a short code (A1, B1): when it runs under its name, the level in the circle. */
-export const LEVEL_ROW = { title: 'title', note: 'field.when', fact: 'field.level', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };
