@@ -412,16 +412,19 @@
 			"items": [
 				{
 					"id": "alone",
-					"title": "Cards on handmade paper"
+					"title": "Cards on handmade paper",
+					"description": ""
 				},
 				{
 					"id": "body",
-					"description": "Bring the paper and a sample of the finish you have in mind."
+					"description": "Bring the paper and a sample of the finish you have in mind.",
+					"title": ""
 				},
 				{
 					"id": "note",
 					"title": "Restoration and conservation of eighteenth-century family albums",
-					"note": "By appointment"
+					"note": "By appointment",
+					"description": ""
 				},
 				{
 					"id": "full",
