@@ -106,8 +106,9 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "",
+					"default": "Service name",
 					"required": true,
+					"sampleDefault": true,
 					"maxLength": 192
 				},
 				"link": {
