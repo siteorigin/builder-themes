@@ -305,25 +305,33 @@
 						],
 						"children": [
 							{
-								"tag": "p",
+								"tag": "div",
 								"classes": [
-									"process__here"
+									"process__frame"
 								],
-								"part": "here",
-								"rules": {
-									"base": {
-										"textStyle": "text.small",
-										"background": {
-											"token": "color.inverse"
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"process__here"
+										],
+										"part": "here",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"background": {
+													"token": "color.inverse"
+												},
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
 										},
-										"color": {
-											"token": "color.on-inverse"
+										"text": {
+											"prop": "currentLabel"
 										}
 									}
-								},
-								"text": {
-									"prop": "currentLabel"
-								}
+								]
 							},
 							{
 								"tag": "p",

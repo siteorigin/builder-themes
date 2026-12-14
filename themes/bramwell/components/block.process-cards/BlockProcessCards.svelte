@@ -48,11 +48,16 @@
 			{@const linked = !here && goes(item.link)}
 			<li class={['process__step', here && 'process__step--current', linked && 'process__step--linked', so_o?.step, so_oi?.[item.id]?.step]} aria-current={here ? 'step' : undefined}>
 				<SoLink link={here ? null : item.link} card="div" class="process__card">
-					{#if has(item.image)}
-						<SoImage image={item.image} sizes="auto, (min-width: 1024px) 25vw, 50vw" class={['process__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />
-					{/if}
-					{#if here && has(currentLabel)}
-						<p class={['process__here', so_o?.here]}>{currentLabel}</p>
+					{#if has(item.image) || (here && has(currentLabel))}
+						<!-- The current step's label lies on its picture's lower edge, so its words start level with the others'. -->
+						<div class={['process__frame', has(item.image) && 'process__frame--picture']}>
+							{#if has(item.image)}
+								<SoImage image={item.image} sizes="auto, (min-width: 1024px) 25vw, 50vw" class={['process__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />
+							{/if}
+							{#if here && has(currentLabel)}
+								<p class={['process__here', so_o?.here]}>{currentLabel}</p>
+							{/if}
+						</div>
 					{/if}
 					{#if has(item.instruction)}
 						<p data-so-text={so_text?.('items.instruction', item.id)} class={['process__instruction', so_o?.instruction, so_oi?.[item.id]?.instruction]}>{item.instruction}</p>
@@ -132,7 +137,10 @@
 		}
 	}
 
-	/* The name of a step that links is underlined where nothing hovers, and under the pointer or keyboard focus elsewhere. */
+	/*
+	 * The name of a step that links is underlined at rest on phones and tablets, where nothing hovers, and on a wide screen
+	 * under the pointer or keyboard focus.
+	 */
 	.process__title {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -147,11 +155,16 @@
 	:where(.process__step--linked) .process__title {
 		text-decoration-line: underline;
 	}
-	@media (hover: hover) and (pointer: fine) {
+	@media (min-width: 1024px) {
 		:where(.process__step--linked) .process__title {
 			text-decoration-line: none;
 		}
-		:where(.process__step--linked:hover, .process__step--linked:has(:focus-visible)) .process__title {
+		:where(.process__step--linked:has(:focus-visible)) .process__title {
+			text-decoration-line: underline;
+		}
+	}
+	@media (min-width: 1024px) and (hover: hover) {
+		:where(.process__step--linked:hover) .process__title {
 			text-decoration-line: underline;
 		}
 	}
@@ -161,10 +174,14 @@
 		font-weight: var(--so-text-h3-weight);
 	}
 
-	/* The current step: a ruled label laid on its picture's lower edge, the stripe of the accent under it. */
+	.process__frame {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+	}
+	/* The current step: a ruled label on the ground's ink, the stripe of the accent along its top. */
 	.process__here {
 		align-self: start;
-		margin-block-start: calc(-1 * var(--so-space-sm));
 		padding-block: var(--so-space-2xs);
 		padding-inline: var(--so-space-sm);
 		border-block-start: 4px solid var(--so-color-accent);
@@ -176,5 +193,11 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
+	}
+	:where(.process__frame--picture) .process__here {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-start: 0;
+		max-width: 100%;
 	}
 </style>

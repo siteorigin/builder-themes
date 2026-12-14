@@ -13,7 +13,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/cnc-machining/"
+						"target": "https://example.com/capabilities/cnc-machining/"
 					}
 				},
 				{
@@ -27,7 +27,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/sheet-metal-fabrication/"
+						"target": "https://example.com/capabilities/sheet-metal-fabrication/"
 					}
 				},
 				{
@@ -41,7 +41,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/assembly/"
+						"target": "https://example.com/capabilities/assembly/"
 					}
 				},
 				{
@@ -55,7 +55,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/inspection-and-finishing/"
+						"target": "https://example.com/capabilities/inspection-and-finishing/"
 					}
 				}
 			],
@@ -76,7 +76,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/cnc-machining/"
+						"target": "https://example.com/capabilities/cnc-machining/"
 					}
 				},
 				{
@@ -90,7 +90,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/sheet-metal-fabrication/"
+						"target": "https://example.com/capabilities/sheet-metal-fabrication/"
 					}
 				},
 				{
@@ -104,7 +104,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/assembly/"
+						"target": "https://example.com/capabilities/assembly/"
 					}
 				},
 				{
@@ -118,7 +118,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/inspection-and-finishing/"
+						"target": "https://example.com/capabilities/inspection-and-finishing/"
 					}
 				}
 			],
@@ -140,7 +140,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/cnc-machining/"
+						"target": "https://example.com/capabilities/cnc-machining/"
 					}
 				},
 				{
@@ -154,7 +154,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/sheet-metal-fabrication/"
+						"target": "https://example.com/capabilities/sheet-metal-fabrication/"
 					}
 				},
 				{
@@ -168,7 +168,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/assembly/"
+						"target": "https://example.com/capabilities/assembly/"
 					}
 				},
 				{
@@ -182,7 +182,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/inspection-and-finishing/"
+						"target": "https://example.com/capabilities/inspection-and-finishing/"
 					}
 				}
 			],
@@ -204,7 +204,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/a/"
+						"target": "https://example.com/capabilities/a/"
 					}
 				},
 				{
@@ -218,7 +218,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "/capabilities/b/"
+						"target": "https://example.com/capabilities/b/"
 					}
 				},
 				{
