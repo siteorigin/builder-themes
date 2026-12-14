@@ -138,7 +138,9 @@ mkdirSync(work, { recursive: true });
     console.log(`+ ${s.theme.id} ${s.release.version}: manifest ${s.release.digest.slice(0, 12)}, ${s.release.offers.siteKits.length} kits, ${s.release.offers.covers.length} covers, ${renders(s.release.offers)} full-length captures, runs in ${s.release.compatibility.app.min} and later`);
   for (const e of next.enriched) console.log(`~ ${e.theme} ${e.version}: already published, the same release, now with its counts and ${e.files.length} new full-length captures`);
   for (const u of next.unchanged) console.log(`= ${u.replace('@', ' ')}: already published, the same release`);
-  for (const r of next.replaced) console.log(`- ${r.replace('@', ' ')}: replaced, no longer listed (the daily sweep deletes its files 14 days from now)`);
+  for (const r of next.replaced.filter((x) => !next.withdrawn.includes(x)))
+    console.log(`- ${r.replace('@', ' ')}: replaced, kept archived for the projects made with it (the daily sweep deletes its pictures 14 days from now, never its archive)`);
+  for (const w of next.withdrawn) console.log(`x ${w.replace('@', ' ')}: withdrawn, out of the index (the daily sweep deletes its archive and pictures 14 days from now)`);
   console.log(
     `Index ${next.index.sequence} signed with ${key.keyId}${key.production ? '' : ' (not publishable)'}, expires ${next.index.expiresAt}: ${next.index.themes.length} themes, ${next.index.revoked.length} revoked, ${next.index.featured?.length ?? 0} featured, ${plan.length} uploads → ${planFile}`
   );

@@ -14,7 +14,8 @@ name: Catalogue
 # built from. It runs in `theme-release`, the environment that holds the catalogue key for publishing, which allows
 # `develop` alone.
 #
-# The index lists each theme's current release alone: a new release replaces the ones before it.
+# The index lists each theme's current release alone: a new release replaces the one before it, which stays in the
+# index archived, so a project made with it can still download it (shared/catalogue.ts archivedRelease).
 #
 # Renewal (weekly, or a dispatch naming no run): the published index re-signed at the next sequence with a fresh
 # expiry, so it never lapses while nothing ships, with the reviewed featured order, ratings and launch dates
@@ -23,8 +24,8 @@ name: Catalogue
 # key, and writes `index.json` alone.
 #
 # Sweep (daily, or a dispatch with `sweep` ticked): scripts/catalogue-sweep.sh deletes the archives and covers the
-# published index no longer names (the releases a newer one replaced), 14 days after the release that replaced them, so
-# no app or person still looking at the old release finds its files gone. It runs in `theme-release` for the
+# published index no longer names (a replaced release's pictures, a withdrawn release's archive), 14 days after the
+# release that stopped naming them, so no app or person still looking at the old release finds its files gone. It runs in `theme-release` for the
 # bucket's credentials, and needs no key.
 #
 # The index is read through R2's S3 API, not the public URL, whose edge cache can be a minute behind.
@@ -36,7 +37,7 @@ on:
         type: string
         default: ''
       sweep:
-        description: Delete the archives and covers the index no longer names, 14 days after they were replaced (with no release run).
+        description: Delete the archives and covers the index no longer names, 14 days after it stopped naming them (with no release run).
         type: boolean
         default: false
   schedule:

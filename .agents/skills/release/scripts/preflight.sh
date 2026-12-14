@@ -82,19 +82,25 @@ else
       if jq -e '.payload | @base64d | fromjson | .themes' "$out/catalogue-index.json" >/dev/null 2>&1; then
         jq '[.payload | @base64d | fromjson | .themes[] | .id as $t | .releases[] | {key: ($t + "@" + .version), value: .digest}] | from_entries' \
           "$out/catalogue-index.json" >"$out/catalogue-digests.json"
+        payload=$(jq '.payload | @base64d | fromjson' "$out/catalogue-index.json")
         ok "catalogue index read from ${base%/}/index.json (not verified here; the app and #95's signer verify it)"
         for row in $(jq -r '.themes[] | .id + "@" + .version' <<<"$published"); do
           digest=$(jq -r --arg k "$row" '.[$k] // empty' "$out/catalogue-digests.json")
-          # The index lists each theme's current release alone, and versions only rise (shared/catalogue.ts).
-          listed=$(jq -r --arg t "${row%@*}" '[keys[] | select(startswith($t + "@")) | ltrimstr($t + "@")] | join(", ")' "$out/catalogue-digests.json")
-          if [ -n "$digest" ]; then
+          # The index lists each theme's current release, keeps the ones it replaced archived, and versions only rise
+          # (shared/catalogue.ts).
+          release() { jq -r --arg t "${row%@*}" --arg v "${row#*@}" "$1" <<<"$payload"; }
+          listed=$(release '[.themes[] | select(.id == $t) | .releases[] | select(.status == "listed") | .version] | join(", ")')
+          state=$(release '.themes[] | select(.id == $t) | .releases[] | select(.version == $v) | .status')
+          if [ -n "$digest" ] && [ "$state" = archived ]; then
+            bad "${row/@/ } is published and archived: the catalogue lists ${listed:-a later version} in its place, and versions only rise"
+          elif [ -n "$digest" ]; then
             note "${row/@/ } is already published (manifest ${digest:0:12}): the release run skips it; step 1b (stale.ts) raises its version if it has changed since"
           elif ! newer=$(npx --no-install tsx --tsconfig tsconfig.json .agents/skills/release/scripts/listed-newer.ts "$out/catalogue-digests.json" "${row%@*}" "${row#*@}"); then
             bad "${row/@/ }: could not compare it with the versions the catalogue lists"
           elif [ -n "$newer" ]; then
             bad "${row/@/ } is older than ${newer}, which the catalogue lists: versions only rise"
           else
-            ok "${row/@/ } is new to the catalogue${listed:+, replacing $listed (the daily sweep deletes its files 14 days after)}"
+            ok "${row/@/ } is new to the catalogue${listed:+, replacing $listed, which stays archived for the projects made with it}"
           fi
         done
       else
