@@ -542,6 +542,79 @@
 			}
 		}
 	},
+	"many-links-below": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Couples",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/couples"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Resources",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/resources"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Book a session",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"phoneLabel": "0117 496 0123",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"arrangement": "below"
+		}
+	},
 	"logo": {
 		"props": {
 			"links": [
