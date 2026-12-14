@@ -181,7 +181,7 @@ const PROGRAMME: Session[] = [
     speakers: [IMANI],
     excerpt: 'What makes a shared building feel like it belongs to the people who use it, and what keeps it that way.',
     body: [
-      'The forum opens with a talk on the everyday decisions that decide who a shared building is for: who holds the keys, who sets the prices, who is asked what they need.',
+      'A talk on the everyday decisions that decide who a shared building is for: who holds the keys, who sets the prices, who is asked what they need.',
       'Expect examples from a hall run by volunteers, and time for questions at the end.'
     ]
   },

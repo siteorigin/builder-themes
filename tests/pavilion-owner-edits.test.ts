@@ -197,7 +197,9 @@ describe("Pavilion's Charity kit", () => {
     expect(aloneHtml.split(AUDIENCE).length - 1).toBe(1);
     const none = applyOperations(alone, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { audience: '' } }]).state;
     expect(errors(none)).toEqual([]);
-    expect(page(none, generateProject(none), garden.id)).not.toContain(AUDIENCE);
+    const noneHtml = page(none, generateProject(none), garden.id);
+    expect(noneHtml).not.toContain(AUDIENCE);
+    expect(noneHtml).not.toContain('<dl');
   });
 
   it('leaves a route title its placement hides out of the Markdown copy, with or without the section’s heading', () => {
@@ -216,7 +218,7 @@ describe("Pavilion's Charity kit", () => {
     for (const heading of ['This week at the hall', '']) {
       const [shown, without] = hidden(heading);
       expect(shown, heading).toContain('**Shared table**');
-      expect(without, heading).not.toContain('Shared table**');
+      expect(without, heading).not.toContain('Shared table');
       expect(without, heading).toContain('](./programmes/shared-table/)');
     }
   });
