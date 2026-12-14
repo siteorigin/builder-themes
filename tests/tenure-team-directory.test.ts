@@ -1,14 +1,15 @@
 /**
  * Tenure's directory at a table (siteorigin/studio-themes#238): half the people sit above the drawn table and half
  * below, with the section's heading laid on it. In the reading order the heading comes first and every name follows it
- * one level down, so nobody reads as belonging to the section before, with or without an introduction. Server-rendered,
- * every table case of the component, and the People archive of the Private office kit.
+ * one level down, so nobody reads as belonging to the section before, with or without an introduction. Every table
+ * case of the component is server-rendered; the Private office kit's People archive is held to placing this directory,
+ * at a table with its heading, which the cases draw.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { THEMES } from '@themes/index';
 import { packOf } from '../shared/release';
-import { componentProject, renderCases } from '../scripts/capture-project';
+import { componentProject, renderCases, starterProject } from '../scripts/capture-project';
 
 const root = process.cwd();
 const previous = listThemes();
@@ -53,6 +54,7 @@ describe('Tenure team.directory at a table', () => {
           expect(headings[0], name).toBe(title);
           for (const n of names) expect(n.level, `${name}: ${n.text}`).toBe(title.level + 1);
         } else {
+          expect(name, 'only the untitled case shows no heading').toBe('at-a-table-untitled');
           for (const n of names) expect(n.level, `${name}: ${n.text}`).toBe(2);
         }
         // The top, with its heading, comes before both sides of the table.
@@ -63,4 +65,13 @@ describe('Tenure team.directory at a table', () => {
       rendered.dispose();
     }
   }, 120_000);
+
+  it('is what the Private office kit’s People archive places, with its invitation as the heading', () => {
+    const { state } = starterProject('tenure', 'private-office');
+    const layout = state.collections.people.settings.archiveTemplate as { nodes: Record<string, { definitionId?: string; variants?: Record<string, string>; props?: Record<string, unknown> }> };
+    const directory = Object.values(layout.nodes).filter((n) => n.definitionId === 'tenure.team.directory');
+    expect(directory).toHaveLength(1);
+    expect(directory[0].variants?.layout).toBe('table');
+    expect(directory[0].props).toMatchObject({ heading: 'Come and sit down with us', headingLevel: 'h2' });
+  });
 });
