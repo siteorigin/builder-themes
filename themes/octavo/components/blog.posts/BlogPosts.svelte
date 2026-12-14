@@ -79,15 +79,21 @@
 	const hrefOf = (link) => (link && typeof link === 'object' && typeof link.href === 'string' ? link.href : '');
 	const leftOut = $derived(new Set([hrefOf(leaveOut), hrefOf(leaveOutAlso)].filter(Boolean)));
 	const named = (text) => String(text ?? '').trim().toLocaleLowerCase();
-	// A row names its categories by label, in the order they were assigned, separated by commas.
-	const filedUnder = (item) => named(String(item.category ?? '').split(',')[0]);
+	// A row names its categories by label, in the order they were assigned, joined by ", ". A label may hold a comma of
+	// its own (an imported "Streets, Culture"), so the topic is matched as the whole of that run's start, not its first
+	// comma-separated piece.
+	const filedFirstUnder = (item, name) => {
+		const labels = named(item.category);
+		return labels === name || labels.startsWith(`${name}, `);
+	};
+	const skipped = $derived(Math.max(0, Math.floor(Number(skip) || 0)));
 	const afterSkip = $derived(
 		(items ?? [])
 			.filter((item) => has(item.pageLink) && has(item.title) && !leftOut.has(hrefOf(item.pageLink)))
-			.slice(Math.max(0, Math.floor(Number(skip) || 0)))
+			.slice(skipped)
 	);
 	const entries = $derived.by(() => {
-		const kept = afterSkip.filter((item) => !has(topic) || filedUnder(item) === named(topic));
+		const kept = afterSkip.filter((item) => !has(topic) || filedFirstUnder(item, named(topic)));
 		const most = Math.floor(Number(limit) || 0);
 		return most > 0 ? kept.slice(0, most) : kept;
 	});
@@ -336,7 +342,7 @@
 					</div>
 				{/if}
 			{:else if unmatched}
-				<p class="posts__empty">No story after the first {skip} is filed first under “{topic}”, so this section is left off the page. If the topic has a new name, give it under Then only this topic.</p>
+				<p class="posts__empty">No story {skipped > 0 ? `after the first ${skipped} ` : ''}is filed first under “{topic}”{hideWhenEmpty ? ', so this section is left off the page' : ''}. If the topic has a new name, give it under Then only this topic.</p>
 			{:else if has(emptyText)}
 				<!-- Nothing to list yet: a plain line in the list's place. A lead group with no heading of its own gives it the
 				     heading's level, so a front page whose collection is still empty keeps its one main heading. -->

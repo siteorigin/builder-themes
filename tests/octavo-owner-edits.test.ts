@@ -154,7 +154,7 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     // The pencil, filed under Objects, which has no section on Home, is now eighth: off the front page, and on the
     // topics bar's Objects link and All stories.
     const pencil = route(collection, ordered.find((e) => e.title === 'The pencil on the desk')!);
-    expect(shown).not.toContain(pencil);
+    expect(new Set(shown)).toEqual(new Set([...routes].filter((r) => r !== pencil)));
     const bar = /<nav\b[^>]*\bclass="topics__inner[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
     const objects = collection.settings.route + 'category/objects/';
     expect(bar).toContain(`href="${objects}"`);
@@ -177,6 +177,21 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     const shown = sections.flatMap((l) => entryLinks(l, routes));
     expect(shown.filter((r, i) => shown.indexOf(r) !== i)).toEqual([]);
     expect(new Set(shown)).toEqual(routes);
+  });
+
+  it('matches a topic whose name holds a comma of its own as the whole name', async () => {
+    const page = start.pages[homeId(start)];
+    const streets = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.topic === 'Streets')!;
+    const taxonomies = structuredClone(collection.settings.taxonomies)!;
+    taxonomies.categories.terms.streets.label = 'Streets, Culture';
+    const s = applyOperations(start, [
+      { type: 'collection.update', collectionId: collection.settings.id, taxonomies },
+      { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: streets.id, prop: 'topic', value: 'Streets, Culture' }
+    ] as never).state;
+    expect(s.collections[collection.settings.id].settings.taxonomies?.categories.terms.streets.label).toBe('Streets, Culture');
+    const [, inStreets] = lists(await home(s));
+    expect(inStreets).toContain('Streets');
+    expect(entryLinks(inStreets, routes).map(topicOf)).toEqual(['streets', 'streets']);
   });
 
   it('says in Edit, and only there, when no story is filed first under a section’s topic', async () => {
