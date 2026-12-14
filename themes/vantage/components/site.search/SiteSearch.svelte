@@ -313,13 +313,14 @@
 		align-items: stretch;
 		min-height: 3rem;
 		overflow: hidden;
-		border: 1px solid color-mix(in srgb, var(--so-color-text) 45%, transparent);
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 55%, transparent);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	.site-search__field:where(:focus-within) { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
-	:where(.site-search--tone-inverse) .site-search__field { border-color: transparent; }
+	/* On charcoal the box's fill may be as dark as the ground (a dark look): its edge is the light ink at 55%. */
+	:where(.site-search--tone-inverse) .site-search__field { border-color: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent); }
 	:where(.site-search--tone-inverse) .site-search__field:where(:focus-within) { outline-color: var(--so-color-accent); }
 	.site-search__input {
 		flex: 1;
@@ -351,7 +352,8 @@
 	}
 	.site-search__clear:where(:focus-visible) { outline-offset: -4px; }
 	.site-search__button { flex: none; max-width: 45%; min-height: 0; margin: 0; border-radius: 0; white-space: normal; text-align: center; }
-	.site-search__button:where(:focus-visible) { outline-offset: -4px; }
+	/* The ring inside the button is drawn in its own text colour, which stands out from its fill. */
+	.site-search__button:where(:focus-visible) { outline-color: currentColor; outline-offset: -4px; }
 
 	.site-search__status {
 		margin: var(--so-space-sm) 0 0;

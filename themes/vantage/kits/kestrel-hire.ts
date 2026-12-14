@@ -21,7 +21,7 @@ const HIRE = [
 ].map((item, i) => ({ id: `hire-${i + 1}`, icon: 'mic', linkLabel: '', link: NONE, ...item }));
 
 /** Where the package prices hold, said the same way wherever the prices are. */
-const PRICES_APPLY = 'Each price is for the plainest version, at a venue within 30 miles of Harrowfield. We quote every event for its date and place.';
+const PRICES_APPLY = 'Each price is for the plainest version. Delivery is included within 30 miles of Harrowfield and quoted from 30 to 60 miles; we don’t travel further. Every event is quoted for its date and place.';
 
 const PACKAGES = [
             { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: 'an evening', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a desk', 'Festoon lights', 'Set up and collected'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
@@ -101,7 +101,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'packages', title: 'Packages', route: '/packages/', description: 'Packages and prices from {siteName}.' }, (b) => [
-        intro(b, { heading: 'Packages', lead: PRICES_APPLY + ' Further away, we add the delivery to the quote.' }),
+        intro(b, { heading: 'Packages', lead: PRICES_APPLY }),
         b.place('pricing.plans', { eyebrow: '', heading: '', lead: '', plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', description: 'Ask {siteName} whether a date is free and what it costs.' }, (b) => [

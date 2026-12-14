@@ -47,9 +47,9 @@ const SURFACES = `:where(
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground. Nor is a Hero with image, whose surround ends on a line of its own,
- * nor an opening of words whose fact disc hangs below its edge into the next section's room.
+ * nor an opening of words or a page introduction whose circle hangs below its edge into the next section's room.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure), .hero--grounded, .hero--format-words.hero--detailed)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure), .hero--grounded, .hero--format-words.hero--detailed, .intro--detailed)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -72,7 +72,7 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
  * band's own top padding is dropped and the two read as one interval apart, as two joined sections do.
  */
 const BAND_AFTER_SAME_TONE = ['muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + section.so-section.cta.cta--frame-band${ends(`--tone-${tone}`)}:not([class*='so-o-']) .cta__panel`)
+  .map((tone) => `${SECTION_ROOT}:not(.hero--format-beside, .hero--format-beside-start)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + section.so-section.cta.cta--frame-band${ends(`--tone-${tone}`)}:not([class*='so-o-']) .cta__panel`)
   .join(',\n');
 
 /**

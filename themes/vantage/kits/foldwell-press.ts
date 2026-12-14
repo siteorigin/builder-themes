@@ -158,7 +158,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           actionLink: { type: 'none', target: '' },
           linkLabel: 'See what we make',
           link: pageLink('services')
-        }),
+        }, { overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'A press older than the building',
@@ -171,7 +171,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           actionLink: { type: 'none', target: '' },
           linkLabel: '',
           link: { type: 'none', target: '' }
-        }, { variant: { layout: 'media-end' } })
+        }, { variant: { layout: 'media-end' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'How to reach {siteName}, and when the workshop is open.' }, (b) => [
         intro(b, { heading: 'Visit or write', lead: 'The workshop is open on weekdays. Ring before you come with a large job, and we’ll have the papers out.' }),

@@ -15,9 +15,6 @@ import type { ContrastPair } from '@shared/contrast';
 /** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 
-/** In a dark section the form lifts the fields just above the panel, including the area under the border. */
-const darkField = { mix: ['color.on-inverse', 7, 'color.inverse'] as [string, number, string] };
-
 const grounds: Array<[token: string, label: string]> = [
   ['color.background', 'the page'],
   ['color.surface', 'cards and panels'],
@@ -57,10 +54,10 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'band-quiet', use: 'Quiet menu text on the navigation band', fg: 'color.on-band', bg: 'color.band', opacity: 0.78, state: 'rest', group: 'band' },
   { id: 'band-accent', use: 'The current page and marks on the navigation band', fg: 'color.accent', bg: 'color.band', state: 'rest', group: 'band', fixable: false },
   { id: 'band-focus', use: 'Keyboard focus outline on the navigation band', fg: 'color.accent', bg: 'color.band', state: 'rest', group: 'focus', fixable: false, min: 3 },
-  { id: 'dark-field-text', use: 'Answers in fields on dark sections', fg: 'color.on-inverse', bg: darkField, state: 'rest', group: 'dark-text' },
-  { id: 'dark-field-edge', use: 'Edges of fields in dark sections, against the field', fg: 'color.on-inverse', bg: darkField, opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
   { id: 'dark-field-edge-ground', use: 'Edges of fields and checkboxes in dark sections, against the section', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
-  { id: 'dark-field-error-edge', use: 'Error outline against the field in dark sections', fg: 'color.error-on-inverse', bg: darkField, state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
+  // A dark form's fields are the page's own fill boxed in light ink, or underlines drawn on the charcoal itself, whose
+  // hints are the light ink at 80% and whose errors are the error colour for dark grounds (below).
+  { id: 'dark-placeholder', use: 'Hints in underlined fields in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.8, state: 'rest', group: 'dark-text' },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },

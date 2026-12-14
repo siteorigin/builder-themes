@@ -698,6 +698,9 @@
 	.so-form__control::placeholder { color: var(--so-color-muted); opacity: 1; }
 	.so-form__control:where(:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
 	.so-form__control:where([aria-invalid='true']) { border-color: var(--so-color-error); box-shadow: inset 0 0 0 1px var(--so-color-error); }
+	/* An underlined field on charcoal has no fill of its own: its hint and its error are drawn on the charcoal itself. */
+	:where(.so-form--fields-underline.so-form--tone-inverse) .so-form__control::placeholder { color: var(--form-quiet); }
+	:where(.so-form--fields-underline.so-form--tone-inverse) .so-form__control:where([aria-invalid='true']) { border-color: var(--form-error); box-shadow: none; }
 	.so-form__hint { margin: 0; max-width: 34em; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__error { margin: 0; color: var(--form-error); font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); line-height: var(--so-text-small-line-height); }
 
@@ -743,6 +746,7 @@
 	.so-form__toggle:where([type='radio']:checked)::before { mask: radial-gradient(circle, transparent 0.22rem, black 0.27rem); }
 	.so-form__toggle:where(:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: -0.5rem; }
 	.so-form__toggle:where([aria-invalid='true'], [aria-invalid='true'] *)::before { border-color: var(--so-color-error); }
+	:where(.so-form--tone-inverse) .so-form__toggle:where([aria-invalid='true'], [aria-invalid='true'] *)::before { border-color: var(--form-error); }
 	.so-form__option-text { min-width: 0; overflow-wrap: anywhere; }
 	@media (forced-colors: active) {
 		.so-form__toggle { appearance: auto; margin-inline: 0 var(--so-space-xs); }

@@ -74,7 +74,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           actionLink: NONE,
           linkLabel: '',
           link: NONE
-        }, muted),
+        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'Thursday evenings, for grown-ups',
@@ -87,7 +87,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           actionLink: NONE,
           linkLabel: 'Book a place',
           link: pageLink('book')
-        }, { variant: { layout: 'media-end' } })
+        }, { variant: { layout: 'media-end' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
       ]),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term at {siteName} costs.' }, (b) => [
         intro(b, { heading: 'Fees', lead: 'Paid by the term. If the cost would keep your child away, ask us about a free place.' }),
@@ -121,8 +121,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('Class', 'class', 'select', { required: true, options: choices(...CLASSES.map((c) => c.title), 'Clay, then painting', 'Garden club, then painting') }),
-            field('What would you like?', 'booking', 'choice', { required: true, options: choices('A free first session', 'The whole term, one class', 'The whole term, two classes') }),
+            field('Class', 'class', 'select', { required: true, hint: 'The two-class mornings are for ages 7 to 11.', options: choices(...CLASSES.map((c) => c.title), 'Clay, then painting (two classes)', 'Garden club, then painting (two classes)') }),
+            field('What would you like?', 'booking', 'choice', { required: true, options: choices('A free first session', 'The whole term') }),
             field('Child’s first name and age', 'child', 'text', { hint: 'Leave blank for evening watercolour.' }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'Allergies, or anything that would help your child settle in.' })
           ],

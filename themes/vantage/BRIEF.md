@@ -216,3 +216,7 @@ Local rubric target 8 when scored.
 | Shell | Identity row over a charcoal band, current page a white tab, only the band pinned; one charcoal bar on phones; charcoal directory footer | 4b4b5ef28 | 2026-12-14 | — |
 | Journey: opening and directory | hero.split (horizon, beside, fact disc, words only) and features.grid (directory, cards, ruled) with Foldwell art | 9fcbbd550 | 2026-12-14 | — |
 | Looks | Copybook, After Hours, Spoke, Orchard: each passes every contrast pair alone and over another | — | 2026-12-14 | — |
+| Components | All 69 designed in Vantage's language by family (openings, directories, pricing and data, blog and media, blocks and shop); design lint 0 errors; portability, content and ship-readiness tests pass | bcf4730da | 2026-12-14 | Shop pieces used by no kit yet |
+| Content | Five kits (Foldwell Press, Common Tongue, Kestrel Event Hire, Morrow Cycle Co., The Saturday School), eight page layouts, article and offer entry layouts; every kit makes a whole site with and without sample pictures | bcf4730da | 2026-12-14 | Studio checks unverified (no Studio checkout) |
+| Design review round 1 (gpt-6.3-astra) | 7.5: one gate (header focus on the white tab) and journey findings (services destinations, school timetables and trial bookings, Kestrel's location, doubled band gap) | bcf4730da | 2026-12-14 | Fixed in 431b50fd6 |
+| Design review round 2 (gpt-6.3-astra) | 8.0: nine round-1 findings resolved, six partly; new gate (field edges 2.7:1) and a words-only opening regression | 431b50fd6 | 2026-12-14 | Fixed in cc7b72a24 |
