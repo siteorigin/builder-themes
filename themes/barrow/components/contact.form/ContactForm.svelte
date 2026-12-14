@@ -340,19 +340,11 @@
 	// Whether a choice's label is wider than the closed dropdown's room for it, in the dropdown's own type and language,
 	// in layout pixels (a scaled form scales both alike). The browser keeps a few pixels of its own inside the padding,
 	// and more for an arrow it draws itself (Safari's dropdowns, or forced colours), so a label within them of the edge
-	// counts as cut short too. A dropdown that grows with its answer (field-sizing: content) is cut short only where it
-	// could not grow: where it is narrower than it would be with no limit.
+	// counts as cut short too. A dropdown the theme draws that grows with its answer (field-sizing: content) holds just
+	// its answer, so only a label wider than that is cut short.
 	function cutShort(select, label) {
 		if (!select.getClientRects().length) return false;
 		const style = getComputedStyle(select);
-		if (style.getPropertyValue('field-sizing') === 'content') {
-			const width = select.offsetWidth;
-			const limit = select.style.maxWidth;
-			select.style.maxWidth = 'none';
-			const grown = select.offsetWidth;
-			select.style.maxWidth = limit;
-			return grown > width + 1;
-		}
 		const line = document.createElement('span');
 		for (const name of TYPE) line.style.setProperty(name, style.getPropertyValue(name));
 		line.style.cssText += '; position: absolute; inset-block-start: 0; inset-inline-start: 0; visibility: hidden; white-space: pre;';
@@ -360,7 +352,7 @@
 		select.after(line);
 		const width = line.offsetWidth;
 		line.remove();
-		const kept = style.appearance && style.appearance !== 'none' ? 36 : 6;
+		const kept = style.appearance && style.appearance !== 'none' ? 36 : style.getPropertyValue('field-sizing') === 'content' ? -2 : 6;
 		return width > select.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd) - kept;
 	}
 	// Reads a dropdown's answer again whenever it may have changed or lost room: a choice, the form cleared, its choices

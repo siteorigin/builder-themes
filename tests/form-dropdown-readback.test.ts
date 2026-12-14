@@ -111,15 +111,15 @@ const run = (code: string) =>
     pick('short');
     out.spaced = chosen[0];
     select.style.letterSpacing = '';
-    // A dropdown the system draws keeps more room for its arrow: an answer 15 px short of the padding fits a dropdown
-    // the theme draws, and not one the system draws.
+    // A dropdown the system draws keeps more room for its arrow: an answer 33 px short of the padding fits a dropdown
+    // the theme draws, and not one the system draws, which keeps up to 33 px for it in Safari.
     const line = document.createElement('span');
     line.style.cssText = 'position: absolute; white-space: pre; font: 16px/1.5 sans-serif';
     line.textContent = 'Not sure';
     document.body.append(line);
     const short = line.offsetWidth;
     line.remove();
-    select.style.width = `${short + 15 + 56 + 2}px`;
+    select.style.width = `${short + 33 + 56 + 2}px`;
     pick('short');
     out.drawn = chosen[0];
     select.style.appearance = 'auto';
@@ -131,7 +131,7 @@ const run = (code: string) =>
     out.nativeRoomy = chosen[0];
     select.style.appearance = 'none';
     // Inside a form drawn at half size, the answer is measured at the size the dropdown is laid out at: one that needs
-    // three quarters again of the room is cut short, however small it is drawn.
+    // three quarters again of the room is cut short, however small or large it is drawn.
     line.textContent = LONG;
     document.body.append(line);
     const long = line.offsetWidth;
@@ -140,6 +140,10 @@ const run = (code: string) =>
     document.body.style.transform = 'scale(0.5)';
     pick('long');
     out.scaled = chosen[0];
+    document.body.style.transform = 'scale(2)';
+    pick('');
+    pick('long');
+    out.enlarged = chosen[0];
     document.body.style.transform = '';
     select.style.width = '240px';
     // A dropdown that grows with its answer is cut short only where it cannot grow.
@@ -189,6 +193,7 @@ describe.each(withSelects.map((t) => [t.id, t] as const))("%s contact form's dro
       native: 'Not sure',
       nativeRoomy: '',
       scaled: LONG,
+      enlarged: LONG,
       grown: '',
       capped: LONG,
       popped: LONG,
