@@ -248,14 +248,41 @@
 													"kind": "element",
 													"id": "run",
 													"tag": "p",
+													"when": {
+														"$item": "unit"
+													},
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "dates",
 															"tag": "span",
-															"text": {
-																"$item": "unit"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "dates-unit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "unit"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "dates-times",
+																	"tag": "span",
+																	"text": "×",
+																	"when": {
+																		"$item": "count"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "dates-count",
+																	"tag": "span",
+																	"text": {
+																		"$item": "count"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",

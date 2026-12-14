@@ -370,62 +370,83 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
+					"id": "inner",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "signature",
+									"tag": "p",
+									"text": {
+										"$prop": "signature"
+									}
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "signature",
-							"tag": "p",
-							"text": {
-								"$prop": "signature"
-							}
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "promise",
+									"tag": "p",
+									"text": {
+										"$prop": "promise"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "promise-note",
+									"tag": "p",
+									"text": {
+										"$prop": "promiseNote"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "form",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "rich",
+											"id": "privacy",
+											"text": {
+												"$prop": "privacyNotice"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "promise",
-					"tag": "p",
-					"text": {
-						"$prop": "promise"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "promise-note",
-					"tag": "p",
-					"text": {
-						"$prop": "promiseNote"
-					}
-				},
-				{
-					"kind": "rich",
-					"id": "privacy",
-					"text": {
-						"$prop": "privacyNotice"
-					}
 				}
 			]
 		}

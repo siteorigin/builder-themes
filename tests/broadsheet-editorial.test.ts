@@ -81,6 +81,7 @@ describe('Broadsheet through an editorial change', () => {
     // The lead's headline is a heading that leads to the essay, and the strap's words are no heading at all.
     expect(home.markdown).toContain('## [What the river keeps, and the people who take it back by hand](./essays/what-the-river-keeps-and-the-people-who-take-it-back-by-hand/)');
     expect(markdownHeadings(home.markdown).slice(0, 2)).toEqual(home.headings.slice(0, 2));
+    expect(home.markdown).toContain('\n\nRuth Ainsley December 6, 2026\n\nCrossings\n\n### Essays\n');
     // The issue below, titled and linked to its pieces; the newsletter's heading at the level the page draws it.
     expect(home.markdown).toContain('**[Crossings](./essays/tag/issue-14/)**');
     expect(home.headings).toContain('h2 The newsletter');
@@ -94,6 +95,8 @@ describe('Broadsheet through an editorial change', () => {
     lead.authors = [{ credit: 'Mara Quinn' }];
     const replaced = (await rendered(state)).get('/')!;
     expect(replaced.headings.slice(0, 2)).toEqual([`h1 ${LONG}`, 'h2 Essays']);
+    // Still the essay's own link, at the same address: renaming an entry keeps its page.
+    expect(replaced.main).toMatch(new RegExp(`<h1 class="featured__title[^"]*"><a [^>]*href="[^"]*/essays/what-the-river-keeps-and-the-people-who-take-it-back-by-hand/"[^>]*>${LONG}</a></h1>`));
     expect(replaced.main).toMatch(/<span class="featured__byline[^"]*">Mara Quinn<\/span>/);
     expect(replaced.markdown).toMatch(new RegExp(`## \\[${LONG}\\]\\([^)]+\\)\\n\\n[^\\n]+\\n\\nMara Quinn `));
 
@@ -106,6 +109,9 @@ describe('Broadsheet through an editorial change', () => {
 
   it('gives the Weekly’s desk note the title when the front-page story is unpublished, in the page and its Markdown', async () => {
     const state = createStarterState('weekly', 'Bulletin', true, BROADSHEET_PACK.id);
+    const published = (await rendered(state)).get('/')!;
+    expect(published.headings.slice(0, 2)).toEqual(['h1 The library will open on Sundays from January', 'h2 Also this week']);
+    expect(markdownHeadings(published.markdown).slice(0, 2)).toEqual(published.headings.slice(0, 2));
     entryIn(state, 'front', 'no-412').draft = true;
     const home = (await rendered(state)).get('/')!;
     expect(home.headings[0]).toBe('h1 Also this week');
@@ -117,7 +123,9 @@ describe('Broadsheet through an editorial change', () => {
     expect(review.get('/letters/')!.headings[0]).toBe('h1 Write back to any essay');
     expect(markdownHeadings(review.get('/letters/')!.markdown)[0]).toBe('h1 Write back to any essay');
     const sponsor = (await rendered(createStarterState('newsletter', 'Letter', true, BROADSHEET_PACK.id))).get('/sponsor/')!;
-    expect(sponsor.headings).toContain('h2 What a Friday costs');
-    expect(sponsor.markdown).toContain('### What a Friday costs\n\n- **One letter**\n  Friday\n  $250');
+    expect(sponsor.headings.slice(2, 6)).toEqual(['h2 What a Friday costs', 'h3 One letter', 'h3 A month of letters', 'h3 The archive page']);
+    // Each offer with how many it buys and its price: four Fridays for the month.
+    expect(sponsor.markdown).toContain('### What a Friday costs\n\n- **One letter**\n  Friday × 1\n  $250');
+    expect(sponsor.markdown).toContain('- **A month of letters**\n  Friday × 4 and a fifth, if there is one\n  $900');
   });
 });
