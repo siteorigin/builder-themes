@@ -317,8 +317,10 @@ export function differences(outline: Read[], page: PageText): string[] {
       compare(key, a, b);
       continue;
     }
-    // Words the markup shows without marking them (a tab's label on its button): found by what they say.
-    const unmarked = !page.fields.has(fieldOf(key)) && found(page.runs, a.words, key.split('#')[1], used);
+    // Words the markup shows without marking them (a tab's label on its button): found by what they say, where the page
+    // marks the field nowhere, or where they are in a panel alone, which the page may show unmarked or not at all.
+    const panelOnly = outline.every((r) => r.key !== key || r.panel);
+    const unmarked = (panelOnly || !page.fields.has(fieldOf(key))) && found(page.runs, a.words, key.split('#')[1], used);
     if (!unmarked) missing.push(key);
     else {
       // Each run is read as the outline reads the whole, save that a link on part of rich text is the author's.
