@@ -263,7 +263,7 @@ and the author’s Gate B review, including both new sample pictures.
 
 **R57. Order the timetable by the session itself.** In Courses use When for the local date and
 start time. Home, Courses and each tutor’s list use the earliest start first, even if the newest
-entry is the last class. Before moving a session, open About When. Check the tutor and the room
+entry is the last class. Before moving a session, read the note under When. Check the tutor and the room
 against other sessions for the full duration, then check the order. Studio sorts the lists. The
 owner checks for overlaps. A class can still be discussed through Ask when no date is listed.
 R55 still governs the bowl, exercise and date in a copied link.
