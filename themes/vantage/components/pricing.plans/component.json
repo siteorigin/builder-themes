@@ -263,7 +263,7 @@
 			"type": "boolean",
 			"default": false,
 			"label": "Pass plan name to enquiry",
-			"description": "For links to a local form with an enquiry field."
+			"description": "Set each plan’s button link to the enquiry page and give it a label. Pass the name to suggest the plan in the form’s enquiry field."
 		}
 	},
 	"copyFields": [

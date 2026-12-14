@@ -25,7 +25,7 @@ const ITEMS = [
   {
     id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: 'Priced by the deck, a day', image: 'kestrel-staging', alt: 'Two crew carrying aluminium truss across a field',
     excerpt: 'Level, skirted stage decks with steps and handrails, built on any floor or field.',
-    body: ['Decks are set at 40 or 60 cm with a black skirt, and built level on a sloping field as well as a hall floor.', 'The outdoor stage, 6 by 4 m and covered, is one of the packages.']
+    body: ['Decks are set at 40 or 60 cm with a black skirt, and built level on a sloping field as well as a hall floor.', 'For a complete setup, compare the options on Packages.']
   },
   {
     id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Seated or standing', fact: '', price: 'Priced by the day', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
@@ -57,7 +57,7 @@ const HIRE_ITEMS = offerCollection({
   singularName: 'Hire item',
   route: '/hire/',
   kind: 'service',
-  description: 'What Kestrel hires, each with what comes with it and how it is priced.',
+  description: 'Add one item here. Give the capacity in Excerpt and link to Check a date with title transfer on. Edit complete packages and delivery terms on Packages.',
   entries: ITEMS.map((t) => ({
     entryId: t.id,
     title: t.title,
@@ -74,7 +74,7 @@ const HIRE_ITEMS = offerCollection({
  * Where the package prices hold. The packages, their prices and these terms are on the Packages page alone; Home and
  * the hire pages send people there rather than repeat them (app review A1-02).
  */
-const PRICES_APPLY = 'Each price is for one day’s hire with the crew, in its plainest version. Delivery is included within 30 miles of Harrowfield and quoted from 30 to 60 miles; we don’t travel further. Every event is quoted for its date and place.';
+const PRICES_APPLY = 'Each price is for one day’s hire with the crew, in its plainest version. Delivery is included up to 30 miles from Harrowfield. Beyond that, ask for a delivery quote. We travel up to 60 miles. Every event is quoted for its date and place.';
 
 const PACKAGES = [
             { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: 'a day', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a desk', 'Festoon lights', 'Set up and collected'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
@@ -149,7 +149,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Plan your venue, audience and setup with our crew.' }, (b) => [
-        intro(b, { heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'How many guests, seated or standing? Give us the room size and we’ll suggest a setup and check the date.', actionLabel: 'Check a date', actionLink: pageLink('quote') }),
+        intro(b, { heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'How many guests, seated or standing? Give us the room size and we’ll suggest a setup and check the date.', actionLabel: 'Check a date', actionLink: pageLink('quote'), otherLabel: 'Compare packages and delivery', otherLink: pageLink('packages') }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         b.place('faq.list', {
           eyebrow: '',
@@ -170,7 +170,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, carryTitle: true, plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', inMenu: false, description: 'Ask whether a date is free and what it costs.' }, (b) => [
-        intro(b, { heading: 'Check a date.', turn: 'Free or not, and a price.', lead: 'Tell us about the event and we’ll reply with both within two working days.' }),
+        intro(b, { heading: 'Check a date.', turn: 'Free or not, and a price.', lead: 'Tell us about the event and we’ll reply with both within two working days.', actionLabel: 'Check delivery limits', actionLink: pageLink('packages') }),
         b.place('contact.form', {
           enquiryField: 'needs',
           eyebrow: '',
@@ -199,6 +199,6 @@ export const KESTREL_KIT: SiteKit = siteKit(
   },
   {
     header: header('Event hire and crew, Harrowfield.', 'Check a date', 'quote'),
-    footer: footer({ tagline: 'Ready by nine.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
+    footer: footer({ tagline: 'Ready before your guests arrive.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
   }
 );

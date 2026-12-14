@@ -8,7 +8,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
 import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct, pairedPicture } from './shared';
-import { connectList, MENU_ROW, offerCollection } from './offers';
+import { connectList, MENU_ROW, offerCollection, SERVICE_FIELDS } from './offers';
 
 const EMAIL = 'shop@morrowcycles.example';
 const PHONE = { label: '+1 555 0163', link: { type: 'tel', target: '+15550163' } };
@@ -22,9 +22,9 @@ const EMPTY = 'No prices are listed just now. Ring or write to the shop from the
  * job takes and the ride times are on the pages they lead to, never repeated here (app review A1-01, A1-09).
  */
 const ROUTES = [
-  { title: 'Bikes', note: 'Town, touring and gravel', fact: '', image: sampleImage('morrow-hub', 'A polished wheel hub with its spokes'), description: 'A small range we ride ourselves, sized to you on the shop floor and set up before you take it home.', linkLabel: 'See the bikes', link: pageLink('bikes') },
-  { title: 'Workshop', note: 'Drop-off and collection', fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Tell us what’s wrong and when you need the bike back. We’ll agree the work and a collection time with you.', linkLabel: 'Plan a repair', link: pageLink('workshop') },
-  { title: 'Saturday rides', note: 'Free, every week', fact: '', image: NO_IMAGE, description: 'A slow social ride from the shop with a café stop. Any bike, any pace. The times, and the weeks they change, are on Rides.', linkLabel: 'Rides and dates', link: pageLink('rides') }
+  { title: 'Bikes', note: 'Town, touring and gravel', fact: '', image: sampleImage('morrow-hub', 'A polished wheel hub with its spokes'), description: 'Compare riding positions and prices, then try a size in the shop.', linkLabel: 'See the bikes', link: pageLink('bikes') },
+  { title: 'Workshop', note: 'Drop-off and collection', fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Compare labour charges and turnaround, then ask for a day.', linkLabel: 'Plan a repair', link: pageLink('workshop') },
+  { title: 'Saturday rides', note: 'Free, every week', fact: '', image: NO_IMAGE, description: 'Check the meeting time and any changes before setting out.', linkLabel: 'Rides and dates', link: pageLink('rides') }
 ].map((item, i) => ({ id: `route-${i + 1}`, icon: 'bike', ...item }));
 
 /**
@@ -32,8 +32,8 @@ const ROUTES = [
  * week that runs as usual is not listed again, so a weekly time is written once (app review A1-01).
  */
 const EVENTS = [
-  { id: 'e3', title: 'New Year gravel ride', date: '2 January', time: '10 am', place: 'From the shop', group: 'Rides', summary: 'In place of that Saturday’s social ride: slower, on the canal path and forest tracks.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
-  { id: 'e2', title: 'Fix a puncture evening', date: '7 January', time: '7 pm', place: 'The workshop', group: 'Workshop', summary: 'Bring your bike and learn to change a tube in an hour.', image: NO_IMAGE, cost: '$10', actionLabel: '', actionLink: NONE }
+  { id: 'e3', title: 'New Year gravel ride', date: '2 January 2027', time: '10 am', place: 'From the shop', group: 'Rides', summary: 'In place of that Saturday’s social ride: slower, on the canal path and forest tracks.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
+  { id: 'e2', title: 'Fix a puncture evening', date: '7 January 2027', time: '7 pm', place: 'The workshop', group: 'Workshop', summary: 'Bring your bike and learn to change a tube in an hour.', image: NO_IMAGE, cost: '$10', actionLabel: '', actionLink: NONE }
 ];
 
 /**
@@ -47,7 +47,7 @@ const EVENTS = [
  */
 const WORK = [
   ['Services', 'Safety check', '$25', 'While you wait', 'Brakes, gears, tyres and bolts checked and adjusted.', 'About half an hour, so you can wait for it. If something needs replacing we tell you the price first.'],
-  ['Services', 'Standard service', '$45', 'Same day Tue–Fri', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.', 'For same-day work, drop off by 10 am and collect after 5 pm before closing. Bringing it on Saturday? Agree a collection time with the workshop before you travel. We check with you before replacing worn parts.'],
+  ['Services', 'Standard service', '$45', 'Same day Tue–Fri', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.', 'For same-day work, drop off by 10 am and collect after 5 pm before closing. For Saturday, check collection arrangements on the request form. We check with you before replacing worn parts.'],
   ['Services', 'Full service', '$110', 'Two days', 'The bike stripped, cleaned and rebuilt, with bearings serviced.', 'We ring you once the bike is stripped, with a price for any parts it needs.'],
   ['Repairs', 'Puncture', '$12', 'While you wait', 'Inner tube fitted, plus the tube.', 'No need to arrange a day: bring the bike in while the shop is open.'],
   ['Repairs', 'Brake pads', '$15', 'Same day', 'A pair fitted and bedded in, plus the pads.', 'Bring the bike, or just the wheel and the make of brake if you know it, so we fit the right pads.'],
@@ -78,6 +78,11 @@ const SERVICES = offerCollection({
   }))
 });
 
+SERVICES.settings.fields = {
+  ...SERVICE_FIELDS,
+  next: { ...SERVICE_FIELDS.next, description: 'Choose Workshop, then the Arrange a service section to go straight to the form. Pass the title to suggest this job.' }
+} as typeof SERVICES.settings.fields;
+
 export const MORROW_KIT: SiteKit = siteKit(
   {
     id: 'morrow-cycles',
@@ -94,7 +99,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Bikes, built and mended.',
           turn: 'Ridden on Saturdays.',
-          lead: 'A bike shop on Ferry Road with a workshop at the back and a ride from the door every Saturday morning.',
+          lead: 'Try a bike, plan a repair or join a ride from Ferry Road.',
           primaryLabel: 'Arrange a service',
           primaryLink: BOOK,
           secondaryLabel: 'Saturday’s ride',
@@ -105,11 +110,11 @@ export const MORROW_KIT: SiteKit = siteKit(
           detailFact: 'Rides every Saturday',
           pictureFormat: 'horizon'
         }),
-        b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'pictures' }),
+        b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'none' }, { variant: { layout: 'three-columns' } }),
         // The workshop's first four jobs, each with its price and time, read from the jobs themselves. The ride calendar is
         // on Rides alone; the third row above leads there (app review A1-01).
-        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'At the workshop', lead: '', items: PRICES.slice(0, 4), note: 'Prices are for labour. Parts are agreed with you first.' }, muted), 'services', MENU_ROW, { limit: 4, empty: EMPTY }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Bike making a noise?', turn: 'Bring it in.', lead: 'Tell us what it’s doing and choose a day. We’ll say what it needs and what it costs before we start.', primaryLabel: 'Arrange a service', primaryLink: BOOK, secondaryLabel: '', secondaryLink: NONE })
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Selected workshop prices', lead: '', items: PRICES.slice(0, 4), note: 'Prices are for labour. Parts are agreed with you first.' }, muted), 'services', MENU_ROW, { limit: 4, empty: EMPTY }),
+        b.place('cta.banner', { eyebrow: '', heading: 'More workshop jobs.', turn: 'What needs doing?', lead: 'See the full list or describe the problem when you ask for a day.', primaryLabel: 'All workshop prices', primaryLink: pageLink('workshop'), secondaryLabel: 'Arrange a service', secondaryLink: BOOK })
       ]),
       kitPage({ key: 'bikes', title: 'Bikes', route: '/bikes/', description: 'The bikes we sell, and how we fit them.' }, (b) => [
         intro(b, { heading: 'Bikes we sell,', turn: 'fitted before you ride away.', lead: 'A small range we ride ourselves. Come in to try one; we’ll set it up to fit you.' }),

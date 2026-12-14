@@ -96,6 +96,13 @@
 	// The notice's words show it, so clearing them removes it; its link follows once it has a label and somewhere to go.
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
+	// Keep a suggested subject on a jump within the form page. Other pages start a fresh enquiry.
+	const destination = $derived.by(() => {
+		const [path, hash] = ctaLink?.href?.split('#') ?? [];
+		if (!live || !hash || route(path) !== current) return ctaLink;
+		const subject = page.url.searchParams.get('enquiry')?.slice(0, 180);
+		return subject ? { ...ctaLink, href: path + '?enquiry=' + encodeURIComponent(subject) + '#' + hash } : ctaLink;
+	});
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
 	const straplineText = $derived(typeof strapline === 'string' ? strapline.trim() : '');
 	// Only a header with links or an action has a menu: a button that opens nothing is left out.
@@ -425,7 +432,7 @@
 				{#if ctaShown}
 					<SoLink
 						data-so-text={so_text?.('ctaLabel')}
-						link={ctaLink}
+						link={destination}
 						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
 						data-siteorigin-event={ctaLink.event}
 						onclick={chose}

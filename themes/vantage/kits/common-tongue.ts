@@ -8,13 +8,14 @@ const EMAIL = 'hello@commontongue.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 const EMPTY = 'No services are listed at the moment. Send your languages and date through Request an interpreter.';
+const WRITTEN = 'Get a translation quote';
 const REQUEST = 'Request an interpreter';
 
 // A pair says which work it covers. No second list in the copy, rate policy or form.
 const OFFERS = [
   {
-    id: 'en_interpreting', slug: 'interpreting', title: 'Interpreting', note: 'In person or by video',
-    excerpt: 'For a meeting where everyone needs to ask questions and hear the answers in their own language.',
+    id: 'en_interpreting', slug: 'interpreting', title: 'Interpreting', route: 'Meetings', note: 'In person or by video',
+    excerpt: 'The interpreter listens to each speaker in turn and gives their questions and answers in the other language.',
     turn: 'Can we be there?',
     body: [
       'Send both languages, the date, start and finish times and the venue or video platform. We check who can be there for the whole meeting and reply with availability and a quote.',
@@ -22,8 +23,8 @@ const OFFERS = [
     ]
   },
   {
-    id: 'en_translation', slug: 'translation', title: 'Translation', note: 'Written documents',
-    excerpt: 'For a letter, report or set of instructions that someone needs to read and use.',
+    id: 'en_translation', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Written documents',
+    excerpt: 'Receive an editable translation of your letter, report or instructions, ready to check in your layout.',
     turn: 'From draft to proof.',
     body: [
       'Tell us the original language, the language you need, the word count and your deadline. A description is enough for the first email.',
@@ -32,7 +33,7 @@ const OFFERS = [
     written: true
   },
   {
-    id: 'en_french', slug: 'english-and-french', title: 'English and French', note: 'Both directions',
+    id: 'en_french', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
     excerpt: 'Interpreting and translation. We can follow a meeting with a written version of the minutes.',
     turn: 'In the room or on paper.',
     body: ['If the minutes will circulate afterwards, include their approximate length in your request. We’ll quote for the conversation and the written record separately.']
@@ -58,8 +59,9 @@ const SERVICES = offerCollection({
   entries: OFFERS.map((o) => ({
     entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
     values: {
-      note: o.note, price: o.turn, carry: !o.written && o.id !== 'en_interpreting',
-      next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? 'Get a translation quote' : REQUEST
+      route: o.route ?? '', note: o.note, price: o.turn, carry: !o.written && !o.route,
+      ...(o.both ? { otherLabel: WRITTEN, otherLink: pageLink('rates') } : {}),
+      next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? WRITTEN : REQUEST
     }
   }))
 });
@@ -67,12 +69,15 @@ const SERVICES = offerCollection({
 // Keep the service layout’s bold line, with a prompt appropriate to a pair. Prices belong to Rates.
 SERVICES.settings.fields = {
   ...SERVICE_FIELDS,
+  route: { type: 'string', label: 'Service heading', default: '', description: 'Leave blank for a language pair. A heading such as Meetings sets a service apart from the pairs.' },
+  next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter and pass the pair. For written work choose Rates and turn off title transfer. For both, add Rates as the second route.' },
+  carry: { ...SERVICE_FIELDS.carry, description: 'Pass a spoken pair to the languages field. Turn off for a general service or written work.' },
   note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available.' },
   price: { ...SERVICE_FIELDS.price, label: 'Headline ending', description: 'A short line under the name on the entry page. Keep rates on Rates.' }
 } as typeof SERVICES.settings.fields;
 
 const rows = OFFERS.map((o) => ({
-  id: o.slug, title: o.title, note: o.note, description: o.excerpt, image: NO_IMAGE, icon: 'languages',
+  id: o.slug, kicker: o.route ?? '', title: o.title, note: o.note, description: o.excerpt, image: NO_IMAGE, icon: 'languages',
   fact: '', linkLabel: '', link: { type: 'entry', target: o.id }
 }));
 
@@ -104,8 +109,8 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'languages', title: 'Languages and services', route: '/languages/', description: 'Which languages we work between, in which direction and for what kind of work.' }, (b) => [
-        intro(b, { heading: 'Languages and services.', turn: 'Which way?', lead: 'For a conversation, tell us who needs to understand whom. For a document, ask for a quote on Rates.', actionLabel: REQUEST, actionLink: pageLink('contact') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures' }), 'languages', SERVICE_ROW, { empty: EMPTY }),
+        intro(b, { heading: 'Languages and services.', turn: 'Which way?', lead: 'Check the direction and the work listed for your languages. For a meeting, send a date. For a document, send a word count.', actionLabel: REQUEST, actionLink: pageLink('contact'), otherLabel: WRITTEN, otherLink: pageLink('rates') }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'What will it cost?', turn: 'Start with the rates.', lead: '', primaryLabel: 'How we quote', primaryLink: pageLink('rates'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [

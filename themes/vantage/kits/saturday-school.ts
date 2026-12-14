@@ -100,8 +100,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Meet the people who teach here and see how they run a session.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
-        intro(b, { heading: 'Courses for adults.', turn: 'What will you make?', lead: 'New to the subject? Ask us where to start. Check the course for materials and any take-home exercise.', actionLabel: ASK, actionLink: pageLink('contact') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { empty: EMPTY }),
+        intro(b, { heading: 'Courses for adults.', turn: 'What will you make?', lead: 'Compare what you’ll make and what’s included. Choose a tutor to see their other dates. Check each course for a take-home exercise.', actionLabel: ASK, actionLink: pageLink('contact') }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures', referenceLabel: 'Tutor' }, { variant: { layout: 'ledger' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { empty: EMPTY }),
         b.place('faq.list', { eyebrow: '', heading: 'Before you come', lead: '', items: faqs(
           ['How do I pay?', 'We send payment details when we offer you a place. Check the course for the fee and what to bring.'],
           ['Can I change dates?', 'Reply to your confirmation email. We’ll check whether the course runs again and whether there’s room to move.']
@@ -117,7 +117,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
         intro(b, { heading: 'Ask about a place.', turn: 'Which Saturday?', lead: 'Give us the course name and date, or tell us what you’d like to learn. We’ll check for space and reply by email. A request doesn’t reserve a place.' }),
         b.place('contact.form', {
-          enquiryField: 'course',
+          enquiryField: 'course', sessionLabel: 'Session you chose',
           eyebrow: '', heading: 'Your enquiry', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),

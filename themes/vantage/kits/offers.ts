@@ -27,7 +27,7 @@ const next = {
   nextLabel: text('Next step’s words', 'The button’s words, such as “Ask about a binding”.')
 };
 
-export const SERVICE_FIELDS = {
+const BASIC_FIELDS = {
   note: text('Short note', 'A few words under its name in the directory and over it on its page, such as “Up to 200 guests”. The row’s explanation beside the name is the entry’s Excerpt (Cards and lists → Excerpt); while it has none, this note takes that place.'),
   fact: text('Fact in the circle', 'A deciding fact of a few characters, shown in the circle while it has no picture, such as “A6”. Leave it empty for no circle.'),
   closeUp,
@@ -35,9 +35,15 @@ export const SERVICE_FIELDS = {
   ...next
 };
 
+export const SERVICE_FIELDS = {
+  ...BASIC_FIELDS,
+  otherLabel: text('Second route’s words', 'Optional. For a service with a second destination, name that action.'),
+  otherLink: { type: 'link', label: 'Second route', default: NO_LINK, description: 'For example, a page describing the rates.' }
+};
+
 // A work page can be just an image and its story. Price lines belong to the work, never to a separate page.
 const WORK_FIELDS = {
-  ...SERVICE_FIELDS,
+  ...BASIC_FIELDS,
   price: text('Price', 'The price including quantity and unit, for example “25 copies from $9 each”. Leave all price fields blank for a portfolio.'),
   secondPrice: text('Second price', 'Another quantity and its unit price, if applicable.'),
   thirdPrice: text('Third price', 'A further quantity and its unit price, if applicable.'),

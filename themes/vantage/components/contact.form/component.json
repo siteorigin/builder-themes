@@ -197,7 +197,10 @@
 				"choiceImage": {
 					"type": "image",
 					"label": "Picture for choices",
-					"default": { "assetId": null, "alt": "" },
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
 					"description": "A wide picture for a single or multiple choice question. With two to four choices, each takes an equal slice of the picture, in order."
 				},
 				"required": {
@@ -474,6 +477,12 @@
 			"label": "Enquiry field name",
 			"description": "Submission name of a short text field to fill from an incoming enquiry link. Leave empty to start blank.",
 			"group": "Messages"
+		},
+		"sessionLabel": {
+			"type": "string",
+			"default": "",
+			"label": "Session reminder",
+			"description": "Label for the date passed by a session link. Leave empty to omit."
 		}
 	},
 	"copyFields": [

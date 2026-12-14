@@ -210,6 +210,26 @@
 			"default": false,
 			"label": "Pass title to enquiry",
 			"description": "For a local form with an enquiry field. Visitors can edit the suggested subject."
+		},
+		"session": {
+			"type": "string",
+			"default": "",
+			"label": "Session date",
+			"description": "When passing a title, include this date as a reminder on the enquiry form."
+		},
+		"otherLabel": {
+			"type": "string",
+			"default": "",
+			"label": "Second link label",
+			"description": "A different route, such as a written quote alongside a meeting request."
+		},
+		"otherLink": {
+			"type": "link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"label": "Second link"
 		}
 	},
 	"copyFields": [
@@ -219,7 +239,8 @@
 		"lead",
 		"detail",
 		"detailFact",
-		"actionLabel"
+		"actionLabel",
+		"otherLabel"
 	],
 	"parts": {
 		"root": {

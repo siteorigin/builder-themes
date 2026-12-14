@@ -32,6 +32,7 @@
 	let {
 		eyebrow = '',
 		enquiryField = '',
+		sessionLabel = '',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
 		lead = 'Tell us what the job is, how many copies and when you need it. We reply with a price within three working days.',
@@ -74,6 +75,8 @@
 	let problems = $state({});
 	// The browser checks the fields until the page is live; from then on the form does, so it can say what is wrong.
 	let live = $state(false);
+	const reminder = $derived(live && has(sessionLabel) && enquiryField && page.url.searchParams.get('enquiry')
+		? page.url.searchParams.get('session')?.slice(0, 100) : '');
 	// The visitor's own date, once the page is live: a date field whose earliest date is "today" takes the day it is
 	// filled in, never the day the site was built, so without JavaScript it has no earliest date. A form left open past
 	// midnight moves it on when a date field is focused, so its picker offers the right days, and again when it is sent.
@@ -510,6 +513,9 @@
 					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
 					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
 					{/if}
+				{/if}
+				{#if reminder}
+					<p class="so-form__lead"><strong data-so-text={so_text?.('sessionLabel')}>{sessionLabel}</strong> {reminder}</p>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if directLinks.length}

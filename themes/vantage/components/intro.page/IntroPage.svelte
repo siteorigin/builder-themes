@@ -6,7 +6,8 @@
 	 * out and the band closes up. On the page's own ground a hairline marks the edge the circle crosses. With Breadcrumbs
 	 * on, the trail from Home to the page sits above the title.
 	 */
-	import { getContext } from 'svelte';
+	import { page } from '$app/state';
+	import { onMount, getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -16,6 +17,9 @@
 	let {
 		eyebrow = '',
 		carryTitle = false,
+		session = '',
+		otherLabel = '',
+		otherLink = null,
 		heading = 'Page title',
 		turn = '',
 		headingLevel = 'h1',
@@ -48,8 +52,9 @@
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	const titled = $derived(has(heading) || has(turn));
 	// The page's next step sits with its description, so the arrival answers and offers the way on in one screen.
+	const alternative = $derived(has(otherLabel) && (has(otherLink) || so_editing));
 	const acting = $derived(has(actionLabel) && (has(actionLink) || so_editing));
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || (!detail?.src && has(detailFact)));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || alternative || (!detail?.src && has(detailFact)));
 	const pictured = $derived(!!detail?.src);
 	/*
 	 * The disc holds a short code (A1, 1 copy, 6 kW) and nothing longer, which it would cut or shrink: a longer fact is
@@ -64,12 +69,20 @@
 	const uid = $props.id();
 	const nameId = `so-crumbs:${uid}`;
 
+	let live = $state(false);
+	onMount(() => { live = true; });
+
 	// Only a local enquiry link receives a suggested subject. Keep the destination’s fragment.
 	function enquiry(link, title) {
-		if (!carryTitle || !has(title) || !link?.href?.startsWith('/') || link.href.startsWith('//')) return link;
+		if (!link?.href?.startsWith('/') || link.href.startsWith('//')) return link;
 		const [path, hash] = link.href.split('#');
+		// A visitor who landed at the top of the form page can still use its section link.
+		const jumping = live && hash && path.replace(/\/$/, '') === page.route.id;
+		const subject = carryTitle ? title : jumping && page.url.searchParams.get('enquiry')?.slice(0, 180);
+		if (!subject) return link;
+		const reminder = carryTitle && has(session) ? '&session=' + encodeURIComponent(session) : '';
 		const separator = path.includes('?') ? '&' : '?';
-		return { ...link, href: path + separator + 'enquiry=' + encodeURIComponent(title) + (hash ? '#' + hash : '') };
+		return { ...link, href: path + separator + 'enquiry=' + encodeURIComponent(subject) + reminder + (hash ? '#' + hash : '') };
 	}
 </script>
 
@@ -112,11 +125,14 @@
 						{#if factLine}<p data-so-text={so_text?.('detailFact')} class={['intro__fact', so_o?.detail]}>{detailFact}</p>{/if}
 					</div>
 				{/if}
-				{#if has(lead) || acting}
+				{#if has(lead) || acting || alternative}
 					<div class={['intro__description', so_o?.description]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if acting}
 							<SoLink data-so-text={so_text?.('actionLabel')} link={enquiry(actionLink, heading)} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>
+						{/if}
+						{#if alternative}
+							<SoLink data-so-text={so_text?.('otherLabel')} link={otherLink} appearance="text" class="intro__action">{otherLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}

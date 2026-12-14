@@ -25,7 +25,11 @@ const TRADES = [
     price: '25 copies from $9 each', secondPrice: '100 copies from $6 each', thirdPrice: '500 copies from $4 each',
     basis: 'For a plain 120-page A5 paperback on cream paper. Ask for a separate quote for colour, cloth or special papers.',
     excerpt: 'Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.',
-    body: ['Paperbacks and hardbacks printed on our digital press from your PDF, on cream or white paper, with a matte or gloss cover. Every file is checked by a person before a sheet is run, and you hold a printed, bound proof before the run is made.', 'Most paperback runs leave the workshop ten working days after you approve the proof.'],
+    body: [
+      'Look at the loops of thread along the spine of a sewn book. They join folded sections so the pages can open wide. A glued paperback holds the leaves tighter at the spine. Allow more inside margin so the reader can see the whole line.',
+      'We print and bind a proof from your PDF. Open it in the middle and check the inner margin. Then close it and check the trim against any pictures that run to the edge. Tell us what to change before you approve the run.',
+      'Most paperback runs leave the workshop ten working days after you approve the proof.'
+    ],
     nextLabel: 'Get a quote'
   },
   {

@@ -148,6 +148,12 @@
 					"type": "string",
 					"label": "Fee",
 					"default": ""
+				},
+				"kicker": {
+					"type": "string",
+					"default": "",
+					"label": "Route label",
+					"description": "Set apart a starting choice above its name, such as Meetings or Documents."
 				}
 			},
 			"default": [
@@ -259,11 +265,11 @@
 			"options": [
 				{
 					"value": "default",
-					"label": "Landscape 4\u22363"
+					"label": "Landscape 4∶3"
 				},
 				{
 					"value": "wide",
-					"label": "Wide 16\u22369"
+					"label": "Wide 16∶9"
 				},
 				{
 					"value": "square",
@@ -271,7 +277,7 @@
 				},
 				{
 					"value": "portrait",
-					"label": "Portrait 4\u22365"
+					"label": "Portrait 4∶5"
 				}
 			],
 			"rules": [
@@ -327,6 +333,12 @@
 			"label": "Limit to a related entry",
 			"default": "",
 			"description": "On a profile page, bind to its slug and connect each row’s linked references. Leave blank for the full directory."
+		},
+		"referenceLabel": {
+			"type": "string",
+			"default": "",
+			"label": "Reference label",
+			"description": "Show links to the related entries under each description, for example Tutor. Leave blank to hide."
 		}
 	},
 	"copyFields": [

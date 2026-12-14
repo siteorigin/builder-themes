@@ -72,7 +72,7 @@ export const SERVICE_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, turn: { $entry: 'field.price' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const intro = b.place('intro.page', { otherLabel: { $entry: 'field.otherLabel' }, otherLink: { $entry: 'field.otherLink' }, eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, turn: { $entry: 'field.price' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
     const content = column(b, [b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })]);
     return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b)])];
   }
@@ -114,7 +114,13 @@ export const WORK_LAYOUT = collectionLayout(
       base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
       tablet: { gridTemplate: 'minmax(0, 1fr)' }, phone: { gridTemplate: 'minmax(0, 1fr)' }
     } }, [copy, picture])]);
-    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, neighbours(b)])];
+    // Read the same action again after the proof and the complete picture.
+    const ask = b.el('enquire', 'div', { name: 'Enquiry after the work', when: { $entry: 'field.next' } }, [
+      b.place('intro.page', {
+        heading: { $entry: 'title' }, headingLevel: 'h2', titleSize: 'compact', ...nextStep
+      }, { variant: { tone: 'muted', layout: 'split' } })
+    ]);
+    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, ask, neighbours(b)])];
   }
 );
 
@@ -129,7 +135,7 @@ export const COURSE_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
     const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
       fact(b, 'date', 'When', 'field.when'),
       fact(b, 'place', 'Where', 'field.place'),

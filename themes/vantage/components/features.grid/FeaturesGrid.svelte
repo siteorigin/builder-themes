@@ -16,6 +16,7 @@
 		headingLevel = 'h2',
 		lead = 'Every job is quoted before anything is printed, and checked by hand before it leaves.',
 		items = [],
+		referenceLabel = '',
 		relatedSlug = '',
 		visual = 'default',
 		imageShape = 'default',
@@ -60,7 +61,9 @@
 	};
 	const factLine = (item) => has(item.fact) && (!inDisc(item.fact) || (pictures && has(item.image)) || visual === 'none');
 	// A row's white column holds its description and its destination's words.
-	const described = (item) => has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing));
+	const references = (item) => has(referenceLabel) && !profile
+		? item.related?.flatMap((block) => block.spans ?? []).filter((span) => span.link?.href && has(span.text)) ?? [] : [];
+	const described = (item) => references(item).length > 0 || has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing));
 	/*
 	 * A directory row with nothing for its white column (an entry with no excerpt, as a newly added one often is) moves
 	 * its note across the edge, so the row reads as finished rather than half empty. Keep the same marker and position while editing.
@@ -102,9 +105,10 @@
 		{#if hasRows}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item, i (item.id)}
-					{#if matches(item) && (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
-						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+					{#if matches(item) && (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || has(item.fee) || has(item.duration) || references(item).length || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
+						<li class={['features__card', has(item.kicker) && 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
 							<div class="features__name">
+								{#if has(item.kicker)}<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>{/if}
 								{#if has(item.title)}
 									<svelte:element this={itemHeading} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if titleLinked(item)}<SoLink link={item.link} appearance="plain" class="features__title-link" data-so-text={so_text?.('items.title', item.id)}>{item.title}</SoLink>{:else}<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>{/if}</svelte:element>
 								{/if}
@@ -140,6 +144,14 @@
 									{/if}
 									{#if has(item.description)}
 										<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+									{/if}
+									{#if references(item).length}
+										<div class="features__references">
+											<span data-so-text={so_text?.('referenceLabel')}>{referenceLabel}</span>
+											{#each references(item) as ref, j (j)}
+												<SoLink link={ref.link} appearance="text" class="features__link">{ref.text}</SoLink>
+											{/each}
+										</div>
 									{/if}
 									{#if has(item.linkLabel) && (has(item.link) || so_editing)}
 										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={linkStyle} class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
@@ -351,5 +363,45 @@
 		inset: 50% auto auto;
 		inset-inline-end: var(--so-space-md);
 		translate: 0 -50%;
+	}
+
+	/* A dated list reads down the dates first, with a direct route to the person beside the description. */
+	:where(.features--layout-ledger) .features__note:where(.features__note--fact) {
+		order: -1;
+		margin: 0 0 var(--so-space-sm);
+		font-size: var(--so-text-lead-size);
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+	}
+	.features__references {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-sm);
+		margin-block-start: var(--so-space-xs);
+	}
+	/* A description without a title needs neither a name band nor an empty column. */
+	.features__name:where(:empty) { display: none; }
+	:where(.features--layout-default, .features--layout-ledger) :where(.features__card > .features__name:empty) + .features__body {
+		grid-column: 1 / -1;
+		padding-inline-start: 0;
+	}
+	.features__kicker { margin: 0 0 var(--so-space-sm); font-weight: 700; }
+	:where(.features--layout-default) .features__grid:where(:has(.features__card--start)) {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		column-gap: var(--so-grid-gutter);
+	}
+	:where(.features--layout-default) .features__card { grid-column: 1 / -1; }
+	:where(.features--layout-default) .features__card:where(.features__card--start) {
+		grid-column: auto;
+		display: flex;
+		flex-direction: column;
+		border-block-start: 3px solid currentColor;
+		margin-block-end: var(--so-space-lg);
+	}
+	:where(.features--layout-default .features__card--start) .features__body {
+		padding: var(--so-space-md) var(--so-space-lg);
+		border: 0;
 	}
 </style>
