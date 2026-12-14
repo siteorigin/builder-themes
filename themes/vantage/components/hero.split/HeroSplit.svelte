@@ -47,7 +47,7 @@
 	const pictured = $derived(!!image?.src);
 	// A portrait or panorama loses its subject in the horizon strip. Keep it whole and use the fact
 	// until the owner chooses a matching close-up. A deliberate pair works with either crop.
-	const upright = $derived(Number(image?.width) > 0 && Number(image?.height) >= Number(image?.width));
+	const upright = $derived(Number(image?.width) > 0 && Number(image?.height) > Number(image?.width));
 	const wide = $derived(Number(image?.height) > 0 && Number(image?.width) > 2 * Number(image?.height));
 	const whole = $derived(pictured && (pictureFit === 'contain' || (pictureFit === 'auto' && (upright || wide))));
 	// A new landscape can have the very same dimensions. Compare the resolved files, never the aspect ratio.
