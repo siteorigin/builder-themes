@@ -490,15 +490,16 @@
 	});
 	$effect(() => () => cancelAnimationFrame(carrying));
 
-	// The one choice a carried answer names, by its value, else by its label, ignoring case and the spaces at either end; none when two would do.
+	// Where the one choice a carried answer names is among the field's choices, by its value, else by its label, ignoring
+	// case and the spaces at either end: -1 for none, and when two would do.
 	function choiceFor(field, answer) {
 		const want = answer.trim().toLowerCase();
 		const choices = choicesOf(field);
 		for (const key of ['value', 'label']) {
-			const found = choices.filter((choice) => choice[key].trim().toLowerCase() === want);
-			if (found.length) return found.length === 1 ? found[0] : undefined;
+			const found = choices.flatMap((choice, at) => (choice[key].trim().toLowerCase() === want ? [at] : []));
+			if (found.length) return found.length === 1 ? found[0] : -1;
 		}
-		return undefined;
+		return -1;
 	}
 
 	// Fills each field that takes a carried answer and has none yet, with no input event: the visitor has not answered.
@@ -512,19 +513,17 @@
 			const control = controlOf(form, i);
 			if (!control) return;
 			if (field.type === 'select' || field.type === 'choice') {
-				const choice = choiceFor(field, answer);
-				if (!choice) return;
+				const at = choiceFor(field, answer);
+				if (at < 0) return;
 				if (field.type === 'select') {
-					const option = control.selectedOptions[0];
-					if (option?.value) return;
-					const at = choicesOf(field).indexOf(choice);
 					// The dropdown's first option is the empty one.
+					if (control.selectedOptions[0]?.value || !control.options[at + 1]) return;
 					control.options[at + 1].selected = true;
 					picked = true;
 				} else {
-					const buttons = [...control.closest('fieldset').querySelectorAll('input[type="radio"]')];
-					if (buttons.some((button) => button.checked)) return;
-					buttons[choicesOf(field).indexOf(choice)].checked = true;
+					const buttons = [...(control.closest('fieldset')?.querySelectorAll('input[type="radio"]') ?? [])];
+					if (buttons.some((button) => button.checked) || !buttons[at]) return;
+					buttons[at].checked = true;
 				}
 			} else if (!control.value) control.value = answer.slice(0, 500);
 		});
