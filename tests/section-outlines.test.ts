@@ -240,14 +240,19 @@ describe('comparing a reading with a page', () => {
     ]);
     // A panel shown without all of it.
     expect(differences(outline, page([outline[2]]))).toEqual(['notes.caption: the outline shows it, the page does not']);
-    // Both tabs' labels shown, unmarked, and a's panel alone: a label found does not show its panel.
-    const tabbed = [read('notes.label#a', 'Label a', { panel: 'notes#a' }), panel('a', 'text'), read('notes.label#b', 'Label b', { panel: 'notes#b' }), panel('b', 'caption')];
+    // Both tabs' labels shown, unmarked, outside the panels, and a's panel alone: a label does not show its panel.
+    const tabbed = [read('notes.label#a', 'Label a'), panel('a', 'text'), read('notes.label#b', 'Label b'), panel('b', 'caption')];
     const label = (words: string) => ({ ...read('', words), key: undefined });
     expect(differences(tabbed, page([tabbed[1]], [label('Label a'), label('Label b'), { ...tabbed[1] }]))).toEqual([]);
-    // A field read outside the panel first and inside it after: the panel is shown by it, so the rest of it is held.
-    const both = [read('notes.title#a', 'T'), panel('a', 'title'), panel('a', 'text'), panel('b', 'title')];
-    both[1] = { ...both[1], key: 'notes.title#a', words: 'T' };
-    expect(differences(both, page([read('notes.title#a', 'T'), panel('b', 'title')]))).toEqual(['notes.text: the outline shows it, the page does not']);
+    // A title read on its tab and again in its panel shows the panel only where the page marks it both times.
+    const both = [read('notes.title#a', 'T'), { ...panel('a', 'title'), words: 'T' }, panel('a', 'text'), panel('b', 'caption')];
+    const tab = read('notes.title#a', 'T');
+    expect(differences(both, page([tab, both[3]]))).toEqual([]);
+    expect(differences(both, page([tab, { ...tab }, both[3]]))).toEqual(['notes.text: the outline shows it, the page does not']);
+    // The panel shown is held whole, though its words are unmarked; the first is not asked for.
+    const unmarkedB = [panel('a', 'text'), panel('b', 'label'), panel('b', 'caption')];
+    const pageB: PageText = { marked: [], runs: [{ ...read('', 'label b'), key: undefined }], fields: new Set(['notes.caption', 'notes.text']) };
+    expect(differences(unmarkedB, pageB)).toEqual(['notes.caption: the outline shows it, the page does not']);
     // Words outside a panel are always held.
     expect(differences([read('notes.description#a', 'A')], page([]))).toEqual(['notes.description: the outline shows it, the page does not']);
   });
@@ -266,8 +271,13 @@ describe('comparing a reading with a page', () => {
     // Each text is found once, and an item's words only in that item.
     expect(differences([read('@none#a', '—'), read('@none#b', '—')], page([], [free('—')]))).toEqual(['@none: the outline shows it, the page does not']);
     expect(differences([read('@none#a', '—')], page([], [free('—', { item: 'b' })]))).toEqual(['@none: the outline shows it, the page does not']);
-    // Where the markup names no item, the words are found wherever the section shows them.
+    // In their own item, or where the markup names no item, wherever the section shows them.
+    expect(differences([read('@none#a', '—')], page([], [free('—', { item: 'a' })]))).toEqual([]);
     expect(differences([read('@none#a', '—')], page([], [free('—')]))).toEqual([]);
+    // Each run found is read as the outline reads the words: a link in part of them is named.
+    expect(differences([read('label', 'Buy now')], page([], [free('Buy'), free(' now', { link: true })]))).toEqual([
+      'label: the outline reads not a heading, the page not a heading, a link'
+    ]);
   });
 
   it('names a part on either side alone, and a heading read as plain words', () => {
@@ -277,6 +287,9 @@ describe('comparing a reading with a page', () => {
     expect(differences([read('x', 'A', { heading: 2 })], page([read('x', 'A')]))).toEqual(['x: the outline reads h2, the page not a heading']);
     expect(differences([read('x', 'A', { parts: ['a', 'root'] })], page([read('x', 'A', { parts: ['b', 'root'] })]))).toEqual([
       'x: the outline puts it in a, root, the page in b, root'
+    ]);
+    expect(differences([read('x', 'A', { parts: ['a', 'root'] })], page([read('x', 'A', { parts: ['a', 'body'] })]))).toEqual([
+      'x: the outline puts it in a, root, the page in a, body'
     ]);
   });
 });

@@ -263,10 +263,10 @@ const kindOf = (r: Omit<Read, 'key'>) =>
 /**
  * The first runs of the page's words, not yet `used`, that say exactly `words` as a text of their own: whole runs, one
  * after another in one block with no marked text between them, so neither a longer text holding them, nor words split
- * across blocks or around another field, counts. For an item's words, runs of another item do not count. Their first
- * run, its runs marked used.
+ * across blocks or around another field, counts. For an item's words, runs of another item do not count. The runs,
+ * marked used.
  */
-function found(runs: Run[], words: string, item: string | undefined, used: Set<Run>): Run | undefined {
+function found(runs: Run[], words: string, item: string | undefined, used: Set<Run>): Run[] | undefined {
   const want = squeeze(words);
   if (!want) return undefined;
   const all = runs.map((r) => squeeze(r.words));
@@ -277,8 +277,9 @@ function found(runs: Run[], words: string, item: string | undefined, used: Set<R
     for (let j = i; j < runs.length && free(runs[j]) && runs[j].block === runs[i].block && joined.length < want.length; j++) {
       joined += all[j];
       if (joined === want) {
-        for (let k = i; k <= j; k++) used.add(runs[k]);
-        return runs[i];
+        const match = runs.slice(i, j + 1);
+        for (const r of match) used.add(r);
+        return match;
       }
     }
   }
@@ -302,37 +303,42 @@ export function differences(outline: Read[], page: PageText): string[] {
     if (a.parts.join() !== b.parts.join())
       out.push(`${fieldOf(key)}: the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
   };
-  const missing: Array<[string, Read]> = [];
+  const missing: string[] = [];
+  const matched = new Set<string>();
   for (const [key, a] of mine) {
     const b = theirs.get(key);
     if (b) {
+      matched.add(key);
       if (squeeze(a.words) !== squeeze(b.words)) out.push(`${fieldOf(key)}: the outline reads other words than the page`);
       compare(key, a, b);
       continue;
     }
-    // Words the markup shows without marking them (a tab's label on its button): found by what they say.
+    // Words the markup shows without marking them (a tab's label on its button): found by what they say, each run of
+    // them read as the outline reads the whole.
     const unmarked = !page.fields.has(fieldOf(key)) && found(page.runs, a.words, key.split('#')[1], used);
-    if (unmarked) compare(key, a, unmarked);
-    else missing.push([key, a]);
+    if (unmarked) {
+      matched.add(key);
+      for (const r of unmarked) compare(key, a, r);
+    } else missing.push(key);
   }
-  // A panel a visitor reveals is held only while the page shows it, by a text it marks inside it (words found
-  // elsewhere, such as a tab's label, say nothing of the panel): one at least is shown per list, each shown as a whole.
-  const panelsOf = new Map<string, Set<string>>();
+  // A panel a visitor reveals is held only while the page shows it: one at least is shown per list, each as a whole.
+  // A panel is shown by a text the outline reads in it alone, found on the page, or by one it reads elsewhere too (a
+  // tab's title, repeated in its panel) that the page marks as many times as the outline reads it.
+  const readsOf = (key: string) => outline.filter((r) => r.key === key);
   const shownPanels = new Set<string>();
-  for (const r of outline)
-    if (r.panel) {
-      panelsOf.set(r.key, (panelsOf.get(r.key) ?? new Set()).add(r.panel));
-      if (theirs.has(r.key)) shownPanels.add(r.panel);
-    }
+  for (const r of outline) {
+    if (!r.panel) continue;
+    const all = readsOf(r.key);
+    const only = all.every((x) => x.panel === r.panel);
+    if (only ? matched.has(r.key) : page.marked.filter((x) => x.key === r.key).length >= all.length) shownPanels.add(r.panel);
+  }
   const listOf = (panel: string) => panel.split('#')[0];
   const firstOf = (list: string) => outline.find((r) => r.panel && listOf(r.panel) === list)?.panel;
   const held = (panel: string) =>
     shownPanels.has(panel) || (![...shownPanels].some((p) => listOf(p) === listOf(panel)) && firstOf(listOf(panel)) === panel);
-  for (const [key, a] of missing) {
-    const panels = panelsOf.get(key);
-    // Words read outside any panel as well are always held.
-    if (!a.panel || !panels || [...panels].some(held)) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
-  }
+  // Words read outside any panel, or in one held, are held.
+  for (const key of missing)
+    if (readsOf(key).some((r) => !r.panel || held(r.panel))) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
   for (const [key, b] of theirs) if (!mine.has(key) && !b.decorative) out.push(`${fieldOf(key)}: the page shows it, the outline does not`);
   // The texts both mark, in the outline's order and in the page's (each where it first shows): the first that differ.
   const both = [...mine.keys()].filter((k) => theirs.has(k));
@@ -364,7 +370,8 @@ const PARTS_JS = [
  */
 const GIVEN = /!(\s*)so_o\?\.(\w+)/g;
 /** A section's own code: the file that takes the placement's part styles as a property. */
-const DECLARES = (source: string) => /\$props\(\)/.test(source) && /[{,]\s*so_o\s*(?:=\s*undefined\s*)?[,}]/.test(source);
+const DECLARES = (source: string) =>
+  /\$props\s*\(/.test(source) && /[{,](?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*so_o\s*(?:=\s*undefined\s*)?[,}]/.test(source);
 
 /**
  * Scans `source` from `from`, past quoted strings and braced expressions, to the first of `stops` outside them: its
