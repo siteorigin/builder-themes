@@ -325,6 +325,11 @@
 					"max": 6,
 					"step": 1,
 					"default": 5,
+					"variants": {
+						"layout": [
+							"tight"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,
@@ -383,6 +388,11 @@
 					"max": 5,
 					"step": 1,
 					"default": 3,
+					"variants": {
+						"layout": [
+							"default"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,

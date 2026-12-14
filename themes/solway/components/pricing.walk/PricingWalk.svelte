@@ -26,13 +26,21 @@
 		class: className = ''
 	} = $props();
 
-	/** An appointment's length as a number, or nothing when it is not one. */
-	const digits = (fee) => String(fee?.minutes ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16));
+	/**
+	 * An appointment's length in minutes, or nothing unless the whole entry is one length: a number, alone or with a
+	 * minute or hour unit ("40", "30 min", "1 hour"). A range ("30–40"), "from 30" or "by arrangement" stays as written,
+	 * with no line, rather than being drawn at the first number in it.
+	 */
+	const digits = (fee) => String(fee?.minutes ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16)).trim();
+	const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	const minuteUnit = $derived(`min(?:s|utes?)?\\.?${has(minutesLabel) ? `|${escaped(String(minutesLabel).trim())}` : ''}`);
 	function duration(fee) {
-		const value = Number.parseFloat(digits(fee));
+		const length = new RegExp(`^(\\d+(?:\\.\\d+)?)\\s*(?:(${minuteUnit})|(h|hrs?\\.?|hours?))?$`, 'i').exec(digits(fee));
+		if (!length) return 0;
+		const value = Number(length[1]) * (length[3] ? 60 : 1);
 		return Number.isFinite(value) && value > 0 ? value : 0;
 	}
-	const bare = (fee) => /^\s*\d+(?:\.\d+)?\s*$/.test(digits(fee));
+	const bare = (fee) => /^\d+(?:\.\d+)?$/.test(digits(fee));
 	const intro = $derived(has(heading) || has(lead));
 	const shown = $derived((Array.isArray(fees) ? fees : []).filter((fee) => has(fee?.name) || has(fee?.price)));
 	const most = $derived(Math.max(1, ...shown.map(duration)));

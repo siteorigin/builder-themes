@@ -2,7 +2,8 @@
 	/**
 	 * The first visit, told the way this practice would tell it. Each layout is a different telling of the same stages (a
 	 * when, a title, words and a note), never a numbered list:
-	 *   phrase: the heading is the start of a sentence, large and still; each title is another way to end it.
+	 *   phrase: the heading is the start of a sentence, large and still; each title is another way to end it. With the
+	 *           heading cleared there is no sentence to end, so the titles stand as large headings of their own.
 	 *   sheet: an assessment sheet: each stage beside what the practice does and, marked with a highlighter, what you can do.
 	 *   aloud: two accounts at once: the title a plain sentence to read aloud to a child, a bracket joining them, the fuller
 	 *          words for an adult beside it.
@@ -74,7 +75,7 @@
 
 {#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
-	class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, so_o?.root, className]}
+	class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, has(heading) && 'visit--stem', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['visit__inner', hasIntro && 'visit__inner--intro', so_o?.container]}>
@@ -256,12 +257,16 @@
 		letter-spacing: var(--so-text-display-tracking);
 	}
 	.visit__title:where(.visit--layout-phrase *) {
+		text-wrap: balance;
+	}
+	.visit__title:where(.visit--layout-phrase.visit--stem *) {
 		color: var(--visit-label);
 		font-style: italic;
-		text-wrap: balance;
 	}
 	.visit__list:where(.visit--layout-phrase *) {
 		gap: var(--so-space-2xl);
+	}
+	.visit__list:where(.visit--layout-phrase.visit--stem *) {
 		padding-inline-start: var(--so-space-xl);
 	}
 	.visit__stage:where(.visit--layout-phrase *) {
@@ -271,7 +276,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
-	.visit__close:where(.visit--layout-phrase *) {
+	.visit__close:where(.visit--layout-phrase.visit--stem *) {
 		padding-inline-start: var(--so-space-xl);
 	}
 	.visit__inner--intro:where(.visit--layout-phrase > *) {

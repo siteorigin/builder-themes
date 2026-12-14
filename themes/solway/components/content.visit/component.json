@@ -30,6 +30,7 @@
 			"label": "Heading",
 			"default": "Your first visit",
 			"sampleDefault": true,
+			"description": "In the unfinished sentence, its start: each stage title is an ending that reads on from it. Cleared, the titles stand as headings of their own.",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -437,6 +438,11 @@
 					"max": 7,
 					"step": 1,
 					"default": 5,
+					"variants": {
+						"layout": [
+							"phrase"
+						]
+					},
 					"presets": [
 						{
 							"value": 4,
@@ -502,6 +508,11 @@
 					"max": 1.35,
 					"step": 0.05,
 					"default": 1,
+					"variants": {
+						"layout": [
+							"mirror"
+						]
+					},
 					"presets": [
 						{
 							"value": 0.75,
@@ -535,6 +546,11 @@
 					"max": 1.25,
 					"step": 0.05,
 					"default": 1,
+					"variants": {
+						"layout": [
+							"mat"
+						]
+					},
 					"presets": [
 						{
 							"value": 0.8,
