@@ -611,8 +611,15 @@
 		white-space: nowrap;
 	}
 	:where(.so-header__list > .so-header__item) > :global(.so-header__link) { margin-block-start: 8px; border-radius: var(--so-radius-sm) var(--so-radius-sm) 0 0; }
-	/* The current page: a white tab, the page's own ground, joined to the page under it. */
-	:where(.so-header__list > .so-header__item--current) > :global(.so-header__link) { background: var(--so-color-background); color: var(--so-color-text); }
+	/*
+	 * The current page: a tab of the page's own ground, joined to the page under it, edged on three sides in the band's
+	 * own ink. In a dark look the page's ground sits close to the band, so the edge, not the ground, marks the tab.
+	 */
+	:where(.so-header__list > .so-header__item--current) > :global(.so-header__link) {
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		box-shadow: inset 0 2px 0 var(--so-header-on-band), inset 2px 0 0 var(--so-header-on-band), inset -2px 0 0 var(--so-header-on-band);
+	}
 	:where(.so-header__list) :global(.so-header__link):where(:focus-visible) { outline-color: var(--so-color-accent); outline-offset: -4px; }
 	/* On the white tab and in the white submenus the accent is too light to see: there the ring is the focus colour. */
 	@media (min-width: 1024px) {

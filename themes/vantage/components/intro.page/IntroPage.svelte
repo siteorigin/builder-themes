@@ -42,9 +42,15 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	const titled = $derived(has(heading) || has(turn));
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || (!detail?.src && has(detailFact)));
 	const pictured = $derived(!!detail?.src);
-	const fact = $derived(!pictured && has(detailFact));
+	/*
+	 * The disc holds a short code (A1, 1 copy, 6 kW) and nothing longer, which it would cut or shrink: a longer fact is
+	 * a line on the band under the title instead, and there is no disc.
+	 */
+	const shortFact = $derived(String(detailFact ?? '').trim().length <= 7 && String(detailFact ?? '').trim().split(/\s+/).length <= 2);
+	const fact = $derived(!pictured && has(detailFact) && shortFact);
+	const factLine = $derived(!pictured && has(detailFact) && !shortFact);
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -61,7 +67,7 @@
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
-				{#if steps.length || has(eyebrow) || titled}
+				{#if steps.length || has(eyebrow) || titled || factLine}
 					<div class={['intro__title', so_o?.title]}>
 						{#if steps.length}
 							<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
@@ -88,6 +94,7 @@
 								{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['intro__turn', so_o?.turn]}>{turn}</strong>{/if}
 							</svelte:element>
 						{/if}
+						{#if factLine}<p data-so-text={so_text?.('detailFact')} class={['intro__fact', so_o?.detail]}>{detailFact}</p>{/if}
 					</div>
 				{/if}
 				{#if has(lead)}
@@ -152,6 +159,8 @@
 		.intro__crumb-link { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; padding-block: 0; }
 	}
 
+	/* A fact too long for the disc: a line of the title's own ink under it, as plain as the lead. */
+	.intro__fact { margin: var(--so-space-sm) 0 0; font-size: var(--so-text-body-size); font-weight: var(--so-text-eyebrow-weight); line-height: 1.35; overflow-wrap: anywhere; }
 	.intro__eyebrow {
 		margin: 0 0 var(--so-space-sm);
 		color: var(--so-surface-ink, var(--so-color-brand));

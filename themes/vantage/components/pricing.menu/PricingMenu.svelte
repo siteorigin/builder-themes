@@ -208,7 +208,17 @@
 	.menu__item:where(:last-child) { border-block-end-color: transparent; }
 	:where(.menu__item > :not(.menu__name, .menu__price)) { grid-column: 1; }
 	/* An item that leads somewhere but names no link of its own (a menu read from a collection) links its name. */
-	:global(.menu__name-link) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+	/* A target at least 44 px each way, reaching into the room around the line so the menu keeps its rhythm. */
+	:global(.menu__name-link) {
+		display: inline-block;
+		min-width: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
 	@media (hover: hover) {
 		:global(.menu__name-link):where(:hover) { text-decoration-thickness: 2px; }
 	}

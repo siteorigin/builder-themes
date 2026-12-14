@@ -41,6 +41,15 @@
 	 * page) makes its title the link, so the destination is the name a visitor is already reading.
 	 */
 	const titleLinked = (item) => has(item.link) && !has(item.linkLabel) && !so_editing;
+	/**
+	 * The circle holds a short code (A6, 1 copy, B1) and nothing longer: a phrase would be cut by the circle or shrunk
+	 * to fit it. A longer fact (a day and time, an age range) is a line in the name's ink under the name, picture or not.
+	 */
+	const inDisc = (fact) => {
+		const text = String(fact ?? '').trim();
+		return text.length > 0 && text.length <= 7 && text.split(/\s+/).length <= 2;
+	};
+	const factLine = (item) => has(item.fact) && !inDisc(item.fact);
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -83,6 +92,7 @@
 								{#if has(item.title)}
 									<svelte:element this={itemHeading} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if titleLinked(item)}<SoLink link={item.link} appearance="plain" class="features__title-link" data-so-text={so_text?.('items.title', item.id)}>{item.title}</SoLink>{:else}<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>{/if}</svelte:element>
 								{/if}
+								{#if factLine(item)}<p data-so-text={so_text?.('items.fact', item.id)} class="features__note features__note--fact">{item.fact}</p>{/if}
 								{#if has(item.note)}<p data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</p>{/if}
 								{#if pictures && has(item.image)}
 									<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
@@ -93,7 +103,7 @@
 											class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
 										/>
 									</div>
-								{:else if has(item.fact) && visual !== 'none'}
+								{:else if inDisc(item.fact) && visual !== 'none'}
 									<p data-so-text={so_text?.('items.fact', item.id)} class="features__mark features__mark--fact">{item.fact}</p>
 								{:else if icons && has(item.icon)}
 									<div class="features__mark">
@@ -166,9 +176,19 @@
 	.features__title { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
 	.features__note { margin: var(--so-space-2xs) 0 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); font-weight: 600; line-height: 1.35; }
 	:where(.features--tone-inverse) .features__note { color: color-mix(in srgb, currentColor 78%, transparent); }
+	/* A fact too long for the circle reads in the name's own ink, first under the name. */
+	.features__note:where(.features__note--fact) { color: inherit; }
 	.features__text { margin: 0; max-width: 36em; text-wrap: pretty; }
 	:global(.features__link) { flex: none; font-weight: var(--so-text-button-weight); }
+	/*
+	 * The name is the row's link: a target at least 44 px each way, its extra height reaching into the room around
+	 * the line so the row keeps its rhythm, and the focus ring drawn round the whole target.
+	 */
 	:global(.features__title-link) {
+		display: inline-block;
+		min-width: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
@@ -246,6 +266,9 @@
 		:where(.features--layout-default, .features--layout-ledger) :is(.features__frame, .features__mark) { inset-block-start: 100%; inset-inline-end: var(--so-space-md); }
 		:where(.features--layout-default, .features--layout-ledger) .features__body { display: block; padding: calc(var(--features-disc) / 2 + var(--so-space-xs)) var(--so-space-md) var(--so-space-xl); }
 		:where(.features--layout-ledger) .features__body { padding-inline-start: 0; }
+		/* With no circle on its edge the row closes round its words: no name band held open for one, no room under it. */
+		:where(.features--layout-default, .features--layout-ledger) .features__name:where(:not(:has(.features__frame, .features__mark))) { min-height: 0; padding-inline-end: var(--so-space-md); }
+		:where(.features--layout-default, .features--layout-ledger) :where(.features__card:not(:has(.features__frame, .features__mark))) > .features__body { padding-block-start: var(--so-space-md); padding-inline-start: var(--so-space-md); }
 		:where(.features--layout-default, .features--layout-ledger) :global(.features__link) { margin-block-start: var(--so-space-xs); }
 	}
 
