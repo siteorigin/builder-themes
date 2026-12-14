@@ -22,8 +22,9 @@
  * (`@<node>`). A difference is `<field>: <problem>`, the field as the outline binds it and without its item. The order
  * is held for the texts both mark. What the server's HTML cannot say is not checked: words the stylesheet hides (a
  * caption whose picture is missing); in a section not given the hook, words the page shows that the outline leaves
- * out; for an item's words found by what they say, which item they are in, where the markup names no part of it; and
- * whether the page shows the words of a panel a visitor reveals, which the outline declares it may keep out until chosen.
+ * out; for words found by what they say, which item they are in where the markup names no part of it, and which text
+ * is which where two unmarked texts say the same words; and whether the page shows the words of a panel a visitor
+ * reveals, which the outline declares it may keep out until chosen.
  */
 import type { ComponentDefinition, GraphNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
