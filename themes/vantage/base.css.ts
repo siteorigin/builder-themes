@@ -80,12 +80,13 @@ const BAND_AFTER_SAME_TONE = ['muted', 'inverse', 'brand']
  * stands beside them): there the next section keeps its own room, or its heading would sit on the picture's edge.
  */
 /**
- * An opening followed on its own ground by a list with no introduction of its own (a directory, a price list): the
- * list carries on from the opening, so the room under the opening's actions is one smaller step and the first choice
- * comes up under the promise. Not after an opening whose picture stands beside its words, which keeps its own room.
+ * An opening followed on its own ground by a directory with no introduction of its own (its list the section's first
+ * child, since one `:has()` cannot hold another): the directory carries on from the opening, so the room under the
+ * opening's actions is one smaller step and the first choice comes up under the promise. Not after an opening whose
+ * picture stands beside its words, which keeps its own room.
  */
 const LIST_AFTER_OPENING = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `.so-section.hero${ends(`--tone-${tone}`)}:where(:not([class*='so-o-'], .hero--format-beside, .hero--format-beside-start):has(+ :is(.features, .menu)${ends(`--tone-${tone}`)}:not([class*='so-o-'], ${EXPLICIT_SPACING}, :has(.features__intro, .menu__intro)))) > .hero__container`)
+  .map((tone) => `.so-section.hero${ends(`--tone-${tone}`)}:where(:not([class*='so-o-'], .hero--format-beside, .hero--format-beside-start):has(+ .features${ends(`--tone-${tone}`)}:not([class*='so-o-'], ${EXPLICIT_SPACING}) > .features__inner > .features__grid:first-child)) > .hero__container`)
   .join(',\n');
 
 const AFTER_BESIDE = ['default', 'muted', 'inverse', 'brand']

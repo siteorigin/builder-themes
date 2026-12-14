@@ -88,7 +88,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Your PDF.',
           turn: 'A real book.',
-          lead: 'Short runs of books, printed, sewn and bound on Mill Lane. Every job is quoted before anything is printed.',
+          lead: 'Short runs of books, printed, sewn and bound on Mill Lane.',
           primaryLabel: 'Get a quote',
           primaryLink: pageLink('quote'),
           secondaryLabel: '',
