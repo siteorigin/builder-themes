@@ -46,7 +46,7 @@ const OFFERS = [
   },
   {
     id: 'en_italian', slug: 'italian-to-english', title: 'Italian to English', note: 'One direction',
-    excerpt: 'Translation of written Italian into English, including captions, letters and reports.',
+    excerpt: 'Written translation of captions, letters and reports.',
     turn: 'For readers.',
     body: ['For captions, include any limits on space. For a report, tell us whether the tables, figure labels and footnotes also need translating.'],
     written: true
@@ -72,7 +72,7 @@ SERVICES.settings.fields = {
   route: { type: 'string', label: 'Service heading', default: '', description: 'Leave blank for a language pair. A heading such as Meetings sets a service apart from the pairs.' },
   next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter and pass the pair. For written work choose Rates and turn off title transfer. For both, add Rates as the second route.' },
   carry: { ...SERVICE_FIELDS.carry, description: 'Pass a spoken pair to the languages field. Turn off for a general service or written work.' },
-  note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available.' },
+  note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available. Leave Service heading blank to list a pair after the two services.' },
   price: { ...SERVICE_FIELDS.price, label: 'Headline ending', description: 'A short line under the name on the entry page. Keep rates on Rates.' }
 } as typeof SERVICES.settings.fields;
 
@@ -101,7 +101,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           secondaryLabel: 'Quote for a document', secondaryLink: pageLink('rates'),
           image: NO_IMAGE, detail: NO_IMAGE, detailFact: 'EN → FR'
         }, muted),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }, muted), 'languages', SERVICE_ROW, { empty: EMPTY }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'starts', visual: 'pictures' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
         b.place('cta.banner', {
           eyebrow: '', heading: 'Planning a meeting?', turn: 'Check the date first.',
           lead: 'Tell us who needs to understand whom, where you’ll meet and when.',
@@ -109,8 +109,8 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'languages', title: 'Languages and services', route: '/languages/', description: 'Which languages we work between, in which direction and for what kind of work.' }, (b) => [
-        intro(b, { heading: 'Languages and services.', turn: 'Which way?', lead: 'Check the direction and the work listed for your languages. For a meeting, send a date. For a document, send a word count.', actionLabel: REQUEST, actionLink: pageLink('contact'), otherLabel: WRITTEN, otherLink: pageLink('rates') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
+        intro(b, { heading: 'Languages and services.', turn: 'Which way?', lead: 'Choose a service or find your languages below.', actionLabel: REQUEST, actionLink: pageLink('contact'), otherLabel: WRITTEN, otherLink: pageLink('rates') }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'index', visual: 'pictures' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'What will it cost?', turn: 'Start with the rates.', lead: '', primaryLabel: 'How we quote', primaryLink: pageLink('rates'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [

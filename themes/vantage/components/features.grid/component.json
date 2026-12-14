@@ -339,6 +339,26 @@
 			"default": "",
 			"label": "Reference label",
 			"description": "Show links to the related entries under each description, for example Tutor. Leave blank to hide."
+		},
+		"routeView": {
+			"type": "enum",
+			"label": "Starting choices",
+			"default": "all",
+			"description": "A route label marks a starting choice. Keep those choices first even when new entries arrive.",
+			"options": [
+				{
+					"value": "all",
+					"label": "Show all in list order"
+				},
+				{
+					"value": "starts",
+					"label": "Only the starting choices"
+				},
+				{
+					"value": "index",
+					"label": "Short choices, then the other entries"
+				}
+			]
 		}
 	},
 	"copyFields": [
