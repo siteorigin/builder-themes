@@ -129,7 +129,7 @@ Overlap check (trend brief section 6), applied in review captures: first screen 
 
 ## Looks
 
-The theme's own look and six style variations, each a complete site of its own. Six are each the look of one kit; Charcoal Room is a spare.
+Seven looks, each a complete site of its own: the theme's own (Solway default) and six style variations. Six are each the look of one kit; Charcoal Room is a spare.
 
 | Look | Opening | Headings | Edges |
 | --- | --- | --- | --- |
@@ -188,7 +188,7 @@ Original, fictional, AI-generated pictures declared CC0-1.0, registered in `medi
   contract changes are in each `component.json`; `features.grid` and `content.steps` gained `showIcons` (default off)
   because Studio refuses an empty icon in placed list items.
 - Media: 65 original fictional CC0 pictures (portraits 4:5, places 3:2, salon gallery 1:1, two cut-outs), checked one by one.
-- Content: 18 page layouts, 13 patterns, 7 variations, 20 collection layouts, assistant guidance and 22 executable examples.
+- Content: 18 page layouts, 13 patterns, 6 variations (and the theme's own look), 20 collection layouts, assistant guidance and 22 executable examples.
 - Kits: all six built with explicit route plans (table above), shared figures held once per kit so pages agree.
 - Trends package classified above.
 - Still open: the physiotherapist's booking form comes last on a long page, and Rehabilitation shows the reception, not a person.

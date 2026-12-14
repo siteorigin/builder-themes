@@ -74,7 +74,9 @@ function brokenTheme(): AuthoredPack {
       // Text the colour of the page, in a font the theme does not ship.
       styleVariation({ id: 'unreadable', name: 'Unreadable', description: 'Text on its own colour.', tokens: { 'color.text': '#f8f3ea', 'font.body': "'Unshipped Sans', sans-serif" } }),
       // Foundation's own accent and background: the default look under another name.
-      styleVariation({ id: 'restated', name: 'Restated', description: 'The theme’s own look again.', tokens: { 'color.accent': '#d3a25a', 'color.background': '#f8f3ea' } })
+      styleVariation({ id: 'restated', name: 'Restated', description: 'The theme’s own look again.', tokens: { 'color.accent': '#d3a25a', 'color.background': '#f8f3ea' } }),
+      // No tokens at all: the default look too.
+      styleVariation({ id: 'empty', name: 'Empty', description: 'Nothing of its own.', tokens: {} })
     ],
     siteKits: [
       siteKit(
@@ -121,7 +123,8 @@ describe('a broken theme', () => {
       `${BROKEN}: the unreadable variation: `,
       'sets font.body to a font the theme does not ship',
       `${BROKEN}: the unreadable variation over warm: Text on the page (#f8f3ea on #f8f3ea) reads 1.00, needs 4.5`,
-      `${BROKEN}: the restated variation: looks exactly like the theme’s own`
+      `${BROKEN}: the restated variation: looks exactly like the theme’s own`,
+      `${BROKEN}: the empty variation: looks exactly like the theme’s own`
     );
     expect(variationProblems(loaded, loaded.styleVariations!).filter((p) => p.includes('warm variation'))).toEqual([]);
   });
