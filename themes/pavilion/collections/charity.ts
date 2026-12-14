@@ -31,8 +31,16 @@ function neighbours(b: ContentBuilder, labels: { newer: string; older: string })
   return entryNeighbours(b, labels);
 }
 
-/** Visit details in a loose column beside the account of the session. Either can stand alone. */
+/**
+ * Visit details in a loose column beside the account of the session. Either can stand alone. Who it is for leads, read
+ * from the programme's own field (the one its index shows), so changing it once changes both; the rest are the
+ * programme's practical rows.
+ */
 function programmeVisit(b: ContentBuilder): string {
+  const audience = b.el('audience', 'div', { name: 'Who it is for', when: { $entry: 'field.audience' } as never, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+    b.text('audience-label', 'dt', 'Who it is for', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+    b.text('audience-value', 'dd', { $entry: 'field.audience' }, { name: 'Detail', styles: { textStyle: tok('text.h3'), customCss: 'white-space: pre-line; text-wrap: pretty' } })
+  ]);
   const detail = b.el('detail', 'div', { name: 'Visit detail', when: { $item: 'value' }, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
     b.text('label', 'dt', { $item: 'label' }, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
     b.text('value', 'dd', { $item: 'value' }, { name: 'Detail', styles: { textStyle: tok('text.h3'), customCss: 'font-variant-numeric: tabular-nums; white-space: pre-line; text-wrap: pretty' } })
@@ -44,10 +52,10 @@ function programmeVisit(b: ContentBuilder): string {
       base: { ...WIDTH, customCss: 'display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--so-space-2xl)' },
       phone: { customCss: 'flex-direction: column; gap: var(--so-space-xl)' }
     } }, [
-      b.el('facts', 'dl', { name: 'Visit details', when: { $entry: 'field.practical' } as never, collapseEmpty: true, styles: {
+      b.el('facts', 'dl', { name: 'Visit details', collapseEmpty: true, styles: {
         base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.reading'), customCss: 'flex: 5 1 0; min-width: 0' },
         phone: { customCss: 'flex: auto' }
-      } }, [details]),
+      } }, [audience, details]),
       b.el('account', 'div', { name: 'About the session', when: { $entry: 'body' } as never, styles: {
         base: { textStyle: tok('text.lead'), customCss: 'flex: 7 1 0; min-width: 0; max-width: 29em' },
         phone: { customCss: 'flex: auto' }
