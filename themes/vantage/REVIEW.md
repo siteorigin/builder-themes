@@ -104,3 +104,34 @@ author's approval; each is open at Gate B. Revision: the repair-02 commits on `t
 - The brief's Journeys still name the businesses the kits were first briefed as (BRIEF Progress, open row).
 - Foundation's own split hero and testimonials overlap on a mixed host (design round two R6-11): Foundation's, not
   Vantage's, recorded for the author.
+
+## Delegated refinements, repair-03 (2026-12-14)
+
+Made unattended on the instructions that followed the in-app review (App 01, findings A1-01 to A1-17), within the
+brief's scope. None is the author's approval; each is open at Gate B. Revision: the repair-03 commits on
+`theme/vantage` after `c98c56b8f`. A1-07 (the two schools' businesses against the brief's Journeys) is the author's
+decision and is not touched here.
+
+| ID | Refinement and scope | Rationale | Alternative considered |
+|---|---|---|---|
+| R26 | **Each fact is said once, by what sells it.** A price, time, fee, run size or delivery term lives on the entry or the page that sells it; other pages send people there with a short decision. Morrow's dated rides are on Rides alone (Home's calendar is gone, its row says where the times are) and a week that runs as usual is not listed again; Kestrel's packages, their prices and delivery terms are on Packages alone (Home has a band to compare them, Hire's question links there); each course's and class's fee is on its entry alone; Book printing's run sizes and prices are the Services table alone; entry bodies no longer repeat their own price; the header's practical line is a place, never hours; reply times are on the form's page | App 01 A1-01 to A1-04: one ordinary edit, saved and exported, left a second, stale price or time on another page in every kit | Bind both copies to one source (an events or packages collection connected in two places): more for an owner to learn, and a plan's inclusions and a calendar's exceptions do not map onto a collection's fields |
+| R27 | **A rename reaches every page.** The footer's name is the site's name exactly and the footer sets the sign-off's full stop itself (none after a name that ends in one); the search page's heading and every page and site description no longer write the name in as text | A1-05: Studio follows a label that is the name; `{siteName}.` and expanded copy kept the old name | Leave the stop in the name and ask Studio to strip punctuation, a change to Studio's rule for every theme |
+| R28 | **An arrival carries its next step.** `intro.page` has an optional button beside its description. Service and course pages use the split arrival: name and price or time on the left, summary and the entry's next step on the right, in the first screen on a phone; the step no longer waits after the prose. Each directory page's arrival carries the kit's action, so an empty list sits under a working button. The page each header action leads to (quote, enrol, book) leaves the menu, so a phone's menu does not offer it twice | A1-12, A1-13, A1-17 | A next-step band after the list: still below the fold on a phone, and still a second introduction |
+| R29 | **Kestrel is hired by the day,** as the brief says (packages, sound and lighting); Sound states its room sizes (up to 100, or 200 seated) and its row says "Up to 200 guests"; the date form asks how many guests and takes the package or items in words | A1-08 and BRIEF Journeys ("Hire rates are per day") | Keep evening rates beside daily power and staging, which the review found inconsistent with the brief |
+| R30 | **Morrow times each job and asks, never books.** Each workshop entry's fact is its time (While you wait, Same day, Two days, About a week), shown beside its price in both menus and under its name on its page; the workshop's arrival no longer promises same-day work for everything; every action is "Arrange a service" to the request form, which says nothing is booked until the shop confirms | A1-09; BRIEF: "A request is never called a booking" | A footnote of exceptions under the menu, which a visitor reads after the promise |
+| R31 | **Fee pages are policy.** Common Tongue's and The Saturday School's Fees list what every fee covers, how two combine ($40 off the second course; $30 off a second class on the same morning, the same totals as before) and free places or the open evening, as directory rows with the figure in the circle | A1-03: "Make fee policy describe inclusions, concessions and combinations" | A table of current fees by course, which repeats every entry's fee |
+| R32 | **A row with no excerpt reads as finished.** A directory row with nothing for its white column (a new entry without an excerpt) shows its note there; the note field's help names the Excerpt | A1-11 | Collapse the row's white column, which broke the continuous mist column |
+| R33 | **An upright opening picture stands beside the words.** A portrait picture in the Horizon format takes the beside layout, where its height has room; the Detail's label says it is a close-up of the picture, and its help says to change or remove it with the picture | A1-14 | Keep the horizon crop and rely on the warning, which left a fifth of the picture |
+| R34 | **Patterns for a second business:** Course comparison, Service menu with times, Hire by room size and Fee policy, each made of Vantage's directory, menu and statement band | A1-15: Insert taught only a printer | Rewrite the manifest defaults for a school, which would swap one business for another |
+| R35 | **Empty is honest.** A price menu with nothing listed drops its note; Saturday's Home band asks who the class is for rather than inviting a trial of classes that may not be listed | A1-10 | Hide whole sections when a list is empty: Studio gives a component no reliable signal that its list is connected and empty |
+
+**Open after repair-03.**
+
+- A1-07: the brief's Journeys against the built schools (the author's decision).
+- A1-16: `--shop-samples` on the showcase fails for any theme whose default kit has no sample shop (Foundation fails the
+  same way; Barrow, whose kit declares one, passes): the shared showcase links sample products and collections that only
+  a kit's sample shop gives pages. Foldwell has no `/shop` although the brief names one.
+- Studio gaps carried over: a kit cannot connect a form's choices to a collection; an empty list's line cannot link.
+- Foldwell's Services page keeps its book-printing table when every service is withdrawn: it is page content, which an
+  owner who stops printing books removes.
+- The showcase's embed fixtures name made-up cal.com accounts; they load only when a visitor presses Show.
