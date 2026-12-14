@@ -1,186 +1,144 @@
-/**
- * The Saturday School, art and garden classes for children and adults, in Orchard. The art room's long table opens the
- * site with a thumb pressing a pinch pot on its edge; the classes are one directory, each row its name, its day and
- * time, and its ages, read from the class's own entry, then the term's fees. A parent's first job is to find a class
- * for their child's age and a time they can make; the second is to book.
- */
-import type { SiteKit } from '@catalogue/content';
+/** Adult short courses in Orchard. Dates, prerequisites, materials and sheets travel with the course. */
+import type { KitCollection, SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages } from './shared';
 import { connectList, offerCollection, TIMETABLE_ROW } from './offers';
 
 const EMAIL = 'hello@saturdayschool.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
-/** What the class list says with no class published: where to ask instead. */
-const EMPTY = 'No classes are listed for this term yet. Write to us from the Book a place page and we’ll tell you what is coming.';
+const ASK = 'Ask about a place';
+const EMPTY = 'No dates are listed yet. Tell us what you’d like to learn on the Ask about a place page.';
 
-/**
- * This term's classes, kept once in the Classes collection: the directory on Home and on Classes lists them, and each
- * has its own page with who it is for, when and where it runs, what a term costs and the way to book. Nothing else on
- * the site repeats a class's name, ages or time, so an edit to the entry is the whole edit. No teacher is named: the
- * field stays empty.
- */
-const TERM = [
-  { id: 'en_clay', slug: 'clay', title: 'Clay', level: 'Ages 5 to 11', when: 'Saturdays, 9.30 am', place: 'The art room', fee: '$120 a term', closeUp: 'saturday-thumbprint', picture: 'saturday-pinch',
-    excerpt: 'Pinch pots, coil pots and tiles, fired in our kiln and taken home at the end of term.',
-    body: ['Aprons, tools and clay are provided.'] },
-  { id: 'en_painting', slug: 'painting-and-drawing', title: 'Painting and drawing', level: 'Ages 7 to 14', when: 'Saturdays, 11 am', place: 'The art room', fee: '$120 a term', closeUp: '', picture: '',
-    excerpt: 'Looking closely and drawing what is there, then colour, in pencil, ink and watercolour.',
-    body: ['Children can make a morning of it with a second class: the Fees page says how.'] },
-  { id: 'en_garden', slug: 'garden-club', title: 'Garden club', level: 'Ages 5 to 11', when: 'Saturdays, 9.30 am', place: 'The garden behind the hall', fee: '$120 a term', closeUp: '', picture: 'saturday-garden',
-    excerpt: 'Sowing, planting and picking in the raised beds behind the hall, whatever the weather.',
-    body: ['Garden club has six raised beds, a shed of child-sized tools and a water butt. What the children grow, they take home.', 'Bring clothes that can get muddy; we have wellies.'] },
-  { id: 'en_watercolour', slug: 'evening-watercolour', title: 'Evening watercolour', level: 'Adults', when: 'Thursdays, 7 to 9 pm', place: 'The art room', fee: '$150 a term', closeUp: '', picture: 'saturday-painting',
-    excerpt: 'A quiet two hours on a Thursday, for beginners and for those coming back to it.',
-    body: ['With tea at the break. Paper and paints are provided.'] }
+// Courses choose a person by entry ID. The profile lists the courses that point back to it.
+const TUTORS = [
+  { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', excerpt: 'I demonstrate each movement slowly, then work alongside you. We stop halfway through to look at how the shape has changed.' },
+  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', excerpt: 'We start with a close look at something from the garden. I bring a work in progress so you can see the awkward middle stages too.' }
+];
+const PEOPLE: KitCollection = {
+  key: 'tutors',
+  settings: {
+    name: 'Tutors', singularName: 'Tutor', route: '/tutors/', kind: 'structured',
+    description: 'Introduce each tutor in Excerpt. Set who teaches each course on the course itself.',
+    pages: { detail: true, archive: false }
+  },
+  entryLayout: 'tutor',
+  entries: TUTORS.map((t) => ({ ...t, publishedAt: '2026-11-01', draft: false }))
+};
+
+const SESSIONS = [
+  {
+    id: 'en_wheel', slug: 'wheel-throwing-for-beginners', title: 'Wheel-throwing for beginners',
+    level: 'No experience needed', when: '16 Jan 2027, 10 am', place: 'Pottery room', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
+    excerpt: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.',
+    body: 'Start by centring the clay with both hands. Open the centre and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
+    sheet: 'At your next wheel session\n\n1. Brace your elbows and centre a small ball of clay. Look for a still outline as it turns.\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
+  },
+  {
+    id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolour landscapes',
+    level: 'No experience needed', when: '23 Jan 2027, 2 pm', place: 'Art room', duration: '2 hours', fee: '$45', tutor: 'en_nora',
+    picture: 'saturday-painting',
+    excerpt: 'Paint a view across the fields in three washes. Paper, paints and brushes are included.',
+    body: 'Choose a view from the photographs on the table or bring one of your own. Paint the same scene twice, changing the light the second time.',
+    sheet: 'Try the same view in different weather\n\n1. Draw a low horizon on two rectangles of paper.\n2. Wet the first sky. Add a line of blue at the top and let it spread. Leave the second sky dry and paint around the clouds.\n3. Let both skies dry. Add distant hills in a pale wash and the nearest field in a stronger one.\n\nWhich sky feels further away?'
+  },
+  {
+    id: 'en_pinch', slug: 'pinch-pots', title: 'Pinch pots with lids',
+    level: 'Bring basic hand-building skills', when: '30 Jan 2027, 10 am', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
+    picture: 'saturday-pinch', closeUp: 'saturday-thumbprint',
+    excerpt: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included.',
+    body: 'Work on the two halves side by side, testing the fit while the rims are still soft. Mark the lid so it sits the same way each time you put it back.',
+    sheet: 'Check the fit of a lid\n\n1. Roll two equal balls of clay. Pinch each into a low bowl, turning it between pinches.\n2. Trace the first rim on paper. Compare the second rim against the tracing.\n3. Rest the halves together. Mark the join with a thumbprint across both edges.\n\nDraw the lid in profile and mark where it rocks.'
+  },
+  {
+    id: 'en_salads', slug: 'salad-gardening', title: 'Salads on a windowsill',
+    level: 'No experience needed', when: '6 Feb 2027, 10 am', place: 'Garden behind the hall', duration: '2 hours', fee: '$35', tutor: 'en_nora',
+    picture: 'saturday-garden',
+    excerpt: 'Sow a tray of salad leaves to take home. Seeds, compost, labels and a tray are included.',
+    body: 'Compare seedlings in the raised beds before you sow. Try different spacings in each half of the tray and keep a record of what comes up.',
+    sheet: 'A windowsill growing log\n\nLabel each row with the variety and sowing date. Set the tray in a bright spot. Check the compost each morning and water gently when the surface feels dry.\n\nFirst shoots appeared on __________\nFirst true leaves appeared on __________\nThe row with more space looked __________\n\nWhich spacing will you try next?'
+  }
 ];
 
-/** The rows a disconnected directory shows: each class, its name leading to its page. */
-const CLASSES = TERM.map((c, i) => ({
-  id: `class-${i + 1}`, icon: 'palette', title: c.title, note: c.level, fact: c.when,
-  image: c.closeUp ? sampleImage(c.closeUp, 'A clay pinch pot with thumbprints') : NO_IMAGE, description: c.excerpt, linkLabel: '', link: { type: 'entry', target: c.id }
-}));
-
-const CLASS_LIST = offerCollection({
-  key: 'classes',
-  name: 'Classes',
-  singularName: 'Class',
-  route: '/classes/',
-  kind: 'course',
-  description: 'This term’s classes, each with who it is for, when it runs and what a term costs.',
-  entries: TERM.map((c) => ({
-    entryId: c.id,
-    title: c.title,
-    slug: c.slug,
-    draft: false,
-    excerpt: c.excerpt,
-    ...(c.picture ? { featuredImage: sampleRef(c.picture) } : {}),
-    values: { level: c.level, when: c.when, place: c.place, duration: '10 weeks', fee: c.fee, tutor: '', ...(c.closeUp ? { closeUp: sampleRef(c.closeUp) } : {}), next: pageLink('book'), nextLabel: 'Book a place' },
-    body: c.body
+const COURSES = offerCollection({
+  key: 'courses', name: 'Courses', singularName: 'Course', route: '/courses/', kind: 'course',
+  description: 'One entry per dated session. In Excerpt, say what you make and which materials are included.',
+  entries: SESSIONS.map((s) => ({
+    entryId: s.id, title: s.title, slug: s.slug, draft: false, excerpt: s.excerpt, body: [s.body],
+    ...(s.picture ? { featuredImage: sampleRef(s.picture) } : {}),
+    values: {
+      level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
+      ...(s.closeUp ? { closeUp: sampleRef(s.closeUp) } : {}),
+      next: pageLink('contact'), nextLabel: ASK
+    }
   }))
 });
 
+const rows = SESSIONS.map((s) => ({
+  id: s.slug, icon: 'palette', title: s.title, note: s.level, fact: s.when, description: s.excerpt,
+  image: s.closeUp ? sampleImage(s.closeUp) : NO_IMAGE, linkLabel: '', link: { type: 'entry', target: s.id }
+}));
+
 export const SATURDAY_KIT: SiteKit = siteKit(
   {
-    id: 'saturday-school',
-    name: 'The Saturday School',
-    description: 'Art and garden classes for children and adults: the classes by age, Saturday’s timetable, the term’s fees, what to expect on a first visit and a booking form.',
+    id: 'saturday-school', name: 'The Saturday School',
+    description: 'Local Saturday courses for adults. Compare dates, materials and prerequisites, meet a tutor, download a practice sheet and ask about a place.',
     siteTypes: ['community', 'business'],
-    tags: ['classes', 'art school', 'children', 'workshops', 'community', 'education', 'booking', 'timetable'],
+    tags: ['adult education', 'short courses', 'pottery', 'watercolour', 'gardening', 'workshops', 'tutors'],
     sampleSiteName: 'The Saturday School',
-    siteDescription: 'Art and garden classes for children and adults in St Anne’s Hall.',
+    siteDescription: 'Hands-on Saturday courses for adults, with dates, tutors and practice sheets.',
     variation: 'orchard',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Clay, painting and garden classes on Saturday mornings, and watercolour for adults.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Choose a practical short course and see what you’ll make.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: '',
-          heading: 'Saturday mornings,',
-          turn: 'muddy hands.',
-          lead: 'Clay, painting and gardening for children from five, and a quiet watercolour evening for adults, in St Anne’s Hall and its garden.',
-          primaryLabel: 'Book a place',
-          primaryLink: pageLink('book'),
-          secondaryLabel: 'Find a class',
-          secondaryLink: pageLink('classes'),
-          image: sampleImage('saturday-horizon'),
-          detail: sampleImage('saturday-pinch'),
-          // Shown only when the pictures are taken away: who the classes are for, as the class list says.
-          detailFact: 'Ages 5 to adult',
-          pictureFormat: 'horizon'
+          eyebrow: '', heading: 'Learn something', turn: 'on Saturday.',
+          lead: 'Short courses for adults at St Anne’s Hall.',
+          primaryLabel: 'Find a course', primaryLink: pageLink('courses'), secondaryLabel: '', secondaryLink: NONE,
+          image: sampleImage('saturday-pinch'), detail: sampleImage('saturday-thumbprint'), detailFact: 'Adults', pictureFormat: 'horizon'
         }),
-        // The first choice straight under the opening, as Foldwell's: no heading or introduction of its own, so the first row
-        // is in the first screen (app review A1-13). The rows are the page's second level, under the opening's title.
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: CLASSES, visual: 'pictures' }), 'classes', TIMETABLE_ROW, { empty: EMPTY }),
-        // An offer that holds with any classes listed, or none: ask, and we suggest one (app review A1-10). The free first
-        // session is said once, on the page that books it.
-        b.place('cta.banner', { eyebrow: '', heading: 'Not sure which class?', turn: 'Ask us, then try one.', lead: 'Tell us who it’s for and the Saturdays you can make, and we’ll suggest a class to try before you book the term.', primaryLabel: 'Ask about a place', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE })
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { empty: EMPTY }),
+        b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Read how each tutor runs a session and see their upcoming courses.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
-      kitPage({ key: 'classes', title: 'Classes', route: '/classes/', description: 'Clay, painting, garden club and evening watercolour, with days, times and fees.' }, (b) => [
-        intro(b, { heading: 'Classes,', turn: 'for children and adults.', lead: 'Small groups, with a teacher and a helper in every class. Each class’s day, time and fee are on its page.', actionLabel: 'Book a place', actionLink: pageLink('book') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: CLASSES, visual: 'pictures' }), 'classes', TIMETABLE_ROW, { empty: EMPTY }),
-        b.place('content.media', {
-          eyebrow: '',
-          heading: 'A garden behind the hall',
-          // The garden's picture and a way to Garden club; what the club does is on its own page.
-          body: [para('Raised beds, a shed of child-sized tools and a water butt, behind St Anne’s Hall.')],
-          marker: 'none',
-          points: [],
-          image: sampleImage('saturday-garden'),
-          caption: '',
-          actionLabel: '',
-          actionLink: NONE,
-          linkLabel: 'Garden club',
-          link: { type: 'entry', target: 'en_garden' }
-        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
+      kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
+        intro(b, { heading: 'Courses for adults.', turn: 'What will you make?', lead: 'Check the date and the skills you’ll need below. Open a course for its fee, tutor and take-home sheet.', actionLabel: ASK, actionLink: pageLink('contact') }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { empty: EMPTY }),
+        b.place('faq.list', { eyebrow: '', heading: 'Before you come', lead: '', items: faqs(
+          ['How do I pay?', 'We send payment details when we offer you a place. Each course lists its own fee and materials.'],
+          ['Can I change dates?', 'Reply to your confirmation email. We’ll check whether the course runs again and whether there’s room to move.']
+        ) }, muted)
       ]),
-      // The fee policy: what every fee covers, two classes on one morning, and free places. Each class's own fee is on its
-      // page alone, beside its day and time, so a changed fee is one edit (app review A1-03).
-      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term’s fee covers, two classes on one morning, and free places.' }, (b) => [
-        intro(b, { heading: 'Fees.', turn: 'Paid by the term.', lead: 'Each class’s fee is on its page, beside its day and time. If the cost would keep your child away, ask us about a free place.' }),
-        b.place('features.grid', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { id: 'f1', icon: 'palette', image: NO_IMAGE, title: 'Every fee covers', note: '', fact: '', description: 'All the materials, firing in our kiln, and aprons and wellies to borrow.', linkLabel: 'See the classes', link: pageLink('classes') },
-            { id: 'f2', icon: 'calendar', image: NO_IMAGE, title: 'Two classes on one morning', note: 'For children', fact: '$30 off', description: 'Two classes one after the other on the same Saturday, with a supervised break between them, and the second costs $30 less than its fee.', linkLabel: 'Ask for both', link: pageLink('book') },
-            { id: 'f3', icon: 'heart', image: NO_IMAGE, title: 'Free places', note: '', fact: '', description: 'Two in every class each term, no questions asked. Mention it when you book.', linkLabel: '', link: NONE }
-          ],
-          visual: 'pictures'
-        }),
-        b.place('faq.list', {
-          eyebrow: '',
-          heading: 'Before the first Saturday',
-          lead: '',
-          items: faqs(
-            ['Do parents stay?', 'For children under seven, one grown-up stays in the hall. Older children can be dropped off.'],
-            ['What should they wear?', 'Clothes that can get muddy. We have aprons, and wellies for garden club.']
-          )
-        }, muted)
+      kitPage({ key: 'tutors', title: 'Tutors', route: '/tutors/', description: 'How the tutors teach and which courses they lead.' }, (b) => [
+        intro(b, { heading: 'Meet the tutors.', turn: 'How we teach.', lead: 'Choose a name to see what a session with that tutor is like and when you can join them.', actionLabel: 'All courses', actionLink: pageLink('courses') }),
+        connectList(b, b.place('features.grid', {
+          eyebrow: '', heading: '', lead: '', visual: 'none',
+          items: TUTORS.map((t) => ({ id: t.slug, title: t.title, description: t.excerpt, link: { type: 'entry', target: t.entryId }, linkLabel: '' }))
+        }), 'tutors', { title: 'title', description: 'excerpt', link: 'entryLink' }, { empty: 'No tutors are listed yet. See Courses for current dates.' })
       ]),
-      kitPage({ key: 'book', title: 'Book a place', route: '/book/', inMenu: false, description: 'Ask for a place in a class, or a first session to try.' }, (b) => [
-        intro(b, { heading: 'Book a place.', turn: 'The first session is free.', lead: 'Book it, or the whole term. Nothing is paid until after the first session, and we confirm every place by email.' }),
+      kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
+        intro(b, { heading: 'Ask about a place.', turn: 'Which Saturday?', lead: 'Give us the course name and date, or tell us what you’d like to learn. We’ll check for space and reply by email. A request doesn’t reserve a place.' }),
         b.place('contact.form', {
-          eyebrow: '',
-          heading: 'The class',
-          lead: '',
-          directHeading: 'Or write to us',
-          direct: direct(EMAIL),
+          eyebrow: '', heading: 'Your enquiry', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            // A class is named in words, as the class list names it: a fixed list here would go on offering a class the
-            // list has renamed or withdrawn.
-            field('Which class?', 'class', 'text', { required: true, hint: 'As the class list names it. For a two-class morning, name both.' }),
-            field('What would you like?', 'booking', 'choice', { required: true, options: choices('A free first session', 'The whole term') }),
-            field('Child’s first name and age', 'child', 'text', { hint: 'Leave blank for an adult class.' }),
-            field('Anything we should know?', 'message', 'textarea', { hint: 'Allergies, or anything that would help your child settle in.' })
+            field('Course or subject', 'course', 'text', { required: true }),
+            field('Preferred date', 'date', 'date', { minDate: 'today' }),
+            field('What would you like to ask?', 'message', 'textarea', { hint: 'Tell us about your experience if you’re unsure where to start.' })
           ],
-          submitLabel: 'Ask for a place',
-          successMessage: 'Thank you. We’ll confirm the place by email within two days.',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to arrange the place and keep your child safe in class. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
+          submitLabel: 'Send enquiry', successMessage: 'Thank you. We’ll check for space and reply by email.',
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry. ' }, { text: 'How we use your details', link: pageLink('privacy') }] }]
         }),
         b.place('contact.visit', {
-          eyebrow: '',
-          heading: 'Where we are',
-          lead: '',
-          address: 'St Anne’s Hall\nOrchard Road',
-          directionsLabel: '',
-          directionsLink: NONE,
-          access: 'Step-free into the hall and the garden. A changing table in the cloakroom.',
-          hoursHeading: '',
-          hours: [],
-          notice: '',
-          actionLabel: '',
-          actionLink: NONE
+          eyebrow: '', heading: 'Where we meet', lead: '', address: 'St Anne’s Hall\nOrchard Road',
+          directionsLabel: '', directionsLink: NONE, access: 'Step-free into the hall and garden.', hoursHeading: '', hours: [], notice: '', actionLabel: '', actionLink: NONE
         }, muted)
       ]),
-      ...visitorPages({ search: 'Find a class, a time or an answer about fees.', purpose: 'When you book we use your details to hold the place and to contact you about your child during the term.', email: EMAIL })
+      ...visitorPages({ search: 'Find courses, tutors and practice sheets.', purpose: 'We use your course and date to check for a place and reply to your enquiry.', email: EMAIL })
     ],
-    collections: [CLASS_LIST]
+    collections: [PEOPLE, COURSES]
   },
   {
-    header: header('Art and garden classes at St Anne’s Hall, Orchard Road.', 'Book a place', 'book'),
-    footer: footer({ tagline: 'Muddy hands welcome.', contact: [{ label: 'St Anne’s Hall, Orchard Road', link: { type: 'page', target: '@page:book' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    header: header('Practical short courses for adults', ASK, 'contact'),
+    footer: footer({ tagline: 'Made by hand.', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );

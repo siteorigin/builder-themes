@@ -35,12 +35,13 @@ export const SERVICE_FIELDS = {
 };
 
 export const COURSE_FIELDS = {
-  level: text('Level or age', 'Who it is for, such as “A1” or “Ages 5 to 11”: over its name on its page. In a directory a short code such as A1 can stand in the circle; a phrase is a line under the name. The row’s explanation beside the name is the entry’s Excerpt (Cards and lists → Excerpt).'),
-  when: text('When', 'When it runs, in a few words, such as “Tuesdays, 7 to 8.30 pm”: in bold under its name on its page.'),
-  place: text('Where', 'Such as “Room 1, 12 Chapel Street”.'),
-  duration: text('How long', 'Such as “10 weeks”.'),
-  fee: text('Fee', 'What it costs, such as “$180 a term”.'),
-  tutor: text('Tutor', 'Who teaches it. Leave it empty while nobody is named.'),
+  level: text('Prerequisites', 'Skills needed, or “No experience needed”. In Cards and lists → Excerpt, describe what you make and the materials included.'),
+  when: text('When', 'Date, year and start time, such as “16 Jan 2027, 10 am”. Shown in both directories and in bold on the course page.'),
+  place: text('Where', 'The room or meeting point.'),
+  duration: text('How long', 'Such as “3 hours”.'),
+  fee: text('Fee', 'The full session fee, including materials.'),
+  tutor: { type: 'reference', collection: 'tutors', label: 'Tutor', description: 'Choose a tutor. This course also appears on their page.' },
+  sheet: { ...text('Take-home sheet', 'Practice notes shown on this course and saved as a text file. Leave blank to omit the sheet.'), multiline: true },
   closeUp,
   ...next
 };
@@ -99,8 +100,5 @@ export const SERVICE_ROW = { title: 'title', note: 'field.note', fact: 'field.fa
  */
 export const MENU_ROW = { category: 'field.note', name: 'title', price: 'field.price', description: 'excerpt', tags: 'field.fact', actionLink: 'entryLink' };
 
-/**
- * A directory row read from a class whose ages are a phrase: when it runs, then who it is for, under its name, so one
- * row answers whether a child can come and when; its close view in the circle.
- */
+/** The date and prerequisites stay visible together, even when the circle holds a close view. */
 export const TIMETABLE_ROW = { title: 'title', fact: 'field.when', note: 'field.level', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };

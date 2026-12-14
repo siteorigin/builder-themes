@@ -7,6 +7,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
+import { connectList, TIMETABLE_ROW } from '../kits/offers';
 import { archiveLoop, neighbours, TAP_TARGET } from './parts';
 
 /**
@@ -41,10 +42,12 @@ export const ARTICLE_LAYOUT = collectionLayout(
 );
 
 /** One fact of an entry's own, as a term and its value, shown only while the entry gives it. */
-const fact = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], id: string, term: string, field: string) =>
+const fact = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], id: string, term: string, field: string, linked = false) =>
   b.el(id, 'div', { name: term, when: { $entry: field } as never, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 4fr) minmax(0, 8fr)', columnGap: tok('space.md'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, phone: { gridTemplate: 'minmax(0, 1fr)', rowGap: tok('space.2xs') } } }, [
     b.text(`${id}-term`, 'dt', term, { name: `${term} label`, styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'margin: 0; font-weight: 600' } }),
-    b.text(`${id}-value`, 'dd', { $entry: field } as never, { name: term, styles: { textStyle: tok('text.body'), customCss: 'margin: 0; font-variant-numeric: tabular-nums' } })
+    linked ? b.el(`${id}-value`, 'dd', { name: term, styles: { customCss: 'margin: 0' } }, [
+      b.rich(`${id}-links`, { $entry: `${field}.links` }, { name: 'Profile links' })
+    ]) : b.text(`${id}-value`, 'dd', { $entry: field } as never, { name: term, styles: { textStyle: tok('text.body'), customCss: 'margin: 0; font-variant-numeric: tabular-nums' } })
   ]);
 
 /**
@@ -75,16 +78,12 @@ export const SERVICE_LAYOUT = collectionLayout(
   }
 );
 
-/**
- * A course or a class: its name with when it runs in the bold turn and its level in the disc (with no picture), then
- * the facts a person decides by (level, where, how long, the fee, who teaches it) as a short list and its description;
- * the way to ask for a place is the arrival's button. Reads the Vantage course fields: level, when, place, duration, fee, tutor, next, nextLabel.
- */
+/** A dated course. The tutor is a reference and the optional practice sheet comes from the course itself. */
 export const COURSE_LAYOUT = collectionLayout(
   {
     id: 'course',
     name: 'Course or class',
-    description: 'An inner page for one course: its level or ages over its name, with when it runs in bold under it, its summary and the way to ask for a place beside them, and its picture in a disc on the opening’s edge; then its place, length, fee and tutor as a short list and its description.',
+    description: 'An inner page for one course: its prerequisites over its name, with when it runs in bold under it, its summary and the way to ask for a place beside them, and its picture in a disc on the opening’s edge; then its place, length, fee and linked tutor, its description and a take-home sheet.',
     tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
     target: 'entry',
     kind: 'structured'
@@ -95,10 +94,50 @@ export const COURSE_LAYOUT = collectionLayout(
       fact(b, 'place', 'Where', 'field.place'),
       fact(b, 'duration', 'How long', 'field.duration'),
       fact(b, 'fee', 'Fee', 'field.fee'),
-      fact(b, 'tutor', 'Tutor', 'field.tutor')
+      fact(b, 'tutor', 'Tutor and courses', 'field.tutor', true)
     ]);
-    const content = column(b, [facts, b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })]);
+    const sheet = b.place('block.download', {
+      heading: 'Take-home sheet', headingLevel: 'h2', files: [], sheetTitle: { $entry: 'title' }, sheet: { $entry: 'field.sheet' }
+    }, { variant: { tone: 'muted' } });
+    // Continue the arrival’s split. A narrow screen puts the sheet after the session details.
+    const details = b.el('details', 'div', {
+      name: 'Session details', collapseEmpty: true,
+      styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.reading') } }
+    }, [facts, b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })]);
+    const content = b.el('content', 'div', {
+      name: 'Course information', collapseEmpty: true,
+      styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } }
+    }, [
+      b.el('measure', 'div', {
+        name: 'Session and practice', collapseEmpty: true,
+        styles: {
+          base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', gap: tok('grid.gutter'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
+          tablet: { gridTemplate: 'minmax(0, 1fr)' }
+        }
+      }, [details, b.el('practice', 'div', { name: 'Practice sheet', when: { $entry: 'field.sheet' } }, [sheet])])
+    ]);
     return [b.el('course', 'article', { name: 'Course' }, [intro, content, neighbours(b)])];
+  }
+);
+
+// Tutors are made first so a course can choose one. Read the later collection by its project ID.
+export const TUTOR_LAYOUT = collectionLayout(
+  {
+    id: 'tutor', name: 'Tutor and courses', target: 'entry', kind: 'structured',
+    description: 'A tutor’s introduction and the dated courses that name them as tutor.',
+    tags: ['tutor', 'courses', 'profile', 'teaching']
+  },
+  (b) => {
+    const intro = b.place('intro.page', {
+      eyebrow: 'Tutor', heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' },
+      detail: { $entry: 'featuredImage' }, showBreadcrumbs: true,
+      actionLabel: 'All courses', actionLink: { type: 'page', target: '@page:courses' }
+    }, { variant: { tone: 'muted', layout: 'split' } });
+    const profile = column(b, [b.rich('body', { $entry: 'body' }, { name: 'About the tutor', when: { $entry: 'body' } })]);
+    const courses = connectList(b, b.place('features.grid', {
+      eyebrow: '', heading: 'Courses with this tutor', lead: '', items: [], visual: 'pictures', relatedSlug: { $entry: 'slug' }
+    }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { empty: 'No dates are listed yet.' });
+    return [intro, profile, courses, neighbours(b)];
   }
 );
 
@@ -163,4 +202,4 @@ export const DIRECTORY_LAYOUT = collectionLayout(
   }
 );
 
-export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, COURSE_LAYOUT, DIRECTORY_LAYOUT];
+export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];
