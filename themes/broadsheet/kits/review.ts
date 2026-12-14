@@ -170,11 +170,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         // The front page is the current issue's cover opened out across the first screen: its red, its bridge drawn on to
-        // the page's edges, and the newest lead essay as its cover line, the page's h1.
+        // the page's edges, and the newest lead essay as its cover line, the page's h1. The issue's title in the strap is
+        // plain text (the Cover's default), so the lead stays the one title there; with no lead published it becomes the
+        // cover line and the h1 itself.
         b.place('blog.featured', {
           eyebrow: 'Issue 14, Winter 2026',
           heading: 'Crossings',
-          headingLevel: 'h2',
           titleLevel: 'h1',
           lead: '',
           coverImage: sampleImage('crossings-bridge'),

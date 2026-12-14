@@ -402,19 +402,26 @@
 											]
 										},
 										{
-											"kind": "link",
+											"kind": "element",
 											"id": "issueTitle",
+											"tag": "div",
 											"link": {
 												"$item": "link"
 											},
-											"label": {
-												"$item": "title"
-											},
-											"appearance": "plain",
 											"when": {
 												"$item": "link"
 											},
-											"itemHeading": true
+											"children": [
+												{
+													"kind": "text",
+													"id": "issueTitle-text",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												}
+											]
 										},
 										{
 											"kind": "text",

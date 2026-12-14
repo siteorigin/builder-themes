@@ -188,6 +188,134 @@
 			"sampleDefault": true
 		}
 	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "offer",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "element",
+													"id": "run",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "dates",
+															"tag": "span",
+															"text": {
+																"$item": "unit"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "extra",
+															"tag": "span",
+															"text": {
+																"$item": "qualifier"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "price",
+													"tag": "p",
+													"text": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
