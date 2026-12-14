@@ -308,6 +308,69 @@
 		else delete problems[i];
 	}
 
+	// A closed dropdown shows its answer on one line. An answer too long for it is written out in full under it, so the
+	// visitor reads what they chose without opening it again; screen readers hear it from the dropdown itself.
+	let chosen = $state({});
+	let ruler;
+	// Whether a choice's label is wider than the closed dropdown's room for it, in the dropdown's own type. The browser
+	// keeps a few pixels of its own inside the padding, so a label within them of the edge counts as cut short too.
+	function cutShort(select, label) {
+		ruler ??= document.createElement('canvas').getContext('2d');
+		if (!ruler) return false;
+		const style = getComputedStyle(select);
+		const spacing = parseFloat(style.letterSpacing) || 0;
+		ruler.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+		const text = style.textTransform === 'uppercase' ? label.toLocaleUpperCase() : style.textTransform === 'lowercase' ? label.toLocaleLowerCase() : label;
+		// A browser whose canvas cannot space letters has them added by hand.
+		let spaced = 0;
+		if ('letterSpacing' in ruler) ruler.letterSpacing = `${spacing}px`;
+		else spaced = spacing * [...text].length;
+		const room = select.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
+		return ruler.measureText(text).width + spaced > room - 6;
+	}
+	// Reads a dropdown's answer again whenever it may have changed or lost room: a choice, the form cleared, its choices
+	// edited, a new width, the fonts arriving, and an answer given back by the draft keeper (which picks it with no event)
+	// on Back or on arriving at the page again, which happens after afterNavigate and before the next frame.
+	const readers = new Set();
+	afterNavigate(() => readers.forEach((read) => read()));
+	const readBack = (i) => (select) => {
+		let frame = 0;
+		let gone = false;
+		const read = () => {
+			if (gone) return;
+			const option = select.selectedOptions[0];
+			const label = option?.value ? option.label.trim() : '';
+			const shown = label && cutShort(select, label) ? label : '';
+			if (chosen[i] !== shown) chosen[i] = shown;
+		};
+		const later = () => {
+			cancelAnimationFrame(frame);
+			if (!gone) frame = requestAnimationFrame(read);
+		};
+		const sized = new ResizeObserver(later);
+		const edits = new MutationObserver(later);
+		const form = select.form;
+		sized.observe(select);
+		edits.observe(select, { childList: true, subtree: true, characterData: true });
+		select.addEventListener('change', read);
+		form?.addEventListener('reset', later);
+		window.addEventListener('pageshow', later);
+		document.fonts?.ready.then(later);
+		readers.add(later);
+		later();
+		return () => {
+			gone = true;
+			cancelAnimationFrame(frame);
+			sized.disconnect();
+			edits.disconnect();
+			select.removeEventListener('change', read);
+			form?.removeEventListener('reset', later);
+			window.removeEventListener('pageshow', later);
+			readers.delete(later);
+			delete chosen[i];
+		};
+	};
+
 	// An email address pasted with a space at either end would fail the browser's check, so the field drops it when
 	// the visitor moves on. Only the ends: the address's own case and characters are left as typed.
 	function trimmed(i, event) {
@@ -447,6 +510,7 @@
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			oninput={(event) => edited(i, event)}
+			{@attach readBack(i)}
 		>
 			<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
 			<option value="">{field.placeholder || text().formChoose}</option>
@@ -454,6 +518,7 @@
 				<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
 			{/each}
 		</select>
+		{#if chosen[i]}<span class="so-form__chosen" aria-hidden="true">{chosen[i]}</span>{/if}
 	{:else if field.type === 'file'}
 		<input
 			class={['so-form__control', so_o?.field]}
@@ -1102,6 +1167,15 @@
 		cursor: inherit;
 	}
 	.so-form__hint { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-form-muted); }
+	/* The whole of an answer its closed dropdown cuts short, on the lines under it: the answer itself, so in the
+	   field's own ink, where the hint is quiet. */
+	.so-form__chosen {
+		display: block;
+		margin-block-start: var(--so-space-2xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
 	.so-form__error { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: var(--so-text-h3-weight); color: var(--so-form-error); }
 	:where(.so-form__form) > :global(.so-form__privacy) { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-form-muted); }
 	:where(.so-form__form) > :global(.so-form__privacy) :global(p) { margin: 0; }

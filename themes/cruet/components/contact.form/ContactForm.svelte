@@ -320,7 +320,7 @@
 
 	// A closed dropdown shows its answer on one line. An answer too long for it is written out in full under it, so the
 	// visitor reads what they chose without opening it again; screen readers hear it from the dropdown itself.
-	let answers = $state({});
+	let chosen = $state({});
 	let ruler;
 	// Whether a choice's label is wider than the closed dropdown's room for it, in the dropdown's own type. The browser
 	// keeps a few pixels of its own inside the padding, so a label within them of the edge counts as cut short too.
@@ -351,7 +351,7 @@
 			const option = select.selectedOptions[0];
 			const label = option?.value ? option.label.trim() : '';
 			const shown = label && cutShort(select, label) ? label : '';
-			if (answers[i] !== shown) answers[i] = shown;
+			if (chosen[i] !== shown) chosen[i] = shown;
 		};
 		const later = () => {
 			cancelAnimationFrame(frame);
@@ -377,7 +377,7 @@
 			form?.removeEventListener('reset', later);
 			window.removeEventListener('pageshow', later);
 			readers.delete(later);
-			delete answers[i];
+			delete chosen[i];
 		};
 	};
 
@@ -538,7 +538,7 @@
 				<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
 			{/each}
 		</select>
-		{#if answers[i]}<span class="so-form__answer" aria-hidden="true">{answers[i]}</span>{/if}
+		{#if chosen[i]}<span class="so-form__chosen" aria-hidden="true">{chosen[i]}</span>{/if}
 	{:else if field.type === 'file'}
 		<input
 			class={['so-form__control', so_o?.field]}
@@ -1018,7 +1018,7 @@
 		color: var(--form-quiet);
 	}
 	/* The whole of an answer its dropdown cuts short: the answer itself, in the field's ink, set as the line under it. */
-	.so-form__answer {
+	.so-form__chosen {
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--form-ink);
@@ -1244,7 +1244,7 @@
 		min-block-size: 5rem;
 		font: inherit;
 	}
-	:where(:is(.so-form--layout-reservation, .so-form--layout-table) .so-form__field) > :is(.so-form__answer, .so-form__hint, .so-form__error) {
+	:where(:is(.so-form--layout-reservation, .so-form--layout-table) .so-form__field) > :is(.so-form__chosen, .so-form__hint, .so-form__error) {
 		padding: 0 var(--so-space-md) var(--so-space-sm);
 	}
 	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__choices {
