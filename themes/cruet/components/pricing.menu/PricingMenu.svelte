@@ -288,6 +288,11 @@
 		/* The space after the masthead and after the course links: tighter on phones, so the first dish comes sooner. */
 		--menu-lead-gap: var(--so-space-lg);
 		--menu-index-gap: var(--so-space-sm);
+		/* The menu's own type keeps its order when the site's type scale changes (a scale sets the headings and text,
+		   not the menu's styles): a course name stays below the menu's title, at most halfway between Heading 2 and
+		   Heading 3, and a dish name, which its price matches, stays a step below its course. */
+		--menu-course-size: min(var(--so-text-menu-category-size, var(--so-text-h3-size)), (var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+		--menu-dish-size: min(var(--so-text-menu-item-size, var(--so-text-h3-size)), var(--menu-course-size) * 0.85);
 	}
 	:where(.menu--tone-default) {
 		background-color: var(--so-color-background);
@@ -496,7 +501,7 @@
 		gap: var(--so-space-md);
 		margin: 0 0 var(--so-space-2xs);
 		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
-		font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
+		font-size: var(--menu-course-size);
 		line-height: var(--so-text-menu-category-line-height, var(--so-text-h3-line-height));
 		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
 		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
@@ -572,7 +577,7 @@
 	.menu__name {
 		margin: 0;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
-		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		font-size: var(--menu-dish-size);
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
 		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
@@ -599,7 +604,7 @@
 		margin: 0;
 		text-align: end;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
-		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		font-size: var(--menu-dish-size);
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
 		font-weight: var(--so-text-body-weight);
 		font-variant-numeric: tabular-nums lining-nums;
@@ -1121,7 +1126,7 @@
 		grid-column: 1;
 		grid-row: 1 / span 3;
 		color: var(--menu-label);
-		font-size: max(var(--so-text-small-size), min(var(--so-text-menu-item-size, var(--so-text-h3-size)) * 1.55, var(--folio-margin) / (var(--menu-price-length, 3) * 0.59)));
+		font-size: max(var(--so-text-small-size), min(var(--menu-dish-size) * 1.55, var(--folio-margin) / (var(--menu-price-length, 3) * 0.59)));
 		line-height: 1;
 		overflow-wrap: anywhere;
 		font-weight: var(--so-text-display-weight);
@@ -1412,7 +1417,7 @@
 		margin-block-start: auto;
 	}
 	.menu__price:where(.menu--layout-cabinet .menu__line--worded *) {
-		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		font-size: var(--menu-dish-size);
 		line-height: 1.1;
 	}
 	:where(.menu--layout-cabinet) .menu__note {
@@ -1600,7 +1605,7 @@
 		background-color: var(--so-color-service, var(--so-color-brand));
 		color: var(--so-color-on-service, var(--so-color-on-brand));
 		font-family: var(--so-text-display-family);
-		font-size: max(var(--so-text-small-size), min(var(--so-text-menu-item-size, var(--so-text-h3-size)) * 1.6, var(--board-price) / (var(--menu-price-length, 3) * 0.68)));
+		font-size: max(var(--so-text-small-size), min(var(--menu-dish-size) * 1.6, var(--board-price) / (var(--menu-price-length, 3) * 0.68)));
 		line-height: 1;
 		overflow-wrap: anywhere;
 		font-weight: var(--so-text-display-weight);
@@ -1641,7 +1646,7 @@
 		}
 		/* Held in one hand in a queue: the words a size up, and in the board's own ink. */
 		.menu__name:where(.menu--layout-board *) {
-			font-size: calc(var(--so-text-menu-item-size, var(--so-text-h3-size)) * 1.06);
+			font-size: calc(var(--menu-dish-size) * 1.06);
 		}
 		:where(.menu--layout-board) .menu__description,
 		:where(.menu--layout-board) .menu__badges {
@@ -1659,6 +1664,64 @@
 	@media (width < 48rem) {
 		.menu--layout-board:where(:not(:has(.menu__intro, .menu__nav))) {
 			padding-block-start: 0;
+		}
+	}
+
+	/* Printed, the menu is a sheet to read at the table. The course links only move about the screen, so they are left
+	   out. A menu set in two columns on screen prints in two, whatever the paper's width: its courses become one
+	   stream that fills the first column of a page and then the second before turning over, so a long menu still reads
+	   in order and a short one keeps to one sheet. No dish is cut from its price, and no course name is left at the foot
+	   of a column. The folio's fold is a rule between the columns. */
+	@media print {
+		.menu__nav {
+			display: none;
+		}
+		.menu__columns:where(.menu__columns--two) {
+			display: block;
+			max-inline-size: none;
+			columns: 2;
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.menu__columns--two) .menu__page,
+		:where(.menu__columns--two) .menu__column {
+			display: contents;
+		}
+		:where(.menu__columns--two) .menu__group {
+			margin-block-end: var(--menu-gap);
+		}
+		:where(.menu__page--second) .menu__group:where(:last-child) {
+			margin-block-end: 0;
+		}
+		.menu__page--second:where(.menu--layout-folio *)::before {
+			content: none;
+		}
+		:where(.menu--layout-folio) .menu__columns:where(.menu__columns--two) {
+			column-gap: calc(2 * var(--folio-pad));
+			column-rule: 1px solid var(--menu-rule);
+		}
+		/* A column is a phone's width, so a price in words goes under its dish's name, as it does on a phone. */
+		.menu__line--priced:where(:is(.menu--layout-default, .menu--layout-columns) .menu__columns--two :is(.menu__line--worded, .menu__line--long)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(:is(.menu--layout-default, .menu--layout-columns) .menu__columns--two :is(.menu__line--worded, .menu__line--long)) .menu__name::after {
+			content: none;
+		}
+		:where(:is(.menu--layout-default, .menu--layout-columns) .menu__columns--two :is(.menu__line--worded, .menu__line--long)) .menu__price {
+			grid-row: auto;
+			grid-column: 1;
+			margin-block-start: var(--so-space-2xs);
+			text-align: start;
+			font-family: var(--so-text-body-family);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		:where(.menu--layout-default, .menu--layout-columns) .menu__items--flow {
+			columns: 2;
+			column-gap: var(--so-space-2xl);
+		}
+		.menu__category {
+			break-after: avoid;
+			break-inside: avoid;
 		}
 	}
 </style>
