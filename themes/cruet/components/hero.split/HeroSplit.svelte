@@ -111,7 +111,7 @@
 		<figure class={['hero__figure', so_o?.figure]}>
 			<!-- Only one of the two is ever seen, and the other asks for its smallest file. -->
 			{#if tall}<SoImage image={phoneImage} eager={so_eager} sizes="(min-width: 640px) 1px, 100vw" class={['hero__media', 'hero__media--phone', so_o?.phoneMedia]} />{/if}
-			<SoImage {image} eager={so_eager} sizes={tall ? '(max-width: 639px) 1px, max(100vw, 178vh)' : variant_layout === 'banquet' ? 'max(100vw, 178vh)' : '100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			<SoImage {image} eager={so_eager} sizes={tall ? '(max-width: 639px) 1px, max(100vw, 178vh)' : variant_layout === 'banquet' ? 'max(100vw, 178vh)' : cutout ? '(max-width: 767.98px) 225vw, 100vw' : '100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
 	{/if}
 {/snippet}
@@ -1204,7 +1204,7 @@
 		aspect-ratio: 2 / 1;
 	}
 	.hero__container:where(.hero--cutout *) {
-		--fork-wide: 225vw;
+		--fork-wide: 225vw; /* The picture's `sizes` says the same. */
 		row-gap: var(--so-space-xs);
 		padding-block-end: var(--so-space-lg);
 	}
