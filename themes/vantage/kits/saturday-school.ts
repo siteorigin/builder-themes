@@ -30,6 +30,7 @@ const SESSIONS = [
   {
     id: 'en_wheel', slug: 'wheel-throwing-for-beginners', title: 'Wheel-throwing for beginners',
     level: 'No experience needed', when: '16 Jan 2027, 10 am', place: 'Pottery room', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
+    picture: 'saturday-bowl',
     excerpt: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.',
     body: 'Start by centring the clay with both hands. Open the centre and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
     sheet: 'At your next wheel session\n\n1. Brace your elbows and centre a small ball of clay. Look for a still outline as it turns.\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
@@ -45,7 +46,7 @@ const SESSIONS = [
   {
     id: 'en_pinch', slug: 'pinch-pots', title: 'Pinch pots with lids',
     level: 'Bring basic hand-building skills', when: '30 Jan 2027, 10 am', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
-    picture: 'saturday-pinch', closeUp: 'saturday-thumbprint',
+    picture: 'saturday-pinch',
     excerpt: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included.',
     body: 'Work on the two halves side by side, testing the fit while the rims are still soft. Mark the lid so it sits the same way each time you put it back.',
     sheet: 'Check the fit of a lid\n\n1. Roll two equal balls of clay. Pinch each into a low bowl, turning it between pinches.\n2. Trace the first rim on paper. Compare the second rim against the tracing.\n3. Rest the halves together. Mark the join with a thumbprint across both edges.\n\nDraw the lid in profile and mark where it rocks.'
@@ -62,13 +63,12 @@ const SESSIONS = [
 
 const COURSES = offerCollection({
   key: 'courses', name: 'Courses', singularName: 'Course', route: '/courses/', kind: 'course',
-  description: 'One entry per dated session. In Excerpt, say what you make and which materials are included.',
+  description: 'One entry per dated session. Choose a square-friendly featured image for the class and its directory rows. In Excerpt, say what you make and which materials are included.',
   entries: SESSIONS.map((s) => ({
     entryId: s.id, title: s.title, slug: s.slug, draft: false, excerpt: s.excerpt, body: [s.body],
     ...(s.picture ? { featuredImage: sampleRef(s.picture) } : {}),
     values: {
       level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
-      ...(s.closeUp ? { closeUp: sampleRef(s.closeUp) } : {}),
       carry: true, next: pageLink('contact'), nextLabel: ASK
     }
   }))
@@ -76,7 +76,7 @@ const COURSES = offerCollection({
 
 const rows = SESSIONS.map((s) => ({
   id: s.slug, icon: 'palette', title: s.title, note: s.level, fact: s.when, duration: s.duration, fee: s.fee, description: s.excerpt,
-  image: s.closeUp ? sampleImage(s.closeUp) : NO_IMAGE, linkLabel: '', link: { type: 'entry', target: s.id }
+  image: s.picture ? sampleImage(s.picture) : NO_IMAGE, linkLabel: '', link: { type: 'entry', target: s.id }
 }));
 
 export const SATURDAY_KIT: SiteKit = siteKit(

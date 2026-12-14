@@ -43,7 +43,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
 
 /** One fact of an entry's own, as a term and its value, shown only while the entry gives it. */
 const fact = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], id: string, term: string, field: string, linked = false) =>
-  b.el(id, 'div', { name: term, when: { $entry: field } as never, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 4fr) minmax(0, 8fr)', columnGap: tok('space.md'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, phone: { gridTemplate: 'minmax(0, 1fr)', rowGap: tok('space.2xs') } } }, [
+  b.el(id, 'div', { name: term, when: { $entry: field } as never, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 4fr) minmax(0, 8fr)', columnGap: tok('space.md'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, phone: { gridTemplate: 'minmax(0, 3fr) minmax(0, 7fr)', columnGap: tok('space.sm') } } }, [
     b.text(`${id}-term`, 'dt', term, { name: `${term} label`, styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'margin: 0; font-weight: 600' } }),
     linked ? b.el(`${id}-value`, 'dd', { name: term, styles: { customCss: 'margin: 0' } }, [
       b.rich(`${id}-links`, { $entry: `${field}.links` }, { name: 'Profile links' })
@@ -99,21 +99,23 @@ export const WORK_LAYOUT = collectionLayout(
         styles: { base: { textStyle: tok('text.h3'), paddingBlock: tok('space.md'), borderBlockEnd: tok('border.default'), customCss: 'margin: 0; font-variant-numeric: tabular-nums' } }
       })
     );
-    const copy = b.el('copy', 'div', { name: 'Terms and process', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.reading'), customCss: 'min-width: 0' } } }, [
+    const copy = b.el('copy', 'div', { name: 'Terms', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.reading'), customCss: 'min-width: 0' } } }, [
       b.el('prices', 'div', { name: 'Prices', collapseEmpty: true }, prices),
-      b.text('basis', 'p', { $entry: 'field.basis' }, { name: 'Price basis', when: { $entry: 'field.basis' }, styles: { textStyle: tok('text.small'), customCss: 'margin: 0' } }),
-      b.rich('body', { $entry: 'body' }, { name: 'Process', when: { $entry: 'body' } })
+      b.text('basis', 'p', { $entry: 'field.basis' }, { name: 'Price basis', when: { $entry: 'field.basis' }, styles: { textStyle: tok('text.small'), customCss: 'margin: 0' } })
     ]);
     const picture = b.image('work-picture', { $entry: 'featuredImage' }, {
       name: 'Complete work', when: { $entry: 'featuredImage' },
-      styles: { base: { width: 'fill', objectFit: 'contain', customCss: 'height: auto; max-height: 80svh' } }
+      styles: { base: { width: 'fill', objectFit: 'contain', customCss: 'height: auto; max-height: 80svh; grid-column: 2; grid-row: 1 / span 2' } }
     });
     const work = b.el('work', 'div', { name: 'Work and materials', collapseEmpty: true, styles: {
       base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
     } }, [b.el('measure', 'div', { name: 'Work width', collapseEmpty: true, styles: {
-      base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
-      tablet: { gridTemplate: 'minmax(0, 1fr)' }, phone: { gridTemplate: 'minmax(0, 1fr)' }
-    } }, [copy, picture])]);
+      base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.xl'), rowGap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
+      tablet: { layout: 'stack', gap: tok('space.lg') }, phone: { layout: 'stack' }
+    } }, [
+      copy, picture,
+      b.rich('body', { $entry: 'body' }, { name: 'Process', when: { $entry: 'body' }, styles: { base: { maxWidth: tok('container.reading') } } })
+    ])]);
     // Read the same action again after the proof and the complete picture.
     const ask = b.el('enquire', 'div', { name: 'Enquiry after the work', when: { $entry: 'field.next' } }, [
       b.place('intro.page', {
@@ -138,9 +140,9 @@ export const COURSE_LAYOUT = collectionLayout(
     const intro = b.place('intro.page', { session: { $entry: 'field.when' }, eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
     const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
       fact(b, 'date', 'When', 'field.when'),
+      fact(b, 'fee', 'Fee', 'field.fee'),
       fact(b, 'place', 'Where', 'field.place'),
       fact(b, 'duration', 'How long', 'field.duration'),
-      fact(b, 'fee', 'Fee', 'field.fee'),
       fact(b, 'tutor', 'Tutor and courses', 'field.tutor', true)
     ]);
     const sheet = b.place('block.download', {

@@ -21,13 +21,13 @@ const EMPTY = 'Nothing is listed here just now. Tell us about the job on the Get
  */
 const TRADES = [
   {
-    id: 'en_bookprinting', slug: 'book-printing', title: 'Book printing', note: 'A printed proof first', fact: '', image: 'foldwell-spine',
+    id: 'en_bookprinting', slug: 'book-printing', title: 'Book printing', note: 'A printed proof first', fact: '', image: 'foldwell-proofs',
     price: '25 copies from $9 each', secondPrice: '100 copies from $6 each', thirdPrice: '500 copies from $4 each',
     basis: 'For a plain 120-page A5 paperback on cream paper. Ask for a separate quote for colour, cloth or special papers.',
     excerpt: 'Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.',
     body: [
-      'Look at the loops of thread along the spine of a sewn book. They join folded sections so the pages can open wide. A glued paperback holds the leaves tighter at the spine. Allow more inside margin so the reader can see the whole line.',
-      'We print and bind a proof from your PDF. Open it in the middle and check the inner margin. Then close it and check the trim against any pictures that run to the edge. Tell us what to change before you approve the run.',
+      'A sewn book opens wide. The lines stay flat beside the fold. In a glued book the page curves down into the spine, so the same line can be hard to read. Leave a wider inside margin for glue.',
+      'We bind a proof from your PDF. Open it in the middle. Can you read the ends of the lines without pressing the pages flat? Then close it and check the trim against any pictures that run to the edge. Tell us what to change before you approve the run.',
       'Most paperback runs leave the workshop ten working days after you approve the proof.'
     ],
     nextLabel: 'Get a quote'
@@ -54,7 +54,7 @@ const TRADES = [
 
 /** The rows a disconnected directory shows: each trade, its name leading to its page. */
 const MAKES = TRADES.map((t, i) => ({
-  id: `make-${i + 1}`, icon: 'book-open', title: t.title, note: t.note, fact: t.fact, image: i === 0 ? sampleImage(t.image) : { assetId: null, alt: '' },
+  id: `make-${i + 1}`, icon: 'book-open', title: t.title, note: t.note, fact: t.fact, image: i === 0 ? sampleImage('foldwell-spine') : { assetId: null, alt: '' },
   description: t.excerpt, linkLabel: '', link: { type: 'entry', target: t.id }
 }));
 

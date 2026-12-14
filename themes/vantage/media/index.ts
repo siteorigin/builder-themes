@@ -13,6 +13,7 @@ const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id,
 export const VANTAGE_MEDIA: PackMediaSource[] = [
   // Foldwell Press: printers and bookbinders
   photo('foldwell-horizon', 'Books on the bench', 'A sewn book block, thread and a bone folder at the front of a workshop bench, a row of cloth-bound books in muted colours behind'),
+  photo('foldwell-proofs', 'Comparing the inner margins', 'A sewn book opens flat above a glued book whose pages curve into the spine. The blue lines in the lower book come closer to the fold.'),
   photo('foldwell-spine', 'Sewn spine', 'Close up of the kettle stitches sewn across the spine of a book block'),
   photo('foldwell-letterpress', 'Platen press', 'A small cast-iron letterpress platen beside a stack of freshly printed cream cards'),
   photo('foldwell-sewing', 'Sewing a book', 'Hands sewing folded sections onto tapes on a bookbinder’s sewing frame'),
@@ -29,9 +30,10 @@ export const VANTAGE_MEDIA: PackMediaSource[] = [
   photo('morrow-truing', 'Truing a wheel on the stand', 'A hand turning a red spoke key on a spoke nipple at the rim of a wheel held in a blue repair stand'),
   photo('morrow-workshop', 'Truing a wheel', 'A mechanic in a canvas apron truing a wheel in a truing stand'),
   photo('morrow-ride', 'Saturday ride', 'Five cyclists riding single file along a quiet country lane between hedgerows'),
-  // The Saturday School: classes for children and adults
+  // The Saturday School: adult short courses
   photo('saturday-horizon', 'Saturday class', 'Children and adults making pots and painting around a long table in a bright art room'),
   photo('saturday-thumbprint', 'Pinch pot', 'A small unglazed clay pinch pot with thumbprints pressed into its rim'),
+  photo('saturday-bowl', 'Wheel-thrown bowl', 'A small amber bowl with throwing rings visible under the glaze and a low trimmed foot'),
   photo('saturday-pinch', 'Making a pinch pot', 'Two hands pressing a thumb into the wall of a small grey clay pinch pot'),
   photo('saturday-painting', 'Evening watercolour', 'Adults painting watercolour landscapes at easels under warm lamps'),
   photo('saturday-garden', 'School garden', 'Raised vegetable beds with watering cans and trowels in a school garden')

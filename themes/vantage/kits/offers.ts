@@ -58,7 +58,6 @@ export const COURSE_FIELDS = {
   fee: text('Fee', 'The full session fee, including materials.'),
   tutor: { type: 'reference', collection: 'tutors', label: 'Tutor', description: 'Choose a tutor. This course also appears on their page.' },
   sheet: { ...text('Take-home sheet', 'Practice notes shown on this course and saved as a text file. Leave blank to omit the sheet.'), multiline: true },
-  closeUp,
   ...next
 };
 
@@ -117,4 +116,4 @@ export const SERVICE_ROW = { title: 'title', note: 'field.note', fact: 'field.fa
 export const MENU_ROW = { category: 'field.note', name: 'title', price: 'field.price', description: 'excerpt', tags: 'field.fact', actionLink: 'entryLink' };
 
 /** The date and prerequisites stay visible together, even when the circle holds a close view. */
-export const TIMETABLE_ROW = { title: 'title', fact: 'field.when', note: 'field.level', duration: 'field.duration', fee: 'field.fee', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };
+export const TIMETABLE_ROW = { title: 'title', fact: 'field.when', note: 'field.level', duration: 'field.duration', fee: 'field.fee', image: 'featuredImage', description: 'excerpt', link: 'entryLink' };
