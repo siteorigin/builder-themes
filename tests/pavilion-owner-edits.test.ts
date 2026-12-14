@@ -19,6 +19,7 @@ import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
 import { validateState } from '@pipeline/validate';
 import { generateProject } from '@generator/index';
+import { documentMarkdown } from '@generator/llms';
 import { entryFile } from '@generator/routes';
 import { entryRoute } from '@shared/collections';
 import { PAVILION_PACK } from '../themes/pavilion';
@@ -110,6 +111,9 @@ describe("Pavilion's Charity kit", () => {
     const before = home(s);
     expect(before).toContain(meal.audience);
     expect(before).toContain('"link":{"href":"/programmes/shared-table/"}');
+    // The page's Markdown copy, read through the routes' outline, gives each route its destination too.
+    const markdown = (state: ProjectState) => documentMarkdown(state, { kind: 'page', pageId: state.site.homePageId }, '/');
+    expect(markdown(s)).toContain(`- [${meal.audience}](./programmes/shared-table/)\n  **Shared table**`);
 
     const set = (field: string, value: unknown) => ({ type: 'instance.setProp' as const, owner, nodeId, prop: 'items', itemId: meal.id, field, value });
     const r = applyOperations(s, [set('audience', 'For anyone who needs a hot lunch'), set('link', { type: 'page', target: visit.id })]);
@@ -120,6 +124,8 @@ describe("Pavilion's Charity kit", () => {
     expect(after).toContain('"link":{"href":"/visit/"}');
     // The repair workshop and the garden days still go to their programmes.
     for (const slug of ['repair-workshop', 'garden-days']) expect(after).toContain(`"link":{"href":"/programmes/${slug}/"}`);
+    expect(markdown(r.state)).toContain('- [For anyone who needs a hot lunch](./visit/)\n  **Shared table**');
+    expect(markdown(r.state)).toContain('](./programmes/repair-workshop/)\n  **Repair workshop**');
     expect((r.state.pages[owner.id].nodes[nodeId] as InstanceNode).props.items).toEqual(
       routes.map((route) => (route.id === meal.id ? { ...route, audience: 'For anyone who needs a hot lunch', link: { type: 'page', target: visit.id } } : route))
     );
