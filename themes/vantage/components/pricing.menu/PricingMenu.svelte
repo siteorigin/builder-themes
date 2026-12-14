@@ -19,6 +19,9 @@
 		headingLevel = 'h2',
 		lead = 'Each price is for the plainest version. Your job is quoted before anything is printed.',
 		items,
+		previewCount = 0,
+		moreLabel = '',
+		moreLink = null,
 		priceStyle = 'default',
 		leader = 'none',
 		note = 'Colour pages, cloth covers and special papers are quoted with the job.',
@@ -39,6 +42,11 @@
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
 	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
+	// Count visible rows before grouping. Without a route to the full list, keep every row.
+	const rows = $derived((Array.isArray(items) ? items : []).filter((item) =>
+		has(item?.name) || has(item?.price) || item?.price === 0 || has(item?.description) || has(badges(item?.tags))
+	));
+	const shorten = $derived(previewCount > 0 && rows.length > previewCount && has(moreLabel) && has(moreLink));
 	/**
 	 * The items by category, each category once, in the order the items first name it and spelt as it is there ("Mains"
 	 * and " mains" are one). Items that name none come first. An item with no words of its own shows nothing.
@@ -46,8 +54,7 @@
 	const groups = $derived.by(() => {
 		const named = [];
 		const plain = { key: '', label: '', items: [] };
-		for (const item of Array.isArray(items) ? items : []) {
-			if (!has(item?.name) && !has(item?.price) && !has(item?.description) && !has(badges(item?.tags))) continue;
+		for (const item of shorten ? rows.slice(0, previewCount) : rows) {
 			const label = words(item.category);
 			const key = label.toLowerCase();
 			let group = key ? named.find((g) => g.key === key) : plain;
@@ -110,6 +117,11 @@
 					</div>
 				{/each}
 			</div>
+			{#if shorten}
+				<div class="menu__more">
+					<SoLink link={moreLink} appearance="text" data-so-text={so_text?.('moreLabel')}>{moreLabel}</SoLink>
+				</div>
+			{/if}
 			<!-- The note qualifies the prices: with none listed (a connected menu whose entries are all withdrawn) it goes too. -->
 			{#if has(note) && (groups.length || so_editing)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
 		</div>
@@ -153,7 +165,7 @@
 		}
 		:where(.menu__ledger--beside:not(.menu--layout-reading *)) > .menu__side { grid-column: 1 / span var(--menu-split); }
 		:where(.menu__ledger--beside:not(.menu--layout-reading *)) > .menu__groups { grid-column: calc(var(--menu-split) + 1) / -1; }
-		:where(.menu__ledger--beside:not(.menu--layout-reading *)) > .menu__note { grid-column: calc(var(--menu-split) + 1) / -1; }
+		:where(.menu__ledger--beside:not(.menu--layout-reading *)) > :is(.menu__note, .menu__more) { grid-column: calc(var(--menu-split) + 1) / -1; }
 	}
 	/* How many of twelve columns each category's name takes beside its items. */
 	.menu__groups { --menu-category-split: 4; display: grid; gap: var(--so-space-xl); }
@@ -235,6 +247,7 @@
 	.menu__badges { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs); margin: var(--so-space-xs) 0 0; padding: 0; list-style: none; }
 	.menu__badge { padding-block: 0.1em; padding-inline: var(--so-space-xs); border: 1px solid var(--menu-rule); border-radius: var(--so-radius-sm); color: var(--menu-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:global(.menu__action) { justify-self: start; margin-block-start: var(--so-space-xs); }
+	.menu__more { margin-block-start: var(--so-space-md); }
 	.menu__note { margin: var(--so-space-xl) 0 0; max-width: 44em; color: var(--menu-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:where(.menu--layout-reading) .menu__note { text-align: center; margin-inline: auto; }
 </style>

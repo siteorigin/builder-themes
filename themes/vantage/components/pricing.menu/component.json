@@ -231,6 +231,29 @@
 					"label": "None"
 				}
 			]
+		},
+		"previewCount": {
+			"type": "number",
+			"label": "Items in a preview",
+			"default": 0,
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"description": "Zero shows every item. Choose a label and destination below to shorten the list. Leave the connected list unlimited."
+		},
+		"moreLabel": {
+			"type": "string",
+			"label": "Full list label",
+			"default": "",
+			"maxLength": 96
+		},
+		"moreLink": {
+			"type": "link",
+			"label": "Full list destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [

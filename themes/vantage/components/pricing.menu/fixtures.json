@@ -365,5 +365,100 @@
 			],
 			"note": ""
 		}
+	},
+	"preview-2": {
+		"props": {
+			"previewCount": 2,
+			"moreLabel": "All workshop prices",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/workshop/"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Servicing",
+					"name": "Safety check",
+					"price": "£25",
+					"description": "Brakes, gears, tyres and bolts checked and adjusted.",
+					"tags": "30 min",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Servicing",
+					"name": "Standard service",
+					"price": "£65",
+					"description": "Everything in the safety check, with wheels trued and the drivetrain cleaned.",
+					"tags": "Same day",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Workshop",
+			"note": "",
+			"lead": ""
+		}
+	},
+	"preview-3": {
+		"props": {
+			"previewCount": 2,
+			"moreLabel": "All workshop prices",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/workshop/"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Servicing",
+					"name": "Safety check",
+					"price": "£25",
+					"description": "Brakes, gears, tyres and bolts checked and adjusted.",
+					"tags": "30 min",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Servicing",
+					"name": "Standard service",
+					"price": "£65",
+					"description": "Everything in the safety check, with wheels trued and the drivetrain cleaned.",
+					"tags": "Same day",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Servicing",
+					"name": "Full overhaul",
+					"price": "£140",
+					"description": "Stripped, cleaned and rebuilt, with every bearing serviced.",
+					"tags": "2–3 days",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Workshop",
+			"note": "",
+			"lead": ""
+		}
 	}
 }
