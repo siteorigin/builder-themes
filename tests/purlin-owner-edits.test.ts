@@ -56,7 +56,10 @@ const NEW_TEL = { type: 'tel', target: '+15550100199' } as const;
 const EXCEPTION = 'Repaired or replaced. A call-out charge applies after 17:00.';
 
 /** Harbour Plumbing made with Home's hero and coverage strip edited, as an owner edits them in the Inspector. */
-function edited(): { state: ProjectState; pageId: string } {
+function edited(more: (hero: InstanceNode, owner: { kind: 'page'; id: string }, service: (label: string) => string) => EditOperation[] = () => []): {
+  state: ProjectState;
+  pageId: string;
+} {
   let s = createStarterState('harbour-plumbing', 'Harbour Plumbing', false, 'purlin');
   const pageId = s.site.homePageId;
   const owner = { kind: 'page' as const, id: pageId };
@@ -81,7 +84,8 @@ function edited(): { state: ProjectState; pageId: string } {
     set(hero, 'services', '', service('Hot water'), 'label'),
     set(hero, 'primaryLabel', 'Call (555) 010-0199'),
     set(hero, 'primaryLink', NEW_TEL),
-    { type: 'instance.listRemove', owner, nodeId: areas.id, prop: 'areas', itemId: place('Eastside') }
+    { type: 'instance.listRemove', owner, nodeId: areas.id, prop: 'areas', itemId: place('Eastside') },
+    ...more(hero, owner, service)
   ];
   const r = applyOperations(s, ops);
   expect(r.errors ?? []).toEqual([]);
@@ -133,6 +137,18 @@ describe('Harbour Plumbing Home after the owner’s edits', () => {
       ].join('\n')
     );
     expect(md).toContain('[Call (555) 010-0199](tel:+15550100199)');
+    // The coverage strip names the areas left, and Eastside nowhere after its heading.
+    const coverage = md.slice(md.indexOf('Local to Harbour Bay'));
+    expect(coverage.slice(0, coverage.indexOf('Just outside?'))).toMatch(/Harbour Bay[\s\S]*Millbrook[\s\S]*North Quay/);
+    expect(coverage.slice(0, coverage.indexOf('Just outside?'))).not.toContain('Eastside');
+  });
+
+  it('writes a service named only by its detail, with nowhere to go yet, as that detail', () => {
+    const { state, pageId } = edited((hero, owner, service) => [
+      { type: 'instance.setProp', owner, nodeId: hero.id, prop: 'services', itemId: service('Hot water'), field: 'link', value: { type: 'none', target: '' } } as EditOperation
+    ]);
+    const md = documentMarkdown(publishedState(state), { kind: 'page', pageId }, '/llms-full.txt');
+    expect(md).toContain(`\n- ${EXCEPTION}\n- [Leaking taps and burst pipes]`);
   });
 });
 
@@ -141,7 +157,33 @@ async function open(b: Browser, html: string, width: number): Promise<Page> {
   const page = await b.newPage({ viewport: { width, height: 900 } });
   await page.setContent(html, { waitUntil: 'load' });
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+  await page.evaluate(() => document.fonts.ready);
   return page;
+}
+
+type Clip = { x: number; y: number; width: number; height: number };
+
+/** How many pixels of `clip`, as the screen shows it, are not the colour `rgb` (an rgb() string), out of how many. */
+async function unlike(page: Page, clip: Clip, rgb: string): Promise<{ off: number; all: number }> {
+  const shot = (await page.screenshot({ clip })).toString('base64');
+  const ground = rgb.match(/\d+/g)!.slice(0, 3).map(Number);
+  // Read back through a canvas, as the screen drew it.
+  return page.evaluate(
+    async ([png, g]) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${png}`;
+      await img.decode();
+      const c = document.createElement('canvas');
+      [c.width, c.height] = [img.width, img.height];
+      const cx = c.getContext('2d')!;
+      cx.drawImage(img, 0, 0);
+      const d = cx.getImageData(0, 0, c.width, c.height).data;
+      let off = 0;
+      for (let p = 0; p < d.length; p += 4) if (Math.max(...g.map((v, k) => Math.abs(v - d[p + k]))) > 24) off++;
+      return { off, all: d.length / 4 };
+    },
+    [shot, ground] as const
+  );
 }
 
 describe('in a browser', () => {
@@ -172,38 +214,25 @@ describe('in a browser', () => {
               const off = parseFloat(rtl ? collar.right : collar.left) + 2;
               const cx = rtl ? first.right - off : first.left + off;
               const hit = document.elementFromPoint(cx, first.top + first.height / 2);
+              // The pipe's column beside the last row, on the start edge: above the turn, and under it to the row's foot.
+              const column = (top: number, bottom: number) => ({ x: rtl ? box.right - pipe + 2 : box.left + 2, y: top, width: pipe - 4, height: bottom - top });
+              const middle = box.top + box.height / 2;
               return {
-                // The pipe's column under the last turn, from just below the turn to the row's foot.
-                under: { x: rtl ? box.right - pipe + 2 : box.left + 2, y: box.top + box.height / 2 + pipe / 2 + 3, width: pipe - 4, height: box.height / 2 - pipe / 2 - 4 },
+                above: column(box.top + 2, middle - pipe / 2 - 2),
+                under: column(middle + pipe / 2 + 3, box.bottom - 1),
                 sign,
                 tapped: !!hit?.closest('a.hero__service-name'),
                 linked: !!rows[0].querySelector('a.hero__service-name')
               };
             });
             if (shape.linked) expect(shape.tapped, at).toBe(true);
-            // Nothing of the pipe shows under the last turn: the strip there is the sign's own ground.
-            if (shape.under.height > 2) {
-              const shot = (await page.screenshot({ clip: shape.under })).toString('base64');
-              const ground = shape.sign.match(/\d+/g)!.slice(0, 3).map(Number);
-              // The photograph read back through a canvas: the pixels that differ from the sign's ground.
-              const off = await page.evaluate(
-                async ([png, g]) => {
-                  const img = new Image();
-                  img.src = `data:image/png;base64,${png}`;
-                  await img.decode();
-                  const c = document.createElement('canvas');
-                  [c.width, c.height] = [img.width, img.height];
-                  const cx = c.getContext('2d')!;
-                  cx.drawImage(img, 0, 0);
-                  const d = cx.getImageData(0, 0, c.width, c.height).data;
-                  let n = 0;
-                  for (let p = 0; p < d.length; p += 4) if (Math.max(...g.map((v, k) => Math.abs(v - d[p + k]))) > 24) n++;
-                  return n;
-                },
-                [shot, ground] as const
-              );
-              expect(off, `${at}: pipe drawn under the last turn`).toBe(0);
+            // The run comes down beside the last row to its turn, on the row's start edge...
+            if (shape.above.height > 2) {
+              const { off, all } = await unlike(page, shape.above, shape.sign);
+              expect(off, `${at}: the pipe does not reach the last turn`).toBe(all);
             }
+            // ...and nothing of it shows under the turn: the strip there is the sign's own ground.
+            if (shape.under.height > 2) expect((await unlike(page, shape.under, shape.sign)).off, `${at}: pipe drawn under the last turn`).toBe(0);
           } finally {
             await page.close();
           }
@@ -219,18 +248,26 @@ describe('in a browser', () => {
     const project = componentProject(process.cwd(), purlin(), 'barrow', 'content.routes', { only: ['ruled-rows-lead'] });
     const rendered = await renderCases(project);
     try {
-      for (const column of [360, 720]) {
-        const page = await open(browser, rendered.html(0), 768);
+      // In a column of a wider page, as a split layout's side places it, and across a tablet's whole screen.
+      for (const { screen, column, stacked } of [
+        { screen: 768, column: 360, stacked: true },
+        { screen: 768, column: 720, stacked: false },
+        { screen: 1280, column: 960, stacked: false },
+        { screen: 960, column: 0, stacked: false }
+      ]) {
+        const page = await open(browser, rendered.html(0), screen);
         try {
-          // The section in a column of a wider page, as a split layout's side places it.
-          await page.addStyleTag({ content: `.routes { inline-size: ${column}px; }` });
+          if (column) await page.addStyleTag({ content: `.routes { inline-size: ${column}px; }` });
           const r = await page.evaluate(() => {
             const row = document.querySelector('.routes__route')!;
             const title = row.querySelector('.routes__title')!.getBoundingClientRect();
             const signs = row.querySelector('.routes__signs')!.getBoundingClientRect();
+            const start = row.querySelector('.routes__start')!.getBoundingClientRect();
             const action = row.querySelector('.routes__action a, .routes__action [href]');
             return {
               stacked: signs.top >= title.bottom - 1,
+              // The signs and the first step never share any of the page.
+              apart: signs.bottom <= start.top + 1 || start.bottom <= signs.top + 1 || signs.right <= start.left + 1 || start.right <= signs.left + 1,
               fits: signs.right <= row.getBoundingClientRect().right + 1,
               family: getComputedStyle(document.querySelector('.routes__heading')!).fontFamily,
               order: [...row.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
@@ -238,7 +275,9 @@ describe('in a browser', () => {
             };
           });
           // Narrow, each row reads down; at a tablet's own width the signs stand beside the title, as before.
-          expect(r.stacked, `column ${column}`).toBe(column < 640);
+          const at = `${column || 'whole'} at ${screen}`;
+          expect(r.stacked, at).toBe(stacked);
+          expect(r.apart, at).toBe(true);
           expect(r.fits).toBe(true);
           expect(r.family).toMatch(/Manrope/);
           expect(r.action).toBe('tel:+15550100142');

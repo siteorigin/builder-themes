@@ -154,7 +154,7 @@
 			"lead": "",
 			"facts": [],
 			"edgeHeading": "Just outside?",
-			"edgeText": "Ask: we will say yes or no straight away.",
+			"edgeText": "Tell us your suburb and we will confirm whether we can come.",
 			"edgeLinkLabel": "See the service areas",
 			"edgeLink": {
 				"type": "url",
@@ -3912,7 +3912,7 @@
 			"lead": "",
 			"facts": [],
 			"edgeHeading": "Just outside?",
-			"edgeText": "Ask: we will say yes or no straight away.",
+			"edgeText": "Tell us your suburb and we will confirm whether we can come.",
 			"edgeLinkLabel": "See the service areas",
 			"edgeLink": {
 				"type": "url",
