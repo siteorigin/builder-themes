@@ -333,9 +333,10 @@ project, and downloads it only for a project that pins it (Studio's `releaseForP
 or beside a newer release installed there. It keeps its archive, manifest digest, publish date and compatibility as
 first published and offers nothing, so none of its kits or pictures reach any app's first download (#232); the sweep
 deletes its covers and captures and keeps its archive. Published again, it is left as it is. A Studio it doesn't run in
-is offered the current release instead. A withdrawn release is never archived: Studio refuses it once its revocation
-is published, the next run that adds a release takes it out of the index, and the sweep deletes its archive 14 days
-later. **The supported recovery period** is at least 730 days after the release that replaced it; nothing ages an
+is offered the current release instead. A withdrawn release is never kept archived: Studio refuses it once its
+revocation is published (a publish carries it, a renewal never adds one), and once a newer release has replaced it,
+the next run that adds a release, of any theme, takes it out of the index; the sweep deletes its archive 14 days after
+the index's newest publish. **The supported recovery period** is at least 730 days after the release that replaced it; nothing ages an
 archived release out yet. **Storage:** each archived release keeps its archive in the bucket (6 to 30 MB a release
 today) and about 700 bytes of the signed index. Studio holds a theme to 500 releases and the signed index to 16 MiB,
 and a publish stops rather than sign more. Releases replaced before this rule are not restored.

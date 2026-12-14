@@ -11,7 +11,8 @@
  *   still download that exact release on a computer that has never had it (Studio's releaseForPin), while every
  *   picker shows the current one alone. An archived release keeps its archive, manifest digest, publish date and
  *   compatibility, and offers nothing, so none of its pictures reach any app's first download. A withdrawn release is
- *   never kept: it leaves the index in the next run that adds a release, its revocation stays.
+ *   never kept archived: once a newer release has replaced it, it leaves the index in the next run that adds a release,
+ *   of any theme; its revocation stays.
  * - A daily sweep (`sweepPlan`) deletes from the bucket every archive, cover and capture the index has stopped naming,
  *   14 days after the release that stopped it: a replaced release's pictures (someone still looking at it has two
  *   weeks before they go) and a withdrawn release's archive. An archived release's archive is named, so it stays.

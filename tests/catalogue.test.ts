@@ -3,10 +3,10 @@
  * index's history (the current release alone, published once, rising versions, revocations kept, a rising sequence), signing with the catalogue key,
  * and the uploads that publish it.
  */
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
@@ -19,7 +19,9 @@ import { designDiscovery, sortDesigns } from '@builder/renderer/src/lib/design-o
 import { catalogueEntries } from '@catalogue/theme-catalogue';
 import { trustPackKeyForTests } from '@builder/main/packs/signing';
 import { installCatalogueRelease } from '@builder/main/packs/install-catalogue';
-import { keptReleaseDir } from '@builder/main/packs/install-recovery';
+import { keptReleaseDir, keptReleaseFolders } from '@builder/main/packs/install-recovery';
+import { installMissingTheme, missingThemeOffer } from '@builder/main/packs/missing-theme';
+import { findTheme, registerPacks, themePinProblem, themeRelease } from '@catalogue/index';
 import { loadPackDir } from '@builder/main/packs/loader';
 import type { SafeFetch } from '@builder/main/safe-fetch/types';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
@@ -873,6 +875,45 @@ describe('the index', () => {
       );
     /** The release in `dir`, loaded as Studio loads an installed one. */
     const load = (dir: string, userDir: string) => trusting(async () => (await loadPackDir(dir, { dir: userDir, source: 'user' })).pack);
+    /** Studio's themes, as the themes folder `userDir` has them: the release installed under the theme's ID, and each kept one. */
+    const reload = async (userDir: string) => {
+      const current = existsSync(join(userDir, 'foundation')) ? [await load(join(userDir, 'foundation'), userDir)] : [];
+      const kept = await Promise.all((await keptReleaseFolders(userDir)).map((f) => load(f.dir, userDir)));
+      registerPacks(current, kept);
+    };
+    afterEach(() => registerPacks([]));
+    /**
+     * The project made on A (`pin`), open read-only on a computer without it, repaired as Studio repairs it: the offer
+     * it works out (missingThemeOffer), then the download it chooses, beside a newer release installed or not
+     * (installMissingTheme), and the reopen, which loads the themes folder again and holds the project to its pin.
+     */
+    const repair = async (index: CatalogueIndex, app: ReturnType<typeof appAt>, at: Date, bucket: Map<string, string>, userDir: string, pin: { theme: string; version: string; digest: string }) => {
+      const project = {
+        opening: 'project',
+        state: { site: { themeId: pin.theme }, themeLock: { theme: { id: pin.theme, version: pin.version, digest: pin.digest } } },
+        readOnly: { themeMissing: true as const }
+      };
+      const catalogue = { forPin: (p: { theme: string; version: string; digest?: string }) => releaseForPin(index, p, app, at) };
+      const offer = () => missingThemeOffer(project, catalogue, new Set());
+      const shown = offer();
+      if (shown?.state !== 'download') throw new Error(`Studio offers no download: ${JSON.stringify(shown)}`);
+      const adopted: unknown[] = [];
+      const done = await installMissingTheme(
+        { opening: project.opening, requestId: 'repair', version: shown.version, digest: shown.digest },
+        {
+          current: () => project,
+          offer,
+          install: (request, how) => download(index, app, at, bucket, userDir, request, how?.beside === true),
+          reopen: async (_opening, adopt) => {
+            adopted.push(adopt);
+            await reload(userDir);
+            const problem = themePinProblem(project.state);
+            return problem ? { ok: false, message: problem } : { ok: true };
+          }
+        }
+      );
+      return { shown, done, adopted };
+    };
 
     // A, then B: the next version, with another display face and more base CSS.
     const marker = '/* B: another release */';
@@ -921,11 +962,15 @@ describe('the index', () => {
       expect(found).toMatchObject({ ok: true, exact: true, release: { version: theme.version, digest: a.digest, status: 'archived', archive: sa.release.archive, publishedAt: sa.release.publishedAt, compatibility: sa.release.compatibility } });
       // Archived without its kits or pictures: nothing of it reaches a picker or the first download but the release.
       expect(fresh.index.themes[0].releases[1].offers).toEqual({ siteKits: [], styleVariations: [], fonts: [], covers: [] });
-      // Downloaded by Studio's catalogue installer into an empty themes folder, it loads as A: A's digest, base CSS and type.
+      // Repaired as Studio repairs it into an empty themes folder: the exact release offered and downloaded, and the
+      // project reopened on it, its lock unmoved. It generates from A: A's base CSS and type.
       const userDir = temp('so-cat-profile-');
-      expect(await download(fresh.index, app, past, bucket, userDir, pin)).toMatchObject({ ok: true, id: 'foundation', version: theme.version });
-      const pack = await load(join(userDir, 'foundation'), userDir);
-      expect(pack.digest).toBe(a.digest);
+      const repaired = await repair(fresh.index, app, past, bucket, userDir, pin);
+      expect(repaired.shown).toMatchObject({ state: 'download', exact: true, version: theme.version, digest: a.digest, size: sa.release.archive.size });
+      expect(repaired.done).toEqual({ ok: true });
+      expect(repaired.adopted).toEqual([undefined]);
+      const pack = themeRelease('foundation', a.digest)!;
+      expect(findTheme('foundation')?.digest).toBe(a.digest);
       expect(pack.baseCss).not.toContain(marker);
       expect(pack.tokens.find((t) => t.id === 'font.display')?.value).toContain('Fraunces');
       expect(b.manifest.baseCss).toContain(marker);
@@ -942,11 +987,16 @@ describe('the index', () => {
       const app = appAt(sa);
       const userDir = temp('so-cat-profile-');
       expect(await download(read.index, app, LATER, bucket, userDir, { theme: 'foundation', version: NEWER, digest: b.digest })).toMatchObject({ ok: true, version: NEWER });
-      // The catalogue still names A exactly, though B is listed and installed, and A goes beside it.
-      expect(catalogueRelease(read.index, pin, app, LATER)).toMatchObject({ ok: true, release: { digest: a.digest, status: 'archived' } });
-      expect(await download(read.index, app, LATER, bucket, userDir, pin, true)).toMatchObject({ ok: true, version: theme.version });
+      await reload(userDir);
+      // The catalogue still names A exactly, though B is listed and installed: Studio downloads it beside B and reopens
+      // the project on it, its lock unmoved, while B stays the theme's.
+      const repaired = await repair(read.index, app, LATER, bucket, userDir, pin);
+      expect(repaired.shown).toMatchObject({ state: 'download', exact: true, digest: a.digest });
+      expect(repaired.done).toEqual({ ok: true });
+      expect(repaired.adopted).toEqual([undefined]);
+      expect(themeRelease('foundation', a.digest)?.version).toBe(theme.version);
+      expect(findTheme('foundation')?.digest).toBe(b.digest);
       expect((await load(keptReleaseDir(userDir, 'foundation', a.digest), userDir)).digest).toBe(a.digest);
-      expect((await load(join(userDir, 'foundation'), userDir)).digest).toBe(b.digest);
     });
 
     it('never offers a withdrawn release: refused at once, out of the index with the next release, and its archive swept 14 days after', async () => {
@@ -964,9 +1014,13 @@ describe('the index', () => {
       expect(catalogueRelease(third.read.index, pin, app, at)).toMatchObject({ ok: false, code: 'withdrawn' });
       expect(releaseForPin(third.read.index, pin, app, at)).toMatchObject({ ok: true, exact: false, release: { digest: b.digest } });
       expect(await download(third.read.index, app, at, bucket, temp('so-cat-profile-'), pin)).toMatchObject({ ok: false, reason: 'withdrawn' });
-      // The index names it until a run adds a release, so the sweep's grace counts from that run.
+      // The index names it until a run adds a release, so the sweep's grace counts from that run: a run that stages only
+      // releases it has already is not one.
       expect(third.next.withdrawn).toEqual([]);
       expect(namedKeys(third.read.index, BASE).has(archive)).toBe(true);
+      const restaged = publish(second.read, [sb, sa], [revocation], at);
+      expect([restaged.next.added, restaged.next.withdrawn]).toEqual([[], []]);
+      expect(namedKeys(restaged.read.index, BASE).has(archive)).toBe(true);
       const next = new Date('2027-01-01T06:00:00Z');
       const other = asTheme(sb, 'other');
       const fourth = publish(third.read, [{ ...other, release: { ...other.release, publishedAt: '2027-01-01T06:00:00Z' } }], [], next);
@@ -1036,6 +1090,48 @@ describe('the index', () => {
         // Nothing of A's is uploaded: B's files alone.
         expect(new Set([...next.added, ...next.enriched].flatMap((s) => s.files.map((f) => f.key)))).toEqual(new Set(sb.files.map((f) => f.key)));
       }
+      // A new release of another theme in the same run leaves this listing's additions alone.
+      const { next } = publish(first.read, [sa, asTheme(sb, 'other')], [], LATER);
+      expect(next.enriched.map((e) => `${e.theme}@${e.version}`)).toEqual([`foundation@${theme.version}`]);
+      expect(next.enriched[0].files.length).toBe(sa.release.offers.renders!.length);
+    });
+
+    it('keeps every release replaced in turn, each archived and its archive named, through the sweep and renewals, two years on', async () => {
+      const { a, b, sa, sb } = await built();
+      const NEWEST = NEWER.replace(/^(\d+)\.(\d+)\..*$/, (_, major: string, minor: string) => `${major}.${Number(minor) + 1}.0`);
+      const c = later(sb, NEWEST, 'c');
+      const sc: StagedRelease = { ...c, release: { ...c.release, publishedAt: '2026-12-23T06:00:00Z' } };
+      const second = publish(publish(null, [sa]).read, [sb], [], LATER);
+      const third = publish(second.read, [sc], [], new Date('2026-12-23T06:00:00Z'));
+      expect(third.next.replaced).toEqual([`foundation@${NEWER}`]);
+      expect(third.read.index.themes[0].releases.map((r) => [r.version, r.status])).toEqual([
+        [NEWEST, 'listed'],
+        [NEWER, 'archived'],
+        [theme.version, 'archived']
+      ]);
+      const archives = [sa, sb].map((s) => objectKeyOf(s.release.archive.url, BASE));
+      const bucket = [...uploaded(sa, sb).keys()].map((k) => ({ key: k, lastModified: '2026-12-09T06:00:00Z' }));
+      const swept = sweepPlan(third.read.index, BASE, bucket, new Date('2027-01-07T06:00:00Z'));
+      expect(swept.remove.length).toBeGreaterThan(0);
+      expect(archives.filter((k) => swept.remove.includes(k) || swept.waiting.includes(k))).toEqual([]);
+      // Renewed two years after B replaced A, both are still the exact releases their projects pin.
+      const at = new Date('2028-12-24T06:00:00Z');
+      const renewed = publish(third.read, [], [], at);
+      const app = appAt(sa);
+      for (const [version, digest] of [[theme.version, a.digest], [NEWER, b.digest]])
+        expect(releaseForPin(renewed.read.index, { theme: 'foundation', version, digest }, app, at)).toMatchObject({ ok: true, exact: true, release: { digest, status: 'archived' } });
+      expect(archives.every((k) => namedKeys(renewed.read.index, BASE).has(k))).toBe(true);
+    });
+
+    it('dates only the kits a listed release offers, whatever an archived one says', async () => {
+      const { sa } = await built();
+      const first = publish(null, [sa]);
+      const second = publish(first.read, [withShop(sa)], [], LATER);
+      // An index whose archived release still names its kits, journal among them, as this publisher never writes one.
+      const index: CatalogueIndex = structuredClone(second.read.index);
+      index.themes[0].releases[1].offers = structuredClone(first.read.index.themes[0].releases[0].offers);
+      index.themes[0].kitDebuts!.push({ kit: 'journal', firstPublishedAt: sa.release.publishedAt });
+      expect(nextIndex(index, [], [], new Date('2026-12-20T06:00:00Z')).index.themes[0].kitDebuts!.map((d) => d.kit)).toEqual(['business', 'studio', 'shop']);
     });
   });
 });
