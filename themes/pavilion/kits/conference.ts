@@ -17,9 +17,11 @@
  *
  * Dates are all counted from the demo anchor (dates.ts). The programme lists every session of both days, so a site
  * republished during the forum still shows the whole programme; after the forum the owner replaces the sessions
- * (nothing here is a scheduling feature). A session's day is its `start` date-time;
- * its entry date (`publishedAt`) is the same day, because a collection feed shows an entry's own date and cannot read a
- * date field (docs/studio-gaps.md): change both together.
+ * (nothing here is a scheduling feature). A session's day, time and room are its Starts and Room fields alone: the Home
+ * schedule, the programme and its tracks, the session's page and its speakers' badges all read them, so moving a
+ * session is one edit. Its entry date (`publishedAt`) is when it was announced, which nothing shows as its day. The
+ * copy written around them never restates a session's time: the painted dates and the passes say when the doors open,
+ * and the Venue page sends people to the programme for each session's time and room.
  *
  * Setup the owner completes: the ticketing provider's link (Register), the contact form's service, the venue's real
  * address, access and transport details, and the people and sessions. Nothing here claims a provider is connected.
@@ -102,8 +104,11 @@ const FAQ = [
   }
 ];
 
-/** The days and hours, as the Register page lists them. */
-const WHEN = `${longDay(DAY1)} ${year}, 9:30 to 15:00\n${longDay(DAY2)} ${year}, 9:45 to 15:30\nAll times are ${ZONE}`;
+/** When the doors open on both mornings: the venue's own promise, which no session's time changes. */
+const DOORS = '8:30';
+
+/** When the sessions were announced: their entry date, the same for all and independent of when each one starts. */
+const ANNOUNCED = -30;
 
 /**
  * Connect a placed list to a collection: it shows the entries the query finds, each field read from its entry (the
@@ -247,14 +252,14 @@ const PROGRAMME: Session[] = [
     excerpt: 'How to build partnerships with local organisations that help fund and fill a shared space.',
     body: [
       'Elena explains how a cooperative builds partnerships that bring in both funding and regular users, and what both sides expect from each other.',
-      'It is the last session of the programme; the forum closes when it ends, at 15:30.'
+      'Bring a partnership of your own, or one you would like to start, to talk through with the room.'
     ]
   }
 ];
 
 const session = (fields: Session): KitCollection['entries'][number] => ({
   title: fields.title,
-  publishedAt: demoDate(fields.day),
+  publishedAt: demoDate(ANNOUNCED),
   draft: false,
   terms: { categories: [fields.track] },
   excerpt: fields.excerpt,
@@ -287,8 +292,8 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           secondaryLabel: 'Registration details',
           secondaryLink: pageLink('register'),
           days: [
-            { date: passDay(DAY1).date, day: passDay(DAY1).day, note: 'Opening keynote at 9:30', crew: 'paint' },
-            { date: passDay(DAY2).date, day: passDay(DAY2).day, note: 'First session at 9:45', crew: 'push' }
+            { date: passDay(DAY1).date, day: passDay(DAY1).day, note: `Doors at ${DOORS}, then the opening keynote`, crew: 'paint' },
+            { date: passDay(DAY2).date, day: passDay(DAY2).day, note: `Doors at ${DOORS}`, crew: 'push' }
           ]
         }),
         // The agenda leads the page: both days side by side, every session time first, from the sessions collection. The
@@ -335,7 +340,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             eyebrow: 'Venue',
             heading: 'The Quay Hall, Alder Bridge',
             body: ['A civic hall two minutes on foot from the tram. Sessions run in two rooms, with coffee and conversation in the foyer between them.'],
-            points: [{ text: 'Doors at 8:30 on both days' }, { text: 'Tram 4 to Cedar Lane' }, { text: 'Step-free entrance and lifts to every floor' }],
+            points: [{ text: `Doors at ${DOORS} on both days` }, { text: 'Tram 4 to Cedar Lane' }, { text: 'Step-free entrance and lifts to every floor' }],
             image: sampleImage('conference-foyer'),
             actionLabel: 'Venue and travel',
             actionLink: pageLink('venue'),
@@ -371,8 +376,8 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             secondaryLabel: '',
             secondaryLink: NO_LINK,
             dateLabel: 'Doors, both mornings',
-            dateDay: '8:30',
-            dateTime: 'Sessions from 9:30 Thursday, 9:45 Friday',
+            dateDay: DOORS,
+            dateTime: 'Each session’s time and room are on the programme',
             facts: [
             { label: 'Address', value: '12 Cedar Lane, Alder Bridge' },
             { label: 'Tram', value: 'Line 4 to Cedar Lane' }
@@ -390,7 +395,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             lead: `All times are ${ZONE}.`,
             items: [
               { label: 'Address', value: 'The Quay Hall\n12 Cedar Lane\nAlder Bridge', link: NO_LINK },
-              { label: 'Doors and hours', value: `Doors at 8:30. Sessions run 9:30 to 15:00 on ${longDay(DAY1)} and 9:45 to 15:30 on ${longDay(DAY2)}.`, link: NO_LINK },
+              { label: 'Doors', value: `${DOORS} on ${longDay(DAY1)} and ${longDay(DAY2)}. The programme gives each session’s time and room.`, link: NO_LINK },
               { label: 'Tram and bus', value: 'Tram 4 to Cedar Lane, two minutes on foot. Buses 12 and 31 stop on the quay.', link: NO_LINK },
               { label: 'Bicycles', value: 'Racks by the main entrance.', link: NO_LINK },
               { label: 'Access', value: 'Step-free entrance, lifts to every floor and accessible toilets on each level.', link: NO_LINK },
@@ -461,8 +466,8 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           secondaryLabel: 'View the programme',
           secondaryLink: collectionLink('sessions'),
           passes: [
-            { ...passDay(DAY1), time: '9:30 to 15:00' },
-            { ...passDay(DAY2), time: '9:45 to 15:30' }
+            { ...passDay(DAY1), time: `Doors at ${DOORS}` },
+            { ...passDay(DAY2), time: `Doors at ${DOORS}` }
           ],
           nameLabel: 'Your name'
         }),
@@ -483,7 +488,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'On the day',
             heading: 'Check in at the foyer desk',
-            body: ['The registration desk opens at 8:30 each morning, before the first session.'],
+            body: [`The registration desk opens at ${DOORS} each morning, before the first session.`],
             points: [],
             image: sampleImage('conference-registration'),
             actionLabel: '',
@@ -665,7 +670,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [
           { term: 'Where', label: ADDRESS, link: pageLink('venue') },
-          { term: 'Doors open', label: `8:30 on both days, ${ZONE}`, link: NO_LINK },
+          { term: 'Doors open', label: `${DOORS} on both days, ${ZONE}`, link: NO_LINK },
           { term: 'Phone', label: PHONE, link: { type: 'tel', target: '+15550142' } },
           { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } }
         ],
