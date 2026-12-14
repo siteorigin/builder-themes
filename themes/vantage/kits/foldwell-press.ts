@@ -6,21 +6,70 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, choices, collectionLink, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { connectList, offerCollection, SERVICE_ROW } from './offers';
 
 const EMAIL = 'hello@foldwell.example';
 const PHONE = { label: '+1 555 0119', link: { type: 'tel', target: '+15550119' } };
 
 /** A trade's own section on the services page. */
-const service = (anchor: string) => ({ ...pageLink('services'), anchor });
 const NONE = { type: 'none', target: '' };
 
-/** The four things the workshop makes, as the directory lists them, each row leading to that trade's section. */
-const MAKES = [
-  { title: 'Book printing', note: 'From 25 copies', fact: '', image: sampleImage('foldwell-spine', 'Kettle stitches across the spine of a sewn book block'), description: 'Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.', linkLabel: 'Book printing', link: service('book-printing') },
-  { title: 'Hand binding', note: 'Cloth, leather, Coptic', fact: '1 copy', image: { assetId: null, alt: '' }, description: 'Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.', linkLabel: 'Hand binding', link: service('hand-binding') },
-  { title: 'Letterpress stationery', note: 'Cards and invitations', fact: 'A6', image: { assetId: null, alt: '' }, description: 'Business cards, wedding stationery and notecards printed on our platen press.', linkLabel: 'Letterpress', link: service('letterpress') },
-  { title: 'Large format', note: 'Posters to A0', fact: '', image: { assetId: null, alt: '' }, description: 'Posters, plans and exhibition prints on paper or canvas, ready the next working day.', linkLabel: 'Large format', link: service('large-format') }
-].map((item, i) => ({ id: `make-${i + 1}`, icon: 'book-open', ...item }));
+/**
+ * The four trades, kept once in the Services collection: the directory on Home and on Services lists them, and each
+ * has its own page with its price and the way to ask. The authored rows below are what a disconnected list shows.
+ */
+const TRADES = [
+  {
+    id: 'en_bookprinting', slug: 'book-printing', title: 'Book printing', note: 'From 25 copies', fact: '', price: 'From $4 a copy', image: 'foldwell-spine',
+    excerpt: 'Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.',
+    body: ['Paperbacks and hardbacks printed on our digital press from your PDF, on cream or white paper, with a matte or gloss cover. Every file is checked by a person before a sheet is run, and you hold a printed, bound proof before the run is made.', 'Most paperback runs leave the workshop ten working days after you approve the proof. The prices for a plain paperback at 25, 100 and 500 copies are on the Services page.'],
+    nextLabel: 'Get a quote'
+  },
+  {
+    id: 'en_handbinding', slug: 'hand-binding', title: 'Hand binding', note: 'Cloth, leather, Coptic', fact: '1 copy', price: 'From $65 a copy', image: 'foldwell-sewing',
+    excerpt: 'Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.',
+    body: ['Sewn on the frame and cased in cloth, leather or a Coptic binding with an open spine. We also repair books that are falling apart.', 'A cloth-bound thesis starts at $65 a copy and takes a week.'],
+    nextLabel: 'Ask about a binding'
+  },
+  {
+    id: 'en_letterpress', slug: 'letterpress', title: 'Letterpress stationery', note: 'Cards and invitations', fact: 'A6', price: 'From $140 for 100 cards', image: 'foldwell-letterpress',
+    excerpt: 'Business cards, wedding stationery and notecards printed on our platen press.',
+    body: ['Printed one sheet at a time, in one or two colours on thick cotton card.', 'A hundred A6 notecards in one colour start at $140, with the plate.'],
+    nextLabel: 'Ask about stationery'
+  },
+  {
+    id: 'en_largeformat', slug: 'large-format', title: 'Large format', note: 'Posters to A0', fact: '', price: 'From $18 for an A1 poster', image: 'foldwell-large-format',
+    excerpt: 'Posters, plans and exhibition prints on paper or canvas, ready the next working day.',
+    body: ['Up to A0, on matte or satin paper or on canvas. Send the file by noon and collect the print the next working day.', 'An A1 poster starts at $18.'],
+    nextLabel: 'Ask about a print'
+  }
+];
+
+/** The rows a disconnected directory shows: each trade, its name leading to its page. */
+const MAKES = TRADES.map((t, i) => ({
+  id: `make-${i + 1}`, icon: 'book-open', title: t.title, note: t.note, fact: t.fact, image: i === 0 ? sampleImage(t.image) : { assetId: null, alt: '' },
+  description: t.excerpt, linkLabel: '', link: { type: 'entry', target: t.id }
+}));
+
+const SERVICES = offerCollection({
+  key: 'services',
+  name: 'Services',
+  singularName: 'Service',
+  route: '/services/',
+  kind: 'service',
+  description: 'The four trades of the workshop, each with its price and the way to ask for it.',
+  entries: TRADES.map((t) => ({
+    entryId: t.id,
+    title: t.title,
+    slug: t.slug,
+    draft: false,
+    excerpt: t.excerpt,
+    featuredImage: sampleRef(t.image),
+    // Only the kettle stitches are a close view; the other rows show their fact, or no circle (REVIEW.md R6).
+    values: { note: t.note, fact: t.fact, ...(t.slug === 'book-printing' ? { closeUp: sampleRef('foldwell-spine') } : {}), price: t.price, next: pageLink('quote'), nextLabel: t.nextLabel },
+    body: t.body
+  }))
+});
 
 export const FOLDWELL_KIT: SiteKit = siteKit(
   {
@@ -50,7 +99,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           pictureFormat: 'horizon'
         }),
         // What the workshop makes, and how: four rows, each with its one fact on the edge.
-        b.place('features.grid', { eyebrow: '', heading: 'What we make, and how.', lead: 'Every job is quoted before anything is printed, and checked by hand before it leaves.', items: MAKES, linkStyle: 'text', visual: 'pictures' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'What we make, and how.', lead: 'Every job is quoted before anything is printed, and checked by hand before it leaves.', items: MAKES, linkStyle: 'text', visual: 'pictures' }), 'services', SERVICE_ROW),
         // How a job goes, from the file to the parcel.
         b.place('content.steps', {
           eyebrow: '',
@@ -82,7 +131,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Book printing, hand binding, letterpress and large format at {siteName}, with prices from.' }, (b) => [
         intro(b, { heading: 'What we make,', turn: 'priced before it’s printed.', lead: 'Four trades under one roof. Each price below is for the plainest version; your job is quoted before anything is made.' }),
-        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES, visual: 'pictures' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES, visual: 'pictures' }), 'services', SERVICE_ROW),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Book printing',
@@ -93,48 +142,6 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
             { id: 'p3', name: '500 copies', pricePrefix: 'from', price: '$4', period: 'a copy', priceNote: '', description: 'For a novel or a club’s handbook.', badge: '', features: bullets('A printed proof', 'Any cover finish', 'Delivered on a pallet'), actionLabel: 'Get a quote', actionLink: pageLink('quote') }
           ]
         }, { variant: { tone: 'muted' }, anchor: 'book-printing' }),
-        b.place('content.media', {
-          eyebrow: '',
-          heading: 'Hand binding',
-          body: [para('One copy or a small edition, sewn on the frame and cased in cloth, leather or a Coptic binding with an open spine. We bind theses, journals and gifts, and repair books that are falling apart.'), para('A cloth-bound thesis starts at $65 a copy and takes a week.')],
-          marker: 'none',
-          points: [],
-          image: sampleImage('foldwell-sewing'),
-          fact: '1 copy',
-          caption: '',
-          actionLabel: '',
-          actionLink: NONE,
-          linkLabel: 'Ask about a binding',
-          link: pageLink('quote')
-        }, { anchor: 'hand-binding', overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
-        b.place('content.media', {
-          eyebrow: '',
-          heading: 'Letterpress stationery',
-          body: [para('Business cards, wedding invitations and notecards, printed one sheet at a time on our platen press, in one or two colours on thick cotton card.'), para('A hundred A6 notecards in one colour start at $140, with the plate.')],
-          marker: 'none',
-          points: [],
-          image: sampleImage('foldwell-letterpress'),
-          fact: 'A6',
-          caption: '',
-          actionLabel: '',
-          actionLink: NONE,
-          linkLabel: 'Ask about stationery',
-          link: pageLink('quote')
-        }, { variant: { layout: 'media-end', tone: 'muted' }, anchor: 'letterpress', overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
-        b.place('content.media', {
-          eyebrow: '',
-          heading: 'Large format',
-          body: [para('Posters, architects’ plans and exhibition prints up to A0, on matte or satin paper or on canvas. Send the file by noon and collect the print the next working day.'), para('An A1 poster starts at $18.')],
-          marker: 'none',
-          points: [],
-          image: sampleImage('foldwell-large-format'),
-          fact: 'A0',
-          caption: '',
-          actionLabel: '',
-          actionLink: NONE,
-          linkLabel: 'Ask about a print',
-          link: pageLink('quote')
-        }, { anchor: 'large-format', overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you send a file',
@@ -234,6 +241,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
       })
     ],
     collections: [
+      SERVICES,
       {
         key: 'guides',
         settings: { name: 'Guides and news', singularName: 'Guide', route: '/guides/', kind: 'editorial', archivePreset: { layout: 'grid', show: { author: false } } },

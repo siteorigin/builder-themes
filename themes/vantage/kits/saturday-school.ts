@@ -4,35 +4,58 @@
  * timetable and the term's fees. A parent's first job is to find a class for their child's age; the second is to book.
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, siteKit } from '@catalogue/content-dsl';
+import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { connectList, COURSE_ROW, offerCollection } from './offers';
 
 const EMAIL = 'hello@saturdayschool.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 
-const CLASSES = [
-  { title: 'Clay', note: 'Ages 5 to 11', fact: '', image: sampleImage('saturday-thumbprint', 'A clay pinch pot with thumbprints'), description: 'Pinch pots, coil pots and tiles, fired in our kiln and taken home at the end of term.' },
-  { title: 'Painting and drawing', note: 'Ages 7 to 14', fact: '', image: NO_IMAGE, description: 'Looking closely and drawing what is there, then colour, in pencil, ink and watercolour.' },
-  { title: 'Garden club', note: 'Ages 5 to 11', fact: '', image: NO_IMAGE, description: 'Sowing, planting and picking in the raised beds behind the hall, whatever the weather.' },
-  { title: 'Evening watercolour', note: 'Adults', fact: '', image: NO_IMAGE, description: 'A quiet two hours on a Thursday, for beginners and for those coming back to it.' }
-].map((item, i) => ({ id: `class-${i + 1}`, icon: 'palette', linkLabel: 'Times and fees', link: pageLink('classes'), ...item }));
-
 /**
- * The same classes on the Classes page, each with what a parent decides by: when and where it is, what a term costs,
- * and the way to book it. The times are the class timetable's, the fees the Fees page's.
+ * This term's classes, kept once in the Classes collection: the directory on Home and on Classes lists them, and each
+ * has its own page with who it is for, when and where it runs, what a term costs and the way to book. The times are
+ * the class timetable's, the fees the Fees page's. No teacher is named: the field stays empty.
  */
-const CLASS_DETAILS = CLASSES.map((item, i) => ({
-  ...item,
-  description: [
-    'Saturdays at 9.30 am, in the art room: pinch pots, coil pots and tiles, fired in our kiln. $120 a term.',
-    'Saturdays at 11 am, in the art room: drawing what is there, then colour in pencil, ink and watercolour. $120 a term.',
-    'Saturdays at 9.30 am, in the garden: sowing, planting and picking in the raised beds. $120 a term.',
-    'Thursdays, 7 to 9 pm, in the art room, with tea. For beginners and those coming back to it. $150 a term.'
-  ][i],
-  linkLabel: 'Book a place',
-  link: pageLink('book')
+const TERM = [
+  { id: 'en_clay', slug: 'clay', title: 'Clay', level: 'Ages 5 to 11', when: 'Saturdays, 9.30 am', place: 'The art room', fee: '$120 a term', closeUp: 'saturday-thumbprint', picture: 'saturday-pinch',
+    excerpt: 'Pinch pots, coil pots and tiles, fired in our kiln and taken home at the end of term.',
+    body: ['Aprons, tools and clay are provided.'] },
+  { id: 'en_painting', slug: 'painting-and-drawing', title: 'Painting and drawing', level: 'Ages 7 to 14', when: 'Saturdays, 11 am', place: 'The art room', fee: '$120 a term', closeUp: '', picture: '',
+    excerpt: 'Looking closely and drawing what is there, then colour, in pencil, ink and watercolour.',
+    body: ['Children aged 7 to 11 can stay on after clay or garden club for the two-class morning, at $210 a term.'] },
+  { id: 'en_garden', slug: 'garden-club', title: 'Garden club', level: 'Ages 5 to 11', when: 'Saturdays, 9.30 am', place: 'The garden behind the hall', fee: '$120 a term', closeUp: '', picture: 'saturday-garden',
+    excerpt: 'Sowing, planting and picking in the raised beds behind the hall, whatever the weather.',
+    body: ['Garden club has six raised beds, a shed of child-sized tools and a water butt. What the children grow, they take home.', 'Bring clothes that can get muddy; we have wellies.'] },
+  { id: 'en_watercolour', slug: 'evening-watercolour', title: 'Evening watercolour', level: 'Adults', when: 'Thursdays, 7 to 9 pm', place: 'The art room', fee: '$150 a term', closeUp: '', picture: 'saturday-painting',
+    excerpt: 'A quiet two hours on a Thursday, for beginners and for those coming back to it.',
+    body: ['With tea at the break. Paper and paints are provided.'] }
+];
+
+/** The rows a disconnected directory shows: each class, its name leading to its page. */
+const CLASSES = TERM.map((c, i) => ({
+  id: `class-${i + 1}`, icon: 'palette', title: c.title, note: c.level, fact: '',
+  image: c.closeUp ? sampleImage(c.closeUp, 'A clay pinch pot with thumbprints') : NO_IMAGE, description: c.excerpt, linkLabel: '', link: { type: 'entry', target: c.id }
 }));
+
+const CLASS_LIST = offerCollection({
+  key: 'classes',
+  name: 'Classes',
+  singularName: 'Class',
+  route: '/classes/',
+  kind: 'course',
+  description: 'This term’s classes, each with who it is for, when it runs and what a term costs.',
+  entries: TERM.map((c) => ({
+    entryId: c.id,
+    title: c.title,
+    slug: c.slug,
+    draft: false,
+    excerpt: c.excerpt,
+    ...(c.picture ? { featuredImage: sampleRef(c.picture) } : {}),
+    values: { level: c.level, when: c.when, place: c.place, duration: '10 weeks', fee: c.fee, tutor: '', ...(c.closeUp ? { closeUp: sampleRef(c.closeUp) } : {}), next: pageLink('book'), nextLabel: 'Book a place' },
+    body: c.body
+  }))
+});
 
 export const SATURDAY_KIT: SiteKit = siteKit(
   {
@@ -61,7 +84,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           detailFact: 'Ages 5 to adult',
           pictureFormat: 'horizon'
         }),
-        b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: 'Small groups, a teacher and a helper in every class.', items: CLASSES, visual: 'pictures' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: 'Small groups, a teacher and a helper in every class.', items: CLASSES, visual: 'pictures' }), 'classes', COURSE_ROW),
         b.place('content.schedule', {
           eyebrow: '',
           heading: 'Class times',
@@ -79,7 +102,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'classes', title: 'Classes', route: '/classes/', description: 'Clay, painting, garden club and evening watercolour at {siteName}.' }, (b) => [
         intro(b, { heading: 'Classes,', turn: 'from age 5 to adult.', lead: 'Each class runs for ten weeks of the term. Aprons, tools and materials are provided.' }),
-        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: CLASS_DETAILS, visual: 'pictures' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: CLASSES, visual: 'pictures' }), 'classes', COURSE_ROW),
         b.place('content.media', {
           eyebrow: '',
           heading: 'A garden behind the hall',
@@ -169,7 +192,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       ...visitorPages({ search: 'Find a class, a time or an answer about fees.', purpose: 'When you book we use your details to hold the place and to contact you about your child during the term.', email: EMAIL })
-    ]
+    ],
+    collections: [CLASS_LIST]
   },
   {
     header: header('Art and garden classes, St Anne’s Hall. Saturdays from 9.30.', 'Book a place', 'book'),

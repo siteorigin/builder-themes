@@ -5,36 +5,67 @@
  * the second is to see what a package includes.
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, siteKit } from '@catalogue/content-dsl';
+import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
+import { connectList, offerCollection, SERVICE_ROW } from './offers';
 
 const EMAIL = 'bookings@kestrelhire.example';
 const PHONE = { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } };
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 
-const HIRE = [
-  { title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', image: sampleImage('kestrel-staging', 'Two crew carrying aluminium truss across a field'), description: 'Level, skirted stage decks with steps and handrails, built on any floor or field.' },
-  { title: 'Sound', note: 'With an engineer', fact: '', image: sampleImage('kestrel-faders', 'A finger on a fader of a mixing desk'), description: 'Speakers, microphones and a desk for speeches, a band or a DJ, set up and run by us.' },
-  { title: 'Lighting', note: 'Warm or coloured', icon: 'lightbulb', fact: '', image: NO_IMAGE, description: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.' },
-  { title: 'Power', note: 'Quiet generators', fact: '6 kW', image: NO_IMAGE, description: 'For a field or a barn with no supply, with every cable run safely and taped down.' }
-].map((item, i) => ({ id: `hire-${i + 1}`, icon: 'mic', linkLabel: 'What comes with it', link: pageLink('hire'), ...item }));
-
 /**
- * The same kit on the Hire page, each with what comes with it and how it is priced, and the way to check a date for it.
- * Nothing here is a package: the Packages page prices the usual combinations.
+ * What Kestrel hires, kept once in the Hire collection: the directory on Home and on Hire lists it, and each item has
+ * its own page with what comes with it, how it is priced and the way to check a date. The authored rows below are
+ * what a disconnected list shows.
  */
-const HIRE_DETAILS = HIRE.map((item, i) => ({
-  ...item,
-  description: [
-    'Decks set at 40 or 60 cm, with steps, handrails and a black skirt, built level on a hall floor or a sloping field. Priced by the deck.',
-    'Speakers sized to the room, two radio microphones, a desk and an engineer who stays until the last song. Priced by the evening.',
-    'Festoon lights strung across a hall or a marquee, wash lights for a stage, and someone to run them. Priced by the evening.',
-    'A quiet 6 kW generator, fuel for the event and every cable run safely and taped down. Priced by the day.'
-  ][i],
-  linkLabel: 'Check a date',
-  link: pageLink('quote')
+const ITEMS = [
+  {
+    id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: 'Priced by the deck', image: 'kestrel-staging', alt: 'Two crew carrying aluminium truss across a field',
+    excerpt: 'Level, skirted stage decks with steps and handrails, built on any floor or field.',
+    body: ['Decks are set at 40 or 60 cm with a black skirt, and built level on a sloping field as well as a hall floor.', 'The outdoor stage, 6 by 4 m and covered, is one of the packages.']
+  },
+  {
+    id: 'en_sound', slug: 'sound', title: 'Sound', note: 'With an engineer', fact: '', price: 'Priced by the evening', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
+    excerpt: 'Speakers, microphones and a desk for speeches, a band or a DJ, set up and run by us.',
+    body: ['Speakers sized to the room and two radio microphones, with an engineer who stays until the last song.']
+  },
+  {
+    id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: 'Priced by the evening', image: '', alt: '',
+    excerpt: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.',
+    body: [] as string[]
+  },
+  {
+    id: 'en_power', slug: 'power', title: 'Power', note: 'Quiet generators', fact: '6 kW', price: 'Priced by the day', image: '', alt: '',
+    excerpt: 'For a field or a barn with no supply, with every cable run safely and taped down.',
+    body: ['A quiet 6 kW generator, with the fuel for the event.']
+  }
+];
+
+/** The rows a disconnected directory shows: each item, its name leading to its page. */
+const HIRE = ITEMS.map((t, i) => ({
+  id: `hire-${i + 1}`, icon: t.slug === 'lighting' ? 'lightbulb' : 'mic', title: t.title, note: t.note, fact: t.fact,
+  image: t.image ? sampleImage(t.image, t.alt) : NO_IMAGE, description: t.excerpt, linkLabel: '', link: { type: 'entry', target: t.id }
 }));
+
+const HIRE_ITEMS = offerCollection({
+  key: 'hire',
+  name: 'Hire',
+  singularName: 'Hire item',
+  route: '/hire/',
+  kind: 'service',
+  description: 'What Kestrel hires, each with what comes with it and how it is priced.',
+  entries: ITEMS.map((t) => ({
+    entryId: t.id,
+    title: t.title,
+    slug: t.slug,
+    draft: false,
+    excerpt: t.excerpt,
+    ...(t.image ? { featuredImage: sampleRef(t.image) } : {}),
+    values: { note: t.note, fact: t.fact, ...(t.image ? { closeUp: sampleRef(t.image) } : {}), price: t.price, next: pageLink('quote'), nextLabel: 'Check a date' },
+    body: t.body
+  }))
+});
 
 /** Where the package prices hold, said the same way wherever the prices are. */
 const PRICES_APPLY = 'Each price is for the plainest version. Delivery is included within 30 miles of Harrowfield and quoted from 30 to 60 miles; we don’t travel further. Every event is quoted for its date and place.';
@@ -72,7 +103,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           detailFact: 'Crew included',
           pictureFormat: 'horizon'
         }),
-        b.place('features.grid', { eyebrow: '', heading: 'What we hire', lead: 'Everything comes with the people to set it up and run it.', items: HIRE, visual: 'pictures' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'What we hire', lead: 'Everything comes with the people to set it up and run it.', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Three packages',
@@ -106,7 +137,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Staging, sound, lighting and power from {siteName}.' }, (b) => [
         intro(b, { heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'Every item is delivered, set up and collected by our crew.' }),
-        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE_DETAILS, visual: 'pictures' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you book',
@@ -145,7 +176,8 @@ export const KESTREL_KIT: SiteKit = siteKit(
         })
       ]),
       ...visitorPages({ search: 'Find a piece of kit, a package or an answer.', purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })
-    ]
+    ],
+    collections: [HIRE_ITEMS]
   },
   {
     header: header('Staging, sound and lighting hire from Harrowfield, set up and run by our crew.', 'Check a date', 'quote'),

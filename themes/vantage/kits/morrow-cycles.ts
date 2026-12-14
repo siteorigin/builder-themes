@@ -8,6 +8,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
 import { choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { connectList, MENU_ROW, offerCollection } from './offers';
 
 const EMAIL = 'shop@morrowcycles.example';
 const PHONE = { label: '+1 555 0163', link: { type: 'tel', target: '+15550163' } };
@@ -27,14 +28,39 @@ const EVENTS = [
   { id: 'e2', title: 'Fix a puncture evening', date: '7 January', time: '7 pm', place: 'The workshop', group: 'Workshop', summary: 'Bring your bike and learn to change a tube in an hour.', image: NO_IMAGE, cost: '$10', actionLabel: '', actionLink: NONE }
 ];
 
-const PRICES = [
+/**
+ * The workshop's services and repairs, kept once in the Services collection: the price menu on Home and on Workshop
+ * lists them, and each has its own page with its price and the way to book it, so a price changed once changes
+ * everywhere. Each says only what the menu says: no page is padded out.
+ */
+const WORK = [
   ['Services', 'Safety check', '$25', 'Brakes, gears, tyres and bolts checked and adjusted.'],
   ['Services', 'Standard service', '$45', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.'],
   ['Services', 'Full service', '$110', 'The bike stripped, cleaned and rebuilt, with bearings serviced.'],
   ['Repairs', 'Puncture', '$12', 'Inner tube fitted while you wait, plus the tube.'],
   ['Repairs', 'Brake pads', '$15', 'A pair fitted and bedded in, plus the pads.'],
   ['Wheels', 'Wheel build', '$60', 'A wheel laced and trued by hand, plus the parts.']
-].map(([category, name, price, description], i) => ({ id: `price-${i + 1}`, category, name, price, description, tags: '', actionLabel: '', actionLink: NONE }));
+].map(([category, name, price, description]) => ({ id: `en_${name.toLowerCase().replace(/[^a-z]/g, '')}`, slug: name.toLowerCase().replace(/ /g, '-'), category, name, price, description }));
+
+/** The rows a disconnected menu shows: each service, its name leading to its page. */
+const PRICES = WORK.map((w, i) => ({ id: `price-${i + 1}`, category: w.category, name: w.name, price: w.price, description: w.description, tags: '', actionLabel: '', actionLink: { type: 'entry', target: w.id } }));
+
+const SERVICES = offerCollection({
+  key: 'services',
+  name: 'Workshop services',
+  singularName: 'Service',
+  route: '/workshop/',
+  kind: 'service',
+  description: 'The workshop’s services, repairs and wheel building, each with its price for labour.',
+  entries: WORK.map((w) => ({
+    entryId: w.id,
+    title: w.name,
+    slug: w.slug,
+    draft: false,
+    excerpt: w.description,
+    values: { note: w.category, fact: '', price: w.price, next: { ...pageLink('workshop'), anchor: 'book' }, nextLabel: 'Book a service' }
+  }))
+});
 
 export const MORROW_KIT: SiteKit = siteKit(
   {
@@ -64,7 +90,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           pictureFormat: 'horizon'
         }),
         b.place('features.grid', { eyebrow: '', heading: 'Three reasons to come in', lead: '', items: ROUTES, visual: 'pictures' }),
-        b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: 'Parts are extra and always agreed first.', items: PRICES.slice(0, 4), note: 'Book online or drop in before 10 am for a same-day service.' }, muted),
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: 'Parts are extra and always agreed first.', items: PRICES.slice(0, 4), note: 'Book online or drop in before 10 am for a same-day service.' }, muted), 'services', MENU_ROW, { limit: 4 }),
         b.place('content.events', {
           eyebrow: '',
           heading: 'Coming up',
@@ -105,7 +131,7 @@ export const MORROW_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'workshop', title: 'Workshop', route: '/workshop/', description: 'Services, repairs and wheel building at {siteName}, with prices.' }, (b) => [
         intro(b, { heading: 'The workshop.', turn: 'In by 10, ready after 5.', lead: 'Book a day and drop the bike off on your way to work. Parts are always agreed first.' }),
-        b.place('pricing.menu', { eyebrow: '', heading: 'Prices', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }),
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Prices', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Book a service',
@@ -122,7 +148,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           submitLabel: 'Book the day',
           successMessage: 'Thank you. We’ll confirm your day by email.',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to arrange the service. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
-        }, muted)
+        }, { ...muted, anchor: 'book' })
       ]),
       kitPage({ key: 'rides', title: 'Rides', route: '/rides/', description: 'Saturday rides and workshop evenings at {siteName}.' }, (b) => [
         intro(b, { heading: 'Rides and evenings.', turn: 'Saturdays at 9, from the shop.', lead: 'About 30 miles at a chatty pace. No one is left behind.' }),
@@ -171,7 +197,8 @@ export const MORROW_KIT: SiteKit = siteKit(
         })
       ]),
       ...visitorPages({ search: 'Find a bike, a price or a ride.', purpose: 'When you book a service we use your details to arrange the day and tell you when the bike is ready.', email: EMAIL })
-    ]
+    ],
+    collections: [SERVICES]
   },
   {
     header: header('Bikes, repairs and rides. 27 Ferry Road, open Tuesday to Saturday.', 'Book a service', 'workshop'),

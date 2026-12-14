@@ -7,17 +7,42 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
 import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, visitorPages, direct } from './shared';
+import { connectList, LEVEL_ROW, offerCollection } from './offers';
 
 const EMAIL = 'hello@commontongue.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 
-const COURSES = [
-  ['French from the start', 'Tuesdays, 10 weeks', 'A1', 'For complete beginners: greetings, numbers, ordering and asking the way.'],
-  ['French, carrying on', 'Wednesdays, 10 weeks', 'A2', 'For those who know the present tense and want to talk about the past.'],
-  ['Spanish from the start', 'Mondays, 10 weeks', 'A1', 'For complete beginners, with a week on the sounds before anything else.'],
-  ['Italian conversation', 'Thursdays, 10 weeks', 'B1', 'An evening of talk on a set subject, for those who can already hold a conversation.']
-].map(([title, note, fact, description], i) => ({ id: `course-${i + 1}`, icon: 'languages', image: NO_IMAGE, title, note, fact, description, linkLabel: 'Enrol', link: pageLink('enrol') }));
+/**
+ * This term's courses, kept once in the Courses collection: the directory on Home and on Courses lists them, and each
+ * has its own page with its level, evening, room, fee and teacher (as the timetable, fees and teachers pages say) and
+ * the way to enrol. The authored rows below are what a disconnected list shows.
+ */
+const TERM = [
+  { id: 'en_frenchstart', slug: 'french-from-the-start', title: 'French from the start', day: 'Tuesdays', room: 'Room 1', level: 'A1', tutor: 'Claire Moreau', excerpt: 'For complete beginners: greetings, numbers, ordering and asking the way.' },
+  { id: 'en_frenchon', slug: 'french-carrying-on', title: 'French, carrying on', day: 'Wednesdays', room: 'Room 2', level: 'A2', tutor: 'Claire Moreau', excerpt: 'For those who know the present tense and want to talk about the past.' },
+  { id: 'en_spanishstart', slug: 'spanish-from-the-start', title: 'Spanish from the start', day: 'Mondays', room: 'Room 1', level: 'A1', tutor: 'Javier Ortega', excerpt: 'For complete beginners, with a week on the sounds before anything else.' },
+  { id: 'en_italiantalk', slug: 'italian-conversation', title: 'Italian conversation', day: 'Thursdays', room: 'Room 2', level: 'B1', tutor: 'Giulia Ferri', excerpt: 'An evening of talk on a set subject, for those who can already hold a conversation.' }
+];
+
+const COURSES = TERM.map((c, i) => ({ id: `course-${i + 1}`, icon: 'languages', image: NO_IMAGE, title: c.title, note: `${c.day}, 10 weeks`, fact: c.level, description: c.excerpt, linkLabel: '', link: { type: 'entry', target: c.id } }));
+
+const COURSE_LIST = offerCollection({
+  key: 'courses',
+  name: 'Courses',
+  singularName: 'Course',
+  route: '/courses/',
+  kind: 'course',
+  description: 'This term’s courses, each with its level, evening, fee and teacher.',
+  entries: TERM.map((c) => ({
+    entryId: c.id,
+    title: c.title,
+    slug: c.slug,
+    draft: false,
+    excerpt: c.excerpt,
+    values: { level: c.level, when: `${c.day}, 7 to 8.30 pm`, place: `${c.room}, 12 Chapel Street`, duration: '10 weeks', fee: '$180 a term', tutor: c.tutor, next: pageLink('enrol'), nextLabel: 'Enrol' }
+  }))
+});
 
 /** Every two courses that can be taken together, for the two-course fee. */
 const PAIRS = COURSES.flatMap((a, i) => COURSES.slice(i + 1).map((b) => `${a.title} and ${b.title}`));
@@ -47,7 +72,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           detail: NO_IMAGE,
           detailFact: 'A1 to B1'
         }, { variant: { tone: 'muted' } }),
-        b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: 'Every class runs from 7 to 8.30 pm on Chapel Street, with twelve places at most, so everyone speaks every evening.', items: COURSES, visual: 'icons' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: 'Every class runs from 7 to 8.30 pm on Chapel Street, with twelve places at most, so everyone speaks every evening.', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Not sure of your level?',
@@ -61,7 +86,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'French, Spanish and Italian courses at {siteName}, by level.' }, (b) => [
         intro(b, { heading: 'Courses by level,', turn: 'from the first word to B1.', lead: 'The levels follow the common European scale: A1 is the first word, B1 a conversation about your week.' }),
-        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: COURSES, visual: 'icons' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'How an evening goes',
@@ -145,7 +170,8 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       ...visitorPages({ search: 'Find a course, a level or an answer about fees.', purpose: 'When you enrol we use your name and email address to hold your place and send the term’s details.', email: EMAIL })
-    ]
+    ],
+    collections: [COURSE_LIST]
   },
   {
     header: header('Evening classes in French, Spanish and Italian. Chapel Street.', 'Enrol', 'enrol'),
