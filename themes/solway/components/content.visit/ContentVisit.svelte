@@ -301,14 +301,16 @@
 		:is(.visit__list, .visit__close):where(.visit--layout-phrase .visit__inner--intro > *) {
 			grid-column: 2;
 		}
-		/* Each side's cap follows its share of the split: 10cqi on the endings' side at the original split. */
+		/* Beside the heading, each side's cap follows its share of the split: 10cqi on the endings' side at the original
+		   split. With no heading beside them, the endings have the whole width. */
 		:is(.visit__heading, .visit__title):where(.visit--layout-phrase *) {
+			font-size: min(var(--so-text-display-size), 10cqi);
 			line-height: var(--so-text-display-line-height);
 		}
 		.visit__heading:where(.visit--layout-phrase *) {
 			font-size: min(var(--so-text-display-size), calc(2cqi * var(--visit-split)));
 		}
-		.visit__title:where(.visit--layout-phrase *) {
+		.visit__title:where(.visit--layout-phrase .visit__inner--intro *) {
 			font-size: min(var(--so-text-display-size), calc(10cqi * (12 - var(--visit-split)) / 7));
 		}
 		.visit__list:where(.visit--layout-phrase *) {
