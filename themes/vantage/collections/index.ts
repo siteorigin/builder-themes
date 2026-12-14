@@ -1,6 +1,8 @@
 /**
  * Vantage's collection layouts: what a collection's entries start with. News is an article under the page's own
- * opening; an offer (a service, a course, a hire item, a class) is an inner page with its facts and the way to ask.
+ * opening; a service or hire item, and a course or class, are inner pages with their facts and the next step; the
+ * directory lists a collection's entries as rows. The kits' service and course collections declare the fields these
+ * read (kits/offers.ts).
  */
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
@@ -38,21 +40,64 @@ export const ARTICLE_LAYOUT = collectionLayout(
   }
 );
 
-export const OFFER_LAYOUT = collectionLayout(
+/** One fact of an entry's own, as a term and its value, shown only while the entry gives it. */
+const fact = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], id: string, term: string, field: string) =>
+  b.el(id, 'div', { name: term, when: { $entry: field } as never, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 4fr) minmax(0, 8fr)', columnGap: tok('space.md'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, phone: { gridTemplate: 'minmax(0, 1fr)', rowGap: tok('space.2xs') } } }, [
+    b.text(`${id}-term`, 'dt', term, { name: `${term} label`, styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'margin: 0; font-weight: 600' } }),
+    b.text(`${id}-value`, 'dd', { $entry: field } as never, { name: term, styles: { textStyle: tok('text.body'), customCss: 'margin: 0; font-variant-numeric: tabular-nums' } })
+  ]);
+
+/** The entry's way on: its own next step (a quote, a date, a place), the one primary action on the page. */
+const nextStep = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0]) =>
+  b.link('next-step', { $entry: 'field.next' } as never, { $entry: 'field.nextLabel' } as never, 'primary', { name: 'Next step', when: { $entry: 'field.next' } as never, icon: 'arrow-right', iconPosition: 'end', styles: { customCss: 'align-self: flex-start; margin-block-start: var(--so-space-md)' } });
+
+/**
+ * A service, or an item for hire: the page a directory row leads to. Its name and, in the bold turn, its price; the
+ * short note over the name; its picture brought close in the circle on the band's edge (or its fact in the disc, with
+ * no picture); then its description and its next step. The trail leads back to the directory page it belongs to.
+ * Reads the Vantage service fields: note, fact, price, next and nextLabel.
+ */
+export const SERVICE_LAYOUT = collectionLayout(
   {
-    id: 'offer',
-    name: 'Service, course or item',
-    description: 'An inner page for one thing you offer: the opening with its name and a sentence, its picture brought close in a circle on the opening’s edge, its description in a reading column under the name, and the way on to the others.',
-    tags: ['service', 'course', 'class', 'hire', 'product', 'offer'],
+    id: 'service',
+    name: 'Service or hire item',
+    description: 'An inner page for one thing you offer: its name with its price in bold under it, its picture close in a circle on the opening’s edge or its fact in a disc, its description, and the next step. The trail leads back to the directory.',
+    tags: ['service', 'hire', 'equipment', 'product', 'offer', 'directory'],
     target: 'entry',
-    kind: 'editorial'
+    kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true }, { variant: { tone: 'muted', layout: 'default' } });
-    const content = column(b, [
-      b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })
+    const intro = b.place('intro.page', { eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, turn: { $entry: 'field.price' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true } as never, { variant: { tone: 'muted', layout: 'default' } });
+    const content = column(b, [b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } }), nextStep(b)]);
+    return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b)])];
+  }
+);
+
+/**
+ * A course or a class: its name with when it runs in the bold turn and its level in the disc (with no picture), then
+ * the facts a person decides by (level, where, how long, the fee, who teaches it) as a short list, its description and
+ * the way to ask for a place. Reads the Vantage course fields: level, when, place, duration, fee, tutor, next, nextLabel.
+ */
+export const COURSE_LAYOUT = collectionLayout(
+  {
+    id: 'course',
+    name: 'Course or class',
+    description: 'An inner page for one course: its name with when it runs in bold under it, its level in a disc on the opening’s edge, then its level, place, length, fee and tutor as a short list, its description and the way to ask for a place.',
+    tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => {
+    const intro = b.place('intro.page', { eyebrow: '', heading: { $entry: 'title' }, turn: { $entry: 'field.when' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.level' }, showBreadcrumbs: true } as never, { variant: { tone: 'muted', layout: 'default' } });
+    const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
+      fact(b, 'level', 'Level', 'field.level'),
+      fact(b, 'place', 'Where', 'field.place'),
+      fact(b, 'duration', 'How long', 'field.duration'),
+      fact(b, 'fee', 'Fee', 'field.fee'),
+      fact(b, 'tutor', 'Tutor', 'field.tutor')
     ]);
-    return [b.el('offer', 'article', { name: 'Offer' }, [intro, content, neighbours(b)])];
+    const content = column(b, [facts, b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } }), nextStep(b)]);
+    return [b.el('course', 'article', { name: 'Course' }, [intro, content, neighbours(b)])];
   }
 );
 
@@ -116,4 +161,4 @@ export const DIRECTORY_LAYOUT = collectionLayout(
   }
 );
 
-export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, OFFER_LAYOUT, DIRECTORY_LAYOUT];
+export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, COURSE_LAYOUT, DIRECTORY_LAYOUT];
