@@ -21,6 +21,7 @@
 		eyebrow = '',
 		heading = 'Floorplans',
 		headingLevel = 'h2',
+		homeName = '',
 		lead = '',
 		items = [],
 		note = 'Plans are illustrative, not to scale, and may change.',
@@ -58,14 +59,40 @@
 	const label = (plan, i) => (has(plan.label) ? plan.label : `Plan ${i + 1}`);
 
 	/**
+	 * The name each plan's picture is saved under, by plan ID: its home and plan (quay-two-one-floor.webp), in the
+	 * picture's own format. Letters of every script are kept, a plan name that already starts with the home's does not
+	 * repeat it, and plans that would share a name are numbered.
+	 */
+	const slug = (words) => String(words ?? '').normalize('NFC').toLowerCase().replace(/['’]/g, '').match(/[\p{L}\p{M}\p{N}]+/gu)?.join('-') ?? '';
+	const fileNames = (home, rows) => {
+		const house = slug(home);
+		const files = rows.map(({ id, name, number, src }) => {
+			const plan = slug(name) || `plan-${number}`;
+			const base = !house || plan === house || plan.startsWith(`${house}-`) ? plan : `${house}-${plan}`;
+			return { id, base, ext: src.split(/[?#]/)[0].split('/').pop().match(/\.[a-z0-9]+$/i)?.[0] ?? '' };
+		});
+		const reserved = new Set(files.map(({ base, ext }) => base + ext));
+		const given = new Set();
+		return new Map(files.map(({ id, base, ext }) => {
+			let file = base + ext;
+			for (let n = 2; given.has(file); n++) if (!reserved.has(`${base}-${n}${ext}`)) file = `${base}-${n}${ext}`;
+			given.add(file);
+			return [id, file];
+		}));
+	};
+	const srcOf = (plan) => (typeof plan.image?.src === 'string' ? plan.image.src : '');
+	const saveAs = $derived(fileNames(homeName, plans.flatMap((plan, i) =>
+		ownFile(plan) || !srcOf(plan) || !has(downloadLabel) ? [] : [{ id: plan.id, name: label(plan, i), number: i + 1, src: srcOf(plan) }]
+	)));
+
+	/**
 	 * A plan's download: the file and words the plan names, or else its own picture under the section's words, saved
-	 * under the picture's file name. With neither, no link is drawn.
+	 * under the home's and plan's names. With neither, no link is drawn.
 	 */
 	const downloadOf = (plan) => {
 		if (ownFile(plan)) return { link: plan.downloadLink, own: has(plan.downloadLabel) };
-		const src = typeof plan.image?.src === 'string' ? plan.image.src : '';
-		if (!src || !has(downloadLabel)) return null;
-		return { link: { href: src, download: src.split(/[?#]/)[0].split('/').pop() }, own: false };
+		if (!saveAs.has(plan.id)) return null;
+		return { link: { href: srcOf(plan), download: saveAs.get(plan.id) }, own: false };
 	};
 </script>
 

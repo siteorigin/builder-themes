@@ -85,11 +85,36 @@
 	const tabId = (detail) => `${uid}-tab-${itemKey(detail.id)}`;
 	const panelId = (detail) => `${uid}-panel-${itemKey(detail.id)}`;
 	const planName = (plan, index) => has(plan.label) ? plan.label : `${has(planLabel) ? planLabel : 'Plan'} ${index + 1}`;
-	const download = (src) => ({ href: src, download: src.split(/[?#]/)[0].split('/').pop() });
+	/**
+	 * The name each plan's picture is saved under, by plan ID: its home and plan (quay-two-one-floor.webp), in the
+	 * picture's own format. Letters of every script are kept, a plan name that already starts with the home's does not
+	 * repeat it, and plans that would share a name are numbered.
+	 */
+	const slug = (words) => String(words ?? '').normalize('NFC').toLowerCase().replace(/['’]/g, '').match(/[\p{L}\p{M}\p{N}]+/gu)?.join('-') ?? '';
+	const fileNames = (home, rows) => {
+		const house = slug(home);
+		const files = rows.map(({ id, name, number, src }) => {
+			const plan = slug(name) || `plan-${number}`;
+			const base = !house || plan === house || plan.startsWith(`${house}-`) ? plan : `${house}-${plan}`;
+			return { id, base, ext: src.split(/[?#]/)[0].split('/').pop().match(/\.[a-z0-9]+$/i)?.[0] ?? '' };
+		});
+		const reserved = new Set(files.map(({ base, ext }) => base + ext));
+		const given = new Set();
+		return new Map(files.map(({ id, base, ext }) => {
+			let file = base + ext;
+			for (let n = 2; given.has(file); n++) if (!reserved.has(`${base}-${n}${ext}`)) file = `${base}-${n}${ext}`;
+			given.add(file);
+			return [id, file];
+		}));
+	};
+	const saveAs = $derived(fileNames(heading, drawings.map((plan) => {
+		const index = plans.indexOf(plan);
+		return { id: plan.id, name: planName(plan, index), number: index + 1, src: String(plan.image.src ?? '') };
+	})));
 </script>
 
 {#snippet planLink(plan, name)}
-	<SoLink link={download(plan.image.src)} appearance="link" class={['unit__download', so_o?.download]}>
+	<SoLink link={{ href: plan.image.src, download: saveAs.get(plan.id) }} appearance="link" class={['unit__download', so_o?.download]}>
 		<span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span>
 		<span class={drawings.length === 1 ? 'so-visually-hidden' : undefined}> ({name})</span>
 	</SoLink>

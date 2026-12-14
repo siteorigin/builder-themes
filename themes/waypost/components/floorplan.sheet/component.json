@@ -27,6 +27,12 @@
 			"default": "Floorplans",
 			"sampleDefault": true
 		},
+		"homeName": {
+			"type": "string",
+			"label": "Home name for downloads",
+			"default": "",
+			"description": "The home these plans show. A saved plan picture is named for it and the plan. Leave empty to name each file for its plan alone."
+		},
 		"headingLevel": {
 			"type": "enum",
 			"label": "Heading level",
