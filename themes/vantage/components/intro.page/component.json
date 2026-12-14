@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What we make and what it costs",
+			"default": "Page title",
 			"sampleDefault": true,
 			"maxLength": 180,
 			"group": "Text",
@@ -77,9 +77,8 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "Each price is for the plainest version. Your job is quoted before anything is made.",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true,
 			"maxLength": 520,
 			"group": "Text",
 			"description": "A sentence that says what this page covers."

@@ -15,10 +15,10 @@
 
 	let {
 		eyebrow = '',
-		heading = 'What we make and what it costs',
+		heading = 'Page title',
 		turn = '',
 		headingLevel = 'h1',
-		lead = 'Each price is for the plainest version. Your job is quoted before anything is made.',
+		lead = '',
 		detail = { src: null, alt: '' },
 		detailFact = '',
 		actionLabel = '',

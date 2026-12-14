@@ -58,14 +58,14 @@
 		const text = String(fact ?? '').trim();
 		return text.length > 0 && text.length <= 7 && text.split(/\s+/).length <= 2;
 	};
-	const factLine = (item) => has(item.fact) && !inDisc(item.fact);
+	const factLine = (item) => has(item.fact) && (!inDisc(item.fact) || (pictures && has(item.image)) || visual === 'none');
 	// A row's white column holds its description and its destination's words.
 	const described = (item) => has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing));
 	/*
 	 * A directory row with nothing for its white column (an entry with no excerpt, as a newly added one often is) moves
-	 * its note across the edge, so the row reads as finished rather than half empty. In the editor the note stays put.
+	 * its note across the edge, so the row reads as finished rather than half empty. Keep the same marker and position while editing.
 	 */
-	const promoted = (item) => !so_editing && (variant_layout === 'default' || variant_layout === 'ledger') && !described(item) && has(item.note);
+	const promoted = (item) => (variant_layout === 'default' || variant_layout === 'ledger') && !described(item) && has(item.note);
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -102,7 +102,7 @@
 		{#if hasRows}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item, i (item.id)}
-					{#if matches(item) && (so_editing || has(item.title) || has(item.description) || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
+					{#if matches(item) && (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
 						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 							<div class="features__name">
 								{#if has(item.title)}
@@ -110,6 +110,12 @@
 								{/if}
 								{#if factLine(item)}<p data-so-text={so_text?.('items.fact', item.id)} class="features__note features__note--fact">{item.fact}</p>{/if}
 								{#if has(item.note) && !promoted(item)}<p data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</p>{/if}
+								{#if has(item.duration) || has(item.fee)}
+									<p class="features__terms">
+										{#if has(item.duration)}<span data-so-text={so_text?.('items.duration', item.id)}>{item.duration}</span>{/if}
+										{#if has(item.fee)}<strong data-so-text={so_text?.('items.fee', item.id)}>{item.fee}</strong>{/if}
+									</p>
+								{/if}
 								{#if pictures && has(item.image)}
 									<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
 										<SoImage
@@ -321,5 +327,29 @@
 		:where(.features--layout-sticky-split) .features__intro-split { display: block; }
 		:where(.features--layout-sticky-split) .features__lead { margin-block-start: var(--so-space-md); }
 		:where(.features--layout-sticky-split) .features__grid { grid-column: span calc(12 - var(--features-split)); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+
+	.features__terms {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs) var(--so-space-md);
+		margin: var(--so-space-xs) 0 0;
+		font-size: var(--so-text-small-size);
+		font-variant-numeric: tabular-nums;
+	}
+	/* A title on its own takes the row. Keep a picture or mark inside the outer edge. */
+	:where(.features--layout-default, .features--layout-ledger) .features__name:where(:only-child) {
+		grid-column: 1 / -1;
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--features-rule);
+	}
+	:where(.features--layout-default, .features--layout-ledger) .features__name:where(:only-child:has(.features__frame, .features__mark)) {
+		min-height: calc(var(--features-disc) + var(--so-space-lg));
+		padding-inline-end: calc(var(--features-disc) + var(--so-space-xl));
+	}
+	:where(.features--layout-default, .features--layout-ledger) :where(.features__name:only-child) :is(.features__frame, .features__mark) {
+		inset: 50% auto auto;
+		inset-inline-end: var(--so-space-md);
+		translate: 0 -50%;
 	}
 </style>

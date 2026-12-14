@@ -715,7 +715,7 @@
 	/* Three lines that turn into a cross. */
 	.so-header__toggle::after { content: ''; width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
 	:where(.so-header__menu[open]) .so-header__toggle { background: var(--so-header-on-band); color: var(--so-header-band); }
-	:where(.so-header__menu[open]) .so-header__toggle::after { height: 2px; box-shadow: none; rotate: 45deg; background: linear-gradient(currentColor 0 0) center / 2px 16px no-repeat, currentColor; }
+	:where(.so-header__menu[open]) .so-header__toggle::after { height: 16px; box-shadow: none; rotate: 45deg; background: linear-gradient(currentColor 0 0) center / 2px 100% no-repeat, linear-gradient(currentColor 0 0) center / 100% 2px no-repeat; }
 	.so-header__toggle:where(:focus-visible) { outline-color: var(--so-color-accent); }
 
 	/* Below 1024 px: one charcoal bar, 64 px tall, and a panel of links under it. */

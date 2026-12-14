@@ -27,7 +27,9 @@
 		secondaryLink = null,
 		image = { src: null, alt: '' },
 		detail = { src: null, alt: '' },
-		detailFact = 'Books from 25 copies',
+		detailFact = '',
+		pictureFit = 'auto',
+		circle: circleChoice = 'auto',
 		pictureFormat = 'horizon',
 		variant_tone = 'default',
 		so_text,
@@ -41,14 +43,13 @@
 	} = $props();
 
 	const pictured = $derived(!!image?.src);
-	const detailPictured = $derived(!!detail?.src);
-	const fact = $derived(!detailPictured && has(detailFact));
-	/*
-	 * A portrait picture across the top would keep only a thin band of itself (app review A1-14), so a horizon with an
-	 * upright picture stands it beside the words instead, where its height has room. The owner's choice is kept: a wide
-	 * picture put back returns to the horizon.
-	 */
+	// A portrait or panorama loses its subject in the horizon strip. Keep it whole and use the fact
+	// until the owner chooses a matching close-up. A deliberate pair works with either crop.
 	const upright = $derived(Number(image?.width) > 0 && Number(image?.height) > Number(image?.width));
+	const wide = $derived(Number(image?.height) > 0 && Number(image?.width) > 2 * Number(image?.height));
+	const whole = $derived(pictured && (pictureFit === 'contain' || (pictureFit === 'auto' && (upright || wide))));
+	const detailPictured = $derived(pictured && !!detail?.src && (circleChoice === 'detail' || (circleChoice === 'auto' && !whole)));
+	const fact = $derived(circleChoice !== 'none' && !detailPictured && has(detailFact));
 	const format = $derived(pictured ? (pictureFormat === 'horizon' && upright ? 'beside' : pictureFormat) : 'words');
 	const beside = $derived(format === 'beside' || format === 'beside-start');
 </script>
@@ -64,7 +65,7 @@
 {/snippet}
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--format-${format}`, (detailPictured || fact) && 'hero--detailed', so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--format-${format}`, whole && 'hero--whole', (detailPictured || fact) && 'hero--detailed', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -287,4 +288,19 @@
 	}
 
 	/* The words. */
+
+	/* Reserve the half-disc outside the live area of a sign or artwork. */
+	:where(.hero--whole) .hero__figure { box-sizing: border-box; background: var(--hero-ground); }
+	:where(.hero--whole) :global(.hero__media) { object-fit: contain; }
+	:where(.hero--whole.hero--format-horizon) .hero__figure { height: auto; }
+	:where(.hero--whole.hero--format-horizon) :global(.hero__media) { height: auto; max-height: 55svh; }
+	:where(.hero--whole.hero--detailed) .hero__figure { padding-block-end: calc(var(--hero-detail) / 2 + var(--hero-ring)); }
+	@media (max-width: 1023.98px) {
+		:where(.hero--whole.hero--format-beside, .hero--whole.hero--format-beside-start) .hero__figure { box-sizing: content-box; height: clamp(14rem, 44svh, 25rem); }
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--whole.hero--format-beside, .hero--whole.hero--format-beside-start) .hero__figure { margin-inline: 0; height: clamp(26rem, 52vw, 44rem); padding-block-end: 0; }
+		:where(.hero--whole.hero--detailed.hero--format-beside) .hero__figure { padding-inline-start: calc(var(--hero-detail) / 2 + var(--hero-ring)); }
+		:where(.hero--whole.hero--detailed.hero--format-beside-start) .hero__figure { padding-inline-end: calc(var(--hero-detail) / 2 + var(--hero-ring)); }
+	}
 </style>

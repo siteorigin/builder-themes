@@ -403,5 +403,32 @@
 				}
 			]
 		}
+	},
+	"sparse": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"visual": "pictures",
+			"items": [
+				{
+					"id": "alone",
+					"title": "Cards on handmade paper"
+				},
+				{
+					"id": "note",
+					"title": "Restoration and conservation of eighteenth-century family albums",
+					"note": "By appointment"
+				},
+				{
+					"id": "full",
+					"title": "Throwing bowls",
+					"note": "No experience needed",
+					"fact": "16 Jan 2027, 10 am",
+					"description": "Make a small bowl. Clay and firing are included.",
+					"duration": "3 hours",
+					"fee": "$85"
+				}
+			]
+		}
 	}
 }

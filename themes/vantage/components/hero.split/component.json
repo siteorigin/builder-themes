@@ -144,7 +144,53 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A wide photograph of the place or the work. Across the top (Horizon) it is cropped to a central strip the width of the page, so keep the subject in the middle; an upright (portrait) picture is stood beside the words instead. When you change it, change or clear the Detail just below too."
+			"description": "Check the whole subject at Desktop and Phone. When replacing the picture, choose what belongs in its circle below."
+		},
+		"pictureFit": {
+			"type": "enum",
+			"label": "Picture crop",
+			"default": "auto",
+			"group": "Media",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "contain",
+					"label": "Show whole picture"
+				},
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				}
+			],
+			"description": "Automatic keeps portraits and panoramas whole. Use Show whole picture for artwork or lettering at the edges."
+		},
+		"circle": {
+			"type": "enum",
+			"label": "Circle",
+			"default": "auto",
+			"group": "Media",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "detail",
+					"label": "Use detail"
+				},
+				{
+					"value": "fact",
+					"label": "Use fact"
+				},
+				{
+					"value": "none",
+					"label": "No circle"
+				}
+			],
+			"description": "Automatic uses the fact with a whole picture or no picture, and the detail with a cropped picture. Check the pair when the subject changes."
 		},
 		"detail": {
 			"type": "image",
@@ -154,15 +200,15 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A close-up of something you can see in the main picture, enlarged in the circle on the picture’s edge. Change it with the main picture, or clear it (Remove picture) and the circle shows the fact below instead, so it never shows something the picture no longer has."
+			"description": "A close view of this subject. Choose Use detail to pair it with a whole picture, or Use fact to keep the photo in reserve."
 		},
 		"detailFact": {
 			"type": "string",
 			"label": "Fact in the circle",
-			"default": "Books from 25 copies",
+			"default": "",
 			"group": "Media",
 			"maxLength": 24,
-			"description": "A short, true fact shown in an ink circle when there is no Detail picture, such as “A5”, “6 kW” or “1 copy”: up to about seven characters. Anything longer is a line under the headline. It is also the circle when there is no picture at all."
+			"description": "Keep it short, such as “A5”. Clear it to leave the edge bare when there is no matching detail."
 		},
 		"pictureFormat": {
 			"type": "enum",

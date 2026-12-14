@@ -152,5 +152,89 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"whole-with-fact": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
+			"detail": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+			},
+			"pictureFit": "contain",
+			"circle": "auto",
+			"detailFact": "A5"
+		}
+	},
+	"whole-with-detail": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
+			"detail": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+			},
+			"pictureFit": "contain",
+			"circle": "detail",
+			"detailFact": "A5"
+		}
+	},
+	"no-circle": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
+			"detail": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+			},
+			"pictureFit": "cover",
+			"circle": "none",
+			"detailFact": "A5"
+		}
 	}
 }

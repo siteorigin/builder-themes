@@ -138,6 +138,16 @@
 					"default": [],
 					"description": "Connect to a reference field’s links when limiting the directory to one profile.",
 					"codeForm": "blocks"
+				},
+				"duration": {
+					"type": "string",
+					"label": "Duration",
+					"default": ""
+				},
+				"fee": {
+					"type": "string",
+					"label": "Fee",
+					"default": ""
 				}
 			},
 			"default": [
@@ -328,7 +338,9 @@
 		"items.linkLabel",
 		"items.note",
 		"items.title",
-		"lead"
+		"lead",
+		"items.duration",
+		"items.fee"
 	],
 	"outline": {
 		"root": {
