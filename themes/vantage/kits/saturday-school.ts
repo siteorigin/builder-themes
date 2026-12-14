@@ -86,7 +86,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
     siteTypes: ['community', 'business'],
     tags: ['adult education', 'short courses', 'pottery', 'watercolour', 'gardening', 'workshops', 'tutors'],
     sampleSiteName: 'The Saturday School',
-    siteDescription: 'Hands-on Saturday courses for adults, with dates, tutors and practice sheets.',
+    siteDescription: 'Hands-on Saturday courses for adults at St Anne’s Hall.',
     variation: 'orchard',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Choose a practical short course and see what you’ll make.' }, (b) => [
@@ -100,10 +100,10 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Meet the people who teach here and see how they run a session.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
-        intro(b, { heading: 'Courses for adults.', turn: 'What will you make?', lead: 'New to the subject? Ask us where to start. Each session includes materials and a practice sheet.', actionLabel: ASK, actionLink: pageLink('contact') }),
+        intro(b, { heading: 'Courses for adults.', turn: 'What will you make?', lead: 'New to the subject? Ask us where to start. Check the course for materials and any take-home exercise.', actionLabel: ASK, actionLink: pageLink('contact') }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { empty: EMPTY }),
         b.place('faq.list', { eyebrow: '', heading: 'Before you come', lead: '', items: faqs(
-          ['How do I pay?', 'We send payment details when we offer you a place. Each course lists its own fee and materials.'],
+          ['How do I pay?', 'We send payment details when we offer you a place. Check the course for the fee and what to bring.'],
           ['Can I change dates?', 'Reply to your confirmation email. We’ll check whether the course runs again and whether there’s room to move.']
         ) }, muted)
       ]),
@@ -134,7 +134,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           directionsLabel: '', directionsLink: NONE, access: 'Step-free into the hall and garden.', hoursHeading: '', hours: [], notice: '', actionLabel: '', actionLink: NONE
         }, muted)
       ]),
-      ...visitorPages({ search: 'Find courses, tutors and practice sheets.', purpose: 'We use your course and date to check for a place and reply to your enquiry.', email: EMAIL })
+      ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check for a place and reply to your enquiry.', email: EMAIL })
     ],
     collections: [PEOPLE, COURSES]
   },
