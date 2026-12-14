@@ -10,6 +10,7 @@ import type { KitCollection, PackNode } from '@catalogue/content';
 
 type CollectionSettings = KitCollection['settings'];
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
@@ -46,7 +47,9 @@ export const registrationBlock = (b: ContentBuilder) =>
 export const DEMO_PROFILE = 'This profile belongs to a demonstration firm, so there is no registration to look up.';
 
 /** A label and value row for a ledger (block.facts, a collection's `details` or `facts` field). */
-export const row = (label: string, value: string) => ({ label, value });
+/** A row of facts: a label and its value, and where the value leads when it has a page of its own (a fee to the
+    page that explains the fees). */
+export const row = (label: string, value: string, link?: LinkValue) => (link ? { label, value, link } : { label, value });
 
 /** A person's ways to reach them, as their profile's ledger reads them: the office's number, with who to ask for on
     it, and their own address. */
@@ -182,7 +185,15 @@ export function servicesSettings(description: string, fields: CollectionSettings
       inviteLabel: { type: 'string', label: 'Invitation button', description: 'Words that name the person, such as Write to Samuel.' },
       inviteLink: { type: 'link', label: 'Invitation link', default: NO_LINK, description: 'That person’s own email address, or their booking page.' },
       invitationText: { type: 'string', label: 'Invitation text', description: 'A sentence about that person and this work.' },
-      facts: { ...LIST, label: 'At a glance', itemLabel: 'Fact' },
+      facts: {
+        ...LIST,
+        label: 'At a glance',
+        itemLabel: 'Fact',
+        fields: {
+          ...LIST.fields,
+          link: { type: 'link', label: 'Link', default: NO_LINK, description: 'Where the value leads, such as the Fee row to the page that explains the fees.' }
+        }
+      },
       holdings: {
         type: 'list', label: 'What it looks after', itemLabel: 'Thing', titleField: 'text',
         description: 'Everything a client has to keep track of, each in a few words, with the ones this service looks after marked bright. The page opens on them in the layout on a light sheet.',

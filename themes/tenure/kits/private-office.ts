@@ -670,7 +670,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               inviteLink: { type: 'email', target: 'fiona@calderprivate.example' },
               keeps: 'The company.\nThe house.\nThe flat in Lisbon.',
               holdings: looksAfter('The company', 'The house', 'The flat'),
-              facts: [row('Begins with', 'Two introductory meetings'), row('You receive', 'A written plan, renewed each spring'), row('Fee', 'A fixed fee for setting up, then part of the ongoing service')]
+              facts: [row('Begins with', 'Two introductory meetings'), row('You receive', 'A written plan, renewed each spring'), row('Fee', 'A fixed fee for setting up, then part of the ongoing service', pageLink('fees'))]
             },
             body: [
               'Most families who come to us have pensions, investments, property and perhaps a business, each looked after by someone different. Nobody holds the whole picture.',
@@ -699,7 +699,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               adviserLink: personLink('hugo-ferreira'),
               keeps: 'Two pensions.\nShares nobody has looked at since 1998.',
               holdings: looksAfter('Two pensions', 'Shares'),
-              facts: [row('Held with', 'An independent custodian, in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount')]
+              facts: [row('Held with', 'An independent custodian, in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount', pageLink('fees'))]
             },
             body: [
               '## Two pensions',
@@ -729,7 +729,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               adviserLink: personLink('ines-moreau'),
               keeps: 'A trust your father set up.\nSchool fees for three.',
               holdings: looksAfter('A trust', 'School fees'),
-              facts: [row('Covers', 'Gifts, trusts, family meetings, wills alongside your solicitor'), row('Works with', 'Your solicitor and accountant'), row('Fee', 'Part of the ongoing service')]
+              facts: [row('Covers', 'Gifts, trusts, family meetings, wills alongside your solicitor'), row('Works with', 'Your solicitor and accountant'), row('Fee', 'Part of the ongoing service', pageLink('fees'))]
             },
             body: [
               'Passing wealth on well is as much about conversations as documents. We help families decide what to give, when, and how to explain it.',

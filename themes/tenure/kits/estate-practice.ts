@@ -682,7 +682,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               inviteLink: { type: 'email', target: 'catherine@ashbyestates.example' },
               adviserLink: personLink('catherine-ashby'),
               question: 'Who gets what?',
-              facts: [row('Usually takes', 'Two meetings over a few weeks'), row('You receive', 'Your will and a letter explaining it'), row('Fee', 'Fixed, agreed first')]
+              facts: [row('Usually takes', 'Two meetings over a few weeks'), row('You receive', 'Your will and a letter explaining it'), row('Fee', 'Fixed, agreed first', pageLink('fees'))]
             },
             body: [
               'A will says who receives what, who looks after it, and who would care for children if needed. Without one, the law decides.',
@@ -709,7 +709,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Hannah',
               inviteLink: { type: 'email', target: 'hannah@ashbyestates.example' },
               question: 'Who decides if I cannot?',
-              facts: [row('Two kinds', 'Property and finance; health and welfare'), row('Registration', 'Handled for you'), row('Fee', 'Fixed, for each one')]
+              facts: [row('Two kinds', 'Property and finance; health and welfare'), row('Registration', 'Handled for you'), row('Fee', 'Fixed, for each one', pageLink('fees'))]
             },
             body: [
               'A lasting power of attorney lets people you trust deal with your money, or decisions about your care, if you lose the ability to yourself.',
@@ -732,7 +732,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               inviteLink: { type: 'email', target: 'benedict@ashbyestates.example' },
               adviserLink: personLink('benedict-oyelaran'),
               question: 'Who looks after it until they are ready?',
-              facts: [row('Covers', 'Setting up, running and closing trusts'), row('Works with', 'Your accountant and financial adviser'), row('Fee', 'Fixed for setting up; agreed for running')]
+              facts: [row('Covers', 'Setting up, running and closing trusts'), row('Works with', 'Your accountant and financial adviser'), row('Fee', 'Fixed for setting up; agreed for running', pageLink('fees'))]
             },
             body: [
               'A trust lets you set money or property aside for someone, with trustees to look after it and rules about when it is used.',
@@ -754,7 +754,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Hannah',
               inviteLink: { type: 'email', target: 'hannah@ashbyestates.example' },
               question: 'Who does all the paperwork?',
-              facts: [row('Usually takes', 'Six months to a year'), row('Levels', 'Guidance, the grant only, or everything'), row('Fee', 'By the hour for guidance, or an agreed fixed fee')]
+              facts: [row('Usually takes', 'Six months to a year'), row('Levels', 'Guidance, the grant only, or everything'), row('Fee', 'By the hour for guidance, or an agreed fixed fee', pageLink('fees'))]
             },
             body: [
               'Settling an estate means finding out what there is, obtaining the grant, paying debts and tax, and passing on what is left.',
