@@ -303,7 +303,9 @@ function orphanedIn(v: unknown, where: string): string[] {
   if (Array.isArray(v)) return v.flatMap((x, i) => orphanedIn(x, `${where}[${i}]`));
   if (!v || typeof v !== 'object') return [];
   const o = v as Record<string, unknown>;
-  const none = ('assetId' in o && !o.assetId) || ('src' in o && !o.src);
+  // An image written with no `assetId` at all is still an image with no picture.
+  const image = 'assetId' in o || 'src' in o || Object.keys(o).every((k) => k === 'alt' || k === 'decorative');
+  const none = image && !o.assetId && !o.src;
   const own = none && typeof o.alt === 'string' && o.alt.trim() ? [`${where} describes no picture: "${o.alt}"`] : [];
   return [...own, ...Object.entries(o).flatMap(([k, x]) => orphanedIn(x, `${where}.${k}`))];
 }
@@ -317,13 +319,14 @@ function orphanedInSource(source: string): string[] {
     if (!v || typeof v !== 'object') return;
     const node = v as Node;
     if (node.type === 'ObjectExpression') {
-      const literals = Object.fromEntries(
-        (node.properties ?? []).flatMap((p) => {
+      // Every key, so only an object that is wholly an image reads as one: what is not written out counts as given.
+      const object = Object.fromEntries(
+        (node.properties ?? []).map((p) => {
           const value = p.value as Node | undefined;
-          return value?.type === 'Literal' ? [[p.key?.name ?? String(p.key?.value), value.value]] : [];
+          return [p.key?.name ?? String(p.key?.value), value?.type === 'Literal' ? value.value : p];
         })
       );
-      out.push(...orphanedIn(literals, 'its code'));
+      out.push(...orphanedIn(object, 'its code').filter((problem) => problem.startsWith('its code describes')));
     }
     Object.values(v).forEach(walk);
   };
