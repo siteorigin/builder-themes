@@ -112,6 +112,20 @@
 			"multiline": true,
 			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
+		},
+		"browseLabel": {
+			"type": "string",
+			"label": "Link when nothing matches",
+			"default": "",
+			"maxLength": 96
+		},
+		"browseLink": {
+			"type": "link",
+			"label": "Where to browse",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [

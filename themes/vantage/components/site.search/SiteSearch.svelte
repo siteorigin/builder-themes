@@ -14,6 +14,7 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 	import { searchSite, searchWords } from '../runtime/site-search.js';
 	import { rememberSearch } from '../runtime/search-history.js';
@@ -30,6 +31,8 @@
 		clearLabel = '',
 		emptyMessage = '',
 		noResultsMessage = '',
+		browseLabel = '',
+		browseLink = null,
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -223,6 +226,9 @@
 		</form>
 		<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
 		<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>
+		{#if status === 'done' && found?.total === 0 && has(browseLabel) && has(browseLink)}
+			<SoLink link={browseLink} appearance="text" data-so-text={so_text?.('browseLabel')}>{browseLabel}</SoLink>
+		{/if}
 		{#if status === 'done' && found && shown}
 			<ol class={['site-search__results', so_o?.results]} aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 				{#each found.results as result (result.route)}

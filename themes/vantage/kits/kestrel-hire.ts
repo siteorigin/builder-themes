@@ -193,7 +193,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this event. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
         })
       ]),
-      ...visitorPages({ search: 'Search for equipment or a page by name. For whole events, see Packages.', purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })
+      ...visitorPages({ search: 'Search for equipment or a page by name. For whole events, see Packages.', browse: { label: 'Browse event packages', page: 'packages' }, purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })
     ],
     collections: [HIRE_ITEMS]
   },
