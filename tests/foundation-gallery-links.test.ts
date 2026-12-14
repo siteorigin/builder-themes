@@ -5,7 +5,7 @@
  * from a generated Foundation site.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 import { compile } from 'svelte/compiler';
@@ -14,6 +14,7 @@ import type { Browser } from 'playwright';
 import type { ProjectState } from '@shared/types';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
+import { showsItemsWithSoImage } from '@generator/checks';
 import { generateProject, pageFile } from '@generator/index';
 import { publishedState } from '@engine/published-state';
 import { THEMES } from '@themes/index';
@@ -22,10 +23,11 @@ import { loadedRelease } from './helpers/release';
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const previous = listThemes();
-const root = mkdtempSync(join(tmpdir(), 'so-gallery-links-'));
+let root = '';
 let browser: Browser | undefined;
 
 beforeAll(async () => {
+  root = mkdtempSync(join(tmpdir(), 'so-gallery-links-'));
   registerPacks([await loadedRelease(THEMES.find((t) => t.id === 'foundation')!, root)]);
   const { chromium } = await import('playwright');
   try {
@@ -80,7 +82,7 @@ async function render(state: ProjectState, file: string): Promise<string> {
   return page().body;
 }
 
-type Picture = { alt: string; caption: string; decorative?: boolean; action: 'link' | 'image' | 'none' };
+type Picture = { alt: string; caption: string; decorative?: boolean; action: 'link' | 'image' | 'none'; missing?: boolean };
 
 /** Foundation's Business gallery with these pictures, each linking to an address of its own: its grid's markup. */
 async function grid(pictures: Picture[]): Promise<string> {
@@ -89,12 +91,13 @@ async function grid(pictures: Picture[]): Promise<string> {
   const gallery = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.definitionId.endsWith('media.gallery'));
   if (gallery?.kind !== 'instance') throw new Error('Business has no gallery');
   const sample = (gallery.props.images as { image: object }[])[0].image;
-  gallery.props.images = pictures.map(({ alt, caption, decorative, action }, i) => ({
+  gallery.props.images = pictures.map(({ alt, caption, decorative, action, missing }, i) => ({
     id: `picture-${i}`,
     image: { ...sample, alt, decorative: decorative ?? false },
     caption,
     action,
-    link: { type: 'url', target: `https://example.com/${i}` }
+    // A page that no longer exists leaves the link with nowhere to go.
+    link: missing ? { type: 'page', target: 'gone' } : { type: 'url', target: `https://example.com/${i}` }
   }));
   const html = await render(state, pageFile(page));
   const found = /<ul class="gallery__grid[\s\S]*?<\/ul>/.exec(html);
@@ -115,43 +118,67 @@ async function linkNames(html: string): Promise<string[]> {
   }
 }
 
+/** Each link's markup, and each caption's, in page order. */
+const links = (html: string) => html.match(/<a\b[\s\S]*?<\/a>/g) ?? [];
+const captions = (html: string) => [...html.matchAll(/<figcaption\b([^>]*)>([\s\S]*?)<\/figcaption>/g)].map(([, attrs, text]) => ({ hidden: attrs.includes('aria-hidden="true"'), text }));
+
+const LINKED: Picture[] = [
+  { alt: 'The light-filled studio', caption: '', action: 'link' },
+  { alt: 'A long oak table', caption: 'The kitchen', action: 'link' },
+  { alt: 'The  boot room', caption: ' The boot room ', action: 'link' },
+  { alt: 'A wall in June', decorative: true, caption: 'The walled garden', action: 'link' }
+];
+const UNNAMED: Picture[] = [
+  { alt: 'A wall in June', decorative: true, caption: '', action: 'link' },
+  { alt: '  ', caption: '', action: 'link' }
+];
+const OPENED: Picture[] = [
+  { alt: 'The light-filled studio', caption: '', action: 'image' },
+  { alt: 'A long oak table', caption: 'The kitchen', action: 'image' },
+  { alt: 'The boot room', caption: 'The boot room', action: 'image' }
+];
+const INERT: Picture[] = [
+  { alt: 'The boot room', caption: 'The boot room', action: 'none' },
+  { alt: 'The back stair', caption: 'Stairs', action: 'link', missing: true }
+];
+
+// The markup is checked everywhere; the names Chromium computes from it, wherever Chromium is installed.
 describe('Foundation Gallery picture links', () => {
   it('names a link to a page by its picture and caption, each said once', async (ctx) => {
+    const html = await grid(LINKED);
+    expect(html.match(/<figure role="presentation"/g)).toHaveLength(4);
+    expect(captions(html).map((c) => c.hidden)).toEqual([false, true, false]);
     if (!browser) return ctx.skip();
-    const html = await grid([
-      { alt: 'The light-filled studio', caption: '', action: 'link' },
-      { alt: 'A long oak table', caption: 'The kitchen', action: 'link' },
-      { alt: 'The boot room', caption: ' The boot room ', action: 'link' },
-      { alt: '', decorative: true, caption: 'The walled garden', action: 'link' }
-    ]);
     expect(await linkNames(html)).toEqual(['The light-filled studio', 'A long oak table The kitchen', 'The boot room', 'The walled garden']);
   });
 
   it('names a link by its address when neither the picture nor a caption says anything', async (ctx) => {
+    const html = await grid(UNNAMED);
+    expect(links(html).map((a) => /<span class="so-visually-hidden[^"]*">([^<]*)<\/span>/.exec(a)?.[1])).toEqual(['https://example.com/0', 'https://example.com/1']);
     if (!browser) return ctx.skip();
-    const html = await grid([
-      { alt: '', decorative: true, caption: '', action: 'link' },
-      { alt: '  ', caption: '', action: 'link' }
-    ]);
     expect(await linkNames(html)).toEqual(['https://example.com/0', 'https://example.com/1']);
   });
 
-  it('tells pictures that open full size apart, and keeps the caption where the viewer reads it', async (ctx) => {
+  it('tells pictures that open full size apart, and keeps each caption where the viewer reads it', async (ctx) => {
+    const html = await grid(OPENED);
+    expect(links(html).map((a) => captions(a).map((c) => c.text))).toEqual([[], ['The kitchen'], ['The boot room']]);
     if (!browser) return ctx.skip();
-    const html = await grid([
-      { alt: 'The light-filled studio', caption: '', action: 'image' },
-      { alt: 'A long oak table', caption: 'The kitchen', action: 'image' }
-    ]);
-    const [studio, kitchen] = await linkNames(html);
-    expect(studio).toMatch(/^The light-filled studio \S/);
-    expect(kitchen).toMatch(/^A long oak table The kitchen \S/);
-    expect(html).toMatch(/<a\b[^>]*so-action--image[\s\S]*?<figcaption[\s\S]*?<\/figcaption>[\s\S]*?<\/a>/);
+    const names = await linkNames(html);
+    const action = names[0].replace('The light-filled studio ', '');
+    expect(action).not.toBe(names[0]);
+    expect(names).toEqual([`The light-filled studio ${action}`, `A long oak table The kitchen ${action}`, `The boot room ${action}`]);
   });
 
-  it('leaves a picture that does nothing a figure', async (ctx) => {
-    if (!browser) return ctx.skip();
-    const html = await grid([{ alt: 'The boot room', caption: 'Boots', action: 'none' }]);
-    expect(await linkNames(html)).toEqual([]);
-    expect(html).not.toContain('role=');
+  it('leaves a picture that no link wraps a figure with its caption', async () => {
+    const html = await grid(INERT);
+    expect(links(html)).toEqual([]);
+    expect(html.match(/<figure\b/g)).toHaveLength(2);
+    expect(html).not.toMatch(/role=|aria-hidden="true"[^>]*>The boot room/);
+    expect(captions(html).map((c) => c.hidden)).toEqual([false, false]);
+  });
+
+  it.each(['themes/foundation', 'scaffold'])('leaves %s’s pictures ones Studio can drop another onto', (from) => {
+    const source = readFileSync(`${from}/components/media.gallery/MediaGallery.svelte`, 'utf8');
+    expect(showsItemsWithSoImage(source, 'images', 'image')).toBe(true);
   });
 });
