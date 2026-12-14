@@ -523,11 +523,13 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                   b.place('block.callout', {
                     icon: 'wallet',
                     heading: 'Paying',
+                    headingLevel: 'h2',
                     text: 'By bank transfer or card at the end of each session. Receipts are sent by email, and I can provide them for an employer or insurer if you ask.'
                   }),
                   b.place('block.callout', {
                     icon: 'leaf',
                     heading: 'Lower-cost sessions',
+                    headingLevel: 'h2',
                     text: 'Some sessions are offered at a reduced fee for people on a low income. If the fee is a barrier, tell me when you get in touch; you do not need to explain.',
                     actionLabel: 'Get in touch',
                     actionLink: pageLink('contact')

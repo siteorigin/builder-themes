@@ -162,9 +162,9 @@ const SERVICES = [
     description: 'Physiotherapy for back and neck pain and stiffness at {siteName}, with follow-ups in person and by video.',
     body: [
       'Back and neck pain are among the most common reasons people come to see us. This service is for pain or stiffness in the back or neck, including pain that builds up through a working day.',
-      '### What happens in an appointment',
+      '## What happens in an appointment',
       'We ask what has been happening and what it stops you doing, then watch how you move and test the area. We explain what we think is going on, and agree what to try: hands-on treatment, exercises, or changes to how you sit, lift or sleep.',
-      '### Before you come',
+      '## Before you come',
       'Wear comfortable clothes that let us see your back and neck, and bring any scan reports or referral letters you have. If sitting for long is hard, tell us and we will plan the appointment around it.'
     ].join('\n\n')
   },
@@ -183,9 +183,9 @@ const SERVICES = [
     description: 'Physiotherapy for joint and muscle injuries at {siteName}: assessment, treatment and exercises.',
     body: [
       'This service is for a joint or muscle that has become painful or stiff: a shoulder that will not lift, a knee that complains on stairs, an ankle that has not settled since a twist.',
-      '### What happens in an appointment',
+      '## What happens in an appointment',
       'We look at the sore area and at the joints and muscles around it, and ask you to move it in the ways that matter to you. We then talk through what we found, show you exercises to try, and agree how often to come back.',
-      '### Before you come',
+      '## Before you come',
       'Wear clothes that let us see the area, for example shorts for a knee or a vest for a shoulder. There is a private space to change, and you are welcome to bring any scan reports.'
     ].join('\n\n')
   },
@@ -204,9 +204,9 @@ const SERVICES = [
     description: 'Strength, balance and mobility physiotherapy at {siteName}: practical exercise guidance one to one.',
     body: [
       'This service is for people who want to feel stronger and steadier in everyday life: getting up from a chair, managing stairs, walking further. You do not need an injury to come.',
-      '### What happens in an appointment',
+      '## What happens in an appointment',
       'We talk about what you would like to find easier and watch how you do a few ordinary movements. Together we choose a short exercise routine, and you practise it with us, using a wall rail, a chair or a resistance band, until it feels clear.',
-      '### Before you come',
+      '## Before you come',
       'Wear shoes and clothes you can move in. The exercise corner has a wall rail and chairs, and all the rooms are on the ground floor with no steps.'
     ].join('\n\n')
   },
@@ -225,9 +225,9 @@ const SERVICES = [
     description: 'Rehabilitation physiotherapy after surgery or illness at {siteName}, with a plan built around daily life.',
     body: [
       'After an operation or a long illness, the next step is often to build movement and strength back up gradually. This service gives you a physiotherapist who goes through that with you at a pace that suits you.',
-      '### What happens in an appointment',
+      '## What happens in an appointment',
       'We start with what your surgeon, nurse or doctor has told you and what you need to be able to do at home. We then agree a small set of exercises, show you each one, and adjust them as you go.',
-      '### Before you come',
+      '## Before you come',
       'Please bring your discharge letter or any instructions you were given, and a list of your medicines. Follow-ups are 30 or 45 minutes, depending on how much there is to cover.'
     ].join('\n\n')
   },
@@ -246,9 +246,9 @@ const SERVICES = [
     description: 'Physiotherapy for persistent pain and long-term conditions at {siteName}: unhurried appointments and a plan you can keep up.',
     body: [
       'Pain that lasts for months is tiring, and it rarely has a single, simple cause. This service is for people living with persistent pain, or with a long-term condition that makes movement harder.',
-      '### What happens in an appointment',
+      '## What happens in an appointment',
       'We start with your story, because it matters. We then look at how you move, explain what we find, and agree a plan of gentle, gradual activity that you can keep up on better and worse days.',
-      '### Before you come',
+      '## Before you come',
       'Bring a list of your medicines and anything you have been given about your condition. Follow-ups are usually 45 minutes, so there is time to talk as well as to move.'
     ].join('\n\n')
   }
