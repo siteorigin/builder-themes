@@ -91,7 +91,10 @@ describe('a Waypost action’s link', () => {
       page.id = `pg_enquiry${i}`;
       page.route = `/enquiry-${i}/`;
       const node = page.nodes[id] as unknown as { props: Record<string, unknown> };
-      node.props = { ...node.props, [labelProp]: 'Enquire about this home', [linkProp]: { type: 'page', target: state.site.homePageId }, [aboutProp]: '', ...change };
+      const home = { type: 'page', target: state.site.homePageId };
+      // 'anchor': the home page at a place on it.
+      const own = change[linkProp] === 'anchor' ? { [linkProp]: { ...home, anchor: 'form' } } : {};
+      node.props = { ...node.props, [labelProp]: 'Enquire about this home', [linkProp]: home, [aboutProp]: '', ...change, ...own };
       state.pages[page.id] = page;
       state.site.pageOrder.push(page.id);
       return { name: `enquiry-${i}`, pageId: page.id };
@@ -108,17 +111,25 @@ describe('a Waypost action’s link', () => {
   }
 
   it.each([
-    ['listing.unit', 'actionLink', 'actionAbout', 'actionLabel'],
-    ['booking.panel', 'primaryLink', 'primaryAbout', 'primaryLabel']
-  ])('%s carries what it asks about to a page of the site, and nothing elsewhere', async (componentId, link, about, label) => {
-    const got = await hrefs(componentId, componentId === 'listing.unit' ? 'quay-two' : 'request', link, about, label, [
+    ['listing.unit', 'quay-two', 'actionLink', 'actionAbout', 'actionLabel'],
+    ['listing.house', 'mill-house', 'actionLink', 'actionAbout', 'actionLabel'],
+    ['listing.room', 'window-seat', 'actionLink', 'actionAbout', 'actionLabel'],
+    ['trip.route', 'headland-walk', 'actionLink', 'actionAbout', 'actionLabel'],
+    ['booking.panel', 'request', 'primaryLink', 'primaryAbout', 'primaryLabel']
+  ])('%s carries what it asks about to a page of the site, and nothing elsewhere', async (componentId, fixture, link, about, label) => {
+    const got = await hrefs(componentId, fixture, link, about, label, [
       { [about]: 'Quay Two' },
       {},
-      { [about]: 'Quay Two', [link]: { type: 'url', target: 'https://booking.example/quay-two' } }
+      { [about]: 'Quay Two', [link]: { type: 'url', target: 'https://booking.example/quay-two' } },
+      { [about]: 'Harbour & Hill', [label]: 'Ask about similar homes', [link]: 'anchor' },
+      { [about]: '   ' }
     ]);
     expect(got[0]).toBe('/?waypost-about=Quay+Two&waypost-ask=Enquire+about+this+home');
     expect(got[1]).toBe('/');
     expect(got[2]).toBe('https://booking.example/quay-two');
+    // The link's place on the page stays last.
+    expect(got[3]).toBe('/?waypost-about=Harbour+%26+Hill&waypost-ask=Ask+about+similar+homes#form');
+    expect(got[4]).toBe('/');
   });
 });
 
@@ -150,7 +161,7 @@ describe('the Waypost contact form’s carried answers', () => {
 const ORIGIN = 'http://enquiry.local';
 const PAGE = `<!doctype html><html lang="en"><body><form>
 <select data-field="0" name="purpose"><option value="">Choose one</option><option value="Request a viewing">Request a viewing</option><option value="Ask about similar homes">Ask about similar homes</option></select>
-<select data-field="1" name="home"><option value="">No home in mind yet</option><option>Quay One</option><option>Quay Two</option></select>
+<select data-field="1" name="home"><option value="">No home in mind yet</option><option value="Quay One">Quay East</option><option value="Quay One 2">Quay One</option><option>Quay Two</option></select>
 <input data-field="2" name="property">
 <fieldset><input type="radio" data-field="3" name="tour" value="Ridge Day"><input type="radio" name="tour" value="Marsh Birds"></fieldset>
 <select data-field="4" name="twice"><option value="">Choose</option><option>Quay Two</option><option>quay two</option></select>
@@ -158,7 +169,8 @@ const PAGE = `<!doctype html><html lang="en"><body><form>
 </form></body></html>`;
 const FIELDS = [
   { name: 'purpose', type: 'select', prefillFrom: 'ask', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Ask about similar homes' }] },
-  { name: 'home', type: 'select', prefillFrom: 'about', options: [{ id: 'h1', label: 'Quay One' }, { id: 'h2', label: 'Quay Two' }] },
+  // Quay One was renamed Quay East, keeping the value it was first given; a new Quay One came after it.
+  { name: 'home', type: 'select', prefillFrom: 'about', options: [{ id: 'h1', label: 'Quay East', value: 'Quay One' }, { id: 'h3', label: 'Quay One', value: 'Quay One 2' }, { id: 'h2', label: 'Quay Two' }] },
   { name: 'property', type: 'text', prefillFrom: 'about' },
   { name: 'tour', type: 'choice', prefillFrom: 'about', options: [{ id: 't1', label: 'Ridge Day' }, { id: 't2', label: 'Marsh Birds' }] },
   { name: 'twice', type: 'select', prefillFrom: 'about', options: [{ id: 'w1', label: 'Quay Two' }, { id: 'w2', label: 'quay two' }] },
@@ -183,12 +195,12 @@ afterAll(async () => {
   await browser?.close();
 });
 
-type Arrival = { address: string; editing?: boolean; before?: Record<string, string>; navigating?: string | null };
+type Arrival = { address: string; type?: string; editing?: boolean; before?: Record<string, string>; navigating?: string | null };
 /** The form's answers and the addresses it asked for, after arriving at `address` with the form's own code. */
-async function arrive({ address, editing = false, before = {}, navigating = null }: Arrival) {
+async function arrive({ address, type = 'link', editing = false, before = {}, navigating = null }: Arrival) {
   await page!.goto(ORIGIN + address);
   return page!.evaluate(
-    async ({ code, fields, editing, before, navigating }) => {
+    async ({ code, fields, type, editing, before, navigating }) => {
       const form = document.querySelector('form')!;
       for (const [name, value] of Object.entries(before)) {
         const control = form.elements.namedItem(name);
@@ -210,7 +222,7 @@ async function arrive({ address, editing = false, before = {}, navigating = null
         () => {}
       );
       attach(form);
-      hooks.forEach((fn) => fn({ to: { url: new URL(location.href) } }));
+      hooks.forEach((fn) => fn({ type, to: { url: new URL(location.href) } }));
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const value = (name: string) => {
         const control = form.elements.namedItem(name);
@@ -218,7 +230,7 @@ async function arrive({ address, editing = false, before = {}, navigating = null
       };
       return { answers: Object.fromEntries(['purpose', 'home', 'property', 'tour', 'twice', 'message'].map((n) => [n, value(n)])), replaced, read };
     },
-    { code: carryingCode, fields: FIELDS, editing, before, navigating }
+    { code: carryingCode, fields: FIELDS, type, editing, before, navigating }
   );
 }
 
@@ -232,24 +244,40 @@ describe('the Waypost contact form, arriving from a listing', () => {
     expect(got.read).toBe(1);
   });
 
+  it('picks a listing by the label the visitor reads, before a value a renamed choice kept', async (ctx) => {
+    if (!page) return ctx.skip();
+    const got = await arrive({ address: '/contact/?waypost-about=Quay+One' });
+    expect(got.answers.home).toBe('Quay One 2');
+  });
+
   it('ticks a single choice of that label', async (ctx) => {
     if (!page) return ctx.skip();
-    const got = await arrive({ address: '/contact/?utm_source=x&waypost-about=Ridge%20Day' });
-    expect(got.answers.tour).toBe('Ridge Day');
+    const got = await arrive({ address: '/contact/?utm_source=x&waypost-about=Marsh%20Birds' });
+    expect(got.answers.tour).toBe('Marsh Birds');
     expect(got.replaced).toEqual(['/contact/?utm_source=x']);
   });
 
   it('keeps every answer already there, as a draft given back has it', async (ctx) => {
     if (!page) return ctx.skip();
-    const got = await arrive({ address: '/contact/?waypost-about=Quay+Two&waypost-ask=Request+a+viewing', before: { home: 'Quay One', purpose: 'Ask about similar homes', property: 'Mill House', tour: 'Marsh Birds' } });
-    expect(got.answers).toMatchObject({ purpose: 'Ask about similar homes', home: 'Quay One', property: 'Mill House', tour: 'Marsh Birds' });
-    expect(got.replaced).toEqual(['/contact/']);
+    const home = await arrive({ address: '/contact/?waypost-about=Quay+Two&waypost-ask=Request+a+viewing', before: { home: 'Quay One 2', purpose: 'Ask about similar homes', property: 'Mill House' } });
+    expect(home.answers).toMatchObject({ purpose: 'Ask about similar homes', home: 'Quay One 2', property: 'Mill House' });
+    expect(home.replaced).toEqual(['/contact/']);
+    const tour = await arrive({ address: '/contact/?waypost-about=Ridge+Day', before: { tour: 'Marsh Birds' } });
+    expect(tour.answers.tour).toBe('Marsh Birds');
   });
 
   it('chooses nothing for words no choice has', async (ctx) => {
     if (!page) return ctx.skip();
     const got = await arrive({ address: '/contact/?waypost-about=Roof+Four&waypost-ask=Book+now' });
-    expect(got.answers).toMatchObject({ purpose: '', home: '', tour: '', property: 'Roof Four' });
+    expect(got.answers).toMatchObject({ purpose: '', home: '', tour: '', twice: '', property: 'Roof Four' });
+    expect(got.replaced).toEqual(['/contact/']);
+  });
+
+  it('carries nothing on Back or Forward, where the visitor’s own answers (a cleared one too) come back', async (ctx) => {
+    if (!page) return ctx.skip();
+    const got = await arrive({ address: '/contact/?waypost-about=Quay+Two&waypost-ask=Request+a+viewing', type: 'popstate' });
+    expect(got.answers).toEqual({ purpose: '', home: '', property: '', tour: '', twice: '', message: '' });
+    expect(got.replaced).toEqual([]);
   });
 
   it('does nothing without carried words, in the editor, or on the way to another page', async (ctx) => {

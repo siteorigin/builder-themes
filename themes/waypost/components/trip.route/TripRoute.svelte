@@ -125,11 +125,13 @@
 	// can start with them (?waypost-about=…&waypost-ask=…). Only to a page of this site: never a file or another site.
 	function carrying(link, about, words) {
 		const href = typeof link?.href === 'string' ? link.href : '';
-		if (!has(about) || !href.startsWith('/') || href.startsWith('//') || link.download) return link;
-		const url = new URL(href, 'https://site.invalid');
-		url.searchParams.set('waypost-about', String(about).trim());
-		if (has(words)) url.searchParams.set('waypost-ask', String(words).trim());
-		return { ...link, href: url.pathname + url.search + url.hash };
+		if (typeof about !== 'string' || !about.trim() || !href.startsWith('/') || href.startsWith('//') || link.download) return link;
+		const carried = new URLSearchParams({ 'waypost-about': about.trim() });
+		if (typeof words === 'string' && words.trim()) carried.set('waypost-ask', words.trim());
+		// After any query the link already has, as it is written, and before its place on the page.
+		const at = href.includes('#') ? href.indexOf('#') : href.length;
+		const path = href.slice(0, at);
+		return { ...link, href: path + (path.includes('?') ? (path.endsWith('?') || path.endsWith('&') ? '' : '&') : '?') + carried + href.slice(at) };
 	}
 	const carried = $derived(carrying(actionLink, actionAbout, actionLabel));
 </script>

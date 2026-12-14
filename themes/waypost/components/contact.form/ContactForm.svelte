@@ -46,11 +46,11 @@
 	 *
 	 * A field can start with what the visitor chose on the page that sent them here (its prefillFrom): the home, room or
 	 * tour an action asked about, or the action's own words ("Ask about similar homes"), which the action's link carries
-	 * in the address (?waypost-about=…&waypost-ask=…). A dropdown or single choice picks the one choice of that value or
-	 * label, and a text field takes the words, once the page is live and only while the field is unanswered, so an answer
-	 * the visitor gave and Back brought back stays theirs. The address then drops them, so Back, Forward or a reload to
-	 * this page never chooses again what the visitor has since changed or cleared. A link without them opens the form as
-	 * it is.
+	 * in the address (?waypost-about=…&waypost-ask=…). A dropdown or single choice picks the one choice of that label or
+	 * value, and a text field takes the words, once the page is live and only while the field is unanswered, so an answer
+	 * the visitor gave and Back brought back stays theirs. Back and Forward carry nothing, and the address drops them once
+	 * used, so a return to this page never chooses again what the visitor has since changed or cleared. A link without
+	 * them opens the form as it is.
 	 */
 	import { flushSync, tick } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -481,21 +481,23 @@
 	let carrying = 0;
 	// After SvelteKit gives back a draft (on Back, after these hooks; on arriving, just after them), so a carried answer
 	// only ever fills a field the draft left unanswered. Read from the address now: another form on the page may drop it first.
+	// Back and Forward return to answers the visitor already had, which may be a choice they cleared: nothing is carried then.
 	afterNavigate((navigation) => {
 		cancelAnimationFrame(carrying);
 		const url = navigation.to?.url;
-		if (so_editing || !url || !Object.values(CARRIED).some((key) => url.searchParams.has(key))) return;
+		if (so_editing || navigation.type === 'popstate' || !url || !Object.values(CARRIED).some((key) => url.searchParams.has(key))) return;
 		const given = { about: url.searchParams.get(CARRIED.about) ?? '', ask: url.searchParams.get(CARRIED.ask) ?? '' };
 		carrying = requestAnimationFrame(() => carry(given, url));
 	});
 	$effect(() => () => cancelAnimationFrame(carrying));
 
-	// Where the one choice a carried answer names is among the field's choices, by its value, else by its label, ignoring
-	// case and the spaces at either end: -1 for none, and when two would do.
+	// Where the one choice a carried answer names is among the field's choices, by its label (the words a visitor reads, as a
+	// listing's title is), else by the value it is sent as, ignoring case and the spaces at either end: -1 for none, and
+	// when two would do. A renamed choice keeps its first label as its value, so the label comes first.
 	function choiceFor(field, answer) {
 		const want = answer.trim().toLowerCase();
 		const choices = choicesOf(field);
-		for (const key of ['value', 'label']) {
+		for (const key of ['label', 'value']) {
 			const found = choices.flatMap((choice, at) => (choice[key].trim().toLowerCase() === want ? [at] : []));
 			if (found.length) return found.length === 1 ? found[0] : -1;
 		}
