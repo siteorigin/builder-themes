@@ -73,7 +73,8 @@
 											{#if i < steps.length - 1}
 												<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
 											{:else}
-												<span aria-current="page">{step.name}</span>
+												<!-- The page's own name follows as its title: said to a screen reader here, not shown twice. -->
+												<span aria-current="page" class="so-visually-hidden">{step.name}</span>
 											{/if}
 										</li>
 									{/each}
@@ -117,7 +118,8 @@
 		--intro-ring: var(--so-space-detail-ring, 6px);
 		--intro-edge: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		position: relative;
-		padding-block: var(--so-space-section);
+		/* An inner page's arrival is a compact band, so its answer and the first decision under it share the screen. */
+		padding-block: var(--so-space-2xl);
 		background-color: var(--intro-ground);
 		color: var(--so-color-text);
 	}
@@ -142,6 +144,8 @@
 	:where(.intro--tone-inverse) .intro__crumb { color: color-mix(in srgb, currentColor 78%, transparent); }
 	:where(.intro--tone-inverse) .intro__crumb:where(:last-child) { color: var(--so-color-on-inverse); }
 	.intro__crumb:where(:not(:last-child))::after { content: '/'; margin-inline: var(--so-space-xs); opacity: 0.6; }
+	/* The last step shown is the way back up, so it ends without a slash. */
+	.intro__crumb:where(:nth-last-child(2))::after { content: none; }
 	.intro__crumb-link { display: inline-block; padding-block: var(--so-space-2xs); color: var(--so-surface-ink, var(--so-color-brand)); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.2em; }
 	/* On a phone each step is a full finger's width and height. */
 	@media (max-width: 767.98px) {
@@ -210,8 +214,11 @@
 	:where(.intro--layout-centered) .intro__lead { margin-inline: auto; }
 	:where(.intro--layout-centered) .intro__crumbs { justify-content: center; }
 
-	/* Title beside description: the title at the start, the sentence at the end of the row, their last lines level. */
-	@media (min-width: 768px) {
+	/*
+	 * Title beside description: the title at the start, the sentence at the end of the row, their last lines level. Only
+	 * from desktop width: on a tablet a long sentence beside a short title rises above it, so they stack.
+	 */
+	@media (min-width: 1024px) {
 		:where(.intro--layout-split) .intro__content:where(:has(> .intro__title + .intro__description)) { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
 		:where(.intro--layout-split .intro__content) > .intro__title { grid-column: span var(--intro-share); }
 		:where(.intro--layout-split .intro__content) > .intro__description { grid-column: span calc(12 - var(--intro-share)); }
@@ -249,7 +256,7 @@
 	:where(.intro--tone-inverse) .intro__detail--fact { background: var(--so-color-accent); color: var(--so-color-inverse); }
 	:where(.intro--layout-centered) .intro__detail { inset-inline: 0; margin-inline: auto; }
 	/* With a circle on its edge the band keeps its last words clear of the circle's upper half. */
-	.intro__inner:where(.intro--detailed > *) { padding-block-end: max(0px, calc(var(--intro-detail) / 2 + var(--intro-ring) - var(--so-space-section) + var(--so-space-lg))); }
+	.intro__inner:where(.intro--detailed > *) { padding-block-end: max(0px, calc(var(--intro-detail) / 2 + var(--intro-ring) - var(--so-space-2xl) + var(--so-space-lg))); }
 	@media (max-width: 767.98px) {
 		.intro__detail { inset-inline-end: var(--intro-edge); }
 	}
