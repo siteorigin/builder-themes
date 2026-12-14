@@ -79,13 +79,11 @@
 	const hrefOf = (link) => (link && typeof link === 'object' && typeof link.href === 'string' ? link.href : '');
 	const leftOut = $derived(new Set([hrefOf(leaveOut), hrefOf(leaveOutAlso)].filter(Boolean)));
 	const named = (text) => String(text ?? '').trim().toLocaleLowerCase();
-	// A row names its categories by label, in the order they were assigned, joined by ", ". A label may hold a comma of
-	// its own (an imported "Streets, Culture"), so the topic is matched as the whole of that run's start, not its first
-	// comma-separated piece.
-	const filedFirstUnder = (item, name) => {
-		const labels = named(item.category);
-		return labels === name || labels.startsWith(`${name}, `);
-	};
+	// A row names its categories by label, in the order they were assigned, joined by ", ", so a label with a comma of
+	// its own (an imported "Streets, Culture") cannot be told from two. Both the row's first category and the topic are
+	// read up to their first comma: each story then has one key, and lands in one topic's section at most.
+	const firstName = (text) => named(String(text ?? '').split(',')[0]);
+	const filedFirstUnder = (item, name) => firstName(item.category) === name;
 	const skipped = $derived(Math.max(0, Math.floor(Number(skip) || 0)));
 	const afterSkip = $derived(
 		(items ?? [])
@@ -93,7 +91,7 @@
 			.slice(skipped)
 	);
 	const entries = $derived.by(() => {
-		const kept = afterSkip.filter((item) => !has(topic) || filedFirstUnder(item, named(topic)));
+		const kept = afterSkip.filter((item) => !has(topic) || filedFirstUnder(item, firstName(topic)));
 		const most = Math.floor(Number(limit) || 0);
 		return most > 0 ? kept.slice(0, most) : kept;
 	});

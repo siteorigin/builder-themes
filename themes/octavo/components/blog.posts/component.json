@@ -168,7 +168,7 @@
 			"type": "string",
 			"label": "Then only this topic",
 			"default": "",
-			"description": "After skipping, keep only entries filed first under this category, by its name. For a topic's section under a lead group, leave Category empty and skip as many as the group shows: the section then holds that topic's stories the group leaves out, whichever story leads.",
+			"description": "After skipping, keep only entries filed first under this category, by its name (read up to any comma in it). For a topic's section under a lead group, leave Category empty and skip as many as the group shows: the section then holds that topic's stories the group leaves out, whichever story leads.",
 			"group": "Entries shown"
 		},
 		"limit": {

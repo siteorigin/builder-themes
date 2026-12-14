@@ -194,6 +194,24 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     expect(entryLinks(inStreets, routes).map(topicOf)).toEqual(['streets', 'streets']);
   });
 
+  it('reads a topic up to its first comma, and never takes a name that only starts like it', async () => {
+    // Rooms renamed "Rooms, Culture", with its section given the full name; the Streets section set to "Roomsets", a
+    // name that only starts like it. Rooms keeps its own stories; Roomsets matches none, and says so in Edit.
+    const page = start.pages[homeId(start)];
+    const at = (topic: string) => Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.topic === topic)!;
+    const taxonomies = structuredClone(collection.settings.taxonomies)!;
+    taxonomies.categories.terms.rooms.label = 'Rooms, Culture';
+    const s = applyOperations(start, [
+      { type: 'collection.update', collectionId: collection.settings.id, taxonomies },
+      { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: at('Rooms').id, prop: 'topic', value: 'Rooms, Culture' },
+      { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: at('Streets').id, prop: 'topic', value: 'Roomsets' }
+    ] as never).state;
+    const [, roomsets, rooms] = lists(await home(s, true));
+    expect(roomsets).toContain('No story after the first 7 is filed first under “Roomsets”, so this section is left off the page.');
+    expect(entryLinks(roomsets, routes)).toEqual([]);
+    expect(entryLinks(rooms, routes).map(topicOf)).toEqual(['rooms', 'rooms']);
+  });
+
   it('says in Edit, and only there, when no story is filed first under a section’s topic', async () => {
     const page = start.pages[homeId(start)];
     const rooms = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.topic === 'Rooms')!;
