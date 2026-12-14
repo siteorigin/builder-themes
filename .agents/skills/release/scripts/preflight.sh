@@ -18,7 +18,7 @@ bad() { printf 'FAIL  %s\n' "$1"; failed=1; }
 note() { printf 'note  %s\n' "$1"; }
 
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner 2>/dev/null) || { bad "gh is not signed in, or this is not a GitHub checkout"; exit 1; }
-[ "$repo" = siteorigin/builder-themes ] && ok "repository $repo" || bad "this checkout is $repo, not siteorigin/builder-themes"
+[ "$repo" = siteorigin/studio-themes ] && ok "repository $repo" || bad "this checkout is $repo, not siteorigin/studio-themes"
 
 # The commit: a dispatch on develop builds origin/develop's head, so that is what is checked here.
 git fetch -q origin develop || bad "could not fetch origin/develop"

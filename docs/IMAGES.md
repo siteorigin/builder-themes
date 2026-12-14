@@ -83,7 +83,7 @@ produce a different room, hand, product or mark.
 Alternate the two shots at the same size. Check the corners, shadows, scale, number of objects and geometry.
 Where registration must be exact, draw the shapes once as separate layers and produce both states from
 the same source. [Rondo](../themes/rondo/media/) corrected identities across applications and reconciled
-the corresponding names, captions and descriptions ([`a82f3c196`](https://github.com/siteorigin/builder-themes/commit/a82f3c196969c2f9c3c338b7af4c72a2d1e7dd76)). Redrawing the mark from a description
+the corresponding names, captions and descriptions ([`a82f3c196`](https://github.com/siteorigin/studio-themes/commit/a82f3c196969c2f9c3c338b7af4c72a2d1e7dd76)). Redrawing the mark from a description
 for each mockup invites drift.
 
 ### Cutouts and illustrations
@@ -145,8 +145,8 @@ of a control should read as an example. A visitor action needs a working control
    dimensions of the selected file** with that estimate and what the original can supply. Check a fresh
    load at each width so the browser has a fair choice. Avoid both blurry crops and downloading a
    full-page photograph for a small uncropped thumbnail. [Mullion's hero](../themes/mullion/components/hero.split/HeroSplit.svelte)
-   accounts for the extra width ([`74a47ffc6`](https://github.com/siteorigin/builder-themes/commit/74a47ffc6c10275b2708c5ef881d22f77a0184ce)). Its full artwork view also needed an original when
-   the available copies were too small ([`7907222b9`](https://github.com/siteorigin/builder-themes/commit/7907222b9395ffe8535c3ade1983cef341081924)).
+   accounts for the extra width ([`74a47ffc6`](https://github.com/siteorigin/studio-themes/commit/74a47ffc6c10275b2708c5ef881d22f77a0184ce)). Its full artwork view also needed an original when
+   the available copies were too small ([`7907222b9`](https://github.com/siteorigin/studio-themes/commit/7907222b9395ffe8535c3ade1983cef341081924)).
 5. If the overlap, face or explanatory part still disappears, change the crop, art direction or layout.
    Let the phone use a different shot when a placement supports it. When the picture needs to say two
    different things, put the second detail on the next page. Do not assume the owner has a second file.
@@ -268,10 +268,10 @@ a separate [audit choice](../.agents/skills/theme-audit/SKILL.md).
 Before accepting a set, compare the following at actual size, on a phone and as small thumbnails.
 
 - **Physical plausibility.** Count hands and trace objects to their ends. Check mirrors, contact points,
-  shadows, perspective and continuity. The Solway correction ([`9f8ea215f`](https://github.com/siteorigin/builder-themes/commit/9f8ea215f65912cbe7a38e238075bfaf71ebd714)) and Purlin's revisions
-  ([`a429f558b`](https://github.com/siteorigin/builder-themes/commit/a429f558baf1894a0aa626a9ac0ffc0ddf5ff7e5), [`f12afa559`](https://github.com/siteorigin/builder-themes/commit/f12afa559992d176eade9d9fd8bd02e5eed78a57)) are reasons to zoom in even on secondary pictures.
+  shadows, perspective and continuity. The Solway correction ([`9f8ea215f`](https://github.com/siteorigin/studio-themes/commit/9f8ea215f65912cbe7a38e238075bfaf71ebd714)) and Purlin's revisions
+  ([`a429f558b`](https://github.com/siteorigin/studio-themes/commit/a429f558baf1894a0aa626a9ac0ffc0ddf5ff7e5), [`f12afa559`](https://github.com/siteorigin/studio-themes/commit/f12afa559992d176eade9d9fd8bd02e5eed78a57)) are reasons to zoom in even on secondary pictures.
 - **Truth across pages.** Match the picture to the menu, dish, room, product, map, material, stated colour
-  and opening hours. Compare the listing, gallery, entry, caption and alt text together ([`94eddee75`](https://github.com/siteorigin/builder-themes/commit/94eddee7558eacbc8a25e6f2f393a76b3f53639b)).
+  and opening hours. Compare the listing, gallery, entry, caption and alt text together ([`94eddee75`](https://github.com/siteorigin/studio-themes/commit/94eddee7558eacbc8a25e6f2f393a76b3f53639b)).
 - **Reading and interaction.** Check every overlay on the darkest and lightest likely replacement. Try the
   actual viewer, next and previous items, close, keyboard focus, touch, a long caption and a missing one.
 - **Import and export.** Test a new project twice. Replace a sample with a portrait and a wide image.

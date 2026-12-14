@@ -245,7 +245,7 @@ export function renderPage(index: CatalogueIndex | null): string {
 </main>
 <footer class="wrap">
   <span>SiteOrigin Builder${index ? ` · Catalogue updated ${escape(index.issuedAt.slice(0, 10))}` : ''}</span>
-  <nav aria-label="Catalogue"><a href="/themes.json">Catalogue JSON</a><a href="/index.json">Signed index</a><a href="https://github.com/siteorigin/builder-themes">GitHub ${arrow}</a></nav>
+  <nav aria-label="Catalogue"><a href="/themes.json">Catalogue JSON</a><a href="/index.json">Signed index</a><a href="https://github.com/siteorigin/studio-themes">GitHub ${arrow}</a></nav>
 </footer>
 ${themes.length ? `<script>${galleryScript}</script>` : ''}
 </body>

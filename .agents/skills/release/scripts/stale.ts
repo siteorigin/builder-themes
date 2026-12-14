@@ -23,7 +23,7 @@ import { publishedFolders, reachedThemes, REGISTRY } from '../../../../shared/th
 import { PUBLISHED_THEMES } from '../../../../themes/index';
 import { nextVersion, raiseVersion } from './versions';
 
-const REPO = 'siteorigin/builder-themes';
+const REPO = 'siteorigin/studio-themes';
 const RUNS_SEARCHED = 40;
 
 function main(): void {

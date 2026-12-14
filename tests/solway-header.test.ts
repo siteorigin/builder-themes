@@ -1,5 +1,5 @@
 /**
- * Solway's header before its script runs (siteorigin/builder-themes#211): server-rendered as the review captures and
+ * Solway's header before its script runs (siteorigin/studio-themes#211): server-rendered as the review captures and
  * the catalogue's kit pictures draw it, every site kit's header and every fixture of the component holds one line at
  * the widest row. Its links sit on one line, or the number drops to its icon, or the links fold into the menu; no link
  * takes a second line and nothing spills past the row. A header whose words fit with room to spare is not folded.

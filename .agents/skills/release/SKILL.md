@@ -190,11 +190,11 @@ go back to step 1. Then:
 
 ```bash
 since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-gh workflow run sopack.yml -R siteorigin/builder-themes --ref develop -f production=true
+gh workflow run sopack.yml -R siteorigin/studio-themes --ref develop -f production=true
 ```
 
 Find the run it started: the `workflow_dispatch` run of `sopack.yml` created at or after `$since` whose `headSha` is
-the checked commit (`gh run list -R siteorigin/builder-themes --workflow sopack.yml --event workflow_dispatch --limit 5
+the checked commit (`gh run list -R siteorigin/studio-themes --workflow sopack.yml --event workflow_dispatch --limit 5
 --json databaseId,headSha,createdAt,url`, a few times over a minute if it is not listed yet). Write its ID to
 `.tmp/release/run`. A run whose `headSha` is anything else is not this release: stop.
 
@@ -220,7 +220,7 @@ It polls until someone has to act, and its last line and exit code say which:
   The build artifact is kept 30 days; past that, the run must be dispatched again.
 - **3, still running.** Run the wait again. Each theme's `release-build` job takes about 5 to 15 minutes, and they run side by side, so
   the slowest theme sets the pace; signing takes a minute or two after the last one.
-- **1, failed.** Read why: `gh run view <run-id> -R siteorigin/builder-themes --log-failed | tail -120`: the job, the
+- **1, failed.** Read why: `gh run view <run-id> -R siteorigin/studio-themes --log-failed | tail -120`: the job, the
   step and the lines that say why. Fix the cause through a pull request (Rules) and start again from step 1; a fault
   outside this repository (the pinned Builder) is reported. A failed `Verify signed releases` job prints `verify.mjs`'s
   `FAIL` lines: the release is not to be published, and the Catalogue workflow would refuse it. A static-HTML baseline
@@ -242,7 +242,7 @@ it to this release's own plan from step 1, so nothing GitHub was told differs fr
 ```bash
 run=$(cat .tmp/release/run)
 # Only the verification: never the sopack-release artifact, which is gigabytes of pictures.
-rm -rf ".tmp/release/$run" && gh run download "$run" -R siteorigin/builder-themes -n sopack-verification -D ".tmp/release/$run"
+rm -rf ".tmp/release/$run" && gh run download "$run" -R siteorigin/studio-themes -n sopack-verification -D ".tmp/release/$run"
 node .agents/skills/release/scripts/verified.mjs ".tmp/release/$run" --commit "$(cat .tmp/release/commit)" \
   --builder "$(git rev-parse HEAD:builder)" --key-id "$(cat .tmp/release/key-id)" \
   --published .tmp/release/published.json --catalogue .tmp/release/catalogue-digests.json
@@ -257,7 +257,7 @@ theme, the version, archive, size, SHA-256, manifest digest and key ID, and the 
 SHA-256 the Catalogue workflow will publish. A `FAIL` means the release is not to be published: report it.
 
 For a `--resume` or `--publish` whose preflight files belonged to another release (step 4), run `verified.mjs` with
-the run's own commit (`gh run view <run-id> -R siteorigin/builder-themes --json headSha`), its Builder pin (`git
+the run's own commit (`gh run view <run-id> -R siteorigin/studio-themes --json headSha`), its Builder pin (`git
 rev-parse <commit>:builder`) and the environment's key ID (`gh variable get SOPACK_RELEASE_KEY_ID --env
 theme-release`), without `--published` and `--catalogue`, and say that the comparison with a preflight was not made.
 
@@ -271,10 +271,10 @@ did not pass. Dispatch it with the release run's ID:
 
 ```bash
 since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-gh workflow run catalogue.yml -R siteorigin/builder-themes --ref develop -f release_run="$(cat .tmp/release/run)"
+gh workflow run catalogue.yml -R siteorigin/studio-themes --ref develop -f release_run="$(cat .tmp/release/run)"
 ```
 
-Find the run it started (`gh run list -R siteorigin/builder-themes --workflow catalogue.yml --event workflow_dispatch
+Find the run it started (`gh run list -R siteorigin/studio-themes --workflow catalogue.yml --event workflow_dispatch
 --limit 5 --json databaseId,createdAt,url`, the one created at or after `$since`) and wait for it with
 `scripts/wait-run.sh <catalogue-run-id>`. It runs in `theme-release`, with no approval step. If it fails, read why
 (`--log-failed`) and report it. Never re-run it blindly: an index that changed underneath it (another publish first)

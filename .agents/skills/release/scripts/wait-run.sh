@@ -13,7 +13,7 @@ set -uo pipefail
 run=${1:?run id}
 max=3000
 [ "${2:-}" = --max ] && max=${3:?seconds}
-repo=siteorigin/builder-themes
+repo=siteorigin/studio-themes
 end=$((SECONDS + max))
 last=""
 while :; do

@@ -351,7 +351,7 @@ commit here:
    `@builder/*`), and both are MIT-0.
 2. **In the Builder**, once Foundation's new version is released (`/release`), run
    `npm run build:packs -- --release-dir=<dir>`, `<dir>` being that production run's `sopack-release` artifact, downloaded (`gh run download
-   <run> -R siteorigin/builder-themes -n sopack-release -D .tmp/sopack-release`): Foundation's committed release is
+   <run> -R siteorigin/studio-themes -n sopack-release -D .tmp/sopack-release`): Foundation's committed release is
    that signed, publishable release, unpacked as it was signed, and the fixture is built from a checkout of the commit
    it was built from (`SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside the Builder's): clean, with its
    dependencies installed (`npm ci`, for its fonts), and with Playwright's Chromium to draw the thumbnails. It needs the

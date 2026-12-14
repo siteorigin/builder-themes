@@ -71,7 +71,7 @@ Decide inside the target theme, against its code.
   its contract, update [its plain template](../scaffold/README.md) in the same change.
 
 **Try the boundary.** Foundation's [Business layout](../themes/foundation/kits/business.ts) needed
-controls for the model's position, type and margins ([`23a29ea6a`](https://github.com/siteorigin/builder-themes/commit/23a29ea6a474dd74e6a0df6c4bce60eada90b81e)). Change a proportion in the
+controls for the model's position, type and margins ([`23a29ea6a`](https://github.com/siteorigin/studio-themes/commit/23a29ea6a474dd74e6a0df6c4bce60eada90b81e)). Change a proportion in the
 inspector. If the need belongs to one arrangement, try a placement override before adding an axis.
 
 ## Step 3: Write the defaults before the markup
@@ -92,7 +92,7 @@ The property defaults are the Insert thumbnail, the pitch and what the reviewer 
   (`@media:hero`, `@media:studio`, ...). Decide what an empty list renders.
 
 **Try an imported caption.** Mullion needed different treatment for short labels and imported
-captions ([`dac1a0ac5`](https://github.com/siteorigin/builder-themes/commit/dac1a0ac58f39a2cbb493447cc2e6881e667c93e)). Carry both through an edit. A writer should be able to replace the sample
+captions ([`dac1a0ac5`](https://github.com/siteorigin/studio-themes/commit/dac1a0ac58f39a2cbb493447cc2e6881e667c93e)). Carry both through an edit. A writer should be able to replace the sample
 with a real credit without losing its final words.
 
 ## Step 4: Name the structure and the refinement
@@ -134,7 +134,7 @@ one class with every context in `:where()`, the runtime helpers for links, image
 - **Comments** explain each non-obvious decision and record any owner override.
 
 **Check the same role on two grounds.** Cruet revisited focus, control edges and type across looks
-([`9616cfb96`](https://github.com/siteorigin/builder-themes/commit/9616cfb9658fc8292c24606d357222fed8c97cbd)). If several controls lose the same edge, inspect the host style before adding
+([`9616cfb96`](https://github.com/siteorigin/studio-themes/commit/9616cfb9658fc8292c24606d357222fed8c97cbd)). If several controls lose the same edge, inspect the host style before adding
 component-specific CSS.
 
 ## Step 6: Design every state
@@ -153,7 +153,7 @@ component-specific CSS.
 - **Reduced motion.** Guard local motion and check the state is legible with no transition.
 
 **Move focus into the last column.** [Solway's comparison](../themes/solway/components/pricing.compare/)
-needed to keep both the column and keyboard focus in view ([`f89298e3c`](https://github.com/siteorigin/builder-themes/commit/f89298e3cb6a8e5663a325c16c5c3eb660b1b27d)). Reach the last choice,
+needed to keep both the column and keyboard focus in view ([`f89298e3c`](https://github.com/siteorigin/studio-themes/commit/f89298e3cb6a8e5663a325c16c5c3eb660b1b27d)). Reach the last choice,
 change it and return to the first without a pointer.
 
 ## Step 7: Make it work in other languages
@@ -164,17 +164,17 @@ change it and return to the first without a pointer.
   runs (the theme's baseCss flips `.so-btn--text` arrows and carousel steps), and phone numbers
   and emails keep their own order.
 - Check Japanese or Chinese headings for mid-word breaks.
-- Set `lang` on the fixture as Bramwell did ([`12ddbfaa5`](https://github.com/siteorigin/builder-themes/commit/12ddbfaa5dbffd1b10908a58f976ab33b359e973)). A translated string in an English page
+- Set `lang` on the fixture as Bramwell did ([`12ddbfaa5`](https://github.com/siteorigin/studio-themes/commit/12ddbfaa5dbffd1b10908a58f976ab33b359e973)). A translated string in an English page
   will not exercise the language rules. Check the measure with the rendered face.
 
 **Read the numbers aloud.** [Cruet's stat card](../themes/cruet/components/block.stat/) needed to
-preserve the order of a price range in RTL ([`b5e6f7e8b`](https://github.com/siteorigin/builder-themes/commit/b5e6f7e8b332c6d58a9f7b5ac39eb55ab6808af0)). Verify both ends, currency and separator.
+preserve the order of a price range in RTL ([`b5e6f7e8b`](https://github.com/siteorigin/studio-themes/commit/b5e6f7e8b332c6d58a9f7b5ac39eb55ab6808af0)). Verify both ends, currency and separator.
 
 **Keep the arrow with the last word.** A text button can pass at one and three lines while its
-arrow falls alone at an intermediate width. The [shared correction](https://github.com/siteorigin/builder-themes/commit/96bcb3c2e2cb6706696af7b684b8081b45a7a310)
+arrow falls alone at an intermediate width. The [shared correction](https://github.com/siteorigin/studio-themes/commit/96bcb3c2e2cb6706696af7b684b8081b45a7a310)
 keeps the arrow out of the underline and leaves room for its glyph. Try the component's own spacing
 over that base. Sweep the widths in [the browser test](../tests/text-button-arrow.test.ts) both ways,
-hover the label and include [a phone number in a right-to-left link](https://github.com/siteorigin/builder-themes/commit/572bffeeb90ab61752dcfb8c872fe9479591c554).
+hover the label and include [a phone number in a right-to-left link](https://github.com/siteorigin/studio-themes/commit/572bffeeb90ab61752dcfb8c872fe9479591c554).
 When a component removes the arrow, give back the reserved room too.
 
 ## Step 8: Make it work at 360 px
@@ -188,7 +188,7 @@ When a component removes the arrow, give back the reserved room too.
   column width is unknown.
 
 **Try the long address.** Foundation made contact methods fit beneath a narrow introduction and
-extended the target across the linked row ([`15c93ea8e`](https://github.com/siteorigin/builder-themes/commit/15c93ea8e89f6f7af24334c3e4efd78440791ae0)). Tap the row edges and the gap between
+extended the target across the linked row ([`15c93ea8e`](https://github.com/siteorigin/studio-themes/commit/15c93ea8e89f6f7af24334c3e4efd78440791ae0)). Tap the row edges and the gap between
 two methods. Verify the [active area](research/README.md#which-small-boxes-actually-take-a-tap) on a working site.
 
 ## Step 9: Tests

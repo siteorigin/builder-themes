@@ -46,7 +46,7 @@ picture before producing the rest of a series. See [the shot list](../IMAGES.md)
 
 ### Find the job that survives a change of subject
 
-The [plain scaffold](../../scaffold/README.md) established a starting contract ([`312e9db91`](https://github.com/siteorigin/builder-themes/commit/312e9db91163b583f4aa6721c6c70b4d6506f443)). The finished
+The [plain scaffold](../../scaffold/README.md) established a starting contract ([`312e9db91`](https://github.com/siteorigin/studio-themes/commit/312e9db91163b583f4aa6721c6c70b4d6506f443)). The finished
 themes contain **1,046 definitions, 228 different local component IDs and only 62 IDs common to all fourteen**.
 The [Builder requirements](../../shared/builder-requirements.ts) determine what has to fit. The catalogue
 also contains 249 page layouts, 262 patterns, 210 collection layouts and 73 named variations.
@@ -59,20 +59,20 @@ its place. Try inserting it with the default fields before admiring it in a fini
 
 ### Prove the editor before multiplying a family
 
-Sections needed consistent padding and height handles ([`0648a27ab`](https://github.com/siteorigin/builder-themes/commit/0648a27ab73727aca2107b95505804495354881d)). Image handles belonged on frames,
-and editor markers could alter layout ([`10db7874c`](https://github.com/siteorigin/builder-themes/commit/10db7874ca7db82a3f4397c4a10989ff359df328)). Column widths acquired a single starting value,
-with special proportions kept in the kit ([`1517c4f43`](https://github.com/siteorigin/builder-themes/commit/1517c4f438bfa3c35af945b12c20f8cf243ba31f)). A page can look right while the control changes
+Sections needed consistent padding and height handles ([`0648a27ab`](https://github.com/siteorigin/studio-themes/commit/0648a27ab73727aca2107b95505804495354881d)). Image handles belonged on frames,
+and editor markers could alter layout ([`10db7874c`](https://github.com/siteorigin/studio-themes/commit/10db7874ca7db82a3f4397c4a10989ff359df328)). Column widths acquired a single starting value,
+with special proportions kept in the kit ([`1517c4f43`](https://github.com/siteorigin/studio-themes/commit/1517c4f438bfa3c35af945b12c20f8cf243ba31f)). A page can look right while the control changes
 nothing, jumps on the first drag, or selects a larger box than the picture.
 
 On the first real page, drag a divider a little, then to both ends. Increase section height, change padding,
 move a focal point and reset. Switch between the canvas and the export. Make sure a paragraph can keep its
-reading width *inside* a widening column ([`6b62bd172`](https://github.com/siteorigin/builder-themes/commit/6b62bd172e4f7b1977f74ca324f9c8f4c037bed6)) and try a grid with fewer items than tracks and
-a large gutter ([`106c16c5f`](https://github.com/siteorigin/builder-themes/commit/106c16c5fb637f90a98986b912916c97422701db)). Repeat on another site. Save this as the family's editing test.
+reading width *inside* a widening column ([`6b62bd172`](https://github.com/siteorigin/studio-themes/commit/6b62bd172e4f7b1977f74ca324f9c8f4c037bed6)) and try a grid with fewer items than tracks and
+a large gutter ([`106c16c5f`](https://github.com/siteorigin/studio-themes/commit/106c16c5fb637f90a98986b912916c97422701db)). Repeat on another site. Save this as the family's editing test.
 
 ### Check one role across distant pages
 
-A type pass reached tabs, prices, timings and metadata ([`e96ea9779`](https://github.com/siteorigin/builder-themes/commit/e96ea9779695d3506cbd0f339f31f05f03e25c47)). An action pass reached chosen
-icons, reduced motion and touch targets ([`f9d9fc051`](https://github.com/siteorigin/builder-themes/commit/f9d9fc0512896a0263f828cfd0b9ac08fc7842d5)). Compare the same role in the shell, a section,
+A type pass reached tabs, prices, timings and metadata ([`e96ea9779`](https://github.com/siteorigin/studio-themes/commit/e96ea9779695d3506cbd0f339f31f05f03e25c47)). An action pass reached chosen
+icons, reduced motion and touch targets ([`f9d9fc051`](https://github.com/siteorigin/studio-themes/commit/f9d9fc0512896a0263f828cfd0b9ac08fc7842d5)). Compare the same role in the shell, a section,
 a form and a collection entry. When an owner says “everything is shouting”, mark the first thing, second
 thing and reference material on each page before changing a size. [Broadsheet's review](publications.md#broadsheet)
 shows how to turn that observation into a decision that survives the next page.
@@ -85,18 +85,18 @@ and a direct visit to the detail page. Follow the way back. The same kit may inc
 and live lists. [Decide which should change](../CONTENT.md) before duplicating the facts.
 
 A fixture named `default` can prevent capture by colliding with a generated case
-([`c0ce6e26a`](https://github.com/siteorigin/builder-themes/commit/c0ce6e26a2519607852659dcd155005e08d8192b)). Compare expected cases, recorded cases and files. A green capture alone cannot establish
+([`c0ce6e26a`](https://github.com/siteorigin/studio-themes/commit/c0ce6e26a2519607852659dcd155005e08d8192b)). Compare expected cases, recorded cases and files. A green capture alone cannot establish
 that the state which failed was present.
 
 ### Leave room for work after the first complete site
 
-[`1f974b3d1`](https://github.com/siteorigin/builder-themes/commit/1f974b3d1d6d788a64119e9daed7c83e001b4f7d) put all fourteen in the published list. At that merge the themes had **898** component
+[`1f974b3d1`](https://github.com/siteorigin/studio-themes/commit/1f974b3d1d6d788a64119e9daed7c83e001b4f7d) put all fourteen in the published list. At that merge the themes had **898** component
 manifests. At the study snapshot they had **1,046**. The difference in reachable histories contains 1,599
 theme-touching non-merge commits, including work on parallel branches. Registry membership tells us what
 is eligible for release. It says little about how far a theme can be taken.
 
-For example, giving each kit a sample business name stopped covers from all saying “Studio” ([`78d9b6aa0`](https://github.com/siteorigin/builder-themes/commit/78d9b6aa0b73ef5e4bbeeb8a5e544e416056abdc)).
-Two kits that landed alongside that work needed the same treatment ([`1642d3077`](https://github.com/siteorigin/builder-themes/commit/1642d3077e3757e29adcb135872c2fb7171a54d9)). After integrating a
+For example, giving each kit a sample business name stopped covers from all saying “Studio” ([`78d9b6aa0`](https://github.com/siteorigin/studio-themes/commit/78d9b6aa0b73ef5e4bbeeb8a5e544e416056abdc)).
+Two kits that landed alongside that work needed the same treatment ([`1642d3077`](https://github.com/siteorigin/studio-themes/commit/1642d3077e3757e29adcb135872c2fb7171a54d9)). After integrating a
 theme branch, compare the actual kit list against the contracts, run [the name check](../../tests/sample-names.test.ts)
 and read the covers with their new names.
 
@@ -185,7 +185,7 @@ Use [these commands](../BUILDER.md#checking-a-theme-agents-or-before-a-pull-requ
 
 ## How to repeat the study
 
-The snapshot is [`139de2717`](https://github.com/siteorigin/builder-themes/commit/139de27170cac47f5a50df1989fa7bce41fcb64e). It has 2,548 reachable commits including 178 merges. We used the complete
+The snapshot is [`139de2717`](https://github.com/siteorigin/studio-themes/commit/139de27170cac47f5a50df1989fa7bce41fcb64e). It has 2,548 reachable commits including 178 merges. We used the complete
 log, messages and changed paths, examined merge resolutions separately and followed selected changes into
 the current sources and renderings. A commit link shows a point in the work. A relative source link follows
 the code as it evolves. The advice above and the exercises in each case are design interpretations.
@@ -217,7 +217,7 @@ npm run capture -- --theme foundation --starter business --shell --widths 360,76
 
 ### Before Foundation moved here
 
-[`1dda90f90`](https://github.com/siteorigin/builder-themes/commit/1dda90f9013a69f5ae2f48f5a902cef618b84b78) brought in the Builder's authored copy. That lineage adds 140 non-merge commits touching
+[`1dda90f90`](https://github.com/siteorigin/studio-themes/commit/1dda90f9013a69f5ae2f48f5a902cef618b84b78) brought in the Builder's authored copy. That lineage adds 140 non-merge commits touching
 `src/catalogue/foundation` through its source revision in the Builder, counted separately. Three useful
 regression tests predate the move.
 
