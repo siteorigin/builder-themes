@@ -1,0 +1,145 @@
+/**
+ * The full-size image viewer keeps the photo, its caption and its controls together, and gives the photo the room, on a
+ * phone held upright and turned sideways (#246). Drawn in Chromium with each theme's base stylesheet and its own
+ * tokens, in the markup Studio's runtime writes for it: a landscape photo with a short caption and the arrows, a floor
+ * plan alone, and a portrait photo with a long caption. Upright, the caption sits just under the photo; sideways, Close
+ * and the arrows leave the photo the whole height, and a plan opens larger than the page showed it (386 px wide).
+ */
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { Browser, Page } from 'playwright';
+import type { ThemePack } from '@catalogue/pack';
+import { listThemes, registerPacks } from '@catalogue/index';
+import { createStarterState } from '@catalogue/starters';
+import { STYLES_DIR, generateProject } from '@generator/index';
+import { THEMES } from '@themes/index';
+import { packOf } from '../shared/release';
+
+type Shot = { width: number; height: number; caption: string; count: string };
+
+const GARDEN: Shot = { width: 1800, height: 1200, caption: 'The walled garden in June.', count: '3 of 12' };
+const PLAN: Shot = { width: 2400, height: 2146, caption: '', count: '' };
+const KITCHEN: Shot = {
+  width: 1200,
+  height: 1800,
+  caption:
+    'The kitchen faces the walled garden, with a long oak table under the skylight, the pantry behind the sliding door and the back stair down to the boot room, which opens onto the terrace and the herb beds along the south wall.',
+  count: '2 of 5'
+};
+
+const UPRIGHT = { width: 390, height: 780 };
+const SIDEWAYS = { width: 780, height: 390 };
+
+/** Each case, its screen, and the smallest photo it must show (before #246, sideways: 306 × 204, the plan 302 wide). */
+const CASES = [
+  { name: 'the garden upright', shot: GARDEN, screen: UPRIGHT, min: { width: 360, height: 240 } },
+  { name: 'the garden sideways', shot: GARDEN, screen: SIDEWAYS, min: { width: 430, height: 285 } },
+  { name: 'the plan upright', shot: PLAN, screen: UPRIGHT, min: { width: 360, height: 320 } },
+  { name: 'the plan sideways', shot: PLAN, screen: SIDEWAYS, min: { width: 400, height: 355 } },
+  { name: 'the kitchen upright', shot: KITCHEN, screen: UPRIGHT, min: { width: 250, height: 380 } },
+  { name: 'the kitchen sideways', shot: KITCHEN, screen: SIDEWAYS, min: { width: 130, height: 200 } }
+];
+
+const previous = listThemes();
+const tokens = new Map<string, string>();
+let browser: Browser | undefined;
+
+beforeAll(async () => {
+  const packs = new Map<string, ThemePack>(THEMES.map((t) => [t.id, packOf(t, process.cwd()).pack]));
+  registerPacks([...packs.values()]);
+  for (const t of THEMES) tokens.set(t.id, generateProject(createStarterState('blank', 'Studio', false, t.id)).get(`${STYLES_DIR}/tokens.css`) ?? '');
+  const { chromium } = await import('playwright');
+  try {
+    browser = await chromium.launch();
+  } catch (err) {
+    // A machine without `npx playwright install chromium` skips these, as tests/audit.test.ts does.
+    if (!String(err).includes("Executable doesn't exist")) throw err;
+  }
+}, 120_000);
+
+afterAll(async () => {
+  registerPacks(previous);
+  await browser?.close();
+});
+
+const picture = (s: Shot) =>
+  'data:image/svg+xml,' +
+  encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${s.width}" height="${s.height}"><rect width="100%" height="100%" fill="#6a8"/></svg>`);
+
+const icon = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/** The page and the viewer as Studio's runtime writes it (studio/src/generator/runtime-files.ts), opened with showModal. */
+function html(css: string, s: Shot, dir: string): string {
+  const caption = s.caption ? `<figcaption class="so-viewer__caption">${s.caption}</figcaption>` : '';
+  const nav = s.count
+    ? `<div class="so-viewer__nav"><button type="button" class="so-viewer__step" id="previous">${icon('m15 18-6-6 6-6')}<span class="so-visually-hidden">Previous</span></button><p class="so-viewer__count">${s.count}</p><button type="button" class="so-viewer__step" id="next">${icon('m9 18 6-6-6-6')}<span class="so-visually-hidden">Next</span></button></div>`
+    : '';
+  return `<!doctype html><html lang="en" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>${css}</style></head><body>
+<dialog class="so-viewer" aria-label="Photo"><button type="button" class="so-viewer__close">${icon('M18 6 6 18M6 6l12 12')}<span class="so-visually-hidden">Close</span></button>
+<figure class="so-viewer__figure"><img class="so-viewer__img" src="${picture(s)}" alt="" width="${s.width}" height="${s.height}">${caption}</figure>${nav}</dialog></body></html>`;
+}
+
+type Box = { left: number; top: number; right: number; bottom: number; width: number; height: number };
+type Measured = { picture: Box; caption?: Box; count?: Box; close: Box; previous?: Box; next?: Box };
+
+/** What the viewer draws: the photo inside its contained image box, and each of the other parts' boxes. */
+async function measure(page: Page): Promise<Measured> {
+  return page.evaluate(`(() => {
+    const box = (el) => { if (!el) return undefined; const b = el.getBoundingClientRect(); return { left: b.left, top: b.top, right: b.right, bottom: b.bottom, width: b.width, height: b.height }; };
+    const img = document.querySelector('.so-viewer__img');
+    const b = img.getBoundingClientRect();
+    const scale = Math.min(b.width / img.naturalWidth, b.height / img.naturalHeight);
+    const width = img.naturalWidth * scale, height = img.naturalHeight * scale;
+    const left = b.left + (b.width - width) / 2, top = b.top + (b.height - height) / 2;
+    return {
+      picture: { left, top, right: left + width, bottom: top + height, width, height },
+      caption: box(document.querySelector('.so-viewer__caption')),
+      count: box(document.querySelector('.so-viewer__count')), close: box(document.querySelector('.so-viewer__close')),
+      previous: box(document.getElementById('previous')), next: box(document.getElementById('next'))
+    };
+  })()`);
+}
+
+const overlaps = (a: Box, b: Box) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+
+describe('the full-size image viewer', () => {
+  it.for(THEMES.map((t) => [t.id, t] as const))('%s keeps the photo large, with its caption and controls, upright and sideways', { timeout: 120_000 }, async ([id, theme], ctx) => {
+    if (!browser) return ctx.skip();
+    const css = `${tokens.get(id)}\n${theme.baseCss}`;
+    const problems: string[] = [];
+    for (const c of CASES) {
+      for (const dir of ['ltr', 'rtl']) {
+        const name = `${c.name}, ${dir}`;
+        const page = await browser.newPage({ viewport: c.screen });
+        try {
+          await page.setContent(html(css, c.shot, dir));
+          await page.evaluate(`(async () => { await document.querySelector('.so-viewer__img').decode(); await document.fonts.ready; document.querySelector('dialog').showModal(); })()`);
+          const m = await measure(page);
+          const { picture: p } = m;
+          if (p.width < c.min.width - 0.5 || p.height < c.min.height - 0.5) problems.push(`${name}: the photo is ${Math.round(p.width)} × ${Math.round(p.height)}, under ${c.min.width} × ${c.min.height}`);
+          if (m.caption && (m.caption.top < p.bottom - 0.5 || m.caption.top - p.bottom > 16)) problems.push(`${name}: the caption is ${Math.round(m.caption.top - p.bottom)}px from the photo`);
+          const parts = Object.entries({ photo: p, caption: m.caption, count: m.count, Close: m.close, Previous: m.previous, Next: m.next }).filter((e): e is [string, Box] => !!e[1]);
+          for (const [part, b] of parts) {
+            if (b.left < -0.5 || b.top < -0.5 || b.right > c.screen.width + 0.5 || b.bottom > c.screen.height + 0.5) problems.push(`${name}: ${part} runs off the screen`);
+          }
+          for (const [i, [a, ab]] of parts.entries()) {
+            for (const [b, bb] of parts.slice(i + 1)) if (overlaps(ab, bb)) problems.push(`${name}: ${a} overlaps ${b}`);
+          }
+          for (const [part, b] of parts.filter(([part]) => ['Close', 'Previous', 'Next'].includes(part))) {
+            if (b.width < 43.5 || b.height < 43.5) problems.push(`${name}: ${part} is ${Math.round(b.width)} × ${Math.round(b.height)}, under 44 × 44`);
+          }
+          // Previous at the start and Next at the end: sideways, either side of the photo.
+          if (m.previous && m.next) {
+            const [start, end] = dir === 'ltr' ? [m.previous, m.next] : [m.next, m.previous];
+            if (start.left >= end.left) problems.push(`${name}: Previous is not at the start`);
+            if (c.screen === SIDEWAYS && !(start.right <= p.left && end.left >= p.right)) problems.push(`${name}: the arrows are not either side of the photo`);
+          }
+          // Sideways, Close takes no row of its own above the photo: it sits beside it.
+          if (c.screen === SIDEWAYS && !(m.close.right <= p.left || m.close.left >= p.right)) problems.push(`${name}: Close is not beside the photo`);
+        } finally {
+          await page.close();
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+});
