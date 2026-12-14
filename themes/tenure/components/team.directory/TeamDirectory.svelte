@@ -218,8 +218,9 @@
 		{/if}
 
 		{#if atTable}
+			<!-- The table's top comes first, so every name follows the section's heading; the grid seats half the
+			     people above it and half below, and the profile links still run far side, then near. -->
 			<div class="dir__table">
-				{@render seats(list.slice(0, nearSide), 'far')}
 				<div class={['dir__top', so_o?.intro, so_o?.tableTop]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['dir__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
@@ -227,6 +228,7 @@
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['dir__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
+				{@render seats(list.slice(0, nearSide), 'far')}
 				{@render seats(list.slice(nearSide), 'near')}
 			</div>
 		{:else if byArea}
@@ -804,10 +806,12 @@
 		list-style: none;
 	}
 	.dir__seats:where(.dir__seats--far) {
+		grid-row: 1;
 		align-items: flex-end;
 		margin-block-end: calc(-1 * var(--dir-lap));
 	}
 	.dir__seats:where(.dir__seats--near) {
+		grid-row: 3;
 		align-items: flex-start;
 		margin-block-start: calc(-1 * var(--dir-lap));
 	}
@@ -850,6 +854,7 @@
 		}
 	}
 	.dir__top {
+		grid-row: 2;
 		display: grid;
 		align-content: center;
 		justify-items: center;
