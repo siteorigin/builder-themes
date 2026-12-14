@@ -18,6 +18,7 @@
     "catalogue:sweep": "tsx --tsconfig tsconfig.json scripts/catalogue-sweep.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
+    "test:kit-websites": "tsx --tsconfig tsconfig.json scripts/test-kit-websites.ts",
     "capture": "tsx --tsconfig tsconfig.json scripts/capture.ts",
     "audit": "tsx --tsconfig tsconfig.json scripts/audit.ts",
     "lint:design": "tsx --tsconfig tsconfig.json scripts/design-lint.ts",

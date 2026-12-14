@@ -170,6 +170,7 @@ npm run outlines -- --theme <id> --component <componentId>   # each case read as
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run kit-pictures -- --only <id>    # its kit covers and full-length captures drawn as a release draws them, nothing signed
+npm run test:kit-websites              # proof that a kit which does not build as a website stops a release (real builds)
 npm run sopack                         # every published theme's signed .sopack, covers and release record, in dist/sopack/
 npm run sopack -- --only foundation --reproducible   # one of them, built twice and compared
 npm run catalogue -- --releases <dir> --current <index.json>   # the next catalogue index from a release run's output, test-signed
@@ -262,6 +263,13 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   in, and put through Studio's index parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
   page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
   captures in the kit's own style.
+
+Before a release is recorded as built, each of its site kits is built as the production website Studio's Export files
+builds (`shared/kit-websites.ts`): made as New project makes it, with its own style, examples, fonts and sample pictures
+(a shop from its sample products, offline), its generated files built by the pinned Studio's SvelteKit template with
+that template's locked packages and stock production settings, and every public page found in the result. A kit that
+does not build stops the release, named by theme, kit, stage and the compiler's error; pull request CI builds the kits
+of each shard it draws the same way.
 
 A published theme's release can attest components as rendering the same without JavaScript, which a Studio honours
 from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).

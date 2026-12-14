@@ -2,8 +2,9 @@ name: CI
 
 # Every push to a pull request: the type check, the tests and a release build without thumbnails, as one check,
 # `Check`; and, beside it, the kit covers and full-length captures of each published theme the change reaches, drawn
-# as a release draws them (scripts/kit-pictures.ts), so a page that cannot be drawn stops the pull request rather than
-# a release run. `Kit pictures` is their one check: it passes when the change reaches no theme, which takes no longer
+# as a release draws them (scripts/kit-pictures.ts), and each of its kits built as the production website Studio's
+# Export files builds (shared/kit-websites.ts), so a page that cannot be drawn, or a kit that does not build, stops the
+# pull request rather than a release run. `Kit pictures` is their one check: it passes when the change reaches no theme, which takes no longer
 # than `Check` alone. It needs only the public `studio` submodule (the repository's only one), and nothing here
 # uses a secret or a signing key, or signs or publishes anything.
 on:
@@ -120,8 +121,9 @@ jobs:
           echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
 
   # One shard of one theme's kits: every page in each of its cover styles, on both screens, as a cover and a full-length
-  # capture, drawn cold by the pinned Studio's renderer. A picture that cannot be drawn fails the job with an annotation
-  # naming the theme, kit, page, style and screen.
+  # capture, drawn cold by the pinned Studio's renderer, then each kit built as a website with the pinned Studio's
+  # template and its locked packages. A picture that cannot be drawn fails the job with an annotation naming the theme,
+  # kit, page, style and screen; a kit that does not build, naming the theme, kit, stage and the compiler's error.
   kit-pictures:
     name: Kit pictures (${{ matrix.theme }} ${{ matrix.shard }})
     needs: kit-picture-themes
@@ -150,7 +152,7 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --only-shell chromium
       # The script itself, not its npm alias, so what CI runs is what shared/theme-reach.ts follows.
-      - name: Draw the kit pictures
+      - name: Draw the kit pictures and build the kits as websites
         run: npx tsx --tsconfig tsconfig.json scripts/kit-pictures.ts --only "${{ matrix.theme }}" --shard "${{ matrix.shard }}"
 
   # The one check for kit pictures, whatever the change reaches: green when every shard drew whole, or when there was

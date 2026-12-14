@@ -177,6 +177,14 @@ describe('drawing kit pictures', () => {
     expect(opts).toEqual({ require: true, media: bytes, covers: true, captures: true });
   });
 
+  it('draws from a release the caller has already made, rather than making it again', async () => {
+    render.fn.mockResolvedValue({ covers: rendered(12), captures: rendered(12) });
+    const own = { pack, files: new Map([['fonts/x.woff2', '/x.woff2']]), bytes };
+    release.value = undefined;
+    await expect(drawKitPictures(authored, root, '/cache', ['two'], own)).resolves.toMatchObject({ kits: ['two'], covers: 12 });
+    expect(render.fn.mock.calls[0][1]).toBe(own.files);
+  });
+
   it('fails when fewer pictures come back than the kits have pages in each style on each screen', async () => {
     render.fn.mockResolvedValue({ covers: rendered(20), captures: rendered(19) });
     await expect(drawKitPictures(authored, root, '/cache')).rejects.toThrow('19 of its 20 full-length captures were made.');

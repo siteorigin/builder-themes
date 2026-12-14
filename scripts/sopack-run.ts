@@ -16,6 +16,7 @@ import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
 import { offersProblem, releaseCovers, releaseOffers, releaseRenders } from '../shared/release-offers';
 import { atCommitTime } from '../shared/commit-time';
 import { releaseKitHealthProblems } from '../shared/kit-health';
+import { buildKitWebsites } from '../shared/kit-websites';
 import { takeReleaseKey } from './sopack-key';
 
 const keyFromEnv = takeReleaseKey();
@@ -135,6 +136,10 @@ async function build(theme: AuthoredPack): Promise<void> {
   if (health.length) throw new Error(`a new site from its kits starts with errors in Project health:\n    ${health.join('\n    ')}`);
   const { pack } = first.release;
   const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from };
+  // Each of its kits built as the production website Studio's Export files builds, from the release just staged:
+  // nothing is recorded as built, so nothing is signed, while one does not build (#233). Outside `.tmp/sopack/`,
+  // which a release run uploads whole.
+  await atCommitTime(root, () => buildKitWebsites(first.release, { work: join(root, '.tmp', 'kit-websites', `sopack-${theme.id}`), root, log: console.log }));
   writeFileSync(join(dir, 'build.json'), JSON.stringify(built, null, 2) + '\n');
 }
 
