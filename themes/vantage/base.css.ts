@@ -79,6 +79,15 @@ const BAND_AFTER_SAME_TONE = ['muted', 'inverse', 'brand']
  * The same join after an opening whose picture stands beside the words and runs to its lower edge (from 768 px, where it
  * stands beside them): there the next section keeps its own room, or its heading would sit on the picture's edge.
  */
+/**
+ * An opening followed on its own ground by a list with no introduction of its own (a directory, a price list): the
+ * list carries on from the opening, so the room under the opening's actions is one smaller step and the first choice
+ * comes up under the promise. Not after an opening whose picture stands beside its words, which keeps its own room.
+ */
+const LIST_AFTER_OPENING = ['default', 'muted', 'inverse', 'brand']
+  .map((tone) => `.so-section.hero${ends(`--tone-${tone}`)}:where(:not([class*='so-o-'], .hero--format-beside, .hero--format-beside-start):has(+ :is(.features, .menu)${ends(`--tone-${tone}`)}:not([class*='so-o-'], ${EXPLICIT_SPACING}, :has(.features__intro, .menu__intro)))) > .hero__container`)
+  .join(',\n');
+
 const AFTER_BESIDE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}:is(.hero--format-beside, .hero--format-beside-start)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
@@ -430,7 +439,8 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
  */
 /* Weighed to outrun a component's own padding (one class and its scope), as the joins above do. */
 .so-section:has(+ .so-container > .so-collection-empty:only-child) { padding-block-end: 0; }
-:where(.so-container:has(> .so-collection-empty:only-child)) { padding-block-start: var(--so-space-xl); }
+/* Room on both sides, so the line never sits against the section after it. */
+:where(.so-container:has(> .so-collection-empty:only-child)) { padding-block: var(--so-space-xl); }
 :where(.so-section[hidden] + .so-container:has(> .so-collection-empty:only-child)) { padding-block-start: var(--so-space-section); }
 :where(.so-container > .so-collection-empty:only-child) { margin: 0; max-width: var(--so-container-reading); font-size: var(--so-text-body-size); overflow-wrap: anywhere; }
 /* After a band of mist or charcoal the line stays on the band: its ground runs on to the page's edges under it. */
@@ -557,6 +567,7 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+${LIST_AFTER_OPENING} { padding-block-end: var(--so-space-xl); }
 ${BAND_AFTER_SAME_TONE} { padding-block-start: 0; }
 @media (min-width: 768px) {
 ${AFTER_BESIDE} { padding-block-start: var(--so-space-section); }

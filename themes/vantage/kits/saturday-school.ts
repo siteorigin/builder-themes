@@ -1,21 +1,25 @@
 /**
  * The Saturday School, art and garden classes for children and adults, in Orchard. The art room's long table opens the
- * site with a thumb pressing a pinch pot on its edge; the classes are a directory with their ages on the edge, then Saturday's
- * timetable and the term's fees. A parent's first job is to find a class for their child's age; the second is to book.
+ * site with a thumb pressing a pinch pot on its edge; the classes are one directory, each row its name, its day and
+ * time, and its ages, read from the class's own entry, then the term's fees. A parent's first job is to find a class
+ * for their child's age and a time they can make; the second is to book.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
-import { connectList, COURSE_ROW, offerCollection } from './offers';
+import { connectList, offerCollection, TIMETABLE_ROW } from './offers';
 
 const EMAIL = 'hello@saturdayschool.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
+/** What the class list says with no class published: where to ask instead. */
+const EMPTY = 'No classes are listed for this term yet. Write to us from the Book a place page and we’ll tell you what is coming.';
 
 /**
  * This term's classes, kept once in the Classes collection: the directory on Home and on Classes lists them, and each
- * has its own page with who it is for, when and where it runs, what a term costs and the way to book. The times are
- * the class timetable's, the fees the Fees page's. No teacher is named: the field stays empty.
+ * has its own page with who it is for, when and where it runs, what a term costs and the way to book. Nothing else on
+ * the site repeats a class's name, ages or time, so an edit to the entry is the whole edit. No teacher is named: the
+ * field stays empty.
  */
 const TERM = [
   { id: 'en_clay', slug: 'clay', title: 'Clay', level: 'Ages 5 to 11', when: 'Saturdays, 9.30 am', place: 'The art room', fee: '$120 a term', closeUp: 'saturday-thumbprint', picture: 'saturday-pinch',
@@ -34,7 +38,7 @@ const TERM = [
 
 /** The rows a disconnected directory shows: each class, its name leading to its page. */
 const CLASSES = TERM.map((c, i) => ({
-  id: `class-${i + 1}`, icon: 'palette', title: c.title, note: c.level, fact: '',
+  id: `class-${i + 1}`, icon: 'palette', title: c.title, note: c.level, fact: c.when,
   image: c.closeUp ? sampleImage(c.closeUp, 'A clay pinch pot with thumbprints') : NO_IMAGE, description: c.excerpt, linkLabel: '', link: { type: 'entry', target: c.id }
 }));
 
@@ -84,25 +88,12 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           detailFact: 'Ages 5 to adult',
           pictureFormat: 'horizon'
         }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: 'Small groups, a teacher and a helper in every class.', items: CLASSES, visual: 'pictures' }), 'classes', COURSE_ROW),
-        b.place('content.schedule', {
-          eyebrow: '',
-          heading: 'Class times',
-          lead: 'Saturday mornings, and one evening for adults. Doors open ten minutes before each class.',
-          items: [
-            { id: 'd1', day: 'Saturday', time: '9.30 am', title: 'Clay', details: 'Ages 5 to 11', place: 'The art room' },
-            { id: 'd2', day: 'Saturday', time: '9.30 am', title: 'Garden club', details: 'Ages 5 to 11', place: 'The garden' },
-            { id: 'd3', day: 'Saturday', time: '11 am', title: 'Painting and drawing', details: 'Ages 7 to 14', place: 'The art room' },
-            { id: 'd4', day: 'Thursday', time: '7 pm', title: 'Evening watercolour', details: 'Adults', place: 'The art room' }
-          ],
-          actionLabel: 'Book a place',
-          actionLink: pageLink('book')
-        }, muted),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: 'Small groups, a teacher and a helper in every class. Doors open ten minutes before each class.', items: CLASSES, visual: 'pictures' }), 'classes', TIMETABLE_ROW, { empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'Not sure which class?', turn: 'Come and try one.', lead: 'The first session of any class is free, so your child can see whether they like it before you book the term.', primaryLabel: 'Book a free session', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE })
       ]),
       kitPage({ key: 'classes', title: 'Classes', route: '/classes/', description: 'Clay, painting, garden club and evening watercolour at {siteName}.' }, (b) => [
         intro(b, { heading: 'Classes,', turn: 'from age 5 to adult.', lead: 'Each class runs for ten weeks of the term. Aprons, tools and materials are provided.' }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: CLASSES, visual: 'pictures' }), 'classes', COURSE_ROW),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: CLASSES, visual: 'pictures' }), 'classes', TIMETABLE_ROW, { empty: EMPTY }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'A garden behind the hall',
@@ -115,20 +106,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           actionLink: NONE,
           linkLabel: '',
           link: NONE
-        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
-        b.place('content.media', {
-          eyebrow: '',
-          heading: 'Thursday evenings, for grown-ups',
-          body: [para('Two hours of watercolour with tea, for beginners and for those picking up a brush again.')],
-          marker: 'none',
-          points: [],
-          image: sampleImage('saturday-painting'),
-          caption: '',
-          actionLabel: '',
-          actionLink: NONE,
-          linkLabel: 'Book a place',
-          link: pageLink('book')
-        }, { variant: { layout: 'media-end' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
+        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
       ]),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term at {siteName} costs.' }, (b) => [
         intro(b, { heading: 'Fees.', turn: 'Paid by the term.', lead: 'If the cost would keep your child away, ask us about a free place.' }),
@@ -138,8 +116,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           lead: '',
           plans: [
             { id: 'f1', name: 'One class', pricePrefix: '', price: '$120', period: 'a term', priceNote: '', description: 'Ten Saturday sessions of one class.', badge: '', features: bullets('All materials', 'Firing in our kiln', 'A free first session'), actionLabel: 'Book a place', actionLink: pageLink('book') },
-            { id: 'f2', name: 'Two classes', pricePrefix: '', price: '$210', period: 'a term', priceNote: '', description: 'Stay for the morning: clay or garden club at 9.30, then painting at 11, for ages 7 to 11.', badge: '', features: bullets('All materials', 'Supervised break between classes', 'A free first session'), actionLabel: 'Book a place', actionLink: pageLink('book') },
-            { id: 'f3', name: 'Evening watercolour', pricePrefix: '', price: '$150', period: 'a term', priceNote: '', description: 'Ten Thursday evenings, for adults.', badge: '', features: bullets('Paper and paints', 'Tea', 'A free first evening'), actionLabel: 'Book a place', actionLink: pageLink('book') }
+            { id: 'f2', name: 'Two classes', pricePrefix: '', price: '$210', period: 'a term', priceNote: '', description: 'Two classes one after the other on the same Saturday morning, for ages 7 to 11.', badge: '', features: bullets('All materials', 'Supervised break between classes', 'A free first session'), actionLabel: 'Book a place', actionLink: pageLink('book') },
+            { id: 'f3', name: 'An evening class', pricePrefix: '', price: '$150', period: 'a term', priceNote: '', description: 'Ten evenings of one class, for adults.', badge: '', features: bullets('Paper and paints', 'Tea', 'A free first evening'), actionLabel: 'Book a place', actionLink: pageLink('book') }
           ]
         }),
         b.place('faq.list', {
@@ -164,9 +142,11 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('Class', 'class', 'select', { required: true, hint: 'The two-class mornings are for ages 7 to 11.', options: choices(...CLASSES.map((c) => c.title), 'Clay, then painting (two classes)', 'Garden club, then painting (two classes)') }),
+            // A class is named in words, as the class list names it: a fixed list here would go on offering a class the
+            // list has renamed or withdrawn.
+            field('Which class?', 'class', 'text', { required: true, hint: 'As the class list names it. For a two-class morning (ages 7 to 11), name both.' }),
             field('What would you like?', 'booking', 'choice', { required: true, options: choices('A free first session', 'The whole term') }),
-            field('Child’s first name and age', 'child', 'text', { hint: 'Leave blank for evening watercolour.' }),
+            field('Child’s first name and age', 'child', 'text', { hint: 'Leave blank for an adult class.' }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'Allergies, or anything that would help your child settle in.' })
           ],
           submitLabel: 'Ask for a place',
@@ -181,11 +161,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           directionsLabel: '',
           directionsLink: NONE,
           access: 'Step-free into the hall and the garden. A changing table in the cloakroom.',
-          hoursHeading: 'Classes',
-          hours: [
-            { id: 'h1', day: 'Saturday', time: '9.30 am to 12.30 pm', note: '' },
-            { id: 'h2', day: 'Thursday', time: '7 to 9 pm', note: 'Adults' }
-          ],
+          hoursHeading: '',
+          hours: [],
           notice: '',
           actionLabel: '',
           actionLink: NONE

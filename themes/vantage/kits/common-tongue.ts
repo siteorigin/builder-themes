@@ -12,11 +12,15 @@ import { connectList, LEVEL_ROW, offerCollection } from './offers';
 const EMAIL = 'hello@commontongue.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
+/** What a list of offers says with none published: where to ask instead. */
+const EMPTY = 'No courses are listed for this term yet. Write to us from the Enrol page and we’ll send the dates when they are set.';
 
 /**
  * This term's courses, kept once in the Courses collection: the directory on Home and on Courses lists them, and each
- * has its own page with its level, evening, room, fee and teacher (as the timetable, fees and teachers pages say) and
- * the way to enrol. The authored rows below are what a disconnected list shows.
+ * has its own page with its level, evening, room, fee and teacher and the way to enrol. Nothing else on the site names
+ * a course, its evening or its level, so an edit to the entry is the whole edit: the fees are rules, the teachers say
+ * which language they teach, and the enrolment form asks for the course in words. The authored rows below are what a
+ * disconnected list shows.
  */
 const TERM = [
   { id: 'en_frenchstart', slug: 'french-from-the-start', title: 'French from the start', day: 'Tuesdays', room: 'Room 1', level: 'A1', tutor: 'Claire Moreau', excerpt: 'For complete beginners: greetings, numbers, ordering and asking the way.' },
@@ -44,8 +48,6 @@ const COURSE_LIST = offerCollection({
   }))
 });
 
-/** Every two courses that can be taken together, for the two-course fee. */
-const PAIRS = COURSES.flatMap((a, i) => COURSES.slice(i + 1).map((b) => `${a.title} and ${b.title}`));
 
 export const COMMON_TONGUE_KIT: SiteKit = siteKit(
   {
@@ -61,18 +63,18 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: evening classes in French, Spanish and Italian for adults.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Evening classes for adults',
-          heading: 'Ten Tuesday evenings.',
+          heading: 'Ten evenings a term.',
           turn: 'Order dinner in Lyon.',
           lead: 'Small classes in French, Spanish and Italian, from the first word to a real conversation, in a room above the library on Chapel Street.',
           primaryLabel: 'Find your level',
           primaryLink: pageLink('courses'),
-          secondaryLabel: 'Timetable and fees',
+          secondaryLabel: 'Fees',
           secondaryLink: pageLink('fees'),
           image: NO_IMAGE,
           detail: NO_IMAGE,
           detailFact: 'A1 to B1'
         }, { variant: { tone: 'muted' } }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: 'Every class runs from 7 to 8.30 pm on Chapel Street, with twelve places at most, so everyone speaks every evening.', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: 'Twelve places at most in every class, so everyone speaks every evening. Each course’s evening and room are on its page.', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW, { empty: EMPTY }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Not sure of your level?',
@@ -85,8 +87,8 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'French, Spanish and Italian courses at {siteName}, by level.' }, (b) => [
-        intro(b, { heading: 'Courses by level,', turn: 'from the first word to B1.', lead: 'The levels follow the common European scale: A1 is the first word, B1 a conversation about your week.' }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW),
+        intro(b, { heading: 'Courses by level,', turn: 'from the first word.', lead: 'The levels follow the common European scale: A1 is the first word, B1 a conversation about your week.' }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW, { empty: EMPTY }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'How an evening goes',
@@ -101,28 +103,15 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           actionLink: NONE
         }, muted)
       ]),
-      kitPage({ key: 'fees', title: 'Timetable and fees', route: '/fees/', description: 'When each course at {siteName} runs, and what a term costs.' }, (b) => [
-        intro(b, { heading: 'Timetable and fees.', turn: 'Ten evenings, 7 to 8.30 pm.', lead: 'One evening a week for a term, with a break for tea.' }),
-        b.place('content.schedule', {
-          eyebrow: '',
-          heading: 'The week',
-          lead: 'Rooms 1 and 2 are upstairs at 12 Chapel Street, above the library.',
-          items: [
-            { id: 'w1', day: '', time: 'Monday', title: 'Spanish from the start', details: 'A1, Room 1', place: '' },
-            { id: 'w2', day: '', time: 'Tuesday', title: 'French from the start', details: 'A1, Room 1', place: '' },
-            { id: 'w3', day: '', time: 'Wednesday', title: 'French, carrying on', details: 'A2, Room 2', place: '' },
-            { id: 'w4', day: '', time: 'Thursday', title: 'Italian conversation', details: 'B1, Room 2', place: '' }
-          ],
-          actionLabel: '',
-          actionLink: NONE
-        }),
+      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term at {siteName} costs, and how to pay.' }, (b) => [
+        intro(b, { heading: 'Fees.', turn: 'Paid by the term.', lead: 'One evening a week for ten weeks, with a break for tea. Each course’s evening is on its page.' }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'A term',
           lead: 'Fees cover the ten evenings and the course book. The open evening is free.',
           plans: [
             { id: 'f1', name: 'One course', pricePrefix: '', price: '$180', period: 'a term', priceNote: '', description: 'Ten evenings of one language.', badge: '', features: bullets('The course book', 'Tea at the break', 'A certificate of attendance'), actionLabel: 'Enrol', actionLink: pageLink('enrol') },
-            { id: 'f2', name: 'Two courses', pricePrefix: '', price: '$320', period: 'a term', priceNote: '', description: 'Two evenings a week, in one language or two.', badge: '', features: bullets('Both course books', 'Tea at the break', 'A certificate of attendance'), actionLabel: 'Enrol', actionLink: pageLink('enrol') }
+            { id: 'f2', name: 'Two courses', pricePrefix: '', price: '$320', period: 'a term', priceNote: '', description: 'Any two courses in the same term, in one language or two.', badge: '', features: bullets('Both course books', 'Tea at the break', 'A certificate of attendance'), actionLabel: 'Enrol', actionLink: pageLink('enrol') }
           ]
         }, muted),
         b.place('faq.list', {
@@ -144,9 +133,9 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           lead: '',
           portraitShape: 'round',
           people: [
-            { id: 't1', portrait: NO_IMAGE, name: 'Claire Moreau', role: 'French', bio: 'Grew up in Lyon. Teaches both French courses.', link: NONE },
-            { id: 't2', portrait: NO_IMAGE, name: 'Javier Ortega', role: 'Spanish', bio: 'Grew up in Valladolid. Teaches Spanish from the start.', link: NONE },
-            { id: 't3', portrait: NO_IMAGE, name: 'Giulia Ferri', role: 'Italian', bio: 'Grew up in Bologna. Runs the Thursday conversation evening.', link: NONE }
+            { id: 't1', portrait: NO_IMAGE, name: 'Claire Moreau', role: 'French', bio: 'Grew up in Lyon. Teaches French.', link: NONE },
+            { id: 't2', portrait: NO_IMAGE, name: 'Javier Ortega', role: 'Spanish', bio: 'Grew up in Valladolid. Teaches Spanish.', link: NONE },
+            { id: 't3', portrait: NO_IMAGE, name: 'Giulia Ferri', role: 'Italian', bio: 'Grew up in Bologna. Teaches Italian.', link: NONE }
           ]
         }, { variant: { layout: 'directory' } })
       ]),
@@ -161,7 +150,10 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('What would you like?', 'course', 'select', { required: true, options: choices('The open evening first: I’m not sure yet', ...COURSES.map((c) => c.title), ...PAIRS) }),
+            field('What would you like?', 'plan', 'choice', { required: true, options: choices('One course', 'Two courses', 'The open evening first: I’m not sure yet') }),
+            // The course is named in words, as the course list names it: a fixed list here would go on offering a course
+            // the list has renamed or withdrawn.
+            field('Which course?', 'course', 'text', { hint: 'As the course list names it, or two for the two-course fee. Leave blank for the open evening.' }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'Languages you have learned before, or anything that would help in class.' })
           ],
           submitLabel: 'Send',
@@ -175,7 +167,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
   },
   {
     header: header('Evening classes in French, Spanish and Italian. Chapel Street.', 'Enrol', 'enrol'),
-    footer: footer({ tagline: 'Say it on Tuesday.', contact: [{ label: '12 Chapel Street, upstairs', link: { type: 'none', target: '' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    footer: footer({ tagline: 'Say it out loud.', contact: [{ label: '12 Chapel Street, upstairs', link: { type: 'none', target: '' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );
 

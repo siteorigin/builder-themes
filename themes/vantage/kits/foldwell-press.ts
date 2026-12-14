@@ -5,14 +5,15 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { bullets, choices, collectionLink, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { bullets, collectionLink, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
 import { connectList, offerCollection, SERVICE_ROW } from './offers';
 
 const EMAIL = 'hello@foldwell.example';
 const PHONE = { label: '+1 555 0119', link: { type: 'tel', target: '+15550119' } };
 
-/** A trade's own section on the services page. */
 const NONE = { type: 'none', target: '' };
+/** What a list of offers says with none published: where to ask instead. */
+const EMPTY = 'Nothing is listed here just now. Tell us about the job on the Get a quote page and we’ll say whether we can make it.';
 
 /**
  * The four trades, kept once in the Services collection: the directory on Home and on Services lists them, and each
@@ -20,9 +21,9 @@ const NONE = { type: 'none', target: '' };
  */
 const TRADES = [
   {
-    id: 'en_bookprinting', slug: 'book-printing', title: 'Book printing', note: 'From 25 copies', fact: '', price: 'From $4 a copy', image: 'foldwell-spine',
+    id: 'en_bookprinting', slug: 'book-printing', title: 'Book printing', note: 'From 25 copies', fact: '', price: '$9 a copy at 25', image: 'foldwell-spine',
     excerpt: 'Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.',
-    body: ['Paperbacks and hardbacks printed on our digital press from your PDF, on cream or white paper, with a matte or gloss cover. Every file is checked by a person before a sheet is run, and you hold a printed, bound proof before the run is made.', 'Most paperback runs leave the workshop ten working days after you approve the proof. The prices for a plain paperback at 25, 100 and 500 copies are on the Services page.'],
+    body: ['Paperbacks and hardbacks printed on our digital press from your PDF, on cream or white paper, with a matte or gloss cover. Every file is checked by a person before a sheet is run, and you hold a printed, bound proof before the run is made.', 'Most paperback runs leave the workshop ten working days after you approve the proof. The price of a copy falls as the run grows: the Services page gives it for a plain paperback at 25, 100 and 500 copies.'],
     nextLabel: 'Get a quote'
   },
   {
@@ -87,19 +88,21 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Your PDF.',
           turn: 'A real book.',
-          lead: 'We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.',
+          lead: 'Short runs of books, printed, sewn and bound on Mill Lane. Every job is quoted before anything is printed.',
           primaryLabel: 'Get a quote',
           primaryLink: pageLink('quote'),
-          secondaryLabel: 'See what we make',
-          secondaryLink: pageLink('services'),
+          secondaryLabel: '',
+          secondaryLink: NONE,
           image: sampleImage('foldwell-horizon'),
           detail: sampleImage('foldwell-spine'),
           // Shown only when the pictures are taken away: where book printing starts, as the directory says.
           detailFact: 'Books from 25 copies',
           pictureFormat: 'horizon'
         }),
-        // What the workshop makes, and how: four rows, each with its one fact on the edge.
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'What we make, and how.', lead: 'Every job is quoted before anything is printed, and checked by hand before it leaves.', items: MAKES, linkStyle: 'text', visual: 'pictures' }), 'services', SERVICE_ROW),
+        // What the workshop makes, straight under the promise: four rows, each with its one fact on the edge, and no
+        // introduction of their own, so the first choice comes up in the first screen (REVIEW R6-10). The rows are the
+        // page's second level, under the opening's title.
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: MAKES, linkStyle: 'text', visual: 'pictures' }), 'services', SERVICE_ROW, { empty: EMPTY }),
         // How a job goes, from the file to the parcel.
         b.place('content.steps', {
           eyebrow: '',
@@ -131,7 +134,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Book printing, hand binding, letterpress and large format at {siteName}, with prices from.' }, (b) => [
         intro(b, { heading: 'What we make,', turn: 'priced before it’s printed.', lead: 'Four trades under one roof. Each price below is for the plainest version; your job is quoted before anything is made.' }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES, visual: 'pictures' }), 'services', SERVICE_ROW),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES, visual: 'pictures' }), 'services', SERVICE_ROW, { empty: EMPTY }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Book printing',
@@ -225,7 +228,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('What is it?', 'kind', 'select', { options: choices('Book printing', 'Hand binding', 'Letterpress', 'Large format', 'Not sure yet') }),
+            // The kind of job in words: a fixed list here would go on naming a service the list has renamed or withdrawn.
+            field('What is it?', 'kind', 'text', { hint: 'A book, cards, a poster, a repair: as our services name it, or in your own words.' }),
             field('How many copies?', 'copies', 'text'),
             field('Tell us about it', 'message', 'textarea', { required: true, hint: 'Size, number of pages, the paper you have in mind, and when you need it.' })
           ],

@@ -13,6 +13,8 @@ const EMAIL = 'bookings@kestrelhire.example';
 const PHONE = { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } };
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
+/** What a list of offers says with none published: where to ask instead. */
+const EMPTY = 'Nothing is listed for hire just now. Tell us the date on the Check a date page and we’ll say what we can bring.';
 
 /**
  * What Kestrel hires, kept once in the Hire collection: the directory on Home and on Hire lists it, and each item has
@@ -103,7 +105,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           detailFact: 'Crew included',
           pictureFormat: 'horizon'
         }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'What we hire', lead: 'Everything comes with the people to set it up and run it.', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'What we hire', lead: 'Everything comes with the people to set it up and run it.', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Three packages',
@@ -137,7 +139,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Staging, sound, lighting and power from {siteName}.' }, (b) => [
         intro(b, { heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'Every item is delivered, set up and collected by our crew.' }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you book',

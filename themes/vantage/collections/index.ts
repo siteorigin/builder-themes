@@ -82,15 +82,14 @@ export const COURSE_LAYOUT = collectionLayout(
   {
     id: 'course',
     name: 'Course or class',
-    description: 'An inner page for one course: its name with when it runs in bold under it, its level in a disc on the opening’s edge, then its level, place, length, fee and tutor as a short list, its description and the way to ask for a place.',
+    description: 'An inner page for one course: its level or ages over its name, with when it runs in bold under it and its picture in a disc on the opening’s edge, then its place, length, fee and tutor as a short list, its description and the way to ask for a place.',
     tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { eyebrow: '', heading: { $entry: 'title' }, turn: { $entry: 'field.when' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.level' }, showBreadcrumbs: true } as never, { variant: { tone: 'muted', layout: 'default' } });
+    const intro = b.place('intro.page', { eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: { $entry: 'field.when' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true } as never, { variant: { tone: 'muted', layout: 'default' } });
     const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
-      fact(b, 'level', 'Level', 'field.level'),
       fact(b, 'place', 'Where', 'field.place'),
       fact(b, 'duration', 'How long', 'field.duration'),
       fact(b, 'fee', 'Fee', 'field.fee'),
@@ -152,8 +151,9 @@ export const DIRECTORY_LAYOUT = collectionLayout(
       ])
     ]);
     return [
-      b.el('entries', 'section', { name: 'Entries', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
-        b.el('entries-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: '0px', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', borderBlockStart: tok('border.default') } } }, [
+      // With nothing published the column and its rule go too, rather than a lone rule under the heading.
+      b.el('entries', 'section', { name: 'Entries', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
+        b.el('entries-column', 'div', { name: 'Column', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', borderBlockStart: tok('border.default') } } }, [
           archiveLoop(b, 'loop', 'Entries on this page', [row])
         ])
       ])

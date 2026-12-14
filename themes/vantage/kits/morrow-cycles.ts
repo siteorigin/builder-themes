@@ -7,13 +7,15 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
 import { connectList, MENU_ROW, offerCollection } from './offers';
 
 const EMAIL = 'shop@morrowcycles.example';
 const PHONE = { label: '+1 555 0163', link: { type: 'tel', target: '+15550163' } };
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
+/** What a list of offers says with none published: where to ask instead. */
+const EMPTY = 'No prices are listed just now. Ring or write to the shop from the Visit page and we’ll quote the work.';
 
 const ROUTES = [
   { title: 'Bikes', note: 'Town, touring and gravel', fact: '', image: sampleImage('morrow-hub', 'A polished wheel hub with its spokes'), description: 'A small range we ride ourselves, sized to you on the shop floor and set up before you take it home.', linkLabel: 'See the bikes', link: pageLink('bikes') },
@@ -31,16 +33,16 @@ const EVENTS = [
 /**
  * The workshop's services and repairs, kept once in the Services collection: the price menu on Home and on Workshop
  * lists them, and each has its own page with its price and the way to book it, so a price changed once changes
- * everywhere. Each says only what the menu says: no page is padded out.
+ * everywhere. Each page adds the one thing the menu leaves out: what to bring, or how long it takes.
  */
 const WORK = [
-  ['Services', 'Safety check', '$25', 'Brakes, gears, tyres and bolts checked and adjusted.'],
-  ['Services', 'Standard service', '$45', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.'],
-  ['Services', 'Full service', '$110', 'The bike stripped, cleaned and rebuilt, with bearings serviced.'],
-  ['Repairs', 'Puncture', '$12', 'Inner tube fitted while you wait, plus the tube.'],
-  ['Repairs', 'Brake pads', '$15', 'A pair fitted and bedded in, plus the pads.'],
-  ['Wheels', 'Wheel build', '$60', 'A wheel laced and trued by hand, plus the parts.']
-].map(([category, name, price, description]) => ({ id: `en_${name.toLowerCase().replace(/[^a-z]/g, '')}`, slug: name.toLowerCase().replace(/ /g, '-'), category, name, price, description }));
+  ['Services', 'Safety check', '$25', 'Brakes, gears, tyres and bolts checked and adjusted.', 'About half an hour, so you can wait for it. If something needs replacing we tell you the price first.'],
+  ['Services', 'Standard service', '$45', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.', 'Drop the bike off by 10 and it is ready after 5 the same day. Worn parts are agreed with you before they are fitted.'],
+  ['Services', 'Full service', '$110', 'The bike stripped, cleaned and rebuilt, with bearings serviced.', 'Allow two days. We ring you once the bike is stripped, with a price for any parts it needs.'],
+  ['Repairs', 'Puncture', '$12', 'Inner tube fitted while you wait, plus the tube.', 'No booking needed: bring the bike in while the shop is open.'],
+  ['Repairs', 'Brake pads', '$15', 'A pair fitted and bedded in, plus the pads.', 'Bring the bike, or just the wheel and the make of brake if you know it, so we fit the right pads.'],
+  ['Wheels', 'Wheel build', '$60', 'A wheel laced and trued by hand, plus the parts.', 'Bring your hub, or choose rim, spokes and hub with us. The parts are priced before we order them, and a build takes about a week from when they arrive. When you book, say “wheel build” and what the wheel is for.']
+].map(([category, name, price, description, more]) => ({ id: `en_${name.toLowerCase().replace(/[^a-z]/g, '')}`, slug: name.toLowerCase().replace(/ /g, '-'), category, name, price, description, more }));
 
 /** The rows a disconnected menu shows: each service, its name leading to its page. */
 const PRICES = WORK.map((w, i) => ({ id: `price-${i + 1}`, category: w.category, name: w.name, price: w.price, description: w.description, tags: '', actionLabel: '', actionLink: { type: 'entry', target: w.id } }));
@@ -58,7 +60,8 @@ const SERVICES = offerCollection({
     slug: w.slug,
     draft: false,
     excerpt: w.description,
-    values: { note: w.category, fact: '', price: w.price, next: { ...pageLink('workshop'), anchor: 'book' }, nextLabel: 'Book a service' }
+    values: { note: w.category, fact: '', price: w.price, next: { ...pageLink('workshop'), anchor: 'book' }, nextLabel: 'Book a service' },
+    body: [w.more]
   }))
 });
 
@@ -90,7 +93,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           pictureFormat: 'horizon'
         }),
         b.place('features.grid', { eyebrow: '', heading: 'Three reasons to come in', lead: '', items: ROUTES, visual: 'pictures' }),
-        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: 'Parts are extra and always agreed first.', items: PRICES.slice(0, 4), note: 'Book online or drop in before 10 am for a same-day service.' }, muted), 'services', MENU_ROW, { limit: 4 }),
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: 'Parts are extra and always agreed first.', items: PRICES.slice(0, 4), note: 'Book online or drop in before 10 am for a same-day service.' }, muted), 'services', MENU_ROW, { limit: 4, empty: EMPTY }),
         b.place('content.events', {
           eyebrow: '',
           heading: 'Coming up',
@@ -131,7 +134,7 @@ export const MORROW_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'workshop', title: 'Workshop', route: '/workshop/', description: 'Services, repairs and wheel building at {siteName}, with prices.' }, (b) => [
         intro(b, { heading: 'The workshop.', turn: 'In by 10, ready after 5.', lead: 'Book a day and drop the bike off on your way to work. Parts are always agreed first.' }),
-        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Prices', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW),
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Prices', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW, { empty: EMPTY }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Book a service',
@@ -142,8 +145,10 @@ export const MORROW_KIT: SiteKit = siteKit(
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
             field('Day', 'date', 'date', { required: true }),
-            field('Service', 'service', 'select', { options: choices('Safety check', 'Standard service', 'Full service', 'A repair') }),
-            field('What’s wrong?', 'message', 'textarea', { hint: 'A noise, a wobble, a gear that slips.' })
+            // The work in words, as the price list names it: a fixed list here would go on offering a service the list has
+            // renamed or withdrawn, and would leave out a wheel build or anything else that is not a repair.
+            field('What would you like done?', 'work', 'text', { required: true, hint: 'A service or repair from the price list, such as Standard service or Wheel build.' }),
+            field('Anything we should know?', 'message', 'textarea', { hint: 'A noise, a wobble, a gear that slips, or the parts you have in mind.' })
           ],
           submitLabel: 'Book the day',
           successMessage: 'Thank you. We’ll confirm your day by email.',

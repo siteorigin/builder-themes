@@ -35,7 +35,7 @@ export const SERVICE_FIELDS = {
 };
 
 export const COURSE_FIELDS = {
-  level: text('Level or age', 'Who it is for, such as “A1” or “Ages 5 to 11”: over its name and, with no picture, in the circle.'),
+  level: text('Level or age', 'Who it is for, such as “A1” or “Ages 5 to 11”: over its name on its page. In a directory a short code such as A1 can stand in the circle; a phrase is a line under the name.'),
   when: text('When', 'When it runs, in a few words, such as “Tuesdays, 7 to 8.30 pm”: in bold under its name on its page.'),
   place: text('Where', 'Such as “Room 1, 12 Chapel Street”.'),
   duration: text('How long', 'Such as “10 weeks”.'),
@@ -75,18 +75,18 @@ export function offerCollection(o: {
   } as KitCollection;
 }
 
-/** What a directory with no published entry says, in one line (BRIEF: empty states). */
-export const EMPTY_DIRECTORY = 'Nothing is listed here yet. Ask us on the Contact page what we can do.';
 
 /**
  * Connect a placed list to a collection's published entries, in the collection's own order. The section keeps its
- * authored rows for previews and for the day it is disconnected.
+ * authored rows for previews and for the day it is disconnected. `empty` is what the list says with no entry
+ * published (BRIEF: empty states): one line naming the kit's own page or channel to ask through, since each kit's is
+ * different.
  */
-export function connectList(b: ContentBuilder, id: string, collectionId: string, fields: ListConnection['fields'], o: { prop?: string; limit?: number; empty?: string } = {}): string {
+export function connectList(b: ContentBuilder, id: string, collectionId: string, fields: ListConnection['fields'], o: { prop?: string; limit?: number; empty: string }): string {
   const node = b.nodes[id];
   if (node?.kind !== 'instance') throw new Error(`Expected a placed section at ${id}`);
   const query = { collectionId, sort: [{ field: 'entryOrder', direction: 'asc' as const }], ...(o.limit ? { limit: o.limit } : {}) };
-  node.listSources = { ...node.listSources, [o.prop ?? 'items']: { query, fields, empty: o.empty ?? EMPTY_DIRECTORY } };
+  node.listSources = { ...node.listSources, [o.prop ?? 'items']: { query, fields, empty: o.empty } };
   return id;
 }
 
@@ -96,8 +96,11 @@ export const SERVICE_ROW = { title: 'title', note: 'field.note', fact: 'field.fa
 /** A price menu's item read from a service entry: its note is the menu's group, its name the link to its page. */
 export const MENU_ROW = { category: 'field.note', name: 'title', price: 'field.price', description: 'excerpt', actionLink: 'entryLink' };
 
-/** A directory row read from a course entry: who it is for under its name, and its close view in the circle. */
-export const COURSE_ROW = { title: 'title', note: 'field.level', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };
+/**
+ * A directory row read from a class whose ages are a phrase: when it runs, then who it is for, under its name, so one
+ * row answers whether a child can come and when; its close view in the circle.
+ */
+export const TIMETABLE_ROW = { title: 'title', fact: 'field.when', note: 'field.level', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };
 
 /** A directory row read from a course whose level is a short code (A1, B1): when it runs under its name, the level in the circle. */
 export const LEVEL_ROW = { title: 'title', note: 'field.when', fact: 'field.level', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };

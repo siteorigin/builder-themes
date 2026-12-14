@@ -19,14 +19,17 @@ export function neighbours(b: ContentBuilder): string {
     collapseEmpty: true,
     styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } }
   }, [
-    b.el('more-row', 'div', {
-      name: 'Links',
-      collapseEmpty: true,
-      styles: { base: {
-        layout: 'row', wrap: true, width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto',
-        columnGap: tok('space.lg'), rowGap: tok('space.xs'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default')
-      } }
-    }, [link('prev', 'prevEntry', 'Previous entry'), link('next', 'nextEntry', 'Next entry')])
+    // At the start of the content width, as the reading column above is, so a lone Previous stands under the text.
+    b.el('more-measure', 'div', { name: 'Content width', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.el('more-row', 'div', {
+        name: 'Links',
+        collapseEmpty: true,
+        styles: { base: {
+          layout: 'row', wrap: true, width: 'fill', maxWidth: tok('container.reading'),
+          columnGap: tok('space.lg'), rowGap: tok('space.xs'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default')
+        } }
+      }, [link('prev', 'prevEntry', 'Previous entry'), link('next', 'nextEntry', 'Next entry')])
+    ])
   ]);
 }
 
