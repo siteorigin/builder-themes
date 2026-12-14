@@ -92,7 +92,7 @@
 						<ul class="menu__items">
 							{#each group.items as item (item.id)}
 								<li class={['menu__item', so_o?.item]}>
-									{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+									{#if has(item.name)}<p class={['menu__name', so_o?.name]}>{#if has(item.actionLink) && !has(item.actionLabel) && !so_editing}<SoLink link={item.actionLink} appearance="plain" class="menu__name-link" data-so-text={so_text?.('items.name', item.id)}>{item.name}</SoLink>{:else}<span data-so-text={so_text?.('items.name', item.id)}>{item.name}</span>{/if}</p>{/if}
 									<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
 									{#if has(item.price) || item.price === 0}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
 									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
@@ -207,6 +207,11 @@
 	:where(.menu--style-display) .menu__item { padding-block: var(--so-space-lg); }
 	.menu__item:where(:last-child) { border-block-end-color: transparent; }
 	:where(.menu__item > :not(.menu__name, .menu__price)) { grid-column: 1; }
+	/* An item that leads somewhere but names no link of its own (a menu read from a collection) links its name. */
+	:global(.menu__name-link) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+	@media (hover: hover) {
+		:global(.menu__name-link):where(:hover) { text-decoration-thickness: 2px; }
+	}
 	.menu__name { display: flex; align-items: baseline; gap: var(--so-space-sm); grid-column: 1; margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
 	:where(.menu--style-display) .menu__name { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); }
 	/* A line to the price only when asked for: dotted or solid, filling the name's column. */

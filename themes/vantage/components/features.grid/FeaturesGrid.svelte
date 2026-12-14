@@ -36,6 +36,11 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const pictures = $derived(visual === 'default' || visual === 'marks' || visual === 'pictures');
 	const icons = $derived(visual === 'default' || visual === 'icons');
+	/**
+	 * A row that leads somewhere but names no link of its own (a list connected to a collection, each row an entry's
+	 * page) makes its title the link, so the destination is the name a visitor is already reading.
+	 */
+	const titleLinked = (item) => has(item.link) && !has(item.linkLabel) && !so_editing;
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -75,7 +80,7 @@
 						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 							<div class="features__name">
 								{#if has(item.title)}
-									<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+									<svelte:element this={itemHeading} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if titleLinked(item)}<SoLink link={item.link} appearance="plain" class="features__title-link" data-so-text={so_text?.('items.title', item.id)}>{item.title}</SoLink>{:else}<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>{/if}</svelte:element>
 								{/if}
 								{#if has(item.note)}<p data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</p>{/if}
 								{#if pictures && has(item.image)}
@@ -162,6 +167,15 @@
 	:where(.features--tone-inverse) .features__note { color: color-mix(in srgb, currentColor 78%, transparent); }
 	.features__text { margin: 0; max-width: 36em; text-wrap: pretty; }
 	:global(.features__link) { flex: none; font-weight: var(--so-text-button-weight); }
+	:global(.features__title-link) {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	@media (hover: hover) {
+		:global(.features__title-link):where(:hover) { text-decoration-thickness: 2px; }
+	}
 
 	/* The circle: a picture, a fact or an icon, ringed in the section's ground. */
 	.features__frame, .features__mark {
