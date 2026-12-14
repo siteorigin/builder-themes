@@ -18,11 +18,15 @@ import { designKey, type Design } from '@builder/renderer/src/lib/design-gallery
 import { designDiscovery, sortDesigns } from '@builder/renderer/src/lib/design-order';
 import { catalogueEntries } from '@catalogue/theme-catalogue';
 import { trustPackKeyForTests } from '@builder/main/packs/signing';
+import { installCatalogueRelease } from '@builder/main/packs/install-catalogue';
+import { keptReleaseDir } from '@builder/main/packs/install-recovery';
+import { loadPackDir } from '@builder/main/packs/loader';
+import type { SafeFetch } from '@builder/main/safe-fetch/types';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
 import { zipEntries } from '@builder/main/zip';
 import { FOUNDATION_PACK } from '@themes/index';
 import { stageRelease as buildRelease } from '../shared/build';
-import { installed, packRelease, signingKey, testKey, type SigningKey } from '../shared/sopack';
+import { TEST_KEY_ID, packRelease, signingKey, testKey, type SigningKey } from '../shared/sopack';
 import { themeAttestations } from '../shared/static-html';
 import {
   CATALOGUE_TEST_KEY_ID,
@@ -30,6 +34,7 @@ import {
   type IndexDetails,
   IMMUTABLE_CACHE,
   INDEX_CACHE,
+  archivedRelease,
   catalogueKey,
   catalogueTestKey,
   nextIndex,
@@ -415,7 +420,7 @@ describe('the index', () => {
     }
   });
 
-  it('lists a theme\'s current release alone: a newer version replaces the one before, which a release it lists leaves as it is', async () => {
+  it('lists a theme\'s current release alone: a newer version replaces the one before, which it keeps archived, and a release it lists is left as it is', async () => {
     const old = await stage((await releaseRun()).dir);
     const first = publish(null, [old]);
     const newer = later(old, NEWER, 'e');
@@ -423,7 +428,14 @@ describe('the index', () => {
     expect(second.next.index.sequence).toBe(2);
     expect(second.next.added).toEqual([newer]);
     expect(second.next.replaced).toEqual([`foundation@${theme.version}`]);
-    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual([NEWER]);
+    expect(second.next.withdrawn).toEqual([]);
+    // The one it replaced stays, archived, exactly as published but for what it offers, which is nothing.
+    expect(second.read.index.themes[0].releases.map((r) => [r.version, r.status])).toEqual([
+      [NEWER, 'listed'],
+      [theme.version, 'archived']
+    ]);
+    expect(second.read.index.themes[0].releases[1]).toEqual(archivedRelease(first.read.index.themes[0].releases[0]));
+    expect(second.read.index.themes[0].releases[1].offers).toEqual({ siteKits: [], styleVariations: [], fonts: [], covers: [] });
     // An app that saw the old release accepts the index that no longer names it.
     expect(verifyCatalogueIndex(Buffer.from(second.file), { seen: first.read.seen, now: LATER, keys: verifyingKeys(key) }).ok).toBe(true);
     // The release it lists, staged again, is left as it is and keeps the date it was first published.
@@ -434,7 +446,7 @@ describe('the index', () => {
     expect(third.read.index.themes[0].releases[0].publishedAt).toBe(second.read.index.themes[0].releases[0].publishedAt);
   });
 
-  it('sweeps what the index no longer names 14 days after the release that replaced it: never a file it names, nor one a new release shares', async () => {
+  it('sweeps what the index no longer names 14 days after the release that replaced it: a replaced release\'s pictures, never its archive, a file it names, nor one a new release shares', async () => {
     const old = await stage((await releaseRun()).dir);
     const first = publish(null, [old]);
     const newer = later(old, NEWER, 'e');
@@ -446,9 +458,11 @@ describe('the index', () => {
     const oldKeys = urls(old).map(key);
     const newKeys = urls(newer).map(key);
     const bucket = (at: string) => [...new Set([...oldKeys, ...newKeys, 'index.json', 'robots.txt', 'renders/kept.webp', 'covers/kept.webp'])].map((k) => ({ key: k, lastModified: at }));
-    const replaced = oldKeys.filter((k) => !newKeys.includes(k)).sort();
-    // All but the first cover's widths, which the newer release shares.
-    expect(replaced).toHaveLength(oldKeys.length - 1 - old.release.offers.covers[0].sizes!.length);
+    // The archive of the release it replaced, which it keeps archived.
+    const archive = key(old.release.archive.url);
+    const replaced = oldKeys.filter((k) => !newKeys.includes(k) && k !== archive).sort();
+    // Its pictures but the first cover's widths, which the newer release shares.
+    expect(replaced).toHaveLength(oldKeys.length - 2 - old.release.offers.covers[0].sizes!.length);
     expect(replaced.some((k) => k === key(old.release.offers.covers[1].sizes![0].url))).toBe(true);
     // Two weeks from the release that replaced them, so anyone still looking at the old release keeps its files.
     expect(SWEEP_GRACE_MS).toBe(14 * 24 * 60 * 60 * 1000);
@@ -469,65 +483,7 @@ describe('the index', () => {
     // A URL the sweep can't map to exactly one key stops it rather than guess.
     expect(() => objectKeyOf(`${BASE}covers/${'a'.repeat(64)}.webp?v=1`, BASE)).toThrow(/not a file under/);
     expect(() => objectKeyOf(`https://elsewhere.example.test/covers/${'a'.repeat(64)}.webp`, BASE)).toThrow(/not a file under/);
-    expect(namedKeys(second.read.index, BASE)).toEqual(new Set(newKeys));
-  });
-
-  it('keeps a replaced release fetchable by its exact digest past the sweep and renewal, and offers new projects the new one alone', async () => {
-    // A, then B: the next version, with another display face and more base CSS.
-    const a = await releaseRun();
-    const marker = '/* B: another release */';
-    const b = await releaseRun(testKey(), NEWER, {
-      authored: {
-        baseCss: `${theme.baseCss}\n${marker}\n:where(.so-section) { letter-spacing: 0.01em; }\n`,
-        tokens: theme.tokens.map((t) => (t.id === 'font.display' ? { ...t, value: "Georgia, 'Times New Roman', serif" } : t))
-      }
-    });
-    const sa = await stage(a.dir);
-    const sb = await stageRelease(b.dir, { baseUrl: BASE, appMin: '0.1.0', publishedAt: '2026-12-16T06:00:00Z', work: temp('so-cat-work-'), requireProduction: false });
-    // The catalogue's bucket: every file each publish uploads, by key.
-    const bucket = new Map<string, string>();
-    const upload = (s: StagedRelease) => s.files.forEach((f) => bucket.set(f.key, f.file));
-    upload(sa);
-    const first = publish(null, [sa]);
-    // A project made on A pins that exact release.
-    const pin = { theme: 'foundation', version: theme.version, digest: a.digest };
-    upload(sb);
-    const second = publish(first.read, [sb], [], LATER);
-    expect(second.next.replaced).toEqual([`foundation@${theme.version}`]);
-    // Past the sweep's grace and the weekly renewal.
-    const past = new Date('2027-01-06T06:00:00Z');
-    const swept = sweepPlan(second.read.index, BASE, [...bucket.keys()].map((k) => ({ key: k, lastModified: '2026-12-09T06:00:00Z' })), past);
-    swept.remove.forEach((k) => bucket.delete(k));
-    const renewed = publish(second.read, [], [], past);
-    // A's archive stays; its pictures, which nothing lists any more, go.
-    const aArchive = objectKeyOf(sa.release.archive.url, BASE);
-    expect(bucket.has(aArchive)).toBe(true);
-    const bPictures = new Set(sb.files.map((f) => f.key));
-    const aPictures = sa.files.map((f) => f.key).filter((k) => k !== aArchive && !bPictures.has(k));
-    expect(aPictures.length).toBeGreaterThan(0);
-    expect(swept.remove).toEqual([...aPictures].sort());
-    // A Studio on a fresh profile (no index seen before) that runs both releases.
-    const fresh = verifyCatalogueIndex(Buffer.from(renewed.file), { seen: null, now: past, keys: verifyingKeys(key) });
-    if (!fresh.ok) throw new Error(fresh.reason);
-    const app = { version: '99.0.0', format: sa.release.compatibility.format, schemaVersion: sa.release.compatibility.schemaVersion };
-    const found = releaseForPin(fresh.index, pin, app, past);
-    if (!found.ok || !found.exact) throw new Error(`not the exact release: ${JSON.stringify(found)}`);
-    expect(found.release).toMatchObject({ version: theme.version, digest: a.digest, status: 'archived', archive: sa.release.archive, compatibility: sa.release.compatibility });
-    // Archived without its pictures: nothing of it reaches a picker or the first download but the release itself.
-    expect(found.release.offers).toEqual({ siteKits: [], styleVariations: [], fonts: [], covers: [] });
-    // Fetched from the bucket as the index names it, it installs and loads as A: A's digest, fonts and base CSS.
-    const file = bucket.get(objectKeyOf(found.release.archive.url, BASE))!;
-    const bytes = readFileSync(file);
-    expect([bytes.length, sha256(bytes)]).toEqual([found.release.archive.size, found.release.archive.sha256]);
-    const pack = await installed(file, testKey(), { id: 'foundation', version: theme.version, manifestDigest: a.digest });
-    expect(pack.baseCss).not.toContain(marker);
-    expect(pack.tokens.find((t) => t.id === 'font.display')?.value).toContain('Fraunces');
-    expect(b.manifest.baseCss).toContain(marker);
-    // A newer release installed already changes nothing: the catalogue still names A exactly (Studio downloads it beside B).
-    expect(catalogueRelease(fresh.index, pin, app, past)).toMatchObject({ ok: true, release: { digest: a.digest } });
-    // A new project sees B alone.
-    expect(listedReleases(fresh.index, app).map((t) => [t.theme.id, t.releases.map((r) => r.version)])).toEqual([['foundation', [NEWER]]]);
-    expect(catalogueEntries(fresh.index, app, past, { packs: [], committed: new Set() }).map((t) => t.releases.map((r) => r.digest))).toEqual([[b.digest]]);
+    expect(namedKeys(second.read.index, BASE)).toEqual(new Set([...newKeys, archive]));
   });
 
   it('re-indexes a release it lists at the same digest with its counts and full-length captures, and nothing else', async () => {
@@ -806,14 +762,20 @@ describe('the index', () => {
     expect(second.read.index.revoked).toEqual(first.read.index.revoked);
   });
 
-  it('revokes a release a newer one replaced by its digest, and refuses one named by neither the index nor a digest', async () => {
+  it('revokes a release a newer one replaced: archived, by its theme and version; gone from the index, by its digest', async () => {
     const s = await stage((await releaseRun()).dir);
     const first = publish(null, [s]);
     const second = publish(first.read, [later(s, NEWER, 'e')], [], LATER);
     const withdrawn = { theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' };
-    expect(() => nextIndex(second.read.index, [], [withdrawn], LATER)).toThrow(/give its manifest digest/);
-    const third = publish(second.read, [], [{ ...withdrawn, digest: s.release.digest }], new Date('2026-12-20T06:00:00Z'));
+    // Archived, the index names it: its theme and version are enough, and a digest given must be its own.
+    const third = publish(second.read, [], [withdrawn], new Date('2026-12-20T06:00:00Z'));
     expect(third.read.index.revoked.map((r) => r.digest)).toEqual([s.release.digest]);
+    expect(() => nextIndex(second.read.index, [], [{ ...withdrawn, digest: 'f'.repeat(64) }], LATER)).toThrow(/lists it as/);
+    // One the index no longer names (replaced before releases were archived) is named by its digest, or refused.
+    const before: CatalogueIndex = structuredClone(second.read.index);
+    before.themes[0].releases = before.themes[0].releases.filter((r) => r.status === 'listed');
+    expect(() => nextIndex(before, [], [withdrawn], LATER)).toThrow(/give its manifest digest/);
+    expect(nextIndex(before, [], [{ ...withdrawn, digest: s.release.digest }], LATER).index.revoked.map((r) => r.digest)).toEqual([s.release.digest]);
     expect(() => nextIndex(second.read.index, [], [{ theme: 'foundation', version: NEWER, reason: 'x', digest: 'f'.repeat(64) }], LATER)).toThrow(/lists it as/);
   });
 
@@ -864,6 +826,217 @@ describe('the index', () => {
     expect(() => catalogueKey({ privateKeyPem: KEYS.release.privateKey, keyId: KEYS.catalogue.keyId })).toThrow(/not the one the pinned Studio trusts/);
     expect(() => catalogueKey({ privateKeyPem: KEYS.catalogue.privateKey, keyId: 'nobody' })).toThrow(/trusts no catalogue key/);
     expect(catalogueKey().keyId).toBe(CATALOGUE_TEST_KEY_ID);
+  });
+  describe('a release a newer one replaced, kept for the projects made with it', () => {
+    /** A Studio that reads `s`'s release format and schema, at `version`. */
+    const appAt = (s: StagedRelease, version = '99.0.0') => ({ version, format: s.release.compatibility.format, schemaVersion: s.release.compatibility.schemaVersion });
+    /** The catalogue's bucket: every file a publish uploaded, by key, to its local file. */
+    const uploaded = (...releases: StagedRelease[]) => new Map(releases.flatMap((s) => s.files.map((f) => [f.key, f.file] as const)));
+    /** Studio's fetch, answered from `bucket` by the key the URL names: a file it doesn't hold is a 404. */
+    const fetchFrom =
+      (bucket: Map<string, string>): SafeFetch =>
+      async (url, { sink }) => {
+        const file = bucket.get(objectKeyOf(url, BASE));
+        if (!file) return { ok: false, code: 'http-status', status: 404, message: 'Not found.', host: new URL(url).host, redirected: false };
+        const bytes = readFileSync(file);
+        await sink!(bytes);
+        return { ok: true, url, status: 200, contentType: 'application/zip', sniffed: 'binary', size: bytes.length, redirected: false };
+      };
+    /** `run` while Studio trusts the test key that signs these releases. */
+    const trusting = async <T>(run: () => Promise<T>): Promise<T> => {
+      const untrust = trustPackKeyForTests(TEST_KEY_ID, testKey().publicKey);
+      try {
+        return await run();
+      } finally {
+        untrust();
+      }
+    };
+    /**
+     * `want` downloaded by Studio's catalogue installer into the themes folder `userDir`, from `bucket`, by a Studio
+     * like `app` that accepted `index` (`beside`: next to a newer release installed, as a missing theme's repair puts it).
+     */
+    const download = (index: CatalogueIndex, app: ReturnType<typeof appAt>, at: Date, bucket: Map<string, string>, userDir: string, want: { theme: string; version: string; digest: string }, beside = false) =>
+      trusting(() =>
+        installCatalogueRelease(want, {
+          catalogue: {
+            ready: async () => undefined,
+            release: (w) => {
+              const found = catalogueRelease(index, w, app, at);
+              return found.ok ? { ok: true, release: found.release, name: found.theme.name } : found;
+            }
+          },
+          fetch: fetchFrom(bucket),
+          userDir,
+          reviewed: new Set(),
+          install: { ...(beside ? { beside: true } : {}) }
+        })
+      );
+    /** The release in `dir`, loaded as Studio loads an installed one. */
+    const load = (dir: string, userDir: string) => trusting(async () => (await loadPackDir(dir, { dir: userDir, source: 'user' })).pack);
+
+    // A, then B: the next version, with another display face and more base CSS.
+    const marker = '/* B: another release */';
+    const build = async () => {
+      const a = await releaseRun();
+      const b = await releaseRun(testKey(), NEWER, {
+        authored: {
+          baseCss: `${theme.baseCss}\n${marker}\n:where(.so-section) { letter-spacing: 0.01em; }\n`,
+          tokens: theme.tokens.map((t) => (t.id === 'font.display' ? { ...t, value: "Georgia, 'Times New Roman', serif" } : t))
+        }
+      });
+      const sa = await stage(a.dir);
+      const sb = await stageRelease(b.dir, { baseUrl: BASE, appMin: '0.1.0', publishedAt: '2026-12-16T06:00:00Z', work: temp('so-cat-work-'), requireProduction: false });
+      // A project made on A pins that exact release in its theme lock.
+      const pin = { theme: 'foundation', version: theme.version, digest: a.digest };
+      return { a, b, sa, sb, pin };
+    };
+    /** Built once, by the first test that needs them. */
+    let once: ReturnType<typeof build> | undefined;
+    const built = () => (once ??= build());
+
+    it('downloads the exact release a project pins on a fresh profile, past the sweep and the renewal, and offers new projects the new one alone', async () => {
+      const { a, b, sa, sb, pin } = await built();
+      const first = publish(null, [sa]);
+      const bucket = uploaded(sa, sb);
+      const second = publish(first.read, [sb], [], LATER);
+      expect(second.next.replaced).toEqual([`foundation@${theme.version}`]);
+      // Past the sweep's grace, then the weekly renewal.
+      const past = new Date('2027-01-06T06:00:00Z');
+      const swept = sweepPlan(second.read.index, BASE, [...bucket.keys()].map((k) => ({ key: k, lastModified: '2026-12-09T06:00:00Z' })), past);
+      swept.remove.forEach((k) => bucket.delete(k));
+      const renewed = publish(second.read, [], [], past);
+      // A's archive stays; its pictures, which nothing names any more, go; B's stay.
+      const archive = objectKeyOf(sa.release.archive.url, BASE);
+      const bFiles = new Set(sb.files.map((f) => f.key));
+      const aPictures = sa.files.map((f) => f.key).filter((k) => k !== archive && !bFiles.has(k));
+      expect(aPictures.length).toBeGreaterThan(0);
+      expect(swept).toEqual({ remove: [...aPictures].sort(), waiting: [] });
+      expect([...bucket.keys()].sort()).toEqual([archive, ...bFiles].sort());
+      // An app that saw every index accepts the renewed one, and so does a fresh profile.
+      expect(verifyCatalogueIndex(Buffer.from(renewed.file), { seen: first.read.seen, now: past, keys: verifyingKeys(key) }).ok).toBe(true);
+      const fresh = verifyCatalogueIndex(Buffer.from(renewed.file), { seen: null, now: past, keys: verifyingKeys(key) });
+      if (!fresh.ok) throw new Error(fresh.reason);
+      const app = appAt(sa);
+      const found = releaseForPin(fresh.index, pin, app, past);
+      expect(found).toMatchObject({ ok: true, exact: true, release: { version: theme.version, digest: a.digest, status: 'archived', archive: sa.release.archive, publishedAt: sa.release.publishedAt, compatibility: sa.release.compatibility } });
+      // Archived without its kits or pictures: nothing of it reaches a picker or the first download but the release.
+      expect(fresh.index.themes[0].releases[1].offers).toEqual({ siteKits: [], styleVariations: [], fonts: [], covers: [] });
+      // Downloaded by Studio's catalogue installer into an empty themes folder, it loads as A: A's digest, base CSS and type.
+      const userDir = temp('so-cat-profile-');
+      expect(await download(fresh.index, app, past, bucket, userDir, pin)).toMatchObject({ ok: true, id: 'foundation', version: theme.version });
+      const pack = await load(join(userDir, 'foundation'), userDir);
+      expect(pack.digest).toBe(a.digest);
+      expect(pack.baseCss).not.toContain(marker);
+      expect(pack.tokens.find((t) => t.id === 'font.display')?.value).toContain('Fraunces');
+      expect(b.manifest.baseCss).toContain(marker);
+      expect(b.manifest.tokens.find((t) => t.id === 'font.display')?.value).toContain('Georgia');
+      // A new project sees B alone, and the gallery's pictures are B's.
+      expect(listedReleases(fresh.index, app).map((t) => [t.theme.id, t.releases.map((r) => r.version)])).toEqual([['foundation', [NEWER]]]);
+      expect(catalogueEntries(fresh.index, app, past, { packs: [], committed: new Set() }).map((t) => t.releases.map((r) => r.digest))).toEqual([[b.digest]]);
+    });
+
+    it('downloads the exact release beside a newer one installed already, which stays the theme\'s', async () => {
+      const { a, b, sa, sb, pin } = await built();
+      const { read } = publish(publish(null, [sa]).read, [sb], [], LATER);
+      const bucket = uploaded(sa, sb);
+      const app = appAt(sa);
+      const userDir = temp('so-cat-profile-');
+      expect(await download(read.index, app, LATER, bucket, userDir, { theme: 'foundation', version: NEWER, digest: b.digest })).toMatchObject({ ok: true, version: NEWER });
+      // The catalogue still names A exactly, though B is listed and installed, and A goes beside it.
+      expect(catalogueRelease(read.index, pin, app, LATER)).toMatchObject({ ok: true, release: { digest: a.digest, status: 'archived' } });
+      expect(await download(read.index, app, LATER, bucket, userDir, pin, true)).toMatchObject({ ok: true, version: theme.version });
+      expect((await load(keptReleaseDir(userDir, 'foundation', a.digest), userDir)).digest).toBe(a.digest);
+      expect((await load(join(userDir, 'foundation'), userDir)).digest).toBe(b.digest);
+    });
+
+    it('never offers a withdrawn release: refused at once, out of the index with the next release, and its archive swept 14 days after', async () => {
+      const { a, b, sa, sb, pin } = await built();
+      const second = publish(publish(null, [sa]).read, [sb], [], LATER);
+      const bucket = uploaded(sa, sb);
+      const app = appAt(sa);
+      const archive = objectKeyOf(sa.release.archive.url, BASE);
+      const revocation = { theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' };
+      // Revoked in a run that adds no release (here, as a re-signing would carry it).
+      const at = new Date('2026-12-20T06:00:00Z');
+      const third = publish(second.read, [], [revocation], at);
+      expect(third.read.index.revoked.map((r) => r.digest)).toEqual([a.digest]);
+      // Studio refuses it at once: the project is offered B in its place, and the installer won't fetch A.
+      expect(catalogueRelease(third.read.index, pin, app, at)).toMatchObject({ ok: false, code: 'withdrawn' });
+      expect(releaseForPin(third.read.index, pin, app, at)).toMatchObject({ ok: true, exact: false, release: { digest: b.digest } });
+      expect(await download(third.read.index, app, at, bucket, temp('so-cat-profile-'), pin)).toMatchObject({ ok: false, reason: 'withdrawn' });
+      // The index names it until a run adds a release, so the sweep's grace counts from that run.
+      expect(third.next.withdrawn).toEqual([]);
+      expect(namedKeys(third.read.index, BASE).has(archive)).toBe(true);
+      const next = new Date('2027-01-01T06:00:00Z');
+      const other = asTheme(sb, 'other');
+      const fourth = publish(third.read, [{ ...other, release: { ...other.release, publishedAt: '2027-01-01T06:00:00Z' } }], [], next);
+      expect(fourth.next.withdrawn).toEqual([`foundation@${theme.version}`]);
+      expect(fourth.read.index.themes.find((t) => t.id === 'foundation')!.releases.map((r) => r.version)).toEqual([NEWER]);
+      expect(fourth.read.index.revoked.map((r) => r.digest)).toEqual([a.digest]);
+      expect(releaseForPin(fourth.read.index, pin, app, next)).toMatchObject({ ok: true, exact: false, release: { digest: b.digest } });
+      const objects = [...bucket.keys()].map((k) => ({ key: k, lastModified: '2026-12-09T06:00:00Z' }));
+      expect(sweepPlan(fourth.read.index, BASE, objects, new Date('2027-01-15T05:00:00Z')).waiting).toContain(archive);
+      expect(sweepPlan(fourth.read.index, BASE, objects, new Date('2027-01-15T06:00:00Z')).remove).toContain(archive);
+      // Revoked by the run that replaces it, it is never archived at all.
+      const replacing = publish(publish(null, [sa]).read, [sb], [revocation], LATER);
+      expect(replacing.next.replaced).toEqual([`foundation@${theme.version}`]);
+      expect(replacing.next.withdrawn).toEqual([`foundation@${theme.version}`]);
+      expect(replacing.read.index.themes[0].releases.map((r) => r.version)).toEqual([NEWER]);
+    });
+
+    it('downloads the exact release only into a Studio it runs in, and offers the newer one where only that runs', async () => {
+      const { a, b, sa, sb, pin } = await built();
+      // A runs in Studio from 0.1.0 up to 0.2.0; B from 0.1.0 on.
+      const narrow: StagedRelease = { ...sa, release: { ...sa.release, compatibility: { ...sa.release.compatibility, app: { min: '0.1.0', below: '0.2.0' } } } };
+      const { read } = publish(publish(null, [narrow]).read, [sb], [], LATER);
+      const bucket = uploaded(sa, sb);
+      // The archived release keeps the app versions it was published for.
+      expect(read.index.themes[0].releases[1].compatibility).toEqual(narrow.release.compatibility);
+      expect(releaseForPin(read.index, pin, appAt(sa, '0.1.5'), LATER)).toMatchObject({ ok: true, exact: true, release: { digest: a.digest } });
+      // In 0.3.0 A doesn't run: B is offered as the update the author may choose, and A is never downloaded.
+      expect(releaseForPin(read.index, pin, appAt(sa, '0.3.0'), LATER)).toMatchObject({ ok: true, exact: false, release: { digest: b.digest }, instead: expect.stringMatching(/does not run in this version/) });
+      expect(await download(read.index, appAt(sa, '0.3.0'), LATER, bucket, temp('so-cat-profile-'), pin)).toMatchObject({ ok: false, reason: 'incompatible' });
+      // A Studio that reads another release format runs neither.
+      expect(releaseForPin(read.index, pin, { ...appAt(sa), format: appAt(sa).format + 1 }, LATER)).toMatchObject({ ok: false, code: 'incompatible' });
+    });
+
+    it('leaves an archived release as it is when it is published again, and holds its version to its digest', async () => {
+      const { sa, sb } = await built();
+      const second = publish(publish(null, [sa]).read, [sb], [], LATER);
+      const at = new Date('2026-12-20T06:00:00Z');
+      for (const staged of [[sa], [sa, sb], [sb, sa]]) {
+        const again = publish(second.read, staged, [], at);
+        expect(again.next.added).toEqual([]);
+        expect(again.next.enriched).toEqual([]);
+        expect(again.next.replaced).toEqual([]);
+        expect(again.next.unchanged.sort()).toEqual(staged.map((s) => `foundation@${s.release.version}`).sort());
+        expect(again.read.index.themes).toEqual(second.read.index.themes);
+      }
+      // Another release at its version is refused, and so is any version below the one listed.
+      expect(() => nextIndex(second.read.index, [{ ...sa, release: { ...sa.release, digest: 'f'.repeat(64) } }], [], at)).toThrow(/a version is published once/);
+      const between = theme.version.replace(/\.(\d+)$/, (_, patch: string) => `.${Number(patch) + 1}`);
+      expect(() => nextIndex(second.read.index, [later(sa, between, 'c')], [], at)).toThrow(new RegExp(`older than ${NEWER.replaceAll('.', '\\.')}`));
+    });
+
+    it('publishes nothing for a listing the run that replaces it would have added to', async () => {
+      const { sa, sb } = await built();
+      // A listed as releases were before content counts and full-length captures.
+      const { counts: _c, renders: _r, ...bare } = sa.release.offers;
+      const first = publish(null, [{ ...sa, release: { ...sa.release, offers: bare } }]);
+      for (const staged of [[sa, sb], [sb, sa]]) {
+        const { next } = publish(first.read, staged, [], LATER);
+        expect(next.added.map((s) => s.release.version)).toEqual([NEWER]);
+        expect(next.enriched).toEqual([]);
+        expect(next.unchanged).toEqual([`foundation@${theme.version}`]);
+        expect(next.index.themes[0].releases.map((r) => [r.version, r.status])).toEqual([
+          [NEWER, 'listed'],
+          [theme.version, 'archived']
+        ]);
+        expect(next.index.themes[0].releases[1].offers).toEqual({ siteKits: [], styleVariations: [], fonts: [], covers: [] });
+        // Nothing of A's is uploaded: B's files alone.
+        expect(new Set([...next.added, ...next.enriched].flatMap((s) => s.files.map((f) => f.key)))).toEqual(new Set(sb.files.map((f) => f.key)));
+      }
+    });
   });
 });
 
