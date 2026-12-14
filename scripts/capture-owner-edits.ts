@@ -15,7 +15,7 @@
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
-import type { Browser, Page } from 'playwright';
+import type { Browser, BrowserContext, Page } from 'playwright';
 import type { PackMediaSource, ThemePack } from '@catalogue/pack';
 import { createStarterState } from '@catalogue/starters';
 import { definitionPack } from '@engine/install';
@@ -89,7 +89,7 @@ export function where(subject: Pick<OwnerEditSubject<unknown>, 'source' | 'compo
 /**
  * A blank site on `host` holding one page per case: the source's component placed on it and the case's edits applied,
  * each through Studio's edit pipeline, then saved to documents and read back. Throws, naming the case and edit, when
- * an edit is refused or the project read back has errors.
+ * an edit is refused or brings in an error, or the project read back has errors.
  */
 export async function ownerEditProject<M>(root: string, subject: OwnerEditSubject<M>, host: string): Promise<{ state: ProjectState; cases: Case[] }> {
   const { pack: source } = subject.source;
@@ -101,21 +101,27 @@ export async function ownerEditProject<M>(root: string, subject: OwnerEditSubjec
   const props = resolveRefs(state, source, { ...fixture.props, ...subject.start.props }, {}) as Record<string, unknown>;
   const variants = { ...fixture.variants, ...subject.start.variants };
   const cases: Case[] = [];
-  const apply = (ops: EditOperation[], label: string) => {
+  const errorsOf = (s: ProjectState) => new Set(validateState(s, { sectionLinks: false }).flatMap((d) => (d.severity === 'error' ? [`${d.code}: ${d.message}`] : [])));
+  // Each edit as the editor sends it: refused whole, or applied; and one that brings in an error the app would not save
+  // is refused here too, even if a later edit would clear it.
+  const apply = (ops: () => EditOperation[], label: string) => {
+    const before = errorsOf(state);
     try {
-      state = applyOperations(state, ops).state;
+      state = applyOperations(state, ops()).state;
     } catch (error) {
       throw new Error(`${label}: ${error instanceof Error ? error.message : String(error)}`);
     }
+    const added = [...errorsOf(state)].filter((e) => !before.has(e));
+    if (added.length) throw new Error(`${label}: the edit brings in errors: ${added.join(' ')}`);
   };
   for (const [i, c] of subject.cases.entries()) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(c.name) || subject.cases.findIndex((o) => o.name === c.name) !== i) throw new Error(`${where(subject, host, c.name)}: not a plain, unique case name.`);
     const pageId = i === 0 ? state.site.homePageId! : `pg_owneredit${i}`;
-    if (i > 0) apply([{ type: 'page.create', pageId, title: c.name, route: `/${c.name}/` }], where(subject, host, c.name, undefined, 'a page for the case'));
+    if (i > 0) apply(() => [{ type: 'page.create', pageId, title: c.name, route: `/${c.name}/` }], where(subject, host, c.name, undefined, 'a page for the case'));
     const owner = { kind: 'page', id: pageId } as const;
     const nodeId = `n_owneredit${i}`;
     apply(
-      [{ type: 'node.insert', newNodeId: nodeId, owner, parentId: null, index: 0, componentId: subject.componentId, packId: source.id, props: structuredClone(props), variants }],
+      () => [{ type: 'node.insert', newNodeId: nodeId, owner, parentId: null, index: 0, componentId: subject.componentId, packId: source.id, props: structuredClone(props), variants }],
       where(subject, host, c.name, undefined, 'placing it')
     );
     const placed: Placed = {
@@ -127,7 +133,7 @@ export async function ownerEditProject<M>(root: string, subject: OwnerEditSubjec
         return Array.isArray(items) ? items.map((item) => String((item as { id: unknown }).id)) : [];
       }
     };
-    for (const e of c.edits) apply(e.ops(placed), where(subject, host, c.name, undefined, e.edit));
+    for (const e of c.edits) apply(() => e.ops(placed), where(subject, host, c.name, undefined, e.edit));
     cases.push({ name: c.name, pageId });
   }
   // Saved and opened again, as the app writes the project's documents and reads them when the project next opens.
@@ -145,11 +151,17 @@ export async function ownerEditProject<M>(root: string, subject: OwnerEditSubjec
   return { state: reloaded, cases };
 }
 
-/** The stylesheets a blank site on `themeId` is generated with: its tokens and its base styles. */
-function siteSheets(themeId: string): { tokens: string; theme: string } {
+/**
+ * What a blank site on `themeId` is drawn with: the token declarations in its tokens.css (without the font faces,
+ * which follow the site's content), and its base styles, theme.css, whole.
+ */
+function siteSheets(themeId: string): { tokens: string[]; theme: string } {
   const files = generateProject(createStarterState('blank', 'Owner Edits', false, themeId));
-  return { tokens: files.get(`${STYLES_DIR}/tokens.css`) ?? '', theme: files.get(`${STYLES_DIR}/theme.css`) ?? '' };
+  const tokens = [...new Set((files.get(`${STYLES_DIR}/tokens.css`) ?? '').match(/--so-[\w-]+\s*:[^;{}]+;/g) ?? [])];
+  return { tokens, theme: files.get(`${STYLES_DIR}/theme.css`) ?? '' };
 }
+
+const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 /**
  * Places, edits, reloads and renders each case on `host`, opens each page at every width its expectations name, and
@@ -157,68 +169,77 @@ function siteSheets(themeId: string): { tokens: string; theme: string } {
  */
 export async function checkOwnerEdits<M>(root: string, browser: Browser, subject: OwnerEditSubject<M>, host: Host): Promise<string[]> {
   const hostId = host.pack.id;
+  const sourceId = subject.source.pack.id;
   const project = await ownerEditProject(root, subject, hostId);
   const problems: string[] = [];
   // The pages draw with the host's tokens and base styles, and never the source theme's own stylesheet.
   const own = siteSheets(hostId);
-  if (!own.tokens || !own.theme) throw new Error(`${hostId}: a blank site is generated without its tokens or base styles.`);
-  const foreign = subject.source.pack.id === hostId ? undefined : siteSheets(subject.source.pack.id);
-  const rendered = await renderCases(project);
+  if (!own.tokens.length || !own.theme) throw new Error(`${hostId}: a blank site is generated without its tokens or base styles.`);
+  const foreign = sourceId === hostId ? undefined : siteSheets(sourceId).theme;
+  // Only a source stylesheet the host's own does not already contain can tell the two apart.
+  const telling = foreign && !own.theme.includes(foreign) ? foreign : undefined;
+  const rendered = await renderCases(project).catch((error: unknown) => {
+    throw new Error(`${where(subject, hostId, subject.cases.map((c) => c.name).join(', '))}: the pages read back do not render: ${message(error)}`);
+  });
+  const fonts = new Map([...host.files].filter(([rel]) => rel.startsWith('fonts/')).map(([rel, abs]) => [rel.slice('fonts/'.length), abs]));
+  const images = sampleFiles(sourceId, subject.source.media);
+  const options = { deviceScaleFactor: 1, locale: 'en-US', colorScheme: 'light', reducedMotion: 'reduce' } as const;
+  const contexts: Partial<Record<'mouse' | 'touch', BrowserContext>> = {};
   try {
+    contexts.mouse = await browser.newContext(options);
+    contexts.touch = await browser.newContext({ ...options, hasTouch: true });
     for (const [i, c] of project.cases.entries()) {
       const html = rendered.html(i);
-      if (!html.includes(own.tokens) || !html.includes(own.theme)) problems.push(`${where(subject, hostId, c.name)}: the page is not drawn with ${hostId}'s tokens and base styles.`);
-      if (foreign && foreign.theme !== own.theme && html.includes(foreign.theme)) problems.push(`${where(subject, hostId, c.name)}: the page loads ${subject.source.pack.id}'s stylesheet.`);
-    }
-    const fonts = new Map([...host.files].filter(([rel]) => rel.startsWith('fonts/')).map(([rel, abs]) => [rel.slice('fonts/'.length), abs]));
-    const images = sampleFiles(subject.source.pack.id, subject.source.media);
-    let current = '';
-    let missing: string[] = [];
-    const serve = async (page: Page) =>
-      page.route('**/*', async (route) => {
-        const url = new URL(route.request().url());
-        // Links the owner set (a plan's PDF elsewhere) are read, never followed.
-        if (url.origin !== ORIGIN) return route.abort();
-        if (url.pathname === '/page.html') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: current });
-        const font = url.pathname.startsWith('/fonts/') ? fonts.get(url.pathname.slice('/fonts/'.length)) : undefined;
-        if (font) return route.fulfill({ contentType: 'font/woff2', body: readFileSync(font) });
-        const image = images.get(posix.basename(url.pathname));
-        if (image) return route.fulfill({ path: image });
-        missing.push(url.pathname);
-        return route.abort();
-      });
-    const options = { deviceScaleFactor: 1, locale: 'en-US', colorScheme: 'light', reducedMotion: 'reduce' } as const;
-    const context = await browser.newContext(options);
-    const touchContext = await browser.newContext({ ...options, hasTouch: true });
-    try {
-      const mouse = await context.newPage();
-      const touch = await touchContext.newPage();
-      await serve(mouse);
-      await serve(touch);
-      for (const [i, c] of subject.cases.entries()) {
-        current = rendered.html(i);
-        const widths = [...new Set(c.expect.flatMap((e) => e.widths))].sort((a, b) => a - b);
-        for (const width of widths) {
-          const page = width < TOUCH_UNDER ? touch : mouse;
-          missing = [];
+      const missingTokens = own.tokens.filter((t) => !html.includes(t));
+      if (missingTokens.length || !html.includes(own.theme))
+        problems.push(`${where(subject, hostId, c.name)}: the page is not drawn with ${hostId}'s ${missingTokens.length ? `tokens (${missingTokens.slice(0, 3).join(' ')})` : 'base styles'}.`);
+      if (telling && html.includes(telling)) problems.push(`${where(subject, hostId, c.name)}: the page loads ${sourceId}'s stylesheet.`);
+      const expect = subject.cases[i].expect;
+      const widths = [...new Set(expect.flatMap((e) => e.widths))].sort((a, b) => a - b);
+      for (const width of widths) {
+        // A page of its own for each width, so every request it makes is its own.
+        const page = await contexts[width < TOUCH_UNDER ? 'touch' : 'mouse']!.newPage();
+        const missing = new Set<string>();
+        const elsewhere = new Set<string>();
+        let measured: { value: M } | undefined;
+        try {
+          await page.route('**/*', async (route) => {
+            const url = new URL(route.request().url());
+            // Nothing outside the site is fetched; anything the page asks of another site is reported.
+            if (url.origin !== ORIGIN) {
+              elsewhere.add(`${url.origin}${url.pathname}`);
+              return route.abort();
+            }
+            if (url.pathname === '/page.html') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
+            const font = url.pathname.startsWith('/fonts/') ? fonts.get(url.pathname.slice('/fonts/'.length)) : undefined;
+            if (font) return route.fulfill({ contentType: 'font/woff2', body: readFileSync(font) });
+            const image = images.get(posix.basename(url.pathname));
+            if (image) return route.fulfill({ path: image });
+            missing.add(url.pathname);
+            return route.abort();
+          });
           await page.setViewportSize({ width, height: 900 });
           await page.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
           await page.evaluate('document.fonts.ready.then(() => undefined)');
           // Pictures below the fold load too, decoded before anything is measured; one that fails stays broken.
           await page.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.decode().catch(() => null); }))`);
-          const measured = await subject.measure(page);
-          if (missing.length) problems.push(`${where(subject, hostId, c.name, width)}: the page asked for files the site does not have: ${[...new Set(missing)].join(', ')}.`);
-          for (const e of c.expect) {
-            if (!e.widths.includes(width)) continue;
-            for (const problem of e.problems(measured, width)) if (problem) problems.push(`${where(subject, hostId, c.name, width, e.edit)}: ${problem}`);
-          }
+          measured = { value: await subject.measure(page) };
+        } catch (error) {
+          problems.push(`${where(subject, hostId, c.name, width)}: the page could not be opened and measured: ${message(error)}`);
+        } finally {
+          await page.close();
+        }
+        if (!measured) continue;
+        if (missing.size) problems.push(`${where(subject, hostId, c.name, width)}: the page asked for files the site does not have: ${[...missing].join(', ')}.`);
+        if (elsewhere.size) problems.push(`${where(subject, hostId, c.name, width)}: the page asked another site for files: ${[...elsewhere].join(', ')}.`);
+        for (const e of expect) {
+          if (!e.widths.includes(width)) continue;
+          for (const problem of e.problems(measured.value, width)) if (problem) problems.push(`${where(subject, hostId, c.name, width, e.edit)}: ${problem}`);
         }
       }
-    } finally {
-      await context.close();
-      await touchContext.close();
     }
   } finally {
+    await Promise.allSettled(Object.values(contexts).map((context) => context.close()));
     rendered.dispose();
   }
   return problems;
