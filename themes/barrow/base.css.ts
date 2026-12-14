@@ -729,8 +729,9 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
  * bare "8" still reads as the one chosen), then the quantity and, at the end of the same row, what the line costs, so
  * the prices make one column to run down. The page is the cart laid out to check before paying: from 768px the lines
  * are a table whose quantities and prices line up from row to row, and from 1200px the summary (code, totals and
- * checkout) stands beside them, so the whole order and its total are in view together. Its title stands on the shop's
- * campaign ground, the ground the empty cart's poster fills.
+ * checkout) stands beside them, so the whole order and its total are in view together (a cart with lines that can't
+ * be bought keeps them before the checkout instead). Its title stands on the shop's campaign ground, the ground the
+ * empty cart's poster fills.
  */
 const CART_SKIN = `.so-cart-page {
   max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); padding-block: var(--so-space-2xl) var(--so-space-section); padding-inline: var(--so-container-gutter);
@@ -750,12 +751,12 @@ const CART_SKIN = `.so-cart-page {
 .so-cart__line { grid-template-columns: 4rem minmax(0, 1fr); padding-block: var(--so-space-md); border-block-end: 1px solid var(--so-color-border); }
 .so-cart__image { width: 4rem; height: 5rem; border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
 /* The product and its option across the top, then the quantity with the line's price at the row's end. The price comes
-   first in the markup; dense placement puts the controls back beside it. A long price takes the room it needs and the
-   remove button wraps under the quantity. */
-.so-cart__details { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-auto-flow: row dense; align-items: center; gap: var(--so-space-2xs) var(--so-space-sm); }
+   first in the markup; dense placement puts the controls back beside it. The quantity keeps its width, the remove
+   button wraps under it when room runs short, and a price too long for what is left wraps rather than overlapping. */
+.so-cart__details { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, max-content); grid-auto-flow: row dense; align-items: center; gap: var(--so-space-2xs) var(--so-space-sm); }
 .so-cart__title, .so-cart__variant, .so-cart__status { grid-column: 1 / -1; }
 .so-cart__actions { grid-column: 1; margin-block-start: var(--so-space-xs); }
-.so-cart__price { grid-column: 2; align-self: start; display: flex; align-items: center; justify-content: end; min-height: 44px; margin-block-start: var(--so-space-xs); text-align: end; }
+.so-cart__price { grid-column: 2; align-self: start; display: flex; align-items: center; justify-content: end; min-height: 44px; margin-block-start: var(--so-space-xs); text-align: end; overflow-wrap: anywhere; }
 .so-cart__title { font-weight: 500; overflow-wrap: anywhere; }
 .so-cart__variant {
   justify-self: start; max-width: 100%; padding: 0.125rem var(--so-space-xs); border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt);
@@ -784,13 +785,14 @@ const CART_SKIN = `.so-cart-page {
 /* The page's summary: the total outweighs the subtotal, and the checkout is as wide as the summary. */
 .so-cart-page .so-cart__totals .so-cart__total { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-cart-page .so-cart__checkout { display: flex; width: 100%; min-height: 48px; }
-@media (min-width: 768px) {
+/* The page's breakpoints are in em, so a larger default text size moves them out with the text it has to fit. */
+@media (min-width: 48em) {
   .so-cart-page > .so-cart > :is(.so-cart__discount, .so-cart__codes, .so-cart__totals, .so-cart__note, .so-cart__checkout) { width: min(100%, 24rem); margin-inline-start: auto; }
-  .so-cart-page .so-cart__image { width: 5rem; height: 6.25rem; }
 }
 /* A table from 768px: picture, product, quantity and price in columns that every line shares, through subgrids. */
 @supports (grid-template-columns: subgrid) {
-  @media (min-width: 768px) {
+  @media (min-width: 48em) {
+    .so-cart-page .so-cart__image { width: 5rem; height: 6.25rem; }
     .so-cart-page .so-cart__lines { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(11rem, max-content) minmax(6rem, max-content); column-gap: var(--so-space-lg); }
     .so-cart-page .so-cart__line { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
     .so-cart-page .so-cart__details { grid-column: 2 / -1; grid-template-columns: subgrid; grid-auto-flow: row; row-gap: var(--so-space-xs); }
@@ -803,13 +805,18 @@ const CART_SKIN = `.so-cart-page {
   }
 }
 /* From 1200px, where the table still leaves a long product name its room, the lines take the page and the summary
-   stands at its end, beside them, however many lines there are. */
-@media (min-width: 1200px) {
-  .so-cart-page > .so-cart { display: flow-root; }
-  .so-cart-page > .so-cart > * { margin-block: 0 var(--so-space-md); }
-  .so-cart-page > .so-cart > :is(.so-cart__lines, .so-cart__unavailable) { float: inline-start; clear: inline-start; width: calc(100% - 24rem - var(--so-space-3xl)); margin-block-end: var(--so-space-xl); }
-  /* Every part of the summary starts its own formatting context, so it keeps clear of the floated lines. */
-  .so-cart-page > .so-cart > .so-cart__note { display: flow-root; }
+   stands at its end, beside them, however many lines there are. A cart holding lines that can't be bought stays
+   stacked, so those lines and their note come before the checkout rather than below it in the other column. */
+@supports (float: inline-start) {
+  @media (min-width: 75em) {
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) { display: flow-root; }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > * { margin-block: 0 var(--so-space-md); }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > .so-cart__lines { float: inline-start; width: calc(100% - 24rem - var(--so-space-3xl)); margin-block-end: var(--so-space-xl); }
+    /* Every part of the summary starts its own formatting context, so it keeps clear of the floated lines; a retry
+       takes its own row above them. */
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > :is(.so-cart__note, .so-cart__retry) { display: flow-root; }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > .so-cart__retry { width: fit-content; }
+  }
 }
 `;
 
