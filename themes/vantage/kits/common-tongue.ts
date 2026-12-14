@@ -19,6 +19,9 @@ const COURSES = [
   ['Italian conversation', 'Thursdays, 10 weeks', 'B1', 'An evening of talk on a set subject, for those who can already hold a conversation.']
 ].map(([title, note, fact, description], i) => ({ id: `course-${i + 1}`, icon: 'languages', image: NO_IMAGE, title, note, fact, description, linkLabel: 'Enrol', link: pageLink('enrol') }));
 
+/** Every two courses that can be taken together, for the two-course fee. */
+const PAIRS = COURSES.flatMap((a, i) => COURSES.slice(i + 1).map((b) => `${a.title} and ${b.title}`));
+
 export const COMMON_TONGUE_KIT: SiteKit = siteKit(
   {
     id: 'common-tongue',
@@ -131,8 +134,8 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('What would you like?', 'course', 'select', { required: true, options: choices('The open evening first: I’m not sure yet', ...COURSES.map((c) => c.title), 'Two courses: I’ll name them below') }),
-            field('Anything we should know?', 'message', 'textarea', { hint: 'For two courses, which two. Languages you have learned before, or anything that would help in class.' })
+            field('What would you like?', 'course', 'select', { required: true, options: choices('The open evening first: I’m not sure yet', ...COURSES.map((c) => c.title), ...PAIRS) }),
+            field('Anything we should know?', 'message', 'textarea', { hint: 'Languages you have learned before, or anything that would help in class.' })
           ],
           submitLabel: 'Send',
           successMessage: 'Thank you. We’ll reply by email within two days, with your place or the open evening’s details.',

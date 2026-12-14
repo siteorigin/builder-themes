@@ -60,6 +60,10 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-placeholder', use: 'Hints in underlined fields in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.8, state: 'rest', group: 'dark-text' },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
+  // Search's matched words: the text over the accent at 16% (components/site.search), on the page, on mist and on charcoal.
+  { id: 'search-mark', use: 'Matched words in search results', fg: 'color.text', bg: { mix: ['color.accent', 16, 'color.background'] }, state: 'rest', group: 'text' },
+  { id: 'search-mark-muted', use: 'Matched words in search results on mist', fg: 'color.text', bg: { mix: ['color.accent', 16, 'color.surface-alt'] }, state: 'rest', group: 'text' },
+  { id: 'dark-search-mark', use: 'Matched words in search results in dark sections', fg: 'color.on-inverse', bg: { mix: ['color.accent', 16, 'color.inverse'] }, state: 'rest', group: 'dark-text' },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
   // Leads, captions and notes in dark sections are their text at 78% (components' --tone-inverse rules).
   { id: 'dark-muted', use: 'Secondary text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.78, state: 'rest', group: 'dark-text' },

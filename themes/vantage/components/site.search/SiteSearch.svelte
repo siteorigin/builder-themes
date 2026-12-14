@@ -246,7 +246,7 @@
 <style>
 	.site-search {
 		--search-rule: var(--so-color-border);
-		--search-mark: color-mix(in srgb, var(--so-color-accent) 45%, transparent);
+		--search-mark: color-mix(in srgb, var(--so-color-accent) 16%, transparent);
 		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -254,7 +254,7 @@
 	.site-search:where(.site-search--tone-muted) { background-color: var(--so-color-surface-alt); }
 	.site-search:where(.site-search--tone-inverse) {
 		--search-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
-		--search-mark: color-mix(in srgb, var(--so-color-accent) 35%, transparent);
+		--search-mark: color-mix(in srgb, var(--so-color-accent) 16%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -350,7 +350,7 @@
 		font-size: var(--so-text-small-size);
 		cursor: pointer;
 	}
-	.site-search__clear:where(:focus-visible) { outline-offset: -4px; }
+	.site-search__clear:where(:focus-visible) { outline-color: currentColor; outline-offset: -4px; }
 	.site-search__button { flex: none; max-width: 45%; min-height: 0; margin: 0; border-radius: 0; white-space: normal; text-align: center; }
 	/* The ring inside the button is drawn in its own text colour, which stands out from its fill. */
 	.site-search__button:where(:focus-visible) { outline-color: currentColor; outline-offset: -4px; }

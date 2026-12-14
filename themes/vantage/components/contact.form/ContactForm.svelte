@@ -693,6 +693,11 @@
 	:where(.so-form--fields-underline) .so-form__control { padding-inline: 0; border-width: 0 0 1.5px; border-radius: 0; background-color: transparent; color: inherit; }
 	:where(.so-form--fields-underline.so-form--tone-inverse) .so-form__control { border-color: color-mix(in srgb, currentColor 60%, transparent); }
 	.so-form__control:where(textarea) { min-height: 9rem; resize: vertical; }
+	/* The browser draws its calendar and clock in black, which a dark field hides: the same signs in the field's own ink. */
+	.so-form__control:where([type='date'], [type='time'])::-webkit-calendar-picker-indicator { background: currentColor; mask: var(--picker-sign) center / 1.25rem no-repeat; opacity: 1; }
+	.so-form__control:where([type='date']) { --picker-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 5h16v16H4zM4 10h16M8 2v5M16 2v5'/%3E%3C/svg%3E"); }
+	.so-form__control:where([type='time']) { --picker-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+	@media (forced-colors: active) { .so-form__control:where([type='date'], [type='time'])::-webkit-calendar-picker-indicator { background: CanvasText; } }
 	.so-form__control:where([type='file']) { padding: var(--so-space-xs); }
 	.so-form__control::file-selector-button { min-height: 2.5rem; margin-inline-end: var(--so-space-sm); padding-inline: var(--so-space-md); border: 0; border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); color: var(--so-color-text); font: inherit; cursor: pointer; }
 	.so-form__control::placeholder { color: var(--so-color-muted); opacity: 1; }
