@@ -75,3 +75,32 @@ rows link their names instead of carrying a link line: Foldwell 3,797 → 3,679 
 - Morrow's workshop entries have no picture, fact or body: each page is the arrival band and the booking button. They
   say what the menu says and nothing is invented to fill them.
 - The brief's Journeys still name the businesses the kits were first briefed as (BRIEF Progress, open row).
+
+## Delegated refinements, repair-02 (2026-12-14)
+
+Made unattended on the instructions that followed the second design round, within the brief's scope. None is the
+author's approval; each is open at Gate B. Revision: the repair-02 commits on `theme/vantage` after `26b813224`.
+
+| ID | Refinement and scope | Rationale | Alternative considered |
+|---|---|---|---|
+| R16 | **A linked name is a 44 px target.** In `features.grid` and `pricing.menu` the name link reaches 44 px each way into the room around its line (padding and an equal negative margin, so the row keeps its rhythm), its focus ring round the whole target | Design round two R6-03: the names gave a finger only a line of type | Give the whole name cell a minimum height, which would loosen every row |
+| R17 | **The current tab is edged.** The current page's tab is edged on three sides in the band's ink (11.1:1 against After Hours' band), in every look, resting and pinned; the phone rail and the inset focus ring are unchanged | R6-04: in a dark look the tab's ground differs from the band by 1.4:1 | A lighter tab surface with its own ink in dark looks, which breaks the tab's join to the page |
+| R18 | **A circle holds a code, a phrase is a line.** A row's fact or an opening's disc fact of up to seven characters and two words (A1, 1 copy, 6 kW) stands in the circle; anything longer is a line under the name or title in its own ink, never cut or shrunk. A course's level or ages is its opening's eyebrow, once, and the facts list no longer repeats it | R6-07 | Shrink the words to fit the disc, which the review ruled out |
+| R19 | **An offer's facts live on its entry alone.** Saturday's directory row reads each class's day and time and its ages (one comparison), and the Home timetable is gone; Common Tongue's weekly schedule and course pairs are gone, its fees and teachers' notes name no course; fee rules name no class. Booking, enrolment, workshop and quote forms ask for the class, course or work in words beside a stable choice (a free session or the term, one course or two) | R6-01: one edit gave two answers. Studio copies a kit's list connections but not a form's choice connections, so a select cannot follow the collection from a kit | A select of today's names, which goes on offering a renamed or withdrawn class |
+| R20 | **Book printing's price matches its minimum.** "From 25 copies" over "$9 a copy at 25"; the break prices stay in the Services table alone, and the entry says where | R6-02 | "$4 each at 500 copies", which leads with a price a short-run buyer cannot have |
+| R21 | **Each kit's empty list names its own way to ask** (Check a date, Enrol, Get a quote, Visit, Book a place), with room above and below; an empty directory archive loses its lone rule | R6-06 | One shared line, which named a Contact page four kits lack |
+| R22 | **Workshop entries add what the menu leaves out** (how long, what to bring, how parts are agreed); Wheel build says to name the build when booking, and the booking field takes any work in words. The previous and next links stand under the reading column | R6-09 | Leave the entries as the menu's sentence |
+| R23 | **The opening hands straight to a directory.** A directory with no introduction of its own after an opening on the same ground starts one smaller step under the opening's action. Foldwell's Home drops the directory's repeated introduction and the hero's second link and keeps its promise to one line, so Book printing is in the first screen at 1280 by 800. On a phone a row with no circle closes round its words | R6-10 | Force the opening's height, which the review ruled out |
+| R24 | **Morrow's close-up is replaced** by a spoke key on a nipple at the rim, the other hand on the tyre. Hero split's guidance says how the picture is cropped and to change or clear the detail with it | R6-08 | Keep the old inset, whose tool hung mid-spoke |
+| R25 | **Every inserted section is a printer's example.** Manifest defaults are one small printer's coherent section from Foldwell's facts, the instructions moved into field descriptions; each family's first fixture is its best case. Testimonials quote the workshop's own people on how the work is done (never an invented client); the logo strip names materials; figures are service terms. Fields a page or an import may leave out (an introduction's turn and fact, a call to action's and media section's fact) stay empty | R6-05, DESIGN §7 | Empty defaults, which insert a blank section |
+
+**Open after repair-02.**
+
+- Studio gaps: a kit cannot connect a form's choices to a collection (`choiceSources` is not copied by kit placement),
+  so the forms take the class or work in words; `listSources.empty` is plain text, so the empty line names the page
+  but cannot link to it; a theme's archive layout shows nothing of its own when no entry is published.
+- A blank page introduction has no turn and no disc (an import fills only its title); its two weights show in the kits.
+- The workshop's own staff quoted in the testimonials defaults is a delegated choice the author may prefer otherwise.
+- The brief's Journeys still name the businesses the kits were first briefed as (BRIEF Progress, open row).
+- Foundation's own split hero and testimonials overlap on a mixed host (design round two R6-11): Foundation's, not
+  Vantage's, recorded for the author.
