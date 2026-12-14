@@ -232,16 +232,14 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -266,7 +264,7 @@
 			"nodeId": "list",
 			"label": "Points",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"maxWidth"
 			]
 		},

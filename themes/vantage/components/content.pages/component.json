@@ -359,8 +359,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -368,7 +367,7 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -392,9 +391,7 @@
 		"filters": {
 			"nodeId": "filters",
 			"label": "Filter buttons",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"grid": {
 			"nodeId": "grid",
@@ -405,7 +402,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
+				"rowGap"
 			]
 		},
 		"card": {

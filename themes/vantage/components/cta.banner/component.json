@@ -197,15 +197,14 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight",
-				"gap"
+				"rowGap"
 			]
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"heading": {

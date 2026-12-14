@@ -528,8 +528,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"spread": {
@@ -591,7 +590,6 @@
 			"nodeId": "list",
 			"label": "Entries",
 			"styleControls": [
-				"gap",
 				"maxWidth"
 			]
 		},

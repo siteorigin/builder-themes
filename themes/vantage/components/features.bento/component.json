@@ -530,8 +530,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -564,7 +563,7 @@
 			"nodeId": "grid",
 			"label": "Card grid",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"featured": {

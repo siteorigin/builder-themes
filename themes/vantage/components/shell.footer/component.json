@@ -269,7 +269,7 @@
 			"nodeId": "columns",
 			"label": "Columns",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"brandStack": {
@@ -307,7 +307,6 @@
 			"nodeId": "linkGroup",
 			"label": "Link group",
 			"styleControls": [
-				"gap",
 				"paddingBlock"
 			]
 		},

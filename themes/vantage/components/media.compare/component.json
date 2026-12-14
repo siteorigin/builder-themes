@@ -408,7 +408,7 @@
 			"nodeId": "pair",
 			"label": "Comparison",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"frame": {

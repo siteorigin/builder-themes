@@ -360,7 +360,7 @@
 					"min": 4,
 					"max": 7,
 					"step": 1,
-					"default": 6,
+					"default": 5,
 					"presets": [
 						{
 							"value": 4,
@@ -424,7 +424,7 @@
 			"nodeId": "list",
 			"label": "Contact list",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"columns",
 				"gridTemplateRows",
 				"gridAutoFlow",

@@ -275,9 +275,7 @@
 		"list": {
 			"nodeId": "list",
 			"label": "Files",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"fileRow": {
 			"nodeId": "fileRow",

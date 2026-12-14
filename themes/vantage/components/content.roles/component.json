@@ -344,9 +344,7 @@
 		"list": {
 			"nodeId": "list",
 			"label": "Stages",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"stage": {
 			"nodeId": "stage",

@@ -234,7 +234,7 @@
 			"nodeId": "intro",
 			"label": "Introduction",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"eyebrow": {

@@ -285,7 +285,7 @@
 	/* The words of an entry. */
 	.posts__list, .posts__rows { margin: 0; padding: 0; list-style: none; }
 	.posts__item { min-width: 0; }
-	.posts__card { position: relative; display: flex; flex-direction: column; gap: var(--so-space-md); min-width: 0; height: 100%; }
+	.posts__card { --posts-card-split: 4; position: relative; display: flex; flex-direction: column; gap: var(--so-space-md); min-width: 0; height: 100%; }
 	.posts__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-xs); min-width: 0; }
 	.posts__category { margin: 0; color: var(--so-color-muted); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	:where(.posts--tone-inverse) .posts__category { color: color-mix(in srgb, currentColor 78%, transparent); }
@@ -361,7 +361,7 @@
 	/* Beside: the picture and the words side by side, the disc on the picture's edge towards the words. */
 	:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__list { display: grid; gap: var(--so-space-3xl); }
 	@media (min-width: 768px) {
-		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card { --posts-card-split: 4; flex-direction: row; align-items: center; gap: 0; }
+		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card { flex-direction: row; align-items: center; gap: 0; }
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__figure { flex: 0 0 calc(100% * var(--posts-card-split) / 10); min-width: 0; }
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body { flex: 1 1 0; padding-inline-start: var(--so-space-2xl); }
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__disc { inset-block: var(--so-space-lg) auto; inset-inline: auto calc(var(--posts-disc) / -2); }
@@ -394,7 +394,7 @@
 	/* The dated list: the date in a narrow column of mist, the headline on the ground beside it over a hairline. */
 	.posts__rows { --posts-date-width: clamp(5rem, 4.4rem + 2.4vw, 6.75rem); --posts-mark-room: 0px; }
 	.posts__rows:where(.posts__rows--marked) { --posts-mark-room: calc(var(--posts-disc) / 2 + var(--so-space-sm)); }
-	.posts__row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+	.posts__row { --posts-card-split: 4; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 	:where(.posts__rows--dated, .posts__rows--marked) .posts__row { grid-template-columns: calc(var(--posts-date-width) + var(--posts-mark-room)) minmax(0, 1fr); }
 	.posts__date {
 		position: relative;

@@ -253,9 +253,7 @@
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"gap",
 				"rowGap",
-				"columnGap",
 				"align",
 				"paddingBlock",
 				"paddingInline"

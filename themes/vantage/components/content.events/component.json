@@ -306,8 +306,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -315,7 +314,7 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -339,9 +338,7 @@
 		"filters": {
 			"nodeId": "filters",
 			"label": "Category filters",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"list": {
 			"nodeId": "list",
@@ -355,7 +352,7 @@
 			"label": "Event",
 			"styleControls": [
 				"paddingBlock",
-				"gap"
+				"rowGap"
 			]
 		},
 		"date": {

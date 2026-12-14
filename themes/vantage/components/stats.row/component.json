@@ -304,9 +304,7 @@
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -341,8 +339,7 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns",
-				"columnGap"
+				"gridAutoColumns"
 			]
 		},
 		"figure": {

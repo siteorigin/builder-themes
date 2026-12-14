@@ -282,9 +282,7 @@
 		"title": {
 			"nodeId": "title",
 			"label": "Title group",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"description": {
 			"nodeId": "description",

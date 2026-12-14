@@ -372,8 +372,7 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -400,7 +399,7 @@
 			"styleControls": [
 				"gridTemplate",
 				"gridAutoFlow",
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"card": {

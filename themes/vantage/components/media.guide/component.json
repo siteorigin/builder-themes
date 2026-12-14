@@ -258,8 +258,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -352,7 +351,7 @@
 			"nodeId": "notebook",
 			"label": "Notes",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"note": {

@@ -170,8 +170,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"eyebrow": {
@@ -247,9 +246,7 @@
 		"results": {
 			"nodeId": "results",
 			"label": "Results",
-			"styleControls": [
-				"rowGap"
-			]
+			"styleControls": []
 		},
 		"result": {
 			"nodeId": "result",
