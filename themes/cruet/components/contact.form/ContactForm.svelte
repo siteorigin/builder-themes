@@ -1019,6 +1019,7 @@
 	}
 	/* The whole of an answer its dropdown cuts short: the answer itself, in the field's ink, set as the line under it. */
 	.so-form__chosen {
+		display: block;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--form-ink);
