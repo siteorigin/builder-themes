@@ -57,13 +57,18 @@ describe.each(THEMES.map((t) => t.id))('%s choice questions', (themeId) => {
         expect(
           groups.map((g) => {
             const open = g.slice(0, g.indexOf('>'));
-            return { radiogroup: open.includes('role="radiogroup"'), required: open.includes('aria-required="true"'), native: /<input[^>]*\srequired[\s=/>]/.test(g) };
+            const inputs = g.match(/<input[^>]*>/g) ?? [];
+            return {
+              radiogroup: open.includes('role="radiogroup"'),
+              required: open.includes('aria-required="true"'),
+              inputs: [...new Set(inputs.map((input) => `${/type="(\w+)"/.exec(input)?.[1]}${/\srequired[\s=/>]/.test(input) ? ' required' : ''}`))]
+            };
           }),
           `${themeId} ${c.name}`
         ).toEqual([
-          { radiogroup: true, required: true, native: true },
-          { radiogroup: true, required: false, native: false },
-          { radiogroup: false, required: false, native: false }
+          { radiogroup: true, required: true, inputs: ['radio required'] },
+          { radiogroup: true, required: false, inputs: ['radio'] },
+          { radiogroup: false, required: false, inputs: ['checkbox'] }
         ]);
       }
     } finally {
