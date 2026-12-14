@@ -243,7 +243,7 @@ a.so-plain-link:active { text-decoration-line: var(--so-plain-link-line, none); 
 html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer {
   /* Close and the arrows keep a 44 px target but stop growing with the visitor's text size once the screen is small,
-     and the padding follows the screen's shorter side, never the text, so enlarged text leaves the photo its room. */
+     and the padding follows the screen's shorter side, so enlarged text leaves the photo its room. */
   --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: min(var(--so-space-lg), 5vmin); --so-viewer-figure-gap: min(var(--so-space-sm), 3vmin);
   width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: clamp(min(var(--so-space-sm), 4vmin), 3vmin, min(var(--so-space-lg), 4vmin));
   border: 0; background: var(--so-color-inverse); color: var(--so-color-on-inverse); font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); letter-spacing: var(--so-text-small-tracking);
@@ -280,7 +280,18 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* A screen wider than a 3:2 photo, a phone turned sideways or a widescreen display, where a photo runs out of height
    first: Close and the arrows move to the sides, so the photo has the whole height, with its caption and the count
    under it, and the photo and caption are centred between the arrows. Previous stays at the start, Close and Next at
-   the end. */
+   the end. A gallery moves its controls aside a little sooner, from 7:5: stacked, it gives up a row for the arrows as
+   well as Close. */
+@media (min-aspect-ratio: 7/5) {
+  .so-viewer[open]:where(:has(> .so-viewer__nav)) { grid-template-columns: var(--so-viewer-control) minmax(0, 1fr) var(--so-viewer-control); grid-template-rows: minmax(0, 1fr); gap: 0.25rem var(--so-viewer-figure-gap); }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__close { grid-area: 1 / 3; align-self: start; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__figure { grid-area: 1 / 2; grid-template-rows: minmax(0, auto); align-content: center; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__nav { display: contents; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step { grid-row: 1 / span 2; align-self: center; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step:where(:first-child) { grid-column: 1; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step:where(:last-child) { grid-column: 3; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__count { grid-area: 2 / 2; }
+}
 @media (min-aspect-ratio: 3/2) {
   .so-viewer[open] { grid-template-columns: var(--so-viewer-control) minmax(0, 1fr) var(--so-viewer-control); grid-template-rows: minmax(0, 1fr); gap: 0.25rem var(--so-viewer-figure-gap); }
   .so-viewer__close { grid-area: 1 / 3; align-self: start; }
