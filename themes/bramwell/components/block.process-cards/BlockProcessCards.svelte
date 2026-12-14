@@ -32,12 +32,14 @@
 	const across = $derived(count % 4 === 0 ? 4 : count % 3 === 0 ? 3 : Math.min(count, 4));
 	/** The step this page is for: only an exact, non-empty match, so a card on any other page stays a link. */
 	const isHere = (item) => has(current) && typeof item.slug === 'string' && item.slug === current;
-	/** A card goes somewhere when its link has a destination. */
+	/** A card goes somewhere when its link has a destination and the card has words to name it by. */
 	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
 </script>
 
 {#if count}
+<!-- role="list" keeps the list and its count for screen readers that drop it when the markers are hidden. -->
 <ol
+	role="list"
 	class={['process', so_o?.root, className]}
 	style:--process-across={across}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -45,9 +47,9 @@
 	{#each items as item (item.id)}
 		{#if steps.includes(item)}
 			{@const here = isHere(item)}
-			{@const linked = !here && goes(item.link)}
+			{@const linked = !here && goes(item.link) && (has(item.title) || has(item.instruction))}
 			<li class={['process__step', here && 'process__step--current', linked && 'process__step--linked', so_o?.step, so_oi?.[item.id]?.step]} aria-current={here ? 'step' : undefined}>
-				<SoLink link={here ? null : item.link} card="div" class="process__card">
+				<SoLink link={linked ? item.link : null} card="div" class="process__card">
 					{#if has(item.image) || (here && has(currentLabel))}
 						<!-- The current step's label lies on its picture's lower edge, so its words start level with the others'. -->
 						<div class={['process__frame', has(item.image) && 'process__frame--picture']}>
@@ -138,8 +140,8 @@
 	}
 
 	/*
-	 * The name of a step that links is underlined at rest on phones and tablets, where nothing hovers, and on a wide screen
-	 * under the pointer or keyboard focus.
+	 * The name of a step that links is underlined: always where nothing hovers (phones, tablets, a wide touch screen), and
+	 * on a wide screen with a pointer under that pointer or with keyboard focus.
 	 */
 	.process__title {
 		font-family: var(--so-text-small-family);
@@ -155,17 +157,9 @@
 	:where(.process__step--linked) .process__title {
 		text-decoration-line: underline;
 	}
-	@media (min-width: 1024px) {
-		:where(.process__step--linked) .process__title {
-			text-decoration-line: none;
-		}
-		:where(.process__step--linked:has(:focus-visible)) .process__title {
-			text-decoration-line: underline;
-		}
-	}
 	@media (min-width: 1024px) and (hover: hover) {
-		:where(.process__step--linked:hover) .process__title {
-			text-decoration-line: underline;
+		:where(.process__step--linked:not(:hover, :has(:global(:focus-visible)))) .process__title {
+			text-decoration-line: none;
 		}
 	}
 	/* The current step is where the reader already is: its name reads in full ink and goes nowhere. */

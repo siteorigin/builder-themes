@@ -23,6 +23,8 @@ import { resolveRefs } from '@engine/theme-content';
 import { provisionalSamples } from '@pipeline/site-kits';
 import { installComponent, makeInstance } from '@engine/install';
 import { STYLES_DIR, generateProject, pageFile, routeCssFile, routeId } from '@generator/index';
+import { entryFile } from '@generator/routes';
+import { entryRoute } from '@shared/collections';
 import type { ThemePack } from '@catalogue/pack';
 import { ADOPTED_COMPONENTS } from '../themes/index';
 import { loadFixtures } from '../shared/fixtures';
@@ -52,6 +54,8 @@ export interface Case {
   pageId: string;
   /** The page's address, for a starter's pages. */
   route?: string;
+  /** A collection entry's page, rendered in place of the page `pageId` names. */
+  entry?: { collectionId: string; entryId: string };
   lang?: string;
 }
 export interface CaptureProject {
@@ -252,6 +256,15 @@ const APP: Record<string, string> = {
  * generated layout, so it carries the shared header and footer (each page's own choice of them kept) and the site's
  * global styles; without it, the page's sections alone, inside `<main>`.
  */
+/** Where a case's page is, and the generated file that draws it: an entry's own, or the page's. */
+function casePlace(state: ProjectState, c: Case): { route: string; file: string } {
+  if (!c.entry) return { route: state.pages[c.pageId].route, file: pageFile(state.pages[c.pageId]) };
+  const collection = state.collections[c.entry.collectionId];
+  const route = entryRoute(collection, collection.entries[c.entry.entryId]);
+  if (!route) throw new Error(`${c.entry.collectionId}/${c.entry.entryId} has no page of its own.`);
+  return { route, file: entryFile(route) };
+}
+
 export async function renderCases(project: CaptureProject, opts: { shell?: boolean } = {}): Promise<Rendered> {
   const { state, cases } = project;
   const generated = generateProject(state);
@@ -259,7 +272,7 @@ export async function renderCases(project: CaptureProject, opts: { shell?: boole
   const sheets = ['tokens.css', 'theme.css', 'components.css', 'site.css', ...(opts.shell ? ['global.css'] : [])];
   const css = sheets.map((f) => generated.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
   const entries = cases.map((c, i) => {
-    const file = pageFile(state.pages[c.pageId]);
+    const { file } = casePlace(state, c);
     if (!opts.shell) return file;
     // The page inside the layout, as SvelteKit composes them.
     const wrapper = `${WRAPPER_DIR}/${i}.svelte`;
@@ -339,14 +352,14 @@ export async function renderCases(project: CaptureProject, opts: { shell?: boole
     stubbed: [...stubbed.keys()],
     html(i) {
       const c = cases[i];
-      const route = state.pages[c.pageId].route;
+      const { route } = casePlace(state, c);
       g.__soCapturePage = { route: routeId(route), url: `https://site.test${route}` };
       try {
         const { body, head } = module.render(module.pages[i], { props: {} });
         const lang = c.lang ?? 'en';
         const dirAttr = RTL.has(lang.split('-')[0]) ? ' dir="rtl"' : '';
         // The published site can split placement overrides out of site.css. Inline only this page's own rules.
-        const pageCss = generated.get(routeCssFile({ kind: 'page', id: c.pageId })) ?? '';
+        const pageCss = generated.get(routeCssFile(c.entry ? { kind: 'template', id: c.entry.collectionId } : { kind: 'page', id: c.pageId })) ?? '';
         const main = opts.shell ? body : `<main id="main">${body}</main>`;
         return `<!doctype html><html lang="${lang}"${dirAttr} class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${pageCss}</style>${head}</head><body>${main}</body></html>`;
       } finally {

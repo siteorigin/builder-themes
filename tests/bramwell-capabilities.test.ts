@@ -1,8 +1,8 @@
 /**
  * Bramwell's Engineering kit: each capability's page shows the four capabilities in the order a part meets them, and
- * marks its own as the current step rather than offering it as a link back to the page already open (#239). The
- * site is made from the loaded release as the app makes it, and each capability's page is generated as Studio writes
- * it, so the check reads what a visitor's first response holds.
+ * marks its own as the current step rather than offering it as a link back to the page already open (#239). The site is
+ * made from the loaded release as the app makes it, and each capability's page is generated and rendered on the server
+ * as a visitor's first response holds it, before any script runs.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -10,8 +10,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
-import { generateEntry } from '@generator/entries';
 import { BRAMWELL_PACK } from '@themes/bramwell';
+import { renderCases } from '../scripts/capture-project';
 import { loadedRelease } from './helpers/release';
 
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -26,40 +26,43 @@ afterAll(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-/** The props the generated page hands the Process cards: the generator writes each as a JSON value in braces. */
-function processCards(page: string): { current: unknown; items: { slug: string; link: unknown }[] } {
-  const tag = /<C_bramwell_block_process__cards_\w+\s[\s\S]*?\/>/.exec(page)?.[0];
-  if (!tag) throw new Error('the page has no Process cards');
-  const read = (name: string): unknown => {
-    const at = tag.indexOf(`${name}={`);
-    if (at < 0) return undefined;
-    // The value runs from its opening brace to the brace that closes it.
-    let depth = 0;
-    for (let i = at + name.length + 1; i < tag.length; i++) {
-      if (tag[i] === '{') depth++;
-      else if (tag[i] === '}' && --depth === 0) return JSON.parse(tag.slice(at + name.length + 2, i));
-    }
-    throw new Error(`${name} is not closed`);
-  };
-  return { current: read('current'), items: read('items') as { slug: string; link: unknown }[] };
+const SLUGS = ['cnc-machining', 'sheet-metal-fabrication', 'assembly', 'inspection-and-finishing'];
+
+/** The Process cards' list in a rendered page, one string per card, in order. */
+function cards(html: string): string[] {
+  const list = /<ol role="list" class="process[ "][\s\S]*?<\/ol>/.exec(html)?.[0];
+  if (!list) throw new Error('the page has no Process cards');
+  return list.split(/(?=<li\b)/).slice(1);
 }
 
 describe("Bramwell's Engineering capabilities", () => {
-  it('lists all four capabilities in order on each one, the page’s own marked as current', () => {
-    for (const samples of [true, false]) {
-      const state = createStarterState('engineering', 'Harbor Works', samples, 'bramwell');
-      const collection = state.collections.capabilities;
-      const entries = Object.values(collection.entries).sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)));
-      const slugs = entries.map((e) => e.slug);
-      expect(slugs).toEqual(['cnc-machining', 'sheet-metal-fabrication', 'assembly', 'inspection-and-finishing']);
-      for (const entry of entries) {
-        const cards = processCards(generateEntry(state, 'capabilities', entry.id));
-        expect(cards.current, entry.slug).toBe(entry.slug);
-        expect(cards.items.map((i) => i.slug), entry.slug).toEqual(slugs);
-        // Exactly one card is the page's own; the other three still lead to their own pages.
-        expect(cards.items.filter((i) => i.slug === cards.current)).toHaveLength(1);
-        for (const item of cards.items) expect(item.link, `${entry.slug} → ${item.slug}`).toMatchObject({ href: expect.stringMatching(/^\//) });
-      }
+  it.each([true, false])('mark the page’s own capability as the current step, unlinked, among all four in order (sample pictures: %s)', async (samples) => {
+    const state = createStarterState('engineering', 'Harbor Works', samples, 'bramwell');
+    const entries = Object.values(state.collections.capabilities.entries).sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)));
+    expect(entries.map((e) => e.slug)).toEqual(SLUGS);
+    const home = state.site.homePageId;
+    const project = { state, cases: entries.map((e) => ({ name: e.slug, pageId: home, entry: { collectionId: 'capabilities', entryId: e.id } })) };
+    const rendered = await renderCases(project);
+    try {
+      entries.forEach((entry, i) => {
+        const steps = cards(rendered.html(i));
+        expect(steps, entry.slug).toHaveLength(4);
+        steps.forEach((step, n) => {
+          if (SLUGS[n] === entry.slug) {
+            // The page's own step: current, named, and no way back to the top of the page.
+            expect(step, `${entry.slug}: its own card`).toMatch(/^<li class="process__step process__step--current[^"]*" aria-current="step">/);
+            expect(step, `${entry.slug}: its own card`).not.toMatch(/<a\b/);
+            expect(step, `${entry.slug}: its own card`).toContain('You are here');
+            expect(step, `${entry.slug}: its own card`).toContain(entry.title);
+          } else {
+            // Every other step is one link, to its own page.
+            expect(step, `${entry.slug} → ${SLUGS[n]}`).not.toContain('aria-current');
+            expect(step.match(/<a\b[^>]*>/g), `${entry.slug} → ${SLUGS[n]}`).toEqual([expect.stringContaining(`href="/capabilities/${SLUGS[n]}/"`)]);
+          }
+        });
+      });
+    } finally {
+      rendered.dispose();
     }
   });
 });
