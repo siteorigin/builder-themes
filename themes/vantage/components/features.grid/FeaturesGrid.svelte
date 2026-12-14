@@ -77,7 +77,7 @@
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	hidden={!so_editing && (!hasIntro || profile) && !hasRows}
+	hidden={!so_editing && !hasRows && (!hasIntro || !!profile)}
 >
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
