@@ -81,7 +81,7 @@ describe('the contact details Foundation’s kits letter into their Contact page
     const week = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].flatMap((d) => [`${d} 08:30-11:45`, `${d} 13:15-17:45`]);
     let s = createStarterState('business', 'North Pier', false, 'foundation');
     s = apply(s, identity({ ...NORTH_PIER, kind: 'LocalBusiness', openingHours: week }));
-    const [, email, , hours] = shown(lettered(s)[0]);
+    const [, email, , hours] = shown(lettered(s)[0]) as [unknown, unknown, unknown, [string, unknown]];
     expect(email).toEqual(EMAIL);
     expect(hours[0].length).toBeGreaterThan(300);
     expect(holdsSampleContact(JSON.stringify(contactPage(s).nodes))).toBe(false);
