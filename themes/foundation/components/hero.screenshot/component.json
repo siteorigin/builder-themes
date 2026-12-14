@@ -136,7 +136,7 @@
 			"label": "Picture",
 			"default": {
 				"assetId": null,
-				"alt": "A floor plan laid out with fabric, timber and stone samples for one room"
+				"alt": ""
 			},
 			"description": "Use a wide screenshot, sample page or photograph. Set the image focus where the detail matters most for a narrower phone crop.",
 			"group": "Picture"

@@ -18,7 +18,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'A calm, light-filled studio workspace' },
+		image = { src: null, alt: '' },
 		pictureFormat = 'edge',
 		variant_tone = 'default',
 		variant_layout = 'default',

@@ -16,7 +16,7 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { FIELD_NAME_SOURCE } from '@shared/form-contract';
 import { FOUNDATION_PACK } from '@themes/index';
 import { loadedRelease } from './helpers/release';
-import { formProblems, kitProblems, layoutProblems, patternProblems, sampleDefaultProblems, variationProblems } from './helpers/theme-checks';
+import { descriptionProblems, formProblems, kitProblems, layoutProblems, patternProblems, sampleDefaultProblems, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -40,6 +40,12 @@ function broken(def: ComponentDefinition): ComponentDefinition {
     const properties = structuredClone(def.properties);
     Object.assign(properties.actionLabel, { default: '', sampleDefault: true });
     return { ...def, properties };
+  }
+  // A description with no picture, in a manifest's default and in the code's.
+  if (def.componentId === 'content.media') {
+    const properties = structuredClone(def.properties);
+    Object.assign(properties.image, { default: { assetId: null, alt: 'A manifest description' } });
+    return { ...def, properties, source: def.source!.replace("image = { src: null, alt: '' }", "image = { src: null, alt: 'A code description' }") };
   }
   return def;
 }
@@ -128,6 +134,10 @@ describe('a broken theme', () => {
 
   it('fails the sample-default check', () => {
     expectFaults(sampleDefaultProblems(theme), `${BROKEN}: content.steps: actionLabel marks an empty default`);
+  });
+
+  it('fails the image-description check', () => {
+    expectFaults(descriptionProblems(theme), 'its manifest.properties.image.default describes no picture: "A manifest description"', 'its code describes no picture: "A code description"');
   });
 
   it('is reported, not checked on another theme, when it is not registered', () => {

@@ -13,7 +13,7 @@
 			title: 'One designer, start to finish',
 			description:
 				'The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.',
-			image: { src: null, alt: 'A designer laying fabric and tile samples out on a table' },
+			image: { src: null, alt: '' },
 			linkLabel: '',
 			link: null
 		},

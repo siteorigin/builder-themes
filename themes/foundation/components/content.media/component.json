@@ -150,7 +150,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": "Two people reviewing plans at a table"
+				"alt": ""
 			},
 			"group": "Picture"
 		},

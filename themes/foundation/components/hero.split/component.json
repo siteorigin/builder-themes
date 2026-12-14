@@ -129,7 +129,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": "A calm, light-filled studio workspace"
+				"alt": ""
 			},
 			"group": "Media",
 			"description": "Set the focal point on the detail to keep when the picture crops. Without a picture the heading and the supporting words share the full width."

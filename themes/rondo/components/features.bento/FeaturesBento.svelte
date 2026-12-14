@@ -17,7 +17,7 @@
 		showFeatured = true,
 		featuredTitle = 'One designer, start to finish',
 		featuredDescription = 'The person who runs your first workshop draws the identity, builds the site and is on the call when it goes live.',
-		featuredImage = { src: null, alt: 'A designer pinning logo sketches and colour swatches to a studio wall' },
+		featuredImage = { src: null, alt: '' },
 		featuredLabel = '',
 		featuredLink = null,
 		colourCards = true,

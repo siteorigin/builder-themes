@@ -115,7 +115,7 @@
 			"label": "Featured picture",
 			"default": {
 				"assetId": null,
-				"alt": "A designer pinning logo sketches and colour swatches to a studio wall"
+				"alt": ""
 			},
 			"group": "Featured card",
 			"rules": [
@@ -705,7 +705,7 @@
 				"featuredDescription": "Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.",
 				"featuredImage": {
 					"assetId": null,
-					"alt": "Tables among the plants in the glasshouse café"
+					"alt": ""
 				},
 				"items": [
 					{
