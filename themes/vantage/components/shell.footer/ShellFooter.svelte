@@ -1,11 +1,9 @@
 <script>
 	/**
-	 * Footer, plain: the site's name, its tagline and social links, then up to four columns of page links, each under
-	 * its heading (a link shows in the column its Column names), and the contact details under theirs, then the
-	 * copyright and the policy links. With One row, every page link is in one list, in list order, with no column
-	 * headings or contact details. A Signup form in the Newsletter sign-up slot comes before the small print. A link to
-	 * the page being shown is marked as the current page. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
+	 * Vantage's footer: the company's directory on charcoal. The name in light display type with its tagline turned
+	 * bold under it (a sign-off, the way the page's headings turn), then up to four columns of page links and one of
+	 * contact details, each under a small heading, then the copyright and the policy links in a strip under one
+	 * hairline. One row puts every link on a single line beside the name. A link to the page being shown is marked.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
@@ -134,18 +132,90 @@
 </footer>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.footer--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	/* Dark (the default) is charcoal with the dark ground's link and button colours; Light is mist. */
+	.footer {
+		--so-surface-ink: var(--so-color-accent);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--footer-quiet: color-mix(in srgb, currentColor 78%, transparent);
+		--footer-rule: color-mix(in srgb, currentColor 18%, transparent);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		font-size: var(--so-text-small-size);
+		line-height: 1.5;
 	}
-	:where(.footer--tone-light) {
+	.footer:where(.footer--tone-light) {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		--footer-quiet: var(--so-color-muted);
+		--footer-rule: var(--so-color-border);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+	}
+	.footer__inner {
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding: clamp(3.5rem, 2.8rem + 3vw, 5rem) var(--so-container-gutter) var(--so-space-lg);
+	}
+	/* The name takes four of twelve columns; the link groups share the rest, each as wide as it needs. */
+	.footer__columns {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) repeat(auto-fit, minmax(9rem, 1fr));
+		gap: var(--so-space-xl) var(--so-grid-gutter);
+	}
+	.footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-sm); padding-inline-end: var(--so-space-lg); }
+	:global(.footer__logo) { display: block; width: auto; max-width: 160px; height: 44px; object-fit: contain; }
+	.footer__name {
+		margin: 0;
+		font-family: var(--so-font-display);
+		font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+	}
+	/* The tagline is the sign-off's turn: the same size, bold, straight under the name. */
+	.footer__tagline {
+		margin: calc(-1 * var(--so-space-sm)) 0 0;
+		max-width: 16em;
+		font-family: var(--so-font-display);
+		font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+		font-weight: var(--so-text-turn-weight, 750);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+	.footer__social { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs); margin: var(--so-space-xs) 0 0 -10px; padding: 0; list-style: none; }
+	:global(.footer__social-link) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--so-radius-button); color: inherit; }
+	@media (hover: hover) { :global(.footer__social-link):where(:hover) { background: color-mix(in srgb, currentColor 12%, transparent); } }
+	.footer__heading { margin: 0 0 var(--so-space-2xs); font-family: var(--so-font-body); font-size: var(--so-text-small-size); font-weight: 650; line-height: 1.35; }
+	.footer__list, .footer__contact, .footer__legal { margin: 0; padding: 0; list-style: none; }
+	:global(.footer__link) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--footer-quiet); text-decoration: none; overflow-wrap: anywhere; }
+	:where(.footer__contact) :global(.footer__link) { color: var(--so-surface-ink, var(--so-color-brand)); }
+	:global(.footer__link):where([aria-current='page']) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+	@media (hover: hover) { :global(.footer__link):where(:hover) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; } }
+	/* The small print: one strip under one hairline, the copyright at the start and the policies at the end. */
+	.footer__copyright { display: flex; align-items: center; min-height: 44px; margin: var(--so-space-2xl) 0 0; padding-block-start: var(--so-space-sm); border-block-start: 1px solid var(--footer-rule); color: var(--footer-quiet); }
+	.footer__legal { display: flex; flex-wrap: wrap; column-gap: var(--so-space-lg); }
+	@media (min-width: 768px) {
+		.footer__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+		.footer__inner > :not(.footer__copyright, .footer__legal) { grid-column: 1 / -1; }
+		.footer__legal { margin-block-start: var(--so-space-2xl); padding-block-start: var(--so-space-sm); border-block-start: 1px solid var(--footer-rule); justify-content: flex-end; }
+	}
+	/* One row: the name and every link on a single line, the small print under them. */
+	:where(.footer--layout-minimal) .footer__columns { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--so-space-md) var(--so-space-xl); }
+	:where(.footer--layout-minimal) .footer__list { display: flex; flex-wrap: wrap; column-gap: var(--so-space-lg); }
+	:where(.footer--layout-minimal) .footer__tagline { display: none; }
+	:where(.footer--layout-minimal) .footer__name { font-size: 1.375rem; }
+	:where(.footer--layout-minimal) .footer__inner { padding-block-start: var(--so-space-2xl); }
+	@media (max-width: 767.98px) {
+		.footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.footer__brand { grid-column: 1 / -1; padding: 0; }
+		.footer__column:where(:has(.footer__contact)) { grid-column: 1 / -1; }
+		.footer__legal { margin-block-start: var(--so-space-xs); }
 	}
 </style>

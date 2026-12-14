@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Header, plain: an optional notice with its link, then the brand (the logo, the site name or both) leading home,
-	 * an optional link to the site's search page, the button that opens the phone menu, and the navigation: the site's
-	 * links, each link marked to show under the one above in the submenu of the nearest top-level link, and one
-	 * action. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Vantage's header: an identity row (the name, flush with the first menu link under it, a practical line saying
+	 * what the business does, where and when, and one action at the far edge) over a charcoal band of the site's links,
+	 * where the current page is a white tab joined to the page. Only the band stays at the top as the page scrolls. On
+	 * a phone and a tablet the header is one charcoal bar with the name, search and Menu, and the links fold into a
+	 * charcoal panel under it.
 	 *
 	 * It keeps the behaviour Studio and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -42,6 +43,7 @@
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
 		sticky = true,
+		strapline = '',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -94,6 +96,7 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
+	const straplineText = $derived(typeof strapline === 'string' ? strapline.trim() : '');
 	// Only a header with links or an action has a menu: a button that opens nothing is left out.
 	const hasMenu = $derived(groups.length > 0 || ctaShown);
 
@@ -207,12 +210,16 @@
 	 * Publishes how far down the window the header reaches while it stays at the top (0 when it scrolls away, is
 	 * hidden or stays at the bottom) as --so-header-offset on the page root, which the theme's scroll margins add to.
 	 * It reads the position the theme's styles (or a placement's own) give the header: a sticky header stays in view
-	 * at its top inset, a fixed one where it is. First it measures the notice as --so-header-notice on the header, so
-	 * a sticky header can be pinned that far above the window's top edge and let the notice scroll away.
+	 * at its top inset, a fixed one where it is. First it measures what scrolls away above the part that stays (the
+	 * notice, and on a wide screen the identity row above the band) as --so-header-notice on the header, so a sticky
+	 * header can be pinned that far above the window's top edge.
 	 */
 	function publishOffset(el) {
 		const notice = el.querySelector('.so-header__notice');
-		const noticeHeight = notice ? notice.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 'px' : '';
+		const band = el.querySelector('.so-header__list');
+		const folded = !!menu && shown(menu);
+		const edge = band && !folded && shown(band) ? band.getBoundingClientRect().top : notice ? notice.getBoundingClientRect().bottom : NaN;
+		const noticeHeight = Number.isFinite(edge) && edge > el.getBoundingClientRect().top ? edge - el.getBoundingClientRect().top + 'px' : '';
 		if (el.style.getPropertyValue('--so-header-notice') !== noticeHeight) {
 			if (noticeHeight) el.style.setProperty('--so-header-notice', noticeHeight);
 			else el.style.removeProperty('--so-header-notice');
@@ -365,9 +372,11 @@
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
+		{#if straplineText}<p data-so-text={so_text?.('strapline')} class={['so-header__strapline', so_o?.strapline]}>{straplineText}</p>{/if}
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
-				<span lang={textLang('searchLink')}>{text().searchLink}</span>
+				<svg class="so-header__search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" /><path d="m13 13 4.5 4.5" /></svg>
+				<span class="so-header__search-label" lang={textLang('searchLink')}>{text().searchLink}</span>
 			</a>
 		{/if}
 		{#if hasMenu}
@@ -442,3 +451,282 @@
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
 	>
 {/snippet}
+
+<style>
+	/*
+	 * Two rows on a wide screen: the identity row on the header's ground and the charcoal band of links, which alone
+	 * stays pinned. The band is the list itself, painted out to both edges of the window, so it grows if the links
+	 * wrap. Below 1024 px the header is one charcoal bar and the links fold into a panel under it.
+	 */
+	.so-header {
+		--so-header-band: var(--so-color-band, var(--so-color-inverse));
+		--so-header-on-band: var(--so-color-on-band, var(--so-color-on-inverse));
+		--so-header-gap: 18px;
+		position: relative;
+		z-index: 50;
+		overflow-x: clip;
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		font-family: var(--so-font-body);
+	}
+	.so-header:where(.so-header--surface-subtle) { background: var(--so-color-surface-alt); }
+	.so-header:where(.so-header--surface-inverse) {
+		--so-surface-ink: var(--so-color-accent);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.so-header:where(.so-header--sticky) { position: sticky; inset-block-start: calc(-1 * var(--so-header-notice, 0px)); }
+	@media (max-height: 24rem) { .so-header:where(.so-header--sticky) { position: relative; inset-block-start: 0; } }
+
+	/* A notice: one quiet line of mist above everything, its link underlined. */
+	.so-header__notice {
+		margin: 0;
+		padding-block: var(--so-space-xs);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+		font-size: var(--so-text-small-size);
+		line-height: 1.4;
+		text-align: center;
+		text-wrap: balance;
+	}
+	:global(.so-header__notice-link) { margin-inline-start: 0.6em; color: var(--so-color-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
+	.so-header__inner {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-rows: auto auto;
+		column-gap: var(--so-space-lg);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The name, and beside it a logo: the name's face, set firm, as a company's name is. */
+	.so-header__brand {
+		grid-area: 1 / 1;
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-height: 76px;
+		min-width: 0;
+		color: inherit;
+		text-decoration: none;
+	}
+	.so-header__name {
+		font-family: var(--so-font-display);
+		font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);
+		font-weight: 680;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		overflow-wrap: anywhere;
+	}
+	:global(.so-header__logo) { display: block; width: auto; height: 40px; max-width: 12rem; object-fit: contain; }
+	:where(.so-header__brand--small) :global(.so-header__logo) { height: 28px; }
+	:where(.so-header__brand--large) :global(.so-header__logo) { height: 56px; }
+	/* The practical line: what, where and when, in the quieter ink at the end of the row, before the action. */
+	.so-header__strapline {
+		grid-area: 1 / 2;
+		align-self: center;
+		justify-self: end;
+		max-width: 38rem;
+		margin: 0;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: 1.4;
+		text-align: end;
+		text-wrap: balance;
+	}
+	:where(.so-header--surface-inverse) .so-header__strapline { color: color-mix(in srgb, currentColor 78%, transparent); }
+
+	/* The navigation shares the header's grid: its links fill the band's row and its action the identity row's end. */
+	.so-header__nav {
+		grid-area: 1 / 1 / 3 / 4;
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-template-rows: subgrid;
+		pointer-events: none;
+	}
+	.so-header__nav > :global(*) { pointer-events: auto; }
+	:global(.so-header__cta) { grid-area: 1 / 3; align-self: center; min-height: 44px; padding-block: 0.55em; }
+
+	/* The band: the list painted out to both edges of the window. */
+	.so-header__list {
+		grid-area: 2 / 1 / 3 / 3;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		min-height: 52px;
+		margin: 0 0 0 calc(-1 * var(--so-header-gap));
+		padding: 0;
+		list-style: none;
+		border-image: conic-gradient(var(--so-header-band) 0 0) fill 0 // 0 100vmax;
+		color: var(--so-header-on-band);
+	}
+	.so-header__item { position: relative; display: flex; align-items: stretch; }
+	:global(.so-header__link) {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding-inline: var(--so-header-gap);
+		color: inherit;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		line-height: 1.2;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	:where(.so-header__list) > .so-header__item > :global(.so-header__link) { margin-block-start: 8px; border-radius: var(--so-radius-sm) var(--so-radius-sm) 0 0; }
+	/* The current page: a white tab, the page's own ground, joined to the page under it. */
+	:where(.so-header__list) > .so-header__item--current > :global(.so-header__link) { background: var(--so-color-background); color: var(--so-color-text); }
+	:where(.so-header__list) :global(.so-header__link):where(:focus-visible) { outline-color: var(--so-color-accent); outline-offset: -4px; }
+	@media (hover: hover) {
+		:where(.so-header__list) > .so-header__item:not(.so-header__item--current) > :global(.so-header__link):where(:hover) { background: color-mix(in srgb, var(--so-header-on-band) 12%, transparent); }
+	}
+
+	/* A submenu: a white panel hanging from the band, opened by the small button beside its link. */
+	.so-header__sub-toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		margin: 8px 0 0 calc(-1 * var(--so-header-gap) + 2px);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-size: 0;
+		cursor: pointer;
+	}
+	.so-header__sub-toggle::before { content: ''; width: 7px; height: 7px; margin-block-start: -4px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+	.so-header__sub-toggle:where([aria-expanded='true'])::before { margin-block-start: 4px; rotate: 225deg; }
+	.so-header__sub-toggle:where(:focus-visible) { outline-color: var(--so-color-accent); outline-offset: -4px; }
+	:where(.so-header__item--current) > .so-header__sub-toggle { color: var(--so-header-on-band); }
+	.so-header__sub {
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-start: 0;
+		z-index: 3;
+		display: flex;
+		flex-direction: column;
+		min-width: 15rem;
+		margin: 0;
+		padding: var(--so-space-xs) 0;
+		list-style: none;
+		border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-md);
+	}
+	.so-header__sub:where([hidden]) { display: none; }
+	:where(.so-header__sub) :global(.so-header__link) { padding-block: var(--so-space-2xs); white-space: normal; }
+	:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { color: var(--so-color-brand); box-shadow: inset 3px 0 0 var(--so-color-brand); }
+	@media (hover: hover) {
+		:where(.so-header__sub) :global(.so-header__link):where(:hover) { background: var(--so-color-surface-alt); }
+	}
+
+	/* Search: at the band's far end, in the band's light blue. */
+	.so-header__search {
+		position: relative;
+		z-index: 1;
+		grid-area: 2 / 3;
+		justify-self: end;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		min-height: 44px;
+		align-self: center;
+		padding-inline: var(--so-space-xs);
+		margin-inline-end: calc(-1 * var(--so-space-xs));
+		color: var(--so-color-accent);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.so-header__search-icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+	.so-header__search:where([aria-current='page']) { text-decoration: underline; text-underline-offset: 0.25em; }
+	.so-header__search:where(:focus-visible) { outline-color: var(--so-color-accent); }
+	/* Controls Studio adds (a Light/Dark switch, a Cart button) stand at the identity row's end. */
+	.so-header__inner > :global(:not(.so-header__brand, .so-header__strapline, .so-header__search, .so-header__menu, .so-header__nav)) { grid-row: 1; align-self: center; }
+
+	.so-header__menu { display: none; }
+	.so-header__toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6em;
+		min-height: 44px;
+		padding-inline: var(--so-space-sm);
+		border: 1px solid color-mix(in srgb, currentColor 56%, transparent);
+		border-radius: var(--so-radius-button);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		list-style: none;
+		cursor: pointer;
+	}
+	.so-header__toggle::-webkit-details-marker { display: none; }
+	/* Three lines that turn into a cross. */
+	.so-header__toggle::after { content: ''; width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
+	:where(.so-header__menu[open]) .so-header__toggle { background: var(--so-header-on-band); color: var(--so-header-band); }
+	:where(.so-header__menu[open]) .so-header__toggle::after { height: 2px; box-shadow: none; rotate: 45deg; background: linear-gradient(currentColor 0 0) center / 2px 16px no-repeat, currentColor; }
+	.so-header__toggle:where(:focus-visible) { outline-color: var(--so-color-accent); }
+
+	/* Below 1024 px: one charcoal bar, 64 px tall, and a panel of links under it. */
+	@media (max-width: 1023.98px) {
+		.so-header {
+			--so-surface-ink: var(--so-color-accent);
+			--so-surface-ink-text: var(--so-color-inverse);
+			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
+			--so-surface-ink-secondary: currentColor;
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+			background: var(--so-header-band);
+			color: var(--so-header-on-band);
+		}
+		.so-header__inner { display: flex; align-items: center; gap: var(--so-space-sm); min-height: 64px; }
+		.so-header__brand { min-height: 64px; margin-inline-end: auto; }
+		.so-header__name { font-size: 1.1875rem; }
+		.so-header__strapline { display: none; }
+		.so-header__menu { display: block; }
+		.so-header__search { margin: 0; padding-inline: var(--so-space-xs); }
+		.so-header__nav {
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: 0;
+			z-index: 2;
+			display: none;
+			flex-direction: column;
+			gap: var(--so-space-lg);
+			height: max(14rem, calc(100dvh - 100%));
+			overflow-y: auto;
+			padding: var(--so-space-xs) var(--so-container-gutter) calc(var(--so-space-xl) + var(--so-header-notice, 0px));
+			border-block-start: 1px solid color-mix(in srgb, var(--so-header-on-band) 18%, transparent);
+			background: var(--so-header-band);
+			color: var(--so-header-on-band);
+			pointer-events: auto;
+		}
+		:where(.so-header__menu[open]) ~ .so-header__nav { display: flex; }
+		.so-header__list { flex-direction: column; flex-wrap: nowrap; margin: 0; border-image: none; }
+		.so-header__item { flex-wrap: wrap; border-block-end: 1px solid color-mix(in srgb, var(--so-header-on-band) 14%, transparent); }
+		:global(.so-header__link) { flex: 1; min-height: 52px; padding-inline: 0; font-size: var(--so-text-body-size); white-space: normal; }
+		:where(.so-header__list) > .so-header__item > :global(.so-header__link) { margin: 0; border-radius: 0; }
+		:where(.so-header__list) > .so-header__item--current > :global(.so-header__link) { background: none; color: inherit; box-shadow: inset 3px 0 0 var(--so-color-accent); padding-inline-start: var(--so-space-sm); }
+		.so-header__sub-toggle { width: 44px; margin: 4px 0 0; }
+		.so-header__sub { position: static; flex-basis: 100%; min-width: 0; padding: 0 0 var(--so-space-xs) var(--so-space-md); border-radius: 0; background: none; color: inherit; box-shadow: none; }
+		:where(.so-header__sub) :global(.so-header__link) { min-height: 44px; }
+		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { color: var(--so-color-accent); box-shadow: none; }
+		:global(.so-header__cta) { align-self: stretch; min-height: 52px; }
+	}
+	@media (max-width: 599.98px) {
+		.so-header__search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+		.so-header__search { min-width: 44px; justify-content: center; }
+		:global(.so-header__logo) { height: 32px; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.so-header__link), .so-header__search { transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1); }
+	}
+	@media (forced-colors: active) {
+		:where(.so-header__list) > .so-header__item--current > :global(.so-header__link) { outline: 2px solid CanvasText; outline-offset: -2px; }
+	}
+</style>

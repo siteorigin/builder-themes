@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The site's header: the name and a practical line, with one action at the far edge, over a charcoal band of links where the current page is a white tab. On a phone, one charcoal bar with Menu.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -35,6 +35,13 @@
 			"label": "Show site name",
 			"default": true,
 			"description": "With a logo, turn this off to show the logo alone."
+		},
+		"strapline": {
+			"type": "string",
+			"label": "Practical line",
+			"default": "",
+			"description": "One line beside the name on a wide screen: what you do, where and when you open. Hidden on a phone.",
+			"placeholder": "Printers and bookbinders, 4 Mill Lane. Open weekdays 8 to 5."
 		},
 		"logoSize": {
 			"type": "enum",
@@ -287,6 +294,17 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"strapline": {
+			"nodeId": "strapline",
+			"label": "Practical line",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"hidden"
 			]
 		}
 	}
