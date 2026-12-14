@@ -348,8 +348,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"rowGap"
+				"maxWidth"
 			],
 			"variables": {
 				"introShare": {

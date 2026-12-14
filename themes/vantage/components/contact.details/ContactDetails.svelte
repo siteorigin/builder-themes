@@ -119,7 +119,8 @@
 	}
 
 	/* The directory: each way's icon and label on a column of mist, its value on the page's ground. */
-	.contact__list { --contact-label: minmax(0, 4fr); margin: 0; padding: 0; list-style: none; min-width: 0; }
+	/* A column of ways in, touching by default so the mist runs unbroken; the row gap control opens them apart. */
+	.contact__list { --contact-label: minmax(0, 4fr); display: flex; flex-direction: column; row-gap: 0; margin: 0; padding: 0; list-style: none; min-width: 0; }
 	.contact__method { display: grid; grid-template-columns: var(--contact-label) minmax(0, 8fr); min-width: 0; }
 	.contact__name { display: flex; align-items: center; gap: var(--so-space-sm); min-width: 0; padding: var(--so-space-lg); background: var(--contact-column); }
 	:where(.contact--icons-above) .contact__name { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--so-space-xs); }
