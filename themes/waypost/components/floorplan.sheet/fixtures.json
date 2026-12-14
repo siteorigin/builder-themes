@@ -317,12 +317,12 @@
 					"label": "Gatehouse",
 					"image": {
 						"assetId": "@media:sr-plan-a",
-						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+						"alt": "Floorplan of the Gatehouse"
 					},
-					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"caption": "One bedroom and a balcony.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/gatehouse.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}

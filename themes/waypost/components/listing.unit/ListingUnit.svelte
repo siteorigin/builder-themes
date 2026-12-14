@@ -80,10 +80,10 @@
 	/**
 	 * A detail belongs to the one plan that carries its reference, wherever that plan sits in the list: moving a plan,
 	 * or removing another, never moves a detail onto a different drawing. A reference no plan carries, or more than one
-	 * does, enlarges nothing.
+	 * does, enlarges nothing. Spaces around a reference don't count; its letters and their case do.
 	 */
-	// Upper case folds every case form of a letter together (Greek final and medial sigma included).
-	const reference = (value) => String(value ?? '').normalize('NFC').trim().toUpperCase();
+	// Letter for letter, as the plan gives it: folding case would join references in some scripts that are different words.
+	const reference = (value) => String(value ?? '').normalize('NFC').trim();
 	const planOf = (d) => {
 		const wanted = reference(d?.plan);
 		const found = wanted ? (plans ?? []).filter((plan) => reference(plan?.reference) === wanted) : [];

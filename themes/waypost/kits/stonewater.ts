@@ -397,7 +397,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
               titleField: 'title',
               description: 'Measure from the top left of the whole drawing, including its margins. Give each distance as a percentage of the picture width or height. Measure again when you change the plan’s picture.',
               fields: {
-                plan: { type: 'string', label: 'Plan reference', default: '', maxLength: 24, description: 'The reference of the plan this detail enlarges, as that plan gives it. The detail stays with that drawing wherever it moves in the list, and shows nowhere when no plan, or more than one, has the reference.' },
+                plan: { type: 'string', label: 'Plan reference', default: '', maxLength: 24, description: 'The reference of the plan this detail enlarges, exactly as that plan gives it, capitals included. The detail stays with that drawing wherever it moves in the list, and shows nowhere when no plan, or more than one, has the reference.' },
                 x: { type: 'number', label: 'From left (%)', default: 0, min: 0, max: 99, step: 0.1 },
                 y: { type: 'number', label: 'From top (%)', default: 0, min: 0, max: 99, step: 0.1 },
                 width: { type: 'number', label: 'Width (%)', default: 30, min: 1, max: 100, step: 0.1 },

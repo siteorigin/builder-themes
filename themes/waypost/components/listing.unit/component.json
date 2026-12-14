@@ -138,7 +138,7 @@
 					"label": "Plan reference",
 					"default": "",
 					"maxLength": 24,
-					"description": "The reference of the plan this detail enlarges, as that plan gives it. The detail stays with that drawing wherever it moves in the list, and shows nowhere when no plan, or more than one, has the reference."
+					"description": "The reference of the plan this detail enlarges, exactly as that plan gives it, capitals included. The detail stays with that drawing wherever it moves in the list, and shows nowhere when no plan, or more than one, has the reference."
 				},
 				"x": {
 					"type": "number",

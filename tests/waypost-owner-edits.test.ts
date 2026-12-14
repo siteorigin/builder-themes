@@ -171,14 +171,16 @@ describe('a home’s enlarged details', () => {
     const removed = edit(state, [{ type: 'instance.listRemove', owner, nodeId, prop: 'plans', itemId: terrace }]);
     const shared = edit(state, [set(terrace, 'Q')]);
     const lost = edit(state, [set(quay, 'Quay')]);
-    // The same reference in other cases and spellings of its letters still names the drawing.
-    const recased = edit(state, [set(quay, ' q ')]);
-    const [one, both, gone, same] = await Promise.all([removed, shared, lost, recased].map(async (s) => (await drawn(s, cases))[0]));
+    // Spaces around a reference don't count; a capital does.
+    const spaced = edit(state, [set(quay, ' Q ')]);
+    const lower = edit(state, [set(quay, 'q')]);
+    const [one, both, gone, same, other] = await Promise.all([removed, shared, lost, spaced, lower].map(async (s) => (await drawn(s, cases))[0]));
     expect(papers(one)).toMatchObject([{ name: 'Quay Two, one floor', drawing: url('Q'), details: [{ ...QUAY, enlarges: [url('Q')] }] }]);
     // Both plans now give Q: the Quay Two detail can't tell which it enlarges, and no plan gives the terrace's T.
     expect(papers(both).map((p) => p.details)).toEqual([[], []]);
     expect(papers(gone).map((p) => p.details.map((d) => d.title))).toEqual([[TERRACE.title], []]);
     expect(papers(same).map((p) => p.details.map((d) => d.title))).toEqual([[TERRACE.title], [QUAY.title]]);
+    expect(papers(other).map((p) => p.details.map((d) => d.title))).toEqual([[TERRACE.title], []]);
     for (const html of [both, gone]) expect(body(html)).not.toContain(QUAY.title);
   });
 
@@ -235,6 +237,13 @@ describe('Stonewater’s home pages', () => {
     };
     expect(papers(a)).toMatchObject([kitchen, upstairs]);
     expect(papers(m)).toMatchObject([upstairs, kitchen]);
+    // With two drawings, each plan's description is named for its plan, in the plans' order.
+    const described = (html: string) =>
+      [...body(html).matchAll(/<span class="unit__described[^"]*">([^<]*)<\/span>(?:\s|<!--[^>]*-->)*<span\b[^>]*>([^<]*)<\/span>/g)].map((m) => [decode(m[1]), decode(m[2])]);
+    const kitchenWords: [string, string] = ['Terrace Three, both floors', String(first.description)];
+    const upstairsWords: [string, string] = ['First floor', 'Three bedrooms off the landing.'];
+    expect(described(a)).toEqual([kitchenWords, upstairsWords]);
+    expect(described(m)).toEqual([upstairsWords, kitchenWords]);
     // With one drawing left, its download moves to the plan's key beside the decision line, and still saves that drawing.
     const { download, ...alone } = upstairs;
     expect(papers(r)).toMatchObject([alone]);
