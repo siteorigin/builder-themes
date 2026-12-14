@@ -459,8 +459,8 @@
 	 * wrap. Below 1024 px the header is one charcoal bar and the links fold into a panel under it.
 	 */
 	.so-header {
-		--so-header-band: var(--so-color-band, var(--so-color-inverse));
-		--so-header-on-band: var(--so-color-on-band, var(--so-color-on-inverse));
+		--so-header-band: var(--so-color-menubar, var(--so-color-inverse));
+		--so-header-on-band: var(--so-color-on-menubar, var(--so-color-on-inverse));
 		--so-header-gap: 18px;
 		position: relative;
 		z-index: 50;
@@ -564,8 +564,15 @@
 		margin-inline-start: calc(-1 * var(--so-header-gap));
 		padding: 0;
 		list-style: none;
-		border-image: conic-gradient(var(--so-header-band) 0 0) fill 0 // 0 100vmax;
 		color: var(--so-header-on-band);
+	}
+	/*
+	 * From 1024 px the band reaches both edges of the window, painted by the list's border image; below that the list
+	 * lives in the drawer and is never painted, so nothing has to reset it (a reset to "none" is minified to an empty
+	 * declaration that a generated site refuses to build).
+	 */
+	@media (min-width: 1024px) {
+		.so-header__list { border-image: conic-gradient(var(--so-header-band) 0 0) fill 0 // 0 100vmax; }
 	}
 	.so-header__item { position: relative; display: flex; align-items: stretch; }
 	:global(.so-header__link) {
@@ -717,7 +724,7 @@
 			pointer-events: auto;
 		}
 		:where(.so-header__menu[open]) ~ .so-header__nav { display: flex; }
-		.so-header__list { flex-direction: column; flex-wrap: nowrap; margin: 0; border-image: none; }
+		.so-header__list { flex-direction: column; flex-wrap: nowrap; margin: 0; }
 		.so-header__item { flex-wrap: wrap; border-block-end: 1px solid color-mix(in srgb, var(--so-header-on-band) 14%, transparent); }
 		:global(.so-header__link) { flex: 1; min-height: 52px; padding-inline: 0; font-size: var(--so-text-body-size); white-space: normal; }
 		:where(.so-header__list > .so-header__item) > :global(.so-header__link) { margin: 0; border-radius: 0; }
