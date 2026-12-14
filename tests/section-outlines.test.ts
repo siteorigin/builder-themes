@@ -240,6 +240,14 @@ describe('comparing a reading with a page', () => {
     expect(differences([outline[0], read('notes.title#b', 'title b')], page([read('notes.title#b', 'title b')], [unmarkedA]))).toEqual([
       'notes.title: the outline reads not a heading, the page h3'
     ]);
+    // A panel's words never take words another text needs.
+    const details = { ...read('', 'Details'), key: undefined };
+    expect(differences([{ ...panel('a', 'title'), words: 'Details' }, read('label', 'Details')], page([], [details]))).toEqual([]);
+    // Words read in a panel and outside it too are looked for as any other, by the field.
+    const marked = read('notes.title#b', 'title b');
+    expect(differences([outline[0], read('notes.title#a', 'title a'), marked], page([marked], [unmarkedA]))).toEqual([
+      'notes.title: the outline shows it, the page does not'
+    ]);
     // The same words read outside the panels too (a tab's title) are held there, whichever is read first.
     const tab = read('notes.title#a', 'title a');
     expect(differences([tab, outline[0]], page([]))).toEqual(['notes.title: the outline shows it, the page does not']);
@@ -259,6 +267,7 @@ describe('comparing a reading with a page', () => {
     expect(differences([read('label', 'Big car')], page([], [free('Big '), { ...free('red'), key: 'size' }, free(' car')]))).toEqual(missing);
     // A run found for one text is not part of another.
     expect(differences([read('a', 'now'), read('b', 'Buy now')], page([], [free('Buy '), free('now')]))).toEqual(['b: the outline shows it, the page does not']);
+    expect(differences([read('a', 'Buy now'), read('b', 'Buy')], page([], [free('Buy '), free('now')]))).toEqual(['b: the outline shows it, the page does not']);
     // Each text is found once, and an item's words only in that item.
     expect(differences([read('@none#a', '—'), read('@none#b', '—')], page([], [free('—')]))).toEqual(['@none: the outline shows it, the page does not']);
     expect(differences([read('@none#a', '—')], page([], [free('—', { item: 'b' })]))).toEqual(['@none: the outline shows it, the page does not']);

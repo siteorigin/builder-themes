@@ -310,7 +310,11 @@ export function differences(outline: Read[], page: PageText): string[] {
       out.push(`${fieldOf(key)}: the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
   };
   const missing: string[] = [];
-  for (const [key, a] of mine) {
+  // Words read in panels alone, which the page need not show, are looked for after the rest, so they never take words
+  // another text needs.
+  const panelOnly = (key: string) => outline.every((r) => r.key !== key || r.panel);
+  const order = [...mine].sort(([x], [y]) => Number(panelOnly(x)) - Number(panelOnly(y)));
+  for (const [key, a] of order) {
     const b = theirs.get(key);
     if (b) {
       if (squeeze(a.words) !== squeeze(b.words)) out.push(`${fieldOf(key)}: the outline reads other words than the page`);
@@ -319,8 +323,7 @@ export function differences(outline: Read[], page: PageText): string[] {
     }
     // Words the markup shows without marking them (a tab's label on its button): found by what they say, where the page
     // marks the field nowhere, or where they are in a panel alone, which the page may show unmarked or not at all.
-    const panelOnly = outline.every((r) => r.key !== key || r.panel);
-    const unmarked = (panelOnly || !page.fields.has(fieldOf(key))) && found(page.runs, a.words, key.split('#')[1], used);
+    const unmarked = (panelOnly(key) || !page.fields.has(fieldOf(key))) && found(page.runs, a.words, key.split('#')[1], used);
     if (!unmarked) missing.push(key);
     else {
       // Each run is read as the outline reads the whole, save that a link on part of rich text is the author's.
