@@ -762,7 +762,7 @@
 			grid-column: 1;
 			margin-inline-end: 0;
 		}
-		.hero__container:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *)::after {
+		.hero__container:where(.hero--layout-cover.hero--mat-mat:has(.hero__plate):has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *)::after {
 			content: '';
 			order: -1;
 			grid-column: 1 / -1;
