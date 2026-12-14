@@ -161,11 +161,31 @@ function artwork(b: ContentBuilder): string[] {
       scaleNote: 'Table shown at the same scale',
       showFurnitureWidth: true,
       year: { $entry: 'field.year' },
-      availability: { $entry: 'field.availability' },
       linkLabel: 'Ask about this work',
       link: pageLink('contact')
     },
-    { name: 'On the wall' }
+    { name: 'On the wall', overrides: { labelBand: { base: { paddingBlockEnd: '0px' } } } }
+  );
+  // The availability is a choice, which only text shows as its label (a text property takes text alone), so it closes
+  // the label from just under the wall's paper, set as the label's own lines and in their column on a wide screen.
+  const availability = b.el(
+    'availability',
+    'div',
+    {
+      name: 'Availability',
+      when: { $entry: 'field.availability' },
+      styles: {
+        base: { width: 'full', background: tok('color.surface'), color: tok('color.text'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xs'), paddingBlockEnd: tok('space.2xl') }
+      }
+    },
+    [
+      b.el('availability-column', 'div', { name: 'Label column', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+        b.text('availability-value', 'p', { $entry: 'field.availability' }, {
+          name: 'Availability',
+          styles: { base: { width: '24em', maxWidth: '100%', marginInlineStart: 'auto', marginBlock: '0px', textStyle: tok('text.body') }, phone: { width: 'fill', marginInlineStart: '0px' } }
+        })
+      ])
+    ]
   );
   const close = b.place(
     'media.detail',
@@ -187,7 +207,7 @@ function artwork(b: ContentBuilder): string[] {
   );
   const note = b.place('content.text', { eyebrow: '', heading: { $entry: 'excerpt' }, body: { $entry: 'body' } }, { name: 'Note', variant: { layout: 'default' }, overrides: { container: { base: { 'var:headingShare': 6 } } } });
   (b.nodes[note] as { when?: unknown }).when = { $entry: 'body' };
-  return [wall, close, note, ...more(b, WORK.more)];
+  return [wall, availability, close, note, ...more(b, WORK.more)];
 }
 
 /** The photographer's own note after the last frame, large, with the place and the year under it. */
