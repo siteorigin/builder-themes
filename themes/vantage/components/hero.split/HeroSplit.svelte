@@ -213,12 +213,12 @@
 	/*
 	 * Horizon: the picture across the window as a strip, short enough that the scene, its detail, both lines of the
 	 * headline and the action share the first screen at every width (about 236 px tall on a phone, growing with the
-	 * window to 320 px, never more than 44% of the screen's height). One formula from phone to desktop, so nothing
-	 * jumps at a breakpoint. The circle crosses its foot at the end of the grid; the words start just under the edge.
+	 * window to 320 px, never more than 36% of the screen's height, so a three-line headline still leaves the action on
+	 * a 1024 by 800 screen). One formula from phone to desktop, so nothing jumps at a breakpoint. The circle crosses its foot at the end of the grid; the words start just under the edge.
 	 */
 	:where(.hero--format-horizon) .hero__figure {
 		margin-inline: calc(-1 * var(--hero-edge));
-		height: clamp(14rem, min(30vw + 7rem, 44svh), 20rem);
+		height: clamp(14rem, min(30vw + 7rem, 36svh), 20rem);
 	}
 	:where(.hero--format-horizon) .hero__detail { inset-block-end: calc(var(--hero-detail) / -2); inset-inline-end: var(--hero-edge); }
 	:where(.hero--format-horizon) .hero__content { padding-block-start: var(--so-space-lg); }
