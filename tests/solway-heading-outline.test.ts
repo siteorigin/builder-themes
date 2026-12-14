@@ -26,12 +26,12 @@ type Heading = [level: number, text: string];
 
 /** What each kit writes: the entries whose explanations have headings, and those headings, so none drops unnoticed. */
 const WRITTEN: Record<string, { entries: number; headings: number }> = {
-  'solway-therapist': { entries: 0, headings: 0 },
-  'solway-physiotherapist': { entries: 0, headings: 0 },
-  'solway-dental': { entries: 0, headings: 0 },
-  'solway-yoga-pilates': { entries: 0, headings: 0 },
-  'solway-personal-trainer': { entries: 0, headings: 0 },
-  'solway-salon': { entries: 0, headings: 0 }
+  'solway-therapist': { entries: 4, headings: 12 },
+  'solway-physiotherapist': { entries: 8, headings: 16 },
+  'solway-dental': { entries: 9, headings: 24 },
+  'solway-yoga-pilates': { entries: 5, headings: 15 },
+  'solway-personal-trainer': { entries: 4, headings: 16 },
+  'solway-salon': { entries: 6, headings: 15 }
 };
 
 /** Notes placed after or beside a section that is not about them: each a topic of its own. */
@@ -78,9 +78,9 @@ async function rendered(state: ProjectState) {
   };
   for (const { entry, route } of siteEntries(state)) {
     add(route);
-    titles.set(route, entry.title);
+    titles.set(route, entry.title.replace(/\s+/g, ' '));
     const headings = (entry.body ?? []).flatMap((block): Heading[] =>
-      'spans' in block && /^h[2-6]$/.test(block.type) ? [[Number(block.type[1]), block.spans.map((s) => s.text).join('')]] : []
+      'spans' in block && /^h[2-6]$/.test(block.type) ? [[Number(block.type[1]), block.spans.map((s) => s.text).join('').replace(/\s+/g, ' ').trim()]] : []
     );
     if (headings.length) bodies.set(route, headings);
   }
