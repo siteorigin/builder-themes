@@ -68,8 +68,21 @@
 	let visits = 0;
 	// Set while the page after sending waits for the analytics' reports (count).
 	let leaving = null;
+	let enquiryForm;
 	// The visitor moved on: a send's wait for the page after sending no longer holds this form back.
-	afterNavigate(() => (visits++, (leaving = null)));
+	afterNavigate(({ type, to }) => {
+		visits++;
+		leaving = null;
+		// A suggestion belongs to a fresh arrival only. Leave history entries (even an intentionally
+		// empty answer) to the browser and Studio's draft keeper. A jump within this form is no new visit.
+		if (visits !== 1 || !enquiryField || type === 'popstate') return;
+		if (type === 'enter' && ['back_forward', 'reload'].includes(performance.getEntriesByType('navigation')[0]?.type)) return;
+		const suggestion = to?.url.searchParams.get('enquiry');
+		if (!suggestion) return;
+		const index = names.findIndex((name, i) => name === enquiryField && fields[i].type === 'text');
+		const input = index >= 0 && controlOf(enquiryForm, index);
+		if (input && !input.value) input.value = suggestion.slice(0, 180);
+	});
 	let status = $state('idle');
 	// What is wrong with each field, by its position, from the last attempt to send.
 	let problems = $state({});
@@ -465,7 +478,6 @@
 			name={names[i]}
 			data-field={i}
 			data-draft-field={field.id ?? i}
-			value={live && enquiryField && field.type === 'text' && names[i] === enquiryField ? page.url.searchParams.get('enquiry')?.slice(0, 180) ?? '' : undefined}
 			required={field.required}
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}
@@ -535,6 +547,7 @@
 			     page is open, so it needs no live region. -->
 			{#if !ready}<p class={['so-form__status', 'so-form__status--setup']}>{notice}</p>{/if}
 			<form
+				bind:this={enquiryForm}
 				class={['so-form__form', so_o?.form]}
 				method="POST"
 				action={nativeAction}
