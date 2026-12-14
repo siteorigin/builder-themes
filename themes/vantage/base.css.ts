@@ -1,4 +1,3 @@
-/* Started from Foundation's base.css.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
 const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat', 'button'];
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
@@ -24,10 +23,11 @@ const SURFACES = `:where(
   --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;
 }
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
+/* On charcoal the links, focus ring and primary button take the light blue, as the old Vantage footer's links did. */
 :where(${ends('--tone-inverse')}) {
-  --so-surface-ink: var(--so-color-on-inverse);
+  --so-surface-ink: var(--so-color-accent);
   --so-surface-ink-text: var(--so-color-inverse);
-  --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+  --so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
   --so-surface-ink-secondary: currentColor;
   --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
@@ -167,7 +167,7 @@ address, cite { font-style: normal; }
 /* Dark and brand sections supply the ink for links, buttons and focus outlines. */
 ${SURFACES}
 /* Let the outline follow the actual corners of a pill, picture or field, including corners the site changed. */
-:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
@@ -244,7 +244,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; }
 .so-viewer::backdrop { background: rgb(0 0 0 / 0.5); }
 .so-viewer__close, .so-viewer__step {
-  display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: var(--so-radius-button);
   background: rgb(255 255 255 / 0.12); color: inherit; cursor: pointer;
 }
 .so-viewer__close { justify-self: end; }
@@ -269,8 +269,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
-  display: grid; place-items: center; width: max(44px, 2.75rem); height: max(44px, 2.75rem); padding: 0; border-radius: 50%;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: var(--so-surface-ink, currentColor);
+  display: grid; place-items: center; width: max(44px, 2.75rem); height: max(44px, 2.75rem); padding: 0; border-radius: var(--so-radius-button);
+  border: 1px solid color-mix(in srgb, currentColor 56%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 @media (hover: hover) { .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); } }
@@ -279,8 +279,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    runs, they look the same, so nothing moves when they start working. */
 .so-filter { display: flex; flex-wrap: wrap; gap: var(--so-space-xs); margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; max-width: 100%; min-height: max(44px, 2.5rem); padding: 0.35em 1.1em; border-radius: var(--so-radius-pill);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit;
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; max-width: 100%; min-height: max(44px, 2.5rem); padding: 0.35em 1.1em; border-radius: var(--so-radius-button);
+  border: 1px solid color-mix(in srgb, currentColor 56%, transparent); background: none; color: inherit;
   font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height);
   font-weight: var(--so-text-small-weight); letter-spacing: var(--so-text-small-tracking); text-transform: var(--so-text-small-transform, none);
   overflow-wrap: anywhere; text-wrap: balance; cursor: pointer;
@@ -296,7 +296,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   /* None of a secondary button's heavier edge to give, unless it is one: never inherited from a button around it. */
   --so-btn-edge-give: 0px;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  min-height: 50px; min-width: min(44px, 100%); max-width: 100%; padding: 0.7em 1.35em;
+  min-height: 48px; min-width: min(44px, 100%); max-width: 100%; padding: 0.7em 1.35em;
   border: 1px solid transparent; border-radius: var(--so-radius-button);
   /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
   font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
@@ -385,7 +385,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-rich--check > * + *, .so-rich--bullet > * + * { margin-top: 0; }
 .so-rich--check li { position: relative; padding-inline-start: 1.75em; }
 .so-rich--check li::before {
-  content: ''; position: absolute; inset-inline-start: 0; top: 0.32em; width: 1.05em; height: 1.05em; border-radius: 50%;
+  content: ''; position: absolute; inset-inline-start: 0; top: 0.32em; width: 1.05em; height: 1.05em; border-radius: var(--so-radius-sm);
   background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 14%, transparent);
   -webkit-mask: none;
 }
@@ -495,20 +495,20 @@ ${ALL_PANELS()}
   }
 }
 
-/* A missing address is a doorway in a plan: a wall across the page, and a door in it standing open on the way back.
-   The wall is the section's own ground, and the doorway takes it out again in the page's color. */
+/* A missing address is the horizon with nothing on it: a band of mist ending on a line across the page, and the
+   detail circle sitting on that line, empty, where a picture of the place would be. */
 .so-not-found.so-not-found.so-not-found {
-  --door: clamp(7rem, 4rem + 12vw, 13rem); --wall: 0.625rem; --sill: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-  padding-block-start: var(--sill);
-  background: linear-gradient(currentColor, currentColor) 0 calc(var(--sill) + var(--door)) / 100% var(--wall) no-repeat;
+  --disc: clamp(6rem, 3.5rem + 10vw, 11rem); --sky: clamp(4rem, 2.5rem + 6vw, 8rem);
+  padding-block-start: var(--sky);
+  background: linear-gradient(var(--so-color-surface-alt), var(--so-color-surface-alt)) 0 0 / 100% calc(var(--sky) + var(--disc) / 2) no-repeat;
 }
 .so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
 .so-not-found .so-not-found__inner::before {
-  content: ''; flex: none; box-sizing: border-box; inline-size: var(--door); block-size: var(--door);
-  margin-block-end: calc(var(--wall) + var(--so-space-lg));
-  border: 2px solid color-mix(in srgb, var(--so-color-brand) 45%, transparent);
-  border-block-end: 0; border-inline-start: 5px solid var(--so-color-brand); border-start-end-radius: 100%;
-  box-shadow: 0 var(--wall) 0 var(--so-color-background);
+  content: ''; flex: none; box-sizing: border-box; inline-size: var(--disc); block-size: var(--disc);
+  margin-block-end: var(--so-space-xl); border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--so-color-text) 40%, transparent);
+  background: var(--so-color-background);
+  box-shadow: 0 0 0 var(--so-space-detail-ring, 6px) var(--so-color-background);
 }
 .so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 34em; text-wrap: pretty; }
 
@@ -520,6 +520,13 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
-/** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
-export const VANTAGE_BASE_CSS = `/* Foundation theme base styles */
-${SHARED_BASE_CSS}`;
+/**
+ * Vantage's own rules: a heading's turn (the words it makes bold) takes the Turn weight, so a light heading can end
+ * on a bold phrase, as the old theme's slide did, in every heading on the site.
+ */
+const VANTAGE_RULES = `:is(h1, h2, h3) :is(strong, b) { font-weight: var(--so-text-turn-weight, 750); }`;
+
+/** Vantage base stylesheet: reset, document defaults, shared primitive styles and the heading turn. */
+export const VANTAGE_BASE_CSS = `/* Vantage theme base styles */
+${SHARED_BASE_CSS}
+${VANTAGE_RULES}`;

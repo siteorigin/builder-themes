@@ -1,4 +1,9 @@
-/* Started from Foundation's tokens.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
+/**
+ * Vantage's tokens: white page, mist bands, a charcoal navigation band and footer, one action blue. Libre Franklin
+ * sets the headings in a light weight that turns bold for the words that matter (`text.turn`); DM Sans sets
+ * everything read and pressed. The detail circle that crosses the edge between two grounds has its own sizes and
+ * ring, which components read with fallbacks (shared/core-contract.ts).
+ */
 import type { TokenDef } from '@shared/types';
 
 const display = { token: 'font.display' };
@@ -6,23 +11,39 @@ const body = { token: 'font.body' };
 
 export const VANTAGE_TOKENS: TokenDef[] = [
   // Colors
-  { id: 'color.background', label: 'Background', group: 'color', value: '#f8f3ea' },
-  { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#fffdf8' },
-  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#efe5d4' },
-  { id: 'color.text', label: 'Primary text', group: 'color', value: '#1b2420' },
-  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#565a50' },
-  { id: 'color.brand', label: 'Brand', group: 'color', value: '#174f43' },
-  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#0f3a31' },
-  { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#fffaf0' },
-  { id: 'color.accent', label: 'Accent', group: 'color', value: '#d3a25a' },
-  { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#10332b' },
-  { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f6eddd' },
-  { id: 'color.border', label: 'Border', group: 'color', value: '#ddd0ba' },
-  { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2158d0' },
+  { id: 'color.background', label: 'Background', group: 'color', value: '#ffffff' },
+  { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#ffffff' },
+  {
+    id: 'color.surface-alt',
+    label: 'Mist',
+    group: 'color',
+    value: '#e8eff4',
+    description: 'The tinted bands, the name column of a directory and the ground a detail circle crosses into.'
+  },
+  { id: 'color.text', label: 'Primary text', group: 'color', value: '#1f262d' },
+  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#55626d' },
+  { id: 'color.brand', label: 'Action blue', group: 'color', value: '#0a5fad' },
+  { id: 'color.brand-strong', label: 'Action blue (strong)', group: 'color', value: '#084c8b' },
+  { id: 'color.on-brand', label: 'Text on action blue', group: 'color', value: '#ffffff' },
+  {
+    id: 'color.accent',
+    label: 'Light blue',
+    group: 'color',
+    value: '#7fd0ff',
+    description: 'Links, focus rings and small marks on the charcoal navigation band and dark sections. The current page is a white tab joining the page, not this colour.'
+  },
+  {
+    id: 'color.inverse',
+    label: 'Charcoal',
+    group: 'color',
+    value: '#262d34',
+    description: 'The navigation band, the footer and dark sections.'
+  },
+  { id: 'color.on-inverse', label: 'Text on charcoal', group: 'color', value: '#f2f5f7' },
+  { id: 'color.border', label: 'Border', group: 'color', value: '#cfd9e1' },
+  { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#0a5fad' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#b3261e' },
-  { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8a80' },
-  // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
-  // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.
+  { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff9b8f' },
   {
     id: 'color.button-secondary',
     label: 'Secondary button',
@@ -38,68 +59,88 @@ export const VANTAGE_TOKENS: TokenDef[] = [
     description: "The edge of every secondary button. A softer shade of the button's text until it is given a color."
   },
 
-  // The picture frame: the coloured surround (a mat, as a framer cuts one) the featured picture of a section sits in, its
-  // corners, its hairline and its one soft shadow. Every framed picture reads these, so a site restyles them together.
+  // The detail: the circle that sits on the edge between two grounds, half on each. With a picture it shows a
+  // close-up; without one it is an ink disc carrying a short fact or the way on.
   {
-    id: 'color.mat',
-    label: 'Picture surround',
+    id: 'color.disc',
+    label: 'Detail disc',
     group: 'color',
-    value: '#dfc59d',
-    description: 'Frames featured pictures and invitations. Also fills the featured post, the soft opening with an image and the form in the picture surround.'
+    value: { token: 'color.inverse' },
+    description: 'The ground of a detail circle that carries a fact instead of a picture. Follows Charcoal until it is given a color.'
   },
   {
-    id: 'color.mat-soft',
-    label: 'Soft picture surround',
+    id: 'color.on-disc',
+    label: 'Text on the detail disc',
     group: 'color',
-    value: '#dfc59d',
-    description: 'Frames pictures on the alternate background. In Business it also colors the card strips, the invitation and the details on the worktop.'
+    value: { token: 'color.on-inverse' },
+    description: 'The fact written in a detail disc.'
   },
   {
-    id: 'color.mat-strong',
-    label: 'Drawing ink',
+    id: 'color.band',
+    label: 'Navigation band',
     group: 'color',
-    value: { token: 'color.brand' },
-    description: 'The strong color in drawings, including the worktop on the Business contact page. Keep it distinct from the soft picture surround. It follows Brand until you choose a color.'
+    value: { token: 'color.inverse' },
+    description: 'The band under the name that holds the menu. Follows Charcoal until it is given a color.'
   },
-
-  // The notebook page a featured post is written on: the rules under its words and the margin they start from, which the
-  // picture is pasted across a little askew. A site without them has a plain card.
   {
-    id: 'color.sheet-rule',
-    label: 'Notebook rules',
+    id: 'color.on-band',
+    label: 'Text on the navigation band',
     group: 'color',
-    value: 'transparent',
-    description: 'The lines and margin of the notebook in a featured post. Use a quiet tint behind the writing, or leave transparent for plain paper.'
+    value: { token: 'color.on-inverse' },
+    description: 'The menu links on the navigation band.'
   },
 
   // Font families
-  { id: 'font.body', label: 'Body font', group: 'font', value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" },
-  { id: 'font.display', label: 'Display font', group: 'font', value: "'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif" },
+  {
+    id: 'font.body',
+    label: 'Body font',
+    group: 'font',
+    value: "'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+  },
+  {
+    id: 'font.figures',
+    label: 'Figures font',
+    group: 'font',
+    value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    description: 'Prices, times and dates set in columns to be compared: a face with tabular figures, which DM Sans lacks.'
+  },
+  {
+    id: 'font.display',
+    label: 'Display font',
+    group: 'font',
+    value: "'Libre Franklin Variable', 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif"
+  },
 
-  // Text styles
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.625rem, 1.745rem + 3.91vw, 5.25rem)', lineHeight: '1.04', weight: 530, tracking: '-0.03em' } },
-  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.375rem, 1.79rem + 2.6vw, 4rem)', lineHeight: '1.06', weight: 530, tracking: '-0.026em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2rem, 1.61rem + 1.74vw, 3.125rem)', lineHeight: '1.1', weight: 530, tracking: '-0.02em' } },
-  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: '1.4375rem', lineHeight: '1.25', weight: 560, tracking: '-0.015em' } },
-  // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
-  // font, leading, spacing and case are the surrounding text's until a site sets its own.
+  // Text styles. Headings are light; the words a heading turns on (a <strong> in it, or a component's second line)
+  // take the Turn weight, as the old Vantage slide set "Vantage is responsive / to the very last pixel".
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.7rem + 3.5vw, 4.5rem)', lineHeight: '1.04', weight: 350, tracking: '-0.032em' } },
+  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem)', lineHeight: '1.06', weight: 360, tracking: '-0.028em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.875rem, 1.5rem + 1.6vw, 2.875rem)', lineHeight: '1.1', weight: 400, tracking: '-0.022em' } },
+  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem)', lineHeight: '1.25', weight: 620, tracking: '-0.012em' } },
   {
     id: 'text.h4',
     label: 'Heading 4',
     group: 'text',
-    value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 600, tracking: 'inherit', transform: 'inherit' }
+    value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 650, tracking: 'inherit', transform: 'inherit' }
   },
-  { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem)', lineHeight: '1.55', weight: 400, tracking: '-0.005em' } },
-  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.0625rem', lineHeight: '1.6', weight: 400, tracking: '-0.011em' } },
-  { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.75rem', lineHeight: '1.35', weight: 560, tracking: '0.08em', transform: 'uppercase' } },
-  { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.75rem, 2rem + 2.6vw, 4.25rem)', lineHeight: '1', weight: 530, tracking: '-0.03em' } },
+  { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.125rem, 1.07rem + 0.25vw, 1.3rem)', lineHeight: '1.5', weight: 400, tracking: '-0.008em' } },
+  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.0625rem', lineHeight: '1.6', weight: 400, tracking: '-0.006em' } },
+  { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.35', weight: 650, tracking: '0.01em', transform: 'none' } },
+  { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.9rem + 2.4vw, 3.75rem)', lineHeight: '1', weight: 720, tracking: '-0.035em' } },
   {
     id: 'text.button',
     label: 'Button label',
     group: 'text',
-    value: { family: body, size: '0.97rem', lineHeight: '1.2', weight: 560, tracking: '-0.005em', transform: 'none' },
+    value: { family: body, size: '1rem', lineHeight: '1.2', weight: 600, tracking: '-0.004em', transform: 'none' },
     description: "The label of every button the theme draws. Its size sets the button's size too: the padding is in em."
+  },
+  {
+    id: 'text.turn',
+    label: 'Turn weight',
+    group: 'text',
+    value: { family: display, size: 'inherit', lineHeight: 'inherit', weight: 750, tracking: 'inherit' },
+    description: 'The weight of the words a heading turns on: its second line, or anything made bold in it.'
   },
 
   // Spacing
@@ -111,45 +152,33 @@ export const VANTAGE_TOKENS: TokenDef[] = [
   { id: 'space.xl', label: 'XL', group: 'space', value: '32px' },
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
-  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(4rem, 2.9rem + 4.6vw, 7rem)' },
+  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.75rem, 2.6rem + 4.8vw, 6.5rem)' },
   {
-    id: 'space.mat',
-    label: 'Picture surround width',
+    id: 'space.detail',
+    label: 'Detail circle',
     group: 'space',
-    value: '0px',
-    description: 'How much of the surround shows on each side of a featured picture.'
+    value: 'clamp(8.25rem, 4.15rem + 18.25vw, 18.75rem)',
+    description: 'The width of the large detail circle that crosses the foot of an opening picture.'
   },
   {
-    id: 'space.sheet-margin',
-    label: 'Notebook margin',
+    id: 'space.detail-sm',
+    label: 'Small detail circle',
     group: 'space',
-    value: '0px',
-    description: 'How far the words of a featured post that opens a page stand in from its margin line. The wider it is, the more its picture tilts.'
+    value: 'clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem)',
+    description: 'The width of the detail circles on the edge of a list: services, people, plans and dates.'
   },
   {
-    id: 'space.hero',
-    label: 'Opening height',
+    id: 'space.detail-ring',
+    label: 'Detail ring',
     group: 'space',
-    value: 'clamp(2rem, 1rem + 3.9vw, 4.25rem)',
-    description: 'The room above and below the words and picture a page opens with.'
-  },
-  {
-    id: 'ratio.hero',
-    label: 'Opening picture shape',
-    group: 'container',
-    value: '8 / 7',
-    description: 'Width to height of the picture beside the words a page opens with, from desktop up.'
+    value: '6px',
+    description: 'The ring of page colour round a detail circle, which parts it from both grounds it crosses.'
   },
 
   // Containers
-  { id: 'container.reading', label: 'Reading width', group: 'container', value: '720px' },
+  { id: 'container.reading', label: 'Reading width', group: 'container', value: '640px' },
   { id: 'container.content', label: 'Content width', group: 'container', value: '1200px' },
-  { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.8rem + 2.4vw, 2.5rem)' },
-
-  // The site grid: the columns and the space between them that sections lay out on and Studio's column grid
-  // shows. Studio has no group of its own for them yet, so the count sits with the page widths and the gutter
-  // with the spacing sizes (docs/studio-gaps.md). The count is the desktop one: a section that lays out on it narrows
-  // it on tablet and phone itself, so no breakpoint rule ever overrides a site's own count.
+  { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.8rem + 2.2vw, 2.5rem)' },
   {
     id: 'grid.columns',
     label: 'Grid columns',
@@ -164,41 +193,39 @@ export const VANTAGE_TOKENS: TokenDef[] = [
     value: { token: 'space.lg' },
     description: 'The space between grid columns. Follows Large spacing until it is given a value of its own.'
   },
-
-  // Radii
-  { id: 'radius.sm', label: 'Small', group: 'radius', value: '6px' },
-  { id: 'radius.md', label: 'Medium', group: 'radius', value: '12px' },
-  { id: 'radius.lg', label: 'Large', group: 'radius', value: '22px' },
   {
-    id: 'radius.frame',
-    label: 'Picture surround corners',
-    group: 'radius',
-    value: '10px',
-    description: 'The outer corners of the surround of a featured picture, a featured post and the closing invitation.'
+    id: 'ratio.horizon',
+    label: 'Opening picture shape',
+    group: 'container',
+    value: '21 / 9',
+    description: 'Width to height of the wide picture a page opens with, from tablet up.'
   },
-  { id: 'radius.picture', label: 'Picture corners', group: 'radius', value: '10px', description: 'The corners of a picture inside its surround, and of the pictures in a gallery.' },
+
+  // Radii: square pictures and panels, a small corner on controls, true circles for the detail.
+  { id: 'radius.sm', label: 'Small', group: 'radius', value: '3px' },
+  { id: 'radius.md', label: 'Medium', group: 'radius', value: '4px' },
+  { id: 'radius.lg', label: 'Large', group: 'radius', value: '6px' },
+  { id: 'radius.picture', label: 'Picture corners', group: 'radius', value: '0px', description: 'The corners of photographs.' },
   { id: 'radius.pill', label: 'Pill', group: 'radius', value: '999px' },
   {
     id: 'radius.button',
     label: 'Button corners',
     group: 'radius',
-    value: { token: 'radius.pill' },
-    description: 'The corners of every button the theme draws. Follows Pill until it is given a value of its own.'
+    value: '4px',
+    description: 'The corners of every button the theme draws.'
   },
   {
     id: 'space.button-secondary-edge',
     label: 'Secondary button edge width',
     group: 'space',
-    value: '1px',
+    value: '1.5px',
     description: 'How thick the edge of every secondary button is. The button keeps its size: its padding gives way.'
   },
 
-  // Borders and shadows
+  // Borders and shadows: hairlines first; the only shadow is on what floats (an open menu, a dialog).
   { id: 'border.default', label: 'Standard border', group: 'border', value: '1px solid var(--so-color-border)' },
   { id: 'border.strong', label: 'Strong border', group: 'border', value: '1px solid var(--so-color-text)' },
-  { id: 'border.mat', label: 'Picture surround edge', group: 'border', value: '1px solid transparent', description: 'The line round the surround of a featured picture. None shows until it is given a color.' },
-  { id: 'shadow.frame', label: 'Picture surround', group: 'shadow', value: 'none', description: 'The one soft shadow under a featured picture.' },
-  { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 2px rgb(20 24 22 / 0.06), 0 1px 1px rgb(20 24 22 / 0.04)' },
-  { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 10px 30px -12px rgb(20 24 22 / 0.18), 0 2px 6px rgb(20 24 22 / 0.05)' },
-  { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 30px 60px -20px rgb(20 24 22 / 0.28), 0 8px 20px -8px rgb(20 24 22 / 0.12)' }
+  { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 2px rgb(20 28 36 / 0.06), 0 2px 4px -2px rgb(20 28 36 / 0.05)' },
+  { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 12px 28px -14px rgb(20 28 36 / 0.28), 0 2px 6px rgb(20 28 36 / 0.06)' },
+  { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 28px 56px -20px rgb(20 28 36 / 0.34), 0 8px 18px -8px rgb(20 28 36 / 0.12)' }
 ];

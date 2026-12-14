@@ -1,8 +1,7 @@
-/* Started from Foundation's contrast.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
 import type { ContrastPair } from '@shared/contrast';
 
 /**
- * The colours Foundation's stylesheet and components set against each other, checked against base.css.ts:
+ * The colours Vantage's stylesheet and components set against each other, checked against base.css.ts:
  * a primary button is Text on brand on Brand (Brand (strong) on hover); a light button, used on brand
  * panels, reverses them and hovers to a mix of the two; brand-coloured links and text buttons sit straight
  * on the page, cards and alternate sections; text sits on the same three; dark sections set Text on dark
@@ -45,21 +44,19 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   // A field's edge is its text at 55% (the contact form's and the shop search's), its only boundary at rest: 3:1.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `field-edge-${bg.slice(6)}`, use: `Edges of fields on ${label}`, fg: 'color.text', bg, opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
-  // Text on the picture surround: a featured post's card, and a hero on a soft background, which takes its color.
-  { id: 'mat-text', use: 'Text on the picture surround', fg: 'color.text', bg: 'color.mat', state: 'rest', group: 'text' },
-  { id: 'mat-muted', use: 'Quiet text on the picture surround', fg: 'color.text', bg: 'color.mat', opacity: 0.82, state: 'rest', group: 'text', fixable: false },
-  // A form on it: a form block's Picture surround tone.
-  { id: 'mat-field-edge', use: 'Edges of fields on the picture surround', fg: 'color.text', bg: 'color.mat', opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
-  { id: 'mat-brand', use: 'Brand-colored labels on the picture surround', fg: 'color.brand', bg: 'color.mat', state: 'rest', group: 'brand-text', fixable: false },
-  { id: 'mat-focus', use: 'Keyboard focus outline on the picture surround', fg: 'color.focus', bg: 'color.mat', state: 'rest', group: 'focus', fixable: false, min: 3 },
-  // The Business strips and invitation use the soft surround as a ground. The worktop is drawn in the same two
-  // colours in every look. Notebook rules are optional decoration and may be transparent.
-  { id: 'mat-soft-text', use: 'Text on the soft picture surround', fg: 'color.text', bg: 'color.mat-soft', state: 'rest', group: 'text' },
-  { id: 'mat-soft-brand', use: 'Links and actions on the soft picture surround', fg: 'color.brand', bg: 'color.mat-soft', state: 'rest', group: 'brand-text', fixable: false },
-  { id: 'mat-soft-focus', use: 'Keyboard focus outline on the soft picture surround', fg: 'color.focus', bg: 'color.mat-soft', state: 'rest', group: 'focus', fixable: false, min: 3 },
-  { id: 'mat-drawing', use: 'Details on the worktop drawing', fg: 'color.mat-soft', bg: 'color.mat-strong', state: 'rest', group: 'drawing', fixable: false, min: 3 },
-  // The concertina's shaded folds are a step darker than the accent behind the other stages (patterns/drawn.ts).
-  { id: 'fold-text', use: 'Text on the shaded folds of the process pattern', fg: 'color.inverse', bg: { mix: ['color.accent', 90, 'color.inverse'] }, state: 'rest', group: 'fold', fixable: false },
+  // The directory: a name on the mist column, a link or price beside it on white (the grounds above cover them).
+  // The detail disc carries a fact or an arrow in its own ink.
+  { id: 'disc-text', use: 'Facts in a detail disc', fg: 'color.on-disc', bg: 'color.disc', state: 'rest', group: 'disc' },
+  // Filter pills and carousel steps: their resting edge is their text at 56%, 3:1 on every ground they stand on.
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `control-edge-${bg.slice(6)}`, use: `Edges of filters and carousel steps on ${label}`, fg: 'color.text', bg, opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 })),
+  { id: 'dark-control-edge', use: 'Edges of carousel steps in dark sections', fg: 'color.accent', bg: 'color.inverse', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
+  { id: 'dark-filter-edge', use: 'Edges of filters in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
+  { id: 'brand-control-edge', use: 'Edges of filters and carousel steps on action blue', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
+  // The navigation band: its links, the light-blue current page and focus ring on it, and the footer, which is charcoal.
+  { id: 'band-text', use: 'Menu links on the navigation band', fg: 'color.on-band', bg: 'color.band', state: 'rest', group: 'band' },
+  { id: 'band-quiet', use: 'Quiet menu text on the navigation band', fg: 'color.on-band', bg: 'color.band', opacity: 0.78, state: 'rest', group: 'band' },
+  { id: 'band-accent', use: 'The current page and marks on the navigation band', fg: 'color.accent', bg: 'color.band', state: 'rest', group: 'band', fixable: false },
+  { id: 'band-focus', use: 'Keyboard focus outline on the navigation band', fg: 'color.accent', bg: 'color.band', state: 'rest', group: 'focus', fixable: false, min: 3 },
   { id: 'dark-field-text', use: 'Answers in fields on dark sections', fg: 'color.on-inverse', bg: darkField, state: 'rest', group: 'dark-text' },
   { id: 'dark-field-edge', use: 'Edges of fields in dark sections', fg: 'color.on-inverse', bg: darkField, opacity: 0.45, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
   { id: 'dark-field-error-edge', use: 'Error outline against the field in dark sections', fg: 'color.error-on-inverse', bg: darkField, state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
@@ -71,9 +68,9 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   // A secondary button's edge on brand and dark grounds is their text mixed into the ground (base.css.ts SURFACES).
   { id: 'brand-secondary-edge', use: 'Secondary button edges on the brand color', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.56, state: 'rest', group: 'secondary-button-edge', fixable: false, min: 3 },
   { id: 'dark-secondary-edge', use: 'Secondary button edges in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.52, state: 'rest', group: 'secondary-button-edge', fixable: false, min: 3 },
-  { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
-  { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
-  { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
+  { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.accent', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
+  { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.accent', 84, 'color.on-inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
+  { id: 'dark-accent', use: 'Light-blue links and labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
