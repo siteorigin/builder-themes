@@ -344,15 +344,6 @@
 			"type": "boolean",
 			"label": "Pair short fields",
 			"default": true,
-			"conditionalDefaults": [
-				{
-					"when": {
-						"axis": "layout",
-						"equals": "letter"
-					},
-					"value": false
-				}
-			],
 			"group": "Layout",
 			"description": "Set short answers side by side when the form has room. Longer answers keep a whole row."
 		},
