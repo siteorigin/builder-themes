@@ -55,7 +55,9 @@ const CASES = [
   { name: 'a plan among others upright', shot: PLANS, screen: UPRIGHT, min: { width: 360, height: 320 } },
   { name: 'the garden on a desktop', shot: GARDEN, screen: DESKTOP, min: { width: 1000, height: 666 } },
   { name: 'a photo alone on a tablet', shot: PHOTO, screen: TABLET, min: { width: 960, height: 640 } },
-  { name: 'the garden in a short window', shot: GARDEN, screen: SHORT_WINDOW, min: { width: 350, height: 233 } }
+  { name: 'the garden in a short window', shot: GARDEN, screen: SHORT_WINDOW, min: { width: 350, height: 233 } },
+  { name: 'a photo alone in a short window', shot: PHOTO, screen: SHORT_WINDOW, min: { width: 380, height: 253 } },
+  { name: 'the garden on a tablet', shot: GARDEN, screen: TABLET, min: { width: 860, height: 573 } }
 ];
 
 /** Whether Close and the arrows sit beside the photo: a gallery from 7:5, a photo alone from 3:2. */
@@ -166,6 +168,9 @@ describe('the full-size image viewer', () => {
           if (dir === 'ltr' ? m.close.left < c.screen.width / 2 : m.close.right > c.screen.width / 2) problems.push(`${name}: Close is not at the end`);
           const wide = beside(c);
           if (wide && !(m.close.right <= p.left || m.close.left >= p.right)) problems.push(`${name}: Close is not beside the photo`);
+          // Otherwise Close has its own row above the photo, and the arrows theirs below it.
+          if (!wide && m.close.bottom > p.top + 0.5) problems.push(`${name}: Close is not above the photo`);
+          if (!wide && m.previous && m.previous.top < (m.caption?.bottom ?? p.bottom) - 0.5) problems.push(`${name}: the arrows are not below the photo`);
           // The photo and its caption read as one with the arrows: with the arrows below, they rest on them; with the
           // arrows at the sides, they sit centred between them. A photo alone, with neither, is centred in its room.
           const group = { top: p.top, bottom: m.caption?.bottom ?? p.bottom };
