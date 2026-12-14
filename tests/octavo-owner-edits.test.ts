@@ -165,7 +165,7 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     const s = applyOperations(start, [
       { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: rooms.id, prop: 'topic', value: 'Spaces' }
     ]).state;
-    const hint = 'No story here is filed first under “Spaces”.';
+    const hint = 'No story after the first 7 is filed first under “Spaces”';
     expect(lists(await home(s))).toHaveLength(2);
     expect(await home(s)).not.toContain(hint);
     expect(await home(s, true)).toContain(hint);

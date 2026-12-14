@@ -92,7 +92,8 @@
 		return most > 0 ? kept.slice(0, most) : kept;
 	});
 	// A topic is matched by its name, so renaming it in Content empties the section: in Edit it says why, where stories
-	// were left after skipping but none is filed first under the name given. A published page shows nothing of it.
+	// were left after skipping but none is filed first under the name given (renamed, or every one of its stories is
+	// already higher up the page). A published page shows nothing of it.
 	const unmatched = $derived(so_editing && has(topic) && entries.length === 0 && afterSkip.length > 0);
 	/**
 	 * Each story's headline sits one level below the section's heading (Heading 6 at most), so the outline skips none;
@@ -335,7 +336,7 @@
 					</div>
 				{/if}
 			{:else if unmatched}
-				<p class="posts__empty">No story here is filed first under “{topic}”. Check the topic’s name under Then only this topic.</p>
+				<p class="posts__empty">No story after the first {skip} is filed first under “{topic}”, so this section is left off the page. If the topic has a new name, give it under Then only this topic.</p>
 			{:else if has(emptyText)}
 				<!-- Nothing to list yet: a plain line in the list's place. A lead group with no heading of its own gives it the
 				     heading's level, so a front page whose collection is still empty keeps its one main heading. -->
