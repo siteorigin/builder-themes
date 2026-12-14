@@ -4,6 +4,8 @@
 	 * their labels above them, each control a plain box with 4 px corners a fingertip tall (or an underline), short
 	 * answers paired side by side on a wide form, an optional privacy notice and a 48 px primary send button. A form
 	 * that is not yet connected says so plainly in a panel under the button, and its button shows it cannot send.
+ * Direct ways to reach the business (an email address, a phone number) sit in the introduction: while the form cannot
+ * send they are its answer, set large and bold before the fields; once it can, a quiet line under the introduction.
 	 *
 	 * Its behaviour is the contract's, and Studio reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -25,6 +27,7 @@
 	import SoImage from '../runtime/Image.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
@@ -42,6 +45,8 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		directHeading = '',
+		direct = [],
 		fieldStyle = 'boxed',
 		pairFields = true,
 		messageRows = 5,
@@ -122,6 +127,14 @@
 		close();
 		return out;
 	});
+
+	// The ways to reach the business without the form, each with words to show and somewhere to go.
+	const directLinks = $derived((Array.isArray(direct) ? direct : []).filter((item) => has(item?.label)));
+	// An email address breaks only before its @, never a letter at a time.
+	const breakAt = (label) => {
+		const at = String(label).indexOf('@');
+		return at > 0 ? [String(label).slice(0, at), String(label).slice(at)] : [String(label)];
+	};
 
 	// The line under the form: why it cannot send yet, or how sending went.
 	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
@@ -483,7 +496,7 @@
 	data-appear-stagger={so_stagger}
 >
 	<div class={['so-form__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if has(eyebrow) || has(heading) || has(lead) || directLinks.length}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
@@ -497,6 +510,16 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if directLinks.length}
+					<div class={['so-form__direct', !ready && 'so-form__direct--answer', so_o?.direct]}>
+						{#if has(directHeading)}<p data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</p>{/if}
+						<ul class="so-form__direct-list">
+							{#each directLinks as item (item.id)}
+								<li><SoLink link={item.link} appearance="plain" class="so-form__direct-link" data-so-text={so_text?.('direct.label', item.id)}>{#each breakAt(item.label) as piece, i (i)}{#if i}<wbr />{/if}{piece}{/each}</SoLink></li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
 			</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
@@ -658,6 +681,30 @@
 	.so-form__eyebrow { margin: 0; color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	.so-form__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.so-form__lead { margin: 0; max-width: 30em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+
+	/* The direct ways in: a quiet line under the introduction, or, while the form cannot send, the answer itself. */
+	.so-form__direct { display: flex; flex-direction: column; gap: var(--so-space-2xs); margin-block-start: var(--so-space-sm); }
+	.so-form__direct-heading { margin: 0; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	.so-form__direct-list { display: flex; flex-direction: column; gap: var(--so-space-2xs); margin: 0; padding: 0; list-style: none; }
+	:global(.so-form__direct-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		overflow-wrap: normal;
+	}
+	:where(.so-form__direct--answer) .so-form__direct-heading { color: inherit; font-size: var(--so-text-body-size); }
+	:where(.so-form__direct--answer) :global(.so-form__direct-link) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-turn-weight, 750);
+		line-height: 1.2;
+		letter-spacing: var(--so-text-h3-tracking);
+	}
 
 	/* The form: two columns that short answers share, everything else across both. */
 	.so-form__body { container: so-form-body / inline-size; display: flex; flex-direction: column; gap: var(--so-space-md); min-width: 0; }

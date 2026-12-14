@@ -74,6 +74,39 @@
 			"sampleDefault": true,
 			"maxLength": 520
 		},
+		"directHeading": {
+			"type": "string",
+			"label": "Direct contact heading",
+			"default": "",
+			"group": "Text",
+			"maxLength": 80,
+			"description": "A few words over the direct ways to reach you, such as “Or write to us”."
+		},
+		"direct": {
+			"type": "list",
+			"label": "Direct contact",
+			"itemLabel": "Way to reach you",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Text shown",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 4,
+			"titleField": "label",
+			"group": "Text",
+			"description": "An email address or phone number beside the form. While the form is not connected to a form service these are its answer, shown large before the fields; once it is, a quiet line under the introduction."
+		},
 		"fields": {
 			"type": "list",
 			"label": "Fields",
@@ -519,6 +552,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"direct": {
+			"nodeId": "direct",
+			"label": "Direct contact",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"form": {
