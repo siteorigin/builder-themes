@@ -16,6 +16,7 @@ import { applyOperations } from '@pipeline/apply';
 import { TENURE_PACK } from '../themes/tenure';
 import { renderCases } from '../scripts/capture-project';
 import { loadedRelease } from './helpers/release';
+import { siteWithPages } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -191,4 +192,45 @@ describe('a service’s fee, and the page that explains it', () => {
     const md = pageMarkdown(s, fees);
     expect(md).toContain(`**${plan.label}**\n\n£1,800\n\n${QUALIFIED}`);
   }, 120_000);
+});
+
+describe('what a fee or a figure says in Markdown, as the section shows it', () => {
+  /** A blank Tenure site with one fresh section on Home, and its Markdown after `edits`. */
+  function section(componentId: string, edits: (o: { owner: { kind: 'page'; id: string }; nodeId: string; node: InstanceNode }) => Parameters<typeof applyOperations>[1]) {
+    let s = siteWithPages('tenure', []);
+    const owner = { kind: 'page' as const, id: s.site.homePageId };
+    s = applyOperations(s, [{ type: 'node.insert', owner, componentId }]).state;
+    const nodeId = s.pages[owner.id].rootIds.at(-1)!;
+    const before = pageMarkdown(s, owner.id);
+    s = applyOperations(s, edits({ owner, nodeId, node: s.pages[owner.id].nodes[nodeId] as InstanceNode })).state;
+    return { before, after: pageMarkdown(s, owner.id) };
+  }
+
+  it('writes a menu item’s period only beside its price', () => {
+    const { before, after } = section('pricing.menu', ({ owner, nodeId, node }) => {
+      const [item] = node.props.items as { id: string }[];
+      return [
+        { type: 'instance.setProp', owner, nodeId, prop: 'items', itemId: item.id, field: 'period', value: 'each review' },
+        { type: 'instance.setProp', owner, nodeId, prop: 'items', itemId: item.id, field: 'price', value: '' }
+      ];
+    });
+    expect(before).toContain('£650');
+    expect(after).not.toContain('£650');
+    expect(after).not.toContain('each review');
+    expect(after).toContain('Pension transfer review');
+  });
+
+  it('leaves the pay row out when the year hides it', () => {
+    const { before, after } = section('data.months', ({ owner, nodeId }) => [{ type: 'instance.setProp', owner, nodeId, prop: 'showPay', value: false }]);
+    const pay = 'The employer pays to the end of May and again from November.';
+    expect(before).toContain(pay);
+    expect(after).not.toContain(pay);
+  });
+
+  it('leaves written amounts out when the pots are shown as percentages', () => {
+    const { before, after } = section('data.levels', ({ owner, nodeId }) => [{ type: 'instance.setProp', owner, nodeId, prop: 'usePercentages', value: true }]);
+    expect(before).toContain('£20,000');
+    expect(after).not.toContain('£20,000');
+    expect(after).toContain('Before');
+  });
 });
