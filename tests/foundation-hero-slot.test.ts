@@ -176,7 +176,11 @@ describe('the Supporting block in Foundation’s Split hero', () => {
     }
     expect((node(switched, owner.id, factsId).props.items as { id: string }[]).map((i) => i.id)).toEqual(['fact-2', 'fact-1']);
     const page = await html(switched, owner.id);
-    expect(page).toMatch(/class="hero__content[^"]*">[\s\S]*https:\/\/example\.com\/studio[\s\S]*class="hero__supplement[^"]*">[\s\S]*Two hours[\s\S]*Fixed fee/);
+    // The block is the buttons' next sibling, so inside the copy column, after both of them, without a browser.
+    const actions = /<div class="hero__actions[^"]*">((?:(?!<\/?div\b)[\s\S])*)<\/div>\s*<div class="hero__supplement[^"]*">/.exec(page);
+    expect(actions, 'the block straight after the buttons').not.toBeNull();
+    expect(actions![1]).toMatch(/href="https:\/\/example\.com\/book"[\s\S]*Book a visit[\s\S]*href="https:\/\/example\.com\/studio"[\s\S]*See the studio/);
+    expect(page.slice(page.indexOf('class="hero__supplement'))).toMatch(/Two hours[\s\S]*Fixed fee[\s\S]*\$350, fixed/);
   });
 
   it('serves a page as plain HTML with a block that needs no scripts, and keeps the scripts one needs', async () => {
