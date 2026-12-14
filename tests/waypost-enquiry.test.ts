@@ -133,6 +133,42 @@ describe('a Waypost action’s link', () => {
   });
 });
 
+describe('a Waypost action’s carried address', () => {
+  const SENDERS = ['listing.room', 'listing.house', 'listing.unit', 'trip.route', 'booking.panel'];
+  /** Each sender's own `carrying`, from its source. */
+  const helpers = SENDERS.map((id) => {
+    const source = sourceOf(id);
+    const start = source.indexOf('\tfunction carrying(link, about, words) {');
+    const end = source.indexOf('\n\t}\n', start);
+    return [id, start < 0 || end < 0 ? '' : source.slice(start, end + 4)] as const;
+  });
+
+  it.each(helpers)('%s keeps the link’s own query and anchor, and replaces answers it already carried', (_id, code) => {
+    expect(code).not.toBe('');
+    const carrying = new Function(`${code}\nreturn carrying;`)() as (link: unknown, about: unknown, words: unknown) => { href?: string } | null;
+    const href = (link: string, about: unknown = 'Quay Two', words: unknown = 'Enquire') => carrying({ href: link }, about, words)?.href;
+    expect(href('/enquire/')).toBe('/enquire/?waypost-about=Quay+Two&waypost-ask=Enquire');
+    expect(href('/enquire/?')).toBe('/enquire/?waypost-about=Quay+Two&waypost-ask=Enquire');
+    expect(href('/enquire/?ref=a%20b&')).toBe('/enquire/?ref=a%20b&waypost-about=Quay+Two&waypost-ask=Enquire');
+    // A value ending in "?" stays its own, and a "?" in the anchor is the anchor's.
+    expect(href('/find/?q=what?#top?x')).toBe('/find/?q=what?&waypost-about=Quay+Two&waypost-ask=Enquire#top?x');
+    expect(href('/enquire/?waypost-about=Quay+One&x=1&waypost-ask#form')).toBe('/enquire/?x=1&waypost-about=Quay+Two&waypost-ask=Enquire#form');
+    expect(href('/enquire/', 'Harbour & Hill #2 + café', '')).toBe('/enquire/?waypost-about=Harbour+%26+Hill+%232+%2B+caf%C3%A9');
+    // Nothing to carry, or nowhere of the site's to carry it.
+    for (const link of ['https://booking.example/x', '//other.example/x', '#form', 'mailto:a@b.example']) expect(href(link)).toBe(link);
+    expect(href('/enquire/', '  ')).toBe('/enquire/');
+    expect(href('/enquire/', { title: 'Quay Two' })).toBe('/enquire/');
+    expect(carrying({ href: '/files/plan.pdf', download: 'plan.pdf' }, 'Quay Two', 'Enquire')?.href).toBe('/files/plan.pdf');
+    expect(carrying(null, 'Quay Two', 'Enquire')).toBeNull();
+    const editing = { type: 'page', target: 'pg_book' };
+    expect(carrying(editing, 'Quay Two', 'Enquire')).toBe(editing);
+  });
+
+  it('is the same code in every sender', () => {
+    expect(new Set(helpers.map(([, code]) => code)).size).toBe(1);
+  });
+});
+
 // The form's carrying code, from its source: what it needs of the component, then from `const CARRIED` to the end of `carry`.
 const formSource = sourceOf('contact.form');
 const slice = (from: string, to: string) => {

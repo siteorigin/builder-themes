@@ -79,10 +79,11 @@
 		if (typeof about !== 'string' || !about.trim() || !href.startsWith('/') || href.startsWith('//') || link.download) return link;
 		const carried = new URLSearchParams({ 'waypost-about': about.trim() });
 		if (typeof words === 'string' && words.trim()) carried.set('waypost-ask', words.trim());
-		// After any query the link already has, as it is written, and before its place on the page.
+		// After the link's own query as it is written, less any answers it already carried, and before its place on the page.
 		const at = href.includes('#') ? href.indexOf('#') : href.length;
-		const path = href.slice(0, at);
-		return { ...link, href: path + (path.includes('?') ? (path.endsWith('?') || path.endsWith('&') ? '' : '&') : '?') + carried + href.slice(at) };
+		const [path, query = ''] = href.slice(0, at).split(/\?(.*)/s);
+		const kept = query.split('&').filter((pair) => pair && !/^waypost-(?:about|ask)(?:=|$)/.test(pair));
+		return { ...link, href: path + '?' + [...kept, String(carried)].join('&') + href.slice(at) };
 	}
 	const carried = $derived(carrying(actionLink, actionAbout, actionLabel));
 </script>
