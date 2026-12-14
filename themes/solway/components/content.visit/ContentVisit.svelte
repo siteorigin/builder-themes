@@ -249,9 +249,10 @@
 	.visit__inner:where(.visit--layout-phrase > *) {
 		gap: var(--so-space-xl);
 	}
+	/* In a narrow column a host's large heading size could split a word of an ending: the column caps it. */
 	:is(.visit__heading, .visit__title):where(.visit--layout-phrase *) {
 		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-h1-size);
+		font-size: min(var(--so-text-h1-size), 14cqi);
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -301,7 +302,7 @@
 			grid-column: 2;
 		}
 		:is(.visit__heading, .visit__title):where(.visit--layout-phrase *) {
-			font-size: var(--so-text-display-size);
+			font-size: min(var(--so-text-display-size), 10cqi);
 			line-height: var(--so-text-display-line-height);
 		}
 		.visit__list:where(.visit--layout-phrase *) {

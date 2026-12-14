@@ -40,7 +40,8 @@
 		const value = Number(length[1]) * (length[3] ? 60 : 1);
 		return Number.isFinite(value) && value > 0 ? value : 0;
 	}
-	const bare = (fee) => /^\d+(?:\.\d+)?$/.test(digits(fee));
+	/** A number, or a range of two, written with no unit of its own, takes the shared word. */
+	const bare = (fee) => /^\d+(?:\.\d+)?(?:\s*[-–—]\s*\d+(?:\.\d+)?)?$/.test(digits(fee));
 	const intro = $derived(has(heading) || has(lead));
 	const shown = $derived((Array.isArray(fees) ? fees : []).filter((fee) => has(fee?.name) || has(fee?.price)));
 	const most = $derived(Math.max(1, ...shown.map(duration)));

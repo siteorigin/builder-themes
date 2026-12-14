@@ -87,6 +87,8 @@ describe('Solway’s fees walk after a fee is revised', () => {
     // Only the bare number takes the shared word.
     expect(html).toMatch(/>40<\/span> minutes/);
     expect(html).not.toMatch(/30<\/span> minutes/);
+    // A range of plain numbers is not drawn, but takes the shared word like a number.
+    expect(await draw('pricing.walk', fixture('pricing.walk', 'physio-fee-edited'))).toMatch(/>30–40<\/span> minutes/);
     // A word for minutes the owner chose also counts as the unit.
     expect(walkRows(await draw('pricing.walk', { props: { heading: '', minutesLabel: 'Minuten', fees: fees(['30 Minuten', '60']) } }))).toEqual([
       { minutes: '30 Minuten', line: true, at: 0.5 },
