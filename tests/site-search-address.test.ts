@@ -275,6 +275,7 @@ describe.each(sources)("%s's site search", (theme, file) => {
     await page.locator('input[type="search"]').fill('shelter');
     await page.locator('input[type="search"]').press('Enter');
     expect(await address(page)).toEqual(onScreen('shelter'));
+    expect(new URL(page.url()).pathname, 'the path asked for stays').toBe('/search/index.html');
     expect(await page.evaluate(() => history.state)).toEqual({ kept: true });
     expect(errors).toEqual([]);
   });
