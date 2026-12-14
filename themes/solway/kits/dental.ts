@@ -598,6 +598,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             after: [b.place('block.callout', {
               icon: 'accessibility',
               heading: 'A little more time?',
+              headingLevel: 'h2',
               text: 'If you’d like to look around before you sit in the chair, tell us when you ask for a time.',
               actionLabel: 'Questions about a first visit',
               actionLink: pageLink('faqs')
@@ -818,6 +819,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             icon: 'info',
             eyebrow: '',
             heading: 'Between appointments',
+            headingLevel: 'h2',
             text: `If you have a problem between appointments, call the practice during opening hours on ${PHONE} and tell the team it is urgent. Outside opening hours, listen to the answerphone message for what to do. For anything that feels like a medical emergency, contact your local emergency services.`,
             actionLabel: `Call ${PHONE}`,
             actionLink: PHONE_LINK
