@@ -23,7 +23,7 @@ import { resolveRefs } from '@engine/theme-content';
 import { STYLES_DIR, generateProject } from '@generator/index';
 import { applyOperations } from '@pipeline/apply';
 import { provisionalSamples } from '@pipeline/site-kits';
-import { validateState } from '@pipeline/validate';
+import { blocksSaving, introducedDiagnostics, validateState } from '@pipeline/validate';
 import { readState, stateToDocs } from '@builder/main/project/documents';
 import type { EditOperation } from '@shared/ops';
 import type { InstanceNode, ProjectState } from '@shared/types';
@@ -34,6 +34,8 @@ import { renderCases, type Case, type Fixture } from './capture-project';
 const ORIGIN = 'http://owner-edits.local';
 /** Narrower screens are opened with touch emulated, as scripts/capture.ts photographs a phone. */
 export const TOUCH_UNDER = 600;
+
+const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 /** The component as placed on a case's page, before the case's edits: what an edit needs to name. */
 export interface Placed {
@@ -101,18 +103,18 @@ export async function ownerEditProject<M>(root: string, subject: OwnerEditSubjec
   const props = resolveRefs(state, source, { ...fixture.props, ...subject.start.props }, {}) as Record<string, unknown>;
   const variants = { ...fixture.variants, ...subject.start.variants };
   const cases: Case[] = [];
-  const errorsOf = (s: ProjectState) => new Set(validateState(s, { sectionLinks: false }).flatMap((d) => (d.severity === 'error' ? [`${d.code}: ${d.message}`] : [])));
-  // Each edit as the editor sends it: refused whole, or applied; and one that brings in an error the app would not save
-  // is refused here too, even if a later edit would clear it.
+  const saving = (s: ProjectState) => validateState(s, { sectionLinks: false }).filter(blocksSaving);
+  // Each edit as the editor sends it: refused whole, or applied; and one that brings in a problem the app refuses a
+  // change for is refused here too, even if a later edit would clear it.
   const apply = (ops: () => EditOperation[], label: string) => {
-    const before = errorsOf(state);
+    const before = state;
     try {
       state = applyOperations(state, ops()).state;
     } catch (error) {
-      throw new Error(`${label}: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(`${label}: ${message(error)}`);
     }
-    const added = [...errorsOf(state)].filter((e) => !before.has(e));
-    if (added.length) throw new Error(`${label}: the edit brings in errors: ${added.join(' ')}`);
+    const added = introducedDiagnostics(saving(before), saving(state));
+    if (added.length) throw new Error(`${label}: the edit brings in errors: ${added.map((d) => d.message).join(' ')}`);
   };
   for (const [i, c] of subject.cases.entries()) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(c.name) || subject.cases.findIndex((o) => o.name === c.name) !== i) throw new Error(`${where(subject, host, c.name)}: not a plain, unique case name.`);
@@ -151,17 +153,18 @@ export async function ownerEditProject<M>(root: string, subject: OwnerEditSubjec
   return { state: reloaded, cases };
 }
 
-/**
- * What a blank site on `themeId` is drawn with: the token declarations in its tokens.css (without the font faces,
- * which follow the site's content), and its base styles, theme.css, whole.
- */
-function siteSheets(themeId: string): { tokens: string[]; theme: string } {
-  const files = generateProject(createStarterState('blank', 'Owner Edits', false, themeId));
-  const tokens = [...new Set((files.get(`${STYLES_DIR}/tokens.css`) ?? '').match(/--so-[\w-]+\s*:[^;{}]+;/g) ?? [])];
-  return { tokens, theme: files.get(`${STYLES_DIR}/theme.css`) ?? '' };
-}
+/** CSS as compared here: without its font faces, which follow the site's content, and with its spacing collapsed. */
+const sheetText = (css: string) =>
+  css
+    .replace(/@font-face\s*\{[^}]*\}/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
-const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
+/** What a blank site on `themeId` is drawn with: its tokens.css and its base styles, theme.css, each whole. */
+function siteSheets(themeId: string): { tokens: string; theme: string } {
+  const files = generateProject(createStarterState('blank', 'Owner Edits', false, themeId));
+  return { tokens: sheetText(files.get(`${STYLES_DIR}/tokens.css`) ?? ''), theme: sheetText(files.get(`${STYLES_DIR}/theme.css`) ?? '') };
+}
 
 /**
  * Places, edits, reloads and renders each case on `host`, opens each page at every width its expectations name, and
@@ -174,7 +177,7 @@ export async function checkOwnerEdits<M>(root: string, browser: Browser, subject
   const problems: string[] = [];
   // The pages draw with the host's tokens and base styles, and never the source theme's own stylesheet.
   const own = siteSheets(hostId);
-  if (!own.tokens.length || !own.theme) throw new Error(`${hostId}: a blank site is generated without its tokens or base styles.`);
+  if (!own.tokens || !own.theme) throw new Error(`${hostId}: a blank site is generated without its tokens or base styles.`);
   const foreign = sourceId === hostId ? undefined : siteSheets(sourceId).theme;
   // Only a source stylesheet the host's own does not already contain can tell the two apart.
   const telling = foreign && !own.theme.includes(foreign) ? foreign : undefined;
@@ -189,20 +192,29 @@ export async function checkOwnerEdits<M>(root: string, browser: Browser, subject
     contexts.mouse = await browser.newContext(options);
     contexts.touch = await browser.newContext({ ...options, hasTouch: true });
     for (const [i, c] of project.cases.entries()) {
-      const html = rendered.html(i);
-      const missingTokens = own.tokens.filter((t) => !html.includes(t));
-      if (missingTokens.length || !html.includes(own.theme))
-        problems.push(`${where(subject, hostId, c.name)}: the page is not drawn with ${hostId}'s ${missingTokens.length ? `tokens (${missingTokens.slice(0, 3).join(' ')})` : 'base styles'}.`);
-      if (telling && html.includes(telling)) problems.push(`${where(subject, hostId, c.name)}: the page loads ${sourceId}'s stylesheet.`);
+      const html = ((): string | undefined => {
+        try {
+          return rendered.html(i);
+        } catch (error) {
+          problems.push(`${where(subject, hostId, c.name)}: the page read back does not render: ${message(error)}`);
+          return undefined;
+        }
+      })();
+      if (html === undefined) continue;
+      const drawn = sheetText(html);
+      for (const [sheet, name] of [[own.tokens, 'tokens'], [own.theme, 'base styles']] as const)
+        if (!drawn.includes(sheet)) problems.push(`${where(subject, hostId, c.name)}: the page is not drawn with ${hostId}'s ${name}.`);
+      if (telling && drawn.includes(telling)) problems.push(`${where(subject, hostId, c.name)}: the page loads ${sourceId}'s stylesheet.`);
       const expect = subject.cases[i].expect;
       const widths = [...new Set(expect.flatMap((e) => e.widths))].sort((a, b) => a - b);
       for (const width of widths) {
-        // A page of its own for each width, so every request it makes is its own.
-        const page = await contexts[width < TOUCH_UNDER ? 'touch' : 'mouse']!.newPage();
         const missing = new Set<string>();
         const elsewhere = new Set<string>();
         let measured: { value: M } | undefined;
+        let page: Page | undefined;
         try {
+          // A page of its own for each width, so every request it makes is its own.
+          page = await contexts[width < TOUCH_UNDER ? 'touch' : 'mouse']!.newPage();
           await page.route('**/*', async (route) => {
             const url = new URL(route.request().url());
             // Nothing outside the site is fetched; anything the page asks of another site is reported.
@@ -227,7 +239,7 @@ export async function checkOwnerEdits<M>(root: string, browser: Browser, subject
         } catch (error) {
           problems.push(`${where(subject, hostId, c.name, width)}: the page could not be opened and measured: ${message(error)}`);
         } finally {
-          await page.close();
+          await page?.close().catch(() => undefined);
         }
         if (!measured) continue;
         if (missing.size) problems.push(`${where(subject, hostId, c.name, width)}: the page asked for files the site does not have: ${[...missing].join(', ')}.`);

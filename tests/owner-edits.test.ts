@@ -70,9 +70,11 @@ const below = (a: Box, b: Box) => a.height > 0 && b.height > 0 && b.top >= a.bot
 
 /**
  * Helpers every page measure starts with. `legible` reads after the boxes are taken, since it scrolls: it finds each
- * line of an element's words (the screen-reader-only ones aside), requires the line inside `within` from side to side,
- * scrolls it into view and requires the element itself under the line's middle, so words that are clipped, covered,
- * hidden, cut off by a box around them or set to let the pointer through fail. It returns what is wrong, or ''.
+ * line of an element's words (the screen-reader-only ones aside), requires the line inside `within` from side to side
+ * and its middle inside it from top to bottom (glyphs may rise above or hang below a tight line height), scrolls it
+ * into view and requires the element itself under the line's middle, so words that are clipped, covered, hidden, cut
+ * off by a box around them or set to let the pointer through fail. It returns what is wrong, or ''. `reachable` asks
+ * the same of a control's middle and of points just inside each of its edges, so its whole box takes a press.
  */
 const HELPERS = `
   const box = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
@@ -94,15 +96,23 @@ const HELPERS = `
         into(range.getClientRects()[i]);
         const r = range.getClientRects()[i];
         const w = (within || el).getBoundingClientRect();
-        if (r.left < w.left - 1 || r.right > w.right + 1) return 'spills out of its box';
+        if (r.left < w.left - 1 || r.right > w.right + 1 || r.top + r.height / 2 < w.top || r.top + r.height / 2 > w.bottom) return 'spills out of its box';
         const hit = document.elementFromPoint(...centre(r));
         if (!hit || !el.contains(hit)) return 'hidden, cut off or covered';
       }
     }
     return '';
   };
-  // Whether a pointer at the middle of the element reaches it, once it is scrolled into view.
-  const reachable = (el) => { if (!el) return false; into(el.getBoundingClientRect()); const hit = document.elementFromPoint(...centre(el.getBoundingClientRect())); return !!hit && el.contains(hit); };
+  const reachable = (el) => {
+    if (!el) return false;
+    into(el.getBoundingClientRect());
+    const r = el.getBoundingClientRect();
+    const [x, y] = centre(r);
+    const inset = Math.min(3, r.width / 4, r.height / 4);
+    return [[x, y], [x, r.top + inset], [x, r.bottom - inset], [r.left + inset, y], [r.right - inset, y]].every(([px, py]) => { const hit = document.elementFromPoint(px, py); return !!hit && el.contains(hit); });
+  };
+  // Whether nothing between the element and \`until\` makes it fully transparent.
+  const opaque = (el, until) => { for (let e = el; e && e !== until; e = e.parentElement) if (getComputedStyle(e).opacity === '0') return false; return true; };
   const overflow = Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth);
 `;
 const measure = <M>(body: string) => (page: Page) => page.evaluate(`(() => {${HELPERS}${body}})()`) as Promise<M>;
@@ -115,7 +125,7 @@ const smallTarget = (link: { width: number; height: number } | null | undefined,
 interface Plan {
   shown: boolean;
   box: Box;
-  pictures: Array<{ alt: string; loaded: boolean; shown: boolean }>;
+  pictures: Array<{ alt: string; src: string; loaded: boolean; shown: boolean }>;
   plates: number;
   plaqueShown: boolean;
   name: string;
@@ -157,7 +167,7 @@ const measureSheet = measure<Sheet>(`
       return {
         shown: shown(panel),
         box: box(panel),
-        pictures: [...panel.querySelectorAll('img')].map((img) => ({ alt: img.alt, loaded: img.complete && img.naturalWidth > 0, shown: shown(img) })),
+        pictures: [...panel.querySelectorAll('img')].map((img) => ({ alt: img.alt, src: img.currentSrc, loaded: img.complete && img.naturalWidth > 0, shown: shown(img) && opaque(img, root) })),
         plates: panel.querySelectorAll('.floorplan__plate').length,
         plaqueShown: shown(panel.querySelector('.floorplan__plaque')),
         name: (panel.querySelector('.floorplan__name') || { textContent: '' }).textContent.trim(),
@@ -226,6 +236,7 @@ const bothDrawings = (m: Sheet, width: number) => [
     (p.pictures.length !== 1 || !p.pictures[0].loaded || !p.pictures[0].shown) && `plan ${i + 1}'s drawing is not shown (${JSON.stringify(p.pictures)})`,
     p.pictures[0] && p.pictures[0].alt !== PLAN_ALTS[i] && `plan ${i + 1} shows the picture ${JSON.stringify(p.pictures[0].alt)}`
   ]),
+  m.panels.length === 2 && m.panels[0].pictures[0]?.src === m.panels[1].pictures[0]?.src && 'both plans draw the same picture',
   m.panels.length === 2 &&
     (width === DESKTOP ? !besideEachOther(m.panels[0].box, m.panels[1].box) && 'the two plans are not side by side' : !below(m.panels[0].box, m.panels[1].box) && 'the two plans are not one after the other')
 ];
