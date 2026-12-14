@@ -184,7 +184,8 @@ address, cite { font-style: normal; }
 /* Dark and brand sections supply the ink for links, buttons and focus outlines. */
 ${SURFACES}
 /* Let the outline follow the actual corners of a pill, picture or field, including corners the site changed. */
-:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+/* A ground that cannot hold the ring outside a control (a tab joined to the band) sets the offset it needs. */
+:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: var(--so-focus-offset, 2px); }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */

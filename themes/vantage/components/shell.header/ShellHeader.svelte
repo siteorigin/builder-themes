@@ -573,6 +573,29 @@
 	 */
 	@media (min-width: 1024px) {
 		.so-header__list { border-image: conic-gradient(var(--so-header-band) 0 0) fill 0 // 0 100vmax; }
+		/*
+		 * The focus ring is the base stylesheet's, in the ground's ink: the light accent on the charcoal band, as below
+		 * 1024 px, and the focus colour again on the white tab and in the white submenus. (The rules further down that
+		 * set the ring's colour and offset directly tie with the base rule, which comes later, so these do the work.)
+		 */
+		/* Only the band's own parts: the action sits in the same navigation but stands on the identity row. */
+		.so-header__list, .so-header__search {
+			--so-surface-ink: var(--so-color-accent);
+			--so-surface-ink-text: var(--so-color-inverse);
+			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
+			--so-surface-ink-secondary: currentColor;
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		}
+		/* Inside the tab, so the ring always meets the tab's own ground and never the band beside it. */
+		:where(.so-header__list > .so-header__item) > :global(.so-header__link) { --so-focus-offset: -4px; }
+		:where(.so-header__list > .so-header__item--current) > :global(.so-header__link),
+		.so-header__sub {
+			--so-surface-ink: initial;
+			--so-surface-ink-text: initial;
+			--so-surface-ink-hover: initial;
+			--so-surface-ink-secondary: initial;
+			--so-surface-ink-secondary-edge: initial;
+		}
 	}
 	.so-header__item { position: relative; display: flex; align-items: stretch; }
 	:global(.so-header__link) {
