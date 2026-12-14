@@ -840,5 +840,47 @@
 			"tone": "sheet",
 			"layout": "wide"
 		}
+	},
+	"planner-qualified": {
+		"props": {
+			"eyebrow": "A worked example",
+			"heading": "What one couple might pay",
+			"lead": "They ask for a plan, take up two recommendations and stay with us for a year.",
+			"reference": "Planning and advice",
+			"items": [
+				{
+					"id": "item-1",
+					"group": "The plan",
+					"label": "Their financial plan",
+					"amount": "From £1,800",
+					"detail": "Quoted in writing after the first conversation, and more for a plan that covers a business as well as a family."
+				},
+				{
+					"id": "item-2",
+					"label": "Two recommendations put in place",
+					"amount": "£800",
+					"detail": "Two fees of £400, charged only for the recommendations they take up."
+				},
+				{
+					"id": "item-3",
+					"label": "Before advice",
+					"amount": "£2,600",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "Ongoing",
+					"label": "A year of advice",
+					"amount": "£1,200 a year",
+					"detail": "Paid monthly or yearly, and stopped at any time with a message to their planner."
+				}
+			],
+			"totalLabel": "The first year",
+			"total": "From £3,800",
+			"note": "An example only. Platform and fund charges are separate, and shown as amounts before they agree to anything."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }
