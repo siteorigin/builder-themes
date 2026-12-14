@@ -31,6 +31,9 @@
 	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 	// Set in a line, a detail is a link among the words round it, in the theme's own link style.
 	const valueAppearance = $derived(variant_layout === 'inline' ? 'link' : 'plain');
+	// Set in a line on the default tone, the block paints no ground of its own, so it names no tone: the link and focus
+	// colours of the ground round it (a dark section's, say) reach its links.
+	const ownGround = $derived(variant_layout !== 'inline' || variant_tone !== 'default');
 
 	// A value that is one email address, in the parts a narrow card may break it between: its name with the "@", then
 	// each part of its domain from its dot on. Null for any other value.
@@ -48,8 +51,10 @@
 <section
 	class={[
 		'contact', 'so-section',
-		`contact--tone-${variant_tone}`,
+		ownGround && `contact--tone-${variant_tone}`,
 		`contact--layout-${variant_layout}`,
+		// No room of its own above or below, so no section after it joins its band.
+		variant_layout === 'inline' && 'contact--spacing-none',
 		`contact--icons-${iconPlacement}`,
 		showRules && 'contact--ruled',
 		so_editing && 'contact--editing',
@@ -356,7 +361,7 @@
 	.contact:where(.contact--layout-inline) {
 		padding: 0;
 	}
-	.contact:where(.contact--layout-inline.contact--tone-default) {
+	.contact:where(.contact--layout-inline:not([class*='--tone-'])) {
 		background: none;
 		color: inherit;
 	}
@@ -364,7 +369,7 @@
 		container-type: normal;
 		max-width: none;
 	}
-	:where(.contact--layout-inline) .contact__list {
+	:where(.contact--layout-inline) .contact__list:where(:has(.contact__method)) {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -373,5 +378,9 @@
 	:where(.contact--layout-inline) .contact__method {
 		align-items: center;
 		padding-block: 0;
+	}
+	/* A link that wraps keeps its 44px target inside its own row, never reaching into the next. */
+	:where(.contact--layout-inline .contact__text) :global(a.contact__value) {
+		margin-block: 0;
 	}
 </style>

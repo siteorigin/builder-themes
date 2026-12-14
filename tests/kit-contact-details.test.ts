@@ -55,8 +55,17 @@ describe('the contact details Foundation’s kits letter into their Contact page
     const [door] = lettered(s);
     expect(door.variants).toMatchObject({ layout: 'lettering', tone: 'inverse' });
     expect(shown(door)).toEqual([PHONE, EMAIL, ADDRESS, ['Monday to Thursday, 10am – 2pm', { type: 'none', target: '' }]]);
-    // Nothing on the page sends a visitor to the samples any more.
+    // Nothing on the page sends a visitor to the samples any more, nor gives the old hours.
     expect(holdsSampleContact(JSON.stringify(contactPage(s).nodes))).toBe(false);
+    expect(JSON.stringify(contactPage(s).nodes)).not.toContain('9am to 5pm');
+    // The phone and email are lettered large and the address set apart, each by its own row as the project numbers it.
+    const styled = (node: InstanceNode) => {
+      const ids = (node.props.items as ListItem[]).map((i) => i.id);
+      return { value: Object.keys(node.itemOverrides?.value?.items ?? {}), method: Object.keys(node.itemOverrides?.method?.items ?? {}), ids };
+    };
+    const before = styled(door);
+    expect(before.value).toEqual([before.ids[0], before.ids[1]]);
+    expect(before.method).toEqual([before.ids[2]]);
 
     s = apply(s, identity({ email: 'hello@northpier.example', telephone: '+49 30 7654321', openingHours: ['Tu-Sa 09:00-17:00'] }));
     expect(shown(lettered(s)[0])).toEqual([
@@ -65,6 +74,17 @@ describe('the contact details Foundation’s kits letter into their Contact page
       ADDRESS,
       ['Tuesday to Saturday, 9am – 5pm', { type: 'none', target: '' }]
     ]);
+    expect(styled(lettered(s)[0])).toEqual(before);
+  });
+
+  it('takes a long week of opening hours on Business in the same save as an email change', () => {
+    const week = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].flatMap((d) => [`${d} 08:30-11:45`, `${d} 13:15-17:45`]);
+    let s = createStarterState('business', 'North Pier', false, 'foundation');
+    s = apply(s, identity({ ...NORTH_PIER, kind: 'LocalBusiness', openingHours: week }));
+    const [, email, , hours] = shown(lettered(s)[0]);
+    expect(email).toEqual(EMAIL);
+    expect(hours[0].length).toBeGreaterThan(300);
+    expect(holdsSampleContact(JSON.stringify(contactPage(s).nodes))).toBe(false);
   });
 
   it('follows Site details under the visit form in Studio', () => {
@@ -119,6 +139,8 @@ describe('the contact details Foundation’s kits letter into their Contact page
     expect(shown(lettered(s)[0])[1]).toEqual([press.value, press.link]);
     expect(footerRows(s)[0]).toEqual(['office@northpier.example', { type: 'email', target: 'office@northpier.example' }]);
     // The details the owner left alone still follow.
-    expect(shown(lettered(s)[0])[0]).toEqual(PHONE);
+    s = apply(s, identity({ telephone: '+49 30 7654321' }));
+    expect(shown(lettered(s)[0])[0]).toEqual(['+49 30 7654321', { type: 'tel', target: '+49307654321' }]);
+    expect(shown(lettered(s)[0])[1]).toEqual([press.value, press.link]);
   });
 });
