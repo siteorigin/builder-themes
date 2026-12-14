@@ -51,7 +51,14 @@ try {
     for (const c of components)
       if (!outlined.includes(c)) usage(`${id} has no section "${c}" read through an outline (an outline of its buttons alone is not one).`);
     const only = cases.length ? { [components[0]]: cases } : undefined;
-    const found = await outlineFindings(id, outlineProject(root, pack, components.length ? components : undefined, only));
+    let project: ReturnType<typeof outlineProject> | undefined;
+    try {
+      project = outlineProject(root, pack, components.length ? components : undefined, only);
+    } catch (error) {
+      // A case the section does not have.
+      usage((error as Error).message);
+    }
+    const found = await outlineFindings(id, project!);
     findings.push(...found);
     if (!args.includes('--summary')) for (const f of found) console.log(findingLine(f));
   }

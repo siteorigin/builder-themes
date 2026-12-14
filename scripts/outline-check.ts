@@ -50,10 +50,10 @@ export interface Read {
   /** On the page: inside `aria-hidden` (a copy for the eye, such as a ticker's second run). */
   decorative?: boolean;
   /**
-   * In the outline: inside a panel a visitor reveals other than the first, which the markup may keep out of the page
-   * until it is chosen.
+   * In the outline: the panel a visitor reveals that it is inside (`<list>#<item>`), which the markup may keep out of
+   * the page until it is chosen. One panel at least is shown, as a whole; the others are whole or not there.
    */
-  optional?: boolean;
+  panel?: string;
   /** In the outline: rich text, which the Markdown copy writes with its own marks. */
   rich?: boolean;
   /** On the page: the item of a list the words are in, where the markup styles a part per item. */
@@ -117,12 +117,7 @@ export function outlineReads(state: ProjectState, pageId: string): Read[] | unde
       const action = a.action === undefined || a.action === null ? undefined : evaluate(a.action, scope);
       return (action === undefined || action === 'link') && goes(evaluate(a.link, scope));
     };
-    // A panel a visitor reveals is optional unless it is the first, which shows as the page opens.
-    const later = inside.some((a) => {
-      const list = shownWhenChosen(a);
-      const rows = list ? scope.props[list] : undefined;
-      return !!list && !(Array.isArray(rows) && (rows[0] as { id?: unknown } | undefined)?.id === scope.item?.id);
-    });
+    const chosen = inside.map((a) => shownWhenChosen(a)).findLast(Boolean);
     reads.push({
       key: path,
       words,
@@ -131,7 +126,7 @@ export function outlineReads(state: ProjectState, pageId: string): Read[] | unde
       quote: tags.includes('blockquote'),
       link: inside.some(card),
       parts: [...new Set(inside.flatMap((a) => (partOf.has(a.id) ? [partOf.get(a.id)!] : [])))].sort(),
-      ...(later ? { optional: true } : {}),
+      ...(chosen ? { panel: `${chosen}${item}` } : {}),
       ...own
     });
   };
@@ -167,7 +162,7 @@ const decode = (s: string) =>
   s.replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (whole, d: string | undefined, h: string | undefined, n: string | undefined) => {
     const code = d ? Number(d) : h ? parseInt(h, 16) : undefined;
     if (code !== undefined) return code <= 0x10ffff ? String.fromCodePoint(code) : whole;
-    return NAMED[n!.toLowerCase()] ?? whole;
+    return Object.hasOwn(NAMED, n!.toLowerCase()) ? NAMED[n!.toLowerCase()] : whole;
   });
 /** A tag's attributes, by name, their values read. */
 function attributes(source: string): Map<string, string> {
@@ -177,8 +172,15 @@ function attributes(source: string): Map<string, string> {
   return out;
 }
 
-/** A run of the page's words: the field of the marked text it is in, if any, and how it shows. */
-export type Run = Omit<Read, 'key'> & { key?: string };
+/**
+ * A run of the page's words: the field of the marked text it is in, if any, how it shows, and the block it is in (the
+ * innermost element around it that is not inline), counted in page order.
+ */
+export type Run = Omit<Read, 'key'> & { key?: string; block?: number };
+/** Elements a run of words goes on through: one text across them is still one text. */
+const INLINE = new Set(['a', 'abbr', 'b', 'bdi', 'bdo', 'cite', 'code', 'data', 'dfn', 'em', 'i', 'kbd', 'mark', 'q', 's', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'var']);
+/** The attribute that wraps the placement a case is for, so its page is read without the sections a fixture places after it. */
+export const CASE_ATTR = 'data-so-case';
 /** What a case's section shows: each marked text, every run of words, in order, and the fields it marks at all. */
 export interface PageText {
   marked: Read[];
@@ -187,19 +189,20 @@ export interface PageText {
 }
 
 /**
- * The texts the section a case is for shows (the first inside the page's `<main>`, not the sections a fixture places
- * after it), with the elements around each.
+ * The texts a page shows, with the elements around each: inside the element carrying CASE_ATTR where there is one (the
+ * placement a case is for, not the sections a fixture places after it).
  */
 export function pageReads(html: string): PageText {
   const body = (/<body[^>]*>([\s\S]*)<\/body>/.exec(html)?.[1] ?? html)
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
-  type Open = { tag: string; attrs: Map<string, string>; mark?: Read };
+  type Open = { tag: string; attrs: Map<string, string>; mark?: Read; block: number };
   const stack: Open[] = [];
   const marked: Read[] = [];
   const runs: Run[] = [];
   let section: Open | undefined;
   let done = false;
+  let blocks = 0;
   const context = (): Omit<Read, 'key' | 'words'> => {
     const tags = stack.map((e) => e.tag);
     return {
@@ -212,14 +215,14 @@ export function pageReads(html: string): PageText {
       decorative: stack.some((e) => e.attrs.get('aria-hidden') === 'true')
     };
   };
-  const hasMain = /<main\b/i.test(body);
+  const wrapped = new RegExp(`\\s${CASE_ATTR}[\\s=>]`).test(body);
   for (const m of body.matchAll(/<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g)) {
     if (done) break;
     if (m[4] !== undefined) {
-      if (!m[4].trim() || (hasMain && !section)) continue;
+      if (!m[4].trim() || (wrapped && !section)) continue;
       const words = decode(m[4]);
       const mark = stack.findLast((e) => e.mark)?.mark;
-      runs.push({ words, ...context(), ...(mark ? { key: mark.key } : {}) });
+      runs.push({ words, ...context(), block: stack.at(-1)?.block ?? 0, ...(mark ? { key: mark.key } : {}) });
       for (const e of stack) if (e.mark) e.mark.words += words;
       continue;
     }
@@ -233,11 +236,12 @@ export function pageReads(html: string): PageText {
       continue;
     }
     if (VOID.has(tag) || /\/\s*$/.test(m[3])) continue;
-    const open: Open = { tag, attrs: attributes(m[3]) };
-    if (hasMain && !section && stack.at(-1)?.tag === 'main') section = open;
+    const parent = stack.at(-1);
+    const open: Open = { tag, attrs: attributes(m[3]), block: INLINE.has(tag) && parent ? parent.block : ++blocks };
+    if (wrapped && !section && open.attrs.has(CASE_ATTR)) section = open;
     stack.push(open);
     const key = open.attrs.get('data-so-text');
-    if (key && (section || !hasMain)) marked.push((open.mark = { key, words: '', ...context() }));
+    if (key && (section || !wrapped)) marked.push((open.mark = { key, words: '', ...context() }));
   }
   const shown = marked.filter((r) => r.words.trim());
   return { marked: shown, runs, fields: new Set(shown.map((r) => fieldOf(r.key))) };
@@ -254,19 +258,25 @@ const kindOf = (r: Omit<Read, 'key'>) =>
   [r.heading ? `h${r.heading}` : 'not a heading', r.list && 'a list item', r.quote && 'a quote', r.link && 'a link'].filter(Boolean).join(', ');
 
 /**
- * The first runs of the page's words, outside any marked text, that say exactly `words`: whole runs, one after
- * another, so neither a longer text holding them nor the end of one and the start of the next counts. Their first run.
+ * The first runs of the page's words, not yet `used`, that say exactly `words` as a text of their own: whole runs, one
+ * after another in one block with no marked text between them, so neither a longer text holding them, nor words split
+ * across blocks or around another field, counts. For an item's words, runs of another item do not count. Their first
+ * run, its runs marked used.
  */
-function found(runs: Run[], words: string): Run | undefined {
+function found(runs: Run[], words: string, item: string | undefined, used: Set<Run>): Run | undefined {
   const want = squeeze(words);
   if (!want) return undefined;
-  const free = runs.filter((r) => r.key === undefined);
-  const all = free.map((r) => squeeze(r.words));
-  for (let i = 0; i < free.length; i++) {
+  const all = runs.map((r) => squeeze(r.words));
+  const free = (r: Run) => r.key === undefined && !used.has(r) && (item === undefined || r.item === undefined || r.item === item);
+  for (let i = 0; i < runs.length; i++) {
+    if (!free(runs[i])) continue;
     let joined = '';
-    for (let j = i; j < free.length && joined.length < want.length; j++) {
+    for (let j = i; j < runs.length && free(runs[j]) && runs[j].block === runs[i].block && joined.length < want.length; j++) {
       joined += all[j];
-      if (joined === want) return free[i];
+      if (joined === want) {
+        for (let k = i; k <= j; k++) used.add(runs[k]);
+        return runs[i];
+      }
     }
   }
   return undefined;
@@ -279,6 +289,7 @@ function found(runs: Run[], words: string): Run | undefined {
  */
 export function differences(outline: Read[], page: PageText): string[] {
   const out: string[] = [];
+  const used = new Set<Run>();
   const mine = firsts(outline);
   const theirs = firsts(page.marked);
   const compare = (key: string, a: Read, b: Omit<Read, 'key'>) => {
@@ -288,18 +299,32 @@ export function differences(outline: Read[], page: PageText): string[] {
     if (a.parts.join() !== b.parts.join())
       out.push(`${fieldOf(key)}: the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
   };
+  // A panel a visitor reveals is held only while the page shows some of it: one at least is shown, as a whole.
+  const missing: Array<[string, Read]> = [];
+  const panels = new Map<string, boolean>();
   for (const [key, a] of mine) {
     const b = theirs.get(key);
+    let shown = true;
     if (b) {
       if (squeeze(a.words) !== squeeze(b.words)) out.push(`${fieldOf(key)}: the outline reads other words than the page`);
       compare(key, a, b);
-      continue;
+    } else {
+      // Words the markup shows without marking them (a tab's label on its button): found by what they say.
+      const unmarked = !page.fields.has(fieldOf(key)) && found(page.runs, a.words, key.split('#')[1], used);
+      if (unmarked) compare(key, a, unmarked);
+      else {
+        missing.push([key, a]);
+        shown = false;
+      }
     }
-    // Words the markup shows without marking them (a tab's label on its button): found by what they say.
-    const unmarked = !page.fields.has(fieldOf(key)) && found(page.runs, a.words);
-    if (unmarked) compare(key, a, unmarked);
-    else if (!a.optional) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
+    if (a.panel) panels.set(a.panel, (panels.get(a.panel) ?? false) || shown);
   }
+  const listOf = (panel: string) => panel.split('#')[0];
+  const anyShown = (list: string) => [...panels].some(([p, shown]) => shown && listOf(p) === list);
+  const firstOf = (list: string) => [...panels.keys()].find((p) => listOf(p) === list);
+  for (const [key, a] of missing)
+    if (!a.panel || panels.get(a.panel) || (!anyShown(listOf(a.panel)) && firstOf(listOf(a.panel)) === a.panel))
+      out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
   for (const [key, b] of theirs) if (!mine.has(key) && !b.decorative) out.push(`${fieldOf(key)}: the page shows it, the outline does not`);
   // The texts both mark, in the outline's order and in the page's (each where it first shows): the first that differ.
   const both = [...mine.keys()].filter((k) => theirs.has(k));
@@ -314,14 +339,15 @@ export function differences(outline: Read[], page: PageText): string[] {
  * editor (`item.image?.src || so_text`, to show a gallery's empty slots there) would render otherwise with it.
  */
 export const marksOnly = (def: ComponentDefinition) =>
-  !/(\|\||&&|\?\?)\s*so_text\b|\bso_text\s*(\|\||&&|\?\?|\))/.test((def.source ?? '').replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|(?<![:"'])\/\/.*$/gm, ''));
+  !/(\|\||&&|\?\?)\s*so_text\b|\bso_text\s*(\|\||&&|\?\?|\))/.test((def.source ?? '').replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|(?:^|[ \t])\/\/.*$/gm, ''));
 
 /**
  * A class that names each part, as `so-part--<part>`, beside any the placement gives it: for `so_o`, and per item for
- * `so_oi`, where `so-item--<id>` names the item too. `$given` is the placement's own value, for the code that tests it.
+ * `so_oi`, where `so-item--<id>` names the item too. `$given` is the placement's own value, for the code that tests it
+ * (`$named` tells the two apart from a placement's own object).
  */
 const PARTS_JS = [
-  'const so_named = (given, item) => new Proxy({}, { get: (_, k) => (k === "$given" ? given : typeof k === "string" ? [given?.[k], "so-part--" + k, item && "so-item--" + item].filter(Boolean).join(" ") : undefined) });',
+  'const so_named = (given, item) => new Proxy({}, { get: (_, k) => (k === "$named" ? true : k === "$given" ? given : typeof k === "string" ? [given?.[k], "so-part--" + k, item && "so-item--" + item].filter(Boolean).join(" ") : undefined) });',
   'const so_namedItems = (given) => new Proxy({}, { get: (_, id) => (typeof id === "string" ? so_named(given?.[id], id) : undefined) });'
 ].join('\n\t');
 /**
@@ -329,6 +355,8 @@ const PARTS_JS = [
  * styled) reads the placement's own value, not the named class, which is always there.
  */
 const GIVEN = /!(\s*)so_o\?\.(\w+)/g;
+/** A section's own code: the file that declares the placement's part styles as a property. */
+const DECLARES = /\bso_o\s*=\s*undefined\b/;
 
 /**
  * Scans `source` from `from`, past quoted strings and braced expressions, to the first of `stops` outside them: its
@@ -384,10 +412,25 @@ export function nameTexts(project: CaptureProject): (files: Map<string, string>)
         tag = `${tag.slice(0, open)}\n\t${attr}={${wrap}(${tag.slice(from, past)})}${tag.slice(past + 1)}`;
       }
       if (marksOnly(def) && !/\n\tso_text=/.test(tag)) tag += `\n\tso_text={${CODE_TEXT_HOOK_JS}}`;
-      source = source.slice(0, start) + tag + source.slice(end);
+      // The whole placement, to its closing tag where it holds content, wrapped so the page is read for it alone.
+      const name = /^\n<(C_[\w$]+)/.exec(source.slice(start))![1];
+      let after = close + 1;
+      if (end === close) {
+        const each = new RegExp(`<(/?)${name.replace(/\$/g, '\\$')}(?=[\\s/>])`, 'g');
+        each.lastIndex = after;
+        for (let depth = 1, m; depth > 0 && (m = each.exec(source)); ) {
+          const stop = scan(source, m.index + 1, '>');
+          if (m[1]) depth--;
+          else if (source[stop - 1] !== '/') depth++;
+          after = stop + 1;
+        }
+      }
+      source = `${source.slice(0, start)}\n<div ${CASE_ATTR}>${tag}${source.slice(end, after)}</div>${source.slice(after)}`;
       files.set(path, source.replace('<script>', `<script>\n\t${PARTS_JS}`));
     }
-    for (const [path, source] of files) if (path.endsWith('.svelte') && source.search(GIVEN) >= 0) files.set(path, source.replace(GIVEN, '!$1so_o?.$given?.$2'));
+    for (const [path, source] of files)
+      if (path.endsWith('.svelte') && DECLARES.test(source) && source.search(GIVEN) >= 0)
+        files.set(path, source.replace(GIVEN, '!$1(so_o?.$named ? so_o.$given : so_o)?.$2'));
   };
 }
 

@@ -182,11 +182,11 @@ describe('section outlines read as their sections render', () => {
     expect(keys('no-link')).not.toContain('secondaryLabel');
   });
 
-  it('holds the panel shown as the page opens, and lets the others wait for a visitor', () => {
+  it('knows each panel a visitor reveals', () => {
     const project = outlineProject(root, packs.get('foundation')!, ['media.guide'], { 'media.guide': ['default'] });
     const reads = outlineReads(project.state, project.cases[0].pageId)!.filter((r) => r.key.startsWith('notes.description#'));
     expect(reads.length).toBeGreaterThan(1);
-    expect(reads.map((r) => !!r.optional)).toEqual([false, ...reads.slice(1).map(() => true)]);
+    expect(reads.map((r) => r.panel)).toEqual(reads.map((r) => `notes#${r.key.split('#')[1]}`));
   });
 });
 
@@ -228,8 +228,19 @@ describe('comparing a reading with a page', () => {
     ]);
   });
 
-  it('holds a panel the visitor reveals only when the outline says it is shown first', () => {
-    expect(differences([read('notes.description#b', 'B', { optional: true })], page([]))).toEqual([]);
+  it('holds the panels a visitor reveals to one shown at least, each whole or not there', () => {
+    const panel = (item: string, field: string) => read(`notes.${field}#${item}`, `${field} ${item}`, { panel: `notes#${item}` });
+    const outline = [panel('a', 'title'), panel('a', 'text'), panel('b', 'title'), panel('b', 'text')];
+    // The page opens on b, and keeps a out until it is chosen.
+    expect(differences(outline, page(outline.slice(2)))).toEqual([]);
+    // No panel shown: the first is named.
+    expect(differences(outline, page([]))).toEqual([
+      'notes.title: the outline shows it, the page does not',
+      'notes.text: the outline shows it, the page does not'
+    ]);
+    // A panel shown without all of it.
+    expect(differences(outline, page([outline[2]]))).toEqual(['notes.text: the outline shows it, the page does not']);
+    // Words outside a panel are always held.
     expect(differences([read('notes.description#a', 'A')], page([]))).toEqual(['notes.description: the outline shows it, the page does not']);
   });
 
@@ -238,8 +249,22 @@ describe('comparing a reading with a page', () => {
     // Inside a longer text, or in a text another field marks, they are not found.
     expect(differences([read('label', 'Car')], page([], [free('Carpet')]))).toEqual(['label: the outline shows it, the page does not']);
     expect(differences([read('label', 'Car')], page([], [{ ...free('Car'), key: 'title' }]))).toEqual(['label: the outline shows it, the page does not']);
-    // A text of their own, across the runs the markup splits it into, is.
+    // A text of their own, across the runs the markup splits it into in one block, is.
     expect(differences([read('label', 'Big car', { link: true })], page([], [free('Big', { link: true }), free(' car', { link: true })]))).toEqual([]);
+    // Not across blocks, nor around another field's text.
+    const missing = ['label: the outline shows it, the page does not'];
+    expect(differences([read('label', 'Big car')], page([], [{ ...free('Big'), block: 1 }, { ...free('car'), block: 2 }]))).toEqual(missing);
+    expect(differences([read('label', 'Big car')], page([], [free('Big '), { ...free('red'), key: 'size' }, free(' car')]))).toEqual(missing);
+    // Each text is found once, and an item's words only in that item.
+    expect(differences([read('@none#a', '—'), read('@none#b', '—')], page([], [free('—')]))).toEqual(['@none: the outline shows it, the page does not']);
+    expect(differences([read('@none#a', '—')], page([], [free('—', { item: 'b' })]))).toEqual(['@none: the outline shows it, the page does not']);
+  });
+
+  it('names a part on either side alone, and a heading read as plain words', () => {
+    expect(differences([read('x', 'A', { parts: ['container', 'root'] })], page([read('x', 'A')]))).toEqual([
+      'x: the outline puts it in container, root, the page in root'
+    ]);
+    expect(differences([read('x', 'A', { heading: 2 })], page([read('x', 'A')]))).toEqual(['x: the outline reads h2, the page not a heading']);
   });
 });
 
