@@ -7,7 +7,8 @@
 	 * Horizon puts the picture across the window above the words and the circle on its lower edge. Beside puts it at the
 	 * end of the row, out to the window's edge, and the circle on the edge between the words and the picture; Beside,
 	 * picture first, swaps them. With no detail picture the circle is an ink disc holding a short fact; with neither, it
-	 * is left out and its space closes. With no picture at all the words stand alone, the fact disc at their end.
+	 * is left out and its space closes. With no picture at all the headline stands on a field of mist in the picture's
+ * place, and the fact disc crosses the field's lower edge beside the sentence under it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -88,8 +89,8 @@
 					{/if}
 				</div>
 			{/if}
+			{#if !pictured}{@render circle()}{/if}
 		</div>
-		{#if !pictured}{@render circle()}{/if}
 	</div>
 </section>
 
@@ -99,7 +100,9 @@
 		--hero-ground: var(--so-color-background);
 		--hero-detail: var(--so-space-detail, clamp(8.25rem, 4.15rem + 18.25vw, 18.75rem));
 		--hero-ring: var(--so-space-detail-ring, 6px);
-		--hero-edge: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+		/* The distance from the copy to the window's edge, measured on the section (a size container) at any depth. */
+		--hero-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
+		container-type: inline-size;
 		position: relative;
 		background-color: var(--hero-ground);
 		color: var(--so-color-text);
@@ -147,31 +150,19 @@
 	}
 	:where(.hero--tone-inverse) .hero__detail--fact { background: var(--so-color-accent); color: var(--so-color-inverse); }
 
-	/* Horizon: the picture across the window, short enough that the headline and its action stay on the first screen. */
-	:where(.hero--format-horizon) .hero__figure {
-		margin-inline: calc(-1 * var(--hero-edge));
-		height: clamp(15rem, 36vw, min(34rem, 56vh));
-	}
-	:where(.hero--format-horizon) .hero__detail { inset-block-end: calc(var(--hero-detail) / -2); inset-inline-end: calc(var(--hero-edge) + var(--so-space-xl)); }
-	:where(.hero--format-horizon) .hero__content { padding-block-start: var(--so-space-2xl); }
-	/* The words keep clear of the circle's lower half beside them. */
-	:where(.hero--format-horizon.hero--detailed) .hero__content { padding-inline-end: calc(var(--hero-detail) + var(--so-space-xl) + var(--so-space-lg)); }
-	@media (max-width: 767.98px) {
-		:where(.hero--format-horizon) .hero__figure { height: auto; aspect-ratio: 4 / 3; }
-		:where(.hero--format-horizon) .hero__detail { inset-inline-end: var(--hero-edge); }
-		:where(.hero--format-horizon.hero--detailed) .hero__content { padding-inline-end: 0; padding-block-start: calc(var(--hero-detail) / 2 + var(--so-space-md)); }
-	}
-
-	/* Beside: the words at the start and the picture out to the window's end, the circle on the edge between them. */
+	/*
+	 * Beside: the words at the start and the picture out to the window's end, the circle on the edge between them, from
+	 * 1024 px; narrower, the picture stacks over the words, as the horizon does, rather than squeeze them into a column.
+	 */
 	:where(.hero--format-beside, .hero--format-beside-start) .hero__container { padding-block-end: 0; }
-	:where(.hero--format-beside, .hero--format-beside-start) .hero__figure { margin-inline: calc(-1 * var(--hero-edge)); aspect-ratio: 4 / 3; }
+	:where(.hero--format-beside, .hero--format-beside-start) .hero__figure { margin-inline: calc(-1 * var(--hero-edge)); height: clamp(14rem, min(30vw + 7rem, 44svh), 20rem); }
 	:where(.hero--format-beside, .hero--format-beside-start) .hero__detail { inset-block-end: calc(var(--hero-detail) / -2); inset-inline-end: var(--hero-edge); }
 	:where(.hero--format-beside, .hero--format-beside-start) .hero__content { padding-block: var(--so-space-2xl) var(--so-space-section); }
 	:where(.hero--format-beside.hero--detailed, .hero--format-beside-start.hero--detailed) .hero__content { padding-block-start: calc(var(--hero-detail) / 2 + var(--so-space-lg)); }
-	@media (min-width: 768px) {
+	@media (min-width: 1024px) {
 		:where(.hero--format-beside, .hero--format-beside-start) .hero__container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: center; }
 		:where(.hero--format-beside, .hero--format-beside-start) .hero__content { grid-row: 1; grid-column: 1 / span var(--hero-split); padding-block: var(--so-space-section); }
-		:where(.hero--format-beside, .hero--format-beside-start) .hero__figure { grid-row: 1; grid-column: calc(var(--hero-split) + 1) / -1; align-self: stretch; aspect-ratio: auto; min-height: clamp(26rem, 42vw, 40rem); margin-inline: 0 calc(-1 * var(--hero-edge)); }
+		:where(.hero--format-beside, .hero--format-beside-start) .hero__figure { grid-row: 1; grid-column: calc(var(--hero-split) + 1) / -1; align-self: stretch; height: auto; min-height: clamp(26rem, 42vw, 40rem); margin-inline: 0 calc(-1 * var(--hero-edge)); }
 		:where(.hero--format-beside, .hero--format-beside-start) .hero__detail { inset-block: auto 18%; inset-inline: calc(var(--hero-detail) / -2) auto; }
 		:where(.hero--format-beside.hero--detailed) .hero__content { padding-block-start: var(--so-space-section); padding-inline-end: calc(var(--hero-detail) / 2); }
 		:where(.hero--format-beside-start) .hero__content { grid-column: calc(13 - var(--hero-split)) / -1; }
@@ -180,19 +171,8 @@
 		:where(.hero--format-beside-start.hero--detailed) .hero__content { padding-block-start: var(--so-space-section); padding-inline-start: calc(var(--hero-detail) / 2); }
 	}
 
-	/* No picture: the words on the opening's ground, and the fact disc on its lower edge at the end, half over the section
-	   below, as the circle crosses a picture's edge. On a ground of its own (mist) the edge it crosses is plain to see. */
-	:where(.hero--format-words) .hero__container { padding-block-start: var(--so-space-section); }
-	:where(.hero--format-words) .hero__detail { inset-block-end: calc(var(--hero-detail) * -0.3); inset-inline-end: var(--so-container-gutter); width: calc(var(--hero-detail) * 0.6); }
-	:where(.hero--format-words) .hero__detail--fact { padding: calc(var(--hero-detail) * 0.08); font-size: max(calc(var(--hero-detail) * 0.09), var(--so-text-body-size)); }
-	:where(.hero--format-words.hero--detailed) .hero__content { padding-inline-end: calc(var(--hero-detail) * 0.6 + var(--so-space-xl)); }
-	@media (max-width: 767.98px) {
-		:where(.hero--format-words.hero--detailed) .hero__content { padding-inline-end: 0; }
-		:where(.hero--format-words.hero--detailed) .hero__container { padding-block-end: calc(var(--so-space-section) + var(--hero-detail) * 0.3); }
-	}
-
-	/* The words. */
-	.hero__content { min-width: 0; }
+	/* The copy: one column, each part spaced by its own margin; Row gap adds to them all. */
+	.hero__content { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
 	.hero__eyebrow {
 		margin: 0 0 var(--so-space-sm);
 		color: var(--so-color-brand);
@@ -213,18 +193,92 @@
 		text-wrap: balance;
 	}
 	.hero__statement, .hero__turn { display: block; }
-	/* Beside the picture the headline has half the row: a step smaller, so a word never breaks. */
-	:where(.hero--format-beside, .hero--format-beside-start) .hero__heading { font-size: calc(var(--so-text-display-size) * 0.82); overflow-wrap: normal; }
+	/* Beside the picture the headline has half the row: a step smaller there, so a word never breaks; stacked, full size. */
+	@media (min-width: 1024px) {
+		:where(.hero--format-beside, .hero--format-beside-start) .hero__heading { font-size: calc(var(--so-text-display-size) * 0.82); overflow-wrap: normal; }
+	}
 	.hero__turn { font-weight: var(--so-text-turn-weight, 750); }
 	.hero__lead {
-		max-width: 34em;
-		margin: var(--so-space-lg) 0 0;
+		max-width: 36em;
+		margin: var(--so-space-md) 0 0;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		font-weight: var(--so-text-lead-weight);
 		line-height: var(--so-text-lead-line-height);
 		text-wrap: pretty;
 	}
-	.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-xl); margin-block-start: var(--so-space-xl); }
+	.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-xl); margin-block-start: var(--so-space-lg); }
 	:global(.hero__action--text)::after { content: ' \2192'; }
+
+	/*
+	 * Horizon: the picture across the window as a strip, short enough that the scene, its detail, both lines of the
+	 * headline and the action share the first screen at every width (about 236 px tall on a phone, growing with the
+	 * window to 320 px, never more than 44% of the screen's height). One formula from phone to desktop, so nothing
+	 * jumps at a breakpoint. The circle crosses its foot at the end of the grid; the words start just under the edge.
+	 */
+	:where(.hero--format-horizon) .hero__figure {
+		margin-inline: calc(-1 * var(--hero-edge));
+		height: clamp(14rem, min(30vw + 7rem, 44svh), 20rem);
+	}
+	:where(.hero--format-horizon) .hero__detail { inset-block-end: calc(var(--hero-detail) / -2); inset-inline-end: var(--hero-edge); }
+	:where(.hero--format-horizon) .hero__content { padding-block-start: var(--so-space-lg); }
+	/* Only what sits beside the circle's lower half keeps clear of it; the sentence and actions under it take the row. */
+	:where(.hero--format-horizon.hero--detailed) .hero__eyebrow,
+	:where(.hero--format-horizon.hero--detailed) .hero__heading { max-width: min(13em, 100% - var(--hero-detail) - var(--so-space-xl)); }
+	@media (max-width: 599.98px) {
+		/* A phone: the circle is wider than the room beside it, so the words start under it. */
+		:where(.hero--format-horizon.hero--detailed) .hero__content { padding-block-start: calc(var(--hero-detail) / 2 + var(--so-space-md)); }
+		:where(.hero--format-horizon.hero--detailed) .hero__eyebrow,
+		:where(.hero--format-horizon.hero--detailed) .hero__heading { max-width: 13em; }
+	}
+
+	/*
+	 * No picture: the opening keeps the horizon's silhouette. A field of mist (the tone's ground when the section is
+	 * inverse) takes the picture's place behind the eyebrow and headline, painted to both edges of the window; the
+	 * sentence and actions sit under its edge on the page, and the fact disc crosses that edge at the end of the grid,
+	 * half on the field and half beside the sentence, as the circle crosses a picture's foot. With no fact the field
+	 * simply ends.
+	 */
+	.hero:where(.hero--format-words) {
+		--hero-detail: clamp(7rem, 3.2rem + 17.5vw, 16.25rem);
+		--hero-field: var(--so-color-surface-alt);
+	}
+	.hero:where(.hero--format-words.hero--tone-muted) { --hero-ground: var(--so-color-background); }
+	:where(.hero--format-words.hero--tone-inverse) { --hero-field: var(--so-color-inverse); }
+	:where(.hero--format-words) .hero__container { padding-block-start: var(--so-space-section); }
+	:where(.hero--format-words) .hero__content { position: relative; z-index: 0; }
+	:where(.hero--format-words) .hero__content::before {
+		content: '';
+		grid-row: 1 / 3;
+		grid-column: 1;
+		z-index: -1;
+		border-image: conic-gradient(var(--hero-field) 0 0) fill 0 // var(--so-space-section) 100vmax 0;
+	}
+	/* Every part in the one column, so the disc and the field sharing it never push the words into a second. */
+	:where(.hero--format-words) .hero__eyebrow { grid-area: 1 / 1; }
+	:where(.hero--format-words) .hero__heading { grid-area: 2 / 1; margin-block-end: var(--so-space-2xl); }
+	:where(.hero--format-words) .hero__lead { grid-area: 3 / 1; margin-block-start: var(--so-space-lg); }
+	:where(.hero--format-words) .hero__actions { grid-area: 4 / 1; }
+	:where(.hero--format-words) .hero__detail {
+		position: relative;
+		grid-row: 3;
+		grid-column: 1;
+		justify-self: end;
+		align-self: start;
+		margin-block-start: calc(var(--hero-detail) / -2);
+	}
+	:where(.hero--format-words.hero--detailed) .hero__lead { max-width: min(36em, 100% - var(--hero-detail) - var(--so-space-xl)); }
+	/* The disc's upper half rises into the field beside the headline's last lines: they keep clear of it. */
+	:where(.hero--format-words.hero--detailed) .hero__heading { max-width: min(13em, 100% - var(--hero-detail) - var(--so-space-xl)); }
+	:where(.hero--format-words) .hero__detail--fact { padding: calc(var(--hero-detail) * 0.1); font-size: max(calc(var(--hero-detail) * 0.13), var(--so-text-body-size)); }
+	@media (max-width: 599.98px) {
+		/* A phone: the disc on the edge alone, the sentence under it. */
+		:where(.hero--format-words.hero--detailed) .hero__lead { grid-area: 4 / 1; max-width: none; }
+		:where(.hero--format-words.hero--detailed) .hero__actions { grid-area: 5 / 1; }
+		/* A phone: the headline takes the row, and the field runs on under it far enough for the disc's upper half. */
+		:where(.hero--format-words.hero--detailed) .hero__heading { max-width: 13em; margin-block-end: max(var(--so-space-2xl), calc(var(--hero-detail) / 2 + var(--so-space-md))); }
+		:where(.hero--format-words) .hero__detail { margin-block-end: calc(var(--so-space-md) - var(--so-space-lg)); }
+	}
+
+	/* The words. */
 </style>

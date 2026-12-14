@@ -63,6 +63,9 @@ const VARIATIONS: StyleVariation[] = [
       'color.accent': '#7FCBFF',
       'color.inverse': '#0B0E11',
       'color.on-inverse': '#EDF1F4',
+      // The navigation band a step lighter than the page, so the name's row, the band and the current page's tab
+      // (the page's own ground) read as three grounds, as charcoal under white does in the light looks.
+      'color.menubar': '#2A343E',
       'color.border': '#3A444D',
       'color.focus': '#7FCBFF',
       'color.error': '#FF9B8F',
