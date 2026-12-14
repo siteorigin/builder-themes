@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { compile } from 'svelte/compiler';
 import { build } from 'vite';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser, Page } from 'playwright';
 
 const root = process.cwd();
@@ -21,10 +21,11 @@ const sources = [
 /** What a generated site gives a component, as little of each as a search needs. */
 const STUBS: Record<string, string> = {
   '$app/state': `export const page = { get url() { return new URL(location.href); }, state: {} }; export const navigating = { type: null };`,
-  // SvelteKit refuses replaceState while the page is still starting.
-  '$app/navigation': `export function replaceState(url, state) {
-    if (!window.started) throw new Error('Cannot call replaceState(...) before router is initialized');
+  // As SvelteKit's: the address is written a tick after the call, and refused while the page is still starting.
+  '$app/navigation': `export async function replaceState(url, state) {
     window.replaced.push(String(url));
+    await new Promise((done) => setTimeout(done));
+    if (!window.started) throw new Error('Cannot call replaceState(...) before router is initialized');
     history.replaceState(state, '', url);
   }`,
   '$app/paths': `export const resolve = (route) => route;`,
@@ -91,6 +92,11 @@ async function bundle(): Promise<string> {
 
 let browser: Browser | undefined;
 let script = '';
+const pages: Page[] = [];
+
+afterEach(async () => {
+  await Promise.all(pages.splice(0).map((page) => page.close()));
+});
 
 beforeAll(async () => {
   const { chromium } = await import('playwright');
@@ -113,6 +119,7 @@ const suggestion = { id: 'bus', term: 'bus', query: 'bus', words: 'bus', terms: 
 
 async function open(theme: string, address: string, props: Record<string, unknown> = {}): Promise<{ page: Page; errors: string[] }> {
   const page = await browser!.newPage();
+  pages.push(page);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('**/*', (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><html class="so-js"><meta charset="utf-8"><div id="app"></div></html>' }));
@@ -130,7 +137,9 @@ async function open(theme: string, address: string, props: Record<string, unknow
 
 const started = (page: Page) => page.evaluate('window.started = true');
 const replaced = (page: Page) => page.evaluate<number>('window.replaced.length');
-const address = (page: Page) => {
+/** The address once every write asked for has landed. */
+const address = async (page: Page) => {
+  await page.evaluate(() => new Promise((done) => setTimeout(done, 10)));
   const url = new URL(page.url());
   return { q: url.searchParams.get('q'), from: url.searchParams.get('from'), hash: url.hash };
 };
@@ -156,28 +165,39 @@ describe.each(sources)("%s's site search", (theme, file) => {
     expect(await replaced(page), 'arriving leaves the address as it is').toBe(0);
 
     await submit('shelter');
-    expect(address(page), 'a search sent').toEqual(onScreen('shelter'));
+    expect(await address(page), 'a search sent').toEqual(onScreen('shelter'));
 
     await clear.click();
-    expect(address(page), 'Clear').toEqual(onScreen(null));
+    expect(await address(page), 'Clear').toEqual(onScreen(null));
 
     await submit('  bus shelter ');
-    expect(address(page), 'the words as they are searched').toEqual(onScreen('bus shelter'));
+    expect(await address(page), 'the words as they are searched').toEqual(onScreen('bus shelter'));
     await box.press('Escape');
-    expect(address(page), 'Escape').toEqual(onScreen(null));
+    expect(await address(page), 'Escape').toEqual(onScreen(null));
 
     // The themes that offer suggestions: choosing one sends its words.
     if (offersSuggestions) {
       await page.getByRole('button', { name: 'bus', exact: true }).click();
-      expect(address(page), 'a suggestion').toEqual(onScreen('bus'));
+      expect(await address(page), 'a suggestion').toEqual(onScreen('bus'));
     }
 
-    await submit('');
-    expect(address(page), 'an empty search').toEqual(onScreen(null));
+    // A search sent from an empty box lets go of whatever the address still names.
+    await box.fill('');
+    await page.evaluate(() => history.replaceState(null, '', '/search/?q=stale&from=news#top'));
+    await box.press('Enter');
+    expect(await address(page), 'an empty search').toEqual(onScreen(null));
+
+    // Sent and cleared before the first write lands: the clearing is what stays.
+    await box.fill('shelter');
+    await clear.waitFor();
+    await page.evaluate(() => {
+      document.querySelector('form')!.requestSubmit();
+      document.querySelector<HTMLButtonElement>('button[class*="__clear"]')!.click();
+    });
+    expect(await address(page), 'sent and cleared at once').toEqual(onScreen(null));
 
     expect(await page.evaluate<number>('history.length'), 'no new history entries').toBe(entries);
     expect(errors).toEqual([]);
-    await page.close();
   });
 
   it('records no typing, and forgets a search whose box is emptied', async (ctx) => {
@@ -189,18 +209,20 @@ describe.each(sources)("%s's site search", (theme, file) => {
 
     await box.pressSequentially('map');
     expect(await replaced(page), 'typing alone').toBe(0);
-    await box.press('Enter');
-    await results.waitFor();
-    const writes = await replaced(page);
 
-    await box.pressSequentially('s of the town');
-    expect(await replaced(page), 'typing after a search').toBe(writes);
-
-    // Where emptying the box takes the results away, the address lets the search go; where they stay, it keeps it.
-    await box.fill('');
-    expect(address(page)).toEqual(onScreen((await results.count()) ? 'map' : null));
+    // Emptied straight after a search, and again with more typed since. Where that takes the results away, the address
+    // lets the search go; where they stay, it keeps it.
+    for (const more of ['', 's of the town']) {
+      await box.fill('map');
+      await box.press('Enter');
+      await results.waitFor();
+      const writes = await replaced(page);
+      await box.pressSequentially(more);
+      expect(await replaced(page), 'typing after a search').toBe(writes);
+      await box.fill('');
+      expect(await address(page), `emptied after "map${more}"`).toEqual(onScreen((await results.count()) ? 'map' : null));
+    }
     expect(errors).toEqual([]);
-    await page.close();
   });
 
   it('leaves the address to the page’s history when Back brings a search back', async (ctx) => {
@@ -210,9 +232,17 @@ describe.each(sources)("%s's site search", (theme, file) => {
     await page.evaluate(`window.kept.restore({ query: 'map', sent: 'map', status: 'searching', found: null })`);
     await page.waitForFunction('window.searched.length === 2');
     await started(page);
-    expect(address(page)).toEqual(onScreen('shelter'));
+    for (const status of ['done', 'idle']) {
+      await page.evaluate((kept) => (window as unknown as { kept: { restore: (value: unknown) => void } }).kept.restore(kept), {
+        query: 'map',
+        sent: status === 'done' ? 'map' : null,
+        status,
+        found: status === 'done' ? { words: 'map', total: 0, results: [] } : null
+      });
+    }
+    expect(await replaced(page), 'bringing a search back writes nothing').toBe(0);
+    expect(await address(page)).toEqual(onScreen('shelter'));
     expect(errors).toEqual([]);
-    await page.close();
   });
 });
 
@@ -221,11 +251,17 @@ describe("Stator's search as you type", () => {
     if (!browser) return ctx.skip();
     const { page, errors } = await open('stator', '/search/?from=news#top', { searchAsYouType: true });
     await started(page);
-    await page.locator('input[type="search"]').pressSequentially('shelter', { delay: 20 });
+    // Typed within one task, so no pause falls between two keys however busy the machine is.
+    await page.locator('input[type="search"]').evaluate((input: HTMLInputElement) => {
+      for (const key of 'shelter') {
+        input.value += key;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+    expect(await replaced(page), 'before the pause').toBe(0);
     await page.locator('li a[href="/found/"]').waitFor();
-    expect(address(page)).toEqual(onScreen('shelter'));
+    expect(await address(page)).toEqual(onScreen('shelter'));
     expect(await replaced(page)).toBe(1);
     expect(errors).toEqual([]);
-    await page.close();
   });
 });

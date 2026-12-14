@@ -89,7 +89,7 @@
 		const url = new URL(location.href);
 		if (searched) url.searchParams.set('q', searched);
 		else url.searchParams.delete('q');
-		if (url.href !== location.href) replaceState(url, page.state);
+		replaceState(url, page.state);
 	}
 
 	async function search(words = query.trim()) {

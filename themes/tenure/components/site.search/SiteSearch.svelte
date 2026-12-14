@@ -89,7 +89,7 @@
 		const url = new URL(location.href);
 		if (searched) url.searchParams.set('q', searched);
 		else url.searchParams.delete('q');
-		if (url.href !== location.href) replaceState(url, page.state);
+		replaceState(url, page.state);
 	}
 
 	// Suggestions are themselves text on the page. Fetch a spare result so
