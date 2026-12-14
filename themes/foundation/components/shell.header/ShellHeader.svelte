@@ -441,10 +441,10 @@
 	// (whose position SvelteKit has restored) keeps that position, and a header shown again later in the visit
 	// leaves the page where it is.
 	let stopReveal;
-	afterNavigate(({ type }) => {
+	afterNavigate(({ type, event }) => {
 		// Arriving on another page folds the menu away; the page the visit starts on keeps it as the visitor left it.
 		if (type !== 'enter') closeMenu();
-		arriveAtSearch();
+		arriveAtSearch(event);
 		stopReveal?.();
 		stopReveal = undefined;
 		const win = header?.ownerDocument.defaultView;
@@ -546,19 +546,23 @@
 	/**
 	 * Cmd+K or Ctrl+K from another page leaves a note for the page it leads to, as the visit sets off: there the search
 	 * box takes the focus, so the visitor can type straight away. The note is kept in the tab's session storage, so it
-	 * holds across a visit that loads a whole new page (a site whose every link does, or a page served as plain HTML,
-	 * whose own script follows the link), and in memory too, where that storage is refused. It names the page and the
-	 * time, the page the visit arrives at reads it once, and a visit that heads anywhere else drops it. A visit by the
-	 * link itself leaves none, so the focus stays where the page puts it, as on any other visit.
+	 * holds across a visit that loads a whole new page (as every link does on a site with password protected pages),
+	 * and in memory only where that storage is refused. It names the page and the time, the page the visit arrives at
+	 * reads it once, and a visit that heads anywhere else, or that the visitor sets off themself, drops it. A visit by
+	 * the link itself leaves none, so the focus stays where the page puts it, as on any other visit. A page served as
+	 * plain HTML follows the link with a script of its own, which leaves no note.
 	 */
 	const SEARCH_NOTE = 'so-search-key';
 	const SEARCH_NOTE_MS = 60_000;
 	let searchNote = null;
 	function leaveSearchNote(win, link) {
-		searchNote = { path: trimSlash(link.pathname), at: Date.now() };
+		const note = { path: trimSlash(link.pathname), at: Date.now() };
 		try {
-			win?.sessionStorage.setItem(SEARCH_NOTE, JSON.stringify(searchNote));
-		} catch {}
+			win.sessionStorage.setItem(SEARCH_NOTE, JSON.stringify(note));
+			searchNote = null;
+		} catch {
+			searchNote = note;
+		}
 	}
 	function readSearchNote(win) {
 		try {
@@ -578,16 +582,16 @@
 
 	/**
 	 * Arriving by Cmd+K or Ctrl+K, the search box takes the focus that the visit has just put back at the start of the
-	 * page (or left in the header). Focus the new page has put somewhere itself stays there.
+	 * page. Focus the new page has put somewhere itself stays there, and a visit the visitor set off themself (one that
+	 * overtook the shortcut's while it loaded) only uses the note up.
 	 */
-	function arriveAtSearch() {
+	function arriveAtSearch(event) {
 		const win = header?.ownerDocument.defaultView;
 		const note = win && takeSearchNote(win);
 		const age = note ? Date.now() - note.at : -1;
-		if (!note || age < 0 || age > SEARCH_NOTE_MS || note.path !== trimSlash(win.location.pathname)) return;
+		if (!note || event?.isTrusted || age < 0 || age > SEARCH_NOTE_MS || note.path !== trimSlash(win.location.pathname)) return;
 		const doc = win.document;
-		const active = doc.activeElement;
-		if (active && active !== doc.body && !header.contains(active)) return;
+		if (doc.activeElement && doc.activeElement !== doc.body) return;
 		searchBox(doc)?.focus();
 	}
 
