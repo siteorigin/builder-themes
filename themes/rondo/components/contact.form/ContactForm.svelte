@@ -377,26 +377,27 @@
 	// A closed dropdown shows its answer on one line. An answer too long for it is written out in full under it, so the
 	// visitor reads what they chose without opening it again; screen readers hear it from the dropdown itself.
 	let chosen = $state({});
-	let ruler;
-	// Whether a choice's label is wider than the closed dropdown's room for it, in the dropdown's own type. The browser
-	// keeps a few pixels of its own inside the padding, so a label within them of the edge counts as cut short too.
+	// What sets the width of a line of text, copied from a dropdown to a hidden line of its answer to measure it.
+	const TYPE = ['font-family', 'font-size', 'font-style', 'font-weight', 'font-stretch', 'font-variant', 'font-feature-settings', 'font-variation-settings', 'font-kerning', 'font-size-adjust', 'letter-spacing', 'word-spacing', 'text-transform', 'direction'];
+	// Whether a choice's label is wider than the closed dropdown's room for it, in the dropdown's own type and language.
+	// The browser keeps a few pixels of its own inside the padding, so a label within them of the edge counts as cut
+	// short too, and a dropdown the system draws (as forced colours do) keeps room for its arrow that cannot be measured.
 	function cutShort(select, label) {
-		ruler ??= document.createElement('canvas').getContext('2d');
-		if (!ruler) return false;
+		if (!select.getClientRects().length) return false;
 		const style = getComputedStyle(select);
-		const spacing = parseFloat(style.letterSpacing) || 0;
-		ruler.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
-		const text = style.textTransform === 'uppercase' ? label.toLocaleUpperCase() : style.textTransform === 'lowercase' ? label.toLocaleLowerCase() : label;
-		// A browser whose canvas cannot space letters has them added by hand.
-		let spaced = 0;
-		if ('letterSpacing' in ruler) ruler.letterSpacing = `${spacing}px`;
-		else spaced = spacing * [...text].length;
-		const room = select.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
-		return ruler.measureText(text).width + spaced > room - 6;
+		if (style.appearance && style.appearance !== 'none') return true;
+		const line = document.createElement('span');
+		for (const name of TYPE) line.style.setProperty(name, style.getPropertyValue(name));
+		line.style.cssText += '; position: absolute; inset-block-start: 0; inset-inline-start: 0; visibility: hidden; white-space: pre;';
+		line.textContent = label;
+		select.after(line);
+		const width = line.getBoundingClientRect().width;
+		line.remove();
+		return width > select.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd) - 6;
 	}
 	// Reads a dropdown's answer again whenever it may have changed or lost room: a choice, the form cleared, its choices
-	// edited, a new width, the fonts arriving, and an answer given back by the draft keeper (which picks it with no event)
-	// on Back or on arriving at the page again, which happens after afterNavigate and before the next frame.
+	// edited, a new width, a font arriving, and an answer given back by the draft keeper (which picks it with no event)
+	// on Back or Forward or on arriving at the page again, which happens after afterNavigate and before the next frame.
 	const readers = new Set();
 	afterNavigate(() => readers.forEach((read) => read()));
 	const readBack = (i) => (select) => {
@@ -416,12 +417,15 @@
 		const sized = new ResizeObserver(later);
 		const edits = new MutationObserver(later);
 		const form = select.form;
+		const fonts = document.fonts;
 		sized.observe(select);
 		edits.observe(select, { childList: true, subtree: true, characterData: true });
 		select.addEventListener('change', read);
 		form?.addEventListener('reset', later);
 		window.addEventListener('pageshow', later);
-		document.fonts?.ready.then(later);
+		window.addEventListener('popstate', later);
+		fonts?.addEventListener?.('loadingdone', later);
+		fonts?.ready?.then(later);
 		readers.add(later);
 		later();
 		return () => {
@@ -432,6 +436,8 @@
 			select.removeEventListener('change', read);
 			form?.removeEventListener('reset', later);
 			window.removeEventListener('pageshow', later);
+			window.removeEventListener('popstate', later);
+			fonts?.removeEventListener?.('loadingdone', later);
 			readers.delete(later);
 			delete chosen[i];
 		};
@@ -601,7 +607,6 @@
 				{/each}
 			</select>
 		</span>
-		{#if chosen[i]}<span class="so-form__chosen" aria-hidden="true">{chosen[i]}</span>{/if}
 	{:else if field.type === 'file'}
 		<!-- A file chooser cannot be read-only, so it is disabled while a message sends: its file was already taken. A
 		     chosen file cannot be given back to a page, so it is no part of a kept draft. -->
@@ -752,6 +757,9 @@
 				<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelFor(field, i)}{@render required(field)}</label>
 				<!-- A hint shares the control's row of the field, above the control, so it guides the answer before it is typed. -->
 				{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render hint(field, i)}{@render control(field, i)}</div>{:else}{@render control(field, i)}{/if}
+				<!-- An answer the closed dropdown cuts short, in full: the field's own line under its control, so a hint above the
+				     control keeps its place. When fields pair, it takes the error's row, which a chosen answer never needs. -->
+				{#if chosen[i]}<span class="so-form__chosen" aria-hidden="true">{chosen[i]}</span>{/if}
 				{@render fieldError(i)}
 			</div>
 		{/if}
@@ -1214,7 +1222,7 @@
 		.so-form__label:where(.so-form--layout-panel .so-form__field--paired > *, .so-form--layout-form-first .so-form__field--paired > *) {
 			grid-row: 1;
 		}
-		.so-form__error:where(.so-form--layout-panel .so-form__field--paired > *, .so-form--layout-form-first .so-form__field--paired > *) {
+		:is(.so-form__chosen, .so-form__error):where(.so-form--layout-panel .so-form__field--paired > *, .so-form--layout-form-first .so-form__field--paired > *) {
 			grid-row: 4;
 		}
 	}
@@ -1413,7 +1421,6 @@
 	   field's own ink, where the hint is quiet. */
 	.so-form__chosen {
 		display: block;
-		margin-block-start: var(--so-space-xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		overflow-wrap: anywhere;
@@ -2560,7 +2567,7 @@
 			grid-row: 1 / span 3;
 			align-self: end;
 		}
-		.so-form__error:where(.so-form--layout-marks .so-form__field--paired > *) {
+		:is(.so-form__chosen, .so-form__error):where(.so-form--layout-marks .so-form__field--paired > *) {
 			grid-row: 4;
 		}
 	}
