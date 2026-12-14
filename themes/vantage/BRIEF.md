@@ -74,10 +74,10 @@ Each kit, its look and its opening:
 
 | Kit | Look | Home opening |
 | --- | --- | --- |
-| Foldwell Press | Vantage (own) | A run of freshly bound books across the page; a circle shows one stitched spine. "Your PDF. **A real book.**" |
+| Foldwell Press | Vantage (own) | A run of freshly bound books across the page; a circle shows one stitched spine. "Your idea. **On paper.**" |
 | Common Tongue | Copybook | Words on mist with the direction of the greeting, `EN → FR`, in the disc. “Good morning. **Bonjour.**” |
-| Kestrel Event Hire | After Hours | The horizon: the warehouse stage under its truss of lamps; a circle shows one lamp on the truss, a gloved hand at its clamp. "Stage, sound and light. **Set up by nine.**" (delegated, repair-01; the faders move to the Sound row) |
-| Morrow Cycle Co. | Spoke | A bicycle on a city bridge; a circle shows its rear hub. "Buy it. Ride it. **Keep it running.**" |
+| Kestrel Event Hire | After Hours | The horizon: the warehouse stage under its truss of lamps; a circle shows one lamp on the truss, a gloved hand at its clamp. "Your hall or field. **Ready for guests.**" |
+| Morrow Cycle Co. | Spoke | A bicycle on a repair stand with the wheel in close-up. "Bikes, built and mended. **Ridden on Saturdays.**" |
 | The Saturday School | Orchard | Hands shape a pot across the horizon. The circle shows the thumbprints along its rim. "Learn something **on Saturday.**" |
 
 Routes and keys (each kit): `/` Home, a directory page (`/services`, `/languages`, `/equipment`, `/workshop`,
@@ -92,9 +92,10 @@ Directory rows and entry pages read the same entries, so one edit reaches both. 
 entries says so in one line with a link to Contact; a news list with none hides itself.
 
 *As built, 14 December 2026.* Each directory has one collection. Home and the directory read the same entries in
-the owner’s chosen order. Each name leads to an entry under its directory, with a trail back. Foldwell’s trades
-(`/services/`), Morrow’s repairs (`/workshop/`) and Kestrel’s equipment (`/hire/`) use the service layout. Foldwell’s
-guides and news share a separate index. An empty directory names the way to ask in plain text, with the action above it.
+the owner’s chosen order. Each name leads to an entry under its directory, with a trail back. Morrow’s repairs
+(`/workshop/`) and Kestrel’s equipment (`/hire/`) use the service layout. Foldwell’s trades (`/services/`) use Work
+and materials. Book printing owns the three run prices and their basis. Guides and news opens with a file check
+that stays when the owner withdraws every article. An empty directory names the way to ask in plain text, with the action above it.
 
 Common Tongue’s `/languages/` lists services and pairs together. The greeting illustrates a direction. Each pair
 specifies coverage. Interpreting leads to `/request/` and written work to `/rates/` with a direct email for a quote.
@@ -102,8 +103,9 @@ Saturday’s `/courses/` lists dated adult sessions. Each course names a tutor b
 take-home sheet and leads to `/ask/`. The tutor’s page under `/tutors/` lists the courses that name them. “Find a
 course” opens the directory from Home. The header offers “Ask about a place”.
 
-The detail always enlarges something visible in the horizon (the stitch of a spine in the row of books, the faders
-on the desk at the side of the stage); it straddles the two grounds equally, carries no caption, panel or link of its
+Check both the Desktop and Phone previews before keeping a replacement. Automatic shows portraits and wide signs
+whole with the fact. Use Picture crop and Circle together to change that choice. The detail always enlarges something visible in the horizon (the stitch of a spine in the row of books, the lamp
+on the stage truss); it straddles the two grounds equally, carries no caption, panel or link of its
 own, and shares its left edge or centre line with a column of the headline below.
 
 Without a picture: the opening's circle becomes an ink disc with a short live fact (`A5`, `45 min`, `EN → FR`) or the
@@ -244,3 +246,4 @@ The whole-theme target is at least 8.80 on RATING.md v1 with all gates passing. 
 | Repair after the second design round (delegated, not author-approved) | Name links are 44 px targets; the current tab is edged in dark looks; a phrase is never put in a circle; each offer's volatile facts live on its entry alone, and the forms ask for the class or work in words; every inserted section is a printer's example; Foldwell's first choice is in the first screen. REVIEW.md R16 to R25 | repair-02 commits after 26b813224 | 2026-12-14 | Gate B |
 | Repair after the in-app review (delegated, not author-approved) | Each price, time and fee is said once, by what sells it; a rename reaches every page; an inner page's arrival carries its next step; Kestrel by the day with Sound's room sizes; Morrow's jobs timed and requested; fee pages as policy; patterns for a school, a workshop and a hire business. REVIEW.md R26 to R35. App 01’s A1-07 resolved in repair-04 | repair-03 commits after c98c56b8f | 2026-12-14 | Gate B |
 | Author decision on A1-07, repair-04 | Restore the businesses in Journeys. Common Tongue translates and interprets. The Saturday School offers adult short courses. Studio replays added a language pair and removed the picture, then added a dated course and reassigned a tutor in the other kit. See REVIEW.md R36 to R38. | Decision against `73552259a`, implemented through `e3d7f3442` | 2026-12-14 | Independent verification and Gate B |
+| Repair after App 02 (delegated, repair-05) | The work entry owns book prices. Guides keeps its file check. Enquiries take the current selection and accept other work. Saturday collection is by arrangement. Picture and circle controls sit together. The school compares fee and time. See REVIEW.md R39 to R44. | `f9ddb6724` through `8f8cec0c7` | 2026-12-14 | Independent verification and Gate B pending. Shared sample shop, development Insert and search limitations remain. |

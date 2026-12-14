@@ -128,8 +128,6 @@ brief's scope. None is the author's approval; each is open at Gate B. Revision: 
   same way; Barrow, whose kit declares one, passes): the shared showcase links sample products and collections that only
   a kit's sample shop gives pages. Foldwell has no `/shop` although the brief names one.
 - Studio gaps carried over: a kit cannot connect a form's choices to a collection; an empty list's line cannot link.
-- Foldwell's Services page keeps its book-printing table when every service is withdrawn: it is page content, which an
-  owner who stops printing books removes.
 - The showcase's embed fixtures name made-up cal.com accounts; they load only when a visitor presses Show.
 
 ## Repair-04, 14 December 2026
@@ -153,3 +151,37 @@ Adding Drawing in ink and moving Wheel-throwing from Eve Ford to Nora Bell chang
 
 The existing mixed-age scene would suggest a children’s class. The opening pairs hands shaping a pinch pot with the
 marks on its rim. The wheel lesson stays in type until a picture of someone throwing on a wheel is available.
+
+## Repair-05, 14 December 2026 (delegated, pending independent review)
+
+**R39. The book decision belongs to the work.** Supersedes R20 and the print exception in R26. The Services
+collection uses Work and materials. Price, the two further runs and their basis live together on Book printing.
+The full picture stays beside the process, including on a portfolio entry with no price. Choose a featured picture
+for the whole piece and reserve Close-up for an index detail. The index and Home read the collection. Withdrawing
+the trade removes its terms too. The permanent file check on Guides and news still leads to a quote with zero posts.
+
+**R40. Ask about the selected work.** An entry can pass its title to the form. Packages can do the same with a
+plan name. On the receiving form, choose the short text field for the enquiry. Keep it editable and leave it blank
+on direct arrival. Never hard-code an example from a changing directory. Sound carries its seating limit beside
+the action. Standard service qualifies same-day work by weekday and asks Saturday visitors to arrange pickup.
+Morrow’s opening hours remain on Visit. The prompts still make sense with an empty list.
+
+**R41. Replacing the horizon.** Use the Media group in Split hero. Automatic keeps a portrait or a picture wider
+than 2∶1 whole and uses the fact. Change Picture crop and Circle independently for a matched pair. Compare Desktop
+and Phone, including the lettering at both ends of a sign. An ordinary landscape can still need a new detail.
+With no picture the old detail cannot stand for it. Keep the fact short. No circle is an explicit choice.
+
+**R42. Sparse rows and new pages.** Supersedes R25 for Page introduction. Insert it for a title alone, then add
+a turn, explanation or destination if needed. Where a directory entry has no excerpt, put its note in the explanation
+column in Edit and on the site. With neither, let the name span the row. Keep the longer story on the entry.
+The phone menu draws its open mark in a square so both diagonals have room.
+
+**R43. Compare before opening.** Common Tongue offers a direct choice between speech and documents. The school
+shows duration and fee beside the date, level and outcome in connected rows. When, fee and sheet text on the entry
+use native text bindings. The download reads the same sheet without printing a second copy. The form leaves
+confirmation to the runtime so the hidden reply cannot supply a search result.
+
+**R44. Limits to take to Studio.** In development exports the search index can omit visible component-only words,
+including plans, events and a rate inside a directory. Direct visitors to the owning page. Duplicating every term
+in a hidden field would defeat R26. The development profile with a second Foundation pack can also fail in Insert.
+The shared sample shop routes in A1-16 remain open. These need separate central verification before handover.
