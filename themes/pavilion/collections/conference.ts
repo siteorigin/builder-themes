@@ -37,7 +37,7 @@ const comeAlong = (b: ContentBuilder): string =>
     {
       eyebrow: '',
       heading: 'Come for a day, or for both',
-      lead: 'The Register page has the days, the hours and what to bring. The venue page says how to get here.',
+      lead: 'The Register page has the days, when the doors open and how booking works. The venue page says how to get here.',
       primaryLabel: 'Registration details',
       primaryLink: pageLink('register'),
       secondaryLabel: 'Venue and travel',

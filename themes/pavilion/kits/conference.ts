@@ -292,7 +292,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           secondaryLabel: 'Registration details',
           secondaryLink: pageLink('register'),
           days: [
-            { date: passDay(DAY1).date, day: passDay(DAY1).day, note: `Doors at ${DOORS}, then the opening keynote`, crew: 'paint' },
+            { date: passDay(DAY1).date, day: passDay(DAY1).day, note: `Doors and check-in at ${DOORS}`, crew: 'paint' },
             { date: passDay(DAY2).date, day: passDay(DAY2).day, note: `Doors at ${DOORS}`, crew: 'push' }
           ]
         }),
@@ -433,7 +433,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               'Sessions run in the Main hall and the Lecture room. Coffee and conversation happen in the foyer between them.',
               'Each session page names its room, so you always know where to go next.'
             ],
-            points: [{ text: 'Main hall: keynotes and larger sessions' }, { text: 'Lecture room: workshops and smaller sessions' }, { text: 'Foyer: registration, coffee and quiet corners' }],
+            points: [{ text: 'Main hall: the larger of the two rooms' }, { text: 'Lecture room: the smaller one, across the foyer' }, { text: 'Foyer: registration, coffee and quiet corners' }],
             image: sampleImage('conference-lecture-room'),
             actionLabel: 'View the programme',
             actionLink: collectionLink('sessions'),

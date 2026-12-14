@@ -352,29 +352,36 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "routeTitle",
-													"tag": "h3",
-													"text": {
-														"$item": "title"
-													},
-													"itemHeading": true,
-													"when": {
-														"$prop": "heading"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "routeTitleAlone",
-													"tag": {
-														"$prop": "headingLevel"
-													},
-													"text": {
-														"$item": "title"
-													},
-													"unless": {
-														"$prop": "heading"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "routeTitleUnder",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "routeTitleAlone",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
