@@ -14,12 +14,12 @@
 
 	let {
 		eyebrow = '',
-		heading = 'What we make,',
-		turn = 'priced before it’s printed.',
+		heading = 'What we make and what it costs',
+		turn = '',
 		headingLevel = 'h1',
 		lead = 'Each price is for the plainest version. Your job is quoted before anything is made.',
 		detail = { src: null, alt: '' },
-		detailFact = '1 copy',
+		detailFact = '',
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
 		variant_layout = 'default',

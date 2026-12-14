@@ -16,7 +16,7 @@
 		turn = 'Bring the file.',
 		headingLevel = 'h2',
 		lead = 'Tell us what the book is for and who will read it. We’ll suggest a paper, a size and a binding, and price it before anything is printed.',
-		fact = '3 day quotes',
+		fact = '',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',

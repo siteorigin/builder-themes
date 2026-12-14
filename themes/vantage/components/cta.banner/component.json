@@ -87,7 +87,7 @@
 		"fact": {
 			"type": "string",
 			"label": "Fact in the disc",
-			"default": "3 day quotes",
+			"default": "",
 			"group": "Text",
 			"maxLength": 16,
 			"description": "A short, true fact shown in a disc on the band's lower edge, such as \"3 day quotes\" or \"From £25\". Leave it empty for none."

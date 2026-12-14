@@ -176,7 +176,7 @@
 		"fact": {
 			"type": "string",
 			"label": "Fact in the circle",
-			"default": "1 copy",
+			"default": "",
 			"maxLength": 12,
 			"group": "Picture",
 			"description": "A short, true fact (A5, 2 days, From 25) shown in the circle when there is no close-up."

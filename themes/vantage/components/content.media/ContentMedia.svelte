@@ -24,7 +24,7 @@
 		link = null,
 		caption = '',
 		detail = { src: null, alt: '' },
-		fact = '1 copy',
+		fact = '',
 		pictureFormat = 'default',
 		pictureFrame = 'default',
 		mobileOrder = 'default',

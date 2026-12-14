@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What we make,",
+			"default": "What we make and what it costs",
 			"sampleDefault": true,
 			"maxLength": 180,
 			"group": "Text",
@@ -36,7 +36,7 @@
 		"turn": {
 			"type": "string",
 			"label": "Title turn",
-			"default": "priced before it’s printed.",
+			"default": "",
 			"group": "Text",
 			"maxLength": 80,
 			"description": "An optional second part of the title, set bold on a line of its own: what the page comes to."
@@ -97,7 +97,7 @@
 		"detailFact": {
 			"type": "string",
 			"label": "Fact in the circle",
-			"default": "1 copy",
+			"default": "",
 			"group": "Media",
 			"maxLength": 60,
 			"description": "A short, true fact about the page. A code of up to about six characters (A5, 45 min, B1) stands in an ink circle on the band’s edge when there is no detail picture; anything longer, such as a day and time, is a line under the title instead."
