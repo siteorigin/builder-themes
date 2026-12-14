@@ -870,7 +870,9 @@ describe('the index', () => {
           fetch: fetchFrom(bucket),
           userDir,
           reviewed: new Set(),
-          install: { ...(beside ? { beside: true } : {}) }
+          // As Studio's main process passes them: never keeping a release that didn't load (the default), and `beside`
+          // only for a repair that puts the release next to a newer one.
+          install: { keepUnloaded: false, ...(beside ? { beside: true } : {}) }
         })
       );
     /** The release in `dir`, loaded as Studio loads an installed one. */
