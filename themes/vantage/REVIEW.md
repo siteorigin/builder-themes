@@ -185,3 +185,41 @@ confirmation to the runtime so the hidden reply cannot supply a search result.
 including plans, events and a rate inside a directory. Direct visitors to the owning page. Duplicating every term
 in a hidden field would defeat R26. The development profile with a second Foundation pack can also fail in Insert.
 The shared sample shop routes in A1-16 remain open. These need separate central verification before handover.
+
+### Repair after App 03 · 14 December 2026
+
+**R45. Course resources are optional.** In Orchard, read the date down a ruled list, then compare duration,
+fee, prerequisites and what the fee covers. Follow the tutor’s name to see their other courses. The reference
+belongs to the session. A blank Take-home sheet removes both the instructions and the download. Clearing the
+last exercise needs no change to Courses. Ask shows the session date from the link as a reminder. The visitor
+can still suggest another day. A shared link carries the date at the time it was copied. Check the current
+course before confirming a place.
+
+**R46. Keep the choice through the next step.** Underline a parent section in the bar and keep the current
+page treatment for the exact address. In Copybook, set the two service headings over the language pairs.
+Leave Service heading blank on a pair. Pass a spoken pair to Request an interpreter, send written work to
+Rates and use the second route for a pair with both. In Spoke, the short selection leads to the full labour
+menu. Choose Workshop and its Arrange a service section for a new repair. The page’s own jump also keeps
+a name passed to the top of Workshop. A fresh visit starts with a blank field.
+
+**R47. Show terms at the decision.** The complete stitch picture belongs with the binding choice and the
+inside-margin check on the printed proof. Repeat the same enquiry after it using the work’s own name,
+destination and label. Keep the preparation checklist available without posts. In After Hours, edit the
+included delivery distance once in the Packages introduction to the price list. The endpoint is included.
+Hire and the date request point there. Setup follows guest arrival time.
+
+**R48. Pair the pictures deliberately.** Automatic compares the lead with the reference file for the detail.
+A different file uses the fact, or leaves the edge clear. The reference is an editing aid and never another
+visible picture. Keep the original square pottery composition. Check both crops after replacing art, especially
+if replacing the contents of the same file. Choose Use detail to keep a deliberate pair. Use Show whole
+picture for work whose edges matter.
+
+**R49. Start a commission site from blank.** Create Commission, Moonlit garden and Round mirror first so the
+patterns can resolve their links. Insert Framing comparison on Home, Framing project on each work page and
+Framing enquiry on Commission. Change the names, destinations and pictures together. The project title becomes
+an editable suggestion. Connect the form service before publishing. The pattern supplies no recipient or price.
+
+**R50. Shared work remains.** Keep the actual Foldwell destination. In the shared showcase, a missing Guides
+page can redirect file preparation to Pricing. The sample shop routes, development Insert with a second
+Foundation pack and incomplete development search extraction also need central verification. These decisions
+do not settle Gate B or assign a new grade.
