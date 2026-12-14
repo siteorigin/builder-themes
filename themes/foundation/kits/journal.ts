@@ -8,6 +8,7 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { GraphNode } from '@shared/types';
 import { crease, RULE, row, SHEET, SLIM } from '../collections/notebook';
 import { OPEN_FACTS, OPEN_FORM } from '../layouts/parts';
+import { contactLines } from './contact-lines';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 
@@ -407,7 +408,8 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             b.el('anything-else', 'div', { name: 'Anything else', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xs'), paddingInlineStart: MARGIN }, tablet: { paddingInlineStart: '0px' }, phone: { paddingInlineStart: '0px' } } }, [
               b.link('send-story', pageLink('write-for-us'), 'Suggest a story', 'link', { styles: { base: { minHeight: '44px', align: 'center', customCss: 'display: inline-flex' } } }),
               b.text('anything-text', 'p', 'or write to', { name: 'Anything else' }),
-              b.link('anything-address', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Address', styles: { base: { align: 'center', minHeight: '44px', customCss: 'display: inline-flex' } } })
+              // The site's own email, from Site details, once its owner has filled it in. Corrections keep their own address.
+              contactLines(b, ['email'], { layout: 'inline', name: 'Address' })
             ])
           ])
         ])
