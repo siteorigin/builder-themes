@@ -144,17 +144,17 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A wide photograph of the place or the work. Across the top (Horizon) it is cropped to a central strip the width of the page, so keep the subject in the middle: a portrait upload keeps only a band about a fifth of its height. When you change it, change or clear the detail too."
+			"description": "A wide photograph of the place or the work. Across the top (Horizon) it is cropped to a central strip the width of the page, so keep the subject in the middle; an upright (portrait) picture is stood beside the words instead. When you change it, change or clear the Detail just below too."
 		},
 		"detail": {
 			"type": "image",
-			"label": "Detail",
+			"label": "Detail (close-up of the picture)",
 			"default": {
 				"assetId": null,
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A close-up of something you can see in the main picture, enlarged in the circle on the picture’s edge. Change or clear it together with the main picture, so the circle never shows something the picture no longer has. With no detail picture the circle shows the fact instead."
+			"description": "A close-up of something you can see in the main picture, enlarged in the circle on the picture’s edge. Change it with the main picture, or clear it (Remove picture) and the circle shows the fact below instead, so it never shows something the picture no longer has."
 		},
 		"detailFact": {
 			"type": "string",
@@ -162,7 +162,7 @@
 			"default": "Books from 25 copies",
 			"group": "Media",
 			"maxLength": 24,
-			"description": "A short, true fact shown in an ink circle when there is no detail picture, such as “Books from 25 copies” or “Quotes in 3 days”. It is also the circle when there is no picture at all."
+			"description": "A short, true fact shown in an ink circle when there is no Detail picture, such as “A5”, “6 kW” or “1 copy”: up to about seven characters. Anything longer is a line under the headline. It is also the circle when there is no picture at all."
 		},
 		"pictureFormat": {
 			"type": "enum",

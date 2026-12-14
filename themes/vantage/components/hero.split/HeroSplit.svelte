@@ -43,8 +43,14 @@
 	const pictured = $derived(!!image?.src);
 	const detailPictured = $derived(!!detail?.src);
 	const fact = $derived(!detailPictured && has(detailFact));
-	const beside = $derived(pictureFormat === 'beside' || pictureFormat === 'beside-start');
-	const format = $derived(pictured ? pictureFormat : 'words');
+	/*
+	 * A portrait picture across the top would keep only a thin band of itself (app review A1-14), so a horizon with an
+	 * upright picture stands it beside the words instead, where its height has room. The owner's choice is kept: a wide
+	 * picture put back returns to the horizon.
+	 */
+	const upright = $derived(Number(image?.width) > 0 && Number(image?.height) > Number(image?.width));
+	const format = $derived(pictured ? (pictureFormat === 'horizon' && upright ? 'beside' : pictureFormat) : 'words');
+	const beside = $derived(format === 'beside' || format === 'beside-start');
 </script>
 
 {#snippet circle()}
