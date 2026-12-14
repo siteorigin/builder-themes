@@ -207,6 +207,12 @@
 		:where(.menu--layout-default) .menu__category { padding: var(--so-space-sm) var(--so-space-md); background: var(--menu-column); }
 	}
 
+	/* Let a short price comparison start directly under its heading on a phone. */
+	@media (max-width: 767.98px) {
+		.menu:where(.menu--style-compact) { padding-block: var(--so-space-lg); }
+		:where(.menu--style-compact) .menu__intro { margin-block-end: var(--so-space-md); }
+	}
+
 	/* The rows: name at the start, price at the end, a hairline under each. */
 	.menu__item {
 		display: grid;
@@ -217,6 +223,7 @@
 		border-block-end: 1px solid var(--menu-rule);
 	}
 	:where(.menu--style-compact) .menu__item { padding-block: var(--so-space-xs); }
+	:where(.menu--style-compact) .menu__item:where(:has(.menu__name-link)) { padding-block-start: max(var(--so-space-xs), calc(44px - 1lh)); }
 	:where(.menu--style-display) .menu__item { padding-block: var(--so-space-lg); }
 	.menu__item:where(:last-child) { border-block-end-color: transparent; }
 	:where(.menu__item > :not(.menu__name, .menu__price)) { grid-column: 1; }

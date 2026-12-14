@@ -21,11 +21,11 @@ const EMPTY = 'No prices are listed just now. Ring or write to the shop from the
  * Three direct choices before the price list. Each title is the link.
  */
 const ROUTES = [
-  ['Bikes', 'Try a size', 'bikes'],
-  ['Workshop', 'Plan a repair', 'workshop'],
-  ['Saturday rides', 'Check dates and changes', 'rides']
-].map(([title, note, key], i) => ({
-  id: `route-${i + 1}`, icon: 'bike', title, note, image: NO_IMAGE, fact: '', description: '', linkLabel: '', link: pageLink(key)
+  ['Workshop', 'workshop'],
+  ['Bikes', 'bikes'],
+  ['Saturday rides', 'rides']
+].map(([title, key], i) => ({
+  id: `route-${i + 1}`, icon: 'bike', title, note: '', image: NO_IMAGE, fact: '', description: '', linkLabel: '', link: pageLink(key)
 }));
 
 /**
@@ -57,6 +57,10 @@ const WORK = [
 
 /** The rows a disconnected menu shows: each service, its time beside its price, its name leading to its page. */
 const PRICES = WORK.map((w, i) => ({ id: `price-${i + 1}`, category: w.category, name: w.name, price: w.price, description: w.description, tags: w.time, actionLabel: '', actionLink: { type: 'entry', target: w.id } }));
+
+// The opening compares labour and turnaround. The grouped descriptions belong to Workshop.
+const { name, price, tags, actionLink } = MENU_ROW;
+const PREVIEW = PRICES.map((row) => ({ ...row, category: '', description: '' }));
 
 /** Where every workshop action leads: the request form on the Workshop page. */
 const BOOK = { ...pageLink('workshop'), anchor: 'book' };
@@ -100,21 +104,21 @@ export const MORROW_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Bikes, built and mended.',
           turn: 'Ridden on Saturdays.',
-          lead: 'Try a bike, plan a repair or join a ride from Ferry Road.',
+          lead: '',
           primaryLabel: 'Arrange a service',
           primaryLink: BOOK,
-          secondaryLabel: 'Saturday’s ride',
-          secondaryLink: pageLink('rides'),
+          secondaryLabel: '',
+          secondaryLink: NONE,
           ...pairedPicture('morrow-horizon'),
           detail: sampleImage('morrow-truing'),
-          // Shown only when the pictures are taken away: the weekly ride, which the rides page also lists.
-          detailFact: 'Rides every Saturday',
+          // Shown only when the pictures are taken away: the workshop’s trade.
+          detailFact: 'Cycle repairs',
           pictureFormat: 'horizon'
         }),
         b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'none' }, { variant: { layout: 'three-columns' } }),
         // The workshop's first four jobs, each with its price and time, read from the jobs themselves. The ride calendar is
-        // on Rides alone; the third row above leads there (app review A1-01).
-        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Selected workshop prices', lead: '', items: PRICES, previewCount: 4, moreLabel: 'All workshop prices', moreLink: pageLink('workshop'), note: 'Prices are for labour. Parts are agreed with you first.' }, muted), 'services', MENU_ROW, { empty: EMPTY }),
+        // on Rides alone; the third link above leads there (app review A1-01).
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: '', items: PREVIEW, priceStyle: 'compact', previewCount: 4, moreLabel: 'All workshop prices', moreLink: pageLink('workshop'), note: 'Prices are for labour. Parts are agreed with you first.' }, muted), 'services', { name, price, tags, actionLink }, { empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'What needs doing?', turn: 'Ask the workshop.', lead: 'Describe the problem and tell us when you need the bike back.', primaryLabel: 'Arrange a service', primaryLink: BOOK, secondaryLabel: 'Visit the shop', secondaryLink: pageLink('contact') })
       ]),
       kitPage({ key: 'bikes', title: 'Bikes', route: '/bikes/', description: 'The bikes we sell, and how we fit them.' }, (b) => [

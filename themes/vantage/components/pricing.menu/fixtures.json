@@ -409,6 +409,7 @@
 	},
 	"preview-3": {
 		"props": {
+			"priceStyle": "compact",
 			"previewCount": 2,
 			"moreLabel": "All workshop prices",
 			"moreLink": {
