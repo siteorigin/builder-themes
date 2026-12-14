@@ -433,7 +433,7 @@ const faqs: KitCollection = {
     kind: 'structured',
     pages: { detail: false, archive: false },
     hasBody: true,
-    description: 'Use the question as the title and write the answer in the body. Questions appear in publication order.'
+    description: 'Use the question as the title and write the answer in the body. A question appears once it has an answer, in publication order.'
   },
   entries: FAQS.map((f, i) => entry({ title: f.question, slug: `question-${i + 1}`, publishedAt: demoDate(-300 + i), draft: false, body: f.answer }))
 };

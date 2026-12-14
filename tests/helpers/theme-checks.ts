@@ -22,6 +22,7 @@ import { generateProject } from '@generator/index';
 import { validateState } from '@pipeline/validate';
 import { missingSectionLinks, unlinkedButtons, unlinkedMenuLinks } from '@generator/checks';
 import { sampleAssetId } from '@engine/theme-content';
+import { collectionSourceProblems } from '@engine/collection-sources';
 
 export const instances = (s: ProjectState, pageId: string) => Object.values(s.pages[pageId].nodes).filter((n): n is InstanceNode => n.kind === 'instance');
 export const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!;
@@ -207,6 +208,8 @@ export function kitProblems(themeId: string, kits: readonly SiteKit[], layouts: 
         if (!isDeepStrictEqual(titles, kit.pages.map((p) => p.title))) out.push(`titles its pages ${titles.join(', ')}`);
         if (!isDeepStrictEqual(s.manifest.starterKit, { theme: themeId, kit: kit.id })) out.push(`records the starter kit as ${JSON.stringify(s.manifest.starterKit)}`);
         out.push(...leftovers(s), ...styleErrors(s));
+        // Every list it connects to a collection passes Studio's own check, so the new site has nothing to repair.
+        for (const p of collectionSourceProblems(s)) out.push(`${p.label}: ${p.message}`);
         if (!samples && Object.keys(s.assets.assets).length) out.push(`has pictures: ${Object.keys(s.assets.assets).join(', ')}`);
         // With them, every sample picture it shows is in the site's library.
         const named = layouts.filter((l) => kit.pages.some((p) => p.layout === l.id));

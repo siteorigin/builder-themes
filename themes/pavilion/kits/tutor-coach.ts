@@ -552,7 +552,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           name: 'FAQs',
           singularName: 'Question',
           kind: 'structured',
-          description: 'Use the question as the title and write the answer in the body. Questions appear in publication order.',
+          description: 'Use the question as the title and write the answer in the body. A question appears once it has an answer, in publication order.',
           pages: { detail: false, archive: false },
           hasBody: true
         },
