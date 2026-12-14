@@ -3,9 +3,9 @@
 // and that each is loaded afterwards.
 //
 // It is a launch a person makes, not an automated one (the app reads the live catalogue only then), so its window
-// shows while it runs. Studio is the pinned submodule, installed and built (`npm ci && npm run build` in builder/).
+// shows while it runs. Studio is the pinned submodule, installed and built (`npm ci && npm run build` in studio/).
 //
-//   node .agents/skills/release/scripts/builder-live.mjs <builder dir> <work dir> <expected ids, comma-separated>
+//   node .agents/skills/release/scripts/builder-live.mjs <studio dir> <work dir> <expected ids, comma-separated>
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

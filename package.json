@@ -6,7 +6,7 @@
   "description": "Themes for SiteOrigin Studio, and the tooling for making their components.",
   "license": "UNLICENSED",
   "scripts": {
-    "setup": "git submodule update --init -- builder && npm ci",
+    "setup": "git submodule update --init -- studio && npm ci",
     "build": "tsx --tsconfig tsconfig.json scripts/build.ts",
     "build:fast": "tsx --tsconfig tsconfig.json scripts/build.ts --no-previews",
     "studio": "tsx --tsconfig tsconfig.json scripts/studio.ts",

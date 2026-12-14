@@ -242,7 +242,7 @@ describe('the showcase', () => {
     expect(() => showcaseState({ site: 'foundation', packs, fixture, mix: ['foundation', 'foundation'] })).toThrow(/two or more/);
     expect(() => mixedPlacements('foundation', ['foundation', 'nowhere'])).toThrow(/No theme has the ID "nowhere"/);
     // `foundation-hero.split` and `foundation.hero.split` differ only in punctuation: Studio names their files apart
-    // (siteorigin/builder#3799), so both are shown rather than refused.
+    // (siteorigin/studio#3799), so both are shown rather than refused.
     const near = variantPack('foundation-hero', (c) => c === 'features.grid', () => 'split');
     withPacks([near], () => {
       const state = showcaseState({ site: 'foundation', packs: [...packs, near], fixture, mix: ['foundation', 'foundation-hero'] });

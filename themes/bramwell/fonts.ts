@@ -1,7 +1,7 @@
 /**
  * The web fonts Bramwell ships: IBM Plex Sans carries every role (display, headings, body, labels, buttons and the
  * numerals its index is built on); then the built-in faces Site styles offers beside it
- * (../../builder/src/catalogue/builtin-fonts.ts).
+ * (../../studio/src/catalogue/builtin-fonts.ts).
  */
 import type { PackFontSource } from '@catalogue/pack';
 import { builtinFont } from '@catalogue/builtin-fonts';

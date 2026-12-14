@@ -95,7 +95,7 @@ interface Source {
   builder: string | null;
 }
 
-const source = (): Source => ({ commit: git('rev-parse', 'HEAD'), dirty: git('status', '--porcelain') !== '', builder: git('-C', 'builder', 'rev-parse', 'HEAD') });
+const source = (): Source => ({ commit: git('rev-parse', 'HEAD'), dirty: git('status', '--porcelain') !== '', builder: git('-C', 'studio', 'rev-parse', 'HEAD') });
 const passDir = (dir: string, n: number, id: string) => join(dir, `pass-${n}`, id);
 /**
  * Where the first pass writes the covers and full-length captures of the theme's kit pages, beside the release and

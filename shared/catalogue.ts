@@ -1,5 +1,5 @@
 /**
- * The theme catalogue index (siteorigin/builder#4979): the one signed list of published releases that SiteOrigin
+ * The theme catalogue index (siteorigin/studio#4979): the one signed list of published releases that SiteOrigin
  * Studio fetches from the catalogue to learn which themes it may install. This module builds the next index from the
  * one already published and the releases a release run signed, signs it with the catalogue key, and plans the uploads
  * that publish it (#96).
@@ -221,7 +221,7 @@ export async function stageRelease(
   const files: StagedRelease['files'] = [{ key: archiveKey(record.id, record.version, record.archive.sha256), file: archive, sha256: record.archive.sha256, contentType: 'application/zip' }];
   /**
    * A picture beside the release as the index lists it: each of its files, its full size and each of its smaller sizes
-   * (siteorigin/builder#5652), published at the content-addressed key `keyOf` makes of its SHA-256, and uploaded once.
+   * (siteorigin/studio#5652), published at the content-addressed key `keyOf` makes of its SHA-256, and uploaded once.
    */
   const keys = new Set(files.map((f) => f.key));
   const publish = <P extends { file: string; sha256: string; sizes: ReleasePictureSize[] }>(keyOf: (sha: string) => string, picture: P) => {

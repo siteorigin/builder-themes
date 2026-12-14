@@ -25,16 +25,16 @@ This check creates disposable projects from local development packs and exports 
 
 ## 1. Identify the app
 
-Resolve the checkout once from `--studio`, `SITEORIGIN_STUDIO` or `../builder`. A packaged app can be
+Resolve the checkout once from `--studio`, `SITEORIGIN_STUDIO` or `../studio`. A packaged app can be
 used with `npm run studio` for a manual preview. The check needs the checkout's test script and
 dependencies. Record its revision, this worktree's revision and the pinned submodule. The checkout may
-be newer. Respect the version under test. Never patch `builder/`.
+be newer. Respect the version under test. Never patch `studio/`.
 
 ```sh
-B="${SITEORIGIN_STUDIO:-../builder}"
+B="${SITEORIGIN_STUDIO:-../studio}"
 git -C "$B" log --oneline -1
 ls "$B/tests/e2e/theme-check.mjs" "$B/node_modules/.bin/playwright"
-git rev-parse HEAD:builder
+git rev-parse HEAD:studio
 ```
 
 If needed, install its dependencies and Chromium as [STUDIO](../../../docs/STUDIO.md) describes.

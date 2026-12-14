@@ -59,7 +59,7 @@ time zone and date. Clear every result for a day. The empty view needs an obviou
 ### Move the keynote once
 
 We made a disposable site from [Conference](../../themes/pavilion/kits/conference.ts) with sample images
-in the [pinned Studio](https://github.com/siteorigin/builder/commit/e1977f9637ba997d76d75511ab215c828f57cc1a).
+in the [pinned Studio](https://github.com/siteorigin/studio/commit/e1977f9637ba997d76d75511ab215c828f57cc1a).
 In **Content → Programme → Opening keynote** we changed **Starts** from 09:30 to 10:30. After saving,
 closing and reopening, the project stored the new time. We exported the website and read the visible
 text of all 18 routes at 390 px. The site as shipped has matching times. This is what happened **after

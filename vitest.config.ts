@@ -5,15 +5,15 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
-      '@shared': resolve('builder/src/shared'),
-      '@engine': resolve('builder/src/engine'),
-      '@pipeline': resolve('builder/src/pipeline'),
-      '@generator': resolve('builder/src/generator'),
-      '@catalogue': resolve('builder/src/catalogue'),
-      '@agent': resolve('builder/src/agent'),
-      '@runtime': resolve('builder/src/runtime'),
-      '@builder-scripts': resolve('builder/scripts'),
-      '@builder': resolve('builder/src'),
+      '@shared': resolve('studio/src/shared'),
+      '@engine': resolve('studio/src/engine'),
+      '@pipeline': resolve('studio/src/pipeline'),
+      '@generator': resolve('studio/src/generator'),
+      '@catalogue': resolve('studio/src/catalogue'),
+      '@agent': resolve('studio/src/agent'),
+      '@runtime': resolve('studio/src/runtime'),
+      '@builder-scripts': resolve('studio/scripts'),
+      '@builder': resolve('studio/src'),
       '@themes': resolve('themes')
     }
   },

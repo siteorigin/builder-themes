@@ -221,14 +221,14 @@ npm run capture -- --theme foundation --starter business --shell --widths 360,76
 `src/catalogue/foundation` through its source revision in Studio, counted separately. Three useful
 regression tests predate the move.
 
-- [A crowded header can fold above phone width](https://github.com/siteorigin/builder/commit/f4cb4022ef6a03cd5cc88571d42a4df22f22d0e8).
-  Resize it with the menu open and [keep track of focus](https://github.com/siteorigin/builder/commit/9b383ba940d219e6458869f067b6498fdc00f237).
-- [Disable scripting](https://github.com/siteorigin/builder/commit/3f488eb0deba125b1f9511446ef2649b94fd6f00).
+- [A crowded header can fold above phone width](https://github.com/siteorigin/studio/commit/f4cb4022ef6a03cd5cc88571d42a4df22f22d0e8).
+  Resize it with the menu open and [keep track of focus](https://github.com/siteorigin/studio/commit/9b383ba940d219e6458869f067b6498fdc00f237).
+- [Disable scripting](https://github.com/siteorigin/studio/commit/3f488eb0deba125b1f9511446ef2649b94fd6f00).
   Check that tab content and both billing periods can still be read and that a search box that cannot search
   does not invite input.
-- [Print the page](https://github.com/siteorigin/builder/commit/266810cae4f9388d311c9303acd3b0af7bec0d5b).
+- [Print the page](https://github.com/siteorigin/studio/commit/266810cae4f9388d311c9303acd3b0af7bec0d5b).
   A button or status icon may carry information the reader still needs on paper.
 
 ```sh
-git -C builder log --full-history --no-merges --reverse --oneline f1fe9bd3 -- src/catalogue/foundation
+git -C studio log --full-history --no-merges --reverse --oneline f1fe9bd3 -- src/catalogue/foundation
 ```

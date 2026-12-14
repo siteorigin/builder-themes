@@ -2,7 +2,7 @@
  * The two releases committed to SiteOrigin Studio's repository for its development and tests: Foundation and its
  * development fixture, foundation-alt. They are not what reaches people: every theme, Foundation included, is installed
  * from the catalogue (PUBLISHED_THEMES in themes/index.ts), and Studio's installer carries neither
- * (siteorigin/builder#5017). Studio's `npm run build:packs` imports this file, and only this file, by its path and
+ * (siteorigin/studio#5017). Studio's `npm run build:packs` imports this file, and only this file, by its path and
  * the name `BUNDLED_THEMES`, to build the releases it commits; so nothing reachable from here may import a theme not
  * listed here (themes/index.ts lists those), or anything through `@themes/*` (Studio resolves only its own
  * aliases and relative paths).

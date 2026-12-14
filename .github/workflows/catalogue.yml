@@ -1,7 +1,7 @@
 name: Catalogue
 
 # Publishes signed theme releases and the signed catalogue index to the theme catalogue: the R2 bucket served at
-# https://themes.siteorigin.com/ (siteorigin/builder#4978), which SiteOrigin Studio reads its themes from.
+# https://themes.siteorigin.com/ (siteorigin/studio#4978), which SiteOrigin Studio reads its themes from.
 #
 # Publishing (a manual dispatch of `develop` naming a Sopack release run): the releases that run signed and its own
 # `verify` job verified are published as they are, never rebuilt, since a version is published once and another build
@@ -82,10 +82,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Check out the builder submodule
+      - name: Check out the studio submodule
         run: |
-          git submodule update --init --depth 1 --checkout -- builder
-          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+          git submodule update --init --depth 1 --checkout -- studio
+          test "$(git -C studio rev-parse HEAD)" = "$(git rev-parse HEAD:studio)"
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -151,7 +151,8 @@ jobs:
           SOPACK_RELEASE_KEY_ID: ${{ vars.SOPACK_RELEASE_KEY_ID }}
         run: |
           git fetch --quiet --depth 1 origin "$head_sha"
-          pin=$(git rev-parse "$head_sha:builder")
+          # The pin at the run's own commit, in the folder that commit had: `studio`, or `builder` before the submodule moved (#208).
+          pin=$(git rev-parse --verify --quiet "$head_sha:studio" || git rev-parse "$head_sha:builder")
           for record in .tmp/publish/releases/*/release.json; do
             test "$(jq -r .source.commit "$record")" = "$head_sha" || { echo "::error::$record was not built from the run's commit $head_sha."; exit 1; }
             test "$(jq -r .source.builder "$record")" = "$pin" || { echo "::error::$record was not built on the run's Studio pin $pin."; exit 1; }
@@ -227,10 +228,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Check out the builder submodule
+      - name: Check out the studio submodule
         run: |
-          git submodule update --init --depth 1 --checkout -- builder
-          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+          git submodule update --init --depth 1 --checkout -- studio
+          test "$(git -C studio rev-parse HEAD)" = "$(git rev-parse HEAD:studio)"
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -297,10 +298,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Check out the builder submodule
+      - name: Check out the studio submodule
         run: |
-          git submodule update --init --depth 1 --checkout -- builder
-          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+          git submodule update --init --depth 1 --checkout -- studio
+          test "$(git -C studio rev-parse HEAD)" = "$(git rev-parse HEAD:studio)"
       - uses: actions/setup-node@v6
         with:
           node-version: 24

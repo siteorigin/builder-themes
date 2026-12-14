@@ -39,7 +39,7 @@ export type ReleasePictureSize = Omit<CataloguePictureSize, 'url'> & { file: str
 
 /**
  * A cover as the record lists it: the index's, with its file beside the release in place of its published URL, and each
- * of its smaller sizes (Studio's smallerSizes, siteorigin/builder#5652) likewise.
+ * of its smaller sizes (Studio's smallerSizes, siteorigin/studio#5652) likewise.
  */
 export type ReleaseCover = Omit<CatalogueCover, 'url' | 'sizes'> & { file: string; sizes: ReleasePictureSize[] };
 
@@ -146,7 +146,7 @@ interface ListedPicture {
   alt: string;
   size: number;
   sha256: string;
-  /** The same picture smaller, narrowest first, each with its own file, size and SHA-256 (siteorigin/builder#5652). */
+  /** The same picture smaller, narrowest first, each with its own file, size and SHA-256 (siteorigin/studio#5652). */
   sizes: { file: string; width: number; height: number; size: number; sha256: string }[];
 }
 

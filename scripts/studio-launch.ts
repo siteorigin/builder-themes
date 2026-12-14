@@ -15,7 +15,7 @@ export const STUDIO_PRODUCT = 'SiteOrigin Studio';
 export const STUDIO_PACKAGE = 'siteorigin-studio';
 /** The environment variable naming Studio to start: a checkout, a macOS app, or an executable. */
 export const STUDIO_ENV = 'SITEORIGIN_STUDIO';
-/** Studio's variable for development theme folders (siteorigin/builder#3781, src/main/packs/dev-packs.ts). */
+/** Studio's variable for development theme folders (siteorigin/studio#3781, src/main/packs/dev-packs.ts). */
 export const DEV_PACKS_ENV = 'SITEORIGIN_DEV_PACKS';
 
 export interface ThemeLists {
@@ -50,7 +50,7 @@ export function selectThemes(named: readonly string[], lists: ThemeLists, opts: 
 export type StudioTarget = { kind: 'checkout'; dir: string } | { kind: 'app'; executable: string };
 
 export interface FindStudioContext {
-  /** This repository's root: a checkout named `builder` beside it is found. */
+  /** This repository's root: a checkout named `studio` beside it is found. */
   root: string;
   platform: NodeJS.Platform;
   env: Record<string, string | undefined>;
@@ -96,7 +96,7 @@ export function installedStudioPaths(platform: NodeJS.Platform, env: Record<stri
 
 /**
  * Studio to start: the one `given` (`--studio`) or SITEORIGIN_STUDIO names, which must be a Studio; else a
- * checkout named `builder` beside this repository (Studio finds this one beside it as `builder-themes`); else the
+ * checkout named `studio` beside this repository (Studio finds this one beside it as `builder-themes`); else the
  * installed app. `from` says which, for the command to report. Throws when a path named is not a Studio; null when
  * none is named and none is found.
  */
@@ -109,7 +109,7 @@ export function findStudio(given: string | undefined, ctx: FindStudioContext): {
       throw new Error(`${named.from} names ${path}, which is not a SiteOrigin Studio checkout, its macOS app, or an executable.`);
     return { target, from: named.from };
   }
-  const sibling = resolve(ctx.root, '..', 'builder');
+  const sibling = resolve(ctx.root, '..', 'studio');
   if (ctx.stat(sibling) === 'dir' && isCheckout(sibling, ctx)) return { target: { kind: 'checkout', dir: sibling }, from: 'the checkout beside this one' };
   for (const path of installedStudioPaths(ctx.platform, ctx.env, ctx.home)) {
     const target = targetAt(path, ctx);
@@ -146,8 +146,8 @@ export function watchedFolders(root: string, ids: readonly string[], adopted: Re
  * (and the test driver an agent points at it) reads until it quits, and `npm run studio:check` into a folder of its
  * own, so a check never takes themes away from a Studio that is open. Each holds `packs/` and `packs-dev/`.
  */
-export const devPacksOut = (root: string, use: 'builder' | 'check' = 'builder') =>
-  use === 'builder' ? join(root, '.tmp', 'dev-packs') : join(root, '.tmp', 'theme-check-packs');
+export const devPacksOut = (root: string, use: 'studio' | 'check' = 'studio') =>
+  use === 'studio' ? join(root, '.tmp', 'dev-packs') : join(root, '.tmp', 'theme-check-packs');
 
 /** tsx's own command line, run with this Node: no shell, so a path with spaces stays one argument on Windows too. */
 const tsxCli = () => createRequire(import.meta.url).resolve('tsx/cli');
@@ -191,7 +191,7 @@ export const realFiles: Pick<FindStudioContext, 'stat' | 'read'> = {
   }
 };
 
-/** Studio's theme check, in a checkout (siteorigin/builder `tests/e2e/theme-check.mjs`). */
+/** Studio's theme check, in a checkout (siteorigin/studio `tests/e2e/theme-check.mjs`). */
 export const THEME_CHECK = join('tests', 'e2e', 'theme-check.mjs');
 
 /** What `npm run studio:check` passes on to Studio's theme check, as given: which cases, and how many pages. */

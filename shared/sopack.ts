@@ -1,6 +1,6 @@
 /**
  * A published theme's release as the file Studio installs it from: `pack.json` signed (`pack.sig`) and packed
- * into a `.sopack`, exactly as Studio's own `npm run pack:sopack` makes one (builder/scripts/packs/sopack.ts), and
+ * into a `.sopack`, exactly as Studio's own `npm run pack:sopack` makes one (studio/scripts/packs/sopack.ts), and
  * then installed through Studio's installed-theme path (installPackFile), which takes a release with code of its
  * own only when a key it trusts signed it. scripts/sopack.ts is the command.
  *

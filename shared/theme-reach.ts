@@ -29,7 +29,7 @@ import { moduleSpecifiers, resolveRelative } from './imports';
  * the release's own way of drawing them (shared/build.ts, shared/previews.ts), which the pull request check does not
  * run but a release does.
  */
-export const GLOBAL_INPUTS = ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts'];
+export const GLOBAL_INPUTS = ['studio', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts'];
 
 /**
  * The modules that draw the pictures: they, and every file of this repository they import outside `themes/`, reach
@@ -74,7 +74,7 @@ function localAliases(top: string): [string, string][] {
   const paths = (config?.compilerOptions?.paths ?? {}) as Record<string, string[]>;
   return Object.entries(paths).flatMap(([alias, [target]]) => {
     const to = target?.replace(/^\.\//, '').replace(/\*$/, '');
-    return to && !to.startsWith('builder/') ? [[alias.replace(/\*$/, ''), to] as [string, string]] : [];
+    return to && !to.startsWith('studio/') ? [[alias.replace(/\*$/, ''), to] as [string, string]] : [];
   });
 }
 

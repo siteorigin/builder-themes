@@ -1,6 +1,6 @@
 /**
  * Try themes in SiteOrigin Studio: build them into `.tmp/dev-packs/` and start Studio with that folder named in
- * SITEORIGIN_DEV_PACKS, so they load as development themes (siteorigin/builder#3781): unsigned, with their own Svelte
+ * SITEORIGIN_DEV_PACKS, so they load as development themes (siteorigin/studio#3781): unsigned, with their own Svelte
  * code, in New project, Insert and Site styles, for that launch only. Nothing is installed or published.
  *
  *   npm run studio                         the themes in progress (IN_PROGRESS_THEMES)
@@ -13,7 +13,7 @@
  *                                           an executable (a Linux AppImage); SITEORIGIN_STUDIO names one for every run
  *   npm run studio -- --no-launch          build only, and print the variable to start a Studio with
  *
- * Without --studio or SITEORIGIN_STUDIO, Studio started is a checkout named `builder` beside this repository,
+ * Without --studio or SITEORIGIN_STUDIO, Studio started is a checkout named `studio` beside this repository,
  * else the installed app (/Applications on macOS, the installer's folder on Windows). A Studio already open keeps
  * the themes it started with: quit it first.
  */
@@ -108,7 +108,7 @@ if (!has('--no-launch')) {
   const found = findStudio(builderPath, { root, platform: process.platform, env: process.env, home: homedir(), ...realFiles });
   if (!found) {
     console.error(
-      `\nNo SiteOrigin Studio found: none is installed, and no checkout is beside this one at ../builder. Name one with --studio <path> or ${STUDIO_ENV} (a checkout, the macOS app, or an executable), or start one yourself with:\n\n  ${DEV_PACKS_ENV}="${devPacks}"`
+      `\nNo SiteOrigin Studio found: none is installed, and no checkout is beside this one at ../studio. Name one with --studio <path> or ${STUDIO_ENV} (a checkout, the macOS app, or an executable), or start one yourself with:\n\n  ${DEV_PACKS_ENV}="${devPacks}"`
     );
     quit(1);
   }

@@ -27,7 +27,7 @@ describe('the pinned Studio', () => {
   });
 
   it('is the package and product the launcher looks for', () => {
-    const pkg = JSON.parse(readFileSync(join(process.cwd(), 'builder', 'package.json'), 'utf8')) as { name: string; productName: string };
+    const pkg = JSON.parse(readFileSync(join(process.cwd(), 'studio', 'package.json'), 'utf8')) as { name: string; productName: string };
     expect(pkg.name).toBe(STUDIO_PACKAGE);
     expect(pkg.productName).toBe(STUDIO_PRODUCT);
   });
@@ -79,7 +79,7 @@ describe('findStudio', () => {
       target: { kind: 'checkout', dir: '/work/SiteOriginBuilder' },
       from: '--studio'
     });
-    expect(findStudio('~/src/builder', context(checkout('/Users/me/src/builder')))?.target).toEqual({ kind: 'checkout', dir: '/Users/me/src/builder' });
+    expect(findStudio('~/src/studio', context(checkout('/Users/me/src/studio')))?.target).toEqual({ kind: 'checkout', dir: '/Users/me/src/studio' });
   });
 
   it('starts the app or executable SITEORIGIN_STUDIO names', () => {
@@ -105,9 +105,9 @@ describe('findStudio', () => {
     expect(() => findStudio('/work/other', context(files))).toThrow(/not a SiteOrigin Studio checkout/);
   });
 
-  it('finds a checkout named builder beside this repository before the installed app', () => {
-    const files = { ...checkout('/work/builder'), ...macApp(`/Applications/${STUDIO_PRODUCT}.app`) };
-    expect(findStudio(undefined, context(files))).toEqual({ target: { kind: 'checkout', dir: '/work/builder' }, from: 'the checkout beside this one' });
+  it('finds a checkout named studio beside this repository before the installed app', () => {
+    const files = { ...checkout('/work/studio'), ...macApp(`/Applications/${STUDIO_PRODUCT}.app`) };
+    expect(findStudio(undefined, context(files))).toEqual({ target: { kind: 'checkout', dir: '/work/studio' }, from: 'the checkout beside this one' });
   });
 
   it('finds the installed app on macOS, in /Applications or ~/Applications', () => {
@@ -124,15 +124,15 @@ describe('findStudio', () => {
   });
 
   it('finds none when nothing is named, beside or installed', () => {
-    expect(findStudio(undefined, context({ '/work/builder/': '' }))).toBeNull();
+    expect(findStudio(undefined, context({ '/work/studio/': '' }))).toBeNull();
     expect(findStudio(undefined, context({}, { platform: 'linux' }))).toBeNull();
   });
 });
 
 describe('launchCommand', () => {
   it('runs a checkout’s own npm run dev in it', () => {
-    expect(launchCommand({ kind: 'checkout', dir: '/work/builder' }, 'darwin')).toEqual({ command: 'npm', args: ['run', 'dev'], cwd: '/work/builder', shell: false });
-    expect(launchCommand({ kind: 'checkout', dir: 'C:/builder' }, 'win32')).toMatchObject({ command: 'npm.cmd', shell: true });
+    expect(launchCommand({ kind: 'checkout', dir: '/work/studio' }, 'darwin')).toEqual({ command: 'npm', args: ['run', 'dev'], cwd: '/work/studio', shell: false });
+    expect(launchCommand({ kind: 'checkout', dir: 'C:/studio' }, 'win32')).toMatchObject({ command: 'npm.cmd', shell: true });
   });
 
   it('runs an app’s executable directly, so it gets the variable', () => {

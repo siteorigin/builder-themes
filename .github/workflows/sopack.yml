@@ -9,7 +9,7 @@ name: Sopack
 # dispatch without `production` builds every published theme signed with this repository's public test key, which no
 # released Studio trusts: its output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
 # which lives only in the `theme-release` environment, under the ID its SOPACK_RELEASE_KEY_ID variable names. That
-# environment, not this file, is what guards the key: it allows `develop` alone (siteorigin/builder#4978), since any
+# environment, not this file, is what guards the key: it allows `develop` alone (siteorigin/studio#4978), since any
 # branch's copy of this file could name it. It has no required reviewer, so a release signs as soon as its build passes:
 # what reaches `develop` is what gets signed. It runs on a manual dispatch of
 # `develop` with `production` ticked, after `release-build` has built the releases and their covers in a job of its own;
@@ -64,10 +64,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Check out the builder submodule
+      - name: Check out the studio submodule
         run: |
-          git submodule update --init --depth 1 --checkout -- builder
-          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+          git submodule update --init --depth 1 --checkout -- studio
+          test "$(git -C studio rev-parse HEAD)" = "$(git rev-parse HEAD:studio)"
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -101,10 +101,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Check out the builder submodule
+      - name: Check out the studio submodule
         run: |
-          git submodule update --init --depth 1 --checkout -- builder
-          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+          git submodule update --init --depth 1 --checkout -- studio
+          test "$(git -C studio rev-parse HEAD)" = "$(git rev-parse HEAD:studio)"
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -145,10 +145,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Check out the builder submodule
+      - name: Check out the studio submodule
         run: |
-          git submodule update --init --depth 1 --checkout -- builder
-          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+          git submodule update --init --depth 1 --checkout -- studio
+          test "$(git -C studio rev-parse HEAD)" = "$(git rev-parse HEAD:studio)"
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -191,10 +191,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Check out the builder submodule
+      - name: Check out the studio submodule
         run: |
-          git submodule update --init --depth 1 --checkout -- builder
-          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+          git submodule update --init --depth 1 --checkout -- studio
+          test "$(git -C studio rev-parse HEAD)" = "$(git rev-parse HEAD:studio)"
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -253,10 +253,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Check out the builder submodule
+      - name: Check out the studio submodule
         run: |
-          git submodule update --init --depth 1 --checkout -- builder
-          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+          git submodule update --init --depth 1 --checkout -- studio
+          test "$(git -C studio rev-parse HEAD)" = "$(git rev-parse HEAD:studio)"
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -302,7 +302,7 @@ jobs:
           RELEASE: ${{ needs.themes.outputs.release }}
           ARTIFACT_ID: ${{ needs.release-key.outputs.artifact-id }}
         run: |
-          node .agents/skills/release/scripts/verify.mjs .tmp/verify/releases "$GITHUB_SHA" "$(git rev-parse HEAD:builder)" "$KEY_ID" \
+          node .agents/skills/release/scripts/verify.mjs .tmp/verify/releases "$GITHUB_SHA" "$(git rev-parse HEAD:studio)" "$KEY_ID" \
             .tmp/verify/published.json .tmp/verify/catalogue.json --json .tmp/verify/result.json
           # Exactly the themes the run chose to build, each verified.
           jq -e --argjson want "$RELEASE" '([.releases[].id] | sort) == ($want | sort)' .tmp/verify/result.json > /dev/null \

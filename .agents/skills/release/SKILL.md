@@ -86,7 +86,7 @@ weekly renewal re-signs the index alone, so it never lapses while nothing ships.
   origin/develop`; the main checkout stays on `develop`), checked locally (the tests the change reaches, the type check
   and, when a theme changed, the fast build), opened as a pull request, merged (`gh pr merge <n> --merge`), and the
   release starts again from step 1 on the new head. A fresh worktree needs Studio and the packages before tests
-  run: `git submodule update --init --reference <main checkout>/builder -- builder` and a `node_modules` link to the
+  run: `git submodule update --init --reference <main checkout>/studio -- studio` and a `node_modules` link to the
   main checkout's. The fix is the real one (the work skill's approach): never a skipped test, a loosened check, a
   raised timeout to hide a fault, or a baseline accepted without reading what changed.
 - **Stop and report only what cannot be fixed here**: the release setup (next rule), a key the pinned Studio does not
@@ -106,7 +106,7 @@ bash .agents/skills/release/scripts/preflight.sh
 
 Read-only. It checks, each on a line of its own:
 
-- HEAD is `origin/develop`, the tree is clean, `builder/` is at the pinned commit and dependencies are installed (if
+- HEAD is `origin/develop`, the tree is clean, `studio/` is at the pinned commit and dependencies are installed (if
   not, and the user asked for a release from develop: `git switch develop && git pull --ff-only && npm run setup`,
   then run it again; never discard someone's changes to get there);
 - `sopack.yml` on develop takes `production` and signs with `--key-id "$SOPACK_RELEASE_KEY_ID"`;
@@ -244,7 +244,7 @@ run=$(cat .tmp/release/run)
 # Only the verification: never the sopack-release artifact, which is gigabytes of pictures.
 rm -rf ".tmp/release/$run" && gh run download "$run" -R siteorigin/studio-themes -n sopack-verification -D ".tmp/release/$run"
 node .agents/skills/release/scripts/verified.mjs ".tmp/release/$run" --commit "$(cat .tmp/release/commit)" \
-  --builder "$(git rev-parse HEAD:builder)" --key-id "$(cat .tmp/release/key-id)" \
+  --builder "$(git rev-parse HEAD:studio)" --key-id "$(cat .tmp/release/key-id)" \
   --published .tmp/release/published.json --catalogue .tmp/release/catalogue-digests.json
 ```
 
@@ -258,7 +258,7 @@ SHA-256 the Catalogue workflow will publish. A `FAIL` means the release is not t
 
 For a `--resume` or `--publish` whose preflight files belonged to another release (step 4), run `verified.mjs` with
 the run's own commit (`gh run view <run-id> -R siteorigin/studio-themes --json headSha`), its Studio pin (`git
-rev-parse <commit>:builder`) and the environment's key ID (`gh variable get SOPACK_RELEASE_KEY_ID --env
+rev-parse <commit>:studio`, or `<commit>:builder` for a run made before the submodule moved to `studio/`) and the environment's key ID (`gh variable get SOPACK_RELEASE_KEY_ID --env
 theme-release`), without `--published` and `--catalogue`, and say that the comparison with a preflight was not made.
 
 `verify.mjs` still checks a downloaded artifact by hand (`gh run download <run-id> -n sopack-release`, then its usage
@@ -306,10 +306,10 @@ which an automated launch never does), in a profile, Documents folder and home o
 for the theme catalogue, then made to install every theme the catalogue offers and to load each.
 
 ```bash
-(cd builder && npm ci && npm run build)        # once per Studio pin; builder/ is otherwise never installed
+(cd studio && npm ci && npm run build)        # once per Studio pin; studio/ is otherwise never installed
 ids=$(npx tsx --tsconfig tsconfig.json scripts/published-themes.ts | tail -n 1)
 rm -rf .tmp/release/builder-live
-node .agents/skills/release/scripts/builder-live.mjs "$PWD/builder" "$PWD/.tmp/release/builder-live" "$(jq -r 'join(",")' <<<"$ids")"
+node .agents/skills/release/scripts/builder-live.mjs "$PWD/studio" "$PWD/.tmp/release/builder-live" "$(jq -r 'join(",")' <<<"$ids")"
 ```
 
 It passes only when the catalogue is fresh (read and verified), offers every published theme, and every theme installs

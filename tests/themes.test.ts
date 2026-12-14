@@ -54,7 +54,7 @@ describe('themes', () => {
   });
 
   it('keeps everything a bundled theme imports or reads to what Studio can take with it: no other theme, no alias of ours', () => {
-    const localAliases = tsconfigAliases('tsconfig.json').filter((a) => !tsconfigAliases(join('builder', 'tsconfig.base.json')).includes(a));
+    const localAliases = tsconfigAliases('tsconfig.json').filter((a) => !tsconfigAliases(join('studio', 'tsconfig.base.json')).includes(a));
     expect(localAliases).toEqual(expect.arrayContaining(['@themes/', '@builder/', '@builder-scripts/']));
     expect(bundledImportProblems(process.cwd(), BUNDLED_THEMES, localAliases)).toEqual([]);
   });

@@ -58,9 +58,9 @@ describe('the published themes a change reaches', () => {
   });
 
   it('reaches every theme through Studio pin, the installed packages, the aliases and the drawing code', () => {
-    for (const path of ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts', 'scripts/kit-pictures.ts', 'shared/kit-pictures.ts', 'shared/release.ts', 'shared/media.ts', 'shared/commit-time.ts'])
+    for (const path of ['studio', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts', 'scripts/kit-pictures.ts', 'shared/kit-pictures.ts', 'shared/release.ts', 'shared/media.ts', 'shared/commit-time.ts'])
       expect(reach([path]), path).toEqual(published);
-    expect(reach(['docs/DESIGN.md', `themes/${published[1]}/pack.ts`, 'builder'])).toEqual(published);
+    expect(reach(['docs/DESIGN.md', `themes/${published[1]}/pack.ts`, 'studio'])).toEqual(published);
   });
 
   it('reaches a theme the change publishes, and none when a theme in progress is added or the list is only reformatted', () => {
@@ -79,7 +79,7 @@ describe('the published themes a change reaches', () => {
     };
     beforeEach(() => {
       dir = mkdtempSync(join(tmpdir(), 'theme-reach-'));
-      write('tsconfig.json', JSON.stringify({ compilerOptions: { paths: { '@themes/*': ['./themes/*'], '@catalogue/*': ['./builder/src/catalogue/*'] } } }));
+      write('tsconfig.json', JSON.stringify({ compilerOptions: { paths: { '@themes/*': ['./themes/*'], '@catalogue/*': ['./studio/src/catalogue/*'] } } }));
       write('themes/index.ts', "import { A_PACK } from './a';\nimport { B_PACK } from './b';\nimport { C_PACK } from './c';\nexport const PUBLISHED_THEMES = [A_PACK, B_PACK, C_PACK];\n");
       write('themes/a/index.ts', "import { borrowed } from '../b/borrowed';\nimport type { AuthoredPack } from '@catalogue/pack';\nexport const A_PACK = borrowed;\n");
       write('themes/b/index.ts', "import { helper } from '../../shared/helper';\nexport const B_PACK = helper;\n");

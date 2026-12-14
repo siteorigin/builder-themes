@@ -160,7 +160,7 @@ loses the blue arc, show each step whole. On the card the overlap alone may be e
 ### Files and rights
 
 Use original, fictional material cleared for redistribution and dedication under **CC0-1.0**. This is the
-[Studio's first-party sample licence](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/content.ts#L104), independent of the theme's
+[Studio's first-party sample licence](https://github.com/siteorigin/studio/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/content.ts#L104), independent of the theme's
 code licence and the fonts' licences. The files become assets people can publish and reuse elsewhere.
 
 - Keep the theme self-contained. No real clients, people, products, locations, endorsements or borrowed
@@ -247,7 +247,7 @@ npm run kit-pictures -- --only broadsheet
 ## Inspect the delivered result
 
 The quick capture uses [source dimensions and source files](../shared/media.ts). The
-[Studio build](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/main/packs/build.ts#L132-L152) rotates as needed, fits inside 2400 × 2400 without
+[Studio build](https://github.com/siteorigin/studio/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/main/packs/build.ts#L132-L152) rotates as needed, fits inside 2400 × 2400 without
 enlarging, then encodes `media/<id>.webp` at quality 80. Compare the shipped file too. Small type, brush
 edges, transparent shadows, fine ink lines and cropped originals are particularly sensitive. A source
 larger than 2400 or rotated by metadata can look different in these two paths.

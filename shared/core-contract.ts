@@ -13,7 +13,7 @@
 import { CORE_TOKEN_IDS as BUILDER_CORE_TOKEN_IDS } from '@catalogue/pack';
 
 /**
- * The site grid (siteorigin/builder#4894): its column count and the gutter between columns, which sections and
+ * The site grid (siteorigin/studio#4894): its column count and the gutter between columns, which sections and
  * Studio's column grid share. Every theme defines them here first; once the pinned Studio lists them in its own
  * `CORE_TOKEN_IDS`, this list can go.
  */

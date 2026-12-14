@@ -1,6 +1,6 @@
 # SiteOrigin Studio themes
 
-The home of every theme for [SiteOrigin Studio](https://github.com/siteorigin/builder), a desktop website builder,
+The home of every theme for [SiteOrigin Studio](https://github.com/siteorigin/studio), a desktop website builder,
 and of the tooling that builds, checks, signs and publishes them. A theme gives a new site a complete start in one
 design language: whole demo websites (site kits) made from its own components, layouts and patterns, with style
 variations to switch between. **[Browse the theme catalogue](https://themes.siteorigin.com/)** to see every theme
@@ -66,7 +66,9 @@ npm run build -- --only foundation
 ```
 
 Clone it into a `builder-themes` folder: Studio finds this checkout by that name beside its own, or through
-`SITEORIGIN_BUILDER_THEMES`. `npm run setup` checks out the Studio submodule and installs dependencies; run it again after the submodule moves.
+`SITEORIGIN_BUILDER_THEMES`. `npm run setup` checks out the Studio submodule (`studio/`) and installs dependencies; run it again after the submodule
+moves. A checkout from before the submodule moved from `builder/` to `studio/` keeps the old folder untracked after
+the pull: once nothing of yours is in it, delete it (`rm -rf builder`), or release preflight finds the tree unclean.
 Playwright's Chromium draws the thumbnails and review captures. The build writes Foundation's release to
 `dist/packs/foundation/`; plain `npm run build` builds every theme, and a development fixture's release goes to
 `dist/packs-dev/<id>/`.

@@ -1,6 +1,6 @@
 /**
  * Check themes in SiteOrigin Studio, with no one at the screen: build them into `.tmp/theme-check-packs/` (a folder of
- * its own, so a Studio that `npm run studio` opened keeps its themes) and run a Studio checkout's theme check on each (siteorigin/builder `tests/e2e/theme-check.mjs`). Studio
+ * its own, so a Studio that `npm run studio` opened keeps its themes) and run a Studio checkout's theme check on each (siteorigin/studio `tests/e2e/theme-check.mjs`). Studio
  * loads the theme from that folder as a development theme (no release, no signature, nothing installed), makes a project
  * from each of its site kits and the showcase (every component once), and from its first kit in each style variation,
  * exports each as a website (which builds it with SvelteKit), and opens every exported page at 1280 and 390 pixels wide.
@@ -9,7 +9,7 @@
  *   npm run studio:check -- <id> [<id>…]       the themes named; --all for every theme
  *   npm run studio:check -- <id> --starters business,showcase --variations all|none|<ids> --sample-images
  *   npm run studio:check -- <id> --max-pages <n>   the most pages of one website to open (default 40)
- *   npm run studio:check -- --studio <checkout>   Studio checkout (else SITEORIGIN_STUDIO, else ../builder)
+ *   npm run studio:check -- --studio <checkout>   Studio checkout (else SITEORIGIN_STUDIO, else ../studio)
  *   npm run studio:check -- --build-studio        build that checkout's app first (it is built when it has none)
  *   npm run studio:check -- --no-previews          no Insert thumbnails in the build
  *
@@ -58,13 +58,13 @@ const run = (command: string, args: string[], cwd: string, env: NodeJS.ProcessEn
 const found = findStudio(values.get('--studio'), { root, platform: process.platform, env: process.env, home: homedir(), ...realFiles });
 if (found?.target.kind !== 'checkout') {
   console.error(
-    `The theme check runs from a SiteOrigin Studio checkout${found ? `, and ${found.from} is an app` : ''}. Name one with --studio <folder> or ${STUDIO_ENV}, or clone siteorigin/builder beside this repository as ../builder.`
+    `The theme check runs from a SiteOrigin Studio checkout${found ? `, and ${found.from} is an app` : ''}. Name one with --studio <folder> or ${STUDIO_ENV}, or clone siteorigin/studio beside this repository as ../studio.`
   );
   process.exit(1);
 }
 const builder = found.target.dir;
 if (!existsSync(join(builder, THEME_CHECK))) {
-  console.error(`${builder} has no ${THEME_CHECK}: it predates the theme check. Update it to siteorigin/builder's develop.`);
+  console.error(`${builder} has no ${THEME_CHECK}: it predates the theme check. Update it to siteorigin/studio's develop.`);
   process.exit(1);
 }
 

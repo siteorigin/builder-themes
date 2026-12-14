@@ -1,7 +1,7 @@
 /**
  * The web fonts Broadsheet ships: Newsreader (with its optical-size axis, so headlines take the high-contrast display
  * cut and body text the sturdier text cut) and Libre Franklin for every label, its defaults; Source Serif 4, the headlines of the Newsprint style; then the built-in faces
- * Site styles offers beside them (../../builder/src/catalogue/builtin-fonts.ts).
+ * Site styles offers beside them (../../studio/src/catalogue/builtin-fonts.ts).
  */
 import type { PackFontSource } from '@catalogue/pack';
 import { builtinFont } from '@catalogue/builtin-fonts';

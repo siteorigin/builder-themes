@@ -66,7 +66,7 @@ const saveScreenshots = !args.includes('--no-screenshots');
 const printJson = args.includes('--json');
 const shopSamples = args.includes('--shop-samples');
 
-const templateDir = join(root, 'builder', 'templates', 'sveltekit-brochure', 'files');
+const templateDir = join(root, 'studio', 'templates', 'sveltekit-brochure', 'files');
 
 function put(path: string, data: string | Uint8Array): void {
   if (existsSync(path)) {

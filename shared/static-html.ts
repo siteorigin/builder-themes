@@ -1,6 +1,6 @@
 /**
  * A published theme's static-HTML attestations: the components its release records in `pack.json` as checked to render
- * the same without JavaScript (ThemePack.staticHtml, siteorigin/builder#4980), which a Studio honours from a
+ * the same without JavaScript (ThemePack.staticHtml, siteorigin/studio#4980), which a Studio honours from a
  * SiteOrigin-signed release by serving a page built only from them as plain HTML, on every site that installs it. So a
  * release is signed only with attestations someone has reviewed:
  *

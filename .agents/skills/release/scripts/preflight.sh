@@ -26,7 +26,7 @@ head=$(git rev-parse HEAD)
 develop=$(git rev-parse origin/develop)
 if [ "$head" = "$develop" ]; then ok "HEAD is origin/develop ($develop)"; else bad "HEAD ($head) is not origin/develop ($develop): check out develop and pull"; fi
 if [ -z "$(git status --porcelain)" ]; then ok "working tree clean"; else bad "working tree has changes (git status): the checks must run on the commit itself"; fi
-if [ "$(git -C builder rev-parse HEAD 2>/dev/null)" = "$(git rev-parse HEAD:builder)" ]; then ok "builder/ at the pinned commit $(git rev-parse --short HEAD:builder)"; else bad "builder/ is not at the pinned commit: npm run setup"; fi
+if [ "$(git -C studio rev-parse HEAD 2>/dev/null)" = "$(git rev-parse HEAD:studio)" ]; then ok "studio/ at the pinned commit $(git rev-parse --short HEAD:studio)"; else bad "studio/ is not at the pinned commit: npm run setup"; fi
 [ -d node_modules ] && ok "node_modules installed" || bad "node_modules missing: npm run setup"
 
 # The workflow on develop: what the dispatch will actually run.
@@ -55,7 +55,7 @@ if [ -z "$key_id" ]; then
 elif jq -e --arg id "$key_id" '.trustedKeyIds | index($id)' <<<"$published" >/dev/null; then
   ok "the pinned Studio trusts $key_id"
 else
-  bad "the pinned Studio trusts $(jq -r '.trustedKeyIds | join(", ")' <<<"$published"), not $key_id: the signing step would fail (move builder/ to a Studio that trusts it)"
+  bad "the pinned Studio trusts $(jq -r '.trustedKeyIds | join(", ")' <<<"$published"), not $key_id: the signing step would fail (move studio/ to a Studio that trusts it)"
 fi
 printf '%s\n' "$key_id" >"$out/key-id"
 

@@ -1,6 +1,6 @@
 /**
  * The web fonts Barrow ships: Manrope for everything it sets, DM Sans for Warm goods, Archivo for Cool goods, and the built-in faces Site styles
- * offers a merchant beside them (../../builder/src/catalogue/builtin-fonts.ts).
+ * offers a merchant beside them (../../studio/src/catalogue/builtin-fonts.ts).
  */
 import type { PackFontSource } from '@catalogue/pack';
 import { builtinFont } from '@catalogue/builtin-fonts';

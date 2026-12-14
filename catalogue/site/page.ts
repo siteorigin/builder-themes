@@ -1,8 +1,8 @@
 /** The catalogue as a gallery. Only the home pages of the kits go into the HTML, and only covers load on arrival. */
-import type { CatalogueIndex, CatalogueOffers, CataloguePicture, CatalogueRelease, CatalogueTheme } from '../../builder/src/catalogue/catalogue-index';
-import type { SiteType } from '../../builder/src/catalogue/content';
-import { comparePackVersions } from '../../builder/src/catalogue/pack';
-import { addoMarkup } from '../../builder/src/shared/app-icon';
+import type { CatalogueIndex, CatalogueOffers, CataloguePicture, CatalogueRelease, CatalogueTheme } from '../../studio/src/catalogue/catalogue-index';
+import type { SiteType } from '../../studio/src/catalogue/content';
+import { comparePackVersions } from '../../studio/src/catalogue/pack';
+import { addoMarkup } from '../../studio/src/shared/app-icon';
 import { galleryScript } from './gallery';
 import { styles } from './styles';
 
@@ -44,7 +44,7 @@ function devices(group: string): string {
 
 /**
  * A picture at every width it is published in, as an image's `srcset`: each smaller size and its full size, narrowest
- * first (siteorigin/builder#5652), so the browser fetches the narrowest that fills the place it is shown in. A release
+ * first (siteorigin/studio#5652), so the browser fetches the narrowest that fills the place it is shown in. A release
  * published before pictures came in sizes lists its full size alone. A URL's spaces and commas are escaped, so it stays
  * one candidate.
  */
@@ -223,7 +223,7 @@ export function renderPage(index: CatalogueIndex | null): string {
   <a class="brand" href="/">${brand}<span>SiteOrigin <span>Studio</span></span></a>
   <nav aria-label="Studio">
     <a href="#install">How to install</a>
-    <a class="button" href="https://github.com/siteorigin/builder#try-it">Get Studio ${arrow}</a>
+    <a class="button" href="https://github.com/siteorigin/studio#try-it">Get Studio ${arrow}</a>
   </nav>
 </header>
 <main class="wrap">

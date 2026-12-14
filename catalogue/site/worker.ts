@@ -4,7 +4,7 @@
  *
  * Deploy by hand with `npx wrangler deploy` from this folder.
  */
-import type { CatalogueIndex } from '../../builder/src/catalogue/catalogue-index';
+import type { CatalogueIndex } from '../../studio/src/catalogue/catalogue-index';
 import { galleryScript } from './gallery';
 import { renderPage } from './page';
 

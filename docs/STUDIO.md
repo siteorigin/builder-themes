@@ -12,7 +12,7 @@ for interactions and a [real edit](#agents-driving-the-editor) for the owner's p
 - Both commands use the `npm run build` pipeline. `npm run studio` builds into `.tmp/dev-packs/`, `npm run studio:check` into `.tmp/theme-check-packs/` (its own
   folder, so a check never takes themes away from a Studio the other command opened). Each folder holds only the
   themes chosen, in `packs/` (and `packs-dev/` for the development fixture, `foundation-alt`).
-- Studio is given those `packs/` and `packs-dev/` folders in `SITEORIGIN_DEV_PACKS` (siteorigin/builder#3781,
+- Studio is given those `packs/` and `packs-dev/` folders in `SITEORIGIN_DEV_PACKS` (siteorigin/studio#3781,
   `src/main/packs/dev-packs.ts`). Every release in them loads through the app's own loader as a **development theme**:
   trusted as the app's own for that launch, so its Svelte code runs without a signature. It keeps the version its
   `pack.ts` gives. A release the loader refuses is listed with its reason on Welcome, in Site styles and in App
@@ -30,7 +30,7 @@ for interactions and a [real edit](#agents-driving-the-editor) for the owner's p
 - **Projects made with a development theme** record no release digest (a development build is rebuilt under one
   version), so a person's Studio edits them only while a development build of that theme is loaded, never with the
   catalogue's installed copy. Make throwaway projects with it, not real sites.
-- **Versions.** The themes are built against Studio pinned in `builder/`, and run in whichever Studio is started.
+- **Versions.** The themes are built against Studio pinned in `studio/`, and run in whichever Studio is started.
   Check both revisions and the app build before changing a theme. Reproduce on an external checkout at
   the pin. Follow [the submodule procedure](../AGENTS.md#studios-test-releases) only for a genuine
   upstream change that has landed.
@@ -38,15 +38,15 @@ for interactions and a [real edit](#agents-driving-the-editor) for the owner's p
 ## Which Studio
 
 `npm run studio` starts, in order: the one `--studio <path>` names; the one `SITEORIGIN_STUDIO` names (set it in your
-shell profile once; `~` is read as your home folder); a checkout named `builder` beside this repository (`../builder`);
+shell profile once; `~` is read as your home folder); a checkout named `studio` beside this repository (`../studio`);
 the installed app (`/Applications/SiteOrigin Studio.app` or `~/Applications` on macOS,
 `%LOCALAPPDATA%\Programs\siteorigin-studio\` on Windows; on Linux, name the AppImage). A path named must be a Studio,
-or the command stops: a **checkout** of siteorigin/builder (started with its own `npm run dev`, which builds it: the
+or the command stops: a **checkout** of siteorigin/studio (started with its own `npm run dev`, which builds it: the
 current development version), the **macOS app**, or an **executable** (a Linux AppImage).
 
 `npm run studio:check` needs a checkout found the same way, since the check is one of its test scripts
-(`tests/e2e/theme-check.mjs`, in Studio since siteorigin/builder's theme-check pull request). Set it up once:
-clone `https://github.com/siteorigin/builder`, run `npm ci` and `npx playwright install chromium` in it, and use the
+(`tests/e2e/theme-check.mjs`, in Studio since siteorigin/studio's theme-check pull request). Set it up once:
+clone `https://github.com/siteorigin/studio`, run `npm ci` and `npx playwright install chromium` in it, and use the
 Node version it asks for. On Linux, run the check under a display (`xvfb-run -a`).
 
 ## Trying a theme by hand
@@ -56,7 +56,7 @@ npm run studio                        # the themes in progress (IN_PROGRESS_THEM
 npm run studio -- <id> [<id> …]       # any themes, published or not; --all alone for every theme
 npm run studio -- <id> --watch        # rebuild on every change to the theme, a theme it adopts, or shared/
 npm run studio -- <id> --no-launch    # build only, and print the SITEORIGIN_DEV_PACKS line to start a Studio with
-npm run studio -- <id> --studio ~/src/builder   # this Studio
+npm run studio -- <id> --studio ~/src/studio    # this Studio
 npm run studio -- <id> --no-previews  # no Insert thumbnails (drawn once and cached; this only saves the first run)
 ```
 
@@ -142,11 +142,11 @@ server itself is started with `SITEORIGIN_DRIVER_DEV_PACKS` naming the folders, 
 npm run studio -- <id> --no-launch    # build into .tmp/dev-packs/, and print the folders
 claude mcp add siteorigin_builder --scope local \
   -e SITEORIGIN_DRIVER_DEV_PACKS="$PWD/.tmp/dev-packs/packs" \
-  -- node "${SITEORIGIN_STUDIO:-$PWD/../builder}/tests/driver/mcp.ts"
+  -- node "${SITEORIGIN_STUDIO:-$PWD/../studio}/tests/driver/mcp.ts"
 ```
 
 (`foundation-alt` is built into `.tmp/dev-packs/packs-dev`: name it too, separated as `PATH` is. For Codex: `node
-<builder>/tests/driver/mcp.ts --print-config` prints its entry; add `env = { SITEORIGIN_DRIVER_DEV_PACKS = "<absolute
+<studio>/tests/driver/mcp.ts --print-config` prints its entry; add `env = { SITEORIGIN_DRIVER_DEV_PACKS = "<absolute
 folders>" }` to it.) The server starts with the next session. Starting a session can take a few minutes, longer than an
 MCP client waits by default: start Claude Code with `MCP_TOOL_TIMEOUT=300000` in its environment (Codex:
 `tool_timeout_sec = 300`, which `--print-config` sets). Then:
@@ -178,7 +178,7 @@ to a local folder. Inspect both the visible schedule and every promise made arou
 
 ## Troubleshooting
 
-- **"No SiteOrigin Studio found"**: name one with `--studio` or `SITEORIGIN_STUDIO`, or clone it to `../builder`.
+- **"No SiteOrigin Studio found"**: name one with `--studio` or `SITEORIGIN_STUDIO`, or clone it to `../studio`.
 - **"No theme is in progress"**: name the themes, or pass `--all`.
 - **The theme isn't in New project**: App settings → Themes lists refused releases with their reasons; `npm run
   studio:check -- <id>` prints them. A Studio that was already open never read the folder: quit it and run again.

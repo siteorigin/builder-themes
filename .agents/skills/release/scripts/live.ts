@@ -93,7 +93,7 @@ for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'release
       for (const p of k.pages)
         for (const v of ['desktop', 'phone'])
           if (!renders.some((r) => r.kit === k.id && r.page === p.key && r.viewport === v && r.variation === undefined)) problems.push(`no ${v} full-length capture of ${k.id}/${p.key}`);
-    // A picture with every width it is listed at: its full size, then each smaller one (siteorigin/builder#5652).
+    // A picture with every width it is listed at: its full size, then each smaller one (siteorigin/studio#5652).
     type Width = { sha256: string; size: number; width: number; height: number };
     type Picture = Width & { kit: string; page: string; viewport: string; variation?: string; sizes?: Width[] };
     const widths = (r: Picture) => [r, ...(r.sizes ?? [])].map((w) => `${w.sha256}/${w.size}/${w.width}x${w.height}`).join('+');

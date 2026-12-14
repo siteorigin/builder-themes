@@ -26,10 +26,10 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
 - `componentId`, `name`, `description`, `category`, `tags`, `icon`, `insertAs` (`"element"` for a block that goes
   in a column, a grid cell or a slot), `contractVersion`, `examples`.
 - `properties`: the editable properties and their defaults, in Studio's property schema
-  (`builder/src/shared/types.ts`, `PropSchema`). Rich text sets `"codeForm": "blocks"`, so the component receives
+  (`studio/src/shared/types.ts`, `PropSchema`). Rich text sets `"codeForm": "blocks"`, so the component receives
   structured blocks (headings, lists, links) rather than flattened paragraphs; `plainAs` still turns plain lines into
   a list. Illustrative defaults written for the house business or as stubs for newly added items set
-  `"sampleDefault": true` (`builder/src/shared/sample-defaults.ts`): on a text, rich text, stored list (its starting
+  `"sampleDefault": true` (`studio/src/shared/sample-defaults.ts`): on a text, rich text, stored list (its starting
   items) or table property, on the text or rich text fields of a list (what a new item starts with), and on individual
   text or rich text fields of an object (marking that field's value in the object's `default`; objects themselves are
   never marked). A computed list (`feed`) and the row fields its feed fills cannot be marked. Leave it off labels and
@@ -39,20 +39,20 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   button stays hidden until the author gives it both. Only the site knows where "Book a consultation" goes; layouts
   and kits give the label and the page together (`docs/CONTENT.md`). `tests/content.test.ts` holds every theme to it.
 - `copyFields`: the copy a client in a live session may reword as the site's Copy Editor
-  (`builder/docs/themes.md`, "Copy a live session's Copy Editor may change"): top-level text, rich text (blocks) and
+  (`studio/docs/themes.md`, "Copy a live session's Copy Editor may change"): top-level text, rich text (blocks) and
   image properties, and `"list.field"` for a field of a stored list's items, that the markup shows only as words, a
   `SoImage` picture or `SoRichText` text, and otherwise only tests with `has()`. Never a heading level, a link, a
   setting, an attribute, a list's rows, or words that name something else (an element with an ID, a button that
   acts). Studio's `tests/unit/shipped-copy.test.ts` reads the source of every release committed to it and fails
   on a field the markup uses another way, and on copy the list leaves out, so declare all of it.
-- `outline`: what the section shows, as the site's Markdown copies read it (`builder/docs/themes.md`, "What a
+- `outline`: what the section shows, as the site's Markdown copies read it (`studio/docs/themes.md`, "What a
   section's Markdown copy reads"): a tree of `element`, `text`, `rich`, `link` and `repeat` nodes holding the words
   the markup shows, in its order, inside the elements that make them headings, lists, quotes and links, each with the
   `when`/`unless` that decides whether it shows. Give an element the ID of the part the markup styles on it. Leave out
   styles, pictures, icons, controls and decoration. Studio's `tests/unit/shipped-outlines.test.ts` holds the
   outlines of every release committed to it to its markup (every `data-so-text` in order, inside the same parts), so a
   section with words and no outline needs a reason listed there.
-- `paint`: how the section paints its own text, for Studio's element contrast check (`builder/docs/themes.md`,
+- `paint`: how the section paints its own text, for Studio's element contrast check (`studio/docs/themes.md`,
   "How a section paints its text"): the elements from the root to each text it shows and each slot it renders, with
   their tag, classes (own first), part hook, the words or slot each shows, the list it repeats over, and the colours,
   text styles, fades and positions the stylesheet sets on each, rule by rule, keyed `base`, `axis-option` (joined by

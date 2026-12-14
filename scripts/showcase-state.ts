@@ -245,7 +245,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     }
   }
   // Two themes' components whose IDs differ only in punctuation would be written to one file, the later one winning
-  // (siteorigin/builder#3799): refuse that rather than show the wrong component.
+  // (siteorigin/studio#3799): refuse that rather than show the wrong component.
   const files = new Map<string, string>();
   for (const def of Object.values(state.components)) {
     const file = defFile(def);

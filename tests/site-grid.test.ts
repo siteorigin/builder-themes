@@ -1,5 +1,5 @@
 /**
- * The site grid (siteorigin/builder#4894): every theme defines its column count and the gutter between columns as
+ * The site grid (siteorigin/studio#4894): every theme defines its column count and the gutter between columns as
  * core tokens, a generated site writes them on its root beside the page widths and spacing sizes, and a style
  * variation that sets them changes what the site writes. Each theme is made into a release and loaded as the app loads
  * it, so a token or variation the release loses or the loader refuses fails here.
@@ -123,7 +123,7 @@ describe('the site grid', () => {
 });
 
 /**
- * Foundation's split and multi-column sections (siteorigin/builder#4894, #90) lay their columns on the site grid, so
+ * Foundation's split and multi-column sections (siteorigin/studio#4894, #90) lay their columns on the site grid, so
  * their edges fall on the same lines as every other section's: the site's column count, a grid gutter between, and
  * each split's first column a share of that count rather than a track of its own.
  */

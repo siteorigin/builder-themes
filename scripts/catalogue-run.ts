@@ -62,7 +62,7 @@ const published: PublishedIndex | null = currentFile ? readPublished(readFileSyn
 function appVersionAt(commit: string): string {
   // A full commit ID and nothing else reaches git, so a record can't name a ref or pass an option.
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`"${commit}" is not a Studio commit ID.`);
-  const builder = join(root, 'builder');
+  const builder = join(root, 'studio');
   const read = () => JSON.parse(execFileSync('git', ['-C', builder, 'show', `${commit}:package.json`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).version as string;
   try {
     return read();

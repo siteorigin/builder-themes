@@ -1,5 +1,5 @@
 /**
- * The theme catalogue index (siteorigin/builder#4979), built from the index published now and the releases a release
+ * The theme catalogue index (siteorigin/studio#4979), built from the index published now and the releases a release
  * run signed, signed with the catalogue key, with the plan of uploads that publishes it (shared/catalogue.ts).
  *
  *   npm run catalogue -- --releases <dir> --current <index.json>   the next index: every release in <dir> (a release

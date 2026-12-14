@@ -89,7 +89,7 @@ if (args.includes('--watch')) {
 }
 
 async function generate(): Promise<void> {
-const templateDir = join(root, 'builder', 'templates', 'sveltekit-brochure', 'files');
+const templateDir = join(root, 'studio', 'templates', 'sveltekit-brochure', 'files');
 
 /** Writes a file unless it already holds exactly these bytes, so a running dev server reloads only what changed. */
 function put(path: string, data: string | Uint8Array): void {

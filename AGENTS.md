@@ -1,6 +1,6 @@
 # SiteOrigin Studio themes
 
-The themes for [SiteOrigin Studio](https://github.com/siteorigin/builder): their components, and the tooling for
+The themes for [SiteOrigin Studio](https://github.com/siteorigin/studio): their components, and the tooling for
 making components and themes. Every theme is authored here and built into the release files the app loads.
 
 ## Theme work and design review
@@ -33,7 +33,7 @@ keep to the theme contract (below) and render on any other theme's site. Moving 
 Redesign (a new project from one of that theme's kits, carrying the content over), not a remapping of components.
 
 Every theme reaches people as a signed release in Studio's theme catalogue, Foundation included: Studio's
-installer carries no theme (siteorigin/builder#5017). Every theme but the development fixture is in one of two states:
+installer carries no theme (siteorigin/studio#5017). Every theme but the development fixture is in one of two states:
 
 - **Published**: a finished theme, Foundation among them, listed in `PUBLISHED_THEMES` (`themes/index.ts`). CI builds
   and checks it on every pull request, and a release run signs its `pack.json` with SiteOrigin's release key and packs
@@ -53,7 +53,7 @@ themes, then those in progress. This repository's build, scripts and tests use i
 
 ## How this repository relates to Studio
 
-- `builder/` is a git submodule of `siteorigin/builder`, pinned to a commit. Everything that defines what a theme
+- `studio/` is a git submodule of `siteorigin/studio`, pinned to a commit. Everything that defines what a theme
   *is* lives there and is imported, never copied: the document types (`@shared/*`), `createPack`
   (`@catalogue/dsl`), the pack format (`@catalogue/pack`), the generator that places components in a generated site
   (`@generator/*`), and the pack build, preview and loader code
@@ -64,9 +64,9 @@ themes, then those in progress. This repository's build, scripts and tests use i
   only relatively (`../../shared/…`) or through Studio's aliases (`@shared/*`, `@catalogue/*`), never
   `@themes/*`.
 - When this repository needs something Studio can't do (an editing capability for Svelte components, a
-  pack-format field), the change is made in Studio through an issue on `siteorigin/builder`, and the submodule is
-  moved forward once it lands. Never patch `builder/` in place. [Studio gaps](docs/studio-gaps.md) records current and resolved limitations.
-- `builder/` is the only submodule. The themes own their component sources, fixtures and previews.
+  pack-format field), the change is made in Studio through an issue on `siteorigin/studio`, and the submodule is
+  moved forward once it lands. Never patch `studio/` in place. [Studio gaps](docs/studio-gaps.md) records current and resolved limitations.
+- `studio/` is the only submodule. The themes own their component sources, fixtures and previews.
 
 ## Where things live
 
@@ -280,7 +280,7 @@ is new to the live catalogue gets its own build job (`scripts/published-themes.t
 A changed theme needs a new version. Foundation installs back under its own ID when built.
 The signing job gathers the builds. The default test key yields `"publishable": false`. Only a
 production dispatch from `develop` can use the `theme-release` environment's release key. The pinned
-Studio must trust it (siteorigin/builder#4978).
+Studio must trust it (siteorigin/studio#4978).
 
 GitHub's `verify` job checks the uploaded artifact by ID and digest against the planned catalogue,
 commit, Studio pin and key ID. It verifies reproducibility and each archive, cover and long capture's
@@ -328,10 +328,11 @@ environment (the catalogue key, never the release key), re-signs the index alone
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
 The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release, each picture through
 `srcset` and `sizes`, so a card loads a small width and the preview a large one. An index that lists widths is refused
-by a Studio from before siteorigin/builder#5652, and a release already published keeps the one width it was listed
+by a Studio from before siteorigin/studio#5652, and a release already published keeps the one width it was listed
 with (re-indexing adds its captures at full size alone); it gains the others with its next version.
-It and Studio use the signed index's `rating` for editorial order. Higher scores come first, using
-the full value. Ties keep catalogue order and unrated themes come last. Visitors see only the order.
+It orders by the signed index's `rating`, as Studio's Top picks does. Higher scores come first, using
+the full value. Ties keep catalogue order and unrated themes come last. Studio's default order, Hot, lifts a
+theme's rating for a few weeks after its launch (`firstPublishedAt`). Visitors see only the order.
 When adding a theme to `PUBLISHED_THEMES`, use [theme-rating](.agents/skills/theme-rating/SKILL.md)
 and add its 0–10 `rating` and agreed UTC instant `launchedAt` to `catalogue/editorial.json`. The date
 sets its place under Newest. Preserve it when re-rating. `tests/catalogue-site.test.ts` checks that
@@ -343,7 +344,7 @@ signing, reads the verification, publishes the exact result and checks the live 
 ## Studio's test releases
 
 Studio keeps Foundation and its fixture as releases committed to its own repository, for its development and
-tests (a checkout loads them; nothing people install carries them, siteorigin/builder#5017), refreshed from a pushed
+tests (a checkout loads them; nothing people install carries them, siteorigin/studio#5017), refreshed from a pushed
 commit here:
 
 1. **Here.** Commit the change to Foundation or its fixture, and push to `develop`. Nothing either imports or links to
@@ -357,7 +358,7 @@ commit here:
    dependencies installed (`npm ci`, for its fonts), and with Playwright's Chromium to draw the thumbnails. It needs
    Studio's whole history, not a shallow clone. Without `--release-dir` it only checks the committed releases. Commit
    the releases and `resources/packs.lock.json` it writes.
-3. **Here, once that lands:** point the `builder` submodule at it (`git -C builder fetch` and `git -C builder checkout
+3. **Here, once that lands:** point the `studio` submodule at it (`git -C studio fetch` and `git -C studio checkout
    <commit>`, then commit the submodule), and `npm run setup`. `tests/themes.test.ts` holds `BUNDLED_THEMES` to the
    pinned Studio's list: every release it commits stays listed here, as a development fixture or not as it locks it,
    with the theme it starts new sites with first among those that are not fixtures.

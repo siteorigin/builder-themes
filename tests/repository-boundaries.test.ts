@@ -20,13 +20,13 @@ describe('repository boundaries', () => {
         return `${key.slice(key.lastIndexOf('.') + 1)}=${value}`;
       })
       .sort();
-    expect(settings).toEqual(['path=builder', 'url=https://github.com/siteorigin/builder.git']);
+    expect(settings).toEqual(['path=studio', 'url=https://github.com/siteorigin/studio.git']);
 
     const gitlinks = git('ls-files', '--stage', '-z')
       .split('\0')
       .filter((entry) => entry.startsWith('160000 '))
       .map((entry) => entry.slice(entry.indexOf('\t') + 1));
-    expect(gitlinks).toEqual(['builder']);
+    expect(gitlinks).toEqual(['studio']);
   });
 
   it('scopes typecheck and test discovery to the authored source', () => {
