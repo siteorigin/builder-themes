@@ -96,6 +96,7 @@
 					"default": 1,
 					"min": 1,
 					"max": 12,
+					"step": 1,
 					"description": "Repeat the word above this many times, up to twelve. A compact list shows the number instead."
 				},
 				"qualifier": {

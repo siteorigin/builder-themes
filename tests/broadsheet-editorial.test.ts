@@ -96,7 +96,7 @@ describe('Broadsheet through an editorial change', () => {
     const replaced = (await rendered(state)).get('/')!;
     expect(replaced.headings.slice(0, 2)).toEqual([`h1 ${LONG}`, 'h2 Essays']);
     // Still the essay's own link, at the same address: renaming an entry keeps its page.
-    expect(replaced.main).toMatch(new RegExp(`<h1 class="featured__title[^"]*"><a [^>]*href="[^"]*/essays/what-the-river-keeps-and-the-people-who-take-it-back-by-hand/"[^>]*>${LONG}</a></h1>`));
+    expect(replaced.main).toMatch(new RegExp(`<h1 class="featured__title[^"]*"><a href="/essays/what-the-river-keeps-and-the-people-who-take-it-back-by-hand/"[^>]*>${LONG}</a></h1>`));
     expect(replaced.main).toMatch(/<span class="featured__byline[^"]*">Mara Quinn<\/span>/);
     expect(replaced.markdown).toMatch(new RegExp(`## \\[${LONG}\\]\\([^)]+\\)\\n\\n[^\\n]+\\n\\nMara Quinn `));
 
