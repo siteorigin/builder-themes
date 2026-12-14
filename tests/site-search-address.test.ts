@@ -21,12 +21,10 @@ const sources = [
 /** What a generated site gives a component, as little of each as a search needs. */
 const STUBS: Record<string, string> = {
   '$app/state': `export const page = { get url() { return window.pageUrl ?? new URL(location.href); }, state: {} };
-    export const navigating = {
-      get type() { return window.navigating ?? null; },
-      get to() { return window.navigatingTo ? { url: new URL(window.navigatingTo) } : null; }
-    };`,
+    export const navigating = { get type() { return window.navigating ?? null; } };`,
   // As SvelteKit's: the address is written a tick after the call, and refused while the page is still starting.
-  '$app/navigation': `export async function replaceState(url, state) {
+  '$app/navigation': `export function beforeNavigate(leaving) { window.leaving.push(leaving); }
+  export async function replaceState(url, state) {
     window.replaced.push(String(url));
     await new Promise((done) => setTimeout(done));
     if (!window.started) throw new Error('Cannot call replaceState(...) before router is initialized');
@@ -128,7 +126,7 @@ async function open(theme: string, address: string, props: Record<string, unknow
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('**/*', (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><html class="so-js"><meta charset="utf-8"><div id="app"></div></html>' }));
   await page.goto(ORIGIN + address);
-  await page.evaluate('window.replaced = []; window.searched = []; window.started = false;');
+  await page.evaluate('window.replaced = []; window.searched = []; window.leaving = []; window.started = false;');
   await page.addScriptTag({ content: script });
   await page.evaluate(
     ([name, given]) => {
@@ -235,37 +233,43 @@ describe.each(sources)("%s's site search", (theme, file) => {
     if (!browser) return ctx.skip();
     const { page, errors } = await open(theme, '/search/?from=news#top');
     const box = page.locator('input[type="search"]');
+    const clear = page.locator('button[class*="__clear"]');
     const submit = async (words: string) => {
       await box.fill(words);
       await box.press('Enter');
     };
+    // As SvelteKit starts a navigation: each listener hears of it while the entry being left is still the current one.
+    const leave = (type: string) =>
+      page.evaluate((kind) => {
+        const win = window as unknown as { navigating: string; leaving: ((navigation: { type: string }) => void)[] };
+        win.navigating = kind;
+        for (const listener of win.leaving) listener({ type: kind });
+      }, type);
+    // The next entry goes into the history with a state of its own, before its page is drawn.
+    const push = (to: string) => page.evaluate((url) => history.pushState({}, '', url), to);
     await started(page);
 
-    // A link on its way: the entry is still the search's, and SvelteKit's later write could land on the next one.
-    await page.evaluate(`window.navigating = 'link'`);
-    await submit('map');
-    expect(await address(page), 'sent while a link loads').toEqual(onScreen('map'));
-    await page.locator('button[class*="__clear"]').click();
+    // A link on its way to a search address: the entry is still this search's, even once it names the same words.
+    await leave('link');
+    await submit('town');
+    expect(await address(page), 'sent while a link loads').toEqual(onScreen('town'));
+    await clear.click();
     expect(await address(page), 'cleared while a link loads').toEqual(onScreen(null));
     expect(await replaced(page), 'neither left for SvelteKit to write later').toBe(0);
 
-    // A link to this same page, pushed and still held before it is drawn: the entry in the address is the link's own.
-    await page.evaluate(`history.replaceState(null, '', '/search/?q=incoming&from=news#top'); window.navigatingTo = location.href`);
-    await submit('town');
-    expect(await address(page), 'sent once the link has pushed this page').toEqual(onScreen('incoming'));
-    await page.locator('button[class*="__clear"]').click();
-    expect(await address(page), 'cleared once the link has pushed this page').toEqual(onScreen('incoming'));
-    await page.evaluate(`window.navigatingTo = null; history.replaceState(null, '', '/search/?from=news#top')`);
+    // The link's own entry is in the history, on this same page or another, and its page is not drawn yet.
+    for (const to of ['/search/?q=incoming&from=news#top', '/articles/?q=incoming&from=news#top']) {
+      await push(to);
+      await submit('bench');
+      expect(await address(page), `sent once the link has pushed ${to}`).toEqual(onScreen('incoming'));
+      await clear.click();
+      expect(await address(page), `cleared once the link has pushed ${to}`).toEqual(onScreen('incoming'));
+    }
 
     // Back or Forward has already moved to another entry.
-    await page.evaluate(`window.navigating = 'popstate'`);
+    await leave('popstate');
     await submit('shelter');
-    expect(await address(page), 'during Back').toEqual(onScreen(null));
-
-    // The link's own entry is in the address, and its page is not drawn yet.
-    await page.evaluate(`window.navigating = 'link'; window.pageUrl = new URL(location.href); history.replaceState(null, '', '/articles/?from=news#top')`);
-    await submit('bench');
-    expect(await address(page), 'once the link has moved on').toEqual(onScreen(null));
+    expect(await address(page), 'during Back').toEqual(onScreen('incoming'));
     expect(errors).toEqual([]);
   });
 
