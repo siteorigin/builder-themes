@@ -1239,7 +1239,7 @@
 			display: flex;
 			padding-inline: var(--so-space-md);
 		}
-		:where(.so-header__group:not(:has(> a)) > .so-header__sub-toggle[hidden] ~ .so-header__sub) :global(.so-header__link) {
+		:where(.so-header__group:not(:has(> :global(a))) > .so-header__sub-toggle[hidden] ~ .so-header__sub) :global(.so-header__link) {
 			padding-inline: 0;
 		}
 		/* Until the script starts, a submenu opens under the keyboard or the pointer instead of lying open; once it
@@ -1247,12 +1247,12 @@
 		.so-header__sub:where(.so-header__sub-toggle[hidden] ~ *) {
 			display: none;
 		}
-		.so-header__sub:where(.so-header__group:has(> a):focus-within > .so-header__sub-toggle[hidden] ~ *) {
+		.so-header__sub:where(.so-header__group:has(> :global(a)):focus-within > .so-header__sub-toggle[hidden] ~ *) {
 			display: block;
 		}
 		/* A link with nowhere to go has no way in from the keyboard until the script starts, so until then the links
 		 * under it sit in the row after it. */
-		.so-header__sub:where(.so-header__group:not(:has(> a)) > .so-header__sub-toggle[hidden] ~ *) {
+		.so-header__sub:where(.so-header__group:not(:has(> :global(a))) > .so-header__sub-toggle[hidden] ~ *) {
 			position: static;
 			display: flex;
 			flex-wrap: wrap;
@@ -1344,7 +1344,7 @@
 		}
 	}
 	@media (min-width: 1024px) and (hover: hover) {
-		.so-header__sub:where(.so-header__group:has(> a):hover > .so-header__sub-toggle[hidden] ~ *) {
+		.so-header__sub:where(.so-header__group:has(> :global(a)):hover > .so-header__sub-toggle[hidden] ~ *) {
 			display: block;
 		}
 	}
