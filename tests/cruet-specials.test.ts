@@ -86,17 +86,22 @@ describe('Rolling Ember', () => {
     expect(validateState(s).filter((d) => d.severity === 'error')).toEqual([]);
 
     const html = await render(s, '/specials/');
-    // Each dish is drawn as its link: one anchor to its entry, named for the dish, with no link or control inside.
-    const rows = [...html.matchAll(/<a\b[^>]*\bso-card-link\b[^>]*>([\s\S]*?)<\/a>/g)];
-    expect(rows.map((r) => r[0].match(/href="([^"]+)"/)![1]).sort()).toEqual(['/specials/brewery-supper/', '/specials/lunch-tray/', '/specials/market-breakfast/']);
-    for (const [, inner] of rows) expect(inner).not.toMatch(/<(a|button|input|select|textarea)\b/);
-    const row = (text: string) => rows.find((r) => r[0].includes(text))![1];
-    expect(row('Per tray')).toMatch(/<p\b[^>]*>\s*<span\b[^>]*>\$15<\/span>\s*<span\b[^>]*>Per tray<\/span>\s*<\/p>/);
-    expect(row('$29')).toMatch(/<p\b[^>]*>\s*<span\b[^>]*>\$29<\/span>\s*<\/p>/);
-    expect(row('$29')).not.toContain('For two');
-    const bare = row(unpriced.title);
+    // Each dish is drawn as its link: the only links on the board, one to each entry, with no link or control inside.
+    expect(html.match(/<a\b/g)).toHaveLength(3);
+    const rows = new Map([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], m[0]]));
+    expect([...rows.keys()].sort()).toEqual(['/specials/brewery-supper/', '/specials/lunch-tray/', '/specials/market-breakfast/']);
+    for (const r of rows.values()) expect(r.slice(r.indexOf('>') + 1)).not.toMatch(/<(a|button|input|select|textarea)\b/);
+    const tray = rows.get('/specials/lunch-tray/')!;
+    expect(tray).toContain('aria-label="Dockside lunch tray"');
+    expect(tray).toMatch(/<p\b[^>]*>\s*<span\b[^>]*>\$15<\/span>\s*<span\b[^>]*>Per tray<\/span>\s*<\/p>/);
+    const supper = rows.get('/specials/brewery-supper/')!;
+    expect(supper).toMatch(/<p\b[^>]*>\s*<span\b[^>]*>\$29<\/span>\s*<\/p>/);
+    expect(supper).not.toContain('For two');
+    // With no price there is no stub at all: the dish's own column is the row's only block.
+    const bare = rows.get(`/specials/${unpriced.slug}/`)!;
     expect(bare).not.toContain('Per wrap');
     expect(bare).not.toContain('$');
+    expect(bare.match(/<div\b/g)).toHaveLength(1);
     expect(html).not.toContain('stat__');
   });
 });

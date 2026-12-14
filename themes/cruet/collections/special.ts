@@ -110,8 +110,13 @@ export const SPECIALS_LAYOUT = collectionLayout(
             phone: { justify: 'space-between' }
           }
         }, [
-          b.text('price', 'span', { $item: 'field.price' }, { name: 'Price', styles: { textStyle: tok('text.h2'), color: tok('color.brand') } }),
-          b.text('unit', 'span', { $item: 'field.unit' }, { name: 'Price unit', when: { $item: 'field.unit' }, styles: { textStyle: tok('text.small') } })
+          // A range of figures alone (10–12) keeps its order on a right-to-left site: its direction is its own text's.
+          b.text('price', 'span', { $item: 'field.price' }, {
+            name: 'Price', styles: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'unicode-bidi: plaintext' }
+          }),
+          b.text('unit', 'span', { $item: 'field.unit' }, {
+            name: 'Price unit', when: { $item: 'field.unit' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') }
+          })
         ])
       ])
     ]);
