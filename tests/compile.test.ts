@@ -42,7 +42,7 @@ describe('components compile', () => {
         parseCss(css);
       } catch (e) {
         const at = (e as { start?: { character?: number } }).start?.character ?? 0;
-        throw new Error(`${(e as { code?: string }).code}: ${(e as Error).message.split('\n')[0]} in the exported site's CSS: …${css.slice(Math.max(0, at - 160), at + 40)}…`);
+        throw new Error(`${(e as { code?: string }).code}: ${(e as Error).message.split('\n')[0]} in the exported site's CSS: …${css.slice(Math.max(0, at - 120), at + 80)}…`);
       }
     }
   });
