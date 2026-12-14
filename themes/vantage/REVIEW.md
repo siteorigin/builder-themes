@@ -9,8 +9,8 @@ brief for this theme.
 An index: each decision lives in the code it governs (a token, a comment beside the component or stylesheet) and in
 its check. D1 to D10 are the usage map, written for Gate A2 from the brief, DESIGN.md §3 and an independent review of
 the foundations sheet (Codex, gpt-6.3-astra, 7/10, no restyle; its gate finding on control edges fixed). The author
-asked for the first version to be built unattended; A1, A2 and B have not been before the author, and every decision
-here is open to their review. Ranges without a pool are DESIGN.md's defaults, which the brief does not ask to leave.
+asked for the first version to be built unattended; A1, A2 and B have not been before the author, and the author has since
+settled the two businesses in R36. Broader gate decisions remain open. Ranges without a pool are DESIGN.md's defaults, which the brief does not ask to leave.
 
 | ID | Decision: role, value, what the reader gains | From | Synthesis | Where it lives | Check |
 |---|---|---|---|---|---|
@@ -74,7 +74,6 @@ rows link their names instead of carrying a link line: Foldwell 3,797 → 3,679 
   reads as a notch joined to the page, not a clear tab. R8's three grounds hold in colour.
 - Morrow's workshop entries have no picture, fact or body: each page is the arrival band and the booking button. They
   say what the menu says and nothing is invented to fill them.
-- The brief's Journeys still name the businesses the kits were first briefed as (BRIEF Progress, open row).
 
 ## Delegated refinements, repair-02 (2026-12-14)
 
@@ -101,7 +100,6 @@ author's approval; each is open at Gate B. Revision: the repair-02 commits on `t
   but cannot link to it; a theme's archive layout shows nothing of its own when no entry is published.
 - A blank page introduction has no turn and no disc (an import fills only its title); its two weights show in the kits.
 - The workshop's own staff quoted in the testimonials defaults is a delegated choice the author may prefer otherwise.
-- The brief's Journeys still name the businesses the kits were first briefed as (BRIEF Progress, open row).
 - Foundation's own split hero and testimonials overlap on a mixed host (design round two R6-11): Foundation's, not
   Vantage's, recorded for the author.
 
@@ -109,8 +107,7 @@ author's approval; each is open at Gate B. Revision: the repair-02 commits on `t
 
 Made unattended on the instructions that followed the in-app review (App 01, findings A1-01 to A1-17), within the
 brief's scope. None is the author's approval; each is open at Gate B. Revision: the repair-03 commits on
-`theme/vantage` after `c98c56b8f`. A1-07 (the two schools' businesses against the brief's Journeys) is the author's
-decision and is not touched here.
+`theme/vantage` after `c98c56b8f`. The author settled A1-07 in repair-04 below.
 
 | ID | Refinement and scope | Rationale | Alternative considered |
 |---|---|---|---|
@@ -127,7 +124,6 @@ decision and is not touched here.
 
 **Open after repair-03.**
 
-- A1-07: the brief's Journeys against the built schools (the author's decision).
 - A1-16: `--shop-samples` on the showcase fails for any theme whose default kit has no sample shop (Foundation fails the
   same way; Barrow, whose kit declares one, passes): the shared showcase links sample products and collections that only
   a kit's sample shop gives pages. Foldwell has no `/shop` although the brief names one.
@@ -135,3 +131,25 @@ decision and is not touched here.
 - Foldwell's Services page keeps its book-printing table when every service is withdrawn: it is page content, which an
   owner who stops printing books removes.
 - The showcase's embed fixtures name made-up cal.com accounts; they load only when a visitor presses Show.
+
+## Repair-04, 14 December 2026
+
+**R36. Author decision on App 01 A1-07 at `73552259a`.** Restore the businesses in Journeys. Common Tongue
+translates documents and interprets meetings. The Saturday School offers local adult short courses across disciplines.
+Keep Copybook without pictures and Orchard with the thumbprint. This supersedes the tuition and children’s class
+decisions in R2, R7, R10, R19, R31 and R35. The decision covers the two businesses. Gate B remains open.
+
+**R37. Common Tongue, implemented in `89ed675d2`.** The two weights give the greeting and its translation. The disc
+shows the direction of that example. Home and Languages and services share one collection. Add a pair as a service,
+put its direction in Short note and the kind of work in Excerpt. Interpreting takes a date request. Written work leads
+to Rates and an email quote. The form takes languages in words so a new pair needs no second edit. The owner test
+added English and British Sign Language and removed an imported picture. The greeting and disc survived export.
+
+**R38. The Saturday School, implemented in `908e125b1` and `e3d7f3442`.** Each course owns its date, prerequisites,
+outcome and materials in the excerpt, fee, practice text and one tutor reference. A profile reads back the courses
+linking to it. A separate hand-maintained timetable or tutor roster would give the owner a second list to reconcile.
+The sheet sits beside the facts on desktop and follows them on a phone. Its text file comes from the same words.
+Adding Drawing in ink and moving Wheel-throwing from Eve Ford to Nora Bell changed the corresponding lists on export.
+
+The existing mixed-age scene would suggest a children’s class. The opening pairs hands shaping a pinch pot with the
+marks on its rim. The wheel lesson stays in type until a picture of someone throwing on a wheel is available.
