@@ -1696,5 +1696,83 @@
 		"variants": {
 			"layout": "reservation"
 		}
+	},
+	"weekly-times": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"eyebrow": "",
+			"heading": "Your evening, or your lunch",
+			"lead": "We are closed on Mondays. Lunch is at weekends.",
+			"weeklyTimes": "Sat, Sun | 12 noon\nSat, Sun | 1 pm\nTue to Sun | 5 pm\nTue to Sun | 7 pm\nTue to Sat | 9 pm",
+			"fields": [
+				{
+					"id": "day",
+					"name": "date",
+					"type": "date",
+					"label": "Day",
+					"required": true,
+					"placeholder": "",
+					"group": "Your table"
+				},
+				{
+					"id": "time",
+					"name": "time",
+					"type": "select",
+					"label": "Time",
+					"required": true,
+					"placeholder": "Choose a time",
+					"hint": "Lunch at weekends; dinner from 5 pm, until 7 pm on Sundays.",
+					"options": [
+						{
+							"id": "12-noon",
+							"label": "12 noon",
+							"value": "12 noon"
+						},
+						{
+							"id": "1-pm",
+							"label": "1 pm",
+							"value": "1 pm"
+						},
+						{
+							"id": "5-pm",
+							"label": "5 pm",
+							"value": "5 pm"
+						},
+						{
+							"id": "7-pm",
+							"label": "7 pm",
+							"value": "7 pm"
+						},
+						{
+							"id": "9-pm",
+							"label": "9 pm",
+							"value": "9 pm"
+						}
+					]
+				},
+				{
+					"id": "guests",
+					"name": "guests",
+					"type": "number",
+					"label": "Number of guests",
+					"required": true,
+					"placeholder": "",
+					"minNumber": "1",
+					"maxNumber": "6"
+				},
+				{
+					"id": "name",
+					"name": "name",
+					"type": "text",
+					"label": "Your name",
+					"required": true,
+					"placeholder": "",
+					"group": "About you"
+				}
+			]
+		},
+		"variants": {
+			"layout": "reservation"
+		}
 	}
 }
