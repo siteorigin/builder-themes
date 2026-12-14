@@ -152,6 +152,7 @@ describe('a Waypost action’s carried address', () => {
     expect(href('/enquire/?ref=a%20b&')).toBe('/enquire/?ref=a%20b&waypost-about=Quay+Two&waypost-ask=Enquire');
     // A value ending in "?" stays its own, and a "?" in the anchor is the anchor's.
     expect(href('/find/?q=what?#top?x')).toBe('/find/?q=what?&waypost-about=Quay+Two&waypost-ask=Enquire#top?x');
+    expect(href('/enquire/#form#section')).toBe('/enquire/?waypost-about=Quay+Two&waypost-ask=Enquire#form#section');
     expect(href('/enquire/?waypost-about=Quay+One&x=1&waypost-ask#form')).toBe('/enquire/?x=1&waypost-about=Quay+Two&waypost-ask=Enquire#form');
     expect(href('/enquire/', 'Harbour & Hill #2 + café', '')).toBe('/enquire/?waypost-about=Harbour+%26+Hill+%232+%2B+caf%C3%A9');
     // Nothing to carry, or nowhere of the site's to carry it.
