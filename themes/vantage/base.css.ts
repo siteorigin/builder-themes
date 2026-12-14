@@ -46,9 +46,10 @@ const SURFACES = `:where(
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground. Nor is a Hero with image, whose surround ends on a line of its own.
+ * never taken for a neighbour on the same ground. Nor is a Hero with image, whose surround ends on a line of its own,
+ * nor an opening of words whose fact disc hangs below its edge into the next section's room.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure), .hero--grounded)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure), .hero--grounded, .hero--format-words.hero--detailed)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -64,6 +65,14 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
     // before it as a default section would.
     `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${EXPLICIT_SPACING})`
   )
+  .join(',\n');
+
+/**
+ * An edge-to-edge Call to action band on the same tone as the section before it continues that section's ground, so the
+ * band's own top padding is dropped and the two read as one interval apart, as two joined sections do.
+ */
+const BAND_AFTER_SAME_TONE = ['muted', 'inverse', 'brand']
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + section.so-section.cta.cta--frame-band${ends(`--tone-${tone}`)}:not([class*='so-o-']) .cta__panel`)
   .join(',\n');
 
 /**
@@ -526,6 +535,7 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+${BAND_AFTER_SAME_TONE} { padding-block-start: 0; }
 @media (min-width: 768px) {
 ${AFTER_BESIDE} { padding-block-start: var(--so-space-section); }
 }

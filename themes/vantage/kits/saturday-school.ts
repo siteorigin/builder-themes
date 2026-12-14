@@ -97,7 +97,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           lead: '',
           plans: [
             { id: 'f1', name: 'One class', pricePrefix: '', price: '$120', period: 'a term', priceNote: '', description: 'Ten Saturday sessions of one class.', badge: '', features: bullets('All materials', 'Firing in our kiln', 'A free first session'), actionLabel: 'Book a place', actionLink: pageLink('book') },
-            { id: 'f2', name: 'Two classes', pricePrefix: '', price: '$210', period: 'a term', priceNote: '', description: 'Stay for the morning: two classes back to back.', badge: '', features: bullets('All materials', 'Supervised break between classes', 'A free first session'), actionLabel: 'Book a place', actionLink: pageLink('book') },
+            { id: 'f2', name: 'Two classes', pricePrefix: '', price: '$210', period: 'a term', priceNote: '', description: 'Stay for the morning: clay or garden club at 9.30, then painting at 11, for ages 7 to 11.', badge: '', features: bullets('All materials', 'Supervised break between classes', 'A free first session'), actionLabel: 'Book a place', actionLink: pageLink('book') },
             { id: 'f3', name: 'Evening watercolour', pricePrefix: '', price: '$150', period: 'a term', priceNote: '', description: 'Ten Thursday evenings, for adults.', badge: '', features: bullets('Paper and paints', 'Tea', 'A free first evening'), actionLabel: 'Book a place', actionLink: pageLink('book') }
           ]
         }),
@@ -121,8 +121,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('Class', 'class', 'select', { required: true, options: choices(...CLASSES.map((c) => c.title)) }),
-            field('What would you like?', 'booking', 'choice', { required: true, options: choices('A free first session', 'The whole term') }),
+            field('Class', 'class', 'select', { required: true, options: choices(...CLASSES.map((c) => c.title), 'Clay, then painting', 'Garden club, then painting') }),
+            field('What would you like?', 'booking', 'choice', { required: true, options: choices('A free first session', 'The whole term, one class', 'The whole term, two classes') }),
             field('Child’s first name and age', 'child', 'text', { hint: 'Leave blank for evening watercolour.' }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'Allergies, or anything that would help your child settle in.' })
           ],

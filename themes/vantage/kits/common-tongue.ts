@@ -132,6 +132,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
             field('Course', 'course', 'select', { required: true, options: choices('Not sure yet: I’ll come to the open evening', ...COURSES.map((c) => c.title)) }),
+            field('A second course', 'second', 'select', { hint: 'For the two-course fee.', options: choices(...COURSES.map((c) => c.title)) }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'Languages you have learned before, or anything that would help in class.' })
           ],
           submitLabel: 'Send',

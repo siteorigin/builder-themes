@@ -20,6 +20,9 @@ const HIRE = [
   { title: 'Power', note: 'Quiet generators', fact: '6 kW', image: NO_IMAGE, description: 'For a field or a barn with no supply, with every cable run safely and taped down.' }
 ].map((item, i) => ({ id: `hire-${i + 1}`, icon: 'mic', linkLabel: '', link: NONE, ...item }));
 
+/** Where the package prices hold, said the same way wherever the prices are. */
+const PRICES_APPLY = 'Each price is for the plainest version, at a venue within 30 miles of Harrowfield. We quote every event for its date and place.';
+
 const PACKAGES = [
             { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: 'an evening', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a desk', 'Festoon lights', 'Set up and collected'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
             { id: 'k2', name: 'Wedding reception', pricePrefix: 'from', price: '$1,200', period: 'an evening', priceNote: '', description: 'Speeches, a first dance and a band or DJ.', badge: '', features: bullets('Sound for speeches and a band', 'Warm lighting for the room', 'An engineer all evening'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
@@ -55,7 +58,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Three packages',
-          lead: 'Each price is for the plainest version, at a venue within 30 miles of Harrowfield. We quote every event for its date and place.',
+          lead: PRICES_APPLY,
           plans: PACKAGES
         }, muted),
         b.place('content.steps', {
@@ -98,7 +101,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'packages', title: 'Packages', route: '/packages/', description: 'Packages and prices from {siteName}.' }, (b) => [
-        intro(b, { heading: 'Packages', lead: 'Starting points, priced from. Every event is quoted for its own date and place.' }),
+        intro(b, { heading: 'Packages', lead: PRICES_APPLY + ' Further away, we add the delivery to the quote.' }),
         b.place('pricing.plans', { eyebrow: '', heading: '', lead: '', plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', description: 'Ask {siteName} whether a date is free and what it costs.' }, (b) => [

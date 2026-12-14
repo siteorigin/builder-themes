@@ -169,6 +169,10 @@
 		gap: var(--so-space-xl) var(--so-grid-gutter);
 	}
 	.footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-sm); padding-inline-end: var(--so-space-lg); }
+	/* Below desktop the name takes its own row, so the link groups share the whole width and an address stays whole. */
+	@media (max-width: 1023.98px) {
+		.footer__brand { grid-column: 1 / -1; }
+	}
 	:global(.footer__logo) { display: block; width: auto; max-width: 160px; height: 44px; object-fit: contain; }
 	.footer__name {
 		margin: 0;

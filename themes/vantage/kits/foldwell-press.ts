@@ -104,7 +104,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           actionLink: NONE,
           linkLabel: 'Ask about a binding',
           link: pageLink('quote')
-        }, { anchor: 'hand-binding' }),
+        }, { anchor: 'hand-binding', overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'Letterpress stationery',
@@ -118,7 +118,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           actionLink: NONE,
           linkLabel: 'Ask about stationery',
           link: pageLink('quote')
-        }, { variant: { layout: 'media-end', tone: 'muted' }, anchor: 'letterpress' }),
+        }, { variant: { layout: 'media-end', tone: 'muted' }, anchor: 'letterpress', overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'Large format',
@@ -132,7 +132,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           actionLink: NONE,
           linkLabel: 'Ask about a print',
           link: pageLink('quote')
-        }, { anchor: 'large-format' }),
+        }, { anchor: 'large-format', overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you send a file',
@@ -256,7 +256,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           {
             title: 'Why we sew our hardbacks',
             slug: 'why-we-sew',
-            publishedAt: '2026-10-30',
+            publishedAt: '2026-12-09',
             draft: false,
             featuredImage: sampleRef('foldwell-sewing'),
             excerpt: 'A sewn book opens flat and lasts. Here is what happens on the frame.',

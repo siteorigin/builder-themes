@@ -13,22 +13,25 @@ const PHONE = { label: '+1 555 0163', link: { type: 'tel', target: '+15550163' }
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 
+/** The standard service's price, as the directory and the price list both give it. */
+const STANDARD_SERVICE = '$45';
+
 const ROUTES = [
   { title: 'Bikes', note: 'Town, touring and gravel', fact: '', image: sampleImage('morrow-hub', 'A polished wheel hub with its spokes'), description: 'A small range we ride ourselves, sized to you on the shop floor and set up before you take it home.', linkLabel: 'See the bikes', link: pageLink('bikes') },
-  { title: 'Workshop', note: 'Standard service $45', fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Services, repairs and wheel building, booked by the day and usually ready the same evening.', linkLabel: 'Book a service', link: pageLink('workshop') },
+  { title: 'Workshop', note: `Standard service ${STANDARD_SERVICE}`, fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Services, repairs and wheel building, booked by the day and usually ready the same evening.', linkLabel: 'Book a service', link: pageLink('workshop') },
   { title: 'Saturday rides', note: 'Free, every week', fact: 'Sat', image: NO_IMAGE, description: 'A slow social ride from the shop at 9, about 30 miles with a café stop. Any bike, any pace.', linkLabel: 'Rides and dates', link: pageLink('rides') }
 ].map((item, i) => ({ id: `route-${i + 1}`, icon: 'bike', ...item }));
 
 /** What's coming up: on Home and again, with the weekly rides, on Rides. */
 const EVENTS = [
   { id: 'e1', title: 'Saturday social ride', date: '19 December', time: '9 am', place: 'From the shop', group: 'Rides', summary: 'About 30 miles at a chatty pace, with a café stop.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
-  { id: 'e3', title: 'New Year gravel ride', date: '2 January', time: '10 am', place: 'From the shop', group: 'Rides', summary: 'A slower ride on the canal path and forest tracks.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
+  { id: 'e3', title: 'New Year gravel ride', date: '2 January', time: '10 am', place: 'From the shop', group: 'Rides', summary: 'In place of that Saturday’s social ride: slower, on the canal path and forest tracks.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
   { id: 'e2', title: 'Fix a puncture evening', date: '7 January', time: '7 pm', place: 'The workshop', group: 'Workshop', summary: 'Bring your bike and learn to change a tube in an hour.', image: NO_IMAGE, cost: '$10', actionLabel: '', actionLink: NONE }
 ];
 
 const PRICES = [
   ['Services', 'Safety check', '$25', 'Brakes, gears, tyres and bolts checked and adjusted.'],
-  ['Services', 'Standard service', '$45', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.'],
+  ['Services', 'Standard service', STANDARD_SERVICE, 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.'],
   ['Services', 'Full service', '$110', 'The bike stripped, cleaned and rebuilt, with bearings serviced.'],
   ['Repairs', 'Puncture', '$12', 'Inner tube fitted while you wait, plus the tube.'],
   ['Repairs', 'Brake pads', '$15', 'A pair fitted and bedded in, plus the pads.'],

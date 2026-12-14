@@ -184,7 +184,7 @@
 	   below, as the circle crosses a picture's edge. On a ground of its own (mist) the edge it crosses is plain to see. */
 	:where(.hero--format-words) .hero__container { padding-block-start: var(--so-space-section); }
 	:where(.hero--format-words) .hero__detail { inset-block-end: calc(var(--hero-detail) * -0.3); inset-inline-end: var(--so-container-gutter); width: calc(var(--hero-detail) * 0.6); }
-	:where(.hero--format-words) .hero__detail--fact { padding: calc(var(--hero-detail) * 0.08); font-size: calc(var(--hero-detail) * 0.09); }
+	:where(.hero--format-words) .hero__detail--fact { padding: calc(var(--hero-detail) * 0.08); font-size: max(calc(var(--hero-detail) * 0.09), var(--so-text-body-size)); }
 	:where(.hero--format-words.hero--detailed) .hero__content { padding-inline-end: calc(var(--hero-detail) * 0.6 + var(--so-space-xl)); }
 	@media (max-width: 767.98px) {
 		:where(.hero--format-words.hero--detailed) .hero__content { padding-inline-end: 0; }

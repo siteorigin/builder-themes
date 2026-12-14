@@ -204,7 +204,7 @@
 	:where(.pricing__price-row:not(.pricing__price-row--text)) > :is(.pricing__prefix, .pricing__period) {
 		max-width: 100%;
 		font-family: var(--so-font-body);
-		font-size: calc(var(--pricing-disc) * 0.105);
+		font-size: max(calc(var(--pricing-disc) * 0.105), calc(var(--so-text-small-size) * 0.86));
 		line-height: 1.2;
 		overflow-wrap: anywhere;
 	}

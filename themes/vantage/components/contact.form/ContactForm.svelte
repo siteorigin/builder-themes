@@ -500,6 +500,9 @@
 			</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
+			<!-- Why the form cannot send stands before its fields, so no one fills them in first; it never changes while the
+			     page is open, so it needs no live region. -->
+			{#if !ready}<p class={['so-form__status', 'so-form__status--setup']}>{notice}</p>{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -601,10 +604,10 @@
 					</button>
 				</div>
 			</form>
-			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
-			     yet or how sending goes, and an error. Empty, they show nothing. -->
+			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: how sending goes, and an
+			     error. Empty, they show nothing. -->
 			<div class="so-form__messages">
-				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{ready ? notice : ''}</p>
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 			</div>
 		</div>
@@ -618,7 +621,7 @@
 		--form-rule: var(--so-color-border);
 		--form-panel: var(--so-color-surface-alt);
 		--form-error: var(--so-color-error);
-		--form-edge: color-mix(in srgb, var(--so-color-text) 45%, transparent);
+		--form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
 		background-color: var(--form-ground);
 		color: var(--so-color-text);
 		padding-block: var(--so-space-section);
@@ -685,7 +688,8 @@
 		line-height: 1.4;
 		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
-	:where(.so-form--tone-inverse) .so-form__control { border-color: transparent; }
+	/* On charcoal the field's own fill may be as dark as the ground (a dark look): its edge is the light ink at 55%. */
+	:where(.so-form--tone-inverse) .so-form__control { border-color: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent); }
 	:where(.so-form--fields-underline) .so-form__control { padding-inline: 0; border-width: 0 0 1.5px; border-radius: 0; background-color: transparent; color: inherit; }
 	:where(.so-form--fields-underline.so-form--tone-inverse) .so-form__control { border-color: color-mix(in srgb, currentColor 60%, transparent); }
 	.so-form__control:where(textarea) { min-height: 9rem; resize: vertical; }
@@ -726,7 +730,7 @@
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-background);
 	}
-	:where(.so-form--tone-inverse) .so-form__toggle::before { border-color: transparent; }
+	:where(.so-form--tone-inverse) .so-form__toggle::before { border-color: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent); }
 	.so-form__toggle:where([type='radio'])::before { border-radius: 50%; }
 	.so-form__toggle:where(:checked)::before {
 		border-color: currentColor;
