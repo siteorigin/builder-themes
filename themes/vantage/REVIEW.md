@@ -258,3 +258,27 @@ stays open to a different request. A copied date says nothing about availability
 page. Owners edit the plan there once. Development search extraction still needs a shared fix. Keep
 R50 open for the browser showcase and Studio. These delegated changes await independent verification
 and the author’s Gate B review, including both new sample pictures.
+
+## Repair-08, 15 December 2026 · delegated before Gate B
+
+**R57. Order the timetable by the session itself.** In Courses use When for the local date and
+start time. Home, Courses and each tutor’s list use the earliest start first, even if the newest
+entry is the last class. Before moving a session, open About When. Check the tutor and the room
+against other sessions for the full duration, then check the order. Studio sorts the lists. The
+owner checks for overlaps. A class can still be discussed through Ask when no date is listed.
+R55 still governs the bowl, exercise and date in a copied link.
+
+**R58. Only the directory names a language pair.** This revises the example in R37. “One message.
+Two languages.” and the A → B disc describe the work without tying Home to a pair that the owner
+may withdraw. The compact Meetings and Documents choices come before the first pair on a phone.
+The closing band gives both enquiries even when the directory is empty. Keep direction in Short
+note and work in Excerpt as in R53.
+
+**R59. Put the workshop first.** Keep the horizon and wheel close-up, with one service action.
+A row of three short titles starts with Workshop and gives Saturday rides one place. The first
+comparison gives the price and turnaround. Workshop retains the full grouped descriptions.
+The preview and the four-row rule in R52 still read the jobs. Extra copy on a shortcut restores
+the card layout. Visit and a blank repair request remain available at zero.
+
+These changes await the author’s review. The independent App 05 marks apply to the preceding
+revision. R50’s shared cases remain open.
