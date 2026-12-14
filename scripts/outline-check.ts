@@ -22,8 +22,8 @@
  * (`@<node>`). A difference is `<field>: <problem>`, the field as the outline binds it and without its item. The order
  * is held for the texts both mark. What the server's HTML cannot say is not checked: words the stylesheet hides (a
  * caption whose picture is missing); in a section not given the hook, words the page shows that the outline leaves
- * out; for an item's words found by what they say, which item they are in, where the markup names no part of it; and,
- * of the panels a visitor reveals, which the page opens on and whether it shows all of it.
+ * out; for an item's words found by what they say, which item they are in, where the markup names no part of it; and
+ * whether the page shows the words of a panel a visitor reveals, which the outline declares it may keep out until chosen.
  */
 import type { ComponentDefinition, GraphNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
@@ -52,7 +52,7 @@ export interface Read {
   decorative?: boolean;
   /**
    * In the outline: the panel a visitor reveals that it is inside (`<list>#<item>`), which the markup may keep out of
-   * the page until it is chosen. Each list shows something of its panels; which panel opens is the markup's.
+   * the page until it is chosen, as the outline declares: its words are compared where the page shows them.
    */
   panel?: string;
   /** In the outline: rich text, which the Markdown copy writes with its own marks. */
@@ -277,6 +277,7 @@ function found(runs: Run[], words: string, item: string | undefined, used: Set<R
     if (!free(runs[i])) continue;
     let joined = '';
     for (let j = i; j < runs.length && runs[j].block === runs[i].block && joined.length < want.length; j++) {
+      if (runs[j].key !== undefined || used.has(runs[j])) break;
       // A run with no words of its own (a zero-width space for the eye) goes between the others.
       if (!all[j]) continue;
       if (!free(runs[j])) break;
@@ -309,40 +310,26 @@ export function differences(outline: Read[], page: PageText): string[] {
       out.push(`${fieldOf(key)}: the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
   };
   const missing: string[] = [];
-  const matched = new Set<string>();
   for (const [key, a] of mine) {
     const b = theirs.get(key);
     if (b) {
-      if (!b.decorative) matched.add(key);
       if (squeeze(a.words) !== squeeze(b.words)) out.push(`${fieldOf(key)}: the outline reads other words than the page`);
       compare(key, a, b);
       continue;
     }
-    // Words the markup shows without marking them (a tab's label on its button): found by what they say, each run of
-    // them read as the outline reads the whole.
+    // Words the markup shows without marking them (a tab's label on its button): found by what they say.
     const unmarked = !page.fields.has(fieldOf(key)) && found(page.runs, a.words, key.split('#')[1], used);
     if (!unmarked) missing.push(key);
     else {
-      matched.add(key);
       // Each run is read as the outline reads the whole, save that a link on part of rich text is the author's.
       const link = unmarked.every((r) => r.link);
       for (const r of unmarked) compare(key, a, a.rich ? { ...r, link } : r);
     }
   }
-  // Words in a panel a visitor reveals are held where the page shows them; which panel the page opens on, and whether
-  // it shows all of it, is the markup's (a placement chooses where to start). Each list shows something of its panels:
-  // where it shows nothing, the first panel's words are named. Words read outside the panels too (a tab's title, again
-  // in its panel) show nothing of them.
-  const readsOf = (key: string) => outline.filter((r) => r.key === key);
-  const listOf = (panel: string) => panel.split('#')[0];
-  const showing = new Set(
-    outline.flatMap((r) => (r.panel && matched.has(r.key) && readsOf(r.key).every((x) => x.panel) ? [listOf(r.panel)] : []))
-  );
-  const firstOf = (list: string) => outline.find((r) => r.panel && listOf(r.panel) === list)?.panel;
-  const held = (panel: string) => !showing.has(listOf(panel)) && firstOf(listOf(panel)) === panel;
-  // Words read outside any panel, or in the first panel of a list that shows none, are held.
+  // Words in a panel a visitor reveals the page may keep out until it is chosen, as the outline declares; the same words
+  // read outside the panels too are held there.
   for (const key of missing)
-    if (readsOf(key).some((r) => !r.panel || held(r.panel))) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
+    if (outline.some((r) => r.key === key && !r.panel)) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
   for (const [key, b] of theirs) if (!mine.has(key) && !b.decorative) out.push(`${fieldOf(key)}: the page shows it, the outline does not`);
   // The texts both mark, in the outline's order and in the page's (each where it first shows): the first that differ.
   const both = [...mine.keys()].filter((k) => theirs.has(k));
