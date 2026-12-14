@@ -74,7 +74,7 @@
 					"component": "block.feature",
 					"props": {
 						"title": "A short title",
-						"headingLevel": "h2",
+						"headingLevel": "h1",
 						"badge": "",
 						"description": "A sentence about one piece of work.",
 						"linkLabel": "An action",

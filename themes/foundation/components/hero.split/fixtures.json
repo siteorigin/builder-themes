@@ -1165,14 +1165,14 @@
           "component": "block.feature",
           "props": {
             "icon": "",
-            "title": "A reading room under the stairs",
+            "title": "Saturday bread class",
             "headingLevel": "h2",
-            "badge": "Recent project",
-            "description": "Fitted oak shelves, a window seat and a reading lamp in a space that used to hold coats.",
-            "linkLabel": "See the reading room",
+            "badge": "Weekend class",
+            "description": "A morning of kneading, shaping and baking two loaves to take home, with lunch from the oven.",
+            "linkLabel": "See the bread class",
             "link": {
               "type": "url",
-              "target": "https://example.com/projects/reading-room"
+              "target": "https://example.com/classes/bread"
             }
           }
         }
@@ -1209,13 +1209,13 @@
         {
           "component": "block.facts",
           "props": {
-            "heading": "A first visit at a glance",
+            "heading": "Thursday evenings",
             "headingLevel": "h2",
             "items": [
               {
                 "id": "fact-1",
-                "label": "Fee",
-                "value": "$350, fixed",
+                "label": "Open late",
+                "value": "Until 9pm",
                 "link": {
                   "type": "none",
                   "target": ""
@@ -1223,8 +1223,8 @@
               },
               {
                 "id": "fact-2",
-                "label": "Time in your home",
-                "value": "Two hours",
+                "label": "Reading room",
+                "value": "Free, no booking needed",
                 "link": {
                   "type": "none",
                   "target": ""
@@ -1232,8 +1232,8 @@
               },
               {
                 "id": "fact-3",
-                "label": "Studio",
-                "value": "14 Mill Lane, Tuesday to Saturday",
+                "label": "Find us",
+                "value": "3 Quay Street",
                 "link": {
                   "type": "url",
                   "target": "https://example.com/visit"
@@ -1369,7 +1369,7 @@
           "component": "block.facts",
           "props": {
             "heading": "A first visit at a glance",
-            "headingLevel": "h2",
+            "headingLevel": "h1",
             "items": [
               {
                 "id": "fact-1",
@@ -1426,7 +1426,7 @@
           "props": {
             "icon": "",
             "title": "A reading room under the stairs",
-            "headingLevel": "h2",
+            "headingLevel": "h1",
             "badge": "Recent project",
             "description": "Fitted oak shelves, a window seat and a reading lamp in a space that used to hold coats.",
             "linkLabel": "See the reading room",
