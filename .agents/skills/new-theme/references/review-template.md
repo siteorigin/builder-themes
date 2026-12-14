@@ -8,7 +8,9 @@ brief for this theme.
 
 An index: each decision lives in the code it governs (a token, a comment beside the component or stylesheet) and in
 its check. The first come from the usage map at Gate A2, later ones from the author's notes. Each keeps its ID for
-good; a changed decision is edited in place with the round that changed it.
+good; a changed decision is edited in place with the round that changed it. An editing decision shared by
+several IDs (a slot they all offer, a composition kept fixed) is written once here, naming the IDs it governs,
+and their Progress rows point to it.
 
 | ID | Decision: role, value, what the reader gains | From | Synthesis | Where it lives | Check |
 |---|---|---|---|---|---|

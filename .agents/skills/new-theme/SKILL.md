@@ -70,7 +70,8 @@ leave the design approval intact.
    Work out a visitor journey, owner edit, phone and desktop compositions, data ownership, a distinguishing
    choice by family, first kit and a contrasting second use. Plan the [pictures](../../../docs/IMAGES.md)
    including the hardest replacement. Record the [tasks used at rating](../../../docs/RATING.md#fix-the-test-before-seeing-the-result).
-   Match scope to the brief.
+   For each distinctive section name the visitor task, the edit its owner needs and what supports it:
+   a control, a slot for blocks, a data binding or a design deliberately left fixed. Match scope to the brief.
 2. Compare against every existing design. Use the [research](../../../docs/research/README.md) and
    [decision method](../../../docs/research/decisions.md) to say why each choice belongs here. The new
    theme owns its differentiation. Leave the neighbours unchanged. Test the closest comparisons with
@@ -114,6 +115,12 @@ where available. If it is a restyle, change the composition and recapture. After
 show the two results and let the author direct a change, keep it or defer the choice to B. Preserve the
 send-back count on resume.
 
+Then check its editing. Compare the IDs reviewed with `order.json`, adding any the brief did not plan.
+Make the owner edit named in the brief through the support it names. Check the declarations Studio
+relies on and the rebuild result with the [owner editing checks](../../../docs/CREATION.md#check-what-the-owner-can-change).
+Record each family's result once in Progress, splitting out any ID that differs, and give a shared
+decision one line in `REVIEW.md`.
+
 Commit the family and record evidence against the revision. Show any below-target result with its
 reason. Mark unavailable independent reviews unjudged. The optional local bar never changes the global
 workflow's own score or stopping conditions.
@@ -124,6 +131,8 @@ Run [theme-page](../theme-page/SKILL.md) across the planned sites. Complete thei
 pictures and notices, collection and page layouts, reusable patterns, variations, defaults and metadata.
 Check all [Studio-required IDs](../../../shared/builder-requirements.ts). Keep unsupported integrations
 honest. Reconcile the actual components and sites against `aiProfile.guidance` and `ai-examples.ts`.
+Give every kit in the pack a row in Progress, including kits added after the brief. Resolve each
+assistant example in a kit that offers what it needs.
 
 Exercise each kit, not just the default. Run the relevant content, names, media and portability checks.
 Capture every kit with the shell. Use [theme-audit](../theme-audit/SKILL.md) on built routes and
@@ -151,6 +160,11 @@ Follow the [handover checklist](../../../docs/CREATION.md#hand-it-over). Record 
 `docs/THEMES.md`, run the thumbnail build, review Insert and recheck the final sites. Use
 `npm run studio:check -- <id> --variations all` with and without `--sample-images`. Preserve each report
 before the next run. State explicitly if real Studio checks are still outstanding.
+
+Bring the [owner edit evidence](../../../docs/CREATION.md#hand-it-over) together in Progress: an edit
+that survives save, reopen and export at phone and desktop widths, and a placement on another theme.
+Reuse earlier runs that still match the revision. Keep checks performed, intentional exclusions and
+unresolved Studio limitations apart.
 
 Use [theme-rating](../theme-rating/SKILL.md) on the final committed design. Return kit marks, the whole
 theme result and evidence, or identify the missing checks. Reuse verified evidence for that revision.

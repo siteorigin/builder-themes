@@ -234,6 +234,41 @@ unobtrusive block needs as much editing care as a hero. Useful questions by fami
 | Calls to action, contact, forms | What happens on activation? | Remove the service, trigger errors locally, try long help text and a multi-line action. [Solway](research/services.md#solway) distinguishes asking from booking. |
 | Layout and blocks | What happens inside another container? | Nest in a narrow column on a wide desktop, drag, reset, paste, change the grid and reverse direction. |
 
+### Check what the owner can change
+
+Each distinctive section has a visitor task and an owner edit from the brief. Decide what supports the
+edit: a control, a slot for blocks, a data binding, or a design deliberately left fixed. The theme chooses;
+no section needs a slot or a set number of controls. Two examples show the difference:
+
+- **A useful slot.** Purlin's [job sheet](../themes/purlin/components/layout.job-sheet/component.json) has
+  `work` and `details` slots. On Circuit Electrical's Lighting page the owner swaps the contact facts for
+  another block while the checklist stays put, and details still follow work on a phone.
+- **A design left fixed.** Waypost's [floorplan sheet](../themes/waypost/components/floorplan.sheet/component.json)
+  offers plan rows and three layouts (Tabs, Side by side, Down the page), but no slot or crop. Each drawing keeps its own proportions
+  with its caption and download beside it, so walls stay visible and facts stay with the right floor.
+
+For each family, and once for the IDs that share a decision, check and record in the brief's Progress:
+
+1. **The edit.** Make the owner edit through the support named and follow it to the rendering and reset
+   ([theme-component](../.agents/skills/theme-component/SKILL.md#design-the-edit-before-the-styling)).
+2. **What Studio reads.** `copyFields` changes only words, a picture or rich text, never a destination or an
+   ID ([#284](https://github.com/siteorigin/studio-themes/issues/284)). The `outline` matches the rendering
+   in the fixtures that hide a part, repeat a list or change a heading level
+   ([#283](https://github.com/siteorigin/studio-themes/issues/283)). The manifest's visibility conditions (`shownWhen`)
+   match the markup. The rules are in [SVELTE](SVELTE.md).
+3. **Assistant examples.** Each example in `ai-examples.ts` is offered in a kit that has the route,
+   collection or host slot it needs. Studio drops one that does not validate
+   ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
+4. **Rebuild.** Record what the pinned Studio's `rebuildRefusal` (`studio/src/shared/theme-rebuild.ts`) says
+   about Make it my own: offered, excluded for a reason the theme accepts (a shell part, form, store, block,
+   live list or player), or refused as unreviewed. Until
+   [siteorigin/studio#6330](https://github.com/siteorigin/studio/issues/6330) gives other themes a review path,
+   the last is a Studio limitation, not the theme's.
+5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
+   ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
+
+Use the linked checks once they land; until then record what was tried by hand and what was not.
+
 ## Turn the journey into a theme
 
 Follow [CONTENT](CONTENT.md) for the DSL and [IMAGES](IMAGES.md) for the assets. Every site needs a reason
@@ -338,13 +373,18 @@ Leave the full suite to PR CI and the post-merge check. Choose additional eviden
 
 1. Replace the planned [theme entry](THEMES.md) with the design as built. Update the brief's progress,
    decisions, known exceptions, checks, evidence and remaining gaps. Compare the actual list of kits, fonts,
-   looks, components and pages with the descriptions one last time.
+   looks, components and pages with the descriptions one last time. Every ID in `order.json` and every
+   kit has a row in Progress with its [owner editing result](#check-what-the-owner-can-change).
 2. Run `npm run build -- --only <id>` with thumbnails and a [Studio pass](STUDIO.md) on the final
    version. Include the revision, preview command, starter, a useful route to click, a change to try in
    the editor, the reports and anything still unverified in the handover. Use
    [theme-rating](../.agents/skills/theme-rating/SKILL.md) to assess each site kit and the pack as a
    whole against the agreed tasks. Record business fit, the weakest journey, editing limits and any
    blocked or incomplete result. A surface review score cannot stand in for these marks.
+   Show one owner edit to a distinctive section surviving save, reopen and export at 390 and 1280 px
+   ([the editor driver](STUDIO.md#agents-driving-the-editor)), and that section placed on another
+   theme's site. Reuse a run whose revision and inputs still match. Keep three lists apart: checks
+   performed, intentional exclusions with their reasons, and unresolved Studio limitations with their issues.
 3. Keep unfinished work in `IN_PROGRESS_THEMES`. For a completed theme approved for inclusion, move
    its line to `PUBLISHED_THEMES`, add the [README](../README.md) row and record the agreed
    [rating and launch date](RATING.md#record-and-publish-separately). Check the version. Run
