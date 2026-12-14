@@ -1173,14 +1173,17 @@ describe.each([
     const s = kitSite();
     const first = Object.values(faqsOf(s).entries)[0];
     const changed = applyOperations(s, [{ type: 'entry.update', collectionId: faqsOf(s).settings.id, entryId: first.id, body: 'Come **as you are**.' }]).state;
-    expect(pageFile(changed)).toMatch(/<strong>as you are<\/strong>/);
+    expect(pageFile(changed)).toContain('{"text":"as you are","strong":true}');
 
     const unanswered = added(changed, 'en_unanswered', 'Is there parking?');
     expect(collectionSourceProblems(unanswered)).toEqual([]);
     expect(pageFile(unanswered)).not.toContain('Is there parking?');
 
-    const answered = pageFile(added(changed, 'en_answered', 'Is there parking?', 'Behind the building.'));
+    const withAnswer = added(changed, 'en_answered', 'Is there parking?', 'Behind the building.');
+    const answered = pageFile(withAnswer);
     expect(answered).toContain('Behind the building.');
+    const cleared = applyOperations(withAnswer, [{ type: 'entry.update', collectionId: faqsOf(s).settings.id, entryId: 'en_answered', body: '' }]).state;
+    expect(pageFile(cleared)).not.toContain('Is there parking?');
     expect(answered.indexOf('Is there parking?')).toBeGreaterThan(answered.indexOf(first.title));
   });
 
