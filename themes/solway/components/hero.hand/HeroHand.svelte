@@ -64,10 +64,15 @@
 			cancelAnimationFrame(frame);
 			frame = requestAnimationFrame(match);
 		};
-		// A new padding changes the border box; under a Minimum Height, only the content box.
-		const observers = ['border-box', 'content-box'].map((box) => {
+		// A new padding changes the section's border box, or under a Minimum Height only its content box, where a new row
+		// gap or a fact that wraps changes neither: the column holding the facts is what grows.
+		const observers = [
+			[section, 'border-box'],
+			[section, 'content-box'],
+			[list.parentElement, 'border-box']
+		].map(([element, box]) => {
 			const observer = new ResizeObserver(schedule);
-			observer.observe(section, { box });
+			observer.observe(element, { box });
 			return observer;
 		});
 		return () => {

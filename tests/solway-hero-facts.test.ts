@@ -32,6 +32,8 @@ const OWNER: [string, Record<string, string>][] = [
   ['.hand', { 'min-height': '1100px', 'padding-block': '16px' }],
   ['.hand__inner', { 'row-gap': '48px' }]
 ];
+/** Set before the case's own style, so that style is an edit under a Minimum Height already in force. */
+const HELD: [string, Record<string, string>] = ['.hand', { 'min-height': '1100px' }];
 const component = join(root, 'themes/solway/components/hero.hand');
 const fixtures = JSON.parse(readFileSync(join(component, 'fixtures.json'), 'utf8')) as Record<string, { props: object }>;
 
@@ -135,7 +137,7 @@ describe('the facts along the foot of Solway’s hand hero', () => {
   it.for([768, 1280])('stay centred under an owner’s styles once running, on a %ipx screen', async (width, ctx) => {
     if (!browser) return ctx.skip();
     for (const [index, name] of CASES.entries()) {
-      for (const [selector, styles] of OWNER) {
+      for (const [selector, styles, held] of [...OWNER.map((o) => [...o, false] as const), ['.hand__inner', { 'row-gap': '48px' }, true] as const]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
         try {
           // The site's tokens and base styles, with the running component in place of the served markup.
@@ -143,11 +145,15 @@ describe('the facts along the foot of Solway’s hand hero', () => {
           await page.evaluate(() => document.body.replaceChildren());
           await page.addScriptTag({ content: client });
           await page.evaluate((props) => (window as unknown as { show(props: object): void }).show(props), fixtures[name].props);
+          const settle = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(done)))));
+          if (held) await page.locator(HELD[0]).evaluate((el: HTMLElement, styles) => el.style.setProperty('min-height', styles['min-height'], 'important'), HELD[1]);
+          await settle();
+          // As an owner's edit does, on a page already running.
           await page.locator(selector).evaluate((el: HTMLElement, styles) => {
             for (const [property, value] of Object.entries(styles)) el.style.setProperty(property, value, 'important');
           }, styles);
           // The component answers a change of size in the next frame.
-          await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(done)))));
+          await settle();
           const { above, below } = await room(page);
           expect(Math.abs(above - below), `${name} ${JSON.stringify(styles)}: ${above}px above, ${below}px below`).toBeLessThan(1);
         } finally {
