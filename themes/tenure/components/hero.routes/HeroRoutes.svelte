@@ -362,6 +362,7 @@
 	}
 	/* The shared picture sits beside the names. A rising path runs to the edge and into the distance. */
 	.ways:where(.ways--climb) {
+		container: ways / inline-size;
 		overflow: clip;
 	}
 	:where(.ways--path) :global(.ways__path) {
@@ -428,76 +429,80 @@
 			--ways-path: min(72vw, 84rem);
 			padding-block-end: 0;
 		}
-		.ways__inner:where(.ways--climb .ways__inner) {
-			position: relative;
-			z-index: 1;
-		}
-		/* Overlap only as far as the path leaves clear. Long copy pushes the whole picture down. */
-		.ways__row:where(.ways--climb .ways__row) {
-			flex-flow: column nowrap;
-			align-self: start;
-			align-items: flex-start;
-			justify-content: flex-start;
-			gap: var(--so-space-sm);
-			width: calc(var(--ways-path) * 0.36);
-			margin-block-end: min(0px, calc(var(--so-space-lg) - var(--ways-path) * 0.19));
-		}
-		.ways__lead:where(.ways--climb .ways__lead) {
-			font-size: var(--so-text-body-size);
-			line-height: var(--so-text-body-line-height);
-		}
-		.ways__actions:where(.ways--climb .ways__actions) {
-			gap: var(--so-space-2xs) var(--so-space-md);
-		}
-		:where(.ways--climb) :global(.ways__path) {
-			grid-area: 2 / 1;
-			align-self: start;
-			width: var(--ways-path);
-			margin-block-start: calc(-1 * var(--so-space-lg));
-			margin-inline-start: 0;
-			/* Keep a replacement picture clear of the words on both sides of the curve. */
-			clip-path: polygon(88% 0, 100% 0, 100% 13%, 96% 22%, 86% 35%, 74% 55%, 62% 79%, 57% 100%, 0 100%, 0 65%, 20% 44%, 44% 30%, 80% 10%);
-		}
-		/* The four steps track the picture. Each can grow with the words in it, and carry the next with it. */
-		.ways__list:where(.ways--climb .ways__list) {
-			grid-area: 2 / 1;
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: repeat(3, minmax(calc(var(--ways-path) * 0.142), auto)) auto;
-			align-content: start;
-			align-items: start;
-			max-width: none;
-			margin: calc(-1 * var(--so-space-lg)) 0 0;
-			padding-block: calc(var(--ways-path) * 0.1) var(--so-space-md);
-			padding-inline: 0 var(--so-container-gutter);
-			row-gap: 0;
-			pointer-events: none;
-		}
-		.ways__item:where(.ways--climb .ways__item) {
-			margin-inline-start: calc(var(--ways-path) * var(--way-x));
-			padding-block-end: var(--so-space-sm);
-			max-width: 22rem;
-			pointer-events: auto;
-		}
-		.ways__item:where(.ways--climb .ways__item:nth-child(1)) {
-			--way-x: 0.63;
-			grid-row: 4;
-		}
-		.ways__item:where(.ways--climb .ways__item:nth-child(2)) {
-			--way-x: 0.75;
-			grid-row: 3;
-		}
-		.ways__item:where(.ways--climb .ways__item:nth-child(3)) {
-			--way-x: 0.87;
-			grid-row: 2;
-		}
-		.ways__item:where(.ways--climb .ways__item:nth-child(4)) {
-			--way-x: 1;
-			grid-row: 1;
-		}
-	}
-	@media (min-width: 96rem) {
-		.ways__row:where(.ways--climb .ways__row) {
-			margin-block-end: 0;
+		/* Climb only where the section has room for the path and the farthest name beside it, so a placement in a
+		   narrow column keeps its routes stacked under the picture instead of clipping them. */
+		@container ways (inline-size >= calc(min(72vw, 84rem) + 12rem)) {
+			.ways__inner:where(.ways--climb .ways__inner) {
+				position: relative;
+				z-index: 1;
+			}
+			/* Overlap only as far as the path leaves clear. Long copy pushes the whole picture down. */
+			.ways__row:where(.ways--climb .ways__row) {
+				flex-flow: column nowrap;
+				align-self: start;
+				align-items: flex-start;
+				justify-content: flex-start;
+				gap: var(--so-space-sm);
+				width: calc(var(--ways-path) * 0.36);
+				margin-block-end: min(0px, calc(var(--so-space-lg) - var(--ways-path) * 0.19));
+			}
+			.ways__lead:where(.ways--climb .ways__lead) {
+				font-size: var(--so-text-body-size);
+				line-height: var(--so-text-body-line-height);
+			}
+			.ways__actions:where(.ways--climb .ways__actions) {
+				gap: var(--so-space-2xs) var(--so-space-md);
+			}
+			:where(.ways--climb) :global(.ways__path) {
+				grid-area: 2 / 1;
+				align-self: start;
+				width: var(--ways-path);
+				margin-block-start: calc(-1 * var(--so-space-lg));
+				margin-inline-start: 0;
+				/* Keep a replacement picture clear of the words on both sides of the curve. */
+				clip-path: polygon(88% 0, 100% 0, 100% 13%, 96% 22%, 86% 35%, 74% 55%, 62% 79%, 57% 100%, 0 100%, 0 65%, 20% 44%, 44% 30%, 80% 10%);
+			}
+			/* The four steps track the picture. Each can grow with the words in it, and carry the next with it. */
+			.ways__list:where(.ways--climb .ways__list) {
+				grid-area: 2 / 1;
+				grid-template-columns: minmax(0, 1fr);
+				grid-template-rows: repeat(3, minmax(calc(var(--ways-path) * 0.142), auto)) auto;
+				align-content: start;
+				align-items: start;
+				max-width: none;
+				margin: calc(-1 * var(--so-space-lg)) 0 0;
+				padding-block: calc(var(--ways-path) * 0.1) var(--so-space-md);
+				padding-inline: 0 var(--so-container-gutter);
+				row-gap: 0;
+				pointer-events: none;
+			}
+			.ways__item:where(.ways--climb .ways__item) {
+				margin-inline-start: calc(var(--ways-path) * var(--way-x));
+				padding-block-end: var(--so-space-sm);
+				max-width: 22rem;
+				pointer-events: auto;
+			}
+			.ways__item:where(.ways--climb .ways__item:nth-child(1)) {
+				--way-x: 0.63;
+				grid-row: 4;
+			}
+			.ways__item:where(.ways--climb .ways__item:nth-child(2)) {
+				--way-x: 0.75;
+				grid-row: 3;
+			}
+			.ways__item:where(.ways--climb .ways__item:nth-child(3)) {
+				--way-x: 0.87;
+				grid-row: 2;
+			}
+			.ways__item:where(.ways--climb .ways__item:nth-child(4)) {
+				--way-x: 1;
+				grid-row: 1;
+			}
+			@media (min-width: 96rem) {
+				.ways__row:where(.ways--climb .ways__row) {
+					margin-block-end: 0;
+				}
+			}
 		}
 	}
 </style>

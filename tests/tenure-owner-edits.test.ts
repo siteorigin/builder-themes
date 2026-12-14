@@ -85,10 +85,20 @@ describe('Planner Home: the ways in, reordered and lengthened', () => {
     expect(order.every((at) => at > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(list).toMatch(new RegExp(`href="[^"]*services/retirement-planning/"[^>]*>(?:(?!</a>)[\\s\\S])*${LONG}`));
+    expect(list).toMatch(/href="[^"]*services\/families-and-protection\/"[^>]*>(?:(?!<\/a>)[\s\S])*Helping the children/);
     const md = pageMarkdown(s, home);
-    expect(md).toContain(`- [${LONG}](./services/retirement-planning/)\n  ${DETAIL}\n- [Helping the children](./services/families-and-protection/)`);
+    expect(md).toContain(
+      [
+        `- [${LONG}](./services/retirement-planning/)\n  ${DETAIL}`,
+        '- [Helping the children](./services/families-and-protection/)\n  What to give, and when',
+        '- [Selling the business](./services/business-owners/)\n  Before, during and after the sale',
+        '- [Growing old at home](./people/eleanor-harrow/)\n  Later life, planned with Eleanor'
+      ].join('\n')
+    );
     // The primary action stays its own, ahead of the ways and apart from them.
-    expect(md.indexOf('[Arrange a first conversation](./contact/)')).toBeLessThan(md.indexOf(`- [${LONG}]`));
+    const action = md.indexOf('[Arrange a first conversation](./contact/)');
+    expect(action).toBeGreaterThan(-1);
+    expect(action).toBeLessThan(md.indexOf(`- [${LONG}]`));
   }, 120_000);
 
   it('leaves the details out of Markdown when the section hides them, as the page does', async () => {
@@ -96,6 +106,7 @@ describe('Planner Home: the ways in, reordered and lengthened', () => {
     t.set(applyOperations(t.s, [{ type: 'instance.setProp', owner: t.owner, nodeId: t.nodeId, prop: 'showDetails', value: false }]).state);
     const page = await html(t.s, t.home);
     expect(page).not.toContain(DETAIL);
+    for (const label of [LONG, 'Helping the children', 'Selling the business', 'Growing old at home']) expect(page).toContain(label);
     const md = pageMarkdown(t.s, t.home);
     expect(md).toContain(`- [${LONG}](./services/retirement-planning/)\n- [Helping the children]`);
     expect(md).not.toContain(DETAIL);
@@ -114,6 +125,7 @@ describe('Planner Home: the ways in, reordered and lengthened', () => {
     );
     const page = await html(t.s, t.home);
     expect(page).toMatch(new RegExp(`href="[^"]*services/retirement-planning/"[^>]*>(?:(?!</a>)[\\s\\S])*${DETAIL}`));
+    expect(page).toContain('What to give, and when');
     const md = pageMarkdown(t.s, t.home);
     expect(md).toContain(`- [${DETAIL}](./services/retirement-planning/)\n- What to give, and when\n- [Selling the business]`);
   }, 120_000);
@@ -169,10 +181,13 @@ describe('a service’s fee, and the page that explains it', () => {
       const md = documentMarkdown(s, { kind: 'entry', collectionId: 'services', entryId: entry.id }, '/');
       expect(md, `${id} ${entry.slug}`).toContain(`**Fee**\n\n[${fee!.value}](./fees/)`);
     }
-    const [entry] = entries;
-    const rendered = await renderCases({ state: s, cases: [{ name: 'service', pageId: '', entry: { collectionId: 'services', entryId: entry.id } }] });
+    const rendered = await renderCases({ state: s, cases: entries.map((e) => ({ name: e.slug, pageId: '', entry: { collectionId: 'services', entryId: e.id } })) });
     try {
-      expect(rendered.html(0)).toMatch(/<a [^>]*href="[^"]*\/fees\/"[^>]*>(?:(?!<\/a>)[\s\S])*(?:Fixed|fee|Part of)/);
+      entries.forEach((e, i) => {
+        const fee = (e.values.facts as { label: string; value: string }[]).find((f) => f.label === 'Fee')!;
+        const value = fee.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        expect(rendered.html(i), `${id} ${e.slug}`).toMatch(new RegExp(`<a [^>]*href="[^"]*/fees/"[^>]*>(?:(?!</a>)[\\s\\S])*${value}`));
+      });
     } finally {
       rendered.dispose();
     }
@@ -208,6 +223,12 @@ describe('what a fee or a figure says in Markdown, as the section shows it', () 
   }
 
   it('writes a menu item’s period only beside its price', () => {
+    const priced = section('pricing.menu', ({ owner, nodeId, node }) => {
+      const [item] = node.props.items as { id: string }[];
+      return [{ type: 'instance.setProp', owner, nodeId, prop: 'items', itemId: item.id, field: 'period', value: 'each review' }];
+    });
+    expect(priced.after).toContain('£650');
+    expect(priced.after).toContain('each review');
     const { before, after } = section('pricing.menu', ({ owner, nodeId, node }) => {
       const [item] = node.props.items as { id: string }[];
       return [
@@ -230,8 +251,10 @@ describe('what a fee or a figure says in Markdown, as the section shows it', () 
 
   it('leaves written amounts out when the pots are shown as percentages', () => {
     const { before, after } = section('data.levels', ({ owner, nodeId }) => [{ type: 'instance.setProp', owner, nodeId, prop: 'usePercentages', value: true }]);
-    expect(before).toContain('£20,000');
-    expect(after).not.toContain('£20,000');
+    for (const amount of ['£20,000', '£40,000']) {
+      expect(before).toContain(amount);
+      expect(after).not.toContain(amount);
+    }
     expect(after).toContain('Before');
   });
 });
