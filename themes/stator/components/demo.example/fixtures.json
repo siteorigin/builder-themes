@@ -713,5 +713,75 @@
 				}
 			]
 		}
+	},
+	"home-changed-draft": {
+		"props": {
+			"eyebrow": "A worked example",
+			"heading": "What went in, what came back",
+			"lead": "A project update this time: four points in the brief, and one meeting the draft added.",
+			"exampleLabel": "Static example",
+			"provenance": "Written by hand to show the format. Not a live result and not a promise of what a draft will say.",
+			"inputLabel": "Brief",
+			"outputLabel": "First draft",
+			"moreLabel": "See more examples",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			},
+			"note": "",
+			"input": "Reader: The whole product team, including the two designers who joined on Monday\nGoal: Say where the website relaunch stands and what is blocking the launch date\nTone: Plain and short\nKey points:\n• The homepage copy is approved\n• The pricing page is waiting on legal review of the new terms\n• The launch date of 14 March holds if legal replies by Friday\n• Lena owns the checklist; Sam owns the redirects",
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Website relaunch: where it stands"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Summary: The homepage copy is approved. The launch date of 14 March holds if legal replies about the pricing terms by Friday."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Done: Homepage copy approved after two rounds of changes. Navigation labels agreed with support. The new footer links are in place on the staging site."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Waiting: The pricing page needs legal review of the new terms before it can go live. Sam is preparing the list of redirects from the old URLs."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Next: Lena will send the final checklist on Thursday, and "
+						},
+						{
+							"text": "the team will hold a launch rehearsal on 12 March",
+							"strong": true
+						},
+						{
+							"text": ". Anything not on the checklist by then moves to the next release."
+						}
+					]
+				}
+			],
+			"checkLabel": "Not in the brief",
+			"checkQuote": "the team will hold a launch rehearsal on 12 March",
+			"check": "Nobody planned a rehearsal. Book it first, or take the line out."
+		}
 	}
 }

@@ -108,7 +108,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A picture for narrow screens. If the main picture is empty, this one appears in a phone frame at all widths."
+					"description": "The same screen cropped for narrow screens, shown in place of the main picture there. Replace it or clear it whenever the main picture changes, or phones keep showing the old screen. If the main picture is empty, this one appears in a phone frame at all widths."
 				},
 				"code": {
 					"type": "string",

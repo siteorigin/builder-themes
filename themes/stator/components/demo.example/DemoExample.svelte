@@ -59,22 +59,38 @@
 
 	// The output is capped only once the page's script has measured it as taller than the limit.
 	let inner = $state(null);
+	let clip = $state(null);
 	let capped = $state(false);
 	$effect(() => {
 		// Terminal output scrolls inside its own region instead (below), so it is never cut; and an output is cut only
 		// when a link to the full example follows it, so nothing is hidden with no way to read it.
-		if (!inner || !limit || so_editing || code || !more) {
+		if (!inner || !clip || !limit || so_editing || code || !more) {
 			capped = false;
 			return;
 		}
+		const node = inner;
+		// Read here so an edit that keeps the draft's height (a mark moved, a check added) measures it again.
+		void [output, transcript, checks];
 		const measure = () => {
 			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+			const cap = limit * rem;
 			// An inline link must remain reachable by mouse, touch and keyboard.
-			capped = !inner.querySelector('a') && inner.offsetHeight > limit * rem + 1;
+			if (node.querySelector('a') || node.offsetHeight <= cap + 1) {
+				capped = false;
+				return;
+			}
+			// With a check beside the draft, the marked words are what the example is for: the draft is cut only when every
+			// line of every mark ends above the fade. The fade (the clip's ::after) is drawn only once the draft is cut, and
+			// is never more than half the cut's height, so until then that half stands for it.
+			const drawn = parseFloat(getComputedStyle(clip, '::after').height);
+			const fade = Number.isFinite(drawn) ? Math.min(cap / 2, drawn) : cap / 2;
+			const top = node.getBoundingClientRect().top;
+			const hidden = checks && [...node.querySelectorAll('strong')].some((mark) => [...mark.getClientRects()].some((line) => line.bottom - top > cap - fade));
+			capped = !hidden;
 		};
 		measure();
 		const watch = new ResizeObserver(measure);
-		watch.observe(inner);
+		watch.observe(node);
 		return () => watch.disconnect();
 	});
 </script>
@@ -118,7 +134,7 @@
 						<div class={['example__output-column', !checks && so_o?.outputColumn]}>
 							<div class={['example__output', so_o?.outputPanel]}>
 								{#if has(outputLabel)}<p data-so-text={so_text?.('outputLabel')} class={['example__label', so_o?.outputLabel]}>{outputLabel}</p>{/if}
-								<div class={['example__clip', capped && 'example__clip--capped']} style="--example-cap: {limit}">
+								<div class={['example__clip', capped && 'example__clip--capped']} bind:this={clip} style="--example-cap: {limit}">
 									<!-- Terminal output keeps its lines whole: a line wider than the panel scrolls, in a region a keyboard can reach. -->
 									<div
 										class={['example__inner', code && wrapOutput && 'example__inner--wrap']}

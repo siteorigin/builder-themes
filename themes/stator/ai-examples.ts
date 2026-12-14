@@ -13,7 +13,7 @@ export const STATOR_EXAMPLES: AiExample[] = [
     id: 'hero-screenshot-team-tool',
     componentId: 'hero.screenshot',
     keywords: ['hero', 'home', 'homepage', 'saas', 'software', 'app', 'product', 'dashboard', 'screenshot', 'landing', 'team', 'project'],
-    description: 'Home opening for team software: one button, over the product large at one telling moment (add its picture)',
+    description: 'Home opening for team software: one button, over the product large at one telling moment (add its picture; a picture for phones only as a crop of that same screen, cleared when the picture changes)',
     variants: { tone: 'stage', frame: 'plain' },
     props: {
       eyebrow: '',
@@ -25,6 +25,7 @@ export const STATOR_EXAMPLES: AiExample[] = [
       secondaryLink: '/features/',
       secondaryPlace: 'note',
       image: NO_IMAGE,
+      imagePhone: NO_IMAGE,
       frameTitle: '',
       caption: 'Sample rota: one shift changing hands.'
     }
@@ -121,6 +122,31 @@ export const STATOR_EXAMPLES: AiExample[] = [
       outputLabel: 'Summary',
       output: [{ type: 'p', spans: [{ text: 'The review moves to Thursday. Priya shares the draft by Tuesday. The budget question is still open.' }] }],
       moreLabel: '',
+      note: ''
+    }
+  },
+  {
+    id: 'demo-example-draft-check',
+    componentId: 'demo.example',
+    keywords: ['example', 'demo', 'ai', 'draft', 'brief', 'check', 'review', 'highlight', 'not in the brief', 'mistake', 'output', 'input'],
+    description: 'A static example of a brief and its draft, with the one phrase the draft added marked in the draft (bold) and quoted beside it to check',
+    props: {
+      eyebrow: 'A worked example',
+      heading: 'What went in, what came back',
+      lead: 'A project update: four points in the brief, and one meeting the draft added.',
+      exampleLabel: 'Static example',
+      provenance: 'Written by hand to show the format. Not a live result.',
+      inputLabel: 'Brief',
+      input: 'Reader: The product team\nGoal: Say where the relaunch stands\nKey points:\n• The homepage copy is approved\n• The launch date holds if legal replies by Friday',
+      outputLabel: 'First draft',
+      output: [
+        { type: 'p', spans: [{ text: 'The homepage copy is approved. The launch date holds if legal replies by Friday.' }] },
+        { type: 'p', spans: [{ text: 'Before then, ' }, { text: 'the team will hold a launch rehearsal', strong: true }, { text: '.' }] }
+      ],
+      moreLabel: '',
+      checkLabel: 'Not in the brief',
+      checkQuote: 'the team will hold a launch rehearsal',
+      check: 'Nobody planned a rehearsal. Book it first, or take the line out.',
       note: ''
     }
   },
