@@ -117,7 +117,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
         intro(b, { heading: 'Ask about a place.', turn: 'Which Saturday?', lead: 'Give us the course name and date, or tell us what you’d like to learn. We’ll check for space and reply by email. A request doesn’t reserve a place.' }),
         b.place('contact.form', {
-          enquiryField: 'course', sessionLabel: 'Session you chose',
+          enquiryField: 'course', sessionLabel: 'Date in your link',
+          sessionLinkLabel: 'Check current courses', sessionLink: pageLink('courses'),
           eyebrow: '', heading: 'Your enquiry', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),

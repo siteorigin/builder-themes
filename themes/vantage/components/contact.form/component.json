@@ -483,6 +483,20 @@
 			"default": "",
 			"label": "Session reminder",
 			"description": "Label for the date passed by a session link. Leave empty to omit."
+		},
+		"sessionLinkLabel": {
+			"type": "string",
+			"label": "Current listing label",
+			"default": "",
+			"maxLength": 96
+		},
+		"sessionLink": {
+			"type": "link",
+			"label": "Current listing",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [

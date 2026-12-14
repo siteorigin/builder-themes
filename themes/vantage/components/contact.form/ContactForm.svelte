@@ -33,6 +33,8 @@
 		eyebrow = '',
 		enquiryField = '',
 		sessionLabel = '',
+		sessionLinkLabel = '',
+		sessionLink = null,
 		heading = 'Send us a message',
 		headingLevel = 'h2',
 		lead = 'Tell us what the job is, how many copies and when you need it. We reply with a price within three working days.',
@@ -513,7 +515,7 @@
 	data-appear-stagger={so_stagger}
 >
 	<div class={['so-form__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || directLinks.length}
+		{#if has(eyebrow) || has(heading) || has(lead) || reminder || directLinks.length}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
@@ -528,6 +530,9 @@
 				{/if}
 				{#if reminder}
 					<p class="so-form__lead"><strong data-so-text={so_text?.('sessionLabel')}>{sessionLabel}</strong> {reminder}</p>
+					{#if has(sessionLinkLabel) && has(sessionLink)}
+						<SoLink link={sessionLink} appearance="text" data-so-text={so_text?.('sessionLinkLabel')}>{sessionLinkLabel}</SoLink>
+					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if directLinks.length}
