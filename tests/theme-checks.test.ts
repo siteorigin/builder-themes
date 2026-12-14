@@ -47,6 +47,13 @@ function broken(def: ComponentDefinition): ComponentDefinition {
     Object.assign(properties.image, { default: { assetId: null, alt: 'A manifest description' } });
     return { ...def, properties, source: def.source!.replace("image = { src: null, alt: '' }", "image = { src: null, alt: 'A code description' }") };
   }
+  // The same in a list's item, written with no asset ID at all.
+  if (def.componentId === 'tabs.showcase') {
+    const properties = structuredClone(def.properties);
+    const [first] = (properties.tabs as { default: Array<Record<string, unknown>> }).default;
+    first.image = { alt: 'A list description' };
+    return { ...def, properties };
+  }
   return def;
 }
 
@@ -137,7 +144,7 @@ describe('a broken theme', () => {
   });
 
   it('fails the image-description check', () => {
-    expectFaults(descriptionProblems(theme), 'its manifest.properties.image.default describes no picture: "A manifest description"', 'its code describes no picture: "A code description"');
+    expectFaults(descriptionProblems(theme), 'its manifest.properties.image.default describes no picture: "A manifest description"', 'its code describes no picture: "A code description"', 'its manifest.properties.tabs.default[0].image describes no picture: "A list description"');
   });
 
   it('is reported, not checked on another theme, when it is not registered', () => {
