@@ -381,8 +381,8 @@
 		margin-block-start: var(--so-space-xs);
 	}
 	/* A description without a title needs neither a name band nor an empty column. */
-	.features__name:where(:empty) { display: none; }
-	:where(.features--layout-default, .features--layout-ledger) :where(.features__card > .features__name:empty) + .features__body {
+	.features__name:where(:not(:has(*))) { display: none; }
+	:where(.features--layout-default, .features--layout-ledger) :where(.features__card > .features__name:not(:has(*))) + .features__body {
 		grid-column: 1 / -1;
 		padding-inline-start: 0;
 	}
