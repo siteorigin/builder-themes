@@ -12,7 +12,7 @@
 	 * so search services that index the site leave them out (data-search-ignore).
 	 */
 	import { onDestroy, onMount } from 'svelte';
-	import { page } from '$app/state';
+	import { navigating, page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import { searchSite, searchWords } from '../runtime/site-search.js';
@@ -74,6 +74,18 @@
 		found = null;
 	}
 
+	// The address names the search sent, so a reload or a copied link runs that one, and none once it is cleared. The
+	// entry is replaced, never added to, so Back stays as it was.
+	function address(searched) {
+		// During Back or Forward, or once a link has put another page's entry in place, the address is not this search's.
+		if (navigating.type === 'popstate' || (navigating.type && location.pathname !== page.url.pathname)) return;
+		const url = new URL(location.href);
+		if (searched) url.searchParams.set('q', searched);
+		else url.searchParams.delete('q');
+		// The history's own method, keeping the entry's state: done at once, on whatever page or jump the router is on.
+		history.replaceState(history.state, '', url);
+	}
+
 	async function search(words = query.trim()) {
 		const mine = ++run;
 		stopAsking();
@@ -100,6 +112,7 @@
 
 	function submit(event) {
 		event.preventDefault();
+		address(query.trim());
 		search();
 	}
 
@@ -110,12 +123,14 @@
 		event.preventDefault();
 		query = '';
 		reset();
+		address('');
 	}
 
 	// The clear button empties the box and hands the focus back to it.
 	function clear() {
 		query = '';
 		reset();
+		address('');
 		input?.focus();
 	}
 

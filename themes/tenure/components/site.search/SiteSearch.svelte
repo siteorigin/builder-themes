@@ -5,7 +5,7 @@
 	 */
 	import SoLink from '../runtime/Link.svelte';
 	import { onDestroy, onMount } from 'svelte';
-	import { page } from '$app/state';
+	import { navigating, page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import { searchSite, searchWords } from '../runtime/site-search.js';
@@ -81,6 +81,18 @@
 		found = null;
 	}
 
+	// The address names the search sent, so a reload or a copied link runs that one, and none once it is cleared. The
+	// entry is replaced, never added to, so Back stays as it was.
+	function address(searched) {
+		// During Back or Forward, or once a link has put another page's entry in place, the address is not this search's.
+		if (navigating.type === 'popstate' || (navigating.type && location.pathname !== page.url.pathname)) return;
+		const url = new URL(location.href);
+		if (searched) url.searchParams.set('q', searched);
+		else url.searchParams.delete('q');
+		// The history's own method, keeping the entry's state: done at once, on whatever page or jump the router is on.
+		history.replaceState(history.state, '', url);
+	}
+
 	// Suggestions are themselves text on the page. Fetch a spare result so
 	// excluding a match on this page still leaves room for a full list.
 	const path = (url) => url.pathname.replace(/\/+$/, '');
@@ -117,17 +129,20 @@
 	// A draft must not keep showing the previous query's results. This also
 	// covers a browser or mobile keyboard clearing a search field on its own.
 	function draft(event) {
+		if (!event.currentTarget.value) address('');
 		if (status !== 'idle' && event.currentTarget.value.trim() !== sent) reset();
 	}
 
 	function suggest(words) {
 		query = words.trim();
 		input?.focus({ preventScroll: true });
+		address(query.trim());
 		search(query);
 	}
 
 	function submit(event) {
 		event.preventDefault();
+		address(query.trim());
 		search();
 	}
 
@@ -138,12 +153,14 @@
 		event.preventDefault();
 		query = '';
 		reset();
+		address('');
 	}
 
 	// The clear button empties the box and hands the focus back to it.
 	function clear() {
 		query = '';
 		reset();
+		address('');
 		input?.focus();
 	}
 
