@@ -139,8 +139,18 @@ describe('Harbour Plumbing Home after the owner’s edits', () => {
     expect(md).toContain('[Call (555) 010-0199](tel:+15550100199)');
     // The coverage strip names the areas left, and Eastside nowhere after its heading.
     const coverage = md.slice(md.indexOf('Local to Harbour Bay'));
-    expect(coverage.slice(0, coverage.indexOf('Just outside?'))).toMatch(/Harbour Bay[\s\S]*Millbrook[\s\S]*North Quay/);
-    expect(coverage.slice(0, coverage.indexOf('Just outside?'))).not.toContain('Eastside');
+    const places = coverage.slice(0, coverage.indexOf('Just outside?'));
+    expect([...places.matchAll(/^- \*\*(.+)\*\*$/gm)].map((m) => m[1])).toEqual(['Harbour Bay', 'Millbrook', 'North Quay']);
+  });
+
+  it('leaves every form of a service’s name out of the Markdown copy when the owner hides Service name', () => {
+    const { state, pageId } = edited((hero, owner) => [
+      { type: 'node.setStyle', owner, nodeId: hero.id, partId: 'serviceName', scope: 'base', property: 'hidden', value: true } as EditOperation
+    ]);
+    const md = documentMarkdown(publishedState(state), { kind: 'page', pageId }, '/llms-full.txt');
+    const list = md.slice(md.indexOf('- '), md.indexOf('\n\n', md.indexOf('- ')));
+    // The linked name, the plain one and the detail standing in for one all go; a detail under a name stays.
+    expect(list).toBe(['- Traced, repaired, tested', '- Cleared, and the cause explained'].join('\n'));
   });
 
   it('writes a service named only by its detail, with nowhere to go yet, as that detail', () => {
@@ -218,6 +228,8 @@ describe('in a browser', () => {
               const column = (top: number, bottom: number) => ({ x: rtl ? box.right - pipe + 2 : box.left + 2, y: top, width: pipe - 4, height: bottom - top });
               const middle = box.top + box.height / 2;
               return {
+                // Beside every other row the run goes from top to foot.
+                beside: rows.slice(0, -1).map((r) => r.getBoundingClientRect()).map((r) => ({ x: rtl ? r.right - pipe + 2 : r.left + 2, y: r.top + 2, width: pipe - 4, height: r.height - 4 })),
                 above: column(box.top + 2, middle - pipe / 2 - 2),
                 under: column(middle + pipe / 2 + 3, box.bottom - 1),
                 sign,
@@ -226,6 +238,10 @@ describe('in a browser', () => {
               };
             });
             if (shape.linked) expect(shape.tapped, at).toBe(true);
+            for (const clip of shape.beside) {
+              const { off, all } = await unlike(page, clip, shape.sign);
+              expect(off, `${at}: the pipe breaks beside a row`).toBe(all);
+            }
             // The run comes down beside the last row to its turn, on the row's start edge...
             if (shape.above.height > 2) {
               const { off, all } = await unlike(page, shape.above, shape.sign);
@@ -262,12 +278,15 @@ describe('in a browser', () => {
             const row = document.querySelector('.routes__route')!;
             const title = row.querySelector('.routes__title')!.getBoundingClientRect();
             const signs = row.querySelector('.routes__signs')!.getBoundingClientRect();
-            const start = row.querySelector('.routes__start')!.getBoundingClientRect();
             const action = row.querySelector('.routes__action a, .routes__action [href]');
             return {
               stacked: signs.top >= title.bottom - 1,
-              // The signs and the first step never share any of the page.
-              apart: signs.bottom <= start.top + 1 || start.bottom <= signs.top + 1 || signs.right <= start.left + 1 || start.right <= signs.left + 1,
+              // In every route the signs and the first step never share any of the page.
+              apart: [...document.querySelectorAll('.routes__route')].every((route) => {
+                const a = route.querySelector('.routes__signs')?.getBoundingClientRect();
+                const b = route.querySelector('.routes__start')?.getBoundingClientRect();
+                return !a || !b || a.bottom <= b.top + 1 || b.bottom <= a.top + 1 || a.right <= b.left + 1 || b.right <= a.left + 1;
+              }),
               fits: signs.right <= row.getBoundingClientRect().right + 1,
               family: getComputedStyle(document.querySelector('.routes__heading')!).fontFamily,
               order: [...row.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
