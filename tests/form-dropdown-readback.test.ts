@@ -92,11 +92,24 @@ const run = (code: string) =>
     out.long = chosen[0];
     pick('');
     out.cleared = chosen[0];
-    // Given back by the draft keeper on Back: picked with no event, then SvelteKit's afterNavigate.
-    select.options[2].selected = true;
+    await frames();
+    // Given back by the draft keeper on Back: SvelteKit calls afterNavigate, then restores the drafts in the same turn,
+    // picking with no event.
     navigated.forEach((f) => f());
+    select.options[2].selected = true;
     await frames();
     out.restored = chosen[0];
+    // The form cleared once its message has gone.
+    select.form!.reset();
+    await frames();
+    out.reset = chosen[0];
+    // The chosen answer's words edited in place, as the editor does.
+    pick('short');
+    select.options[1].textContent = LONG;
+    await frames();
+    out.edited = chosen[0];
+    select.options[1].textContent = 'Not sure';
+    pick('long');
     // Room for the whole answer, then less again.
     select.style.width = '900px';
     await frames();
@@ -156,9 +169,13 @@ const run = (code: string) =>
     await frames();
     await frames();
     out.capped = chosen[0];
-    select.style.removeProperty('field-sizing');
+    // Held to a width of its own, it cannot grow at all.
     select.style.maxWidth = '';
     select.style.width = '240px';
+    pick('');
+    pick('long');
+    out.held = chosen[0];
+    select.style.removeProperty('field-sizing');
     // Given back on Back or Forward within the page, where SvelteKit calls no afterNavigate.
     pick('');
     select.options[2].selected = true;
@@ -186,6 +203,8 @@ describe.each(withSelects.map((t) => [t.id, t] as const))("%s contact form's dro
       long: LONG,
       cleared: '',
       restored: LONG,
+      reset: '',
+      edited: LONG,
       widened: '',
       narrowed: LONG,
       spaced: 'Not sure',
@@ -196,6 +215,7 @@ describe.each(withSelects.map((t) => [t.id, t] as const))("%s contact form's dro
       enlarged: LONG,
       grown: '',
       capped: LONG,
+      held: LONG,
       popped: LONG,
       ended: 'false',
       afterEnd: 'false'
