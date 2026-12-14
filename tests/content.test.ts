@@ -1199,3 +1199,23 @@ describe.each([
     expect(pageFile(added(none, 'en_unanswered', 'Is there parking?'))).toContain(empty);
   });
 });
+
+describe("Barrow's search pages", () => {
+  it('name the shelf under the results and set it on its own ground, so it never reads as more matches', () => {
+    const kits = pack('barrow').siteKits!;
+    expect(kits.length).toBeGreaterThan(0);
+    for (const kit of kits) {
+      const s = createStarterState(kit.id, 'Harbor Studio', true, 'barrow');
+      const page = pageAt(s, '/search/');
+      const sections = instances(s, page.id).filter((n) => page.rootIds.includes(n.id));
+      const at = sections.findIndex((n) => n.definitionId === 'barrow.shop.search');
+      expect(at, kit.id).toBeGreaterThan(-1);
+      // Its own ground differs from the results' above it.
+      expect(sections[at].variants?.tone, kit.id).not.toBe('muted');
+      const shelf = sections[at + 1];
+      expect(shelf.definitionId, kit.id).toBe('barrow.shop.product-grid');
+      expect(shelf.props, kit.id).toMatchObject({ heading: 'Browse the shop', headingLevel: 'h2' });
+      expect(shelf.variants, kit.id).toMatchObject({ layout: 'shelf', tone: 'muted' });
+    }
+  });
+});

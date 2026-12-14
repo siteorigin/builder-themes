@@ -326,14 +326,15 @@ export function sampleProductPages(samples: ShopSamples, featured: readonly stri
 }
 
 /**
- * The product search page, at the storefront's own address for it: the box, then the shop itself to look through, for a
- * shopper who knows the thing and not its name, then the categories. `across` is how many products stand side by side;
+ * The product search page, at the storefront's own address for it: the box and what it finds, then the shop itself to
+ * look through, for a shopper who knows the thing and not its name, then the categories. The shelf has its own heading
+ * and soft ground, so it never reads as more matches. `across` is how many products stand side by side;
  * the first `pageSize` are shown.
  */
 export const searchKitPage = (description: string, look: { heading: string; lead: string; nothing: string; search?: Record<string, string>; browse: Record<string, string>; across: number; pageSize: number }): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
     b.place('shop.search', { heading: look.heading, headingLevel: 'h1', lead: look.lead, emptyMessage: look.nothing, unavailableMessage: SHOP_UNAVAILABLE, pageSize: 12, showBadge: true }, { variant: look.search ?? {} }),
-    shelf(b, look.across, look.pageSize),
+    shelf(b, look.across, look.pageSize, { heading: 'Browse the shop', tone: 'muted' }),
     b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: look.browse })
   ]);
 
@@ -341,10 +342,10 @@ export const searchKitPage = (description: string, look: { heading: string; lead
  * A shelf of products, in the store's own order: edge to edge under an opening, or inside one. `across` is how many stand
  * side by side from desktop up.
  */
-export function shelf(b: ContentBuilder, across: number, pageSize = across, { tone = 'default', showBadge = false, picture }: { tone?: string; showBadge?: boolean; picture?: { image: ReturnType<typeof sampleImage>; product: string; position?: string } } = {}): string {
+export function shelf(b: ContentBuilder, across: number, pageSize = across, { heading = '', tone = 'default', showBadge = false, picture }: { heading?: string; tone?: string; showBadge?: boolean; picture?: { image: ReturnType<typeof sampleImage>; product: string; position?: string } } = {}): string {
   return b.place(
     'shop.product-grid',
-    { heading: '', lead: '', linkLabel: '', link: NO_LINK, source: 'manual', pageSize, showBadge, ...(picture ? { picture: picture.image, pictureProduct: picture.product } : {}) },
+    { heading, headingLevel: 'h2', lead: '', linkLabel: '', link: NO_LINK, source: 'manual', pageSize, showBadge, ...(picture ? { picture: picture.image, pictureProduct: picture.product } : {}) },
     { variant: { layout: 'shelf', tone }, ...(across === 6 && !picture?.position ? {} : { overrides: { ...(across === 6 ? {} : { grid: { base: { 'var:shelfColumns': across } } }), ...(picture?.position ? { picture: { base: { objectPosition: picture.position } } } : {}) } }) }
   );
 }
