@@ -28,10 +28,10 @@ const ITEMS = [
     body: ['Decks are set at 40 or 60 cm with a black skirt, and built level on a sloping field as well as a hall floor.', 'The outdoor stage, 6 by 4 m and covered, is one of the packages.']
   },
   {
-    id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Up to 200 guests', fact: '', price: 'Priced by the day', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
-    excerpt: 'Speakers, microphones and a desk for speeches, a band or a DJ, set up and run by our engineer.',
+    id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Seated or standing', fact: '', price: 'Priced by the day', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
+    excerpt: 'Two speakers for up to 100 guests, or four and a sub for up to 200 seated. Tell us the guest count and seating plan for a quote.',
     // The room it suits, said here and nowhere else, so a visitor with 200 guests knows before they ask (app review A1-08).
-    body: ['Two sizes. A pair of speakers for a room of up to 100 guests, or four speakers and a sub for up to 200 seated. Both come with a desk, two radio microphones and an engineer who stays until the last song.', 'When you check a date, say “Sound” and how many guests, and we’ll bring the size that fits.']
+    body: ['Both setups include a desk, two radio microphones and an engineer who stays until the last song. For a band, tell us which instruments need microphones and how much room there is beside the stage.']
   },
   {
     id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: 'Priced by the day', image: '', alt: '',
@@ -90,15 +90,15 @@ export const KESTREL_KIT: SiteKit = siteKit(
     siteTypes: ['business', 'hospitality'],
     tags: ['event hire', 'staging', 'sound', 'lighting', 'av', 'weddings', 'events', 'equipment hire', 'quote'],
     sampleSiteName: 'Kestrel Event Hire',
-    siteDescription: 'Staging, sound and lighting hire for halls and fields, set up and run by our own crew.',
+    siteDescription: 'Event hire for halls and fields around Harrowfield, with a crew on site.',
     variation: 'after-hours',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Staging, sound and lighting for halls and fields, set up and run by our crew.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Plan an event in a hall or field with a local crew.' }, (b) => [
         b.place('hero.split', {
           eyebrow: '',
-          heading: 'Stage, sound and light.',
-          turn: 'Set up by nine.',
-          lead: 'For village halls, marquees and fields around Harrowfield: built before your guests arrive, taken away when they’ve gone.',
+          heading: 'Your hall or field.',
+          turn: 'Ready for guests.',
+          lead: 'Event hire around Harrowfield. Our crew delivers, sets up and stays for the event.',
           primaryLabel: 'Check a date',
           primaryLink: pageLink('quote'),
           secondaryLabel: 'See the packages',
@@ -117,7 +117,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'A whole evening, one price?',
           turn: 'Start from a package.',
-          lead: 'Each package puts sound, light and crew together for one kind of occasion, and says what it includes and where its price holds.',
+          lead: 'Start with the occasion and check what the crew brings and how far we travel.',
           primaryLabel: 'Compare packages',
           primaryLink: pageLink('packages'),
           secondaryLabel: '',
@@ -148,8 +148,8 @@ export const KESTREL_KIT: SiteKit = siteKit(
           secondaryLink: NONE
         })
       ]),
-      kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Staging, sound, lighting and power for hire, with the crew to run them.' }, (b) => [
-        intro(b, { heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'Every item is delivered, set up and collected by our crew. Choose one, or check your date first.', actionLabel: 'Check a date', actionLink: pageLink('quote') }),
+      kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Plan your venue, audience and setup with our crew.' }, (b) => [
+        intro(b, { heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'How many guests, seated or standing? Give us the room size and we’ll suggest a setup and check the date.', actionLabel: 'Check a date', actionLink: pageLink('quote') }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         b.place('faq.list', {
           eyebrow: '',
@@ -184,22 +184,20 @@ export const KESTREL_KIT: SiteKit = siteKit(
             field('Date', 'date', 'date', { required: true }),
             field('Where is it?', 'venue', 'text', { required: true }),
             field('How many guests?', 'guests', 'number', { required: true }),
-            // A package or an item in words, as the site names it: a fixed list here would go on offering a package that has
-            // been renamed or withdrawn, and could not offer an item added to the hire list (app review A1-17).
-            field('What would you like?', 'needs', 'text', { hint: 'A package or items from the hire list, as they are named there, such as Hall party or Sound.' }),
-            field('Tell us more', 'message', 'textarea', { hint: 'A band or a DJ, indoors or out, and anything about the room.' })
+            field('What would you like?', 'needs', 'text', { hint: 'Describe the setup in your own words. Include an item or package name if you know it.' }),
+            field('Tell us more', 'message', 'textarea', { hint: 'Seated or standing? Include the room size, access and what’s on stage.' })
           ],
           submitLabel: 'Check the date',
           successMessage: 'Thank you. We’ll reply by email.',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this event. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
         })
       ]),
-      ...visitorPages({ search: 'Find a piece of kit, a package or an answer.', purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })
+      ...visitorPages({ search: 'Search for equipment or a page by name. For whole events, see Packages.', purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })
     ],
     collections: [HIRE_ITEMS]
   },
   {
-    header: header('Staging, sound and lighting hire from Harrowfield, set up and run by our crew.', 'Check a date', 'quote'),
-    footer: footer({ tagline: 'Set up by nine.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
+    header: header('Event hire and crew, Harrowfield.', 'Check a date', 'quote'),
+    footer: footer({ tagline: 'Ready by nine.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
   }
 );

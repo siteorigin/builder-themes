@@ -23,7 +23,7 @@ const EMPTY = 'No prices are listed just now. Ring or write to the shop from the
  */
 const ROUTES = [
   { title: 'Bikes', note: 'Town, touring and gravel', fact: '', image: sampleImage('morrow-hub', 'A polished wheel hub with its spokes'), description: 'A small range we ride ourselves, sized to you on the shop floor and set up before you take it home.', linkLabel: 'See the bikes', link: pageLink('bikes') },
-  { title: 'Workshop', note: 'Services, repairs, wheels', fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Services, repairs and wheel building, each with its price and how long it takes.', linkLabel: 'See the prices', link: pageLink('workshop') },
+  { title: 'Workshop', note: 'Drop-off and collection', fact: '', image: sampleImage('morrow-workshop', 'A mechanic truing a wheel'), description: 'Tell us what’s wrong and when you need the bike back. We’ll agree the work and a collection time with you.', linkLabel: 'Plan a repair', link: pageLink('workshop') },
   { title: 'Saturday rides', note: 'Free, every week', fact: '', image: NO_IMAGE, description: 'A slow social ride from the shop with a café stop. Any bike, any pace. The times, and the weeks they change, are on Rides.', linkLabel: 'Rides and dates', link: pageLink('rides') }
 ].map((item, i) => ({ id: `route-${i + 1}`, icon: 'bike', ...item }));
 
@@ -47,11 +47,11 @@ const EVENTS = [
  */
 const WORK = [
   ['Services', 'Safety check', '$25', 'While you wait', 'Brakes, gears, tyres and bolts checked and adjusted.', 'About half an hour, so you can wait for it. If something needs replacing we tell you the price first.'],
-  ['Services', 'Standard service', '$45', 'Same day', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.', 'In by 10 in the morning, ready after 5. Worn parts are agreed with you before they are fitted.'],
+  ['Services', 'Standard service', '$45', 'Same day Tue–Fri', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.', 'For same-day work, drop off by 10 am and collect after 5 pm before closing. Bringing it on Saturday? Agree a collection time with the workshop before you travel. We check with you before replacing worn parts.'],
   ['Services', 'Full service', '$110', 'Two days', 'The bike stripped, cleaned and rebuilt, with bearings serviced.', 'We ring you once the bike is stripped, with a price for any parts it needs.'],
   ['Repairs', 'Puncture', '$12', 'While you wait', 'Inner tube fitted, plus the tube.', 'No need to arrange a day: bring the bike in while the shop is open.'],
   ['Repairs', 'Brake pads', '$15', 'Same day', 'A pair fitted and bedded in, plus the pads.', 'Bring the bike, or just the wheel and the make of brake if you know it, so we fit the right pads.'],
-  ['Wheels', 'Wheel build', '$60', 'About a week', 'A wheel laced and trued by hand, plus the parts.', 'Bring your hub, or choose rim, spokes and hub with us. The parts are priced before we order them, and the week starts when they arrive. When you ask for a day, say “wheel build” and what the wheel is for.']
+  ['Wheels', 'Wheel build', '$60', 'About a week', 'A wheel laced and trued by hand, plus the parts.', 'Bring your hub, or choose rim, spokes and hub with us. The parts are priced before we order them, and the week starts when they arrive. Tell us what the wheel is for when you ask for a day.']
 ].map(([category, name, price, time, description, more]) => ({ id: `en_${name.toLowerCase().replace(/[^a-z]/g, '')}`, slug: name.toLowerCase().replace(/ /g, '-'), category, name, price, time, description, more }));
 
 /** The rows a disconnected menu shows: each service, its time beside its price, its name leading to its page. */
@@ -105,10 +105,10 @@ export const MORROW_KIT: SiteKit = siteKit(
           detailFact: 'Rides every Saturday',
           pictureFormat: 'horizon'
         }),
-        b.place('features.grid', { eyebrow: '', heading: 'Three reasons to come in', lead: '', items: ROUTES, visual: 'pictures' }),
+        b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'pictures' }),
         // The workshop's first four jobs, each with its price and time, read from the jobs themselves. The ride calendar is
         // on Rides alone; the third row above leads there (app review A1-01).
-        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: '', items: PRICES.slice(0, 4), note: 'Prices are for labour. Parts are agreed with you first.' }, muted), 'services', MENU_ROW, { limit: 4, empty: EMPTY }),
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'At the workshop', lead: '', items: PRICES.slice(0, 4), note: 'Prices are for labour. Parts are agreed with you first.' }, muted), 'services', MENU_ROW, { limit: 4, empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'Bike making a noise?', turn: 'Bring it in.', lead: 'Tell us what it’s doing and choose a day. We’ll say what it needs and what it costs before we start.', primaryLabel: 'Arrange a service', primaryLink: BOOK, secondaryLabel: '', secondaryLink: NONE })
       ]),
       kitPage({ key: 'bikes', title: 'Bikes', route: '/bikes/', description: 'The bikes we sell, and how we fit them.' }, (b) => [
@@ -139,23 +139,21 @@ export const MORROW_KIT: SiteKit = siteKit(
           link: pageLink('contact')
         }, muted)
       ]),
-      kitPage({ key: 'workshop', title: 'Workshop', route: '/workshop/', description: 'Services, repairs and wheel building, with prices and how long each takes.' }, (b) => [
-        intro(b, { heading: 'The workshop.', turn: 'Each job priced and timed.', lead: 'Choose the work and a day, and drop the bike off on your way. Parts are agreed with you before they are fitted.', actionLabel: 'Arrange a service', actionLink: BOOK }),
-        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Prices', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW, { empty: EMPTY }),
+      kitPage({ key: 'workshop', title: 'Workshop', route: '/workshop/', description: 'Ask the workshop about a repair, the labour charge and when to collect your bike.' }, (b) => [
+        intro(b, { heading: 'The workshop.', turn: 'When do you need it back?', lead: 'Tell us what needs attention. We’ll confirm a drop-off day, a collection time and the cost of any parts before we start.', actionLabel: 'Arrange a service', actionLink: BOOK }),
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop jobs', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW, { empty: EMPTY }),
         // A request, never a booking (BRIEF): the day is the shop's to confirm, by email.
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Arrange a service',
-          lead: 'Choose a day. We reply by email to confirm it, or with the next free day; nothing is booked until we do.',
+          lead: 'Request a day below. We’ll confirm by email or offer another day. For Saturday collection, agree a time before you travel.',
           directHeading: 'Or ring or write to the shop',
           direct: direct(EMAIL, PHONE),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
             field('Day', 'date', 'date', { required: true }),
-            // The work in words, as the price list names it: a fixed list here would go on offering a service the list has
-            // renamed or withdrawn, and would leave out a wheel build or anything else that is not a repair.
-            field('What would you like done?', 'work', 'text', { required: true, hint: 'The job as the price list names it, such as Standard service or Wheel build.' }),
+            field('What would you like done?', 'work', 'text', { required: true, hint: 'Describe the job in your own words or give the service name if you know it.' }),
             field('Anything we should know?', 'message', 'textarea', { hint: 'A noise, a wobble, a gear that slips, or the parts you have in mind.' })
           ],
           submitLabel: 'Ask for the day',
@@ -202,7 +200,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           hoursHeading: 'The shop',
           hours: [
             { id: 'h1', day: 'Tuesday to Friday', time: '8 am to 6 pm', note: '' },
-            { id: 'h2', day: 'Saturday', time: '8 am to 4 pm', note: '' },
+            { id: 'h2', day: 'Saturday', time: '8 am to 4 pm', note: 'Collect workshop jobs by arrangement before closing.' },
             { id: 'h3', day: 'Sunday and Monday', time: 'Closed', note: '' }
           ],
           notice: '',
@@ -210,7 +208,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           actionLink: BOOK
         })
       ]),
-      ...visitorPages({ search: 'Find a bike, a price or a ride.', purpose: 'When you ask for a service day we use your details to arrange it and tell you when the bike is ready.', email: EMAIL })
+      ...visitorPages({ search: 'Search for a page or a repair by name. For individual events, see Rides.', purpose: 'When you ask for a service day we use your details to arrange it and tell you when the bike is ready.', email: EMAIL })
     ],
     collections: [SERVICES]
   },
