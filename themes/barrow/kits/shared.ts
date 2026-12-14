@@ -339,8 +339,10 @@ export const searchKitPage = (description: string, look: { heading: string; lead
   ]);
 
 /**
- * A shelf of products, in the store's own order: edge to edge under an opening, or inside one. `across` is how many stand
- * side by side from desktop up.
+ * A shelf of products, edge to edge under an opening, or inside one: the kit's samples in their own order while no store
+ * is connected, then the products the owner chooses, in the order chosen (with none chosen, the shelf draws nothing and
+ * Studio asks for them). A campaign picture stays with the product it names, wherever that product stands. `across` is
+ * how many stand side by side from desktop up.
  */
 export function shelf(b: ContentBuilder, across: number, pageSize = across, { heading = '', tone = 'default', showBadge = false, picture }: { heading?: string; tone?: string; showBadge?: boolean; picture?: { image: ReturnType<typeof sampleImage>; product: string; position?: string } } = {}): string {
   return b.place(
@@ -351,7 +353,8 @@ export function shelf(b: ContentBuilder, across: number, pageSize = across, { he
 }
 
 /**
- * Three products in tall bays for an opening's Products area: the store's first ones until the owner chooses. The wide
+ * Three products in tall bays for an opening's Products area: the kit's first three samples while no store is connected,
+ * then the three the owner chooses, in their order (with none chosen, the bays draw nothing and Studio asks for them). The wide
  * bay shows `picture`, the product named in its setting, for as long as that product stands in it; with all three named,
  * in order and with commas between, the picture runs across the three as one shop window.
  */

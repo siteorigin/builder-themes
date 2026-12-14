@@ -121,10 +121,12 @@
 		const usable = [...(body?.querySelectorAll('.shop-filters input:not([disabled]), .shop-filters select:not([disabled]), .collection-filters__toggle') ?? [])];
 		(usable.find((el) => el.getClientRects().length > 0) ?? body?.querySelector('.collection-filters'))?.focus();
 	}
-	// A shelf with nothing to read (a connected store and no products chosen): no heading over an empty band. A link,
-	// filters or an anchor that links lead to still give the section something to do.
-	const bare = $derived(variant_layout === 'shelf' && grid.status === 'idle' && !linked && !slot_filters && !so_id);
-	const cardLevel = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
+	// A window on the shop (a shelf, tall bays or products on a picture) with nothing to read (a connected store and no
+	// products chosen): no heading over an empty band, and no empty band in an opening's Products area. A link, filters
+	// or an anchor that links lead to still give the section something to do.
+	const bare = $derived(shelf && grid.status === 'idle' && !linked && !slot_filters && !so_id);
+	// Each card one level under the grid's heading; with the heading cleared, at its level, never a second page title.
+	const cardLevel = $derived(`h${Math.min(6, Math.max(2, Number(headingLevel.slice(1)) + (has(heading) ? 1 : 0)))}`);
 </script>
 
 <!-- With no store connected and no samples to show (a published site before its store is connected), the section
