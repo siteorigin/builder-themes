@@ -969,7 +969,7 @@
 	   field's own ink, where the hint is quiet. */
 	.so-form__chosen {
 		display: block;
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: var(--so-space-xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		overflow-wrap: anywhere;
