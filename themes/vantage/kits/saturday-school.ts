@@ -88,8 +88,9 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           detailFact: 'Ages 5 to adult',
           pictureFormat: 'horizon'
         }),
-        // The first choice straight after the opening, with no second introduction (app review A1-13).
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: '', items: CLASSES, visual: 'pictures' }), 'classes', TIMETABLE_ROW, { empty: EMPTY }),
+        // The first choice straight under the opening, as Foldwell's: no heading or introduction of its own, so the first row
+        // is in the first screen (app review A1-13). The rows are the page's second level, under the opening's title.
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: CLASSES, visual: 'pictures' }), 'classes', TIMETABLE_ROW, { empty: EMPTY }),
         // An offer that holds with any classes listed, or none: ask, and we suggest one (app review A1-10). The free first
         // session is said once, on the page that books it.
         b.place('cta.banner', { eyebrow: '', heading: 'Not sure which class?', turn: 'Ask us, then try one.', lead: 'Tell us who it’s for and the Saturdays you can make, and we’ll suggest a class to try before you book the term.', primaryLabel: 'Ask about a place', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE })

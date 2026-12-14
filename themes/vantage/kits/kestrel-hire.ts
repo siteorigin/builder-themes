@@ -109,8 +109,9 @@ export const KESTREL_KIT: SiteKit = siteKit(
           detailFact: 'Crew included',
           pictureFormat: 'horizon'
         }),
-        // The first choice straight after the opening, with no second introduction (app review A1-13).
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'What we hire', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
+        // The first choice straight under the opening, as Foldwell's: no heading or introduction of its own, so the first row
+        // is in the first screen (app review A1-13). The rows are the page's second level, under the opening's title.
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         // The packages are decided on their own page: a short decision and the way there, not a second copy of the prices.
         b.place('cta.banner', {
           eyebrow: '',

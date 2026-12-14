@@ -74,8 +74,9 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           detail: NO_IMAGE,
           detailFact: 'A1 to B1'
         }, { variant: { tone: 'muted' } }),
-        // The first choice straight after the opening, with no second introduction (app review A1-13).
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'This term’s courses', lead: '', items: COURSES, visual: 'pictures' }), 'courses', LEVEL_ROW, { empty: EMPTY }),
+        // The first choice straight under the opening, as Foldwell's: no heading or introduction of its own, so the first row
+        // is in the first screen (app review A1-13). The rows are the page's second level, under the opening's title.
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: COURSES, visual: 'pictures' }, muted), 'courses', LEVEL_ROW, { empty: EMPTY }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Not sure of your level?',
