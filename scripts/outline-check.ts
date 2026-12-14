@@ -276,10 +276,13 @@ function found(runs: Run[], words: string, item: string | undefined, used: Set<R
   for (let i = 0; i < runs.length; i++) {
     if (!free(runs[i])) continue;
     let joined = '';
-    for (let j = i; j < runs.length && free(runs[j]) && runs[j].block === runs[i].block && joined.length < want.length; j++) {
+    for (let j = i; j < runs.length && runs[j].block === runs[i].block && joined.length < want.length; j++) {
+      // A run with no words of its own (a zero-width space for the eye) goes between the others.
+      if (!all[j]) continue;
+      if (!free(runs[j])) break;
       joined += all[j];
       if (joined === want) {
-        const match = runs.slice(i, j + 1);
+        const match = runs.slice(i, j + 1).filter((_, k) => all[i + k]);
         for (const r of match) used.add(r);
         return match;
       }
@@ -310,7 +313,7 @@ export function differences(outline: Read[], page: PageText): string[] {
   for (const [key, a] of mine) {
     const b = theirs.get(key);
     if (b) {
-      matched.add(key);
+      if (!b.decorative) matched.add(key);
       if (squeeze(a.words) !== squeeze(b.words)) out.push(`${fieldOf(key)}: the outline reads other words than the page`);
       compare(key, a, b);
       continue;
@@ -321,17 +324,20 @@ export function differences(outline: Read[], page: PageText): string[] {
     if (!unmarked) missing.push(key);
     else {
       matched.add(key);
-      // A link on part of rich text is the author's; elsewhere each run is read as the outline reads the whole.
-      if (a.rich) compare(key, a, { ...unmarked[0], link: unmarked.every((r) => r.link) });
-      else for (const r of unmarked) compare(key, a, r);
+      // Each run is read as the outline reads the whole, save that a link on part of rich text is the author's.
+      const link = unmarked.every((r) => r.link);
+      for (const r of unmarked) compare(key, a, a.rich ? { ...r, link } : r);
     }
   }
   // Words in a panel a visitor reveals are held where the page shows them; which panel the page opens on, and whether
   // it shows all of it, is the markup's (a placement chooses where to start). Each list shows something of its panels:
-  // where it shows nothing, the first panel's words are named.
+  // where it shows nothing, the first panel's words are named. Words read outside the panels too (a tab's title, again
+  // in its panel) show nothing of them.
   const readsOf = (key: string) => outline.filter((r) => r.key === key);
   const listOf = (panel: string) => panel.split('#')[0];
-  const showing = new Set(outline.flatMap((r) => (r.panel && matched.has(r.key) ? [listOf(r.panel)] : [])));
+  const showing = new Set(
+    outline.flatMap((r) => (r.panel && matched.has(r.key) && readsOf(r.key).every((x) => x.panel) ? [listOf(r.panel)] : []))
+  );
   const firstOf = (list: string) => outline.find((r) => r.panel && listOf(r.panel) === list)?.panel;
   const held = (panel: string) => !showing.has(listOf(panel)) && firstOf(listOf(panel)) === panel;
   // Words read outside any panel, or in the first panel of a list that shows none, are held.

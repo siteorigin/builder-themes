@@ -244,6 +244,15 @@ describe('comparing a reading with a page', () => {
     // Words read outside the panels as well are held there.
     const tab = read('notes.title#a', 'title a');
     expect(differences([tab, outline[0], outline[2]], page([outline[2]]))).toEqual(['notes.title: the outline shows it, the page does not']);
+    // Words found unmarked in a panel show it; a title read on its tab as well, or a copy for the eye, shows none.
+    const label = panel('b', 'label');
+    expect(differences([outline[1], label], { marked: [], runs: [{ ...read('', 'label b'), key: undefined }], fields: new Set(['notes.text']) })).toEqual([]);
+    const titled = [read('notes.title#a', 'title a'), outline[0], outline[1], outline[2]];
+    expect(differences(titled, page([read('notes.title#a', 'title a')]))).toEqual(['notes.text: the outline shows it, the page does not']);
+    expect(differences(outline, page([{ ...outline[2], decorative: true }]))).toEqual([
+      'notes.title: the outline shows it, the page does not',
+      'notes.text: the outline shows it, the page does not'
+    ]);
     // A copy for the eye alone (aria-hidden) shows no panel.
     const decoration = { ...read('', 'title b', { decorative: true }), key: undefined };
     expect(differences(outline, { marked: [], runs: [decoration], fields: new Set() })).toEqual([
@@ -275,8 +284,16 @@ describe('comparing a reading with a page', () => {
       [free('Buy', { link: true }), free(' now')]
     ])
       expect(differences([read('label', 'Buy now')], page([], runs))).toEqual(['label: the outline reads not a heading, the page not a heading, a link']);
-    // But not in rich text, whose links are the author's.
+    // But not in rich text, whose links are the author's: there only a link around all of it is, and every part is.
     expect(differences([read('body', 'Buy now', { rich: true })], page([], [free('Buy '), free('now', { link: true })]))).toEqual([]);
+    expect(differences([read('body', 'Buy now', { rich: true })], page([], [free('Buy ', { link: true }), free('now', { link: true })]))).toEqual([
+      'body: the outline reads not a heading, the page not a heading, a link'
+    ]);
+    expect(differences([read('body', 'Buy now', { rich: true })], page([], [free('Buy '), free('now', { parts: ['action', 'root'] })]))).toEqual([
+      'body: the outline puts it in root, the page in action, root'
+    ]);
+    // A run with no words between them (a zero-width space for the eye) does not part them.
+    expect(differences([read('label', 'Buy now')], page([], [free('Buy'), free('\u200b', { decorative: true }), free(' now')]))).toEqual([]);
   });
 
   it('names a part on either side alone, and a heading read as plain words', () => {
