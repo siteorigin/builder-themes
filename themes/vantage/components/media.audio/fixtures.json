@@ -3,11 +3,11 @@
 		"props": {
 			"eyebrow": "From the studio",
 			"heading": "A morning on the wheel",
-			"lead": "Our pottery tutor talks through a beginners' class, from wedging the clay to the first pot that stays upright.",
+			"lead": "Our pottery tutor's account of a beginners' class, from wedging the clay to the first pot that stays upright. The transcript is below; the recording is added once it is edited.",
 			"title": "Wheel-throwing for beginners, start to finish",
 			"artist": "The Saturday School · Recorded in the art room",
 			"audio": {
-				"url": "https://example.com/saturday-school/wheel-throwing.mp3"
+				"url": ""
 			},
 			"transcript": [
 				{
@@ -28,7 +28,7 @@
 				}
 			],
 			"transcriptLabel": "Read the transcript",
-			"showDownload": true,
+			"showDownload": false,
 			"downloadLabel": "Download the recording"
 		}
 	},
