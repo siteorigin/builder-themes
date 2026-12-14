@@ -264,6 +264,21 @@ describe.each(sources)("%s's site search", (theme, file) => {
     expect(errors).toEqual([]);
   });
 
+  it('writes on an address the host served without its usual form, and keeps the entry’s state', async (ctx) => {
+    if (!browser) return ctx.skip();
+    const { page, errors } = await open(theme, '/search/index.html?from=news#top');
+    // SvelteKit names the page by its usual path while the browser keeps the one asked for.
+    await page.evaluate(() => {
+      (window as unknown as { pageUrl: URL }).pageUrl = new URL('/search/', location.href);
+      history.replaceState({ kept: true }, '');
+    });
+    await page.locator('input[type="search"]').fill('shelter');
+    await page.locator('input[type="search"]').press('Enter');
+    expect(await address(page)).toEqual(onScreen('shelter'));
+    expect(await page.evaluate(() => history.state)).toEqual({ kept: true });
+    expect(errors).toEqual([]);
+  });
+
   it('leaves the address to the page’s history when Back brings a search back', async (ctx) => {
     if (!browser) return ctx.skip();
     const { page, errors } = await open(theme, '/search/?q=shelter&from=news#top');

@@ -91,8 +91,8 @@
 	// The address names the search sent, so a reload or a copied link runs that one, and none once it is cleared. The
 	// entry is replaced, never added to, so Back stays as it was.
 	function address(searched) {
-		// During Back or Forward, or with another page's entry already in place, the address is not this search's.
-		if (navigating.type === 'popstate' || location.pathname !== page.url.pathname) return;
+		// During Back or Forward, or once a link has put another page's entry in place, the address is not this search's.
+		if (navigating.type === 'popstate' || (navigating.type && location.pathname !== page.url.pathname)) return;
 		const url = new URL(location.href);
 		if (searched) url.searchParams.set('q', searched);
 		else url.searchParams.delete('q');
