@@ -7,12 +7,13 @@ const body = { token: 'font.body' };
 /**
  * Cruet's menu sizes, held under the site's headings. A type scale sets the headings and text but not these, so each
  * keeps its order under any scale: a course name at most halfway between Heading 2 and Heading 3 (so below a menu's
- * title), and a dish name a step below its course and, where there is room, a step above the text describing it. In
+ * title), and a dish name a step below that and no smaller than just under Heading 3 (so above the text describing
+ * it). Each reads only the headings, never the other menu style, so changing one menu style leaves the other alone. In
  * Cruet's own looks neither limit is reached. A size given in Site styles replaces the whole value, limits included.
  */
-export const menuCategorySize = (size: string) => `min(${size}, (var(--so-text-h2-size) + var(--so-text-h3-size)) / 2)`;
-export const menuItemSize = (size: string) =>
-  `min(${size}, max(var(--so-text-menu-category-size) * 0.85, min(var(--so-text-body-size) * 1.1, var(--so-text-menu-category-size) * 0.95)))`;
+const MENU_HEADINGS = '(var(--so-text-h2-size) + var(--so-text-h3-size)) / 2';
+export const menuCategorySize = (size: string) => `min(${size}, ${MENU_HEADINGS})`;
+export const menuItemSize = (size: string) => `min(${size}, max(${MENU_HEADINGS} * 0.85, var(--so-text-h3-size) * 0.95))`;
 
 export const CRUET_TOKENS: TokenDef[] = [
   // Colors

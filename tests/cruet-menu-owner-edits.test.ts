@@ -130,9 +130,9 @@ describe('Cruet’s menu sizes in its own looks', () => {
     for (const [role, value] of Object.entries(tokens))
       if (role === 'text.menu-category' || role === 'text.menu-item') expect(String((value as { size: string }).size), `${id} ${role}`).toMatch(/^min\(clamp\(/);
     for (let width = 320; width <= 1920; width += 8) {
-      const [course, dish, h2, h3, body] = ['text.menu-category', 'text.menu-item', 'text.h2', 'text.h3', 'text.body'].map((r) => own(tokens[r], width));
+      const [course, dish, h2, h3] = ['text.menu-category', 'text.menu-item', 'text.h2', 'text.h3'].map((r) => own(tokens[r], width));
       expect(course, `${id} at ${width}px`).toBeLessThanOrEqual((h2 + h3) / 2);
-      expect(dish, `${id} at ${width}px`).toBeLessThanOrEqual(Math.max(course * 0.85, Math.min(body * 1.1, course * 0.95)));
+      expect(dish, `${id} at ${width}px`).toBeLessThanOrEqual(Math.max(((h2 + h3) / 2) * 0.85, h3 * 0.95));
     }
   });
 });
@@ -149,12 +149,24 @@ describe('Cruet’s menu after the owner changes the type scale', () => {
     }
   );
 
-  it('keeps a dish name a step above its description where the course leaves little room', async (ctx) => {
+  it('holds the course halfway between the headings and the dish a step below, never under Heading 3’s', async (ctx) => {
     if (!browser) return ctx.skip();
-    // Compact on a phone: Heading 2 21px and Heading 3 18px hold the course to 19.5px; the dish takes 1.1 × 16px.
-    const s = await open('owner-revised-default', 360, { scale: 'compact' }, sizes);
-    expect(s.course).toBeCloseTo(19.5, 1);
-    expect(s.dish).toBeCloseTo(17.6, 1);
+    // Compact on a phone: Heading 2 21px and Heading 3 18px hold the course to 19.5px, and the dish to 0.95 × 18px.
+    const phone = await open('owner-revised-default', 360, { scale: 'compact' }, sizes);
+    expect(phone.course).toBeCloseTo(19.5, 1);
+    expect(phone.dish).toBeCloseTo(17.1, 1);
+    // On a desktop: 29px and 20px give a 24.5px course and a dish of 0.85 × that.
+    const desktop = await open('owner-revised-default', 1280, { scale: 'compact' }, sizes);
+    expect(desktop.course).toBeCloseTo(24.5, 1);
+    expect(desktop.dish).toBeCloseTo(20.825, 1);
+  });
+
+  it('leaves the dish size alone when the owner changes the course size', async (ctx) => {
+    if (!browser) return ctx.skip();
+    const before = await open('owner-revised-default', 360, {}, sizes);
+    const after = await open('owner-revised-default', 360, { css: ':root{--so-text-menu-category-size:1rem}' }, sizes);
+    expect(after.course).toBe(16);
+    expect(after.dish).toBe(before.dish);
   });
 
   it.for([360, 1280])('keeps the same order on Mullion’s site at %ipx, in its own sizes and in a scale', async (width, ctx) => {
@@ -168,18 +180,21 @@ describe('Cruet’s menu after the owner changes the type scale', () => {
   it('draws the sizes an owner gives the menu styles, past the limits', async (ctx) => {
     if (!browser) return ctx.skip();
     const css = ':root{--so-text-menu-category-size:2.5rem;--so-text-menu-item-size:2rem}';
-    for (const width of [360, 1280]) {
-      const s = await open('owner-revised-default', width, { css }, sizes);
-      expect(s.course, `${width}px`).toBe(40);
-      expect(s.dish, `${width}px`).toBe(32);
-      expect(s.price, `${width}px`).toBe(32);
-    }
+    for (const width of [360, 1280])
+      for (const name of DINNER) {
+        const s = await open(name, width, { css }, sizes);
+        expect(s.course, `${name} at ${width}px`).toBe(40);
+        expect(s.dish, `${name} at ${width}px`).toBe(32);
+      }
+    expect((await open('owner-revised-default', 1280, { css }, sizes)).price).toBe(32);
   });
 });
 
 describe('Juniper Table’s dinner as its owner revised it', () => {
   it('shows each edit', async (ctx) => {
     if (!browser) return ctx.skip();
+    const note = await open('owner-revised-default', 1280, {}, (page) => page.evaluate(() => document.querySelector('.menu__note')?.textContent?.trim()));
+    expect(note).toMatch(/^The kitchen takes last orders 30 minutes before we close\./);
     const menu = await open('owner-revised-default', 1280, {}, (page) =>
       page.evaluate(() =>
         [...document.querySelectorAll('.menu__group')].map((g) => ({
