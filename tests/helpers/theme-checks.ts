@@ -22,7 +22,7 @@ import { validateState } from '@pipeline/validate';
 import { generateProject } from '@generator/index';
 import { missingSectionLinks, unlinkedButtons, unlinkedMenuLinks } from '@generator/checks';
 import { sampleAssetId } from '@engine/theme-content';
-import { collectionSourceProblems } from '@engine/collection-sources';
+import { describeDiagnostic, kitStarts, newSiteHealth } from '../../shared/kit-health';
 
 export const instances = (s: ProjectState, pageId: string) => Object.values(s.pages[pageId].nodes).filter((n): n is InstanceNode => n.kind === 'instance');
 export const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!;
@@ -192,45 +192,48 @@ export function variationProblems(pack: ThemePack, variations: readonly StyleVar
 }
 
 /**
- * Each of the theme's site kits makes a whole site, with and without sample pictures: its pages in order, nothing
- * left behind, no pictures without samples and with them every one it or the layouts it names (`layouts`) shows, every menu page in the header's menu, and a site that generates.
- * Nor does the fresh site hold a property rule or conditional default Studio's project health refuses
- * (`validateState`), so its owner has no component's settings to repair before the first edit.
+ * Each of the theme's site kits makes a whole site on the registered release `pack`, with and without sample pictures:
+ * its pages in order, nothing left behind, no pictures without samples and with them every one it or the layouts it
+ * names (`layouts`) shows, every menu page in the header's menu, and a site that generates. Nor does the new site
+ * start with an error in Studio's Project health (shared/kit-health.ts), so its owner has nothing to repair before
+ * the first edit; its warnings (a form that sends nowhere yet, sample text) are the owner's setup, and pass.
  */
-export function kitProblems(themeId: string, kits: readonly SiteKit[], layouts: readonly PageLayout[] = []): string[] {
-  return kits.flatMap((kit) =>
-    [true, false].flatMap((samples) =>
-      checked(themeId, `the ${kit.id} kit ${samples ? 'with' : 'without'} sample pictures`, () => {
-        const s = createStarterState(kit.id, 'Harbor Studio', samples, themeId);
-        if (s.site.themeId !== themeId) return [`made a site on ${s.site.themeId}`];
-        const out: string[] = [];
-        const routes = s.site.pageOrder.map((id) => s.pages[id].route);
-        if (!isDeepStrictEqual(routes, kit.pages.map((p) => p.route))) out.push(`makes the pages ${routes.join(' ')}`);
-        const titles = s.site.pageOrder.map((id) => s.pages[id].title);
-        if (!isDeepStrictEqual(titles, kit.pages.map((p) => p.title))) out.push(`titles its pages ${titles.join(', ')}`);
-        if (!isDeepStrictEqual(s.manifest.starterKit, { theme: themeId, kit: kit.id })) out.push(`records the starter kit as ${JSON.stringify(s.manifest.starterKit)}`);
-        out.push(...leftovers(s), ...styleErrors(s));
-        // Every list it connects to a collection passes Studio's own check, so the new site has nothing to repair.
-        for (const p of collectionSourceProblems(s)) out.push(`${p.label}: ${p.message}`);
-        for (const d of validateState(s)) if (d.code === 'PROP_RULE_INVALID') out.push(`reports ${d.code}: ${d.message}`);
-        if (!samples && Object.keys(s.assets.assets).length) out.push(`has pictures: ${Object.keys(s.assets.assets).join(', ')}`);
-        // With them, every sample picture it shows is in the site's library.
-        const named = layouts.filter((l) => kit.pages.some((p) => p.layout === l.id));
-        const pictures = new Set([...JSON.stringify([kit, named]).matchAll(/"@media:([a-z0-9-]+)"/g)].map((m) => m[1]));
-        if (samples) for (const id of pictures) if (!s.assets.assets[sampleAssetId(themeId, id)]) out.push(`has no sample picture ${id}`);
-        // A header menu the kit leaves to be filled lists its menu pages in order, as many as the menu takes.
-        const own = Object.values(kit.header.nodes).some((n) => 'componentId' in n && Object.hasOwn(n.props ?? {}, 'links'));
-        const inMenu = s.site.pageOrder.filter((_id, i) => kit.pages[i]?.inMenu !== false);
-        for (const n of Object.values(s.site.shell.header?.nodes ?? {})) {
-          const schema = n.kind === 'instance' && !own ? s.components[n.definitionId]?.properties.links : undefined;
-          if (n.kind !== 'instance' || schema?.type !== 'list') continue;
-          const linked = (n.props.links as Array<{ link: LinkValue }>).flatMap((l) => (l.link.type === 'page' ? [l.link.target] : []));
-          if (!isDeepStrictEqual(linked, inMenu.slice(0, Math.min(schema.max ?? Infinity, schema.maxTopLevel ?? Infinity)))) out.push('the header’s menu is not its pages in order');
-        }
-        return [...out, ...publishes(s, ...s.site.pageOrder.map((id) => s.pages[id].route))];
-      })
-    )
-  );
+export function kitProblems(pack: ThemePack, kits: readonly SiteKit[] = pack.siteKits ?? [], layouts: readonly PageLayout[] = pack.pageLayouts ?? []): string[] {
+  const themeId = pack.id;
+  return kitStarts(pack, kits).flatMap(({ kit: kitId, samples, label, state, wrong }) => {
+    if (wrong) return [`${label}: ${wrong}`];
+    const kit = kits.find((k) => k.id === kitId)!;
+    const s = state!;
+    const check = (): string[] => {
+      const out: string[] = [];
+      const routes = s.site.pageOrder.map((id) => s.pages[id].route);
+      if (!isDeepStrictEqual(routes, kit.pages.map((p) => p.route))) out.push(`makes the pages ${routes.join(' ')}`);
+      const titles = s.site.pageOrder.map((id) => s.pages[id].title);
+      if (!isDeepStrictEqual(titles, kit.pages.map((p) => p.title))) out.push(`titles its pages ${titles.join(', ')}`);
+      out.push(...leftovers(s));
+      for (const d of newSiteHealth(s).errors) out.push(`reports ${describeDiagnostic(s, d)}`);
+      if (!samples && Object.keys(s.assets.assets).length) out.push(`has pictures: ${Object.keys(s.assets.assets).join(', ')}`);
+      // With them, every sample picture it shows is in the site's library.
+      const named = layouts.filter((l) => kit.pages.some((p) => p.layout === l.id));
+      const pictures = new Set([...JSON.stringify([kit, named]).matchAll(/"@media:([a-z0-9-]+)"/g)].map((m) => m[1]));
+      if (samples) for (const id of pictures) if (!s.assets.assets[sampleAssetId(themeId, id)]) out.push(`has no sample picture ${id}`);
+      // A header menu the kit leaves to be filled lists its menu pages in order, as many as the menu takes.
+      const own = Object.values(kit.header.nodes).some((n) => 'componentId' in n && Object.hasOwn(n.props ?? {}, 'links'));
+      const inMenu = s.site.pageOrder.filter((_id, i) => kit.pages[i]?.inMenu !== false);
+      for (const n of Object.values(s.site.shell.header?.nodes ?? {})) {
+        const schema = n.kind === 'instance' && !own ? s.components[n.definitionId]?.properties.links : undefined;
+        if (n.kind !== 'instance' || schema?.type !== 'list') continue;
+        const linked = (n.props.links as Array<{ link: LinkValue }>).flatMap((l) => (l.link.type === 'page' ? [l.link.target] : []));
+        if (!isDeepStrictEqual(linked, inMenu.slice(0, Math.min(schema.max ?? Infinity, schema.maxTopLevel ?? Infinity)))) out.push('the header’s menu is not its pages in order');
+      }
+      return [...out, ...publishes(s, ...s.site.pageOrder.map((id) => s.pages[id].route))];
+    };
+    try {
+      return check().map((p) => `${label}: ${p}`);
+    } catch (e) {
+      return [`${label}: threw ${e instanceof Error ? e.message : String(e)}`];
+    }
+  });
 }
 
 /** Every check of a loaded, registered theme's own content. */
@@ -239,7 +242,7 @@ export function contentProblems(pack: ThemePack): string[] {
     ...layoutProblems(pack.id, pack.pageLayouts ?? []),
     ...patternProblems(pack.id, pack.patterns ?? []),
     ...variationProblems(pack, pack.styleVariations ?? []),
-    ...kitProblems(pack.id, pack.siteKits ?? [], pack.pageLayouts ?? [])
+    ...kitProblems(pack)
   ];
 }
 

@@ -16,6 +16,9 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { FIELD_NAME_SOURCE } from '@shared/form-contract';
 import { FOUNDATION_PACK } from '@themes/index';
 import { loadedRelease } from './helpers/release';
+import { createStarterState } from '@catalogue/starters';
+import { generateProject } from '@generator/index';
+import { kitHealthProblems, NEW_SITE_NAME, newSiteHealth, releaseKitHealthProblems } from '../shared/kit-health';
 import { descriptionProblems, formProblems, kitProblems, layoutProblems, patternProblems, sampleDefaultProblems, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
@@ -57,6 +60,13 @@ function broken(def: ComponentDefinition): ComponentDefinition {
   return def;
 }
 
+/** A one-page kit for the Project health check, its header and footer Foundation's with nothing else in them. */
+const healthKit = (id: string, description: string, home: (b: ContentBuilder) => ReturnType<ContentBuilder['place']>[]) =>
+  siteKit(
+    { id, name: id, description, pages: [kitPage({ key: 'home', title: 'Home', route: '/' }, home)] },
+    { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [b.place('shell.footer', { siteName: '{siteName}' })] }
+  );
+
 /** Foundation's components and tokens, under another ID, with content of its own that is broken in every kind. */
 function brokenTheme(): AuthoredPack {
   const { components, pageLayouts: _l, patterns: _p, siteKits: _k, styleVariations: _v, collectionLayouts: _c, media: _m, defaults: _d, switchFamily: _f, ...meta } = FOUNDATION_PACK;
@@ -78,7 +88,11 @@ function brokenTheme(): AuthoredPack {
       siteKit(
         { id: 'stranded', name: 'Stranded', description: 'A home page with a button to nowhere.', pages: [kitPage({ key: 'home', title: 'Home', route: '/' }, nowhere)] },
         { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [b.place('shell.footer', { siteName: '{siteName}' })] }
-      )
+      ),
+      // A site that generates, with a binding Studio's Project health refuses: a page has no properties to show.
+      healthKit('bad-binding', 'A heading bound to a property no page has.', (b) => [b.place('intro.page', { heading: { $prop: 'missingHeading' } })]),
+      // A clean site whose one finding is the owner's setup: a contact form that sends nowhere until they say where.
+      healthKit('setup-only', 'A contact form with no destination yet.', (b) => [b.place('contact.form', { headingLevel: 'h1', provider: 'endpoint', endpoint: '' })])
     ]
   });
   return pack.define(components.map((d) => pack.adopt(broken(d))));
@@ -124,7 +138,7 @@ describe('a broken theme', () => {
   });
 
   it('fails the kit check, with and without sample pictures', () => {
-    const problems = kitProblems(BROKEN, loaded.siteKits!);
+    const problems = kitProblems(loaded);
     for (const run of ['with', 'without'])
       expectFaults(
         problems.filter((p) => p.startsWith(`${BROKEN}: the stranded kit ${run} sample pictures: `)),
@@ -132,6 +146,49 @@ describe('a broken theme', () => {
         'primaryLabel "Start nowhere" has no link',
         'STYLE_STATE_PROPERTY'
       );
+  });
+
+  it.each([true, false])('fails a kit whose new site generates but starts with an error in Project health, sample pictures %s', (samples) => {
+    const run = `${BROKEN}: the bad-binding kit ${samples ? 'with' : 'without'} sample pictures: `;
+    const s = createStarterState('bad-binding', NEW_SITE_NAME, samples, BROKEN);
+    expect(generateProject(s).has('src/routes/+page.svelte')).toBe(true);
+    const problems = kitProblems(loaded).filter((p) => p.startsWith(run));
+    const fault = `${run}reports BINDING_SCOPE (page /, ${BROKEN}.intro.page): Home: `;
+    expect(problems).toEqual([expect.stringContaining(fault)]);
+    expect(kitHealthProblems(loaded, [{ id: 'bad-binding' }]).filter((p) => p.startsWith(run))).toEqual([expect.stringContaining(fault)]);
+  });
+
+  it.each([true, false])('passes a kit whose new site has only its owner’s setup to do, sample pictures %s', (samples) => {
+    const s = createStarterState('setup-only', NEW_SITE_NAME, samples, BROKEN);
+    const { errors, warnings } = newSiteHealth(s);
+    expect(errors).toEqual([]);
+    expect(warnings.map((d) => d.code)).toContain('FORM_UNCONNECTED');
+    expect(kitProblems(loaded).filter((p) => p.includes('the setup-only kit'))).toEqual([]);
+    expect(kitHealthProblems(loaded, [{ id: 'setup-only' }])).toEqual([]);
+  });
+
+  it('checks the kits of a release on disk as a release build does, and puts the registered themes back', async () => {
+    const problems = await releaseKitHealthProblems(join(root, BROKEN), root);
+    for (const run of ['with', 'without']) {
+      expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the bad-binding kit ${run} `)), `${run} sample pictures: reports BINDING_SCOPE (page /, ${BROKEN}.intro.page): `);
+      expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the stranded kit ${run} `)), `${run} sample pictures: reports STYLE_STATE_PROPERTY (page /`);
+    }
+    expect(problems.filter((p) => p.includes('setup-only'))).toEqual([]);
+    expect(listThemes()).toEqual([loaded]);
+    expect(listThemes()[0]).toBe(loaded);
+  });
+
+  it('reports a kit the release does not offer, rather than checking another', () => {
+    expectFaults(kitHealthProblems(loaded, [{ id: 'missing-kit' }]), `${BROKEN}: the missing-kit kit with sample pictures: `, `${BROKEN}: the missing-kit kit without sample pictures: `);
+  });
+
+  it('checks a kit on the release it was given, not another registered under its ID', () => {
+    registerPacks([{ ...loaded }]);
+    try {
+      expectFaults(kitHealthProblems(loaded, [{ id: 'setup-only' }]), `made a site on another release of ${BROKEN} than the one checked`);
+    } finally {
+      registerPacks([loaded]);
+    }
   });
 
   it('fails the form check', () => {

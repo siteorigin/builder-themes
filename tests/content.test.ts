@@ -135,7 +135,7 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('%s content', (themeId, the
   });
 
   it('makes a whole site from each of its kits, with and without sample pictures', () => {
-    expect(kitProblems(themeId, theme.siteKits ?? [], theme.pageLayouts ?? [])).toEqual([]);
+    expect(kitProblems(pack(themeId), theme.siteKits ?? [], theme.pageLayouts ?? [])).toEqual([]);
   });
 });
 

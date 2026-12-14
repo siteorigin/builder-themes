@@ -4,7 +4,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import type { AuthoredPack, PackManifest } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
@@ -15,6 +15,7 @@ import { themeAttestations } from '../shared/static-html';
 import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
 import { offersProblem, releaseCovers, releaseOffers, releaseRenders } from '../shared/release-offers';
 import { atCommitTime } from '../shared/commit-time';
+import { releaseKitHealthProblems } from '../shared/kit-health';
 import { takeReleaseKey } from './sopack-key';
 
 const keyFromEnv = takeReleaseKey();
@@ -128,6 +129,10 @@ async function build(theme: AuthoredPack): Promise<void> {
     }
     return { first: first!, digests };
   });
+  // A new site from each of its kits, made from the release just staged as the app loads it, starts with no error in
+  // Studio's Project health: nothing is recorded as built, so nothing is signed, while one does.
+  const health = await releaseKitHealthProblems(passDir(dir, 1, theme.id), dirname(passDir(dir, 1, theme.id)));
+  if (health.length) throw new Error(`a new site from its kits starts with errors in Project health:\n    ${health.join('\n    ')}`);
   const { pack } = first.release;
   const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from };
   writeFileSync(join(dir, 'build.json'), JSON.stringify(built, null, 2) + '\n');
