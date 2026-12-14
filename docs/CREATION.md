@@ -252,15 +252,15 @@ For each family, and once for the IDs that share a decision, check and record in
 
 1. **The edit.** Make the owner edit through the support named and follow it to the rendering and reset
    ([theme-component](../.agents/skills/theme-component/SKILL.md#design-the-edit-before-the-styling)).
-2. **What Studio reads.** Compare `copyFields` with every use in the markup both ways: each declared field
-   shows only as words, a picture or rich text, never a destination or an ID, and no such copy is left
+2. **What Studio reads.** Compare `copyFields` with every use in the Svelte source, script included, both
+   ways: each declared field shows only as words, a picture or rich text, never a destination or an ID, and no such copy is left
    out ([#284](https://github.com/siteorigin/studio-themes/issues/284)). Where the section has an outline
    (a section with slots has none), it matches the rendering in fixtures that hide a part, repeat a list
    or change a heading level ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why
-   a section with words and no slots has none. `shownWhen` names the text the markup shows only in some states. The
-   rules are in [SVELTE](SVELTE.md) and the pinned `studio/docs/themes.md`.
+   a section with words and no slots has none. `shownWhen` covers exactly the marked text the markup shows only in some
+   states, under the same conditions. The rules are in [SVELTE](SVELTE.md) and the pinned `studio/docs/themes.md`.
 3. **Assistant examples.** Open a project from a kit that has the route, collection or host slot each
-   example in `ai-examples.ts` needs, and record whether Studio's example lookup returns it. Studio drops
+   example in `ai-examples.ts` needs, and record whether Studio's `examplesFor` returns it for that component. Studio drops
    one that does not validate ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
 4. **Rebuild.** Record the reason the pinned Studio's `rebuildRefusal` (`studio/src/shared/theme-rebuild.ts`)
    gives for Make it my own: offered, excluded for a reason the theme accepts (a shell part, form, store,
