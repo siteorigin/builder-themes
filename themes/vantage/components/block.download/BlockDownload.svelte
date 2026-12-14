@@ -12,6 +12,9 @@
 		heading = 'Guides and templates',
 		headingLevel = 'h3',
 		files,
+		sheetTitle = '',
+		saveLabel = 'Download sheet (TXT)',
+		sheet = '',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -20,6 +23,10 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	// Generate the file from the visible text, so correcting a step also corrects the download.
+	const filename = $derived(sheetTitle?.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'sheet');
+	const documentText = $derived([sheetTitle, sheet].filter(has).join('\n\n') + '\n');
+
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -30,6 +37,14 @@
 <div class={['download', `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['download__heading', so_o?.heading]}>{heading}</svelte:element>
+	{/if}
+	{#if has(sheet)}
+		<div class="download__sheet">
+			<p class="download__copy" data-so-text={so_text?.('sheet')}>{sheet}</p>
+			{#if has(saveLabel)}
+				<a class="so-btn so-btn--secondary" href={`data:text/plain;charset=utf-8,${encodeURIComponent(documentText)}`} download={`${filename}.txt`} data-so-text={so_text?.('saveLabel')}>{saveLabel}</a>
+			{/if}
+		</div>
 	{/if}
 	{#if has(files)}
 		<ul class={['download__list', so_o?.list]}>
@@ -86,6 +101,11 @@
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
+	}
+	.download__copy {
+		white-space: pre-line;
+		margin: 0 0 var(--so-space-md);
+		overflow-wrap: anywhere;
 	}
 	.download__list {
 		margin: 0;

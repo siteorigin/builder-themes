@@ -131,6 +131,13 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"related": {
+					"type": "richtext",
+					"label": "Linked references",
+					"default": [],
+					"description": "Connect to a reference field’s links when limiting the directory to one profile.",
+					"codeForm": "blocks"
 				}
 			},
 			"default": [
@@ -304,6 +311,12 @@
 					"label": "Outline button"
 				}
 			]
+		},
+		"relatedSlug": {
+			"type": "string",
+			"label": "Limit to a related entry",
+			"default": "",
+			"description": "On a profile page, bind to its slug and connect each row’s linked references. Leave blank for the full directory."
 		}
 	},
 	"copyFields": [
@@ -381,6 +394,9 @@
 						{
 							"kind": "repeat",
 							"id": "md-items",
+							"unless": {
+								"$prop": "relatedSlug"
+							},
 							"list": "items",
 							"children": [
 								{

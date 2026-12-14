@@ -131,8 +131,27 @@
 			],
 			"max": 12,
 			"titleField": "title",
-			"min": 1,
+			"min": 0,
 			"sampleDefault": true
+		},
+		"sheetTitle": {
+			"type": "string",
+			"label": "Sheet name",
+			"default": "",
+			"description": "The first line of the text file and the basis for its filename."
+		},
+		"sheet": {
+			"type": "string",
+			"label": "Sheet text",
+			"default": "",
+			"multiline": true,
+			"description": "Write a sheet to read here and save as a text file. Leave blank for library files alone."
+		},
+		"saveLabel": {
+			"type": "string",
+			"label": "Save sheet label",
+			"default": "Download sheet (TXT)",
+			"description": "Leave blank to show the sheet without a download link."
 		}
 	},
 	"copyFields": [
@@ -160,6 +179,35 @@
 					"when": {
 						"$prop": "heading"
 					}
+				},
+				{
+					"kind": "element",
+					"id": "sheet",
+					"tag": "div",
+					"when": {
+						"$prop": "sheet"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "sheet-copy",
+							"tag": "p",
+							"text": {
+								"$prop": "sheet"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "save-label",
+							"tag": "span",
+							"text": {
+								"$prop": "saveLabel"
+							},
+							"when": {
+								"$prop": "saveLabel"
+							}
+						}
+					]
 				},
 				{
 					"kind": "element",

@@ -111,31 +111,10 @@
 	},
 	"saturday-dark": {
 		"props": {
-			"heading": "Take-home sheets",
-			"files": [
-				{
-					"id": "s1",
-					"title": "Wheel-throwing: centring step by step",
-					"format": "PDF",
-					"size": "320 KB",
-					"description": "",
-					"file": {
-						"type": "url",
-						"target": "https://example.com/centring.pdf"
-					}
-				},
-				{
-					"id": "s2",
-					"title": "Glaze recipes from the course",
-					"format": "PDF",
-					"size": "96 KB",
-					"description": "",
-					"file": {
-						"type": "url",
-						"target": "https://example.com/glazes.pdf"
-					}
-				}
-			]
+			"heading": "Take-home sheet",
+			"files": [],
+			"sheetTitle": "Watercolour landscapes",
+			"sheet": "1. Paint a strip of sky in clean water.\n2. Touch one edge with blue and tilt the paper.\n3. Let it dry before adding the hills."
 		},
 		"variants": {
 			"tone": "inverse"

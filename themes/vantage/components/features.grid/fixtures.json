@@ -356,5 +356,52 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"by-tutor": {
+		"props": {
+			"heading": "Courses with this tutor",
+			"lead": "",
+			"relatedSlug": "nora-bell",
+			"items": [
+				{
+					"id": "nora-bell",
+					"title": "Watercolour landscapes",
+					"description": "Work from a photograph to paint a view in layers.",
+					"related": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tutor",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/tutors/nora-bell/"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "eve-ford",
+					"title": "Hand-building",
+					"description": "Make a bowl without a wheel.",
+					"related": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tutor",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/tutors/eve-ford/"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
 	}
 }

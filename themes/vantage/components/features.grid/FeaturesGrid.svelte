@@ -16,6 +16,7 @@
 		headingLevel = 'h2',
 		lead = 'Every job is quoted before anything is printed, and checked by hand before it leaves.',
 		items = [],
+		relatedSlug = '',
 		visual = 'default',
 		imageShape = 'default',
 		linkStyle = 'text',
@@ -31,6 +32,14 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// On a profile, match the linked reference’s last path segment. Two people can share a name.
+	// Keep the full list everywhere else, including when the owner disconnects the filter.
+	const profile = $derived(relatedSlug?.trim());
+	const matches = (item) => !profile || item.related?.some((block) =>
+		block.spans?.some(({ link }) => link?.href?.split(/[?#]/, 1)[0].replace(/\/$/, '').endsWith('/' + profile))
+	);
+	const hasRows = $derived(items?.some(matches));
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -68,7 +77,7 @@
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	hidden={!so_editing && !hasIntro && !(Array.isArray(items) && items.length)}
+	hidden={!so_editing && (!hasIntro || profile) && !hasRows}
 >
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -90,10 +99,10 @@
 				</div>
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if hasRows}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item, i (item.id)}
-					{#if so_editing || has(item.title) || has(item.description) || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link))}
+					{#if matches(item) && (so_editing || has(item.title) || has(item.description) || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
 						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 							<div class="features__name">
 								{#if has(item.title)}
