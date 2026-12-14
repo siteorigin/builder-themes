@@ -9,6 +9,7 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import { ACROSS } from '../content-styles';
 import { roomQuestions, roomTimetable, visitList, visitQuestions } from '../layouts/guides';
 import { floorPlan } from '../patterns/floor-plan';
+import { contactLines } from './contact-lines';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio creating calm, practical homes and small workplaces.';
 
@@ -60,8 +61,7 @@ const LINE = '3px solid var(--so-color-mat-soft)';
 
 /** A line of lettering that is also the way to ring or write. */
 const LETTERED = {
-  base: { textStyle: tok('text.h1'), color: tok('color.on-inverse'), outlineColor: tok('color.on-inverse'), textDecorationLine: 'none', align: 'center', minHeight: '44px', customCss: 'display: inline-flex' },
-  'base:hover': { textDecorationLine: 'underline' },
+  base: { textStyle: tok('text.h1') },
   phone: { fontSize: 'clamp(1.5rem, 8.4vw, 2.25rem)' }
 } as const;
 
@@ -275,14 +275,18 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           caption: ''
         }, { variant: { frame: 'edge', layout: 'centered', tone: 'inverse' }, overrides: SHOPFRONT }),
         // What is painted by a shop's door, in letters to read from across the road: how to ring, how to write, then where and when.
-        b.el('door-lettering', 'section', { name: 'Ring, write or call in', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
-          b.el('door-lines', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(37%, 1fr) auto', columnGap: tok('space.2xl'), rowGap: tok('space.md'), align: 'baseline' }, tablet: { layout: 'stack', gap: tok('space.xs') } } }, [
-            b.link('door-phone', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: LETTERED }),
-            b.link('door-mail', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: LETTERED }),
-            b.text('door-place', 'p', '12 Harbor Lane, Millbrook', { name: 'Address', styles: { base: { textStyle: tok('text.lead') }, tablet: { paddingBlockStart: tok('space.sm') } } }),
-            b.text('door-hours', 'p', 'Monday to Friday, 9am to 5pm', { name: 'Hours', styles: { base: { textStyle: tok('text.lead') } } })
-          ])
-        ]),
+        // They are the site's own, from Site details, once its owner has filled them in.
+        contactLines(b, ['phone', 'email', 'address', 'hours'], {
+          layout: 'lettering',
+          tone: 'inverse',
+          name: 'Ring, write or call in',
+          overrides: {
+            root: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } },
+            value: { base: { textStyle: tok('text.lead') } }
+          },
+          values: { phone: LETTERED, email: LETTERED },
+          rows: { address: { tablet: { paddingBlockStart: tok('space.sm') } } }
+        }),
         // The question and the place to answer it face the worktop. Its corner is already cut back from the pencil line.
         b.el('hip', 'div', { name: 'The corner and the first call', styles: {
           base: { layout: 'grid', gridTemplate: 'minmax(0, 11fr) minmax(0, 9fr)', align: 'start', paddingBlockEnd: tok('space.2xl') },

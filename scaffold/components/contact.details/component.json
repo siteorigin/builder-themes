@@ -126,7 +126,7 @@
 					"type": "string",
 					"label": "Value",
 					"default": "",
-					"maxLength": 300
+					"maxLength": 2000
 				},
 				"link": {
 					"type": "link",
@@ -522,6 +522,12 @@
 				},
 				"columns": {
 					"label": "Columns"
+				},
+				"lettering": {
+					"label": "Large lettering"
+				},
+				"inline": {
+					"label": "In a line"
 				}
 			}
 		}
