@@ -12,13 +12,14 @@
 						"assetId": "@media:sr-plan-a",
 						"alt": "Plan of Quay One, one floor"
 					},
-					"caption": "The front door opens into the hall. The bedroom is across the hall from the living room, with the bathroom and a store beside it."
+					"caption": "The front door opens into the hall. The bedroom is across the hall from the living room, with the bathroom and a store beside it.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 60,
 					"y": 14,
 					"width": 36.5,
@@ -92,13 +93,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -172,13 +174,14 @@
 						"assetId": "@media:sr-plan-c",
 						"alt": "Plan of Terrace Three, both floors"
 					},
-					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing."
+					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 0.5,
 					"y": 59,
 					"width": 29.5,
@@ -257,13 +260,14 @@
 						"assetId": "@media:sr-plan-d",
 						"alt": "Plan of Roof Four, top floor"
 					},
-					"caption": "A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall."
+					"caption": "A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 41,
 					"y": 62,
 					"width": 36,
@@ -337,13 +341,14 @@
 						"assetId": "@media:sr-plan-c",
 						"alt": "Plan of Terrace Three, both floors"
 					},
-					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing."
+					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 0.5,
 					"y": 59,
 					"width": 29.5,
@@ -429,13 +434,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -445,7 +451,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -519,7 +525,8 @@
 						"assetId": "@media:sr-plan-c",
 						"alt": "Plan of Terrace Three, both floors"
 					},
-					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing."
+					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing.",
+					"reference": "A"
 				}
 			],
 			"details": [],
@@ -593,13 +600,14 @@
 						"assetId": "@media:sr-plan-d",
 						"alt": "Plan of Roof Four, top floor"
 					},
-					"caption": "A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall."
+					"caption": "A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 41,
 					"y": 62,
 					"width": 36,
@@ -684,7 +692,7 @@
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 60,
 					"y": 14,
 					"width": 36.5,
@@ -758,13 +766,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -830,13 +839,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "تفتح غرفة النوم الثانية والحمام المشترك والمخزن على الممر."
+					"caption": "تفتح غرفة النوم الثانية والحمام المشترك والمخزن على الممر.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -902,13 +912,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -989,13 +1000,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -1076,13 +1088,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -1278,13 +1291,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -1294,7 +1308,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -1394,13 +1408,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -1410,7 +1425,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -1492,13 +1507,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -1508,7 +1524,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -1637,13 +1653,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -1653,7 +1670,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -1727,13 +1744,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -1743,7 +1761,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2175,13 +2193,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2191,7 +2210,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2219,13 +2238,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2235,7 +2255,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2372,7 +2392,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [],
@@ -2392,7 +2413,8 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"reference": "A"
 				},
 				{
 					"id": "p1",
@@ -2401,7 +2423,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "B"
 				},
 				{
 					"id": "other",
@@ -2409,14 +2432,15 @@
 					"image": {
 						"assetId": "@media:sr-plan-a",
 						"alt": "Living areas and bedroom"
-					}
+					},
+					"reference": "C"
 				}
 			],
 			"planLabel": "Drawing",
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2426,7 +2450,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 2,
+					"plan": "B",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2436,7 +2460,7 @@
 				},
 				{
 					"id": "outside",
-					"plan": 3,
+					"plan": "C",
 					"x": 59,
 					"y": 30,
 					"width": 85,
@@ -2457,13 +2481,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 1,
@@ -2473,7 +2498,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 70,
@@ -2501,13 +2526,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2517,7 +2543,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2545,7 +2571,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "A"
 				},
 				{
 					"id": "plan-2",
@@ -2554,7 +2581,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "B"
 				},
 				{
 					"id": "plan-3",
@@ -2563,7 +2591,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "C"
 				},
 				{
 					"id": "plan-4",
@@ -2572,7 +2601,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "D"
 				},
 				{
 					"id": "plan-5",
@@ -2581,7 +2611,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "E"
 				},
 				{
 					"id": "plan-6",
@@ -2590,7 +2621,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "F"
 				},
 				{
 					"id": "plan-7",
@@ -2599,7 +2631,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "G"
 				},
 				{
 					"id": "plan-8",
@@ -2608,7 +2641,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "H"
 				},
 				{
 					"id": "plan-9",
@@ -2617,7 +2651,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "I"
 				},
 				{
 					"id": "plan-10",
@@ -2626,7 +2661,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "J"
 				},
 				{
 					"id": "plan-11",
@@ -2635,7 +2671,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "K"
 				},
 				{
 					"id": "plan-12",
@@ -2644,7 +2681,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "L"
 				},
 				{
 					"id": "plan-13",
@@ -2653,7 +2691,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "M"
 				},
 				{
 					"id": "plan-14",
@@ -2662,7 +2701,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "N"
 				},
 				{
 					"id": "plan-15",
@@ -2671,7 +2711,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "O"
 				},
 				{
 					"id": "plan-16",
@@ -2680,7 +2721,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "P"
 				},
 				{
 					"id": "plan-17",
@@ -2689,7 +2731,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "Q"
 				},
 				{
 					"id": "plan-18",
@@ -2698,7 +2741,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "R"
 				},
 				{
 					"id": "plan-19",
@@ -2707,7 +2751,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "S"
 				},
 				{
 					"id": "plan-20",
@@ -2716,7 +2761,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "T"
 				},
 				{
 					"id": "plan-21",
@@ -2725,7 +2771,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "U"
 				},
 				{
 					"id": "plan-22",
@@ -2734,7 +2781,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "V"
 				},
 				{
 					"id": "plan-23",
@@ -2743,7 +2791,8 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "W"
 				},
 				{
 					"id": "plan-24",
@@ -2752,13 +2801,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": ""
+					"caption": "",
+					"reference": "X"
 				}
 			],
 			"details": [
 				{
 					"id": "area-1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2768,7 +2818,7 @@
 				},
 				{
 					"id": "area-2",
-					"plan": 2,
+					"plan": "B",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2778,7 +2828,7 @@
 				},
 				{
 					"id": "area-3",
-					"plan": 3,
+					"plan": "C",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2788,7 +2838,7 @@
 				},
 				{
 					"id": "area-4",
-					"plan": 4,
+					"plan": "D",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2798,7 +2848,7 @@
 				},
 				{
 					"id": "area-5",
-					"plan": 5,
+					"plan": "E",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2808,7 +2858,7 @@
 				},
 				{
 					"id": "area-6",
-					"plan": 6,
+					"plan": "F",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2818,7 +2868,7 @@
 				},
 				{
 					"id": "area-7",
-					"plan": 7,
+					"plan": "G",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2828,7 +2878,7 @@
 				},
 				{
 					"id": "area-8",
-					"plan": 8,
+					"plan": "H",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2838,7 +2888,7 @@
 				},
 				{
 					"id": "area-9",
-					"plan": 9,
+					"plan": "I",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2848,7 +2898,7 @@
 				},
 				{
 					"id": "area-10",
-					"plan": 10,
+					"plan": "J",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2858,7 +2908,7 @@
 				},
 				{
 					"id": "area-11",
-					"plan": 11,
+					"plan": "K",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2868,7 +2918,7 @@
 				},
 				{
 					"id": "area-12",
-					"plan": 12,
+					"plan": "L",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2878,7 +2928,7 @@
 				},
 				{
 					"id": "area-13",
-					"plan": 13,
+					"plan": "M",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2888,7 +2938,7 @@
 				},
 				{
 					"id": "area-14",
-					"plan": 14,
+					"plan": "N",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2898,7 +2948,7 @@
 				},
 				{
 					"id": "area-15",
-					"plan": 15,
+					"plan": "O",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2908,7 +2958,7 @@
 				},
 				{
 					"id": "area-16",
-					"plan": 16,
+					"plan": "P",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2918,7 +2968,7 @@
 				},
 				{
 					"id": "area-17",
-					"plan": 17,
+					"plan": "Q",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2928,7 +2978,7 @@
 				},
 				{
 					"id": "area-18",
-					"plan": 18,
+					"plan": "R",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2938,7 +2988,7 @@
 				},
 				{
 					"id": "area-19",
-					"plan": 19,
+					"plan": "S",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2948,7 +2998,7 @@
 				},
 				{
 					"id": "area-20",
-					"plan": 20,
+					"plan": "T",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2958,7 +3008,7 @@
 				},
 				{
 					"id": "area-21",
-					"plan": 21,
+					"plan": "U",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2968,7 +3018,7 @@
 				},
 				{
 					"id": "area-22",
-					"plan": 22,
+					"plan": "V",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -2978,7 +3028,7 @@
 				},
 				{
 					"id": "area-23",
-					"plan": 23,
+					"plan": "W",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -2988,7 +3038,7 @@
 				},
 				{
 					"id": "area-24",
-					"plan": 24,
+					"plan": "X",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3013,13 +3063,14 @@
 						"assetId": "@media:sr-plan-b",
 						"alt": "Plan of Quay Two, one floor"
 					},
-					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "A"
 				}
 			],
 			"details": [
 				{
 					"id": "d1",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3029,7 +3080,7 @@
 				},
 				{
 					"id": "d2",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3039,7 +3090,7 @@
 				},
 				{
 					"id": "d3",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3049,7 +3100,7 @@
 				},
 				{
 					"id": "d4",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3059,7 +3110,7 @@
 				},
 				{
 					"id": "d5",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3069,7 +3120,7 @@
 				},
 				{
 					"id": "d6",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3079,7 +3130,7 @@
 				},
 				{
 					"id": "d7",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3089,7 +3140,7 @@
 				},
 				{
 					"id": "d8",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3099,7 +3150,7 @@
 				},
 				{
 					"id": "d9",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3109,7 +3160,7 @@
 				},
 				{
 					"id": "d10",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3119,7 +3170,7 @@
 				},
 				{
 					"id": "d11",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3129,7 +3180,7 @@
 				},
 				{
 					"id": "d12",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3139,7 +3190,7 @@
 				},
 				{
 					"id": "d13",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3149,7 +3200,7 @@
 				},
 				{
 					"id": "d14",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3159,7 +3210,7 @@
 				},
 				{
 					"id": "d15",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3169,7 +3220,7 @@
 				},
 				{
 					"id": "d16",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3179,7 +3230,7 @@
 				},
 				{
 					"id": "d17",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3189,7 +3240,7 @@
 				},
 				{
 					"id": "d18",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3199,7 +3250,7 @@
 				},
 				{
 					"id": "d19",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3209,7 +3260,7 @@
 				},
 				{
 					"id": "d20",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3219,7 +3270,7 @@
 				},
 				{
 					"id": "d21",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3229,7 +3280,7 @@
 				},
 				{
 					"id": "d22",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3239,7 +3290,7 @@
 				},
 				{
 					"id": "d23",
-					"plan": 1,
+					"plan": "A",
 					"x": 59,
 					"y": 30,
 					"width": 37.5,
@@ -3249,7 +3300,7 @@
 				},
 				{
 					"id": "d24",
-					"plan": 1,
+					"plan": "A",
 					"x": 12,
 					"y": 74,
 					"width": 38,
@@ -3260,6 +3311,109 @@
 			],
 			"images": [],
 			"facts": []
+		}
+	},
+	"moved-plans": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p2",
+					"label": "Terrace Three, both floors",
+					"area": "104 m²",
+					"image": {
+						"assetId": "@media:sr-plan-c",
+						"alt": "Plan of Terrace Three, both floors"
+					},
+					"caption": "The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing.",
+					"reference": "T"
+				},
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"area": "76 m²",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage.",
+					"reference": "Q"
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": "Q",
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Two doors off the main bedroom",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": "T",
+					"x": 0.5,
+					"y": 59,
+					"width": 29.5,
+					"height": 40.5,
+					"title": "Kitchen and garden terrace",
+					"text": "From the dining area you can step straight out onto the garden terrace."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
 		}
 	}
 }

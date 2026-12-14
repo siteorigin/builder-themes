@@ -77,11 +77,21 @@
 		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
 
-	// Plan numbers count even empty rows. Removing a picture must never move its detail to another drawing.
-	const windows = (index) => (details ?? []).filter((d) =>
-		d.plan === index + 1 && has(d.title) && d.x >= 0 && d.y >= 0 &&
-		d.width >= 1 && d.height >= 1 && d.x + d.width <= 100 && d.y + d.height <= 100
-	);
+	/**
+	 * A detail belongs to the one plan that carries its reference, wherever that plan sits in the list: moving a plan,
+	 * or removing another, never moves a detail onto a different drawing. A reference no plan carries, or more than one
+	 * does, enlarges nothing.
+	 */
+	const reference = (value) => String(value ?? '').normalize('NFC').trim().toLowerCase();
+	const planOf = (d) => {
+		const wanted = reference(d?.plan);
+		const found = wanted ? (plans ?? []).filter((plan) => reference(plan?.reference) === wanted) : [];
+		return found.length === 1 ? found[0] : null;
+	};
+	const fits = (d) => has(d.title) && d.x >= 0 && d.y >= 0 && d.width >= 1 && d.height >= 1 && d.x + d.width <= 100 && d.y + d.height <= 100;
+	const windows = (plan) => (details ?? []).filter((d) => planOf(d) === plan && fits(d));
+	/** In Edit only: the titled details that reach no drawing, so the owner can see which reference to correct. */
+	const strays = $derived(so_editing ? (details ?? []).filter((d) => has(d.title) && !has(planOf(d)?.image)) : []);
 	let chosen = $state({});
 	const tabId = (detail) => `${uid}-tab-${itemKey(detail.id)}`;
 	const panelId = (detail) => `${uid}-panel-${itemKey(detail.id)}`;
@@ -175,17 +185,22 @@
 			{#each plans ?? [] as plan, i (plan.id)}
 				{#if has(plan.image)}
 					{@const ratio = plan.image.width / plan.image.height}
-					{@const views = ratio > 0 && Number.isFinite(ratio) ? windows(i) : []}
+					{@const views = ratio > 0 && Number.isFinite(ratio) ? windows(plan) : []}
 					{@const tabs = !sheet && views.length > 1}
 					{@const open = activeItem(views, chosen[plan.id], 0)}
 					{@const name = planName(plan, i)}
 					{@const eager = so_eager && plan === drawings[0]}
 					<!-- Both sizes use the same original. A thumbnail chosen for the window would lose the fine dimensions. -->
 					{@const original = { ...plan.image, srcset: undefined, sources: [], fallbackAlt: name }}
+					<!-- The viewer names the drawing for its plan, as the label above it does: a replaced picture's old description never travels with it. -->
+					{@const viewed = { ...original, alt: has(plan.area) ? `${name}, ${plan.area}` : name, decorative: false }}
 					<div class={['unit__paper', 'so-surface', views.length && !sheet && 'unit__paper--detail']} style:--unit-ratio={ratio > 0 && Number.isFinite(ratio) ? ratio : 1}>
 						<div class="unit__whole">
-							<SoAction mode={openPlans ? 'image' : 'none'} image={original} group={[uid, 'plans']}>
-								<div class="unit__name" data-so-text={so_text?.('plans.label', plan.id)}>{name}</div>
+							<SoAction mode={openPlans ? 'image' : 'none'} image={viewed} group={[uid, 'plans']}>
+								<div class="unit__name">
+									<span data-so-text={so_text?.('plans.label', plan.id)}>{name}</span>
+									{#if has(plan.area)}<bdi class={['unit__plan-area', so_o?.planArea, so_oi?.[plan.id]?.planArea]} data-so-text={so_text?.('plans.area', plan.id)}>{plan.area}</bdi>{/if}
+								</div>
 								<div class="unit__drawing" dir="ltr">
 									<SoImage image={original} {eager} fallbackAlt={name} class="unit__plan" />
 									{#each views as d (d.id)}
@@ -237,6 +252,12 @@
 					</div>
 				{/if}
 			{/each}
+
+			{#if strays.length}
+				<p class="unit__stray">
+					Not shown on any drawing: {strays.map((d) => d.title).join(', ')}. Give each detail the reference of exactly one plan with a picture.
+				</p>
+			{/if}
 
 			{#if offer || key}
 				<div class={['unit__decision', so_o?.decision]}>
@@ -297,9 +318,13 @@
 					{#if copy}
 						<div class={['unit__copy', so_o?.copy]}>
 							{#if has(body)}<SoRichText value={body} class={['unit__body', so_o?.body]} data-so-text={so_text?.('body')} />{/if}
-							{#each plans ?? [] as plan (plan.id)}
+							<!-- With several drawings, each description names its plan, so it still reads as that plan's once they are moved. -->
+							{#each plans ?? [] as plan, i (plan.id)}
 								{#if has(plan.image) && has(plan.caption)}
-									<p class={['unit__description', so_o?.description, so_oi?.[plan.id]?.description]} data-so-text={so_text?.('plans.caption', plan.id)}>{plan.caption}</p>
+									<p class={['unit__description', so_o?.description, so_oi?.[plan.id]?.description]}>
+										{#if drawings.length > 1}<span class="unit__described">{planName(plan, i)}</span>{/if}
+										<span data-so-text={so_text?.('plans.caption', plan.id)}>{plan.caption}</span>
+									</p>
 								{/if}
 							{/each}
 							{#if factList.length}
@@ -446,6 +471,24 @@
 		min-block-size: 3.5rem;
 		padding-inline: var(--so-space-md) var(--so-space-2xl);
 		font-weight: var(--so-text-button-weight);
+	}
+	.unit__plan-area {
+		margin-inline-start: var(--so-space-sm);
+		font-weight: var(--so-text-small-weight);
+		color: color-mix(in srgb, var(--unit-ink) 72%, white);
+		font-variant-numeric: tabular-nums;
+	}
+	.unit__described {
+		display: block;
+		font-weight: var(--so-text-button-weight);
+	}
+	.unit__stray {
+		margin-block: var(--so-space-md);
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px dashed var(--so-color-border);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 	.unit__drawing {
 		position: relative;

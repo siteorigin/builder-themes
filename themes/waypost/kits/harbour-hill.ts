@@ -11,7 +11,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, pictureList, pictures, contactFields, entryLink } from './shared';
+import { listFrom, listing, listingFields, pictures, planList, contactFields, entryLink } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NO_PICTURE = { assetId: null, alt: '' };
@@ -389,7 +389,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           kind: 'structured',
           pages: { detail: true, archive: false },
           fields: listingFields({
-            action: { type: 'string', label: 'Action', default: 'Request a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold. The contact form’s “I would like to” starts with the choice of the same words, so keep them one of its choices.' }, plans: pictureList('Floorplans'),
+            action: { type: 'string', label: 'Action', default: 'Request a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold. The contact form’s “I would like to” starts with the choice of the same words, so keep them one of its choices.' }, plans: planList('Floorplans'),
             closeLead: { type: 'string', label: 'Closing lead', default: 'Tell us when you could view and an agent will arrange a time with you.', description: 'What the closing band asks for, for example details of similar homes once this one has sold.' },
             ...contactFields('+44 1632 960482', 'office@harbourandhill.example')
           })

@@ -31,7 +31,9 @@ import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from 
 const e = (field: string, fields?: Record<string, string>) => ({ $entry: field, ...(fields ? { fields } : {}) });
 const FACTS = e('field.facts', { label: 'label', value: 'value' });
 const PICTURES = e('field.gallery', { image: 'image', caption: 'caption' });
-const PLANS = e('field.plans', { image: 'image', label: 'caption', caption: 'description' });
+const PLANS = e('field.plans', { image: 'image', label: 'caption', area: 'area', caption: 'description' });
+/** A home's plans, each with the reference its enlarged details find it by. */
+const UNIT_PLANS = e('field.plans', { image: 'image', label: 'caption', area: 'area', reference: 'reference', caption: 'description' });
 const PARTICULARS = e('field.particulars', { group: 'group', title: 'label', description: 'detail' });
 
 type Bound = ReturnType<typeof e>;
@@ -403,7 +405,7 @@ export const UNIT_LAYOUT = layout(
         showBreadcrumbs: true,
         kind: e('field.kicker'),
         area: e('field.fact2'),
-        plans: PLANS,
+        plans: UNIT_PLANS,
         details: e('field.planDetails', {
           plan: 'plan', x: 'x', y: 'y', width: 'width', height: 'height', title: 'title', text: 'text'
         }),

@@ -223,7 +223,10 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
       heading: 'Floorplans',
       headingLevel: 'h2',
       lead: '',
-      items: [{ id: 'plan-1', label: 'Ground floor', image: NO_IMAGE, caption: 'Ground floor, 52 m²', downloadLabel: '', downloadLink: NO_LINK }],
+      items: [
+        { id: 'plan-1', label: 'Ground floor', area: '52 m²', image: NO_IMAGE, caption: 'Hall, kitchen and living room.', downloadLabel: '', downloadLink: NO_LINK },
+        { id: 'plan-2', label: 'First floor', area: '48 m²', image: NO_IMAGE, caption: 'Two bedrooms and the bathroom.', downloadLabel: '', downloadLink: NO_LINK }
+      ],
       note: 'Plans are for guidance only and are not to scale.'
     }
   },

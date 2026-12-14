@@ -8,11 +8,12 @@
 				{
 					"id": "item-1",
 					"label": "Quay One",
+					"area": "54 m²",
 					"image": {
 						"assetId": "@media:sr-plan-a",
 						"alt": "Floorplan of Quay One, a one-bedroom apartment"
 					},
-					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"caption": "One bedroom. Open living, kitchen and dining room, one bedroom and a balcony.",
 					"downloadLink": {
 						"type": "url",
 						"target": "https://example.com/plans/quay-one.pdf"
@@ -22,6 +23,7 @@
 				{
 					"id": "item-2",
 					"label": "Quay Two",
+					"area": "76 m²",
 					"image": {
 						"assetId": "@media:sr-plan-b",
 						"alt": "Floorplan of Quay Two"
@@ -29,7 +31,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}
@@ -292,7 +294,7 @@
 					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				},
@@ -358,7 +360,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}
@@ -395,7 +397,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}
@@ -568,7 +570,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}
@@ -644,7 +646,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}
@@ -688,7 +690,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}
@@ -733,7 +735,7 @@
 					"caption": "Two bedrooms off a central hall, with a balcony.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)",
 					"area": "72 m²"
@@ -775,7 +777,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)",
 					"area": "72 m²"
@@ -833,7 +835,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)",
 					"area": "72 m²"
@@ -915,7 +917,7 @@
 					"caption": "",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)",
 					"area": "72 m²"
@@ -977,7 +979,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}
@@ -1014,7 +1016,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}
@@ -1058,7 +1060,7 @@
 					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
 					"downloadLink": {
 						"type": "url",
-						"target": "https://example.com/plans/quay-one.pdf"
+						"target": "https://example.com/plans/quay-two.pdf"
 					},
 					"downloadLabel": "Download the plan (PDF)"
 				}

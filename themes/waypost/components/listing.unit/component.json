@@ -94,6 +94,20 @@
 					"default": "",
 					"description": "Optional. What the picture shows, in words, for a plan or a drawing.",
 					"multiline": true
+				},
+				"area": {
+					"type": "string",
+					"label": "Floor area",
+					"default": "",
+					"maxLength": 44,
+					"description": "The area this drawing shows, with its units, such as 82 m². Leave empty when the home's own floor area says it."
+				},
+				"reference": {
+					"type": "string",
+					"label": "Reference",
+					"default": "",
+					"maxLength": 24,
+					"description": "A short name for this drawing that its enlarged details give, such as A or Ground. Keep it when you move the plan or change its picture; give a new drawing a reference of its own."
 				}
 			},
 			"default": [],
@@ -105,7 +119,7 @@
 			"label": "Label for unnamed plans",
 			"default": "Plan",
 			"maxLength": 40,
-			"description": "Followed by the original plan number, including any empty rows."
+			"description": "Followed by the plan's place in the list, counting any empty rows."
 		},
 		"openPlans": {
 			"type": "boolean",
@@ -117,15 +131,14 @@
 			"label": "Enlarged details",
 			"itemLabel": "Detail",
 			"titleField": "title",
-			"description": "Measure from the top left of the whole drawing, including its margins. Give each distance as a percentage of the picture width or height.",
+			"description": "Measure from the top left of the whole drawing, including its margins. Give each distance as a percentage of the picture width or height. Measure again when you change the plan's picture.",
 			"fields": {
 				"plan": {
-					"type": "number",
-					"label": "Plan number, starting at 1",
-					"default": 1,
-					"min": 1,
-					"max": 24,
-					"step": 1
+					"type": "string",
+					"label": "Plan reference",
+					"default": "",
+					"maxLength": 24,
+					"description": "The reference of the plan this detail enlarges, as that plan gives it. The detail stays with that drawing wherever it moves in the list, and shows nowhere when no plan, or more than one, has the reference."
 				},
 				"x": {
 					"type": "number",
@@ -394,6 +407,7 @@
 		"area",
 		"plans.image",
 		"plans.label",
+		"plans.area",
 		"plans.caption",
 		"details.text",
 		"planNote",
@@ -480,6 +494,17 @@
 							},
 							"when": {
 								"$item": "image"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "planArea",
+							"tag": "span",
+							"text": {
+								"$item": "area"
+							},
+							"when": {
+								"$item": "area"
 							}
 						}
 					]
@@ -1064,6 +1089,15 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"planArea": {
+			"nodeId": "planArea",
+			"label": "Plan area",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
 		}
 	},
 	"handles": [
@@ -1174,6 +1208,11 @@
 		"details.text": {
 			"has": [
 				"details.title"
+			]
+		},
+		"plans.area": {
+			"has": [
+				"plans.image"
 			]
 		}
 	},
