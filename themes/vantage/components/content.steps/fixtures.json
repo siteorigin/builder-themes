@@ -65,5 +65,138 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"foldwell-book": {
+		"props": {
+			"eyebrow": "Book printing",
+			"heading": "From your file to a finished book",
+			"markerStyle": "number",
+			"lead": "Most short runs of up to 200 copies are ready to collect in ten working days.",
+			"steps": [
+				{
+					"id": "s1",
+					"icon": "file-text",
+					"title": "Send us your file",
+					"timing": "Day 1",
+					"description": "A print-ready PDF, or the pages and cover as they are. We check the size, bleed and pictures and tell you what needs fixing.",
+					"linkLabel": "Preparing your file",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "eye",
+					"title": "Approve a printed proof",
+					"timing": "Days 2–3",
+					"description": "One copy printed and bound on the paper you chose, posted or ready to see at the bench."
+				},
+				{
+					"id": "s3",
+					"icon": "book",
+					"title": "Printing and binding",
+					"timing": "Days 4–9",
+					"description": "Sections printed, folded and sewn, then cased in cloth or bound in card."
+				},
+				{
+					"id": "s4",
+					"icon": "package",
+					"title": "Collect or delivery",
+					"timing": "Day 10",
+					"description": "Collect from the press on Mill Lane, or we post the run in boxes of twenty."
+				}
+			],
+			"actionLabel": "Get a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			}
+		}
+	},
+	"morrow-repair-split": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "Booking in a repair",
+			"markerStyle": "number",
+			"lead": "Bring the bike in on the morning we agree; we call before doing anything that costs more than the quote.",
+			"steps": [
+				{
+					"id": "s1",
+					"icon": "calendar",
+					"title": "Ask for a day",
+					"timing": "",
+					"description": "Tell us what the bike is doing and the day that suits you. We reply within one working day."
+				},
+				{
+					"id": "s2",
+					"icon": "wrench",
+					"title": "Drop it off by 10:00",
+					"timing": "08:30–10:00",
+					"description": "We look it over with you and write the quote on the ticket."
+				},
+				{
+					"id": "s3",
+					"icon": "phone",
+					"title": "We call when it is ready",
+					"timing": "",
+					"description": "Usually the same week. Parts we have to order are agreed with you first."
+				}
+			],
+			"actionLabel": "Book in your bike",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/workshop#book"
+			},
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		}
+	},
+	"kestrel-cards-inverse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a hire works",
+			"lead": "",
+			"markerStyle": "number",
+			"steps": [
+				{
+					"id": "s1",
+					"icon": "mail",
+					"title": "Tell us the room and the date",
+					"description": "How many people, what happens on stage and when the doors open."
+				},
+				{
+					"id": "s2",
+					"icon": "list-checks",
+					"title": "We send a kit list and a price",
+					"description": "Equipment, crew and transport, priced per day."
+				},
+				{
+					"id": "s3",
+					"icon": "truck",
+					"title": "We deliver and set up",
+					"description": "The crew arrives with the kit, sets it up and checks it with you."
+				},
+				{
+					"id": "s4",
+					"icon": "package",
+					"title": "We take it away",
+					"description": "Collected the same night or the next morning."
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle the invoice",
+					"description": "Within fourteen days of the event."
+				}
+			]
+		},
+		"variants": {
+			"layout": "cards",
+			"tone": "inverse"
+		}
 	}
 }

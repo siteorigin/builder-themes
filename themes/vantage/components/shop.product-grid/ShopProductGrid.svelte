@@ -1,12 +1,12 @@
 <script>
 	/**
-	 * Product grid, plain: a heading and supporting copy, then the products of a collection or the ones chosen, a page
-	 * at a time, each as the runtime's card, and a button to show more. The runtime reads the store and keeps a
-	 * visitor's sort, filters and place in the page's address; the Filters slot, shown only while the grid shows a
-	 * collection, holds the Collection filters block. While the store is read, or when nothing is found or it cannot be
-	 * reached, it says so, with a button to try again. Its options (tone, and two, three or four columns) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Product grid: a heading and supporting copy, then the products of a collection or the ones chosen, a page at a time,
+	 * each as the runtime's card, and a button to show more. The runtime reads the store and keeps a visitor's sort,
+	 * filters and place in the page's address; the Filters slot, shown only while the grid shows a collection, holds the
+	 * Collection filters block. While the store is read, or when nothing is found or it cannot be reached, it says so, with
+	 * a button to try again. In Vantage's dress: a light Heading 2 over the cards, each a square-cornered picture on mist,
+	 * the name in Heading 3's face and the price in tabular figures; three to a row, two or four as chosen, or a ruled
+	 * list. Beside a wide grid the filters take a column at the start.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
@@ -123,22 +123,271 @@
 {/if}
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.product-grid--tone-default) {
+	.product-grid {
+		--product-grid-quiet: var(--so-color-muted);
+		--product-grid-rule: var(--so-color-border);
+		--product-grid-mat: var(--so-color-surface-alt);
+		container: shop / inline-size;
+		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
-	:where(.product-grid--tone-muted) {
+	.product-grid:where(.product-grid--tone-muted) {
+		--product-grid-rule: color-mix(in srgb, var(--so-color-text) 16%, transparent);
+		--product-grid-mat: var(--so-color-background);
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.product-grid--tone-inverse) {
+	.product-grid:where(.product-grid--tone-inverse) {
+		--product-grid-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--product-grid-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
+		--product-grid-mat: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.product-grid__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The opening: a light Heading 2, and a quiet lead under it. */
+	.product-grid__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 46rem;
+	}
+	.product-grid__intro:where(:empty) {
+		display: none;
+	}
+	.product-grid__heading {
+		margin: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.product-grid__lead {
+		max-width: 34em;
+		margin: 0;
+		color: var(--product-grid-quiet);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		text-wrap: pretty;
+	}
+	/* The filters, a column at the start beside a wide grid, or above it. */
+	.product-grid__filters {
+		min-width: 0;
+	}
+	.product-grid__filters:where(:not(:has(:global(.shop-filters > *)))) {
+		display: none;
+	}
+	@container shop (min-width: 58rem) {
+		:where(.product-grid--filters-side) .product-grid__inner:where(:has(> .product-grid__filters :global(.shop-filters > *))) {
+			display: grid;
+			grid-template-columns: 15rem minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-xl);
+			align-items: start;
+		}
+		:where(.product-grid--filters-side .product-grid__inner) > :global(*) {
+			grid-column: 2;
+		}
+		:where(.product-grid--filters-side .product-grid__inner) > .product-grid__intro {
+			grid-column: 1 / -1;
+		}
+		:where(.product-grid--filters-side) .product-grid__filters {
+			grid-row: 2 / span 6;
+			grid-column: 1;
+		}
+	}
+	/* Cards two to a row on a phone, three from a tablet, four when asked; one to a row as a list. */
+	.product-grid__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl) var(--so-grid-gutter);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@container shop (min-width: 20rem) {
+		.product-grid__grid:where(:has(> :nth-child(2))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: var(--so-space-xl);
+		}
+	}
+	@container shop (min-width: 42rem) {
+		:where(.product-grid:not(.product-grid--layout-two-columns)) .product-grid__grid:where(:has(> :nth-child(3))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			row-gap: var(--so-space-2xl);
+		}
+	}
+	@container shop (min-width: 56rem) {
+		:where(.product-grid--layout-four-columns) .product-grid__grid:where(:has(> :nth-child(4))) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	:where(.product-grid--layout-list) .product-grid__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		border-block-start: 2px solid currentColor;
+	}
+	.product-grid__more {
+		align-self: center;
+		justify-self: center;
+	}
+	.product-grid__status {
+		margin: 0;
+		color: var(--product-grid-quiet);
+		text-align: center;
+	}
+	.product-grid__status:where(:empty) {
+		display: none;
+	}
+
+	@scope (.product-grid) {
+		/* The picture: square-cornered, on mist where it does not fill its frame, in the shape chosen. */
+		:scope :global(:where(.shop-card__image)) {
+			border-radius: var(--so-radius-picture, 0);
+			background: var(--product-grid-mat);
+		}
+		:scope:where(.product-grid--shape-square) :global(:where(.shop-card__image)) {
+			aspect-ratio: 1;
+		}
+		:scope:where(.product-grid--shape-landscape) :global(:where(.shop-card__image)) {
+			aspect-ratio: 4 / 3;
+		}
+		:scope:where(.product-grid--shape-portrait) :global(:where(.shop-card__image)) {
+			aspect-ratio: 4 / 5;
+		}
+		:scope:where(.product-grid--shape-wide) :global(:where(.shop-card__image)) {
+			aspect-ratio: 16 / 9;
+		}
+		:scope:where(.product-grid--shape-original) :global(:where(.shop-card__image)) {
+			aspect-ratio: auto;
+		}
+		:scope:where(.product-grid--fit-contain) :global(:where(.shop-card__image)) {
+			object-fit: contain;
+			padding: 6%;
+		}
+		:scope :global(:where(.shop-card)) {
+			position: relative;
+			isolation: isolate;
+			gap: var(--so-space-md);
+			height: 100%;
+			overflow-wrap: anywhere;
+		}
+		:scope :global(:where(.shop-card__body)) {
+			flex-grow: 1;
+			gap: var(--so-space-2xs);
+		}
+		/* No picture: the frame closes, and a sale or sold-out label stays in the text. */
+		:scope :global(:where(.shop-card__frame:not(:has(img, .shop-card__badge)), div.shop-card__image)) {
+			display: none;
+		}
+		:scope :global(:where(.shop-card__frame:not(:has(img)) .shop-card__badge)) {
+			position: static;
+			display: inline-block;
+		}
+		/* Sold out or on sale: a small square-cornered label of charcoal in the picture's corner. */
+		:scope :global(:where(.shop-card__badge)) {
+			inset-block-start: 0;
+			inset-inline-start: 0;
+			max-width: 100%;
+			padding: var(--so-space-2xs) var(--so-space-xs);
+			border-radius: 0;
+			background: var(--so-color-inverse);
+			color: var(--so-color-on-inverse);
+			font-size: var(--so-text-eyebrow-size);
+			font-weight: var(--so-text-eyebrow-weight);
+			letter-spacing: var(--so-text-eyebrow-tracking);
+		}
+		:scope:where(.product-grid--tone-inverse) :global(:where(.shop-card__badge)) {
+			background: var(--so-color-on-inverse);
+			color: var(--so-color-inverse);
+		}
+		:scope :global(:where(.shop-card__vendor)) {
+			color: var(--product-grid-quiet);
+			font-size: var(--so-text-small-size);
+		}
+		/* The name in Heading 3's face, the price in tabular figures under it. */
+		:scope :global(:where(.shop-card__title)) {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			font-weight: var(--so-text-h3-weight);
+			line-height: var(--so-text-h3-line-height);
+			letter-spacing: var(--so-text-h3-tracking);
+			text-wrap: balance;
+		}
+		:scope :global(:where(.shop-card__link)) {
+			display: block;
+			align-content: center;
+		}
+		/* A fingertip's height for the name on a phone, though the whole card answers to it. */
+		@media (max-width: 767.98px) {
+			:scope :global(:where(.shop-card__link)) {
+				min-height: 44px;
+			}
+		}
+		/* One keyboard stop for the name and its picture; Quick add keeps its own target above it. */
+		:scope :global(:where(.shop-card__link))::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+		}
+		@media (hover: hover) {
+			:scope :global(:where(.shop-card:hover .shop-card__link)) {
+				text-decoration: underline;
+				text-decoration-thickness: max(1px, 0.0625em);
+				text-underline-offset: 0.18em;
+			}
+		}
+		:scope :global(:where(.shop-card .shop-price)) {
+			font-family: var(--so-font-figures, var(--so-font-body));
+			font-variant-numeric: tabular-nums;
+		}
+		:scope :global(:where(.shop-card__add)) {
+			position: relative;
+			z-index: 2;
+			margin-block-start: auto;
+			white-space: normal;
+		}
+		:scope :global(:where(.shop-card__body:has(.shop-card__add) .shop-price)) {
+			padding-block-end: var(--so-space-xs);
+		}
+		:scope :global(:where(.shop-card__status)) {
+			color: var(--product-grid-quiet);
+		}
+		/* A list: one product a row under a hairline, its picture small at the start. */
+		:scope:where(.product-grid--layout-list) :global(:where(.shop-card)) {
+			padding-block: var(--so-space-md);
+			border-block-end: 1px solid var(--product-grid-rule);
+		}
+		:scope:where(.product-grid--layout-list) :global(:where(.shop-card:has(img))) {
+			display: grid;
+			grid-template-columns: min(30%, 8rem) minmax(0, 1fr);
+			gap: var(--so-space-lg);
+			align-items: center;
+		}
+		:scope:where(.product-grid--layout-list) :global(:where(.shop-card__body)) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: baseline;
+			column-gap: var(--so-space-lg);
+		}
+		:scope:where(.product-grid--layout-list) :global(:where(.shop-card__body > :not(.shop-price))) {
+			grid-column: 1;
+		}
+		:scope:where(.product-grid--layout-list) :global(:where(.shop-card__body > .shop-price)) {
+			grid-row: 1 / span 2;
+			grid-column: 2;
+		}
 	}
 </style>

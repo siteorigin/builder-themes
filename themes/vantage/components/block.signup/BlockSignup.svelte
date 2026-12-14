@@ -1,9 +1,11 @@
 <script>
 	/**
-	 * Signup form, plain: a block for a column, a grid cell or a slot, with an eyebrow, a heading and supporting copy,
+	 * Vantage's signup: a block for a column, a grid cell or a slot, with an eyebrow, a heading and supporting copy,
 	 * then the form's fields (an email address to start with), an optional privacy notice and the send button, with the
-	 * form's own messages under it. It is the contact form's code in a block, and its tone options are modifier classes
-	 * for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * form's own messages under it. A form of one short field joins it and the button into one object, a 48 px field
+	 * whose end is the button. Wide enough, the offer sits at the start and the form beside it. The card is the page's
+	 * own ground under a 2 px rule; the soft tones make it a mist panel, and the dark one a charcoal panel. It is the
+	 * contact form's code in a block.
 	 *
 	 * Its behaviour is the contract's, and Studio reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -547,26 +549,327 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.so-form--tone-default) {
+	/* The colours the form draws its controls in, from the theme's tokens, so a tone retones every field at once. */
+	.so-form {
+		--so-form-ink: var(--so-color-text);
+		--so-form-muted: var(--so-color-muted);
+		--so-form-field: var(--so-color-background);
+		/* A control's edge, not a hairline: 3:1 against the field and the ground (WCAG 1.4.11). */
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 85%, transparent);
+		--so-form-raised: color-mix(in srgb, var(--so-color-text) 6%, var(--so-color-background));
+		--so-form-tick: var(--so-color-brand);
+		--so-form-error: var(--so-color-error);
+		--so-form-eyebrow: var(--so-color-brand);
+		container: so-form / inline-size;
+		width: 100%;
+		min-width: 0;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 2px solid currentColor;
+		color: var(--so-form-ink);
+	}
+	/* The block paints the page's own ground under it, so it keeps the page's colours inside a darker section. */
+	.so-form:where(.so-form--tone-default) {
 		background-color: var(--so-color-background);
-		color: var(--so-color-text);
 	}
-	:where(.so-form--tone-muted) {
+	.so-form:where(.so-form--tone-muted, .so-form--tone-mat) {
+		padding: var(--so-space-xl);
+		border-block-start: 0;
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.so-form--tone-mat) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.so-form:where(.so-form--tone-mat) {
+		--so-form-muted: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-surface-alt));
+		background-color: var(--so-color-mat, var(--so-color-surface-alt));
 	}
-	:where(.so-form--tone-inverse) {
+	.so-form:where(.so-form--tone-inverse) {
+		--so-form-ink: var(--so-color-on-inverse);
+		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 50%, transparent);
+		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 80%, transparent);
+		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
+		--so-form-tick: var(--so-color-accent);
+		--so-form-error: var(--so-color-error-on-inverse);
+		--so-form-eyebrow: var(--so-color-accent);
+		padding: var(--so-space-xl);
+		border-block-start: 0;
 		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		color-scheme: dark;
+	}
+
+	/* One column; wide, the offer at the start and the form beside it. */
+	.so-form__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+		align-items: start;
+	}
+	@container so-form (min-width: 44rem) {
+		:where(.so-form--layout-default) .so-form__inner:where(:has(> .so-form__intro)) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			column-gap: var(--so-space-2xl);
+		}
+	}
+	.so-form__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	:where(.so-form--layout-centered) .so-form__intro {
+		align-items: center;
+		text-align: center;
+	}
+	.so-form__eyebrow {
+		margin: 0;
+		color: var(--so-form-eyebrow);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.so-form__heading {
+		max-width: 22em;
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	/* A signup that is a section of its own (its heading an h1 or h2) is titled as a section, light. */
+	.so-form__heading:where(h1, h2) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.so-form__lead {
+		max-width: 34em;
+		margin: 0;
+		color: var(--so-form-muted);
+		text-wrap: pretty;
+	}
+	.so-form__body {
+		container: so-form-body / inline-size;
+		width: 100%;
+		max-width: 36rem;
+		min-width: 0;
+	}
+	:where(.so-form--layout-centered) .so-form__body {
+		margin-inline: auto;
+	}
+
+	/* The fields, each its label, control and error, 16 px apart; short fields paired when there is room. */
+	.so-form__form {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md) var(--so-space-md);
+		margin: 0;
+	}
+	@container so-form-body (min-width: 30rem) {
+		:where(.so-form--pair) .so-form__form {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.so-form__field {
+		display: grid;
+		grid-column: 1 / -1;
+		align-content: start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	:where(.so-form--pair) .so-form__field:where(:has(> input.so-form__control:not([type='file']))) {
+		grid-column: auto;
+	}
+	.so-form__label {
+		padding: 0;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-small-line-height);
+	}
+	.so-form__required {
+		margin-inline-start: var(--so-space-2xs);
+		color: var(--so-form-muted);
+		font-weight: var(--so-text-body-weight);
+	}
+
+	.so-form__control {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		min-height: 48px;
+		margin: 0;
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-space-md);
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-md);
+		background: var(--so-form-field);
+		color: var(--so-form-ink);
+		font: inherit;
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+		transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	:where(.so-form--fields-underline) .so-form__control {
+		padding-inline: 0;
+		border-width: 0 0 1px;
+		border-radius: 0;
+		background: transparent;
+	}
+	.so-form__control::placeholder {
+		color: var(--so-form-muted);
+		opacity: 1;
+	}
+	.so-form__control:where(textarea) {
+		resize: vertical;
+	}
+	@media (hover: hover) {
+		.so-form__control:where(:hover:not([readonly], :disabled, [aria-invalid='true'])) {
+			border-color: var(--so-form-edge-hover);
+		}
+	}
+	.so-form__control:where(:focus-visible) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	.so-form__control:where([readonly], :disabled) {
+		background-color: var(--so-form-raised);
+		opacity: 1;
+	}
+	.so-form__control:where([aria-invalid='true']) {
+		border-color: var(--so-form-error);
+		box-shadow: inset 0 0 0 1px var(--so-form-error);
+	}
+	/* Email addresses, phone numbers and web addresses are typed left to right, whichever way the page runs. */
+	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
+		direction: ltr;
+	}
+	:where(.so-form__field:dir(rtl)) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
+		text-align: end;
+	}
+	.so-form__hint {
+		margin: 0;
+		color: var(--so-form-muted);
+		font-size: var(--so-text-small-size);
+	}
+
+	/* Choices: a box or a dot in the action colour beside each answer, a fingertip's height apiece. */
+	.so-form__option {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		min-height: 44px;
+		padding-block: var(--so-space-xs);
+		cursor: pointer;
+	}
+	.so-form__toggle {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin: 0.15em 0 0;
+		accent-color: var(--so-form-tick);
+		cursor: pointer;
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
+	.so-form__error {
+		margin: 0;
+		color: var(--so-form-error);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-button-weight);
+	}
+	:where(.so-form__form) > :global(.so-form__privacy) {
+		grid-column: 1 / -1;
+		color: var(--so-form-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* The button, at the start unless placed otherwise. */
+	.so-form__actions {
+		display: flex;
+		grid-column: 1 / -1;
+		justify-content: flex-start;
+		gap: var(--so-space-sm);
+	}
+	:where(.so-form--layout-centered, .so-form--button-center) .so-form__actions {
+		justify-content: center;
+	}
+	:where(.so-form--button-end) .so-form__actions {
+		justify-content: flex-end;
+	}
+	:where(.so-form--button-start) .so-form__actions {
+		justify-content: flex-start;
+	}
+	:where(.so-form--button-fill) :global(.so-form__send) {
+		width: 100%;
+	}
+
+	/*
+	 * One short field: the field and the button are one object. The field takes the row, the button closes its end,
+	 * the corners between them square, the label above and any error below the pair.
+	 */
+	.so-form__form:where(:not(:has(> .so-form__field ~ .so-form__field)):has(> .so-form__field > input.so-form__control:not([type='file'])):not(.so-form--button-fill *)) {
+		/* The field keeps room to type in; a long button label wraps before it takes that room. */
+		grid-template-columns: minmax(min(100%, 11rem), 1fr) minmax(0, auto);
+		gap: 0;
+	}
+	:where(.so-form__form:not(:has(> .so-form__field ~ .so-form__field)):not(.so-form--button-fill *)) > .so-form__field:where(:has(> input.so-form__control:not([type='file']))) {
+		grid-template-rows: subgrid;
+		grid-row: 1 / span 3;
+		grid-column: 1;
+		row-gap: 0;
+	}
+	/* The pair's rows meet: the label's and the error's own margins part them from it. */
+	:where(.so-form__form:not(:has(> .so-form__field ~ .so-form__field)):not(.so-form--button-fill *) > .so-form__field) > .so-form__label {
+		margin-block-end: var(--so-space-xs);
+	}
+	:where(.so-form__form:not(:has(> .so-form__field ~ .so-form__field)):not(.so-form--button-fill *) > .so-form__field) > .so-form__error {
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.so-form__form:not(:has(> .so-form__field ~ .so-form__field)):has(> .so-form__field > input.so-form__control:not([type='file'])):not(.so-form--button-fill *)) > .so-form__actions {
+		grid-row: 2;
+		grid-column: 2;
+	}
+	:where(.so-form__form:not(:has(> .so-form__field ~ .so-form__field)):not(.so-form--button-fill *)) > :where(.so-form__field) > .so-form__control:where(input:not([type='file'])) {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
+	:where(.so-form__form:not(:has(> .so-form__field ~ .so-form__field)):has(> .so-form__field > input.so-form__control:not([type='file'])):not(.so-form--button-fill *)) :global(.so-form__send) {
+		height: 100%;
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+	}
+	:where(.so-form__form:not(:has(> .so-form__field ~ .so-form__field)):has(> .so-form__field > input.so-form__control:not([type='file'])):not(.so-form--button-fill *)) > :global(.so-form__privacy) {
+		grid-row: 4;
+		margin-block-start: var(--so-space-sm);
+	}
+
+	/* What the form says of itself: why it cannot send yet, how sending went, or what went wrong. */
+	.so-form__messages {
+		margin-block-start: var(--so-space-sm);
+	}
+	.so-form__status {
+		margin: 0;
+		color: var(--so-form-muted);
+		font-size: var(--so-text-small-size);
+	}
+	.so-form__status:where(:empty) {
+		display: none;
+	}
+	.so-form__status:where(.so-form__status--sent) {
+		color: var(--so-form-ink);
+		font-weight: var(--so-text-button-weight);
+	}
+	.so-form__status:where(.so-form__status--error) {
+		color: var(--so-form-error);
+		font-weight: var(--so-text-button-weight);
 	}
 </style>

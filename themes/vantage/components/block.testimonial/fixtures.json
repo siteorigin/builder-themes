@@ -22,5 +22,35 @@
 			"role": "",
 			"disclosure": ""
 		}
+	},
+	"placeholder-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing a book"
+			},
+			"sourceLabel": "Where the quote first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "560px"
+				}
+			}
+		}
+	},
+	"featured-muted": {
+		"props": {
+			"initials": "",
+			"role": ""
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "muted"
+		}
 	}
 }

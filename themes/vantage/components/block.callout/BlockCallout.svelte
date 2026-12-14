@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Callout box, plain: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
-	 * as one note. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Vantage's callout: one note set apart on a square-cornered panel of mist (white on a mist band, charcoal when dark)
+	 * with a 4 px rule of action blue down its start edge. The icon stands at the start in action blue, the eyebrow,
+	 * a Heading 3, a sentence or two and an optional button beside it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -49,22 +48,81 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.callout--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	.callout {
+		--callout-rule: var(--so-surface-ink, var(--so-color-brand));
+		--callout-quiet: var(--so-color-muted);
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: start;
+		min-width: 0;
+		padding-block: var(--so-space-lg);
+		padding-inline: calc(var(--so-space-lg) - 4px) var(--so-space-lg);
+		border-inline-start: 4px solid var(--callout-rule);
 	}
-	:where(.callout--tone-muted) {
+	/* Tinted: the theme's mist. */
+	.callout:where(.callout--tone-default) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.callout--tone-inverse) {
+	/* White, for a note on a mist band. */
+	.callout:where(.callout--tone-muted) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.callout:where(.callout--tone-inverse) {
+		--callout-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* Everything but the icon in the last column; with no icon there is only one. */
+	.callout:where(:not(:has(> :global(.callout__icon)))) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.callout) > :global(*) {
+		grid-column: -2 / -1;
+	}
+	:where(.callout) > :global(.callout__icon) {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-block-start: 0.125rem;
+		color: var(--callout-rule);
+	}
+	.callout__eyebrow {
+		margin: 0 0 var(--so-space-xs);
+		color: var(--callout-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.callout__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.callout__heading {
+		max-width: 24em;
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.callout__text {
+		max-width: 38em;
+		margin: 0;
+		text-wrap: pretty;
+	}
+	:where(.callout__content) :global(.callout__action) {
+		margin-block-start: var(--so-space-sm);
 	}
 </style>

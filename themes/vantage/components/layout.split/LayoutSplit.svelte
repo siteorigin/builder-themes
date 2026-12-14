@@ -1,10 +1,9 @@
 <script>
 	/**
-	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
-	 * divider between them, a Secondary that stays in view, and which side Primary takes on wider screens while phones
-	 * keep it on top) are modifier classes on the section for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Vantage's split: two content areas on the content width, Primary taking its share of twelve columns beside
+	 * Secondary, on white, mist or charcoal. Secondary is where an article's rail goes (the section's pages, a contact,
+	 * a download): a hairline can part it from Primary, it can stay in view while Primary scrolls, and on a phone it
+	 * follows Primary. Nothing is drawn but the ground and the optional hairline.
 	 */
 	let {
 		variant_tone = 'default',
@@ -45,46 +44,43 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.split--tone-default) {
+	.split {
+		--split-rule: var(--so-color-border);
+		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.split--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.split--tone-inverse) {
+	.split:where(.split--tone-muted) { background-color: var(--so-color-surface-alt); }
+	.split:where(.split--tone-inverse) {
+		--split-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Columns' split: how many of twelve columns Primary takes beside Secondary, Primary second on the end side.
-	 * Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.split__container) {
+
+	.split__container {
 		--split-share: 6;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl) var(--so-grid-gutter);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
+	.split__primary, .split__secondary { display: flex; flex-direction: column; gap: var(--so-space-lg); min-width: 0; }
+
+	/* A hairline parts the two: under Primary on a phone, between the columns from tablet up. */
+	.split__secondary:where(.split--divider-line *) { padding-block-start: var(--so-space-2xl); border-block-start: 1px solid var(--split-rule); }
+
 	@media (min-width: 768px) {
-		:where(.split__container) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-		:where(.split__container > .split__primary) {
-			grid-column: span var(--split-share);
-			min-width: 0;
-		}
-		:where(.split__container > .split__secondary) {
-			grid-column: span calc(12 - var(--split-share));
-			min-width: 0;
-		}
-		:where(.split--side-end .split__primary) {
-			order: 1;
-		}
+		.split__container { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+		.split__primary { grid-column: span var(--split-share); }
+		.split__secondary { grid-column: span calc(12 - var(--split-share)); }
+		.split__primary:where(.split--side-end *) { order: 1; }
+		/* With a hairline the columns keep a gutter's room either side of it. */
+		.split__secondary:where(.split--divider-line *) { padding-block-start: 0; padding-inline-start: var(--so-space-xl); border-block-start: 0; border-inline-start: 1px solid var(--split-rule); }
+		.split__primary:where(.split--divider-line.split--side-end *) { padding-inline-start: var(--so-space-xl); border-inline-start: 1px solid var(--split-rule); }
+		.split__secondary:where(.split--divider-line.split--side-end *) { padding-inline: 0 var(--so-space-xl); border-inline-start: 0; }
+		/* Secondary stays in view while Primary scrolls past it. */
+		.split__secondary:where(.split--sticky-pin-secondary *) { position: sticky; inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl)); }
 	}
 </style>

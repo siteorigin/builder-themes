@@ -173,14 +173,122 @@
 		}
 	},
 	"details-first": {
-		"variants": { "layout": "details-first" }
+		"variants": {
+			"layout": "details-first"
+		}
 	},
 	"stacked": {
-		"props": { "iconPlacement": "hidden" },
-		"variants": { "layout": "stacked" }
+		"props": {
+			"iconPlacement": "hidden"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
 	},
 	"columns": {
-		"props": { "showRules": false, "actionStyle": "link" },
-		"variants": { "layout": "columns" }
+		"props": {
+			"showRules": false,
+			"actionStyle": "link"
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"foldwell-contact": {
+		"props": {
+			"eyebrow": "Contact",
+			"heading": "Talk to the people who print it",
+			"lead": "Send your file or a question about paper and bindings. We reply the same working day.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "01632 960 418",
+					"link": {
+						"type": "tel",
+						"target": "+441632960418"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "print@foldwellpress.example",
+					"link": {
+						"type": "email",
+						"target": "print@foldwellpress.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Bindery and shop",
+					"value": "Unit 4, Tanner’s Yard, Kendal LA9 4HE",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Open",
+					"value": "Monday to Friday, 9:00–17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		}
+	},
+	"foldwell-columns-inverse": {
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Talk to the people who print it",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "01632 960 418",
+					"link": {
+						"type": "tel",
+						"target": "+441632960418"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "print@foldwellpress.example",
+					"link": {
+						"type": "email",
+						"target": "print@foldwellpress.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Bindery and shop",
+					"value": "Unit 4, Tanner’s Yard, Kendal LA9 4HE",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			]
+		}
 	}
 }

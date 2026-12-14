@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "Group prices by service or course. Add badges and an optional link per item. Choose a large list for a short offer, or keep a long menu compact.",
+	"description": "A price list: each item's name at the start and its price at the end in tabular figures, a hairline between rows, its description and badges under the name. Categories sit on a column of mist beside their items, over them in two columns, or above a centred list.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -215,7 +215,7 @@
 		"leader": {
 			"type": "enum",
 			"label": "Line to price",
-			"default": "default",
+			"default": "none",
 			"options": [
 				{
 					"value": "default",

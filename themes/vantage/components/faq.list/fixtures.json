@@ -306,19 +306,176 @@
 		}
 	},
 	"first-answer": {
-		"props": { "startOpen": "first" },
-		"variants": { "layout": "reading" }
+		"props": {
+			"startOpen": "first"
+		},
+		"variants": {
+			"layout": "reading"
+		}
 	},
 	"one-at-a-time": {
-		"props": { "oneAtATime": true, "marker": "chevron" },
-		"variants": { "layout": "centered", "tone": "inverse" }
+		"props": {
+			"oneAtATime": true,
+			"marker": "chevron"
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		}
 	},
 	"all-answers": {
-		"props": { "startOpen": "all", "density": "roomy" },
-		"variants": { "layout": "columns", "tone": "muted" }
+		"props": {
+			"startOpen": "all",
+			"density": "roomy"
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
 	},
 	"headline": {
-		"props": { "marker": "chevron" },
-		"variants": { "layout": "headlines" }
+		"props": {
+			"marker": "chevron"
+		},
+		"variants": {
+			"layout": "headlines"
+		}
+	},
+	"saturday-questions": {
+		"props": {
+			"eyebrow": "Before you book",
+			"heading": "Questions people ask first",
+			"lead": "Anything else, ask us at the front desk or by email.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Do I need any experience?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Every beginners’ course starts from the first step, and the tutor shows each one at the table before you try it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "What should I bring?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Clothes you don’t mind getting clay or paint on. Materials, tools and aprons are included in the fee unless the course page says otherwise."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I bring my own work home?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Pots are fired between sessions and ready to collect two weeks after the last class; paintings and prints go home on the day."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "What if I miss a Saturday?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us before the morning and we will offer you a place in the same session of the next run, if there is room."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Is the building accessible?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The ground-floor studio has step-free access from the car park and an accessible toilet. The print room is up one flight of stairs."
+								}
+							]
+						}
+					]
+				}
+			],
+			"startOpen": "first"
+		}
+	},
+	"saturday-headlines-muted": {
+		"variants": {
+			"layout": "headlines",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Before you book",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Do I need any experience?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Every beginners’ course starts from the first step, and the tutor shows each one at the table before you try it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "What should I bring?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Clothes you don’t mind getting clay or paint on. Materials, tools and aprons are included in the fee unless the course page says otherwise."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I bring my own work home?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Pots are fired between sessions and ready to collect two weeks after the last class; paintings and prints go home on the day."
+								}
+							]
+						}
+					]
+				}
+			],
+			"marker": "chevron",
+			"startOpen": "first"
+		}
 	}
 }

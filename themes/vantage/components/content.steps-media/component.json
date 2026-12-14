@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "A process told one step at a time: each step's number in a small disc on a rule that joins them, the open step's disc in ink, and beside the list a photograph that follows the open step and runs out to the window's edge.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -180,7 +180,7 @@
 		"numbered": {
 			"type": "boolean",
 			"label": "Show step numbers",
-			"default": false,
+			"default": true,
 			"group": "Display"
 		},
 		"imageShape": {

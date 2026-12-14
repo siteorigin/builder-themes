@@ -99,5 +99,132 @@
 		"props": {
 			"points": []
 		}
+	},
+	"foldwell-bindery": {
+		"props": {
+			"eyebrow": "The bindery",
+			"heading": "Every book sewn by hand, in the room behind the shop",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We fold, sew and case each book at the bench, so a run of twenty gets the same care as a run of two hundred. Send us your PDF and we will tell you what it will make."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "Sewn bindings that open flat and last"
+				},
+				{
+					"id": "p2",
+					"text": "Cloth, paper or leather covers, foil-blocked on the spine"
+				},
+				{
+					"id": "p3",
+					"text": "Proof copy in your hand before the run"
+				}
+			],
+			"image": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
+			},
+			"detail": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches across a sewn spine"
+			},
+			"actionLabel": "Get a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"linkLabel": "Preparing your file",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			}
+		}
+	},
+	"morrow-workshop-end": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "Booked in on Monday, riding by Friday",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring your bike in for a full service and we will check it over with you at the counter, then call before we fit any part that is not on the ticket."
+						}
+					]
+				}
+			],
+			"marker": "number",
+			"points": [
+				{
+					"id": "p1",
+					"text": "Check-over at the counter while you wait"
+				},
+				{
+					"id": "p2",
+					"text": "A call before any extra part goes on"
+				},
+				{
+					"id": "p3",
+					"text": "Collect it cleaned, adjusted and road-tested"
+				}
+			],
+			"image": {
+				"assetId": "@media:morrow-workshop",
+				"alt": "A mechanic truing a wheel in a truing stand"
+			},
+			"fact": "5 days",
+			"actionLabel": "Book in your bike",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/workshop"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"kestrel-stack": {
+		"props": {
+			"eyebrow": "Outdoor events",
+			"heading": "Staging and cover for a field, a barn or a village green",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We survey the ground, bring the truss and decking on one lorry and build the stage the day before, so you can rehearse on it."
+						}
+					]
+				}
+			],
+			"points": [],
+			"image": {
+				"assetId": "@media:kestrel-staging",
+				"alt": "Two crew carrying a length of truss across a field beside a marquee at sunset"
+			},
+			"detail": {
+				"assetId": "@media:kestrel-faders",
+				"alt": "A finger resting on a fader of a mixing desk"
+			},
+			"linkLabel": "See outdoor packages",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/packages"
+			}
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		}
 	}
 }

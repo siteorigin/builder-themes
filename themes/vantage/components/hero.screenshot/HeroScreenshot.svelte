@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Showcase hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in a
-	 * frame with a caption under it. The window frame shows the frame's title above the picture; the plain frame leaves
-	 * it out. Its layout and frame options are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Vantage's showcase opening: the headline in two parts (a light statement and its bold turn) at the start with the
+	 * sentence and actions at the end of the row, then one large picture of the work: a screenshot, a sample page or a
+	 * photograph. The window frame sets it under a thin charcoal bar carrying its title, like the site's own navigation
+	 * band; the plain frame shows the picture alone, square-cornered; edge to edge runs it across the window. Centred
+	 * and stacked change only the introduction; picture first puts the picture above it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -11,7 +12,8 @@
 
 	let {
 		eyebrow = 'Short label',
-		heading = 'A headline that says what the product does',
+		heading = 'What the work looks like,',
+		turn = 'shown whole.',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
 		lead = 'A sentence or two on who it is for and what they can do with it.',
@@ -35,6 +37,9 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const titled = $derived(has(heading) || has(turn));
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 </script>
 
 <section
@@ -52,25 +57,23 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if has(eyebrow) || titled || has(lead) || hasActions}
 			<div class={['hero__intro', so_o?.content]}>
-				{#if has(eyebrow) || has(heading)}
+				{#if has(eyebrow) || titled}
 					<div class={['hero__title', so_o?.title]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element
-								this={headingLevel}
-								data-so-text={so_text?.('heading')}
-								data-appear={headingEntrance === 'words' ? 'words' : undefined}
-								class={['hero__heading', so_o?.heading]}
-							>{heading}</svelte:element>
+						{#if titled}
+							<svelte:element this={headingLevel} data-appear={headingEntrance === 'words' ? 'words' : undefined} class={['hero__heading', so_o?.heading]}>
+								{#if has(heading)}<span data-so-text={so_text?.('heading')} class="hero__statement">{heading}</span>{/if}
+								{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['hero__turn', so_o?.turn]}>{turn}</strong>{/if}
+							</svelte:element>
 						{/if}
 					</div>
 				{/if}
-				{#if has(lead) || has(primaryLabel) || has(secondaryLabel)}
+				{#if has(lead) || hasActions}
 					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if has(primaryLabel) || has(secondaryLabel)}
+						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
 								{#if has(primaryLabel)}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
@@ -89,7 +92,7 @@
 				{#if variant_frame === 'window' && has(frameTitle)}
 					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.chrome]}>{frameTitle}</p>
 				{/if}
-				<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes={variant_frame === 'edge' ? '100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
@@ -97,43 +100,118 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.hero--tone-default) {
-		background-color: var(--so-color-background);
+	.hero {
+		--hero-ground: var(--so-color-background);
+		padding-block: var(--so-space-section);
+		overflow-x: clip;
+		background-color: var(--hero-ground);
 		color: var(--so-color-text);
 	}
-	:where(.hero--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.hero:where(.hero--tone-muted) { --hero-ground: var(--so-color-surface-alt); }
+	.hero:where(.hero--tone-inverse) { --hero-ground: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	/* Edge to edge, the picture closes the section: the next one starts on its lower edge. */
+	.hero:where(.hero--frame-edge:not(.hero--layout-below)) { padding-block-end: 0; }
+
+	.hero__container {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	:where(.hero--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	/*
-	 * The Introduction's split, outside the centred layout: how many of twelve columns the heading takes beside the
-	 * copy. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.hero__intro) {
-		--hero-split: 7;
-	}
+
+	/* The introduction: the heading at the start, the sentence and actions at the end of the row, their last lines level. */
+	.hero__intro { --hero-split: 7; display: grid; gap: var(--so-space-lg) var(--so-grid-gutter); align-items: end; }
+	.hero__title, .hero__copy { min-width: 0; }
 	@media (min-width: 768px) {
-		:where(.hero:not(.hero--layout-centered) .hero__intro) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__title) {
-			grid-column: span var(--hero-split);
-			min-width: 0;
-		}
-		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__copy) {
-			grid-column: span calc(12 - var(--hero-split));
-			min-width: 0;
-		}
+		.hero__intro:where(.hero--layout-default *, .hero--layout-below *) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+		:where(.hero--layout-default, .hero--layout-below) .hero__title { grid-column: span var(--hero-split); }
+		:where(.hero--layout-default, .hero--layout-below) .hero__copy { grid-column: span calc(12 - var(--hero-split)); }
+		:where(.hero--layout-default, .hero--layout-below) :where(.hero__intro) > .hero__copy:where(:only-child) { grid-column: 1 / -1; }
 	}
+	.hero__intro:where(.hero--layout-centered *) { justify-items: center; text-align: center; }
+	:where(.hero--layout-centered) .hero__actions { justify-content: center; }
+	:where(.hero--layout-centered) .hero__lead { margin-inline: auto; }
+
+	.hero__eyebrow {
+		margin: 0 0 var(--so-space-sm);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.hero__heading {
+		margin: 0;
+		max-width: 14em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.hero__statement { display: block; }
+	.hero__turn { display: block; font-weight: var(--so-text-turn-weight, 750); }
+	.hero__lead {
+		margin: 0;
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: pretty;
+	}
+	.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-md); margin-block-start: var(--so-space-xl); }
+	.hero__actions:where(:first-child) { margin-block-start: 0; }
+
+	/* Picture first: the picture, then the words under it. */
+	:where(.hero--layout-below) .hero__figure { order: -1; }
+
+	/* The picture and its frame. */
+	.hero__figure { display: flex; flex-direction: column; gap: var(--so-space-sm); min-width: 0; margin: 0; }
+	.hero__frame { min-width: 0; }
+	:where(.hero--frame-window) .hero__frame { border: 1px solid var(--so-color-border); background: var(--so-color-background); }
+	:where(.hero--tone-inverse.hero--frame-window) .hero__frame { border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent); }
+	/* The window's bar: a thin charcoal band, like the site's navigation, with the page or project's name in it. */
+	.hero__frame-title {
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-md);
+		background: var(--so-color-band, var(--so-color-inverse));
+		color: var(--so-color-on-band, var(--so-color-on-inverse));
+		font-size: var(--so-text-small-size);
+		font-weight: 600;
+		line-height: var(--so-text-small-line-height);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	:global(.hero__media) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--so-radius-picture, 0); }
+	:where(.hero--crop-natural) :global(.hero__media) { aspect-ratio: auto; }
+	:where(.hero--crop-panorama) :global(.hero__media) { aspect-ratio: 21 / 9; }
+	:where(.hero--crop-landscape) :global(.hero__media) { aspect-ratio: 3 / 2; }
+	:where(.hero--crop-square) :global(.hero__media) { aspect-ratio: 1; max-width: 40rem; }
+	@media (max-width: 767.98px) {
+		:where(.hero--crop-adaptive) :global(.hero__media) { aspect-ratio: 4 / 3; }
+	}
+	/* Edge to edge: the picture runs across the window, its caption kept within the content's width. */
+	:where(.hero--frame-edge) .hero__frame { margin-inline: calc(50% - 50vw); }
+
+	.hero__caption {
+		max-width: 48em;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-wrap: pretty;
+	}
+	:where(.hero--tone-inverse) .hero__caption { color: color-mix(in srgb, currentColor 78%, transparent); }
+	:where(.hero--caption-above) .hero__caption { order: -1; }
+	@media (min-width: 768px) {
+		:where(.hero--caption-auto.hero--frame-plain) .hero__caption { order: -1; }
+	}
+	:where(.hero--frame-edge:not(.hero--layout-below)) .hero__caption:where(:last-child) { padding-block-end: var(--so-space-md); }
 </style>

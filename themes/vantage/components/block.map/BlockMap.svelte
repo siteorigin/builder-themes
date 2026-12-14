@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Map, plain: one place on a map and an optional caption, in a figure with nothing around it for the column, slot or
-	 * design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Vantage's map: one place on a square-cornered map and an optional caption in small quiet type below it, above
+	 * it or beside it. Plain takes the colours around it; Card sets it on a padded panel of mist, Dark on charcoal.
 	 *
 	 * The site's runtime MapFrame does the mapping: it loads the OpenStreetMap or Google Maps frame only once a visitor
 	 * presses Show map, and gives the address and a directions link before then too. With no place named, nothing
@@ -53,23 +52,68 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.map-block--tone-default) {
-		background-color: var(--so-color-background);
+	/* Plain has no ground of its own: its caption takes the colour of the text around it, so it reads on a dark section
+	   as on a light one. Card and Dark paint their own, square-cornered, and set their text. */
+	.map-block {
+		/* The runtime's frame draws its corners with Large; here they are a photograph's, square. */
+		--so-radius-lg: var(--so-radius-picture, 0px);
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0;
+	}
+	.map-block:where(.map-block--tone-card) {
+		padding: var(--so-space-md);
+		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.map-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
-	:where(.map-block--tone-inverse) {
+	.map-block:where(.map-block--tone-inverse) {
+		padding: var(--so-space-md);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	:where(.map-block) :global(.map-block__object) {
+		width: 100%;
+		margin-inline: auto;
+		border-radius: var(--so-radius-picture, 0);
+	}
+	/* Beside: the map takes three parts of the row and the caption one, stacking when the row is narrow. */
+	.map-block:where(.map-block--layout-beside:has(> .map-block__caption)) {
+		flex-flow: row wrap;
+		align-items: flex-end;
+		gap: var(--so-space-lg);
+	}
+	:where(.map-block--layout-beside:has(> .map-block__caption)) :global(.map-block__object) {
+		flex: 3 1 min(100%, 24rem);
+		width: auto;
+	}
+	:where(.map-block--layout-above) .map-block__caption {
+		order: -1;
+	}
+	.map-block__caption {
+		max-width: 40em;
+		color: color-mix(in srgb, currentColor 76%, transparent);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		text-wrap: pretty;
+	}
+	:where(.map-block--layout-beside) .map-block__caption {
+		flex: 1 1 min(100%, 12rem);
+		min-width: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 2px solid currentColor;
+	}
+	:where(.map-block--align-center) .map-block__caption {
+		margin-inline: auto;
+		text-align: center;
+	}
+	:where(.map-block--align-end) .map-block__caption {
+		margin-inline-start: auto;
+		text-align: end;
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */

@@ -1,5 +1,14 @@
 <script>
-	/** Before and after, plain. A native slider compares two pictures. */
+	/**
+	 * Vantage's before and after: two square-cornered pictures of the same view, one over the other, and a seam the
+	 * visitor drags (or taps along, or moves with the arrow keys) to show more of either. The seam carries a small ink
+	 * disc on the edge between the two views, ringed in the section's ground: the theme's detail circle as the handle.
+	 * Under the pictures each view's label and caption sit in their own column. Side by side and One above the other
+	 * show both pictures whole; Slider beside text sets the introduction in a column beside the comparison.
+	 *
+	 * The comparison is a native range input stretched over the pictures, so it works with a pointer, touch and the
+	 * keyboard. Without the page's script the two pictures simply show one after the other with their notes.
+	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import { visitorText } from '../runtime/visitor-text.js';
@@ -36,6 +45,8 @@
 	const second = $derived(has(secondImage) || has(secondLabel) || has(secondCaption));
 	const reveal = $derived((variant_layout === 'default' || variant_layout === 'split') && has(firstImage) && has(secondImage));
 	let position = $derived(Math.min(100, Math.max(0, startPosition)));
+	/** How wide each picture is shown, for the browser to pick its file by. */
+	const sizes = $derived(variant_layout === 'stack' ? 'auto, (min-width: 1280px) 1200px, 100vw' : variant_layout === 'default' && reveal ? 'auto, (min-width: 1280px) 1200px, 100vw' : 'auto, (min-width: 768px) 50vw, 100vw');
 </script>
 
 <section class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, `compare--shape-${shape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -55,7 +66,7 @@
 					<div class="compare__item">
 						{#if has(firstImage) || so_editing}
 							<div class={['compare__frame', 'compare__frame--first', so_o?.frame]}>
-								<SoImage image={firstImage} eager={so_eager} sizes="auto, 100vw" class={['compare__picture', so_o?.firstImage]} />
+								<SoImage image={firstImage} eager={so_eager} {sizes} class={['compare__picture', so_o?.firstImage]} />
 							</div>
 						{/if}
 						{#if has(firstLabel) || has(firstCaption)}
@@ -70,7 +81,7 @@
 					<div class="compare__item">
 						{#if has(secondImage) || so_editing}
 							<div class={['compare__frame', 'compare__frame--second', so_o?.frame]}>
-								<SoImage image={secondImage} eager={so_eager} sizes="auto, 100vw" class={['compare__picture', so_o?.secondImage]} />
+								<SoImage image={secondImage} eager={so_eager} {sizes} class={['compare__picture', so_o?.secondImage]} />
 							</div>
 						{/if}
 						{#if has(secondLabel) || has(secondCaption)}
@@ -82,18 +93,25 @@
 					</div>
 				{/if}
 				{#if reveal}
-					<input
-						class="compare__range"
-						style:accent-color={dividerColor}
-						type="range"
-						aria-label={has(sliderLabel) ? sliderLabel : text().imagePrevious}
-						min="0"
-						max="100"
-						step="1"
-						aria-valuetext={position + '%'}
-						value={position}
-						oninput={(event) => (position = event.currentTarget.valueAsNumber)}
-					/>
+					<div class="compare__slider" style:--compare-color={dividerColor}>
+						<span class="compare__seam" aria-hidden="true"></span>
+						<span class="compare__handle" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M9 7l-5 5 5 5m6-10 5 5-5 5" />
+							</svg>
+						</span>
+						<input
+							class="compare__range"
+							type="range"
+							aria-label={has(sliderLabel) ? sliderLabel : text().imagePrevious}
+							min="0"
+							max="100"
+							step="1"
+							aria-valuetext={position + '%'}
+							value={position}
+							oninput={(event) => (position = event.currentTarget.valueAsNumber)}
+						/>
+					</div>
 				{/if}
 			</div>
 		{/if}
@@ -101,60 +119,130 @@
 </section>
 
 <style>
-	:where(.compare__inner) {
-		--compare-share: 6;
-	}
-	:where(.compare--tone-default) {
-		background-color: var(--so-color-background);
+	/* Each tone paints its ground; the handle's ring and an empty frame take their colours from it. */
+	.compare {
+		--compare-ground: var(--so-color-background);
+		--compare-empty: var(--so-color-surface-alt);
+		--compare-rule: var(--so-color-border);
+		--compare-handle: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
+		background-color: var(--compare-ground);
 		color: var(--so-color-text);
+		padding-block: var(--so-space-section);
 	}
-	:where(.compare--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.compare--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.compare:where(.compare--tone-muted) { --compare-ground: var(--so-color-surface-alt); --compare-empty: var(--so-color-background); }
+	.compare:where(.compare--tone-inverse) {
+		--compare-ground: var(--so-color-inverse);
+		--compare-empty: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
+		--compare-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 		color: var(--so-color-on-inverse);
 	}
+	.compare:where(:not(:has(.compare__intro, .compare__pair))) { display: none; }
+	.compare__inner {
+		--compare-share: 6;
+		container: comparison / inline-size;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-2xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
 
-	/* Only the behaviour of the divider. Outside the comparison each picture
-	   and its note stay together, in document order. */
-	@media (min-width: 768px) {
-		:where(.compare--layout-split .compare__inner:has(> .compare__intro + .compare__pair)) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-		:where(.compare__inner > .compare__intro) {
-			grid-column: span var(--compare-share);
-			min-width: 0;
-		}
-		:where(.compare__inner > .compare__pair) {
-			grid-column: span calc(12 - var(--compare-share));
-			min-width: 0;
-		}
+	.compare__intro { display: flex; flex-direction: column; gap: var(--so-space-md); max-width: 40rem; }
+	.compare__eyebrow { margin: 0; color: var(--so-color-brand); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
+	:where(.compare--tone-inverse) .compare__eyebrow { color: var(--so-color-accent); }
+	.compare__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.compare__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+
+	/* The pictures: one column, or two once the section has the room. */
+	.compare__pair { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--so-space-xl) var(--so-grid-gutter); }
+	@container comparison (min-width: 36rem) {
+		:where(.compare--layout-default, .compare--layout-split, .compare--layout-pair) .compare__pair:where(:has(.compare__item + .compare__item)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
-	:where(.compare__range) {
-		display: none;
+	/* Slider beside text: the introduction in a column, the comparison beside it. */
+	:where(.compare--layout-split) .compare__inner:where(:has(> .compare__intro + .compare__pair)) {
+		--compare-columns: max(2, var(--so-grid-columns));
+		--compare-span: round(max(1, min(var(--compare-columns) - 1, var(--compare-columns) * var(--compare-share) / 12)), 1);
+		display: grid;
+		grid-auto-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		align-items: center;
 	}
+	@container comparison (min-width: 52rem) {
+		:where(.compare--layout-split) .compare__intro:where(:has(+ .compare__pair)) { grid-column: 1 / span var(--compare-span); padding-inline-end: var(--so-space-xl); }
+		:where(.compare--layout-split .compare__intro) + .compare__pair { grid-column: calc(1 + var(--compare-span)) / span calc(var(--compare-columns) - var(--compare-span)); }
+	}
+	.compare__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-md); }
+	.compare__frame {
+		aspect-ratio: 3 / 2;
+		overflow: clip;
+		border-radius: var(--so-radius-picture, 0);
+		background: var(--compare-empty);
+	}
+	:where(.compare--shape-square) .compare__frame { aspect-ratio: 1; }
+	:where(.compare--shape-wide) .compare__frame { aspect-ratio: 16 / 9; }
+	:where(.compare--shape-portrait) .compare__frame { aspect-ratio: 4 / 5; }
+	:where(.compare__frame) :global(.compare__picture) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+	/* Each view's note: its label in small bold print over a hairline, the caption under it. */
+	.compare__note { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); max-width: 36em; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--compare-rule); }
+	.compare__label { margin: 0; font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
+	.compare__caption { margin: 0; color: var(--so-color-muted); text-wrap: pretty; }
+	:where(.compare--tone-inverse) .compare__caption { color: color-mix(in srgb, currentColor 78%, transparent); }
+	.compare__slider { display: none; }
+
+	/* With the page's script, the two frames lie one over the other and the first is cut at the seam. Both have the same
+	   shape, so a move changes only where the cut falls, never the crop. */
 	@media screen {
-		:global(:where(.so-js)) :where(.compare__pair[data-reveal]) {
-			display: grid;
+		:where(:global(.so-js)) .compare__pair:where([data-reveal]) { position: relative; isolation: isolate; row-gap: var(--so-space-md); }
+		:where(:global(.so-js) .compare__pair[data-reveal]) .compare__item { display: contents; }
+		:where(:global(.so-js) .compare__pair[data-reveal]) .compare__frame { grid-area: 1 / 1 / 2 / -1; width: 100%; }
+		:where(:global(.so-js) .compare__pair[data-reveal]) .compare__frame--first { z-index: 1; clip-path: inset(0 calc(100% - var(--compare-position)) 0 0); }
+		:where(:global(.so-js) .compare__pair[data-reveal]) .compare__frame--first:where(:dir(rtl)) { clip-path: inset(0 0 0 calc(100% - var(--compare-position))); }
+		:where(:global(.so-js)) .compare__slider { display: block; position: relative; grid-area: 1 / 1 / 2 / -1; align-self: stretch; z-index: 2; }
+		@container comparison (min-width: 36rem) {
+			:where(:global(.so-js) .compare__pair[data-reveal]) .compare__note--second { grid-column: 2; }
 		}
-		:global(:where(.so-js)) :where(.compare__pair[data-reveal] .compare__item) {
-			display: contents;
-		}
-		:global(:where(.so-js)) :where(.compare__pair[data-reveal] .compare__frame) {
-			grid-area: 1 / 1;
-		}
-		:global(:where(.so-js)) :where(.compare__pair[data-reveal] .compare__frame--first) {
-			z-index: 1;
-			clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
-		}
-		:global(:where(.so-js)) :where(.compare__pair[data-reveal] .compare__frame--first:dir(rtl)) {
-			clip-path: inset(0 0 0 calc(100% - var(--compare-position)));
-		}
-		:global(:where(.so-js)) :where(.compare__range) {
-			display: block;
-		}
+	}
+	.compare__range {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: ew-resize;
+		touch-action: pan-y pinch-zoom;
+	}
+	.compare__seam {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: clamp(1px, var(--compare-position), 100% - 1px);
+		width: 2px;
+		margin-inline-start: -1px;
+		background: var(--compare-color, var(--so-color-accent));
+	}
+	/* The handle: a small ink disc on the seam, ringed in the section's ground. */
+	.compare__handle {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: clamp(calc(var(--compare-handle) * 0.3), var(--compare-position), 100% - var(--compare-handle) * 0.3);
+		display: grid;
+		place-content: center;
+		width: calc(var(--compare-handle) * 0.6);
+		aspect-ratio: 1;
+		translate: -50% -50%;
+		border-radius: 50%;
+		background: var(--so-color-disc, var(--so-color-inverse));
+		color: var(--so-color-on-disc, var(--so-color-on-inverse));
+		box-shadow: 0 0 0 var(--so-space-detail-ring, 6px) var(--compare-ground);
+	}
+	.compare__handle:where(:dir(rtl)) { translate: 50% -50%; }
+	:where(.compare--tone-inverse) .compare__handle { background: var(--so-color-accent); color: var(--so-color-inverse); }
+	:where(.compare__handle) svg { display: block; width: 1.25rem; height: 1.25rem; }
+	:where(.compare__slider:has(:focus-visible)) .compare__handle { outline: 2px solid var(--so-color-focus); outline-offset: calc(var(--so-space-detail-ring, 6px) + 2px); }
+	:where(.compare--tone-inverse .compare__slider:has(:focus-visible)) .compare__handle { outline-color: var(--so-color-accent); }
+	@media (forced-colors: active) {
+		:where(.compare__slider:has(:focus-visible)) .compare__handle { outline-color: Highlight; }
 	}
 </style>

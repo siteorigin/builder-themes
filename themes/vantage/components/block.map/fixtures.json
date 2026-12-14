@@ -14,10 +14,29 @@
 		}
 	},
 	"caption-above": {
-		"props": { "captionAlign": "center" },
-		"variants": { "layout": "above" }
+		"props": {
+			"captionAlign": "center"
+		},
+		"variants": {
+			"layout": "above"
+		}
 	},
 	"caption-beside": {
-		"variants": { "layout": "beside" }
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"morrow-shop": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Morrow Cycle Co., 14 Canal Street, Manchester",
+			"title": "Morrow Cycle Co. on Canal Street",
+			"caption": "Park on Canal Street after 18:00; bikes can be left in the yard behind the shop.",
+			"latitude": "53.4776",
+			"longitude": "-2.2374"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

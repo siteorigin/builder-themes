@@ -302,5 +302,258 @@
 			"lead": "",
 			"plans": []
 		}
+	},
+	"foldwell-books": {
+		"props": {
+			"eyebrow": "Book printing",
+			"heading": "Three ways to bind a short run",
+			"lead": "Prices for 100 copies of a 120-page A5 book from your PDF. Fewer or more copies, or a different size, and we quote within a day.",
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Paperback",
+					"pricePrefix": "From",
+					"price": "£6.40",
+					"period": "per copy",
+					"priceNote": "",
+					"description": "Perfect bound with a printed card cover. Ready in eight working days.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Uncoated or silk paper"
+									}
+								],
+								[
+									{
+										"text": "Matt or gloss laminated cover"
+									}
+								],
+								[
+									{
+										"text": "A printed proof before the run"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a quote",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Sewn softcover",
+					"pricePrefix": "From",
+					"price": "£9.10",
+					"period": "per copy",
+					"priceNote": "Plus VAT and delivery",
+					"description": "Sections sewn by hand, so the book opens flat and lasts.",
+					"badge": "Our suggestion",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sewn sections that open flat"
+									}
+								],
+								[
+									{
+										"text": "French flaps on request"
+									}
+								],
+								[
+									{
+										"text": "Uncoated or silk paper"
+									}
+								],
+								[
+									{
+										"text": "A printed proof before the run"
+									}
+								],
+								[
+									{
+										"text": "Ready in ten working days"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a quote",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Special editions",
+					"pricePrefix": "",
+					"price": "Quote on request",
+					"period": "",
+					"priceNote": "",
+					"description": "Cloth case bindings, foil titles, slipcases and numbered runs.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Bound by hand in the bindery"
+									}
+								],
+								[
+									{
+										"text": "A sample binding to approve"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to the bindery",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"kestrel-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Sound for the room you have",
+			"lead": "Hire rates per day, delivered, set up and collected within 30 miles.",
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Small room",
+					"pricePrefix": "",
+					"price": "£85",
+					"period": "per day",
+					"priceNote": "",
+					"description": "Up to 60 people: talks, quiz nights, a first dance.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two powered speakers on stands"
+									}
+								],
+								[
+									{
+										"text": "Four-channel mixer"
+									}
+								],
+								[
+									{
+										"text": "One wireless microphone"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Check dates",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Village hall",
+					"pricePrefix": "",
+					"price": "£160",
+					"period": "per day",
+					"priceNote": "Engineer for the evening from £120",
+					"description": "Up to 200 people: receptions, bands and ceilidhs.",
+					"badge": "Recommended for halls",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two tops and a subwoofer"
+									}
+								],
+								[
+									{
+										"text": "Twelve-channel desk"
+									}
+								],
+								[
+									{
+										"text": "Two wireless microphones"
+									}
+								],
+								[
+									{
+										"text": "DI boxes and stands"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Check dates",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Outdoor stage",
+					"pricePrefix": "From",
+					"price": "£1,240",
+					"period": "per day",
+					"priceNote": "",
+					"description": "Staging, lighting and a crew of two for a field event.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "6 × 4 m covered stage"
+									}
+								],
+								[
+									{
+										"text": "Line array and monitors"
+									}
+								],
+								[
+									{
+										"text": "Two crew for the day"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Check dates",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
 	}
 }

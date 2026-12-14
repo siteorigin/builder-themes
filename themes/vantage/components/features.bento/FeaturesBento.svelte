@@ -1,5 +1,9 @@
 <script>
-	/** A featured item followed by the other cards in reading order, with or without their pictures. */
+	/**
+	 * Vantage's tiles: a featured item, two columns wide and two cards tall, then the other cards in reading order.
+	 * The tiles are square-cornered and a gutter apart, every other one on a ground of mist and the rest on the page's
+	 * ground inside a hairline. Pictures run to a tile's edges. The featured tile can be dark instead.
+	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -12,9 +16,9 @@
 		featured = {
 			title: 'The featured item',
 			description: 'A few sentences about the item that leads the grid.',
-			image: { src: null, alt: '' },
+			image: { assetId: null, alt: '' },
 			linkLabel: '',
-			link: null
+			link: { type: 'none', target: '' }
 		},
 		items,
 		featuredTone = 'default',
@@ -67,7 +71,7 @@
 		{#if showFeature || has(items)}
 			<ul class={['bento__grid', so_o?.grid]}>
 				{#if showFeature}
-					<li class={['bento__featured', featuredTone === 'brand' && 'bento__featured--tone-brand', so_o?.featured]}>
+					<li class={['bento__featured', featuredTone === 'brand' && (variant_tone === 'inverse' ? 'bento__featured--light so-surface' : 'bento__featured--tone-inverse'), so_o?.featured]}>
 						{#if hasWords}
 							<div class={['bento__body', so_o?.featuredBody]}>
 								{#if has(featured?.title)}
@@ -119,21 +123,95 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Two kinds of tile, square-cornered and a gutter apart: one on a ground of mist (the featured tile and every other
+	 * card) and one on the page's ground inside a hairline. On a mist section the two swap, so each still shows.
 	 */
-	:where(.bento--tone-default) {
-		background-color: var(--so-color-background);
+	.bento {
+		--bento-ground: var(--so-color-background);
+		--bento-fill: var(--so-color-surface-alt);
+		--bento-rule: var(--so-color-border);
+		align-content: center;
+		background-color: var(--bento-ground);
 		color: var(--so-color-text);
+		padding-block: var(--so-space-section);
 	}
-	:where(.bento--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.bento--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.bento:where(.bento--tone-muted) { --bento-ground: var(--so-color-surface-alt); --bento-fill: var(--so-color-background); }
+	.bento:where(.bento--tone-inverse) {
+		--bento-ground: var(--so-color-inverse);
+		--bento-fill: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--bento-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
 		color: var(--so-color-on-inverse);
+	}
+	.bento__inner {
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The opening. */
+	.bento__intro { display: flex; flex-direction: column; gap: var(--so-space-md); margin-block-end: var(--so-space-2xl); }
+	.bento__eyebrow { margin: 0; color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
+	:where(.bento--tone-inverse) .bento__eyebrow { color: var(--so-color-accent); }
+	.bento__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.bento__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+
+	/* The grid: one column on a phone, two on a tablet, three from a laptop up. */
+	.bento__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-auto-flow: row dense;
+		gap: var(--so-grid-gutter);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1024px) {
+		.bento__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		:where(.bento--layout-paired) .bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+
+	/* A tile: its words padded, its picture out to its edges. */
+	.bento__featured, .bento__card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+	.bento__card { box-shadow: inset 0 0 0 1px var(--bento-rule); }
+	.bento__featured, .bento__card:where(:nth-child(odd)) { background: var(--bento-fill); box-shadow: none; }
+	.bento__featured:where(:only-child) { grid-column: 1 / -1; }
+	/* The dark featured tile; on a dark section it turns light instead. The base stylesheet colours their links. */
+	.bento__featured:where(.bento__featured--tone-inverse) { background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	.bento__featured:where(.bento__featured--light) { background: var(--so-color-background); color: var(--so-color-text); }
+	.bento__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-sm); padding: var(--so-space-xl); }
+	.bento__title { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
+	:where(.bento__featured) .bento__title { max-width: 16em; font-family: var(--so-text-h2-family); font-size: calc(var(--so-text-h2-size) * 0.8); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+	.bento__text { margin: 0; max-width: 36em; text-wrap: pretty; }
+	:global(.bento__link) { margin-block-start: var(--so-space-xs); }
+	.bento__frame { min-height: 0; overflow: hidden; }
+	:where(.bento--pictures-before) .bento__frame { order: -1; }
+	:where(.bento--pictures-after) .bento__frame { margin-block-start: auto; }
+	:global(.bento__card-image), :global(.bento__featured-image) { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--so-radius-picture, 0); }
+	:global(.bento__card-image) { aspect-ratio: 16 / 9; }
+	:where(.bento--shape-landscape) :global(.bento__card-image) { aspect-ratio: 4 / 3; }
+	:where(.bento--shape-square) :global(.bento__card-image) { aspect-ratio: 1; }
+	:where(.bento--shape-portrait) :global(.bento__card-image) { aspect-ratio: 4 / 5; }
+	:global(.bento__featured-image) { aspect-ratio: 4 / 3; }
+
+	/* Featured first, or at the end: two columns wide and two cards tall, its picture filling what its words leave. */
+	@media (min-width: 768px) {
+		:where(.bento--layout-default, .bento--layout-featured-end, .bento--layout-banner) .bento__featured { grid-column: 1 / -1; }
+	}
+	@media (min-width: 1024px) {
+		:where(.bento--layout-default) .bento__featured { grid-column: 1 / span 2; grid-row: span 2; }
+		:where(.bento--layout-featured-end) .bento__featured { grid-column: 2 / span 2; grid-row: span 2; }
+		:where(.bento--layout-default, .bento--layout-featured-end) :where(.bento__featured) > .bento__frame { flex: 1 1 auto; }
+		:where(.bento--layout-default, .bento--layout-featured-end) :global(.bento__featured-image) { aspect-ratio: auto; min-height: 16rem; }
+	}
+
+	/* Featured band above: across the grid, its words beside its picture. */
+	@media (min-width: 768px) {
+		:where(.bento--layout-banner) .bento__featured { flex-direction: row; align-items: stretch; }
+		:where(.bento--layout-banner) :where(.bento__featured) > .bento__body { flex: 5 1 0; justify-content: center; padding-block: var(--so-space-2xl); }
+		:where(.bento--layout-banner) :where(.bento__featured) > .bento__frame { flex: 7 1 0; margin: 0; }
+		:where(.bento--layout-banner) :global(.bento__featured-image) { aspect-ratio: auto; min-height: 20rem; }
 	}
 </style>

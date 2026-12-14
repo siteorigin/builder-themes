@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Product price, plain: the price of the options chosen in the Product details section around it, with the regular
-	 * price struck through beside it while they are on sale (unless that is turned off). Outside that section it tells
-	 * the editor where it belongs and shows visitors nothing. It keeps the contract and carries no design: redesign it in
-	 * the theme's own language.
+	 * Product price: the price of the options chosen in the Product details section around it, with the regular price
+	 * struck through beside it while they are on sale (unless that is turned off). Outside that section it tells the editor
+	 * where it belongs and shows visitors nothing. In Vantage's dress: the price in Vantage's figures face with tabular
+	 * digits, semibold, at body, lead or large size, the regular price quiet beside it.
 	 */
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopPrice from '../runtime/ShopPrice.svelte';
@@ -27,3 +27,28 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	.product-price {
+		min-width: 0;
+	}
+	.product-price:where(.product-price--size-lead) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	.product-price:where(.product-price--size-large) {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	@scope (.product-price) {
+		/* Figures to compare: Vantage's figures face, each digit the same width. */
+		:scope :global(:where(.shop-price)) {
+			font-family: var(--so-font-figures, var(--so-font-body));
+			font-variant-numeric: tabular-nums;
+		}
+		:scope :global(:where(.shop-price__was)) {
+			color: var(--product-price-quiet, var(--so-color-muted));
+		}
+	}
+</style>

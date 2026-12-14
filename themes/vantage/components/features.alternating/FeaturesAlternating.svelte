@@ -1,5 +1,10 @@
 <script>
-	/** Place pictures in reading order, alternating or on one side of the site's grid. */
+	/**
+	 * Offers told in pictures, one row each: the words on the site's grid and the photograph running out to the window's
+	 * edge on the other side, alternating or on one side. Where a row has a close-up (or a short fact), a small circle
+	 * sits on the picture's inner edge, half on the picture and half on the page; without one there is no circle and no
+	 * room kept for it.
+	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -64,9 +69,12 @@
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item (item.id)}
 					{#if so_editing || has(item.image) || has(item.title) || has(item.eyebrow) || has(item.text) || (has(item.linkLabel) && has(item.link))}
+						{@const pictured = has(item.image) || so_editing}
+						{@const detailed = pictured && (has(item.detail) || has(item.fact))}
 						<li class={[
 							'alternating__row',
 							`alternating__row--frame-${alignment(item.side)}`,
+							detailed && 'alternating__row--detailed',
 							so_o?.row, so_oi?.[item.id]?.row
 						]}>
 							{#if has(item.title) || has(item.eyebrow) || has(item.text) || (has(item.linkLabel) && (has(item.link) || so_editing))}
@@ -85,12 +93,21 @@
 									{/if}
 								</div>
 							{/if}
-							{#if has(item.image) || so_editing}
+							{#if pictured}
 								<figure class={['alternating__frame', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
 									<div class="alternating__crop">
-										<SoImage image={item.image} sizes="auto, (min-width: 1024px) 700px, 100vw" fallbackAlt=""
+										<SoImage image={item.image} sizes={variant_layout === 'stack' ? '100vw' : 'auto, (min-width: 1280px) 760px, (min-width: 768px) 62vw, 100vw'} fallbackAlt=""
 											class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 									</div>
+									{#if detailed}
+										{#if has(item.detail)}
+											<div class={['alternating__detail', so_o?.rowDetail, so_oi?.[item.id]?.rowDetail]}>
+												<SoImage image={item.detail} sizes="6rem" class="alternating__detail-image" />
+											</div>
+										{:else}
+											<p data-so-text={so_text?.('items.fact', item.id)} class={['alternating__detail', 'alternating__detail--fact', so_o?.rowDetail, so_oi?.[item.id]?.rowDetail]}>{item.fact}</p>
+										{/if}
+									{/if}
 									{#if has(item.caption)}
 										<figcaption class={['alternating__caption', so_o?.rowCaption, so_oi?.[item.id]?.rowCaption]} data-so-text={so_text?.('items.caption', item.id)}>{item.caption}</figcaption>
 									{/if}
@@ -106,41 +123,199 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * The section is the measure for its own layout (a container), so a row lays out the same in a narrow slot as on a
+	 * narrow screen, and a picture can reach the window's edge: the page gutter, or the margin beside the content width
+	 * on a wide window. The circle's ring is the ground's colour, so it reads as cut from the page.
 	 */
-	:where(.alternating--tone-default) {
-		background-color: var(--so-color-background);
+	.alternating {
+		--alternating-ground: var(--so-color-background);
+		--alternating-mount: var(--so-color-surface-alt);
+		--alternating-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
+		--alternating-ring: var(--so-space-detail-ring, 6px);
+		--alternating-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
+		container: alternating / inline-size;
+		align-content: center;
+		padding-block: var(--so-space-section);
+		background-color: var(--alternating-ground);
 		color: var(--so-color-text);
 	}
-	:where(.alternating--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.alternating--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.alternating:where(.alternating--tone-muted) { --alternating-ground: var(--so-color-surface-alt); --alternating-mount: var(--so-color-background); }
+	.alternating:where(.alternating--tone-inverse) {
+		--alternating-ground: var(--so-color-inverse);
+		--alternating-mount: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Rows' split: how many of twelve columns each row's copy takes beside its picture. Plainly: side by side from
-	 * tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.alternating__rows) {
-		--alternating-split: 5;
+	.alternating__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	@media (min-width: 768px) {
-		:where(.alternating__row) {
-			display: flex;
-		}
-		:where(.alternating__row > .alternating__copy) {
-			flex: var(--alternating-split) 1 0;
-			min-width: 0;
-		}
-		:where(.alternating__row > .alternating__frame) {
-			flex: calc(12 - var(--alternating-split)) 1 0;
-			min-width: 0;
-		}
+	:where(.alternating--opening) .alternating__inner { gap: var(--so-space-xl); }
+
+	/* The opening: label, heading and a sentence on the reading measure. */
+	.alternating__intro { display: flex; flex-direction: column; gap: var(--so-space-md); max-width: var(--so-container-reading); }
+	.alternating__eyebrow, .alternating__row-eyebrow {
+		margin: 0;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.alternating--tone-inverse) :is(.alternating__eyebrow, .alternating__row-eyebrow) { color: var(--so-color-accent); }
+	.alternating__eyebrow { margin-block-end: calc(-1 * var(--so-space-xs)); }
+	.alternating__heading {
+		margin: 0;
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	:where(.alternating--opening) .alternating__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.alternating__lead {
+		margin: 0;
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		text-wrap: pretty;
+	}
+
+	/* The rows. */
+	.alternating__rows {
+		--alternating-split: 5;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-3xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.alternating__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		row-gap: var(--so-space-xl);
+	}
+	.alternating__row:where(.alternating__row--detailed) { row-gap: calc(var(--alternating-disc) / 2 + var(--so-space-lg)); }
+	.alternating__copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-sm); min-width: 0; }
+	.alternating__row-eyebrow { margin-block-end: calc(-1 * var(--so-space-2xs)); }
+	.alternating__title {
+		margin: 0;
+		max-width: 20em;
+		font-family: var(--so-text-h3-family);
+		font-size: calc(var(--so-text-h3-size) * 1.25);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.alternating__text { margin: 0; max-width: 34em; text-wrap: pretty; }
+	:global(.alternating__link) { margin-block-start: var(--so-space-xs); }
+
+	/* The picture: square-cornered, out to the window's edge; stacked, across the window. */
+	.alternating__frame {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+		margin: 0;
+		margin-inline: calc(-1 * var(--alternating-edge));
+	}
+	.alternating__frame:where(.alternating--picture-first *) { order: -1; }
+	.alternating__crop { grid-area: 1 / 1; overflow: hidden; border-radius: var(--so-radius-picture, 0); }
+	:where(.alternating__crop) :global(.alternating__picture) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+	:where(.alternating--shape-square .alternating__crop) :global(.alternating__picture) { aspect-ratio: 1; }
+	:where(.alternating--shape-wide .alternating__crop) :global(.alternating__picture) { aspect-ratio: 16 / 9; }
+	:where(.alternating--shape-portrait .alternating__crop) :global(.alternating__picture) { aspect-ratio: 4 / 5; }
+	:where(.alternating--shape-natural .alternating__crop) :global(.alternating__picture) { aspect-ratio: auto; object-fit: contain; }
+	:where(.alternating--layout-stack.alternating--shape-default .alternating__crop) :global(.alternating__picture) { aspect-ratio: 21 / 9; }
+	/* On a mist mount: the picture inset in a ground that runs on to the window's edge. Within the columns: no further. */
+	.alternating__frame:where(.alternating--mount-all *) { padding: var(--so-space-xl); background: var(--alternating-mount); }
+	.alternating__frame:where(.alternating--mount-plain *) { margin-inline: 0; }
+	.alternating__caption {
+		grid-area: 2 / 1;
+		margin-block-start: var(--so-space-xs);
+		padding-inline: var(--alternating-edge);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	:where(.alternating--tone-inverse) .alternating__caption { color: color-mix(in srgb, currentColor 78%, transparent); }
+	.alternating__caption:where(.alternating--mount-all *, .alternating--mount-plain *) { padding-inline: 0; }
+
+	/* The circle: on the picture's edge nearest the words. Stacked, at the end of the content's width. */
+	.alternating__detail {
+		position: relative;
+		z-index: 1;
+		grid-area: 1 / 1;
+		align-self: start;
+		justify-self: end;
+		width: var(--alternating-disc);
+		aspect-ratio: 1;
+		margin-block: calc(var(--alternating-disc) / -2) 0;
+		margin-inline: 0 var(--alternating-edge);
+		overflow: hidden;
+		border-radius: 50%;
+		box-shadow: 0 0 0 var(--alternating-ring) var(--alternating-ground);
+	}
+	.alternating__detail:where(.alternating--picture-first *) { align-self: end; margin-block: 0 calc(var(--alternating-disc) / -2); }
+	.alternating__detail:where(.alternating--mount-all *, .alternating--mount-plain *) { margin-inline-end: var(--so-space-lg); }
+	:global(.alternating__detail-image) { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.alternating__detail:where(.alternating__detail--fact) {
+		display: grid;
+		place-items: center;
+		padding: calc(var(--alternating-disc) * 0.12);
+		background: var(--so-color-disc, var(--so-color-inverse));
+		color: var(--so-color-on-disc, var(--so-color-on-inverse));
+		font-family: var(--so-font-display);
+		font-size: calc(var(--alternating-disc) * 0.22);
+		font-weight: var(--so-text-turn-weight, 750);
+		line-height: 1;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+	:where(.alternating--tone-inverse) .alternating__detail--fact { background: var(--so-color-accent); color: var(--so-color-inverse); }
+	.alternating__caption:where(.alternating--picture-first .alternating__row--detailed *) { padding-inline-end: calc(var(--alternating-edge) + var(--alternating-disc) + var(--so-space-md)); }
+	:where(.alternating--layout-stack) .alternating__copy { max-width: var(--so-container-reading); }
+
+	/* Side by side, from tablet: the words on their share of twelve columns, the picture across the rest and on out to
+	   the window's edge. A flipped row puts the picture at the start. */
+	@container alternating (min-width: 768px) {
+		.alternating__row:where(:not(.alternating--layout-stack *)) { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+		.alternating__copy:where(:not(.alternating--layout-stack *)) { grid-row: 1; grid-column: 1 / span var(--alternating-split); padding-inline-end: var(--so-space-xl); }
+		.alternating__frame:where(:not(.alternating--layout-stack *)) { grid-row: 1; grid-column: calc(var(--alternating-split) + 1) / -1; margin-inline: 0 calc(-1 * var(--alternating-edge)); }
+		.alternating__copy:where(.alternating__row--frame-start > *, .alternating__row--frame-auto:nth-child(even of :has(.alternating__frame)) > *) { grid-column: calc(13 - var(--alternating-split)) / -1; padding-inline: var(--so-space-xl) 0; }
+		.alternating__frame:where(.alternating__row--frame-start > *, .alternating__row--frame-auto:nth-child(even of :has(.alternating__frame)) > *) { grid-column: 1 / calc(13 - var(--alternating-split)); margin-inline: calc(-1 * var(--alternating-edge)) 0; }
+		.alternating__frame:where(.alternating--mount-plain *) { margin-inline: 0; }
+		.alternating__copy:where(:only-child) { grid-column: 1 / -1; padding-inline: 0; }
+		.alternating__frame:where(:only-child) { grid-column: 1 / -1; }
+		.alternating__frame:where(.alternating--mount-all:not(.alternating--layout-stack) *) { align-self: stretch; align-content: center; }
+		.alternating__caption:where(.alternating:not(.alternating--layout-stack, .alternating--mount-all, .alternating--mount-plain) *) { padding-inline: 0 var(--alternating-edge); }
+		.alternating__caption:where(.alternating__row--frame-start *, .alternating__row--frame-auto:nth-child(even of :has(.alternating__frame)) *) { padding-inline: var(--alternating-edge) 0; }
+		.alternating__caption:where(.alternating--picture-first:not(.alternating--layout-stack) .alternating__row--detailed *) { padding-inline-end: 0; }
+
+		/* Beside the words the circle crosses the picture's inner edge, low on it, and the words keep clear of its half. */
+		.alternating__detail:where(:not(.alternating--layout-stack *)) { align-self: end; justify-self: start; margin-block: 0 var(--so-space-2xl); margin-inline: calc(var(--alternating-disc) / -2) 0; }
+		.alternating__detail:where(.alternating__row--frame-start *, .alternating__row--frame-auto:nth-child(even of :has(.alternating__frame)) *) { justify-self: end; margin-inline: 0 calc(var(--alternating-disc) / -2); }
+		.alternating__copy:where(.alternating__row--detailed:not(.alternating--layout-stack *) > *) { padding-inline-end: calc(var(--alternating-disc) / 2 + var(--so-space-xl)); }
+		.alternating__copy:where(.alternating__row--detailed:is(.alternating__row--frame-start, .alternating__row--frame-auto:nth-child(even of :has(.alternating__frame))):not(.alternating--layout-stack *) > *) { padding-inline: calc(var(--alternating-disc) / 2 + var(--so-space-xl)) 0; }
 	}
 </style>

@@ -1,10 +1,9 @@
 <script>
 	/**
-	 * Product gallery, plain: the pictures of the product in the Product details section around it, the main one
-	 * following the options chosen, then its thumbnails (unless they are turned off) to show another. Where the
-	 * thumbnails sit (below or beside) is a modifier class for the theme to design. Outside that section it tells the
-	 * editor where it belongs and shows visitors nothing. It keeps the contract and carries no design: redesign it in
-	 * the theme's own language.
+	 * Product gallery: the pictures of the product in the Product details section around it, the main one following the
+	 * options chosen, then its thumbnails (unless they are turned off) to show another. In Vantage's dress: the picture
+	 * square-cornered on mist, the thumbnails as small 4 px-cornered squares below it or beside it, the one shown ringed in
+	 * the action colour.
 	 */
 	import ShopGallery from '../runtime/ShopGallery.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
@@ -30,3 +29,43 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	.product-gallery {
+		min-width: 0;
+	}
+	@scope (.product-gallery) {
+		/* The picture square-cornered, on mist where it does not fill its frame; thumbnails as small squares. */
+		:scope :global(:where(.shop-gallery__image)) {
+			border-radius: var(--so-radius-picture, 0);
+			background: var(--product-gallery-mat, var(--so-color-surface-alt));
+		}
+		:scope:where(.product-gallery--shape-portrait) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: 4 / 5;
+		}
+		:scope:where(.product-gallery--shape-landscape) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: 4 / 3;
+		}
+		:scope:where(.product-gallery--shape-wide) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: 16 / 9;
+		}
+		:scope:where(.product-gallery--shape-original) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: auto;
+		}
+		:scope:where(.product-gallery--fit-contain) :global(:where(.shop-gallery__image)) {
+			object-fit: contain;
+			padding: 6%;
+		}
+		:scope :global(:where(.shop-gallery__thumbnail)) {
+			width: 64px;
+			height: 64px;
+			border-color: transparent;
+			border-radius: var(--so-radius-md);
+			background: var(--product-gallery-mat, var(--so-color-surface-alt));
+		}
+		:scope :global(:where(.shop-gallery__thumbnail[aria-pressed='true'])) {
+			outline: 2px solid var(--so-surface-ink, var(--so-color-brand));
+			outline-offset: 2px;
+		}
+	}
+</style>

@@ -1,0 +1,142 @@
+/**
+ * Kestrel Event Hire, staging, sound and lighting for halls and fields, in After Hours. The opening sets the picture
+ * first beside the words, the faders close on its edge; what they hire is a directory, the packages are rows with their
+ * price on the edge, and the way a hire runs is four numbered steps. The visitor's first job is a quote for a date;
+ * the second is to see what a package includes.
+ */
+import type { SiteKit } from '@catalogue/content';
+import { kitPage, siteKit } from '@catalogue/content-dsl';
+import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages } from './shared';
+
+const EMAIL = 'bookings@kestrelhire.example';
+const PHONE = { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } };
+const NONE = { type: 'none', target: '' };
+const NO_IMAGE = { assetId: null, alt: '' };
+
+const HIRE = [
+  { title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', image: sampleImage('kestrel-staging', 'Two crew carrying aluminium truss across a field'), description: 'Level, skirted stage decks with steps and handrails, built on any floor or field.' },
+  { title: 'Sound', note: 'With an engineer', fact: '', image: sampleImage('kestrel-faders', 'A finger on a fader of a mixing desk'), description: 'Speakers, microphones and a desk for speeches, a band or a DJ, set up and run by us.' },
+  { title: 'Lighting', note: 'Warm or coloured', fact: '', image: NO_IMAGE, description: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.' },
+  { title: 'Power', note: 'Quiet generators', fact: '6 kW', image: NO_IMAGE, description: 'For a field or a barn with no supply, with every cable run safely and taped down.' }
+].map((item, i) => ({ id: `hire-${i + 1}`, icon: 'mic', linkLabel: '', link: NONE, ...item }));
+
+const PACKAGES = [
+            { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: '', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a desk', 'Festoon lights', 'Set up and collected'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
+            { id: 'k2', name: 'Wedding reception', pricePrefix: 'from', price: '$1,200', period: '', priceNote: '', description: 'Speeches, a first dance and a band or DJ.', badge: '', features: bullets('Sound for speeches and a band', 'Warm lighting for the room', 'An engineer all evening'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
+            { id: 'k3', name: 'Outdoor stage', pricePrefix: 'from', price: '$2,400', period: '', priceNote: '', description: 'A stage in a field for a fair or a festival.', badge: '', features: bullets('A 6 by 4 m covered stage', 'Sound and lighting', 'Power and a crew of three'), actionLabel: 'Check a date', actionLink: pageLink('quote') }
+];
+
+export const KESTREL_KIT: SiteKit = siteKit(
+  {
+    id: 'kestrel-hire',
+    name: 'Kestrel Event Hire',
+    description: 'Staging, sound, lighting and power for hire, with packages for a hall party, a wedding and an outdoor stage, how a hire runs, the questions people ask and a quote form.',
+    siteTypes: ['business', 'hospitality'],
+    tags: ['event hire', 'staging', 'sound', 'lighting', 'av', 'weddings', 'events', 'equipment hire', 'quote'],
+    sampleSiteName: 'Kestrel Event Hire',
+    siteDescription: '{siteName} hires staging, sound and lighting for halls and fields, set up and run by its own crew.',
+    variation: 'after-hours',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: staging, sound and lighting, set up and run by our crew.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'The stage, the sound, the light.',
+          turn: 'Set up by nine.',
+          lead: 'We bring staging, sound and lighting to village halls, marquees and fields, build it before your guests arrive and take it away when they’ve gone.',
+          primaryLabel: 'Check a date',
+          primaryLink: pageLink('quote'),
+          secondaryLabel: 'See the packages',
+          secondaryLink: pageLink('packages'),
+          image: sampleImage('kestrel-horizon'),
+          detail: sampleImage('kestrel-faders'),
+          pictureFormat: 'beside-start'
+        }),
+        b.place('features.grid', { eyebrow: '', heading: 'What we hire', lead: 'Everything comes with the people to set it up and run it.', items: HIRE }),
+        b.place('pricing.plans', {
+          eyebrow: '',
+          heading: 'Three packages',
+          lead: 'Prices are from, for a venue within 30 miles. We quote every event for its date and place.',
+          plans: PACKAGES
+        }, muted),
+        b.place('content.steps', {
+          eyebrow: '',
+          heading: 'How a hire runs',
+          lead: '',
+          markerStyle: 'number',
+          steps: [
+            { id: 's1', icon: 'calendar', title: 'Tell us the date', description: 'And the place, the number of guests and what is happening.', timing: '', linkLabel: '', link: NONE },
+            { id: 's2', icon: 'map', title: 'We visit', description: 'For anything outdoors, we walk the site with you first.', timing: '', linkLabel: '', link: NONE },
+            { id: 's3', icon: 'truck', title: 'We build', description: 'Arriving early enough to test everything before your guests.', timing: '', linkLabel: '', link: NONE },
+            { id: 's4', icon: 'moon', title: 'We clear', description: 'The same night, or first thing in the morning.', timing: '', linkLabel: '', link: NONE }
+          ],
+          actionLabel: '',
+          actionLink: NONE
+        }),
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Got a date and a place?',
+          turn: 'We’ll tell you what it needs.',
+          lead: 'A price within two working days, and a call if anything about the site needs a look first.',
+          primaryLabel: 'Check a date',
+          primaryLink: pageLink('quote'),
+          secondaryLabel: '',
+          secondaryLink: NONE
+        }, muted)
+      ]),
+      kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Staging, sound, lighting and power from {siteName}.' }, (b) => [
+        intro(b, { heading: 'What we hire', lead: 'Every item is delivered, set up and collected by our crew.' }),
+        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE }),
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Before you book',
+          lead: '',
+          items: faqs(
+            ['How far do you travel?', 'Anywhere within 60 miles. Within 30 miles the delivery is in the price.'],
+            ['What if it rains?', 'Our outdoor stage is covered and our cables are rated for outdoor use. We’ll talk through the plan for wet weather when we visit.'],
+            ['Do you need power at the venue?', 'For a hall, a normal socket is enough for the smaller packages. For a field we bring a quiet generator.']
+          )
+        }, muted)
+      ]),
+      kitPage({ key: 'packages', title: 'Packages', route: '/packages/', description: 'Packages and prices from {siteName}.' }, (b) => [
+        intro(b, { heading: 'Packages', lead: 'Starting points, priced from. Every event is quoted for its own date and place.' }),
+        b.place('pricing.plans', { eyebrow: '', heading: '', lead: '', plans: PACKAGES })
+      ]),
+      kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', description: 'Ask {siteName} whether a date is free and what it costs.' }, (b) => [
+        intro(b, { heading: 'Check a date', lead: 'Tell us about the event. We’ll reply with whether we’re free and a price.' }),
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'The event',
+          lead: '',
+          fields: [
+            field('Your name', 'name', 'text', { required: true }),
+            field('Email', 'email', 'email', { required: true }),
+            field('Phone', 'phone', 'tel'),
+            field('Date', 'date', 'date', { required: true }),
+            field('Where is it?', 'venue', 'text', { required: true }),
+            field('What do you need?', 'needs', 'select', { options: choices('Hall party', 'Wedding reception', 'Outdoor stage', 'Something else') }),
+            field('Tell us more', 'message', 'textarea', { hint: 'Number of guests, a band or a DJ, indoors or out.' })
+          ],
+          submitLabel: 'Check the date',
+          successMessage: 'Thank you. We’ll reply within two working days.',
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this event. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
+        }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Or talk to us',
+          lead: '',
+          items: [
+            { id: 'c1', icon: 'phone', label: 'Phone', value: PHONE.label, link: PHONE.link },
+            { id: 'c2', icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
+          ],
+          actionLabel: '',
+          actionLink: NONE
+        }, muted)
+      ]),
+      ...visitorPages({ search: 'Find a piece of kit, a package or an answer.', purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })
+    ]
+  },
+  {
+    header: header('Staging, sound and lighting hire, set up and run by our crew.', 'Check a date', 'quote'),
+    footer: footer({ tagline: 'Set up by nine.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
+  }
+);

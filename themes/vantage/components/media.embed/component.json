@@ -151,6 +151,14 @@
 			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens.",
 			"group": "Embed"
 		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 240,
+			"group": "Embed",
+			"description": "A line in small print under the frame: what it is for, or another way to reach you."
+		},
 		"inset": {
 			"type": "boolean",
 			"label": "Padded frame",
@@ -197,7 +205,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"caption"
 	],
 	"parts": {
 		"root": {
@@ -298,6 +307,15 @@
 				"paddingInline",
 				"radius",
 				"border"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},

@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"description": "Plans as rows of a directory: each plan's name and description on a column of mist, its price in a disc on the column's edge (action blue for the recommended plan), what it includes and its action beside it. There is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -377,16 +377,16 @@
 													"text": {
 														"$item": "period"
 													}
-												},
-												{
-													"kind": "text",
-													"id": "md-price-note",
-													"tag": "span",
-													"text": {
-														"$item": "priceNote"
-													}
 												}
 											]
+										},
+										{
+											"kind": "text",
+											"id": "md-price-note",
+											"tag": "p",
+											"text": {
+												"$item": "priceNote"
+											}
 										},
 										{
 											"kind": "rich",

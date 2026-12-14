@@ -130,5 +130,109 @@
 			"lead": "A sentence or two that introduces this section.",
 			"slides": []
 		}
+	},
+	"kestrel-jobs": {
+		"props": {
+			"eyebrow": "Recent jobs",
+			"heading": "Rooms we have set up this year",
+			"lead": "Sound, light and staging for halls, marquees and warehouses, delivered and run by our own crew.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:kestrel-horizon",
+						"alt": ""
+					},
+					"caption": "A warehouse launch: low stage, lighting rig and PA for 300",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:kestrel-hall",
+						"alt": ""
+					},
+					"caption": "A village hall wedding reception with festoon lights",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:kestrel-staging",
+						"alt": ""
+					},
+					"caption": "Truss going up beside a marquee for a summer fête",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:kestrel-faders",
+						"alt": ""
+					},
+					"caption": "Front-of-house desk for a charity concert",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"saturday-one-inverse": {
+		"props": {
+			"heading": "A term at the Saturday School",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:saturday-horizon",
+						"alt": ""
+					},
+					"caption": "Saturday morning: pottery and painting for all ages around one long table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:saturday-painting",
+						"alt": ""
+					},
+					"caption": "Evening watercolour for adults, Thursdays through the spring term",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:saturday-garden",
+						"alt": ""
+					},
+					"caption": "The school garden, where the summer drawing class meets",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "one-column",
+			"tone": "inverse"
+		}
 	}
 }

@@ -48,5 +48,27 @@
 			],
 			"transcriptLabel": "Read the transcript"
 		}
+	},
+	"common-tongue-card": {
+		"props": {
+			"title": "A sample of our French interpreting",
+			"artist": "Common Tongue, recorded at a trade fair",
+			"audio": {
+				"src": "https://example.com/sample.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Interpreter: Good morning, and welcome to the stand."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "card"
+		}
 	}
 }

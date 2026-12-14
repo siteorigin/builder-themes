@@ -33,5 +33,12 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"kestrel-hire-search": {
+		"props": {
+			"heading": "Find kit to hire",
+			"lead": "Search the lighting, sound and staging we deliver across the region.",
+			"placeholder": "Uplighters, lecterns, PA…"
+		}
 	}
 }

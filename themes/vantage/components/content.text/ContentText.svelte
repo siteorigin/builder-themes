@@ -1,5 +1,10 @@
 <script>
-	/** A text section or a letter. A WordPress import can supply the body alone. */
+	/**
+	 * Vantage's text section: prose on the reading width, with its heading beside it at the start of the row (or above
+	 * it, or kept in view while the text scrolls). Reading column keeps the heading and text together on the reading
+	 * width; Letter sets the text on a white sheet in a mist band, its greeting large and its sign-off under it. A
+	 * WordPress import can supply the body alone.
+	 */
 	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -60,46 +65,89 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.text--tone-default) {
+	.text {
+		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.text--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.text--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:where(.text--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
-	/*
-	 * The Container's split, outside the stacked layout: how many of twelve columns the heading takes beside the text.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.text__inner) {
+	.text:where(.text--tone-muted, .text--tone-card) { background-color: var(--so-color-surface-alt); }
+	.text:where(.text--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.text__inner {
 		--text-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg) var(--so-space-2xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
+	/* Paper: the column on a white sheet inside the mist band, square-cornered, no shadow. */
+	.text__inner:where(.text--tone-card > *) {
+		max-width: min(calc(var(--so-container-reading) + 2 * var(--so-space-2xl)), calc(100% - 2 * var(--so-container-gutter)));
+		padding: var(--so-space-2xl);
+		background-color: var(--so-color-surface);
+	}
+	@media (max-width: 767.98px) {
+		.text__inner:where(.text--tone-card > *) { padding: var(--so-space-xl) var(--so-space-lg); }
+	}
+
+	.text__intro, .text__content { min-width: 0; }
+	.text__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-lg); max-width: var(--so-container-reading); }
+	.text__eyebrow {
+		margin: 0 0 var(--so-space-xs);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.text__heading {
+		margin: 0;
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.text__opening {
+		margin: var(--so-space-md) 0 0;
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: pretty;
+	}
+	:global(.text__body) { width: 100%; }
+	.text__signature { margin: 0; font-weight: 600; white-space: pre-line; }
+	:global(.text__action)::after { content: ' \2192'; }
+
+	/* Heading beside text, and kept in view: the heading takes its share of the row, the text the rest, up to the reading width. */
 	@media (min-width: 768px) {
-		:where(.text:is(.text--layout-default, .text--layout-pinned) .text__inner) {
-			display: flex;
-		}
-		:where(.text:is(.text--layout-default, .text--layout-pinned) .text__inner > .text__intro) {
-			flex: var(--text-split) 1 0;
-			min-width: 0;
-		}
-		:where(.text:is(.text--layout-default, .text--layout-pinned) .text__inner > .text__content) {
-			flex: calc(12 - var(--text-split)) 1 0;
-			min-width: 0;
-		}
+		.text__inner:where(.text--layout-default *, .text--layout-pinned *) { flex-direction: row; align-items: flex-start; }
+		:where(.text--layout-default, .text--layout-pinned) .text__intro { flex: var(--text-split) 1 0; }
+		:where(.text--layout-default, .text--layout-pinned) .text__content { flex: calc(12 - var(--text-split)) 1 0; }
+		:where(.text--layout-pinned) .text__intro { position: sticky; inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl)); }
 	}
+
+	/* Reading column: heading and text together on the reading width. */
+	.text__intro:where(.text--layout-reading *) { max-width: var(--so-container-reading); }
+
+	/* Letter: the greeting set large, the text under it, the sign-off at its foot. */
+	.text__inner:where(.text--layout-letter:not(.text--tone-card) > *) { max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter)); }
+	:where(.text--layout-letter) .text__opening {
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.text--layout-letter) .text__signature { margin-block-start: var(--so-space-sm); }
 </style>

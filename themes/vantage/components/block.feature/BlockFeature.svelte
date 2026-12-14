@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Feature card, plain: a picture, or an icon when there is none, then a title with an optional badge, a short
-	 * description and an optional link. Its tone is a modifier class for the theme to design, and it has nothing around
-	 * it for the column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Vantage's feature card: no box, a 2 px rule over it as on the directory's cards, then a square-cornered picture
+	 * (or an icon in action blue when there is none), the badge as a label over a Heading 3 title, a short description and
+	 * an optional text link. The soft and dark tones make it a padded panel of mist or charcoal, still square-cornered.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -52,22 +51,91 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.feature--tone-default) {
+	.feature {
+		--feature-mark: var(--so-surface-ink, var(--so-color-brand));
+		--feature-quiet: var(--so-color-muted);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 2px solid currentColor;
+	}
+	/* The card paints the page's own ground under it, so its link keeps the page's colours inside a darker section. */
+	.feature:where(.feature--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.feature--tone-muted) {
+	.feature:where(.feature--tone-muted) {
+		padding: var(--so-space-lg);
+		border-block-start: 0;
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.feature--tone-inverse) {
+	.feature:where(.feature--tone-inverse) {
+		--feature-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		padding: var(--so-space-lg);
+		border-block-start: 0;
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* A picture opens the card: the rule gives way to it. */
+	.feature:where(.feature--tone-default:has(> :global(.feature__image))) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+
+	:where(.feature) :global(.feature__image) {
+		order: -2;
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		margin-block-end: var(--so-space-xs);
+		border-radius: var(--so-radius-picture, 0);
+		object-fit: cover;
+	}
+	:where(.feature--tone-muted, .feature--tone-inverse) :global(.feature__image) {
+		width: calc(100% + 2 * var(--so-space-lg));
+		max-width: none;
+		margin-block-start: calc(-1 * var(--so-space-lg));
+		margin-inline: calc(-1 * var(--so-space-lg));
+	}
+	:where(.feature) :global(.feature__icon) {
+		order: -2;
+		width: 2rem;
+		height: 2rem;
+		margin-block-end: var(--so-space-2xs);
+		color: var(--feature-mark);
+	}
+	.feature__badge {
+		order: -1;
+		margin: 0;
+		color: var(--feature-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.feature__title {
+		max-width: 22em;
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.feature__description {
+		max-width: 34em;
+		margin: 0;
+		color: var(--feature-quiet);
+		text-wrap: pretty;
+	}
+	:where(.feature) :global(.feature__link) {
+		margin-block-start: var(--so-space-2xs);
 	}
 </style>

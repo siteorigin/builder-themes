@@ -1,9 +1,11 @@
 <script>
 	/**
-	 * Collection filters, plain: the sorting and Shopify's own filters, with their counts, of the collection the Product
-	 * grid around it shows, each turned on or off on its own, and a button to clear what is chosen. Outside a grid of a
-	 * collection it tells the editor where it belongs and shows visitors nothing. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Collection filters: the sorting and Shopify's own filters, with their counts, of the collection the Product grid
+	 * around it shows, each turned on or off on its own, and a button to clear what is chosen. Outside a grid of a
+	 * collection it tells the editor where it belongs and shows visitors nothing. In Vantage's dress: each group under a 2
+	 * px rule with its name in small semibold type, each choice a 4 px-cornered square that fills with the action colour
+	 * when on, its count in quiet tabular figures, a fingertip's height a row; the sort a 48 px select. Side by side, the
+	 * groups share a row and wrap.
 	 */
 	import ShopFilters from '../runtime/ShopFilters.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
@@ -28,3 +30,91 @@
 		<ShopHint needs="Product grid (showing a collection)" />
 	{/if}
 </div>
+
+<style>
+	.collection-filters {
+		--collection-filters-on: var(--so-surface-ink, var(--so-color-brand));
+		min-width: 0;
+	}
+	@scope (.collection-filters) {
+		:scope :global(:where(.shop-filters)) {
+			align-items: stretch;
+			gap: var(--so-space-lg);
+		}
+		:scope:where(.collection-filters--layout-row) :global(:where(.shop-filters)) {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: flex-start;
+			column-gap: var(--so-space-xl);
+		}
+		:scope:where(.collection-filters--layout-row) :global(:where(.shop-filters__sort, .shop-filters__group)) {
+			flex: 1 1 12rem;
+			width: auto;
+		}
+		:scope :global(:where(.shop-filters__sort, .shop-filters__group)) {
+			gap: 0;
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 2px solid currentColor;
+		}
+		:scope :global(:where(.shop-filters__legend, .shop-filters__sort > label)) {
+			float: inline-start;
+			width: 100%;
+			margin-block-end: var(--so-space-xs);
+			font-size: var(--so-text-small-size);
+			font-weight: var(--so-text-button-weight);
+		}
+		:scope :global(:where(.shop-filters__sort select, .shop-filters__price input)) {
+			min-height: 48px;
+			border-radius: var(--so-radius-md);
+			background: var(--so-color-background);
+			color: var(--so-color-text);
+		}
+		:scope :global(:where(.shop-filters__option)) {
+			gap: var(--so-space-sm);
+			min-height: 44px;
+			cursor: pointer;
+		}
+		/* A choice: a 4 px-cornered square, filled in the action colour, ringed by the ground, when on. */
+		:scope :global(:where(.shop-filters__option input)) {
+			flex: none;
+			width: 1.25rem;
+			height: 1.25rem;
+			margin: 0;
+			border: 1.5px solid color-mix(in srgb, currentColor 60%, transparent);
+			border-radius: var(--so-radius-md);
+			background: transparent;
+			appearance: none;
+			cursor: inherit;
+		}
+		:scope :global(:where(.shop-filters__option input:checked)) {
+			border-color: var(--collection-filters-on);
+			background: var(--collection-filters-on);
+			box-shadow: inset 0 0 0 3px var(--so-color-background);
+		}
+		:scope :global(:where(.shop-filters__option input:focus-visible)) {
+			outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+			outline-offset: 2px;
+		}
+		:scope :global(:where(.shop-filters__option input:disabled)) {
+			opacity: 0.45;
+		}
+		:scope :global(:where(.shop-filters__option:has(input:disabled))) {
+			color: color-mix(in srgb, currentColor 60%, transparent);
+			cursor: default;
+		}
+		@media (forced-colors: active) {
+			:scope :global(:where(.shop-filters__option input)) {
+				appearance: auto;
+			}
+		}
+		:scope :global(:where(.shop-filters__count)) {
+			margin-inline-start: auto;
+			font-family: var(--so-font-figures, var(--so-font-body));
+			font-size: var(--so-text-small-size);
+			font-variant-numeric: tabular-nums;
+		}
+		:scope :global(:where(.shop-filters > .so-btn--text)) {
+			align-self: flex-start;
+		}
+	}
+</style>

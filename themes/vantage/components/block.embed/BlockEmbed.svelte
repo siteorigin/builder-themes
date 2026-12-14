@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Embed, plain: content from another site and an optional caption, in a figure with nothing around it for the
-	 * column, slot or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
+	 * Vantage's embed: content from another site, square-cornered, and an optional caption in small quiet type below
+	 * it, above it or beside it. Plain takes the colours around it; Card sets it on a padded panel of mist, Dark on
+	 * charcoal.
 	 *
 	 * The site's runtime EmbedFrame does the framing: it accepts only an HTTPS address, sandboxes the content at the
 	 * chosen size and, unless the placement turns click-to-load off, loads it only once a visitor presses Show. With no
@@ -53,23 +53,68 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.embed-block--tone-default) {
-		background-color: var(--so-color-background);
+	/* Plain has no ground of its own: its caption takes the colour of the text around it, so it reads on a dark section
+	   as on a light one. Card and Dark paint their own, square-cornered, and set their text. */
+	.embed-block {
+		/* The runtime's frame draws its corners with Large; here they are a photograph's, square. */
+		--so-radius-lg: var(--so-radius-picture, 0px);
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0;
+	}
+	.embed-block:where(.embed-block--tone-card) {
+		padding: var(--so-space-md);
+		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.embed-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
-	:where(.embed-block--tone-inverse) {
+	.embed-block:where(.embed-block--tone-inverse) {
+		padding: var(--so-space-md);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	:where(.embed-block) :global(.embed-block__object) {
+		width: 100%;
+		margin-inline: auto;
+		border-radius: var(--so-radius-picture, 0);
+	}
+	/* Beside: the content takes three parts of the row and the caption one, stacking when the row is narrow. */
+	.embed-block:where(.embed-block--layout-beside:has(> .embed-block__caption)) {
+		flex-flow: row wrap;
+		align-items: flex-end;
+		gap: var(--so-space-lg);
+	}
+	:where(.embed-block--layout-beside:has(> .embed-block__caption)) :global(.embed-block__object) {
+		flex: 3 1 min(100%, 24rem);
+		width: auto;
+	}
+	:where(.embed-block--layout-above) .embed-block__caption {
+		order: -1;
+	}
+	.embed-block__caption {
+		max-width: 40em;
+		color: color-mix(in srgb, currentColor 76%, transparent);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		text-wrap: pretty;
+	}
+	:where(.embed-block--layout-beside) .embed-block__caption {
+		flex: 1 1 min(100%, 12rem);
+		min-width: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 2px solid currentColor;
+	}
+	:where(.embed-block--align-center) .embed-block__caption {
+		margin-inline: auto;
+		text-align: center;
+	}
+	:where(.embed-block--align-end) .embed-block__caption {
+		margin-inline-start: auto;
+		text-align: end;
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */

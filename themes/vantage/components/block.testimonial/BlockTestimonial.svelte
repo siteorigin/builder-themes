@@ -1,10 +1,9 @@
 <script>
 	/**
-	 * Testimonial, plain: a figure holding the quote, then a caption with who said it (a portrait, or their initials when
-	 * there is none, their name and what they had done), an optional link to where the quote first appeared and a
-	 * disclosure. Its size and tone are modifier classes for the theme to design, and it has nothing around it for the
-	 * column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Vantage's quote: a 2 px rule over it, the words in the light display face (Heading 3 on a card, Heading 2 when
+	 * featured), then who said it: a square-cornered portrait, or their initials on mist, beside their name and what
+	 * they had done, the link to where the quote first appeared and the disclosure under them. The soft and dark tones
+	 * make it a padded panel of mist or charcoal.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -58,22 +57,113 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.testimonial--tone-default) {
+	.testimonial {
+		--testimonial-quiet: var(--so-color-muted);
+		--testimonial-tile: var(--so-color-surface-alt);
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		min-width: 0;
+		margin: 0;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 2px solid currentColor;
+	}
+	/* The block paints the page's own ground under it, so its link keeps the page's colours inside a darker section. */
+	.testimonial:where(.testimonial--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.testimonial--tone-muted) {
+	.testimonial:where(.testimonial--tone-muted) {
+		--testimonial-tile: var(--so-color-background);
+		padding: var(--so-space-xl);
+		border-block-start: 0;
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.testimonial--tone-inverse) {
+	.testimonial:where(.testimonial--tone-inverse) {
+		--testimonial-quiet: color-mix(in srgb, currentColor 78%, transparent);
+		--testimonial-tile: color-mix(in srgb, var(--so-color-on-inverse) 12%, var(--so-color-inverse));
+		padding: var(--so-space-xl);
+		border-block-start: 0;
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.testimonial__body {
+		margin: 0;
+	}
+	.testimonial__quote {
+		max-width: 30em;
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1.4;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: pretty;
+	}
+	:where(.testimonial--size-featured) .testimonial__quote {
+		max-width: 24em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1.2;
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+
+	/* Who said it: the portrait or initials at the start, the words beside it. */
+	.testimonial__attribution {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: center;
+		min-width: 0;
+	}
+	:where(.testimonial__attribution) > :global(*) {
+		grid-column: 2;
+	}
+	:where(.testimonial__attribution) :global(.testimonial__portrait),
+	.testimonial__initials {
+		grid-column: 1;
+		grid-row: 1 / span 4;
+		align-self: start;
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: var(--so-radius-picture, 0);
+		object-fit: cover;
+	}
+	.testimonial__initials {
+		display: grid;
+		place-items: center;
+		background: var(--testimonial-tile);
+		font-family: var(--so-font-display);
+		font-weight: var(--so-text-turn-weight, 750);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* With neither, the words take the whole row. */
+	.testimonial__attribution:where(:not(:has(> :global(.testimonial__portrait), > .testimonial__initials))) {
+		display: block;
+	}
+	.testimonial__name {
+		margin: 0;
+		font-weight: var(--so-text-button-weight);
+	}
+	.testimonial__role {
+		margin: 0;
+		color: var(--testimonial-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.testimonial__attribution) :global(.testimonial__source) {
+		justify-self: start;
+		margin-block-start: var(--so-space-2xs);
+		font-size: var(--so-text-small-size);
+	}
+	.testimonial__disclosure {
+		margin: var(--so-space-sm) 0 0;
+		color: var(--testimonial-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-style: italic;
 	}
 </style>

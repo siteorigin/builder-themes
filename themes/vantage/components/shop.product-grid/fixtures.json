@@ -40,5 +40,14 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"morrow-parts-four": {
+		"props": {
+			"heading": "Parts and accessories",
+			"lead": "Tubes, chains, lights and locks we fit in the workshop every week, ready to collect from the Ancoats shop."
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
 	}
 }

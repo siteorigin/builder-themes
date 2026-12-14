@@ -22,5 +22,5 @@ export const VANTAGE_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaSo
   // What a new project or collection starts with when nobody chooses: the site kit New project selects first and the
   // entry layout a new blog starts with, once the theme has them.
   // Still: Vantage moves only when a visitor does something (a menu opening, a tone change under the pointer).
-  defaults: { motion: { entrance: 'none', speed: 'standard' } }
+  defaults: { siteKit: 'foldwell-press', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } }
 };

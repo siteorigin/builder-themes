@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"description": "Offers told in pictures, one row each: the words beside a photograph that runs out to the window's edge, alternating sides or on one side, with a small close-up or fact in a circle on the picture's inner edge.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -110,6 +110,22 @@
 						"alt": ""
 					}
 				},
+				"detail": {
+					"type": "image",
+					"label": "Close-up in the circle",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A close picture of one detail of the row's picture, shown in a small circle on its edge. Leave it empty for no circle."
+				},
+				"fact": {
+					"type": "string",
+					"label": "Fact in the circle",
+					"default": "",
+					"maxLength": 12,
+					"description": "A short, true fact (A5, 2 days, From 25) shown in the circle when there is no close-up."
+				},
 				"side": {
 					"type": "enum",
 					"label": "Picture side",
@@ -168,7 +184,12 @@
 						"type": "none",
 						"target": ""
 					},
-					"caption": ""
+					"caption": "",
+					"detail": {
+						"assetId": null,
+						"alt": ""
+					},
+					"fact": ""
 				},
 				{
 					"id": "item-2",
@@ -185,7 +206,12 @@
 						"type": "none",
 						"target": ""
 					},
-					"caption": ""
+					"caption": "",
+					"detail": {
+						"assetId": null,
+						"alt": ""
+					},
+					"fact": ""
 				},
 				{
 					"id": "item-3",
@@ -202,7 +228,12 @@
 						"type": "none",
 						"target": ""
 					},
-					"caption": ""
+					"caption": "",
+					"detail": {
+						"assetId": null,
+						"alt": ""
+					},
+					"fact": ""
 				}
 			],
 			"max": 6,
@@ -212,20 +243,20 @@
 		},
 		"pictureFrame": {
 			"type": "enum",
-			"label": "Picture surrounds",
+			"label": "Picture edge",
 			"default": "default",
 			"options": [
 				{
 					"value": "default",
-					"label": "First picture"
+					"label": "To the window's edge"
 				},
 				{
 					"value": "all",
-					"label": "Every picture"
+					"label": "On a mist mount"
 				},
 				{
 					"value": "plain",
-					"label": "None"
+					"label": "Within the columns"
 				}
 			],
 			"group": "Display",
@@ -237,7 +268,8 @@
 					},
 					"value": "plain"
 				}
-			]
+			],
+			"description": "Whether each picture runs out to the edge of the window, sits inset on a tinted ground that does, or keeps to the page's columns."
 		},
 		"pictureFirst": {
 			"type": "boolean",
@@ -280,7 +312,9 @@
 		"items.text",
 		"items.image",
 		"items.linkLabel",
-		"items.caption"
+		"items.caption",
+		"items.detail",
+		"items.fact"
 	],
 	"outline": {
 		"root": {
@@ -369,6 +403,20 @@
 											"appearance": "text",
 											"when": {
 												"$item": "linkLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "rowDetail",
+											"tag": "p",
+											"text": {
+												"$item": "fact"
+											},
+											"when": {
+												"$item": "fact"
+											},
+											"unless": {
+												"$item": "detail"
 											}
 										}
 									]
@@ -505,10 +553,7 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"background",
-				"border",
-				"radius",
-				"shadow"
+				"background"
 			],
 			"list": "items"
 		},
@@ -549,6 +594,16 @@
 			"label": "Row eyebrow",
 			"styleControls": [
 				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rowDetail": {
+			"nodeId": "rowDetail",
+			"label": "Detail circle",
+			"styleControls": [
+				"width",
+				"background",
 				"color"
 			],
 			"list": "items"

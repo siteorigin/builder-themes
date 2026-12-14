@@ -130,5 +130,139 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"foldwell-services": {
+		"props": {
+			"eyebrow": "What we make",
+			"heading": "Printed, sewn and finished in one workshop",
+			"lead": "Three kinds of work under one roof, so a book, its launch cards and the poster for the window can come from the same proof.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Book printing",
+					"title": "Short runs of real books, from your PDF",
+					"text": "Sewn or perfect bound, in cloth or card, from twenty copies. We check your file and send a printed proof before the run.",
+					"image": {
+						"assetId": "@media:foldwell-horizon",
+						"alt": "A row of cloth-bound books on a workshop bench"
+					},
+					"detail": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "The kettle stitches across a sewn spine"
+					},
+					"side": "auto",
+					"linkLabel": "Book printing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/books"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Letterpress",
+					"title": "Cards and invitations you can feel",
+					"text": "Set and printed on our platen press, one colour at a time, on heavy cotton board.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A cast-iron platen press beside a stack of printed cards"
+					},
+					"detail": {
+						"assetId": null,
+						"alt": ""
+					},
+					"fact": "A6",
+					"side": "auto",
+					"linkLabel": "Letterpress cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/letterpress"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Large format",
+					"title": "Posters and banners for the window, the stand and the hall",
+					"text": "Printed while you wait for most sizes up to A0, on paper, vinyl or fabric.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large poster"
+					},
+					"detail": {
+						"assetId": null,
+						"alt": ""
+					},
+					"fact": "",
+					"side": "auto",
+					"linkLabel": "Large format",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/large-format"
+					},
+					"caption": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "alternate"
+		}
+	},
+	"saturday-courses-muted": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Three ways to spend a Saturday",
+			"lead": "",
+			"pictureFirst": true,
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Pottery",
+					"title": "Wheel-throwing for beginners",
+					"text": "Four Saturday mornings at the wheel, from centring the clay to a set of bowls you take home glazed. Clay and firing are included.",
+					"image": {
+						"assetId": "@media:saturday-horizon",
+						"alt": "Children and adults making pots around a long table"
+					},
+					"detail": {
+						"assetId": "@media:saturday-thumbprint",
+						"alt": "A small pinch pot with thumbprints in its rim"
+					},
+					"side": "auto",
+					"linkLabel": "Ask about a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/courses/wheel"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Painting",
+					"title": "Evening watercolour",
+					"text": "Six evenings of landscapes in watercolour, with paper and paints provided for the first session.",
+					"image": {
+						"assetId": "@media:saturday-painting",
+						"alt": "Adults painting watercolour landscapes at easels"
+					},
+					"detail": {
+						"assetId": null,
+						"alt": ""
+					},
+					"fact": "6 weeks",
+					"side": "auto",
+					"linkLabel": "Evening watercolour",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/courses/watercolour"
+					},
+					"caption": "Spring term, Thursday evenings"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "end"
+		}
 	}
 }

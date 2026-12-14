@@ -225,5 +225,224 @@
 			"lead": "A sentence or two that introduces this section.",
 			"images": []
 		}
+	},
+	"foldwell-bindery": {
+		"props": {
+			"eyebrow": "The bindery",
+			"heading": "From folded sheets to a finished book",
+			"lead": "Every book we bind is sewn by hand on the frame, cased in cloth and pressed overnight.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:foldwell-horizon",
+						"alt": ""
+					},
+					"caption": "A run of cloth-bound notebooks, finished and pressed",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": ""
+					},
+					"caption": "Sewing sections onto tapes on the frame",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": ""
+					},
+					"caption": "Kettle stitches across the spine of a book block",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": ""
+					},
+					"caption": "Wedding cards on the platen press",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-pictures": {
+		"props": {
+			"heading": "Saturday classes",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:saturday-horizon",
+						"alt": ""
+					},
+					"caption": "Saturday morning pottery, all ages around one table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:saturday-painting",
+						"alt": ""
+					},
+					"caption": "Evening watercolour for adults",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"morrow-inverse": {
+		"props": {
+			"heading": "In the workshop",
+			"lead": "Repairs are booked in by the day and done in the order they arrive.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:morrow-horizon",
+						"alt": ""
+					},
+					"caption": "The shop floor, bikes hung along the wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:morrow-workshop",
+						"alt": ""
+					},
+					"caption": "Truing a wheel before a service goes back",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:morrow-hub",
+						"alt": ""
+					},
+					"caption": "A hub rebuilt with new bearings",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"foldwell-five": {
+		"props": {
+			"heading": "Recent work",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:foldwell-horizon",
+						"alt": ""
+					},
+					"caption": "Notebooks for a stationery shop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": ""
+					},
+					"caption": "Letterpress cards, two colours",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": ""
+					},
+					"caption": "A family history, sewn and cased",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": ""
+					},
+					"caption": "Exhibition posters for the town museum",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": ""
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

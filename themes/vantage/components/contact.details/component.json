@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "A directory of the ways to reach you: each way's icon and label on a column of mist, its value large beside it and a link where it has one. The introduction and an optional action beside, after or above the list, or the ways in columns.",
 	"category": "conversion",
 	"tags": [
 		"contact",

@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Menu / price list, plain: an eyebrow, a heading and supporting copy, then the items grouped under their course or
-	 * category, each with its name, its price, a short description and badges, and a note after them. Its options (tone,
-	 * and the categories beside their items or in columns) are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Vantage's price list: each item a row with its name at the start and its price at the end in tabular figures, a
+	 * hairline between rows and no dotted leader unless the owner asks for one; its description and badges under the
+	 * name. In the standard layout the categories sit on a column of mist beside their items, as the directory's names
+	 * do; Two columns sets each category over its items with a rule above, and the centred list keeps it to reading
+	 * width, the categories above.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
@@ -19,7 +20,7 @@
 		lead = 'A sentence on how prices are set and what they include.',
 		items,
 		priceStyle = 'default',
-		leader = 'default',
+		leader = 'none',
 		note = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -68,9 +69,13 @@
 			{#if hasIntro}
 				<div class={['menu__side', so_o?.introSide]}>
 					<div class={['menu__intro', so_o?.intro]}>
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
+						{#if has(eyebrow) || has(heading)}
+							<div class="menu__intro-title">
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
+								{#if has(heading)}
+									<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
+								{/if}
+							</div>
 						{/if}
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
@@ -78,7 +83,7 @@
 			{/if}
 			<div class={['menu__groups', so_o?.rates]}>
 				{#each groups as group (group.key)}
-					<div class="menu__group">
+					<div class={['menu__group', has(group.label) && 'menu__group--named']}>
 						{#if has(group.label)}
 							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
@@ -109,56 +114,87 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.menu--tone-default) {
-		background-color: var(--so-color-background);
+	.menu {
+		--menu-ground: var(--so-color-background);
+		--menu-column: var(--so-color-surface-alt);
+		--menu-rule: var(--so-color-border);
+		--menu-quiet: var(--so-color-muted);
+		background-color: var(--menu-ground);
 		color: var(--so-color-text);
+		padding-block: var(--so-space-section);
 	}
-	:where(.menu--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.menu--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.menu:where(.menu--tone-muted) { --menu-ground: var(--so-color-surface-alt); --menu-column: var(--so-color-background); }
+	.menu:where(.menu--tone-inverse) {
+		--menu-ground: var(--so-color-inverse);
+		--menu-column: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--menu-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
+		--menu-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The ledger's split: how many of twelve columns the introduction takes beside the prices. And the prices': how many
-	 * each category's name takes beside its items, where there are categories.
-	 */
-	:where(.menu__ledger) {
-		--menu-split: 5;
+	.menu__inner {
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	:where(.menu__groups) {
-		--menu-category-split: 4;
-	}
+	/* How many of twelve columns each category's name takes beside its items. */
+	.menu__groups { --menu-category-split: 4; display: grid; gap: var(--so-space-xl); }
+	:where(.menu--layout-reading) .menu__ledger { max-width: var(--so-container-reading); margin-inline: auto; }
+
+	/* The opening: the heading at the start, a sentence beside it at the end of the row. */
+	.menu__intro { display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; margin-block-end: var(--so-space-2xl); }
+	.menu__eyebrow { margin: 0 0 var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
+	.menu__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.menu__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+	:where(.menu--layout-reading) .menu__intro { justify-items: center; text-align: center; }
 	@media (min-width: 768px) {
-		:where(.menu--layout-default .menu__ledger:not(:has(.menu__category, .menu__note))) {
-			display: flex;
-		}
-		:where(.menu--layout-default .menu__ledger:not(:has(.menu__category, .menu__note)) > .menu__side) {
-			flex: var(--menu-split) 1 0;
-			min-width: 0;
-		}
-		:where(.menu--layout-default .menu__ledger:not(:has(.menu__category, .menu__note)) > .menu__groups) {
-			flex: calc(12 - var(--menu-split)) 1 0;
-			min-width: 0;
-		}
-		:where(.menu--layout-default .menu__group:has(.menu__category)) {
-			display: flex;
-		}
-		:where(.menu--layout-default .menu__category) {
-			flex: var(--menu-category-split) 1 0;
-			min-width: 0;
-		}
-		:where(.menu--layout-default .menu__group:has(.menu__category) > .menu__items) {
-			flex: calc(12 - var(--menu-category-split)) 1 0;
-			min-width: 0;
-		}
+		.menu__intro:where(:not(.menu--layout-reading *)) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+		:where(.menu--layout-default, .menu--layout-columns) .menu__intro-title { grid-column: span 7; }
+		:where(.menu--layout-default, .menu--layout-columns) .menu__lead { grid-column: span 5; }
+		:where(.menu--layout-default, .menu--layout-columns) :where(.menu__intro) > .menu__lead:where(:only-child) { grid-column: 1 / -1; }
 	}
+
+	/* A category: its name on a column of mist beside its items (standard), or over them with a rule. */
+	.menu__group { min-width: 0; }
+	.menu__items { margin: 0; padding: 0; list-style: none; }
+	.menu__category { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
+	:where(.menu--layout-columns, .menu--layout-reading) .menu__category { padding-block: var(--so-space-md) var(--so-space-xs); border-block-start: 2px solid currentColor; }
+	@media (min-width: 768px) {
+		:where(.menu--layout-default) .menu__groups { gap: 0; }
+		:where(.menu--layout-default) .menu__group:where(.menu__group--named) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+		:where(.menu--layout-default) .menu__category { grid-column: 1 / span var(--menu-category-split); padding: var(--so-space-lg); background: var(--menu-column); }
+		:where(.menu--layout-default .menu__group--named) .menu__items { grid-column: calc(var(--menu-category-split) + 1) / -1; padding-inline-start: var(--so-space-xl); }
+		:where(.menu--layout-default .menu__group--named + .menu__group--named) .menu__category { border-block-start: 1px solid var(--menu-ground); }
+		:where(.menu--layout-columns) .menu__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-2xl) var(--so-space-3xl); align-items: start; }
+	}
+	@media (max-width: 767.98px) {
+		:where(.menu--layout-default) .menu__category { padding: var(--so-space-sm) var(--so-space-md); background: var(--menu-column); }
+	}
+
+	/* The rows: name at the start, price at the end, a hairline under each. */
+	.menu__item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		column-gap: var(--so-space-lg);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--menu-rule);
+	}
+	:where(.menu--style-compact) .menu__item { padding-block: var(--so-space-xs); }
+	:where(.menu--style-display) .menu__item { padding-block: var(--so-space-lg); }
+	.menu__item:where(:last-child) { border-block-end-color: transparent; }
+	:where(.menu__item > :not(.menu__name, .menu__price)) { grid-column: 1; }
+	.menu__name { display: flex; align-items: baseline; gap: var(--so-space-sm); grid-column: 1; margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
+	:where(.menu--style-display) .menu__name { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); }
+	/* A line to the price only when asked for: dotted or solid, filling the name's column. */
+	.menu__name:where(.menu--leader-default *, .menu--leader-solid *)::after { content: ''; flex: 1 1 var(--so-space-lg); min-width: var(--so-space-lg); border-block-end: 1px dotted color-mix(in srgb, currentColor 45%, transparent); translate: 0 -0.3em; }
+	.menu__name:where(.menu--leader-solid *)::after { border-block-end-style: solid; border-block-end-color: var(--menu-rule); }
+	.menu__price { grid-column: 2; grid-row: 1; margin: 0; font-family: var(--so-font-figures, var(--so-font-body)); font-variant-numeric: tabular-nums lining-nums; font-weight: var(--so-text-button-weight); text-align: end; white-space: nowrap; }
+	:where(.menu--style-display) .menu__price { font-size: var(--so-text-h3-size); font-weight: var(--so-text-turn-weight, 750); }
+	.menu__description { margin: var(--so-space-2xs) 0 0; max-width: 36em; color: var(--menu-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); text-wrap: pretty; }
+	:where(.menu--style-compact) .menu__description { margin-block-start: 0; }
+	.menu__badges { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs); margin: var(--so-space-xs) 0 0; padding: 0; list-style: none; }
+	.menu__badge { padding-block: 0.1em; padding-inline: var(--so-space-xs); border: 1px solid var(--menu-rule); border-radius: var(--so-radius-sm); color: var(--menu-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	:global(.menu__action) { justify-self: start; margin-block-start: var(--so-space-xs); }
+	.menu__note { margin: var(--so-space-xl) 0 0; max-width: 44em; color: var(--menu-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	:where(.menu--layout-reading) .menu__note { text-align: center; margin-inline: auto; }
 </style>

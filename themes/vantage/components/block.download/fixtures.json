@@ -61,5 +61,91 @@
 			"heading": "",
 			"files": []
 		}
+	},
+	"foldwell-guides": {
+		"props": {
+			"heading": "File preparation guides",
+			"files": [
+				{
+					"id": "f1",
+					"title": "Setting up a book for print",
+					"format": "PDF",
+					"size": "1.2 MB",
+					"description": "Page sizes, margins, bleed and how to export a print-ready PDF.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/book-setup.pdf"
+					}
+				},
+				{
+					"id": "f2",
+					"title": "Cover template, 148 × 210 mm",
+					"format": "INDD",
+					"size": "640 KB",
+					"description": "With guides for a spine of 6 to 24 mm.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/cover.indd"
+					}
+				},
+				{
+					"id": "f3",
+					"title": "Paper and cloth samples list",
+					"format": "XLSX",
+					"size": "48 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "640px"
+				}
+			}
+		}
+	},
+	"saturday-dark": {
+		"props": {
+			"heading": "Take-home sheets",
+			"files": [
+				{
+					"id": "s1",
+					"title": "Wheel-throwing: centring step by step",
+					"format": "PDF",
+					"size": "320 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/centring.pdf"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Glaze recipes from the course",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/glazes.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "560px"
+				}
+			}
+		}
 	}
 }

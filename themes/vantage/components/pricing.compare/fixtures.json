@@ -266,5 +266,121 @@
 		"variants": {
 			"highlight": "four"
 		}
+	},
+	"morrow-services": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "Which service does your bike need?",
+			"lead": "Every service starts with a safety check. Parts are extra and we ask before fitting any.",
+			"planOne": {
+				"name": "Safety check",
+				"price": "£25",
+				"period": "about 30 min",
+				"actionLabel": "Book in",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/workshop"
+				}
+			},
+			"planTwo": {
+				"name": "Standard service",
+				"price": "£65",
+				"period": "same day",
+				"actionLabel": "Book in",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/workshop"
+				}
+			},
+			"planThree": {
+				"name": "Full overhaul",
+				"price": "£140",
+				"period": "two to three days",
+				"actionLabel": "Book in",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/workshop"
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"highlightLabel": "Most bikes need this",
+			"features": [
+				{
+					"id": "row-1",
+					"feature": "Brakes and gears adjusted",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "row-2",
+					"feature": "Wheels trued",
+					"detail": "Lateral true in the stand",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "row-3",
+					"feature": "Drivetrain cleaned",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "Chain only",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "row-4",
+					"feature": "Bearings serviced",
+					"detail": "Hubs, headset and bottom bracket",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "row-5",
+					"feature": "Cables and housing replaced",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "Parts included",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"note": "Prices include labour only. Electric bikes add £15 to any service."
+		}
 	}
 }

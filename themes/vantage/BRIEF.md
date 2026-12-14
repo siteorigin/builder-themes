@@ -211,3 +211,8 @@ Local rubric target 8 when scored.
 | --- | --- | --- | --- | --- |
 | Brief | Drafted from the original theme, its demo, three rounds of trend research and a Codex consult | — | 2026-12-14 | Author review |
 | Overlap check (Codex, gpt-6.3-astra) | `revise`: blog (Foundation) and pricing (Stator) high; shell, hero, intro, features, mood, looks medium. All taken into this revision: blog lead with date disc, pricing as horizontal offers, Clear → Copybook, Signal → Spoke, second tasks per kit | — | 2026-12-14 | A1 pending author review |
+| Scaffold | `npm run new-theme`: Foundation's 69 contracts, registered in progress | de7ef1fbb | 2026-12-14 | Studio checks unverified: no Studio checkout on this machine |
+| Foundations (A2) | Libre Franklin and DM Sans, white, mist, charcoal and action blue; 58 contrast pairs pass. Independent sheet review (gpt-6.3-astra) 7/10, no restyle; its gate finding (control edges under 3:1) and the tabular-figures, control-shape and measure findings fixed. Usage map in REVIEW.md (D1 to D10) | 8b9f8e678 | 2026-12-14 | A2 pending author review |
+| Shell | Identity row over a charcoal band, current page a white tab, only the band pinned; one charcoal bar on phones; charcoal directory footer | 4b4b5ef28 | 2026-12-14 | — |
+| Journey: opening and directory | hero.split (horizon, beside, fact disc, words only) and features.grid (directory, cards, ruled) with Foldwell art | 9fcbbd550 | 2026-12-14 | — |
+| Looks | Copybook, After Hours, Spoke, Orchard: each passes every contrast pair alone and over another | — | 2026-12-14 | — |

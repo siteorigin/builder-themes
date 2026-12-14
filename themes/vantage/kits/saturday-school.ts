@@ -1,0 +1,157 @@
+/**
+ * The Saturday School, art and garden classes for children and adults, in Orchard. The art room's long table opens the
+ * site with a thumbprinted pot on its edge; the classes are a directory with their ages on the edge, then Saturday's
+ * timetable and the term's fees. A parent's first job is to find a class for their child's age; the second is to book.
+ */
+import type { SiteKit } from '@catalogue/content';
+import { kitPage, siteKit } from '@catalogue/content-dsl';
+import { bullets, choices, faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages } from './shared';
+
+const EMAIL = 'hello@saturdayschool.example';
+const NONE = { type: 'none', target: '' };
+const NO_IMAGE = { assetId: null, alt: '' };
+
+const CLASSES = [
+  { title: 'Clay', note: 'Ages 5 to 11', fact: '', image: sampleImage('saturday-thumbprint', 'A clay pinch pot with thumbprints'), description: 'Pinch pots, coil pots and tiles, fired in our kiln and taken home at the end of term.' },
+  { title: 'Painting and drawing', note: 'Ages 7 to 14', fact: '7+', image: NO_IMAGE, description: 'Looking closely and drawing what is there, then colour, in pencil, ink and watercolour.' },
+  { title: 'Garden club', note: 'Ages 5 to 11', fact: '5+', image: NO_IMAGE, description: 'Sowing, planting and picking in the raised beds behind the hall, whatever the weather.' },
+  { title: 'Evening watercolour', note: 'Adults', fact: '18+', image: NO_IMAGE, description: 'A quiet two hours on a Thursday, for beginners and for those coming back to it.' }
+].map((item, i) => ({ id: `class-${i + 1}`, icon: 'palette', linkLabel: '', link: NONE, ...item }));
+
+export const SATURDAY_KIT: SiteKit = siteKit(
+  {
+    id: 'saturday-school',
+    name: 'The Saturday School',
+    description: 'Art and garden classes for children and adults: the classes by age, Saturday’s timetable, the term’s fees, what to expect on a first visit and a booking form.',
+    siteTypes: ['community', 'business'],
+    tags: ['classes', 'art school', 'children', 'workshops', 'community', 'education', 'booking', 'timetable'],
+    sampleSiteName: 'The Saturday School',
+    siteDescription: '{siteName} runs art and garden classes for children and adults in St Anne’s Hall.',
+    variation: 'orchard',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: clay, painting and garden classes on Saturday mornings.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Saturday mornings,',
+          turn: 'muddy hands.',
+          lead: 'Clay, painting and gardening for children from five, and a quiet watercolour evening for adults, in St Anne’s Hall and its garden.',
+          primaryLabel: 'Book a place',
+          primaryLink: pageLink('book'),
+          secondaryLabel: 'Find a class',
+          secondaryLink: pageLink('classes'),
+          image: sampleImage('saturday-horizon'),
+          detail: sampleImage('saturday-thumbprint'),
+          pictureFormat: 'horizon'
+        }),
+        b.place('features.grid', { eyebrow: '', heading: 'Classes this term', lead: 'Small groups, a teacher and a helper in every class.', items: CLASSES }),
+        b.place('content.schedule', {
+          eyebrow: '',
+          heading: 'A Saturday',
+          lead: 'Doors open ten minutes before each class.',
+          items: [
+            { id: 'd1', day: 'Saturday', time: '9.30 am', title: 'Clay', details: 'Ages 5 to 11', place: 'The art room' },
+            { id: 'd2', day: 'Saturday', time: '9.30 am', title: 'Garden club', details: 'Ages 5 to 11', place: 'The garden' },
+            { id: 'd3', day: 'Saturday', time: '11 am', title: 'Painting and drawing', details: 'Ages 7 to 14', place: 'The art room' },
+            { id: 'd4', day: 'Thursday', time: '7 pm', title: 'Evening watercolour', details: 'Adults', place: 'The art room' }
+          ],
+          actionLabel: 'Book a place',
+          actionLink: pageLink('book')
+        }, muted),
+        b.place('cta.banner', { eyebrow: '', heading: 'Not sure which class?', turn: 'Come and try one.', lead: 'The first session of any class is free, so your child can see whether they like it before you book the term.', primaryLabel: 'Book a free session', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE })
+      ]),
+      kitPage({ key: 'classes', title: 'Classes', route: '/classes/', description: 'Clay, painting, garden club and evening watercolour at {siteName}.' }, (b) => [
+        intro(b, { heading: 'Classes', lead: 'Each class runs for ten weeks of the term. Aprons, tools and materials are provided.' }),
+        b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: CLASSES }),
+        b.place('content.media', {
+          eyebrow: '',
+          heading: 'A garden behind the hall',
+          body: [para('Garden club has six raised beds, a shed of child-sized tools and a water butt. What the children grow, they take home.')],
+          marker: 'none',
+          points: [],
+          image: sampleImage('saturday-garden'),
+          caption: '',
+          actionLabel: '',
+          actionLink: NONE,
+          linkLabel: '',
+          link: NONE
+        }, muted),
+        b.place('content.media', {
+          eyebrow: '',
+          heading: 'Thursday evenings, for grown-ups',
+          body: [para('Two hours of watercolour with tea, for beginners and for those picking up a brush again.')],
+          marker: 'none',
+          points: [],
+          image: sampleImage('saturday-painting'),
+          caption: '',
+          actionLabel: '',
+          actionLink: NONE,
+          linkLabel: 'Book a place',
+          link: pageLink('book')
+        }, { variant: { layout: 'media-end' } })
+      ]),
+      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'What a term at {siteName} costs.' }, (b) => [
+        intro(b, { heading: 'Fees', lead: 'Paid by the term. If the cost would keep your child away, ask us about a free place.' }),
+        b.place('pricing.plans', {
+          eyebrow: '',
+          heading: 'A term of ten weeks',
+          lead: '',
+          plans: [
+            { id: 'f1', name: 'One class', pricePrefix: '', price: '$120', period: 'a term', priceNote: '', description: 'Ten Saturday sessions of one class.', badge: '', features: bullets('All materials', 'Firing in our kiln', 'A free first session'), actionLabel: 'Book a place', actionLink: pageLink('book') },
+            { id: 'f2', name: 'Two classes', pricePrefix: '', price: '$210', period: 'a term', priceNote: '', description: 'Stay for the morning: two classes back to back.', badge: '', features: bullets('All materials', 'Supervised break between classes', 'A free first session'), actionLabel: 'Book a place', actionLink: pageLink('book') },
+            { id: 'f3', name: 'Evening watercolour', pricePrefix: '', price: '$150', period: 'a term', priceNote: '', description: 'Ten Thursday evenings, for adults.', badge: '', features: bullets('Paper and paints', 'Tea', 'A free first evening'), actionLabel: 'Book a place', actionLink: pageLink('book') }
+          ]
+        }),
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Before the first Saturday',
+          lead: '',
+          items: faqs(
+            ['Do parents stay?', 'For children under seven, one grown-up stays in the hall. Older children can be dropped off.'],
+            ['What should they wear?', 'Clothes that can get muddy. We have aprons, and wellies for garden club.'],
+            ['Is there a free place?', 'Yes: two in every class each term, no questions asked. Mention it when you book.']
+          )
+        }, muted)
+      ]),
+      kitPage({ key: 'book', title: 'Book a place', route: '/book/', description: 'Book a place in a class at {siteName}.' }, (b) => [
+        intro(b, { heading: 'Book a place', lead: 'We’ll confirm the place by email, with the details for paying.' }),
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'The class',
+          lead: '',
+          fields: [
+            field('Your name', 'name', 'text', { required: true }),
+            field('Email', 'email', 'email', { required: true }),
+            field('Class', 'class', 'select', { required: true, options: choices(...CLASSES.map((c) => c.title)) }),
+            field('Child’s first name and age', 'child', 'text', { hint: 'Leave blank for evening watercolour.' }),
+            field('Anything we should know?', 'message', 'textarea', { hint: 'Allergies, or anything that would help your child settle in.' })
+          ],
+          submitLabel: 'Ask for a place',
+          successMessage: 'Thank you. We’ll confirm the place by email within two days.',
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to arrange the place and keep your child safe in class. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
+        }),
+        b.place('contact.visit', {
+          eyebrow: '',
+          heading: 'Where we are',
+          lead: '',
+          address: 'St Anne’s Hall\nOrchard Road',
+          directionsLabel: '',
+          directionsLink: NONE,
+          access: 'Step-free into the hall and the garden. A changing table in the cloakroom.',
+          hoursHeading: 'Classes',
+          hours: [
+            { id: 'h1', day: 'Saturday', time: '9.30 am to 12.30 pm', note: '' },
+            { id: 'h2', day: 'Thursday', time: '7 to 9 pm', note: 'Adults' }
+          ],
+          notice: '',
+          actionLabel: '',
+          actionLink: NONE
+        }, muted)
+      ]),
+      ...visitorPages({ search: 'Find a class, a time or an answer about fees.', purpose: 'When you book we use your details to hold the place and to contact you about your child during the term.', email: EMAIL })
+    ]
+  },
+  {
+    header: header('Art and garden classes, St Anne’s Hall. Saturdays from 9.30.', 'Book a place', 'book'),
+    footer: footer({ tagline: 'Muddy hands welcome.', contact: [{ label: 'St Anne’s Hall, Orchard Road', link: { type: 'page', target: '@page:book' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+  }
+);

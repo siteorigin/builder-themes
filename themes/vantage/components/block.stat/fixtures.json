@@ -18,5 +18,38 @@
 			"label": "",
 			"footnote": ""
 		}
+	},
+	"foldwell-turnaround": {
+		"props": {
+			"value": "5",
+			"unit": "working days",
+			"label": "Usual turnaround for a run of 50 case-bound books",
+			"footnote": "From approved proof to collection, spring 2026."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
+	},
+	"saturday-muted": {
+		"props": {
+			"value": "12",
+			"unit": "places",
+			"label": "Largest class size",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
 	}
 }

@@ -35,11 +35,46 @@
 		}
 	},
 	"split": {
-		"props": { "inset": true },
-		"variants": { "layout": "split" }
+		"props": {
+			"inset": true
+		},
+		"variants": {
+			"layout": "split"
+		}
 	},
 	"media-first": {
-		"props": { "align": "end" },
-		"variants": { "layout": "media-first" }
+		"props": {
+			"align": "end"
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"kestrel-calendar": {
+		"props": {
+			"eyebrow": "Check dates",
+			"heading": "See which dates are free",
+			"lead": "Our hire calendar shows the weekends already taken. Choose a free date to send an enquiry about equipment and crew.",
+			"url": "https://cal.com/kestrel-event-hire/site-visit",
+			"title": "Kestrel Event Hire availability calendar",
+			"size": "fixed",
+			"height": 640,
+			"caption": "Prefer to talk it through? Ring the yard on 01632 960 482, Monday to Friday."
+		}
+	},
+	"saturday-newsletter": {
+		"props": {
+			"heading": "Hear about new courses",
+			"lead": "One email a term with the new dates, before they go on the noticeboard.",
+			"url": "https://saturdayschool.substack.com/embed",
+			"title": "The Saturday School newsletter sign-up",
+			"size": "4:3",
+			"caption": "Sent by Substack. You can leave at any time from the foot of each email.",
+			"inset": true
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
 	}
 }

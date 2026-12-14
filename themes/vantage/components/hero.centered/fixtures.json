@@ -13,14 +13,84 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/secondary"
-			}
+			},
+			"turn": "and a turn that runs on to a second line as well."
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
 			"lead": "",
-			"note": ""
+			"note": "",
+			"turn": ""
+		}
+	},
+	"foldwell": {
+		"props": {
+			"eyebrow": "Foldwell Press",
+			"heading": "Printers and bookbinders",
+			"turn": "on Mill Lane since 1987.",
+			"lead": "Short runs of books, stationery and posters, printed, sewn and bound in one workshop.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"note": "Quotes within three working days. Collection or delivery.",
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
+			"detail": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+			}
+		}
+	},
+	"saturday-start-fact": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Learn something",
+			"turn": "on Saturday.",
+			"lead": "Short courses in clay, paint and the garden for adults and children, most of them for beginners.",
+			"primaryLabel": "Find a course",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/courses"
+			},
+			"note": "Materials included in every course fee.",
+			"detailFact": "3 hrs",
+			"image": {
+				"assetId": "@media:saturday-horizon",
+				"alt": "Children and adults making pots and painting around a long table in a bright art room"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
+		}
+	},
+	"kestrel-no-picture": {
+		"props": {
+			"eyebrow": "Kestrel Event Hire",
+			"heading": "What does the room",
+			"turn": "need?",
+			"lead": "Sound, light and staging for halls, marquees and fields, delivered and set up by our crew.",
+			"primaryLabel": "Check dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "Hire rates are per day.",
+			"detailFact": "1 day"
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

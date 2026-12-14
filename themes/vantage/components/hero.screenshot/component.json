@@ -32,11 +32,21 @@
 		},
 		"heading": {
 			"type": "string",
-			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"label": "Headline",
+			"default": "What the work looks like,",
 			"group": "Text",
 			"sampleDefault": true,
-			"maxLength": 180
+			"maxLength": 120,
+			"description": "The statement, set light. Keep it short: the turn under it makes the point."
+		},
+		"turn": {
+			"type": "string",
+			"label": "Headline turn",
+			"default": "shown whole.",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 80,
+			"description": "The headline's second part, set bold on a line of its own: what the statement comes to."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -220,6 +230,7 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"turn",
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
@@ -227,108 +238,6 @@
 		"caption",
 		"image"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "content",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
-									"kind": "element",
-									"id": "actions",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "figure",
-							"tag": "figure",
-							"children": [
-								{
-									"kind": "text",
-									"id": "caption",
-									"tag": "figcaption",
-									"text": {
-										"$prop": "caption"
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -524,6 +433,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "Headline turn",
+			"styleControls": [
+				"fontWeight",
+				"color"
 			]
 		}
 	},

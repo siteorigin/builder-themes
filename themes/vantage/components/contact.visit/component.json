@@ -2,7 +2,7 @@
 	"componentId": "contact.visit",
 	"contractVersion": 1,
 	"name": "Visit and opening hours",
-	"description": "Set out your address, regular hours, exceptions and access details. Add a map or a photograph of the entrance in the location slot.",
+	"description": "Where you are and when you are open: a picture of the front with a small circle on its edge holding a close detail or a short fact, the address large with directions and how to arrive, a map or entrance, then the hours as a ruled list, each day on a column of mist, with a notice and an action.",
 	"category": "conversion",
 	"tags": [
 		"opening",
@@ -73,6 +73,34 @@
 			"default": "",
 			"group": "Introduction",
 			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"description": "The front of the building or the way in, so a visitor knows it when they arrive."
+		},
+		"detail": {
+			"type": "image",
+			"label": "Detail",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"description": "A close-up (the sign on the door, the bell) shown in the circle on the picture's edge. Leave it empty to show the fact instead."
+		},
+		"detailFact": {
+			"type": "string",
+			"label": "Fact in the circle",
+			"default": "",
+			"group": "Picture",
+			"maxLength": 16,
+			"description": "A short, true fact shown in an ink circle when there is no detail picture, such as Unit 4 or Door B."
 		},
 		"address": {
 			"type": "string",
@@ -327,6 +355,16 @@
 				"gap"
 			]
 		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
 		"address": {
 			"nodeId": "address",
 			"label": "Street address",
@@ -420,6 +458,9 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"image",
+		"detail",
+		"detailFact",
 		"address",
 		"directionsLabel",
 		"access",
@@ -456,5 +497,8 @@
 			"of": 12,
 			"sizing": "space"
 		}
+	],
+	"clippedPictures": [
+		"picture"
 	]
 }

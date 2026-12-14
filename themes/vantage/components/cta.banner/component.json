@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "An invitation with one or two actions. Set it in a framed panel, stretch it to the page edges or use a short strip between sections.",
+	"description": "The statement band: a two-part sentence (a light statement and its bold turn) at the start of a mist or charcoal band, a quieter sentence and the action at its end, and an optional fact in a disc crossing the band's lower edge.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -26,11 +26,21 @@
 		},
 		"heading": {
 			"type": "string",
-			"label": "Heading",
-			"default": "A closing line that asks for the next step",
+			"label": "Statement",
+			"default": "A closing line",
 			"group": "Text",
 			"sampleDefault": true,
-			"maxLength": 180
+			"maxLength": 120,
+			"description": "The first part of the sentence, set light."
+		},
+		"turn": {
+			"type": "string",
+			"label": "Turn",
+			"default": "that asks for the next step.",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 100,
+			"description": "The sentence's second part, set bold on a line of its own: what the statement comes to."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -73,6 +83,14 @@
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 520
+		},
+		"fact": {
+			"type": "string",
+			"label": "Fact in the disc",
+			"default": "",
+			"group": "Text",
+			"maxLength": 16,
+			"description": "A short, true fact shown in a disc on the band's lower edge, such as \"3 day quotes\" or \"From £25\". Leave it empty for none."
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -127,7 +145,7 @@
 		"frame": {
 			"type": "enum",
 			"label": "Frame",
-			"default": "panel",
+			"default": "band",
 			"options": [
 				{
 					"value": "panel",
@@ -138,98 +156,18 @@
 					"label": "Edge to edge"
 				}
 			],
-			"conditionalDefaults": [
-				{
-					"when": {
-						"axis": "layout",
-						"equals": "compact"
-					},
-					"value": "band"
-				}
-			],
-			"description": "Edge to edge carries the panel colour and any background picture to both sides of the page."
+			"description": "Edge to edge runs the band across the window. Inset panel keeps it within the content's width."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"turn",
 		"lead",
+		"fact",
 		"primaryLabel",
 		"secondaryLabel"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "panel",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "primaryLink"
-							},
-							"label": {
-								"$prop": "primaryLabel"
-							},
-							"appearance": "light",
-							"when": {
-								"$prop": "primaryLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "secondaryLink"
-							},
-							"label": {
-								"$prop": "secondaryLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "secondaryLabel"
-							}
-						}
-					]
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -325,19 +263,36 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "Turn",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact disc",
+			"styleControls": [
+				"background",
+				"color",
+				"hidden"
+			]
 		}
 	},
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "muted",
 			"options": {
 				"default": {
-					"label": "Brand"
+					"label": "Page"
 				},
 				"muted": {
-					"label": "Soft"
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -350,7 +305,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Statement beside"
 				},
 				"start": {
 					"label": "Actions beside"

@@ -2,13 +2,16 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"description": "A centred opening: a two-part headline (a light statement and its bold turn), a sentence, the actions and a short note, with an optional wide picture under the words and a detail circle on its top edge. Start-aligned puts the words at the start edge.",
 	"category": "hero",
 	"tags": [
-		"hero",
 		"banner",
-		"intro",
+		"circle",
+		"detail",
 		"headline",
+		"hero",
+		"image",
+		"intro",
 		"landing",
 		"top"
 	],
@@ -19,14 +22,26 @@
 			"label": "Eyebrow",
 			"default": "Short label",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
-			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"label": "Headline",
+			"default": "What you offer,",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 120,
+			"description": "The statement, set light. Keep it short: the turn under it makes the point."
+		},
+		"turn": {
+			"type": "string",
+			"label": "Headline turn",
+			"default": "in a few plain words.",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 80,
+			"description": "The headline's second part, set bold on a line of its own: what the statement comes to."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -84,13 +99,15 @@
 			"default": "A sentence or two on who it is for and what happens next.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 64
 		},
 		"primaryLink": {
 			"type": "link",
@@ -105,7 +122,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 64
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -122,105 +140,50 @@
 			"default": "A short note under the buttons, such as when you open or what the first step costs.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 240
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A wide photograph of the place or the work, across the window under the words."
+		},
+		"detail": {
+			"type": "image",
+			"label": "Detail",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A close-up of something in the picture, shown in a circle on its top edge. Leave it empty to show the fact instead."
+		},
+		"detailFact": {
+			"type": "string",
+			"label": "Fact in the circle",
+			"default": "",
+			"group": "Media",
+			"maxLength": 24,
+			"description": "A short, true fact shown in an ink circle when there is no detail picture, such as \"Since 1987\" or \"A5\"."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"turn",
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
-		"note"
+		"note",
+		"image",
+		"detail",
+		"detailFact"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "element",
-							"id": "actions",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "primaryLink"
-									},
-									"label": {
-										"$prop": "primaryLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "primaryLabel"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
-									},
-									"label": {
-										"$prop": "secondaryLabel"
-									},
-									"appearance": "secondary",
-									"when": {
-										"$prop": "secondaryLabel"
-									}
-								}
-							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
-						}
-					]
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -330,6 +293,38 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "Headline turn",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio",
+				"minHeight"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail circle",
+			"styleControls": [
+				"hidden"
 			]
 		}
 	},

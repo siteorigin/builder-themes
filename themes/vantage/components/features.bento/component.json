@@ -264,7 +264,7 @@
 				},
 				{
 					"value": "brand",
-					"label": "Brand color"
+					"label": "Dark"
 				}
 			],
 			"group": "Display",
@@ -276,7 +276,8 @@
 					},
 					"value": "brand"
 				}
-			]
+			],
+			"description": "Dark sets the featured tile on charcoal (on a dark section, on the page's light ground)."
 		},
 		"picturePosition": {
 			"type": "enum",

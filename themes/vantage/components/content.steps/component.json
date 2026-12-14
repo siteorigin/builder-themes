@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "A process in order: each step's number or icon in a small ink disc on one rule that joins the steps, across a row on a wide screen and down the side on a phone, with a title, a time or stage, a short description and an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -194,15 +194,15 @@
 		"markerStyle": {
 			"type": "enum",
 			"label": "Step markers",
-			"default": "icon",
+			"default": "number",
 			"options": [
-				{
-					"value": "icon",
-					"label": "Icons"
-				},
 				{
 					"value": "number",
 					"label": "Numbers"
+				},
+				{
+					"value": "icon",
+					"label": "Icons"
 				},
 				{
 					"value": "none",

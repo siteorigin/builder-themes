@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Variant selector, plain: the options of the product in the Product details section around it, one group per
-	 * option, as buttons, dropdowns or swatches (the Options as choice, also a modifier class for the theme to design).
-	 * Sold-out and unavailable values say so. Outside that section it tells the editor where it belongs and shows
-	 * visitors nothing. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Variant selector: the options of the product in the Product details section around it, one group per option, as
+	 * buttons, dropdowns or swatches (the Options as choice, also a modifier class for the theme to design). Sold-out and
+	 * unavailable values say so. In Vantage's dress: each value a 4 px-cornered square of its name, the chosen one ringed
+	 * in the action colour, a colour a small square, never a circle; stacked, one group under another.
 	 */
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopOptions from '../runtime/ShopOptions.svelte';
@@ -27,3 +27,51 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	.variant-selector {
+		min-width: 0;
+	}
+	@scope (.variant-selector) {
+		:scope:where(.variant-selector--layout-stacked) :global(:where(.shop-options__values)) {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		:scope:where(.variant-selector--layout-stacked) :global(:where(.shop-options__value)) {
+			justify-content: flex-start;
+		}
+	}
+	@scope (.variant-selector) {
+		/* Each choice a 4 px-cornered square of its name, the chosen one ringed in the action colour. */
+		:scope :global(:where(.shop-options__legend)) {
+			font-size: var(--so-text-small-size);
+			font-weight: var(--so-text-button-weight);
+		}
+		:scope :global(:where(.shop-options__chosen)) {
+			color: var(--variant-selector-quiet, var(--so-color-muted));
+		}
+		:scope :global(:where(.shop-options__value)) {
+			min-width: 48px;
+			min-height: 48px;
+			justify-content: center;
+			border-color: color-mix(in srgb, currentColor 40%, transparent);
+			border-radius: var(--so-radius-md);
+		}
+		:scope :global(:where(.shop-options__value:has(input:checked))) {
+			border-color: var(--so-surface-ink, var(--so-color-brand));
+			box-shadow: inset 0 0 0 1px var(--so-surface-ink, var(--so-color-brand));
+		}
+		:scope :global(:where(.shop-options__value:has(input:focus-visible))) {
+			outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+			outline-offset: 2px;
+		}
+		/* A colour is a small square too: circles are kept for the detail. */
+		:scope :global(:where(.shop-options__swatch)) {
+			border-radius: var(--so-radius-sm);
+		}
+		:scope :global(:where(.shop-options__select)) {
+			min-height: 48px;
+			border-radius: var(--so-radius-md);
+		}
+	}
+</style>

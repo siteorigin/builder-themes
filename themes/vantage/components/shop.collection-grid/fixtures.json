@@ -25,7 +25,20 @@
 		}
 	},
 	"directory": {
-		"props": { "showDescriptions": true },
-		"variants": { "layout": "list" }
+		"props": {
+			"showDescriptions": true
+		},
+		"variants": {
+			"layout": "list"
+		}
+	},
+	"foldwell-papers-muted": {
+		"props": {
+			"heading": "Shop by paper",
+			"lead": "Cover stocks, text weights and envelopes we keep in the bindery for short runs."
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

@@ -1,5 +1,9 @@
 <script>
-	/** Each panel keeps its place in print. Only sets with two or more panels need a tab list. */
+	/**
+	 * Vantage's tabbed showcase: the tabs are plain words on a charcoal strip, like the header's band, and the tab
+	 * chosen is a tab of the section's own ground that joins the panel under it. Each panel sets its words beside a
+	 * square-cornered picture. Each panel keeps its place in print. Only sets with two or more panels need a tab list.
+	 */
 	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -94,8 +98,8 @@
 										onclick={() => (chosen = tab.id)}
 										onkeydown={tabKey}
 									>
-										{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}
-										<span class="tabs__label" data-so-text={so_text?.('tabs.label', tab.id)}>{label(tab, i)}</span>
+										{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class={['so-link__icon', 'so-link__icon--start', 'tabs__icon', open === tab.id && 'tabs__icon--current']} />{/if}
+										<span class={['tabs__label', open === tab.id && 'tabs__label--current']} data-so-text={so_text?.('tabs.label', tab.id)}>{label(tab, i)}</span>
 									</SoLink>
 								{/if}
 							{/each}
@@ -134,7 +138,7 @@
 								{/if}
 								{#if has(tab.image)}
 									<figure class="tabs__frame">
-										<div class={['tabs__surround', frameStyle !== 'plain' && 'tabs__surround--mat', so_o?.frame, so_oi?.[tab.id]?.frame]}>
+										<div class={['tabs__surround', frameStyle === 'inset' && 'tabs__surround--mat', so_o?.frame, so_oi?.[tab.id]?.frame]}>
 											<SoImage image={tab.image} eager={so_eager && open === tab.id} sizes="auto, 100vw" class={['tabs__image', so_o?.image, so_oi?.[tab.id]?.image]} />
 										</div>
 										{#if has(tab.caption)}
@@ -152,45 +156,121 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.tabs--tone-default) {
-		background-color: var(--so-color-background);
+	/* Each tone paints its ground; the chosen tab takes the same ground, so it reads as part of the panel under it. */
+	.tabs {
+		--tabs-ground: var(--so-color-background);
+		--tabs-strip: var(--so-color-band, var(--so-color-inverse));
+		--tabs-on-strip: var(--so-color-on-band, var(--so-color-on-inverse));
+		--tabs-ring: var(--so-color-brand);
+		align-content: center;
+		background-color: var(--tabs-ground);
 		color: var(--so-color-text);
+		padding-block: var(--so-space-section);
 	}
-	:where(.tabs--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.tabs--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.tabs:where(.tabs--tone-muted) { --tabs-ground: var(--so-color-surface-alt); }
+	.tabs:where(.tabs--tone-inverse) {
+		--tabs-ground: var(--so-color-inverse);
+		--tabs-strip: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
+		--tabs-ring: var(--so-color-accent);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Panels' split: how many of twelve columns each panel's copy takes beside its picture. Plainly: side by side
-	 * from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.tabs__panels) {
-		--tabs-split: 5;
+	.tabs__inner {
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
+
+	/* The opening. */
+	.tabs__intro { display: flex; flex-direction: column; gap: var(--so-space-md); margin-block-end: var(--so-space-2xl); }
+	.tabs__eyebrow { margin: 0; color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
+	:where(.tabs--tone-inverse) .tabs__eyebrow { color: var(--so-color-accent); }
+	.tabs__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.tabs__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+
+	/* The strip: plain words on charcoal, the chosen one a tab of the page's ground standing on the panel. */
+	.tabs__showcase { display: flex; flex-direction: column; row-gap: 0; }
+	.tabs__rail { background: var(--tabs-strip); color: var(--tabs-on-strip); }
+	:where(:global(:root:not(.so-js))) .tabs__rail { display: none; }
+	.tabs__list {
+		--so-surface-ink: var(--so-color-accent);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		align-content: flex-end;
+		gap: var(--so-space-2xs);
+		padding-block-start: var(--so-space-xs);
+		padding-inline: var(--so-space-xs);
+	}
+	:where(.tabs__list) :global(.tabs__tab) {
+		display: flex;
+		align-items: center;
+		min-height: 48px;
+		max-width: 100%;
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-space-md);
+		color: inherit;
+		font-family: var(--so-text-body-family);
+		font-size: calc(var(--so-text-body-size) * 0.9);
+		font-weight: var(--so-text-button-weight);
+		line-height: 1.25;
+		text-align: start;
+		white-space: normal;
+		transition: background-color 140ms ease;
+	}
+	@media (hover: hover) {
+		:where(.tabs__list) :global(.tabs__tab:where(:hover:not([aria-selected='true']))) { background: color-mix(in srgb, var(--tabs-on-strip) 12%, transparent); }
+	}
+	:where(.tabs__list) :global(.tabs__tab:where([aria-selected='true'])) {
+		--so-surface-ink: var(--tabs-ground);
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		background: var(--tabs-ground);
+	}
+	/* The base stylesheet gives a chosen tab its row's colour; the words take the panel's ink instead. */
+	.tabs__label:where(.tabs__label--current), :where(.tabs__list) :global(.tabs__icon--current) { color: var(--so-color-text); }
+	:where(.tabs--tone-inverse) .tabs__label--current, :where(.tabs--tone-inverse) :global(.tabs__icon--current) { color: var(--so-color-on-inverse); }
+	/* The chosen tab's own ring, inside it: the strip's ring colour would vanish on its ground. */
+	:where(.tabs__list) :global(.tabs__tab:where([aria-selected='true']:focus-visible)) { box-shadow: inset 0 0 0 2px var(--tabs-ring); }
+	.tabs__label { min-width: 0; overflow-wrap: anywhere; }
+
+	/* The panel: its words beside a square-cornered picture, on the section's own ground. */
+	.tabs__panels { --tabs-split: 5; }
+	.tabs__panel { display: flex; flex-direction: column; gap: var(--so-space-xl); padding-block-start: var(--so-space-2xl); }
+	:where(.tabs__showcase:not(.tabs__showcase--set)) .tabs__panel { padding-block-start: 0; }
+	.tabs__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-md); min-width: 0; }
+	.tabs__title { margin: 0; max-width: 16em; font-family: var(--so-text-h2-family); font-size: calc(var(--so-text-h2-size) * 0.8); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.tabs__copy { max-width: 34em; }
+	.tabs__frame { margin: 0; min-width: 0; }
+	.tabs__surround { overflow: hidden; border-radius: var(--so-radius-picture, 0); }
+	.tabs__surround:where(.tabs__surround--mat) { padding: var(--so-space-md); background: var(--so-color-surface-alt); }
+	:where(.tabs--tone-muted) .tabs__surround--mat { background: var(--so-color-background); }
+	:where(.tabs--tone-inverse) .tabs__surround--mat { background: var(--tabs-strip); }
+	:global(.tabs__image) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--so-radius-picture, 0); }
+	:where([data-shape='wide']) :global(.tabs__image) { aspect-ratio: 16 / 9; }
+	:where([data-shape='square']) :global(.tabs__image) { aspect-ratio: 1; }
+	:where([data-shape='portrait']) :global(.tabs__image) { aspect-ratio: 4 / 5; }
+	:where([data-shape='original']) :global(.tabs__image) { aspect-ratio: auto; height: auto; }
+	.tabs__caption { margin-block-start: var(--so-space-xs); color: var(--so-color-muted); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	:where(.tabs--tone-inverse) .tabs__caption { color: color-mix(in srgb, currentColor 78%, transparent); }
+
 	@media (min-width: 768px) {
-		:where(.tabs--layout-media-first .tabs__content) {
-			order: 1;
-		}
-		:where(.tabs--layout-default .tabs__panel, .tabs--layout-media-first .tabs__panel) {
-			display: flex;
-		}
-		:where(.tabs__panel > .tabs__content) {
-			flex: var(--tabs-split) 1 0;
-			min-width: 0;
-		}
-		:where(.tabs__panel > .tabs__frame) {
-			flex: calc(12 - var(--tabs-split)) 1 0;
-			min-width: 0;
-		}
+		:where(.tabs--layout-default, .tabs--layout-media-first, .tabs--layout-index) .tabs__panel { flex-direction: row; align-items: center; gap: var(--so-space-2xl); }
+		:where(.tabs__panel) > .tabs__content { flex: var(--tabs-split) 1 0; }
+		:where(.tabs__panel) > .tabs__frame { flex: calc(12 - var(--tabs-split)) 1 0; }
+		:where(.tabs--layout-stacked .tabs__panel) > :is(.tabs__content, .tabs__frame) { flex: none; }
+		:where(.tabs--layout-media-first, .tabs--layout-index) .tabs__content { order: 1; }
+		:where(.tabs__panel--text) > .tabs__content { flex: 1 1 auto; }
+	}
+	/* Picture above: the picture across the row, the words under it. */
+	:where(.tabs--layout-stacked) .tabs__content { order: 1; }
+
+	/* Tabs at the side: the strip stands as a column at the start, its chosen tab joining the panel at its end. */
+	@media (min-width: 1024px) {
+		:where(.tabs--layout-index) .tabs__showcase--set { display: grid; grid-template-columns: minmax(12rem, 3fr) minmax(0, 9fr); }
+		:where(.tabs--layout-index) .tabs__list { flex-direction: column; flex-wrap: nowrap; align-content: stretch; padding-block: var(--so-space-xs); padding-inline: var(--so-space-xs) 0; }
+		:where(.tabs--layout-index) .tabs__panel { padding-block: 0; padding-inline-start: var(--so-space-2xl); }
+		:where(.tabs--layout-index) .tabs__content { order: 0; }
 	}
 </style>

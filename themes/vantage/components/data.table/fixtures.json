@@ -596,16 +596,30 @@
 		}
 	},
 	"split": {
-		"props": { "tableStyle": "grid" },
-		"variants": { "layout": "split" }
+		"props": {
+			"tableStyle": "grid"
+		},
+		"variants": {
+			"layout": "split"
+		}
 	},
 	"reading": {
-		"props": { "highlightLast": true, "density": "compact" },
-		"variants": { "layout": "reading" }
+		"props": {
+			"highlightLast": true,
+			"density": "compact"
+		},
+		"variants": {
+			"layout": "reading"
+		}
 	},
 	"centered": {
-		"props": { "tableStyle": "striped", "density": "relaxed" },
-		"variants": { "layout": "centered" }
+		"props": {
+			"tableStyle": "striped",
+			"density": "relaxed"
+		},
+		"variants": {
+			"layout": "centered"
+		}
 	},
 	"short": {
 		"props": {
@@ -613,12 +627,420 @@
 			"rowHeaders": true,
 			"shortLabels": true,
 			"table": {
-				"columns": [ { "id": "code", "label": "Code" }, { "id": "size", "label": "Size" } ],
+				"columns": [
+					{
+						"id": "code",
+						"label": "Code"
+					},
+					{
+						"id": "size",
+						"label": "Size"
+					}
+				],
 				"rows": [
-					{ "id": "s", "cells": { "code": [ { "text": "S" } ], "size": [ { "text": "Small" } ] } },
-					{ "id": "m", "cells": { "code": [ { "text": "M" } ], "size": [ { "text": "Medium" } ] } }
+					{
+						"id": "s",
+						"cells": {
+							"code": [
+								{
+									"text": "S"
+								}
+							],
+							"size": [
+								{
+									"text": "Small"
+								}
+							]
+						}
+					},
+					{
+						"id": "m",
+						"cells": {
+							"code": [
+								{
+									"text": "M"
+								}
+							],
+							"size": [
+								{
+									"text": "Medium"
+								}
+							]
+						}
+					}
 				]
 			}
+		}
+	},
+	"kestrel-rates": {
+		"props": {
+			"eyebrow": "Hire rates",
+			"heading": "What each piece costs to hire",
+			"lead": "Delivered, set up and collected within 30 miles. A weekend runs from Friday afternoon to Monday morning.",
+			"caption": "Hire rates, including VAT",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Equipment"
+					},
+					{
+						"id": "col_room",
+						"label": "Suits"
+					},
+					{
+						"id": "col_day",
+						"label": "Per day",
+						"align": "end"
+					},
+					{
+						"id": "col_weekend",
+						"label": "Weekend",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "PA for 60 people"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Function rooms, talks"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£85"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "PA for 200 people"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Village halls, receptions"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£160"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£260"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Band PA and monitors"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Live music up to 400"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£340"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£560"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Uplighters, set of 8"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Any room"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£48"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£80"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Stage deck, 2 × 1 m"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Indoors or covered"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£18"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£30"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Engineer"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Evening, up to 6 hours"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£120"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "—"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		}
+	},
+	"kestrel-split-muted": {
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Hire rates",
+			"lead": "Delivered, set up and collected within 30 miles.",
+			"caption": "",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Equipment"
+					},
+					{
+						"id": "col_room",
+						"label": "Suits"
+					},
+					{
+						"id": "col_day",
+						"label": "Per day",
+						"align": "end"
+					},
+					{
+						"id": "col_weekend",
+						"label": "Weekend",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "PA for 60 people"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Function rooms, talks"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£85"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "PA for 200 people"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Village halls, receptions"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£160"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£260"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Band PA and monitors"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Live music up to 400"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£340"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£560"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Uplighters, set of 8"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Any room"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£48"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£80"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Stage deck, 2 × 1 m"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Indoors or covered"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£18"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£30"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Engineer"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Evening, up to 6 hours"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£120"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "—"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true,
+			"highlightLast": false
 		}
 	}
 }

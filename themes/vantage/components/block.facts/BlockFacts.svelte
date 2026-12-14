@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Key facts, plain: a heading, then a description list of labels and their values, a value linking somewhere when it
-	 * has a link and showing a dash when it is empty. Its tone and layout (labels beside, above or in a grid) are
-	 * modifier classes for the theme to design, and it has nothing around it for the column, slot or design it is placed
-	 * in. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Vantage's key facts: a heading over a ruled description list, a 2 px rule at its head and a hairline under each
+	 * pair. The labels are quiet and the values set in tabular figures, so times, prices and sizes line up down the
+	 * list; a value links somewhere when it has a link and shows a dash when it is empty. Labels sit beside their values,
+	 * above them, or as a grid of pairs; the soft and dark tones make it a padded panel of mist or charcoal.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -51,22 +51,96 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.facts--tone-default) {
+	.facts {
+		--facts-rule: var(--so-color-border);
+		--facts-quiet: var(--so-color-muted);
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+		container: facts / inline-size;
+	}
+	/* The block paints the page's own ground under it, so its links keep the page's colours inside a darker section. */
+	.facts:where(.facts--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.facts--tone-muted) {
+	.facts:where(.facts--tone-muted) {
+		--facts-rule: color-mix(in srgb, var(--so-color-text) 16%, transparent);
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.facts--tone-inverse) {
+	.facts:where(.facts--tone-inverse) {
+		--facts-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
+		--facts-quiet: color-mix(in srgb, currentColor 78%, transparent);
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.facts__heading {
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.facts__list {
+		margin: 0;
+		border-block-start: 2px solid currentColor;
+	}
+	.facts__row {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-2xs);
+		align-items: baseline;
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid var(--facts-rule);
+	}
+	.facts__label {
+		color: var(--facts-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	.facts__value {
+		margin: 0;
+		font-family: var(--so-font-figures, var(--so-font-body));
+		font-weight: var(--so-text-button-weight);
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+		white-space: pre-line;
+	}
+	/* A narrow column, or Labels above values: each label over its value. */
+	@container facts (width < 22rem) {
+		.facts__row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	:where(.facts--layout-stacked) .facts__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* A grid of pairs: two or three to a row, each under a rule of its own. */
+	:where(.facts--layout-grid) .facts__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+		column-gap: var(--so-space-lg);
+		border-block-start: 0;
+	}
+	:where(.facts--layout-grid) .facts__row {
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		padding-block: var(--so-space-sm) var(--so-space-md);
+		border-block-start: 2px solid currentColor;
+		border-block-end: 0;
+	}
+	:where(.facts--layout-grid) .facts__value {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
 	}
 </style>

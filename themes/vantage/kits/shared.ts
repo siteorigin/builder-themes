@@ -1,0 +1,64 @@
+/**
+ * What Vantage's kits share: the shell, an inner page's opening, form questions, and the search and privacy pages every
+ * kit has. Everything is sample copy for fictional businesses; nothing claims awards, ratings, customers or counts.
+ */
+import { kitPage, pageLink, collectionLink, sampleImage } from '@catalogue/content-dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+
+export { pageLink, collectionLink, sampleImage };
+
+export const muted = { variant: { tone: 'muted' } };
+export const dark = { variant: { tone: 'inverse' } };
+
+/** The options of a choice question: each answer is sent as the words it was given. */
+export const choices = (...labels: string[]) => labels.map((label) => ({ id: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), label, value: label }));
+/** One question of a form. */
+export const field = (label: string, name: string, type: string, extra: Record<string, unknown> = {}) => ({ label, name, type, required: false, placeholder: '', ...extra });
+/** A paragraph of rich text. */
+export const para = (text: string) => ({ type: 'p', spans: [{ text }] });
+/** Question and answer pairs: each answer one plain paragraph. */
+export const faqs = (...pairs: Array<[string, string]>) => pairs.map(([question, answer]) => ({ question, answer: [para(answer)] }));
+/** A list of inclusions as rich text bullets. */
+export const bullets = (...items: string[]) => [{ type: 'check', items: items.map((text) => [{ text }]) }];
+
+/** An inner page's opening: its title in light type with its bold turn, on mist, with a sentence under it. */
+export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, variant: { tone?: string; layout?: string } = {}) =>
+  b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone: 'muted', ...variant } });
+
+/** The header every kit uses: the name, a practical line, search, and one action. */
+export const header = (strapline: string, ctaLabel: string, ctaKey: string) => (b: ContentBuilder) => [
+  b.place('shell.header', { siteName: '{siteName}', strapline, showSearch: true, ctaLabel, ctaLink: pageLink(ctaKey), ctaStyle: 'primary' })
+];
+
+type FooterOptions = { tagline: string; contact: Array<{ label: string; link: { type: string; target: string } }>; legal?: Array<{ label: string; link: { type: string; target: string } }> };
+/** The footer every kit uses: the name signing off with its tagline turned bold, the menu, the ways to get in touch. */
+export const footer = ({ tagline, contact, legal = [] }: FooterOptions) => (b: ContentBuilder) => [
+  b.place('shell.footer', {
+    siteName: '{siteName}.',
+    tagline,
+    linksHeading: 'Pages',
+    contactHeading: 'Get in touch',
+    contact,
+    legal: [...legal, { label: 'Search', link: pageLink('search') }, { label: 'Privacy', link: pageLink('privacy') }],
+    copyright: '© {year} {siteName}'
+  })
+];
+
+/** The search and privacy pages every kit has, kept out of the main menu. */
+export const visitorPages = ({ search, purpose, email }: { search: string; purpose: string; email: string }) => [
+  kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.', inMenu: false }, (b) => [
+    b.place('site.search', { heading: 'Search {siteName}', headingLevel: 'h1', lead: search })
+  ]),
+  kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How {siteName} uses the details you send.', inMenu: false }, (b) => [
+    intro(b, { lead: 'What happens to the details you send us, in plain words.' }),
+    b.place('content.text', {
+      eyebrow: '',
+      heading: 'How we use your details',
+      body: [
+        para(purpose),
+        para('Our form and email services deliver your message to us. We use your email address or phone number to reply. We don’t add you to a mailing list when you ask a question.'),
+        { type: 'p', spans: [{ text: 'To ask what we have kept, correct it or have it deleted, write to ' }, { text: email, link: { type: 'email', target: email } }, { text: '.' }] }
+      ]
+    }, { variant: { layout: 'reading' } })
+  ])
+];

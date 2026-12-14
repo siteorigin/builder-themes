@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Site search, plain: an eyebrow, a heading and supporting copy, then a search form (its label, the box, a button
-	 * that clears it while something is typed, and the submit button), a status line that says what the search found,
-	 * and the pages it found, each a link with a passage, the searched words marked. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * Vantage's site search: an eyebrow, a light heading and a sentence, then the search box and its button joined as
+	 * one object with 4 px corners (a button that clears the box shows inside it while something is typed), a status
+	 * line that says what the search found, and the pages it found as a ruled list on the reading width, each a link
+	 * with a passage, the searched words marked in light blue.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
@@ -244,22 +244,142 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.site-search--tone-default) {
+	.site-search {
+		--search-rule: var(--so-color-border);
+		--search-mark: color-mix(in srgb, var(--so-color-accent) 45%, transparent);
+		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.site-search--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.site-search--tone-inverse) {
+	.site-search:where(.site-search--tone-muted) { background-color: var(--so-color-surface-alt); }
+	.site-search:where(.site-search--tone-inverse) {
+		--search-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
+		--search-mark: color-mix(in srgb, var(--so-color-accent) 35%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+
+	.site-search__inner {
+		max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter));
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The column keeps to the reading width at the content's start edge. */
+	@media (min-width: 768px) {
+		.site-search__inner { margin-inline-start: max(0px, calc((100% - var(--so-container-content)) / 2 - var(--so-container-gutter))); }
+	}
+	.site-search__eyebrow {
+		margin: 0 0 var(--so-space-xs);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.site-search__heading {
+		margin: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.site-search__lead {
+		margin: var(--so-space-sm) 0 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: pretty;
+	}
+	.site-search__unavailable { margin: var(--so-space-lg) 0 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+
+	.site-search__form { margin-block-start: var(--so-space-xl); }
+	.site-search__form:where(:first-child) { margin-block-start: 0; }
+	.site-search__label {
+		display: block;
+		margin-block-end: var(--so-space-xs);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+	}
+
+	/* The box and its button: one object, one edge, 4 px corners. */
+	.site-search__field {
+		display: flex;
+		align-items: stretch;
+		min-height: 3rem;
+		overflow: hidden;
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 45%, transparent);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.site-search__field:where(:focus-within) { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
+	:where(.site-search--tone-inverse) .site-search__field { border-color: transparent; }
+	:where(.site-search--tone-inverse) .site-search__field:where(:focus-within) { outline-color: var(--so-color-accent); }
+	.site-search__input {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		padding-block: 0;
+		padding-inline: var(--so-space-md) var(--so-space-sm);
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		appearance: none;
+	}
+	.site-search__input:where(:focus-visible) { outline: none; }
+	.site-search__input::placeholder { color: var(--so-color-muted); opacity: 1; }
+	.site-search__input::-webkit-search-cancel-button { appearance: none; }
+	.site-search__clear {
+		flex: none;
+		margin: 0;
+		padding-block: 0;
+		padding-inline: var(--so-space-sm);
+		border: 0;
+		background: none;
+		color: var(--so-color-muted);
+		font: inherit;
+		font-size: var(--so-text-small-size);
+		cursor: pointer;
+	}
+	.site-search__clear:where(:focus-visible) { outline-offset: -4px; }
+	.site-search__button { flex: none; max-width: 45%; min-height: 0; margin: 0; border-radius: 0; white-space: normal; text-align: center; }
+	.site-search__button:where(:focus-visible) { outline-offset: -4px; }
+
+	.site-search__status {
+		margin: var(--so-space-sm) 0 0;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.site-search__status:where(:empty) { margin: 0; }
+	:where(.site-search--tone-inverse) .site-search__status { color: color-mix(in srgb, currentColor 78%, transparent); }
+
+	/* The pages found: a ruled list, each title a link and a passage under it. */
+	.site-search__results { margin: var(--so-space-xl) 0 0; padding: 0; list-style: none; border-block-start: 1px solid var(--search-rule); }
+	.site-search__result { padding-block: var(--so-space-lg); border-block-end: 1px solid var(--search-rule); }
+	.site-search__link {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+		text-underline-offset: 0.18em;
+	}
+	@media (hover: hover) {
+		.site-search__link:where(:hover) { text-decoration-color: currentColor; }
+	}
+	.site-search__excerpt { margin: var(--so-space-xs) 0 0; color: var(--so-color-muted); text-wrap: pretty; }
+	:where(.site-search--tone-inverse) .site-search__excerpt { color: color-mix(in srgb, currentColor 80%, transparent); }
+	.site-search__result :global(mark) { padding-inline: 0.1em; background: var(--search-mark); color: inherit; }
 </style>

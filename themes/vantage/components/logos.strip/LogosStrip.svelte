@@ -1,12 +1,9 @@
 <script>
 	/**
-	 * Logo strip, plain: a short label over a list of names or logos; a logo without an image shows its name as a
-	 * wordmark. Its layout (a wrapping row or a ticker) is a modifier class, and with Ticker so are its speed and
-	 * direction. It keeps the contract and carries no design: redesign it in the theme's own language.
-	 *
-	 * The plain list holds still. A redesign that moves the ticker adds the motion only once scripts run and the visitor
-	 * has not asked for less of it, keeps it still in the editor's Edit mode (so_editing), gives it a button that pauses
-	 * and plays it (WCAG 2.2.2), and hides any copy of the row that closes the loop from assistive technology (inert).
+	 * Vantage's strip of names: a short label at the start and the marks in a quiet row beside it, set in grey so they
+	 * read as a list, not as advertisements. A mark without an image shows its name as a wordmark in the heading face.
+	 * Vantage moves nothing by itself, so Ticker holds the marks still on one line, which a visitor can scroll sideways
+	 * when it is wider than the page; its speed and direction are kept for another theme's site.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -62,22 +59,72 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.logos--tone-default) {
+	.logos {
+		--logos-mark: 2.5rem;
+		padding-block: var(--so-space-2xl);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.logos--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.logos:where(.logos--tone-muted) { background-color: var(--so-color-surface-alt); }
+	.logos:where(.logos--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.logos__inner {
+		display: grid;
+		gap: var(--so-space-lg) var(--so-grid-gutter);
+		align-items: center;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	:where(.logos--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	@media (min-width: 768px) {
+		.logos__inner:where(:has(> .logos__heading + .logos__row)) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+		:where(.logos__inner) > .logos__heading { grid-column: span 3; }
+		:where(.logos__inner) > .logos__row:where(.logos__heading + *) { grid-column: span 9; }
 	}
+	.logos__heading {
+		margin: 0;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		text-wrap: balance;
+	}
+	:where(.logos--tone-inverse) .logos__heading { color: color-mix(in srgb, currentColor 78%, transparent); }
+
+	.logos__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-lg) var(--so-space-2xl);
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* Ticker: still, on one line, scrolled by hand when it is wider than the page. */
+	.logos__row:where(.logos--layout-ticker *) { flex-wrap: nowrap; overflow-x: auto; padding-block: var(--so-space-xs); scrollbar-width: thin; }
+	.logos__item { flex: none; display: flex; align-items: center; min-height: var(--logos-mark); min-width: 0; }
+	:global(.logos__image) {
+		display: block;
+		width: auto;
+		height: var(--logos-mark);
+		max-width: 9rem;
+		object-fit: contain;
+		filter: grayscale(1);
+		opacity: 0.72;
+	}
+	:where(.logos--tone-inverse) :global(.logos__image) { filter: grayscale(1) brightness(0) invert(1); opacity: 0.8; }
+	.logos__wordmark {
+		max-width: 16ch;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-turn-weight, 750);
+		line-height: 1.1;
+		letter-spacing: var(--so-text-h3-tracking);
+		overflow-wrap: break-word;
+	}
+	:where(.logos--tone-inverse) .logos__wordmark { color: color-mix(in srgb, currentColor 78%, transparent); }
 </style>

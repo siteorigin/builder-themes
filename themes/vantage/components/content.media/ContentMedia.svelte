@@ -1,6 +1,10 @@
 <script>
-	/** Picture and story. The first two layouts share the site grid and split handle.
-	 * A wide picture can run across the whole grid above or below a shorter line of text. */
+	/**
+	 * Picture and story. The photograph runs out to the window's edge beside the words, square-cornered, and where there
+	 * is a close-up (or a short fact) a small circle sits on the picture's inner edge, half on the picture and half on
+	 * the page. The stacked layouts run a wide picture across the window above or below the words, the circle on the
+	 * edge between them. With no close-up and no fact there is no circle, and no room is kept for one.
+	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -19,6 +23,8 @@
 		linkLabel = '',
 		link = null,
 		caption = '',
+		detail = { src: null, alt: '' },
+		fact = '',
 		pictureFormat = 'default',
 		pictureFrame = 'default',
 		mobileOrder = 'default',
@@ -42,6 +48,7 @@
 	const more = $derived(has(linkLabel) && (has(link) || so_editing));
 	const worded = $derived(has(heading) && (has(body) || has(points) || button || more));
 	const stacked = $derived(variant_layout === 'stack' || variant_layout === 'stack-end');
+	const detailed = $derived(pictured && (has(detail) || has(fact)));
 	const first = $derived(stacked ? variant_layout === 'stack' : mobileOrder === 'first' || (mobileOrder === 'default' && variant_layout === 'default'));
 </script>
 
@@ -49,7 +56,7 @@
 	class={[
 		'media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`,
 		`media--shape-${pictureFormat}`, `media--frame-${pictureFrame}`, `media--mark-${marker}`,
-		first && 'media--first', stacked && 'media--stacked', !pictured && 'media--words',
+		first && 'media--first', stacked && 'media--stacked', !pictured && 'media--words', detailed && 'media--detailed',
 		!pictured && worded && 'media--split', !so_editing && 'media--site', so_o?.root, className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -64,12 +71,12 @@
 				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 				{#if has(points)}
 					<ul class={['media__points', so_o?.points]}>
-						{#each points as item, i (item.id)}
+						{#each points as item (item.id)}
 							{#if has(item.text)}
 								<li class="media__point">
 									{#if marker !== 'none'}
 										<span aria-hidden="true" class={['media__mark', so_o?.mark, so_oi?.[item.id]?.mark]}>
-											{#if marker === 'check'}<SoIcon name="check" />{:else if marker === 'number'}{i + 1}{:else}–{/if}
+											{#if marker === 'check'}<SoIcon name="check" />{/if}
 										</span>
 									{/if}
 									<span class={['media__point-text', so_o?.pointText, so_oi?.[item.id]?.pointText]} data-so-text={so_text?.('points.text', item.id)}>{item.text}</span>
@@ -93,8 +100,17 @@
 		{#if pictured}
 			<figure class={['media__frame', so_o?.frame]}>
 				<div class="media__crop">
-					<SoImage {image} eager={so_eager} sizes={stacked ? '100vw' : '(min-width: 1280px) 800px, (min-width: 1024px) 65vw, 100vw'} class={['media__image', so_o?.media]} />
+					<SoImage {image} eager={so_eager} sizes={stacked ? '100vw' : '(min-width: 1280px) 760px, (min-width: 768px) 62vw, 100vw'} class={['media__image', so_o?.media]} />
 				</div>
+				{#if detailed}
+					{#if has(detail)}
+						<div class={['media__detail', so_o?.detail]}>
+							<SoImage image={detail} sizes="6rem" class={['media__detail-image', so_o?.detailImage]} />
+						</div>
+					{:else}
+						<p data-so-text={so_text?.('fact')} class={['media__detail', 'media__detail--fact', so_o?.detail]}>{fact}</p>
+					{/if}
+				{/if}
 				{#if has(caption)}
 					<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>
 				{/if}
@@ -105,42 +121,216 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * The section is the measure for its own layout (a container), so it lays out the same in a narrow slot as on a
+	 * narrow screen, and the picture can reach the window's edge: the edge is the page gutter, or the margin beside the
+	 * content width on a wide window. The circle's ring is the ground's colour, so it reads as cut from the page.
 	 */
-	:where(.media--tone-default) {
-		background-color: var(--so-color-background);
+	.media {
+		--media-ground: var(--so-color-background);
+		--media-mount: var(--so-color-surface-alt);
+		--media-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
+		--media-ring: var(--so-space-detail-ring, 6px);
+		--media-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
+		container: media / inline-size;
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		padding-block: var(--so-space-section);
+		background-color: var(--media-ground);
 		color: var(--so-color-text);
 	}
-	:where(.media--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.media--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.media:where(.media--tone-muted) { --media-ground: var(--so-color-surface-alt); --media-mount: var(--so-color-background); }
+	.media:where(.media--tone-inverse) {
+		--media-ground: var(--so-color-inverse);
+		--media-mount: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Container's split: how many of twelve columns the picture takes beside the copy. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.media__inner) {
+
+	/* The Container: its row gap spaces the words and the picture stacked; side by side, the picture takes its share of
+	   twelve of the site's columns (seven by default) and the words the rest. */
+	.media__inner {
 		--media-split: 7;
+		--media-columns: max(2, var(--so-grid-columns));
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		row-gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	@media (min-width: 768px) {
-		:where(.media__inner) {
+	.media__inner:where(.media--detailed *) { row-gap: calc(var(--media-disc) / 2 + var(--so-space-lg)); }
+
+	/* The words. */
+	.media__content { display: flex; flex-direction: column; align-items: start; min-width: 0; }
+	.media__eyebrow {
+		margin: 0 0 var(--so-space-xs);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.media--tone-inverse) .media__eyebrow { color: var(--so-color-accent); }
+	.media__heading {
+		margin: 0;
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	:where(.media__content) :global(.media__body) { max-width: 34em; margin-block-start: var(--so-space-lg); text-wrap: pretty; }
+
+	.media__points {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 34em;
+		margin: var(--so-space-xl) 0 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: point;
+	}
+	.media__points:where(:empty),
+	.media__content:where(:not(:has(> :not(.media__points), .media__point))),
+	.media:where(.media--site:not(:has(.media__frame, .media__content > :not(.media__points), .media__point))) {
+		display: none;
+	}
+	.media__point { display: flex; align-items: start; gap: var(--so-space-sm); counter-increment: point; }
+	/* One line of the point tall, so the mark sits level with its first line however the point wraps. */
+	.media__mark { display: flex; flex-shrink: 0; align-items: center; height: 1lh; color: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(.media--tone-inverse) .media__mark { color: var(--so-color-accent); }
+	:where(.media--mark-number) .media__mark::before {
+		content: counter(point, decimal-leading-zero);
+		min-width: 1.6em;
+		font-family: var(--so-font-figures, var(--so-font-body));
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.media--mark-line) .media__mark::before { content: ''; width: 1em; border-block-start: 2px solid; }
+	.media__point-text { min-width: 0; }
+
+	.media__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-xl); margin-block-start: var(--so-space-xl); }
+
+	/* The picture: square-cornered, out to the window's edge on the side away from the words. */
+	.media__frame {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+		margin: 0;
+		margin-inline: calc(-1 * var(--media-edge));
+	}
+	.media__crop { grid-area: 1 / 1; overflow: hidden; border-radius: var(--so-radius-picture, 0); }
+	:where(.media__crop) :global(.media__image) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+	:where(.media--shape-wide .media__crop) :global(.media__image) { aspect-ratio: 16 / 9; }
+	:where(.media--shape-square .media__crop) :global(.media__image) { aspect-ratio: 1; }
+	:where(.media--shape-portrait .media__crop) :global(.media__image) { aspect-ratio: 4 / 5; }
+	:where(.media--shape-natural .media__crop) :global(.media__image) { aspect-ratio: auto; object-fit: contain; }
+	:where(.media--stacked:not(.media--shape-square, .media--shape-portrait, .media--shape-natural) .media__crop) :global(.media__image) { aspect-ratio: 21 / 9; }
+	/* Wide mount: the picture inset in a mist ground that runs on to the window's edge. */
+	.media__frame:where(.media--frame-wide *) { padding: var(--so-space-xl); background: var(--media-mount); }
+	/* Plain: the picture keeps to the content's columns. */
+	.media__frame:where(.media--frame-plain *) { margin-inline: 0; }
+	.media__caption {
+		grid-area: 2 / 1;
+		margin-block-start: var(--so-space-xs);
+		padding-inline: var(--media-edge);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	:where(.media--tone-inverse) .media__caption { color: color-mix(in srgb, currentColor 78%, transparent); }
+	.media__caption:where(.media--frame-plain *, .media--frame-wide *) { padding-inline: 0; }
+
+	/* The circle: a close-up or a short fact, on the edge between the picture and the page. Stacked, it sits on the
+	   picture's edge nearest the words, at the end of the content's width. */
+	.media__detail {
+		position: relative;
+		z-index: 1;
+		grid-area: 1 / 1;
+		align-self: end;
+		justify-self: end;
+		width: var(--media-disc);
+		aspect-ratio: 1;
+		margin-block: 0 calc(var(--media-disc) / -2);
+		margin-inline: 0 var(--media-edge);
+		overflow: hidden;
+		border-radius: 50%;
+		box-shadow: 0 0 0 var(--media-ring) var(--media-ground);
+	}
+	.media__detail:where(.media--frame-plain *, .media--frame-wide *) { margin-inline-end: var(--so-space-lg); }
+	.media__detail:where(.media:not(.media--first) *) { align-self: start; margin-block: calc(var(--media-disc) / -2) 0; }
+	:global(.media__detail-image) { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.media__detail:where(.media__detail--fact) {
+		display: grid;
+		place-items: center;
+		padding: calc(var(--media-disc) * 0.12);
+		background: var(--so-color-disc, var(--so-color-inverse));
+		color: var(--so-color-on-disc, var(--so-color-on-inverse));
+		font-family: var(--so-font-display);
+		font-size: calc(var(--media-disc) * 0.22);
+		font-weight: var(--so-text-turn-weight, 750);
+		line-height: 1;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+	:where(.media--tone-inverse) .media__detail--fact { background: var(--so-color-accent); color: var(--so-color-inverse); }
+	/* A caption under a picture whose circle crosses its foot keeps clear of the circle's lower half. */
+	.media__caption:where(.media--detailed.media--first *) { padding-inline-end: calc(var(--media-edge) + var(--media-disc) + var(--so-space-md)); }
+
+	/* Stacked, the picture's place in the reading is its side: first, unless the layout puts it last. */
+	.media__frame:where(.media--first *) { order: -1; }
+	:where(.media--stacked) .media__content { max-width: var(--so-container-reading); }
+
+	/* Side by side, from tablet: both on the site's grid, the picture's share rounded once to whole columns. */
+	@container media (min-width: 768px) {
+		.media__inner:where(:not(.media--stacked *, .media--words *)) {
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			--media-line: calc(var(--media-span) + 1);
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.media__inner:where(.media--layout-media-end *) { --media-line: calc(var(--media-columns) - var(--media-span) + 1); }
+		.media__frame:where(:not(.media--stacked *)) { order: -1; grid-row: 1; grid-column: 1 / var(--media-line); margin-inline: calc(-1 * var(--media-edge)) 0; }
+		.media__content:where(:not(.media--stacked *, .media--words *)) { grid-row: 1; grid-column: var(--media-line) / -1; padding-inline-start: var(--so-space-xl); }
+		.media__frame:where(.media--layout-media-end *) { grid-column: var(--media-line) / -1; margin-inline: 0 calc(-1 * var(--media-edge)); }
+		.media__content:where(.media--layout-media-end *) { grid-column: 1 / var(--media-line); padding-inline: 0 var(--so-space-xl); }
+		.media__frame:where(.media--frame-plain *) { margin-inline: 0; }
+		.media__caption:where(:not(.media--stacked *)) { padding-inline: var(--media-edge) 0; }
+		.media__caption:where(.media--layout-media-end *) { padding-inline: 0 var(--media-edge); }
+		.media__caption:where(.media--detailed.media--first *) { padding-inline-end: 0; }
+
+		/* Beside the words the circle crosses the picture's inner edge, low on it, and the words keep clear of its half. */
+		.media__detail:where(:not(.media--stacked *)) { align-self: end; margin-block: 0 var(--so-space-2xl); margin-inline: 0 calc(var(--media-disc) / -2); }
+		.media__detail:where(.media--layout-media-end *) { justify-self: start; margin-inline: calc(var(--media-disc) / -2) 0; }
+		.media__content:where(.media--detailed:not(.media--stacked) *) { padding-inline-start: calc(var(--media-disc) / 2 + var(--so-space-xl)); }
+		.media__content:where(.media--detailed.media--layout-media-end *) { padding-inline: 0 calc(var(--media-disc) / 2 + var(--so-space-xl)); }
+		.media__frame:where(.media--frame-wide:not(.media--stacked) *) { align-self: stretch; align-content: center; }
+	}
+
+	/* No picture: the heading at the start, the words beside it. */
+	@container media (min-width: 1024px) {
+		.media__content:where(.media--split *) {
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto auto auto 1fr;
+			column-gap: var(--so-grid-gutter);
 		}
-		:where(.media__inner > .media__frame) {
-			grid-column: span var(--media-split);
-			min-width: 0;
-		}
-		:where(.media__inner > .media__content) {
-			grid-column: span calc(12 - var(--media-split));
-			min-width: 0;
-		}
+		:where(.media--split) .media__eyebrow { grid-area: 1 / 1 / 2 / -1; }
+		:where(.media--split) .media__heading { grid-area: 2 / 1 / 5 / 2; padding-inline-end: var(--so-space-lg); }
+		:where(.media--split .media__content) :global(.media__body) { grid-area: 2 / 2 / 3 / 3; margin-block-start: 0; }
+		:where(.media--split) .media__points { grid-area: 3 / 2 / 4 / 3; }
+		:where(.media--split) .media__actions { grid-area: 4 / 2 / 5 / 3; }
+		:where(.media--split) .media__content:where(:not(:has(.media__point, .media__actions, .media__body))) { display: flex; }
 	}
+	.media__frame:where(:only-child), .media__content:where(:only-child) { grid-row: auto; grid-column: 1 / -1; padding-inline: 0; }
+	.media__frame:where(:only-child:not(.media--frame-plain *)) { margin-inline: calc(-1 * var(--media-edge)); }
 </style>
