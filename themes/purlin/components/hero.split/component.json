@@ -332,26 +332,82 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "link",
-													"id": "serviceName",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "label"
-													},
-													"appearance": "plain",
+													"kind": "element",
+													"id": "serviceCopy",
+													"tag": "span",
 													"when": {
 														"$item": "label"
-													}
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "serviceName",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "label"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "serviceLabel",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "serviceNote",
+															"tag": "span",
+															"text": {
+																"$item": "note"
+															}
+														}
+													]
 												},
 												{
-													"kind": "text",
-													"id": "serviceNote",
+													"kind": "element",
+													"id": "serviceNoteOnly",
 													"tag": "span",
-													"text": {
-														"$item": "note"
-													}
+													"unless": {
+														"$item": "label"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "serviceNoteLink",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "note"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "serviceNoteText",
+															"tag": "span",
+															"text": {
+																"$item": "note"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
 												}
 											]
 										}

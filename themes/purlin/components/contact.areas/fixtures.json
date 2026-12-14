@@ -3900,5 +3900,114 @@
 			"showLookup": true,
 			"areas": []
 		}
+	},
+	"strip-one-removed": {
+		"variants": {
+			"layout": "strip",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Local to Harbour Bay",
+			"lead": "",
+			"facts": [],
+			"edgeHeading": "Just outside?",
+			"edgeText": "Ask: we will say yes or no straight away.",
+			"edgeLinkLabel": "See the service areas",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/areas"
+			},
+			"areas": [
+				{
+					"id": "area-1",
+					"base": true,
+					"direction": "auto",
+					"aliases": "Town centre, Harbour front",
+					"name": "Harbour Bay",
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-2",
+					"base": false,
+					"direction": "west",
+					"aliases": "The brook, Hill terraces",
+					"name": "Millbrook",
+					"note": "The older houses along the brook and the terraces up the hill. A call-out charge applies above Hill Road.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-3",
+					"base": false,
+					"direction": "north",
+					"aliases": "Quayside, Quayside flats",
+					"name": "North Quay",
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"description": "Harbour’s strip with one area removed and a call-out exception in an area’s note"
+	},
+	"chart-one-removed": {
+		"description": "Harbour’s chart with one area removed and a call-out exception in an area’s note",
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Service areas",
+			"heading": "Where we work",
+			"lead": "Three areas around the harbour.",
+			"areas": [
+				{
+					"id": "area-1",
+					"base": true,
+					"direction": "auto",
+					"aliases": "Town centre, Harbour front",
+					"name": "Harbour Bay",
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-2",
+					"base": false,
+					"direction": "west",
+					"aliases": "The brook, Hill terraces",
+					"name": "Millbrook",
+					"note": "The older houses along the brook and the terraces up the hill. A call-out charge applies above Hill Road.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-3",
+					"base": false,
+					"direction": "north",
+					"aliases": "Quayside, Quayside flats",
+					"name": "North Quay",
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "chart",
+			"tone": "brand"
+		}
 	}
 }

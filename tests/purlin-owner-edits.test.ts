@@ -1,0 +1,254 @@
+/**
+ * The owner's edits on Purlin's Harbour Plumbing Home (#298), made through Studio's own edit pipeline: a service renamed,
+ * moved and removed under the pipe, a call-out exception written beside the service it affects, one area taken off the
+ * coverage strip and the call to action pointed at a new number. The exported page and its Markdown copy (each page's
+ * `.md` and `llms-full.txt`) must say the same: every service the page shows, in its order, linked where the page links
+ * it and named where the page names it.
+ *
+ * In Chromium: the pipe on a phone ends at its last turn whatever that row holds, and a tap on the pipe's fittings reaches
+ * the row's link; and Purlin's routes, placed in a narrow column on Barrow, read each row top to bottom.
+ */
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { Browser, Page } from 'playwright';
+import type { EditOperation } from '@shared/ops';
+import type { InstanceNode, ProjectState } from '@shared/types';
+import type { ThemePack } from '@catalogue/pack';
+import { listThemes, registerPacks } from '@catalogue/index';
+import { createStarterState } from '@catalogue/starters';
+import { applyOperations } from '@pipeline/apply';
+import { validateState } from '@pipeline/validate';
+import { publishedState } from '@engine/published-state';
+import { documentMarkdown } from '@generator/llms';
+import { THEMES } from '@themes/index';
+import { componentProject, renderCases } from '../scripts/capture-project';
+import { loadedRelease } from './helpers/release';
+
+// Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
+vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
+
+const previous = listThemes();
+const tmp = mkdtempSync(join(tmpdir(), 'so-purlin-edits-'));
+const packs: ThemePack[] = [];
+let browser: Browser | undefined;
+
+beforeAll(async () => {
+  for (const id of ['foundation', 'purlin', 'barrow']) packs.push(await loadedRelease(THEMES.find((t) => t.id === id)!, tmp));
+  registerPacks(packs);
+  const { chromium } = await import('playwright');
+  try {
+    browser = await chromium.launch();
+  } catch (err) {
+    // A machine without `npx playwright install chromium` skips the browser cases, as tests/audit.test.ts does.
+    if (!String(err).includes("Executable doesn't exist")) throw err;
+  }
+}, 240_000);
+
+afterAll(async () => {
+  registerPacks(previous);
+  await browser?.close();
+  rmSync(tmp, { recursive: true, force: true });
+});
+
+const NEW_TEL = { type: 'tel', target: '+15550100199' } as const;
+const EXCEPTION = 'Repaired or replaced. A call-out charge applies after 17:00.';
+
+/** Harbour Plumbing made with Home's hero and coverage strip edited, as an owner edits them in the Inspector. */
+function edited(): { state: ProjectState; pageId: string } {
+  let s = createStarterState('harbour-plumbing', 'Harbour Plumbing', false, 'purlin');
+  const pageId = s.site.homePageId;
+  const owner = { kind: 'page' as const, id: pageId };
+  const placed = (componentId: string) =>
+    Object.values(s.pages[pageId].nodes).find(
+      (n): n is InstanceNode => n.kind === 'instance' && s.components[n.definitionId]?.componentId === componentId
+    )!;
+  const hero = placed('hero.split');
+  const areas = placed('contact.areas');
+  const services = hero.props.services as Array<{ id: string; label: string }>;
+  const service = (label: string) => services.find((x) => x.label === label)!.id;
+  const place = (name: string) => (areas.props.areas as Array<{ id: string; name: string }>).find((a) => a.name === name)!.id;
+  const set = (node: InstanceNode, prop: string, value: unknown, itemId?: string, field?: string) =>
+    ({ type: 'instance.setProp', owner, nodeId: node.id, prop, value, ...(itemId ? { itemId, field } : {}) }) as EditOperation;
+  const ops: EditOperation[] = [
+    set(hero, 'services', 'Leaking taps and burst pipes', service('Leaks and taps'), 'label'),
+    { type: 'instance.listMove', owner, nodeId: hero.id, prop: 'services', itemId: service('Hot water'), index: 0 },
+    { type: 'instance.listRemove', owner, nodeId: hero.id, prop: 'services', itemId: service('Bathrooms') },
+    set(hero, 'services', EXCEPTION, service('Hot water'), 'note'),
+    // Blocked drains has no page of its own yet; Hot water is named only by its detail for now.
+    set(hero, 'services', { type: 'none', target: '' }, service('Blocked drains'), 'link'),
+    set(hero, 'services', '', service('Hot water'), 'label'),
+    set(hero, 'primaryLabel', 'Call (555) 010-0199'),
+    set(hero, 'primaryLink', NEW_TEL),
+    { type: 'instance.listRemove', owner, nodeId: areas.id, prop: 'areas', itemId: place('Eastside') }
+  ];
+  const r = applyOperations(s, ops);
+  expect(r.errors ?? []).toEqual([]);
+  s = r.state;
+  return { state: s, pageId };
+}
+
+describe('Harbour Plumbing Home after the owner’s edits', () => {
+  it('saves with no validation error', () => {
+    const { state } = edited();
+    expect(validateState(state).filter((d) => d.severity === 'error').map((d) => `${d.code}: ${d.message}`)).toEqual([]);
+  });
+
+  it('draws the services, the call and the areas as edited', async () => {
+    const { state, pageId } = edited();
+    const rendered = await renderCases({ state: publishedState(state), cases: [{ name: 'home', pageId }] });
+    try {
+      const html = rendered.html(0).replace(/<!--[\s\S]*?-->/g, '');
+      const sheet = html.slice(html.indexOf('hero__services'), html.indexOf('</ul>', html.indexOf('hero__services')));
+      const rows = [...sheet.matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => m[0]);
+      const words = (row: string) => row.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      // In the order the owner left them: the detail stands in for the cleared name, and keeps the link.
+      expect(rows.map(words)).toEqual([EXCEPTION, 'Leaking taps and burst pipes Traced, repaired, tested', 'Blocked drains Cleared, and the cause explained']);
+      expect(rows[0]).toMatch(/<a\b[^>]*href="[^"]*\/service\/hot-water-systems\/"/);
+      expect(rows[1]).toMatch(/<a\b[^>]*href="[^"]*\/service\/leaking-taps-and-pipes\/"/);
+      // A service with nowhere to go is its name alone: no link, and no arrow promising one.
+      expect(rows[2]).not.toMatch(/<a\b/);
+      expect(rows[2]).not.toContain('hero__service-arrow');
+      expect(html).toContain('href="tel:+15550100199"');
+      expect(html).toContain('Call (555) 010-0199');
+      const strip = html.slice(html.indexOf('areas--layout-strip'));
+      expect([...strip.matchAll(/class="areas__name[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1])).toEqual(['Harbour Bay', 'Millbrook', 'North Quay']);
+    } finally {
+      rendered.dispose();
+    }
+  }, 120_000);
+
+  it('writes the same services into the page’s Markdown copy', () => {
+    const { state, pageId } = edited();
+    const md = documentMarkdown(publishedState(state), { kind: 'page', pageId }, '/llms-full.txt');
+    const list = md.slice(md.indexOf('- '), md.indexOf('\n\n', md.indexOf('- ')));
+    expect(list).toBe(
+      [
+        `- [${EXCEPTION}](../service/hot-water-systems/)`,
+        '- [Leaking taps and burst pipes](../service/leaking-taps-and-pipes/)',
+        '  Traced, repaired, tested',
+        '- Blocked drains',
+        '  Cleared, and the cause explained'
+      ].join('\n')
+    );
+    expect(md).toContain('[Call (555) 010-0199](tel:+15550100199)');
+  });
+});
+
+/** Opens a fixture's page at `width`, with motion stopped. */
+async function open(b: Browser, html: string, width: number): Promise<Page> {
+  const page = await b.newPage({ viewport: { width, height: 900 } });
+  await page.setContent(html, { waitUntil: 'load' });
+  await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+  return page;
+}
+
+describe('in a browser', () => {
+  const purlin = () => packs.find((p) => p.id === 'purlin')!;
+
+  it('ends the pipe at its last turn on a phone, and a tap on a fitting reaches the row’s link', async (ctx) => {
+    if (!browser) return ctx.skip();
+    const cases = ['pipes-tall-last', 'pipes-edited', 'pipes-one', 'pipes-rtl'];
+    const project = componentProject(process.cwd(), purlin(), 'purlin', 'hero.split', { only: cases });
+    const rendered = await renderCases(project);
+    try {
+      for (const [i, name] of project.cases.map((c) => c.name).entries()) {
+        for (const width of [360, 390, 768]) {
+          const page = await open(browser, rendered.html(i), width);
+          try {
+            const at = `${name} at ${width}`;
+            const shape = await page.evaluate(() => {
+              const rows = [...document.querySelectorAll<HTMLElement>('.hero__service')];
+              const last = rows.at(-1)!;
+              const box = last.getBoundingClientRect();
+              const rtl = getComputedStyle(last).direction === 'rtl';
+              const turn = getComputedStyle(last, '::before');
+              const pipe = parseFloat(turn.height);
+              const sign = getComputedStyle(last.closest('.hero')!).backgroundColor;
+              // The collar on the first row's branch, where a tap lands on the fitting rather than the words.
+              const first = rows[0].getBoundingClientRect();
+              const collar = getComputedStyle(rows[0], '::after');
+              const off = parseFloat(rtl ? collar.right : collar.left) + 2;
+              const cx = rtl ? first.right - off : first.left + off;
+              const hit = document.elementFromPoint(cx, first.top + first.height / 2);
+              return {
+                // The pipe's column under the last turn, from just below the turn to the row's foot.
+                under: { x: rtl ? box.right - pipe + 2 : box.left + 2, y: box.top + box.height / 2 + pipe / 2 + 3, width: pipe - 4, height: box.height / 2 - pipe / 2 - 4 },
+                sign,
+                tapped: !!hit?.closest('a.hero__service-name'),
+                linked: !!rows[0].querySelector('a.hero__service-name')
+              };
+            });
+            if (shape.linked) expect(shape.tapped, at).toBe(true);
+            // Nothing of the pipe shows under the last turn: the strip there is the sign's own ground.
+            if (shape.under.height > 2) {
+              const shot = (await page.screenshot({ clip: shape.under })).toString('base64');
+              const ground = shape.sign.match(/\d+/g)!.slice(0, 3).map(Number);
+              // The photograph read back through a canvas: the pixels that differ from the sign's ground.
+              const off = await page.evaluate(
+                async ([png, g]) => {
+                  const img = new Image();
+                  img.src = `data:image/png;base64,${png}`;
+                  await img.decode();
+                  const c = document.createElement('canvas');
+                  [c.width, c.height] = [img.width, img.height];
+                  const cx = c.getContext('2d')!;
+                  cx.drawImage(img, 0, 0);
+                  const d = cx.getImageData(0, 0, c.width, c.height).data;
+                  let n = 0;
+                  for (let p = 0; p < d.length; p += 4) if (Math.max(...g.map((v, k) => Math.abs(v - d[p + k]))) > 24) n++;
+                  return n;
+                },
+                [shot, ground] as const
+              );
+              expect(off, `${at}: pipe drawn under the last turn`).toBe(0);
+            }
+          } finally {
+            await page.close();
+          }
+        }
+      }
+    } finally {
+      rendered.dispose();
+    }
+  }, 240_000);
+
+  it('reads each route top to bottom in a narrow column on Barrow, in Barrow’s type', async (ctx) => {
+    if (!browser) return ctx.skip();
+    const project = componentProject(process.cwd(), purlin(), 'barrow', 'content.routes', { only: ['ruled-rows-lead'] });
+    const rendered = await renderCases(project);
+    try {
+      for (const column of [360, 720]) {
+        const page = await open(browser, rendered.html(0), 768);
+        try {
+          // The section in a column of a wider page, as a split layout's side places it.
+          await page.addStyleTag({ content: `.routes { inline-size: ${column}px; }` });
+          const r = await page.evaluate(() => {
+            const row = document.querySelector('.routes__route')!;
+            const title = row.querySelector('.routes__title')!.getBoundingClientRect();
+            const signs = row.querySelector('.routes__signs')!.getBoundingClientRect();
+            const action = row.querySelector('.routes__action a, .routes__action [href]');
+            return {
+              stacked: signs.top >= title.bottom - 1,
+              fits: signs.right <= row.getBoundingClientRect().right + 1,
+              family: getComputedStyle(document.querySelector('.routes__heading')!).fontFamily,
+              order: [...row.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
+              action: action?.getAttribute('href')
+            };
+          });
+          // Narrow, each row reads down; at a tablet's own width the signs stand beside the title, as before.
+          expect(r.stacked, `column ${column}`).toBe(column < 640);
+          expect(r.fits).toBe(true);
+          expect(r.family).toMatch(/Manrope/);
+          expect(r.action).toBe('tel:+15550100142');
+          expect(r.order.at(-1)).toBe('tel:+15550100142');
+        } finally {
+          await page.close();
+        }
+      }
+    } finally {
+      rendered.dispose();
+    }
+  }, 240_000);
+});

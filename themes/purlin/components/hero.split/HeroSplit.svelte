@@ -530,7 +530,8 @@
 	.hero__service-copy:where(.hero--layout-pipes *) { grid-template-columns: minmax(0, 1fr); }
 	.hero__service-copy:where(.hero--layout-pipes *)::before { display: none; }
 	.hero__service-note:where(.hero--layout-pipes *) { grid-column: 1; }
-	:where(.hero--layout-pipes) .hero__service::before, :where(.hero--layout-pipes) .hero__service::after { content: ''; position: absolute; }
+	/* The pipe's pieces are drawn over the row, which is the link's target: a tap on them reaches the link. */
+	:where(.hero--layout-pipes) .hero__service::before, :where(.hero--layout-pipes) .hero__service::after { content: ''; position: absolute; pointer-events: none; }
 	@media (max-width: 1023.98px) {
 		/* Narrow, the same run stands upright: down the end edge beside the words, back across under them, and down the start
 		   edge to each service in turn. The photograph follows it. */
@@ -552,10 +553,13 @@
 		/* One button: the other action is a quiet line under it. */
 		:where(.hero--layout-pipes .hero__actions) :global(.so-btn--secondary) { min-height: 2.75rem; padding-block: 0; border-color: transparent; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.3em; }
 		.hero__services:where(.hero--layout-pipes *) { position: relative; grid-template-columns: minmax(0, 1fr); padding-block: var(--hero-bend) var(--so-space-md); margin-block-start: calc(-1 * var(--hero-pipe)); }
+		/* The bend into the list. Each row carries the run on down beside it, and the last row only to its own middle,
+		   where the run turns into it, so nothing runs on under the turn however many lines that row takes. */
 		.hero__services:where(.hero--layout-pipes *)::before {
 			content: '';
 			position: absolute;
-			inset-block: 0 calc(var(--so-space-md) + 2.1rem);
+			inset-block: 0 auto;
+			block-size: var(--hero-bend);
 			inset-inline: var(--hero-edge) calc(var(--hero-edge) + var(--hero-bend));
 			border: solid var(--hero-pipe-ink);
 			border-block-width: var(--hero-pipe) 0;
@@ -563,7 +567,9 @@
 			border-start-start-radius: var(--hero-bend);
 			pointer-events: none;
 		}
-		.hero__service:where(.hero--layout-pipes *) { min-height: 4.2rem; padding-inline-start: calc(var(--hero-pipe) + 2.6rem); }
+		.hero__service:where(.hero--layout-pipes *) { min-height: 4.2rem; padding-inline-start: calc(var(--hero-pipe) + 2.6rem); background: linear-gradient(var(--hero-pipe-ink), var(--hero-pipe-ink)) 0 0 / var(--hero-pipe) 100% no-repeat; }
+		.hero__service:where(.hero--layout-pipes *):where(:last-child) { background-size: var(--hero-pipe) 50%; }
+		.hero__service:where(.hero--layout-pipes *):where(:dir(rtl)) { background-position-x: 100%; }
 		:where(.hero--layout-pipes) .hero__service::before { inset-block-start: calc(50% - var(--hero-pipe) / 2); inset-inline-start: calc(var(--hero-pipe) / 2); width: calc(var(--hero-pipe) / 2 + 1.4rem); height: var(--hero-pipe); background: var(--hero-pipe-ink); }
 		:where(.hero--layout-pipes) .hero__service::after { inset-block-start: calc(50% - var(--hero-pipe) / 2 - 0.2rem); inset-inline-start: calc(var(--hero-pipe) + 1.2rem); width: 0.5rem; height: calc(var(--hero-pipe) + 0.4rem); background: var(--hero-collar); }
 		.hero__service:where(.hero--layout-pipes *):where(:last-child)::before { border-end-start-radius: calc(var(--hero-pipe) / 2); inset-inline-start: 0; width: calc(var(--hero-pipe) + 1.4rem); }
