@@ -724,6 +724,14 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
  * The cart a connected store adds: the drawer and the /cart/ page, which the runtime draws with plain markup and
  * zero-specificity rules. Barrow sets them like its product page: the page's title and edges on the site's grid, the
  * lines between hairlines, prices in tabular figures, square-cornered controls, and a retry that is a real button.
+ *
+ * Each line reads across, in the drawer as on the page: the product and its option (a size or colour, set as a tag so a
+ * bare "8" still reads as the one chosen), then the quantity and, at the end of the same row, what the line costs, so
+ * the prices make one column to run down. The page is the cart laid out to check before paying: from 768px the lines
+ * are a table whose quantities and prices line up from row to row, and from 1200px the summary (code, totals and
+ * checkout) stands beside them, so the whole order and its total are in view together (a cart with lines that can't
+ * be bought keeps them before the checkout instead). Its title stands on the shop's campaign ground, the ground the
+ * empty cart's poster fills.
  */
 const CART_SKIN = `.so-cart-page {
   max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); padding-block: var(--so-space-2xl) var(--so-space-section); padding-inline: var(--so-container-gutter);
@@ -731,7 +739,10 @@ const CART_SKIN = `.so-cart-page {
 .so-cart-page > h1 {
   margin: 0 0 var(--so-space-lg); font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-weight: var(--so-text-h1-weight); letter-spacing: var(--so-text-h1-tracking);
 }
-.so-cart-page > .so-cart { max-width: 40rem; }
+.so-cart-page:not(:has(.so-cart__empty)) > h1 {
+  margin-block-end: var(--so-space-xl); padding-block-end: var(--so-space-lg);
+  background: var(--so-color-campaign, var(--so-color-surface-alt)); box-shadow: 0 0 0 100vmax var(--so-color-campaign, var(--so-color-surface-alt)); clip-path: inset(calc(-1 * var(--so-space-2xl)) -100vmax 0);
+}
 .so-cart-drawer__head { padding-inline: var(--so-space-lg) var(--so-space-sm); }
 .so-cart-drawer__title { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-cart-drawer__close { border-radius: var(--so-radius-sm); }
@@ -739,8 +750,26 @@ const CART_SKIN = `.so-cart-page {
 .so-cart__lines { gap: 0; border-block-start: 1px solid var(--so-color-border); }
 .so-cart__line { grid-template-columns: 4rem minmax(0, 1fr); padding-block: var(--so-space-md); border-block-end: 1px solid var(--so-color-border); }
 .so-cart__image { width: 4rem; height: 5rem; border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
-.so-cart__title { font-weight: 500; }
+/* The product and its option across the top, then the quantity with the line's price at the row's end. The price comes
+   first in the markup; dense placement puts the controls back beside it. The quantity keeps its width, the remove
+   button wraps under it when room runs short, and a price too long for what is left wraps rather than overlapping. */
+.so-cart__details { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, max-content); grid-auto-flow: row dense; align-items: center; gap: var(--so-space-2xs) var(--so-space-sm); }
+.so-cart__title, .so-cart__variant, .so-cart__status { grid-column: 1 / -1; }
+.so-cart__actions { grid-column: 1; margin-block-start: var(--so-space-xs); }
+.so-cart__price { grid-column: 2; align-self: start; display: flex; align-items: center; justify-content: end; min-height: 44px; margin-block-start: var(--so-space-xs); text-align: end; overflow-wrap: anywhere; }
+/* In a cart narrower than a quantity and a price side by side (a small phone, or larger text), the price takes its own
+   row under the quantity, still at the end. Measured in rem, so larger text reaches it sooner. */
+.so-cart { container-type: inline-size; }
+@container (width < 18rem) {
+  .so-cart__price { grid-column: 1 / -1; order: 1; margin-block-start: 0; }
+}
+.so-cart__title { font-weight: 500; overflow-wrap: anywhere; }
+.so-cart__variant {
+  justify-self: start; max-width: 100%; padding: 0.125rem var(--so-space-xs); border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt);
+  font-weight: 500; overflow-wrap: anywhere;
+}
 .so-cart__variant, .so-cart__empty, .so-cart__note, .so-cart__status { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+.so-cart__variant { color: var(--so-color-text); }
 .so-cart__price, .so-cart__totals dd, .so-cart__count { font-variant-numeric: tabular-nums; }
 .so-cart__price { font-weight: 600; }
 .so-cart__quantity, .so-cart__remove, .so-cart__discount input { border-radius: var(--so-radius-sm); }
@@ -752,11 +781,49 @@ const CART_SKIN = `.so-cart-page {
 }
 .so-cart__retry:focus-visible { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
 .so-cart__code { padding-block: 0; border-radius: var(--so-radius-sm); border: 1px solid var(--so-color-border); background: var(--so-color-surface-alt); font-size: var(--so-text-small-size); font-weight: 500; }
+/* The lines above already end on a hairline. */
+.so-cart__lines + .so-cart__unavailable { border-block-start: 0; }
 .so-cart__totals { padding-block-start: var(--so-space-sm); }
 .so-cart__totals .so-cart__total { padding-block-start: var(--so-space-xs); border-block-start: 1px solid var(--so-color-border); }
 /* An empty drawer does not offer a page that would be just as empty. */
 .so-cart:has(> .so-cart__empty) > .so-cart__page { display: none; }
 .so-cart__page { align-self: center; min-height: 44px; display: inline-flex; align-items: center; color: inherit; font-size: var(--so-text-small-size); font-weight: 600; text-underline-offset: 0.2em; }
+/* The page's summary: the total outweighs the subtotal, and the checkout is as wide as the summary. */
+.so-cart-page .so-cart__totals .so-cart__total { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
+.so-cart-page .so-cart__checkout { display: flex; width: 100%; min-height: 48px; }
+/* The page's breakpoints are in em, so a larger default text size moves them out with the text it has to fit. */
+@media (min-width: 48em) {
+  .so-cart-page > .so-cart > :is(.so-cart__discount, .so-cart__codes, .so-cart__totals, .so-cart__note, .so-cart__checkout) { width: min(100%, 24rem); margin-inline-start: auto; }
+}
+/* A table from 768px: picture, product, quantity and price in columns that every line shares, through subgrids. */
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 48em) {
+    .so-cart-page .so-cart__image { width: 5rem; height: 6.25rem; }
+    .so-cart-page .so-cart__lines { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(11rem, max-content) minmax(6rem, max-content); column-gap: var(--so-space-lg); }
+    .so-cart-page .so-cart__line { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+    .so-cart-page .so-cart__details { grid-column: 2 / -1; grid-template-columns: subgrid; grid-auto-flow: row; row-gap: var(--so-space-xs); }
+    .so-cart-page .so-cart__details > :is(.so-cart__title, .so-cart__variant, .so-cart__status) { grid-column: 1; }
+    .so-cart-page .so-cart__details > :is(.so-cart__actions, .so-cart__price) { grid-row: 1 / span 3; align-self: center; margin: 0; }
+    .so-cart-page .so-cart__actions { grid-column: 2; justify-content: space-between; }
+    .so-cart-page .so-cart__line--unavailable .so-cart__actions { justify-content: end; }
+    .so-cart-page .so-cart__count { min-width: 3ch; }
+    .so-cart-page .so-cart__price { grid-column: 3; font-size: var(--so-text-h4-size, 1.125rem); }
+  }
+}
+/* From 1200px, where the table still leaves a long product name its room, the lines take the page and the summary
+   stands at its end, beside them, however many lines there are. A cart holding lines that can't be bought stays
+   stacked, so those lines and their note come before the checkout rather than below it in the other column. */
+@supports (float: inline-start) {
+  @media (min-width: 75em) {
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) { display: flow-root; }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > * { margin-block: 0 var(--so-space-md); }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > .so-cart__lines { float: inline-start; width: calc(100% - 24rem - var(--so-space-3xl)); margin-block-end: var(--so-space-xl); }
+    /* Every part of the summary starts its own formatting context, so it keeps clear of the floated lines; a retry
+       takes its own row above them. */
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > :is(.so-cart__note, .so-cart__retry) { display: flow-root; }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > .so-cart__retry { width: fit-content; }
+  }
+}
 `;
 
 /** How tall the empty cart's drawing stands: only one of them has a height in any one look. */
