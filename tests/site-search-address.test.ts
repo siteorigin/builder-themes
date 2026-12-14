@@ -22,14 +22,6 @@ const sources = [
 const STUBS: Record<string, string> = {
   '$app/state': `export const page = { get url() { return window.pageUrl ?? new URL(location.href); }, state: {} };
     export const navigating = { get type() { return window.navigating ?? null; } };`,
-  // As SvelteKit's: the address is written a tick after the call, and refused while the page is still starting.
-  '$app/navigation': `export function beforeNavigate(leaving) { window.leaving.push(leaving); }
-  export async function replaceState(url, state) {
-    window.replaced.push(String(url));
-    await new Promise((done) => setTimeout(done));
-    if (!window.started) throw new Error('Cannot call replaceState(...) before router is initialized');
-    history.replaceState(state, '', url);
-  }`,
   '$app/paths': `export const resolve = (route) => route;`,
   '../runtime/util.js': `export const has = (value) => String(value ?? '').trim() !== '';`,
   '../runtime/site-search.js': `export const searchWords = (words) => String(words).match(/[\\p{L}\\p{N}]+/gu) ?? [];
@@ -126,7 +118,17 @@ async function open(theme: string, address: string, props: Record<string, unknow
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('**/*', (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><html class="so-js"><meta charset="utf-8"><div id="app"></div></html>' }));
   await page.goto(ORIGIN + address);
-  await page.evaluate('window.replaced = []; window.searched = []; window.leaving = []; window.started = false;');
+  // Every write of the address is counted on its way to the history.
+  await page.evaluate(() => {
+    const win = window as unknown as { replaced: string[]; searched: string[] };
+    win.replaced = [];
+    win.searched = [];
+    const write = history.replaceState.bind(history);
+    history.replaceState = (state, title, url) => {
+      win.replaced.push(String(url));
+      write(state, title, url);
+    };
+  });
   await page.addScriptTag({ content: script });
   await page.evaluate(
     ([name, given]) => {
@@ -137,7 +139,6 @@ async function open(theme: string, address: string, props: Record<string, unknow
   return { page, errors };
 }
 
-const started = (page: Page) => page.evaluate('window.started = true');
 const replaced = (page: Page) => page.evaluate<number>('window.replaced.length');
 /** The address once every write asked for has landed. */
 const address = async (page: Page) => {
@@ -161,7 +162,6 @@ describe.each(sources)("%s's site search", (theme, file) => {
     };
 
     await page.waitForFunction('window.searched.length === 1');
-    await started(page);
     const entries = await page.evaluate<number>('history.length');
     expect(await box.inputValue(), 'the search in the address runs').toBe('map');
     expect(await replaced(page), 'arriving leaves the address as it is').toBe(0);
@@ -209,7 +209,6 @@ describe.each(sources)("%s's site search", (theme, file) => {
     const { page, errors } = await open(theme, '/search/?from=news#top');
     const box = page.locator('input[type="search"]');
     const results = page.locator('li a[href="/found/"]');
-    await started(page);
 
     await box.pressSequentially('map');
     expect(await replaced(page), 'typing alone').toBe(0);
@@ -229,7 +228,7 @@ describe.each(sources)("%s's site search", (theme, file) => {
     expect(errors).toEqual([]);
   });
 
-  it('writes at once while a link is loading, and never once the history has moved on', async (ctx) => {
+  it('writes on the page it is on while a link loads, and never once the history has moved on', async (ctx) => {
     if (!browser) return ctx.skip();
     const { page, errors } = await open(theme, '/search/?from=news#top');
     const box = page.locator('input[type="search"]');
@@ -238,38 +237,30 @@ describe.each(sources)("%s's site search", (theme, file) => {
       await box.fill(words);
       await box.press('Enter');
     };
-    // As SvelteKit starts a navigation: each listener hears of it while the entry being left is still the current one.
-    const leave = (type: string) =>
-      page.evaluate((kind) => {
-        const win = window as unknown as { navigating: string; leaving: ((navigation: { type: string }) => void)[] };
-        win.navigating = kind;
-        for (const listener of win.leaving) listener({ type: kind });
-      }, type);
-    // The next entry goes into the history with a state of its own, before its page is drawn.
-    const push = (to: string) => page.evaluate((url) => history.pushState({}, '', url), to);
-    await started(page);
+    const navigating = (type: string) => page.evaluate((kind) => void ((window as unknown as { navigating: string }).navigating = kind), type);
 
-    // A link on its way to a search address: the entry is still this search's, even once it names the same words.
-    await leave('link');
+    await navigating('link');
     await submit('town');
     expect(await address(page), 'sent while a link loads').toEqual(onScreen('town'));
+    // A jump within the page, made while that link still loads, is an entry of this search too.
+    await page.evaluate(() => history.pushState(null, '', '/search/?q=town&from=news#top'));
     await clear.click();
-    expect(await address(page), 'cleared while a link loads').toEqual(onScreen(null));
-    expect(await replaced(page), 'neither left for SvelteKit to write later').toBe(0);
+    expect(await address(page), 'cleared after a jump during the load').toEqual(onScreen(null));
 
-    // The link's own entry is in the history, on this same page or another, and its page is not drawn yet.
-    for (const to of ['/search/?q=incoming&from=news#top', '/articles/?q=incoming&from=news#top']) {
-      await push(to);
-      await submit('bench');
-      expect(await address(page), `sent once the link has pushed ${to}`).toEqual(onScreen('incoming'));
-      await clear.click();
-      expect(await address(page), `cleared once the link has pushed ${to}`).toEqual(onScreen('incoming'));
-    }
-
-    // Back or Forward has already moved to another entry.
-    await leave('popstate');
+    await navigating('popstate');
     await submit('shelter');
-    expect(await address(page), 'during Back').toEqual(onScreen('incoming'));
+    expect(await address(page), 'during Back').toEqual(onScreen(null));
+
+    // The link's entry is in the history, and this page is still on screen.
+    await navigating('link');
+    await page.evaluate(() => {
+      (window as unknown as { pageUrl: URL }).pageUrl = new URL(location.href);
+      history.pushState({}, '', '/articles/?q=incoming&from=news#top');
+    });
+    await submit('bench');
+    expect(await address(page), 'sent once the link has pushed its page').toEqual(onScreen('incoming'));
+    await clear.click();
+    expect(await address(page), 'cleared once the link has pushed its page').toEqual(onScreen('incoming'));
     expect(errors).toEqual([]);
   });
 
@@ -279,7 +270,6 @@ describe.each(sources)("%s's site search", (theme, file) => {
     await page.waitForFunction('window.searched.length === 1');
     await page.evaluate(`window.kept.restore({ query: 'map', sent: 'map', status: 'searching', found: null })`);
     await page.waitForFunction('window.searched.length === 2');
-    await started(page);
     for (const status of ['done', 'idle']) {
       await page.evaluate((kept) => (window as unknown as { kept: { restore: (value: unknown) => void } }).kept.restore(kept), {
         query: 'map',
@@ -298,7 +288,6 @@ describe("Stator's search as you type", () => {
   it('names the words it searched once the visitor pauses, never each keystroke', async (ctx) => {
     if (!browser) return ctx.skip();
     const { page, errors } = await open('stator', '/search/?from=news#top', { searchAsYouType: true });
-    await started(page);
     // Typed within one task, so no pause falls between two keys however busy the machine is.
     await page.locator('input[type="search"]').evaluate((input: HTMLInputElement) => {
       for (const key of 'shelter') {

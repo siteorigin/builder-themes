@@ -1,7 +1,6 @@
 <script>
 	/** Site search with optional suggested terms. Back restores a search and Escape clears the box. */
 	import { onDestroy, onMount } from 'svelte';
-	import { beforeNavigate, replaceState } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
@@ -71,24 +70,16 @@
 		found = null;
 	}
 
-	// A link's page loads while this one is still on screen: the entry being left is marked, so that a search sent
-	// meanwhile is written there, and never on the entry of the next page.
-	beforeNavigate(({ type }) => {
-		if (type !== 'popstate') history.replaceState({ ...history.state, soSearchLeft: true }, '');
-	});
-
 	// The address names the search sent, so a reload or a copied link runs that one, and none once it is cleared. The
 	// entry is replaced, never added to, so Back stays as it was.
 	function address(searched) {
-		// Back and Forward have already moved to another entry, as has a link once its own entry is in the history.
-		if (navigating.type === 'popstate' || (navigating.type && !history.state?.soSearchLeft)) return;
+		// During Back or Forward, or with another page's entry already in place, the address is not this search's.
+		if (navigating.type === 'popstate' || location.pathname !== page.url.pathname) return;
 		const url = new URL(location.href);
 		if (searched) url.searchParams.set('q', searched);
 		else url.searchParams.delete('q');
-		// While a link is still loading, the entry is still this search's and is written at once: SvelteKit's write lands
-		// a tick later, which could be on the next page's entry.
-		if (navigating.type) history.replaceState(history.state, '', url);
-		else replaceState(url, page.state);
+		// The history's own method, keeping the entry's state: done at once, on whatever page or jump the router is on.
+		history.replaceState(history.state, '', url);
 	}
 
 	async function search(words = query.trim()) {
