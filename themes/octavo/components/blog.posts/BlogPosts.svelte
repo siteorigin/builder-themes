@@ -33,6 +33,7 @@
 		tag = '',
 		count = 6,
 		skip = 0,
+		topic = '',
 		limit = 0,
 		leaveOut = undefined,
 		leaveOutAlso = undefined,
@@ -69,15 +70,22 @@
 	} = $props();
 
 	const uid = $props.id();
-	// `skip` leaves out the newest entries, for a list placed under a section that already features them; `leaveOut`
+	// `skip` leaves out the first entries, for a list placed under a section that already features them; `leaveOut`
 	// and `leaveOutAlso` leave out entries the page already links to (an entry page's previous and next), and `limit`
 	// keeps the most shown after them, so a list can ask for a few more than it shows and still show that many.
+	// `topic` then keeps the entries filed first under that topic: a topic's section under a lead group reads the whole
+	// collection in the group's order and skips as many as the group shows, so it holds exactly the stories the group
+	// leaves out, whichever story leads, and a story filed under two topics goes to the section of its first.
 	const hrefOf = (link) => (link && typeof link === 'object' && typeof link.href === 'string' ? link.href : '');
 	const leftOut = $derived(new Set([hrefOf(leaveOut), hrefOf(leaveOutAlso)].filter(Boolean)));
+	const named = (text) => String(text ?? '').trim().toLocaleLowerCase();
+	// A row names its categories by label, in the order they were assigned, separated by commas.
+	const filedUnder = (item) => named(String(item.category ?? '').split(',')[0]);
 	const entries = $derived.by(() => {
 		const kept = (items ?? [])
 			.filter((item) => has(item.pageLink) && has(item.title) && !leftOut.has(hrefOf(item.pageLink)))
-			.slice(Math.max(0, Math.floor(Number(skip) || 0)));
+			.slice(Math.max(0, Math.floor(Number(skip) || 0)))
+			.filter((item) => !has(topic) || filedUnder(item) === named(topic));
 		const most = Math.floor(Number(limit) || 0);
 		return most > 0 ? kept.slice(0, most) : kept;
 	});
@@ -151,7 +159,7 @@
 	const SIZES = { brief: '(min-width: 56rem) 96px, 25vw', lead: '(min-width: 56rem) 68vw, 100vw', support: '(min-width: 56rem) 32vw, (min-width: 40rem) 50vw, 100vw', row: '(min-width: 56rem) 12rem, 30vw', grid: '(min-width: 56rem) 33vw, (min-width: 40rem) 50vw, 100vw' };
 	const dated = (item) => showDate && has(item.dateLabel);
 	// A section filtered to one topic names it in its heading, so its stories do not repeat it as a kicker each.
-	const kickered = (item) => showCategories && !has(category) && has(item.category);
+	const kickered = (item) => showCategories && !has(category) && !has(topic) && has(item.category);
 	const authored = (item) => showAuthor && has(item.byline);
 	// Three jackets still read as a set on a phone if only short names sit below
 	// them. A long title, a missing picture or extra copy needs the whole row.

@@ -105,4 +105,53 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     for (const [index, topic] of ['streets', 'rooms'].entries())
       for (const r of entryLinks(topics[index] ?? '', routes)) expect(topicOf(r)).toBe(topic);
   });
+
+  it('shows a story filed under two topics once, in the section of the first', async () => {
+    // The market story sits below the front page; filed under Rooms and then Streets, it moves to Rooms alone.
+    const market = ordered.find((e) => e.title === 'Notes on a market before it opens')!;
+    const s = applyOperations(start, [
+      { type: 'entry.update', collectionId: collection.settings.id, entryId: market.id, terms: { categories: ['rooms', 'streets'] } }
+    ]).state;
+    const [leadGroup, streets, rooms] = lists(await home(s));
+    const route = entryRoute(collection, market);
+    expect(entryLinks(leadGroup, routes)).not.toContain(route);
+    expect(entryLinks(streets, routes)).not.toContain(route);
+    expect(entryLinks(rooms, routes)).toContain(route);
+    const shown = lists(await home(s)).flatMap((l) => entryLinks(l, routes));
+    expect(new Set(shown).size).toBe(shown.length);
+  });
 });
+
+describe('Mara Linden’s Home after the books change order', () => {
+  it('leaves the featured novel out of Also by, whichever book comes first', async () => {
+    const start = createStarterState('author', 'Mara Linden', false, 'octavo');
+    const books = Object.values(start.collections).find((c) => c.settings.route === '/books/')!;
+    const ids = Object.keys(books.entries);
+    const ledger = books.entries['en_octavoledger'];
+    expect(ledger).toBeDefined();
+    for (const first of ids) {
+      const s = applyOperations(start, [{ type: 'entry.reorder', collectionId: books.settings.id, entryIds: [first, ...ids.filter((x) => x !== first)] }]).state;
+      const also = lists(await home(s)).find((l) => l.includes('Also by Mara Linden'))!;
+      const routes = new Set(ids.map((id) => entryRoute(books, books.entries[id])));
+      const shown = entryLinks(also, routes);
+      expect(shown).not.toContain(entryRoute(books, ledger));
+      expect(new Set(shown)).toEqual(new Set([...routes].filter((r) => r !== entryRoute(books, ledger))));
+    }
+  });
+});
+
+describe('the Home: publication page layout', () => {
+  it('continues after the lead group with the stories it leaves out, and leaves the list off while there are none', async () => {
+    const start = site('niche-publication');
+    const collection = articles(start);
+    const ordered = byDate(collection);
+    const routes = new Set(ordered.map((e) => entryRoute(collection, e)));
+    // The layout's lists read the blog, which on this site is Articles (the first collection by ID).
+    const s = applyOperations(start, [{ type: 'page.create', pageId: 'pg_frontlayout', title: 'Front', route: '/front/', layoutId: 'home-publication' }]).state;
+    const [html] = await renderSitePages(generateProject(s), s, ['pg_frontlayout']);
+    const [leadGroup, more] = lists(html);
+    expect(entryLinks(leadGroup, routes)).toEqual(ordered.slice(0, 6).map((e) => entryRoute(collection, e)));
+    expect(entryLinks(more, routes)).toEqual(ordered.slice(6, 12).map((e) => entryRoute(collection, e)));
+  });
+});
+
