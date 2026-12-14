@@ -755,19 +755,21 @@
 			height: 0;
 			min-height: 100%;
 		}
-		/* Whole, on a mat, the work is never cut, so the words never stand on it either. The mat still runs under the
-		   panel, but it takes the opening's own columns, and the work keeps to the first, a mat's width short of the
-		   words: wherever the panel's column ends, whatever width the opening or padding the mat is given. */
+		/* Whole, on a mat, the work is never cut, so the words never stand on it either: the picture keeps to the first
+		   column, wherever the opening's width puts its end. The mat is laid under the whole plate first, edge to edge,
+		   so it runs on past the picture above the panel and the words still stand in a corner cut out of it. */
 		.hero__figure:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *) {
-			grid-template-columns: subgrid;
+			grid-column: 1;
+			margin-inline-end: 0;
 		}
-		.hero__figure:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *)::before {
+		.hero__container:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *)::after {
+			content: '';
+			order: -1;
 			grid-column: 1 / -1;
-		}
-		:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) .hero__figure) :global(.hero__media) {
-			justify-self: start;
-			width: calc(100% - clamp(1.75rem, 5vw, var(--so-space-mat, 4rem)));
-			min-width: min(100%, 8rem);
+			grid-row: 1 / 3;
+			align-self: stretch;
+			margin-inline: var(--hero-edge);
+			background: var(--so-color-mat, var(--so-color-surface-alt));
 		}
 		.hero__content:where(.hero--layout-cover:has(.hero__plate) *) {
 			display: flex;
