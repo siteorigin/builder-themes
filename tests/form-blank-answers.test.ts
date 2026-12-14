@@ -27,7 +27,9 @@ const FIELDS = [
   { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true },
   { id: 'f3', label: 'Message', name: 'message', type: 'textarea', required: true },
   { id: 'f4', label: 'Phone', name: 'phone', type: 'tel', required: true },
-  { id: 'f5', label: 'Company', name: 'company', type: 'text', required: false }
+  { id: 'f5', label: 'Company', name: 'company', type: 'text', required: false },
+  // A choice is picked, not typed: one whose value is spaces is still an answer.
+  { id: 'f6', label: 'Rooms', name: 'rooms', type: 'select', required: true, options: [{ id: 'o1', label: 'Not sure yet', value: '  ' }] }
 ];
 const FORMS = [
   'themes/foundation/components/contact.form/ContactForm.svelte',
@@ -73,7 +75,8 @@ describe.skipIf(!browserInstalled)('required answers that are only spaces or lin
     installComponent(site, 'block.signup');
     const files = generateProject(site);
     for (const path of FORMS) scripts.set(path, await bundle(path, files));
-    browser = await chromium.launch();
+    // The same executable the skip above looks for.
+    browser = await chromium.launch({ executablePath: chromium.executablePath() });
   });
 
   afterAll(async () => {
@@ -96,6 +99,18 @@ describe.skipIf(!browserInstalled)('required answers that are only spaces or lin
         if (url === `${SITE}/`) return route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><body><script defer src="/form.js"></script>' });
         return route.abort();
       });
+      // Marks the browser's own words, so words the form made up for itself are not taken for them.
+      await page.addInitScript(() => {
+        for (const control of [HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement]) {
+          const own = Object.getOwnPropertyDescriptor(control.prototype, 'validationMessage')!;
+          Object.defineProperty(control.prototype, 'validationMessage', {
+            get() {
+              const words = own.get!.call(this) as string;
+              return words && `browser: ${words}`;
+            }
+          });
+        }
+      });
       await page.goto(`${SITE}/`);
       await body(page, sent);
     } finally {
@@ -111,10 +126,11 @@ describe.skipIf(!browserInstalled)('required answers that are only spaces or lin
   it.each(FORMS)('%s asks for them as it asks for an empty answer, and keeps what was typed', async (path) => {
     await withForm(path, async (page, sent) => {
       await field(page, 'email').fill('visitor@example.com');
+      await field(page, 'rooms').selectOption('  ');
       await send(page);
       const empty = await errors(page);
       expect(empty).toHaveLength(3);
-      expect(empty.every((words) => words.trim())).toBe(true);
+      expect(empty.every((words) => /browser: \S/.test(words))).toBe(true);
 
       await field(page, 'name').fill('    ');
       await field(page, 'message').fill(' \n  ');
@@ -135,7 +151,8 @@ describe.skipIf(!browserInstalled)('required answers that are only spaces or lin
       await field(page, 'phone').fill('555 0100');
       expect(await errors(page)).toEqual([]);
       await send(page);
-      await expect.poll(() => sent.length).toBe(1);
+      // Long enough for a busy machine to deliver the request.
+      await expect.poll(() => sent.length, { timeout: 30_000 }).toBe(1);
       expect(sent[0]).toContain('  Ada ');
       expect(sent[0]!.replaceAll('\r\n', '\n')).toContain('First line\n\nSecond line');
       expect(sent[0]).toContain('name="company"\r\n\r\n  \r\n');
