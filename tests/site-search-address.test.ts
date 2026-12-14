@@ -20,7 +20,8 @@ const sources = [
 
 /** What a generated site gives a component, as little of each as a search needs. */
 const STUBS: Record<string, string> = {
-  '$app/state': `export const page = { get url() { return new URL(location.href); }, state: {} }; export const navigating = { type: null };`,
+  '$app/state': `export const page = { get url() { return window.pageUrl ?? new URL(location.href); }, state: {} };
+    export const navigating = { get type() { return window.navigating ?? null; } };`,
   // As SvelteKit's: the address is written a tick after the call, and refused while the page is still starting.
   '$app/navigation': `export async function replaceState(url, state) {
     window.replaced.push(String(url));
@@ -222,6 +223,36 @@ describe.each(sources)("%s's site search", (theme, file) => {
       await box.fill('');
       expect(await address(page), `emptied after "map${more}"`).toEqual(onScreen((await results.count()) ? 'map' : null));
     }
+    expect(errors).toEqual([]);
+  });
+
+  it('writes at once while a link is loading, and never once the history has moved on', async (ctx) => {
+    if (!browser) return ctx.skip();
+    const { page, errors } = await open(theme, '/search/?from=news#top');
+    const box = page.locator('input[type="search"]');
+    const submit = async (words: string) => {
+      await box.fill(words);
+      await box.press('Enter');
+    };
+    await started(page);
+
+    // A link on its way: the entry is still the search's, and SvelteKit's later write could land on the next one.
+    await page.evaluate(`window.navigating = 'link'`);
+    await submit('map');
+    expect(await address(page), 'sent while a link loads').toEqual(onScreen('map'));
+    await page.locator('button[class*="__clear"]').click();
+    expect(await address(page), 'cleared while a link loads').toEqual(onScreen(null));
+    expect(await replaced(page), 'neither left for SvelteKit to write later').toBe(0);
+
+    // Back or Forward has already moved to another entry.
+    await page.evaluate(`window.navigating = 'popstate'`);
+    await submit('shelter');
+    expect(await address(page), 'during Back').toEqual(onScreen(null));
+
+    // The link's own entry is in the address, and its page is not drawn yet.
+    await page.evaluate(`window.navigating = 'link'; window.pageUrl = new URL(location.href); history.replaceState(null, '', '/articles/?from=news#top')`);
+    await submit('bench');
+    expect(await address(page), 'once the link has moved on').toEqual(onScreen(null));
     expect(errors).toEqual([]);
   });
 

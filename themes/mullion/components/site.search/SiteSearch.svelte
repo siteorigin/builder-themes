@@ -80,11 +80,15 @@
 	// The address names the search sent, so a reload or a copied link runs that one, and none once it is cleared. The
 	// entry is replaced, never added to, so Back stays as it was.
 	function address(searched) {
-		if (navigating.type) return;
+		// Back, Forward or a link already followed has moved on from this search's entry, whose address is another's now.
+		if (navigating.type === 'popstate' || location.pathname !== page.url.pathname) return;
 		const url = new URL(location.href);
 		if (searched) url.searchParams.set('q', searched);
 		else url.searchParams.delete('q');
-		replaceState(url, page.state);
+		// While a link is still loading, the entry is still this search's and is written at once: SvelteKit's write lands
+		// a tick later, which could be on the next page's entry.
+		if (navigating.type) history.replaceState(history.state, '', url);
+		else replaceState(url, page.state);
 	}
 
 	async function search(words = query.trim()) {
