@@ -50,7 +50,8 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'More stories', count: FRONT }, { variant: { layout: 'lead' } }),
         // Topic sections pass over the stories the front page already shows (its lead group and the rail beside it), so a
         // reader meets each story once. Each reads the whole of Articles in the same order, skips the front page's stories
-        // and keeps those filed first under its topic, so they still hold the rest when another story leads. Each repeats
+        // and keeps those filed first under its topic, so no story shows twice whichever story leads. A story of a topic
+        // with no section here (Objects) that falls below the front page is reached from the topics bar. Each repeats
         // the front page's two levels, one large story and a rail, the second with its picture right across the page.
         b.place('blog.posts', { collection: ARTICLES, count: 24, skip: FRONT, topic: 'Streets', limit: 3, heading: 'Streets', eyebrow: '', railLabel: 'Also in Streets', hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'feature', tone: 'muted' } }),
         b.place('blog.posts', { collection: ARTICLES, count: 24, skip: FRONT, topic: 'Rooms', limit: 3, heading: 'Rooms', eyebrow: '', railLabel: 'Also in Rooms', hideWhenEmpty: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'feature', side: 'across' } }),

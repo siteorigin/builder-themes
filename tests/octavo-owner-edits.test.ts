@@ -141,6 +141,26 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
       for (const r of entryLinks(topics[index], routes)) expect(topicOf(r)).toBe(topic);
   });
 
+  it('shows no story twice after two promotions, and a story pushed below the front page stays a topic away', async () => {
+    const promote = (s: ProjectState, title: string) => {
+      const ids = s.collections[collection.settings.id].settings.entryOrder ?? ordered.map((e) => e.id);
+      const id = ordered.find((e) => e.title === title)!.id;
+      return applyOperations(s, [{ type: 'entry.reorder', collectionId: collection.settings.id, entryIds: [id, ...ids.filter((x) => x !== id)] }]).state;
+    };
+    const s = promote(promote(start, 'Why every kitchen has a drawer nobody planned'), 'Notes on a market before it opens');
+    const html = await home(s);
+    const shown = lists(html).flatMap((l) => entryLinks(l, routes));
+    expect(shown.filter((r, i) => shown.indexOf(r) !== i)).toEqual([]);
+    // The pencil, filed under Objects, which has no section on Home, is now eighth: off the front page, and on the
+    // topics bar's Objects link and All stories.
+    const pencil = route(collection, ordered.find((e) => e.title === 'The pencil on the desk')!);
+    expect(shown).not.toContain(pencil);
+    const bar = /<nav\b[^>]*\bclass="topics__inner[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
+    const objects = collection.settings.route + 'category/objects/';
+    expect(bar).toContain(`href="${objects}"`);
+    expect(bar).toContain(`href="${collection.settings.route}"`);
+  });
+
   it('shows a story filed under two topics once, in the section of the first', async () => {
     // The market story sits below the front page; filed under Rooms and then Streets, it moves to Rooms alone.
     const market = ordered.find((e) => e.title === 'Notes on a market before it opens')!;
