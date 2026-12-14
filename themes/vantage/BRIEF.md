@@ -75,8 +75,8 @@ Each kit, its look and its opening:
 | Kit | Look | Home opening |
 | --- | --- | --- |
 | Foldwell Press | Vantage (own) | A run of freshly bound books across the page; a circle shows one stitched spine. "Your PDF. **A real book.**" |
-| Common Tongue | Copybook | No photograph: a large ink disc carrying `EN → FR` on the edge of a mist band. "Two languages. **One conversation.**" |
-| Kestrel Event Hire | After Hours | An empty stage under working lights; a circle shows the faders of a mixing desk. "What does the room **need?**" |
+| Common Tongue | Copybook | No photograph: the words field, a mist band the width of the page, with an ink disc carrying `A1 to B1` (the levels taught) crossing its lower edge. "Ten Tuesday evenings. **Order dinner in Lyon.**" (delegated, repair-01) |
+| Kestrel Event Hire | After Hours | The horizon: the warehouse stage under its truss of lamps; a circle shows one lamp on the truss, a gloved hand at its clamp. "Stage, sound and light. **Set up by nine.**" (delegated, repair-01; the faders move to the Sound row) |
 | Morrow Cycle Co. | Spoke | A bicycle on a city bridge; a circle shows its rear hub. "Buy it. Ride it. **Keep it running.**" |
 | The Saturday School | Orchard | A long worktable of unfinished pots; a circle shows one thumbprint in wet clay. "Learn something **on Saturday.**" |
 
@@ -91,13 +91,26 @@ Collections: `services` (title, summary, fact, price from, detail image, body; s
 Directory rows and entry pages read the same entries, so one edit reaches both. Empty states: a directory with no
 entries says so in one line with a link to Contact; a news list with none hides itself.
 
+*As built (delegated, repair-01b, 2026-12-14):* each kit keeps what its directory lists in one collection whose
+entries have pages under the directory page (`/services/`, `/hire/`, `/workshop/`, `/classes/`, `/courses/`) and no
+index of their own, listed in the collection's own order: Foldwell's trades and Morrow's workshop services, Kestrel's
+hire items (services fields: note, fact, close view, price, next step), Saturday's classes and Common Tongue's courses
+(courses fields: level, when, where, duration, fee, tutor, close view, next step). The rows on Home and on the
+directory page are connected to it and each row's name links to its entry's page; the entry trails back to the
+directory page. Courses run weekly through a term, so `when` (a day and time) stands in for "next date". A
+directory with nothing published says so in one line naming the Contact page; Studio's empty-list text is plain, so it
+cannot carry the link (recorded in REVIEW.md). Foldwell's guides and news are one collection with a directory index
+(date column, small circle, title link) in the menu.
+
 The detail always enlarges something visible in the horizon (the stitch of a spine in the row of books, the faders
 on the desk at the side of the stage); it straddles the two grounds equally, carries no caption, panel or link of its
 own, and shares its left edge or centre line with a column of the headline below.
 
 Without a picture: the opening's circle becomes an ink disc with a short live fact (`A5`, `45 min`, `EN → FR`) or the
 action's arrow; the horizon becomes a mist band. Without a provider: forms say plainly they are not connected and show
-the phone and email at heading size. A request is never called a booking.
+the phone and email at heading size, beside the form and before its fields (`contact.form`'s direct contact: the
+kit's own channels only, a quiet line once the form is connected; delegated, repair-01). A request is never called a
+booking.
 
 **Rating tasks.** Adjacent business for the owner to try with ordinary edits: a framing shop (from Foldwell), a
 sign-language service (from Common Tongue). New page to assemble: a "Trade accounts" page from intro, directory,
@@ -222,3 +235,10 @@ Local rubric target 8 when scored.
 | Design review round 2 (gpt-6.3-astra) | 8.0: nine round-1 findings resolved, six partly; new gate (field edges 2.7:1) and a words-only opening regression | 431b50fd6 | 2026-12-14 | Fixed in cc7b72a24 |
 | Design review round 3 (gpt-6.3-astra) | 8.25: gates in Search (edges, button focus) and dark underlined fields; booking choices, coverage copy, footer columns | cc7b72a24 | 2026-12-14 | Fixed in a7598ba07 |
 | Design review round 4, closing (gpt-6.3-astra) | 8.5 (typography, spacing, colour and responsiveness 9). Remaining gates (dark date picker icon, Search's Clear focus, search highlights) and the two-course choice fixed after scoring, unscored. Open: contact links beside a disconnected form's notice, one-edit upkeep of Morrow's repeated prices and events, a compact band under a centred introduction's disc, Kestrel's stage-and-faders pairing (needs new photography) | a7598ba07 | 2026-12-14 | B pending author review; Studio checks unverified |
+| Repair after the fifth review (delegated, not author-approved) | Studio loads the theme and imports every kit (studio:check: 10 cases, 0 errors); the opening is one screen; inner arrivals turn and answer; fewer circles; every gap and split control works. REVIEW.md R1 to R9 | 0e2667969 | 2026-12-14 | Gate B |
+| Delegated: Kestrel's opening (repair-01) | The horizon with the lamp on the truss in the circle, "Stage, sound and light. **Set up by nine.**", fact "Crew included". Reason: a circle must enlarge something visible in the scene, and the faders were not in the stage picture. Alternative: recrop the faders (no crop showed the scene's subject). The lamp is a new AI-generated close-up | 3295c5d20 | 2026-12-14 | Gate B: the author judges the generated picture |
+| Delegated: Common Tongue's opening (repair-01) | The words field with `A1 to B1` in the disc, "Ten Tuesday evenings. **Order dinner in Lyon.**" Reason: the kit as built is an evening language school (see the open row below), and `EN → FR` named a translation service | 3295c5d20 | 2026-12-14 | Gate B |
+| Delegated: direct contact on forms (repair-01) | `contact.form` gains `direct`: the phone and email at heading size before the fields while the form is not connected, a quiet line once it is. Reason: a disconnected form was a dead end. Alternative: a separate contact section after the form (it came after the dead end) | 9bc4c870d | 2026-12-14 | Gate B |
+| Delegated: the guides directory (repair-01) | Foldwell's guides and news use a Directory index (date column, small circle, title link) and are in the menu. Reason: the index fell back to framed tiles | 55b98e8e9 | 2026-12-14 | Gate B |
+| Delegated: one collection per directory (repair-01b) | Services, hire, workshop, classes and courses collections with entry pages and connected rows, as "As built" above. Reason: the brief's promise that one edit reaches the row and the page. Alternative: separate inner sections per offer (Foldwell's), which repeated each offer's text | 98eb940bb | 2026-12-14 | Gate B; the empty line cannot link to Contact (Studio gap) |
+| Open: the brief's business types | The Journeys table still describes Common Tongue as translation and interpreting and The Saturday School as adult short courses (wheel-throwing). The kits as built are an evening language school (French, Spanish, Italian by level) and art and garden classes for children with an adult evening; their routes (`/courses`, `/classes`, `/fees`, `/teachers`, `/enrol`, `/book`) follow the built kits. The table was not rewritten here | 0e2667969 | 2026-12-14 | Author: confirm the built businesses or restore the briefed ones |
