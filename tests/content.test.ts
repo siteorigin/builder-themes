@@ -1210,6 +1210,8 @@ describe("Barrow's search pages", () => {
       const sections = instances(s, page.id).filter((n) => page.rootIds.includes(n.id));
       const at = sections.findIndex((n) => n.definitionId === 'barrow.shop.search');
       expect(at, kit.id).toBeGreaterThan(-1);
+      // Its own ground differs from the results' above it.
+      expect(sections[at].variants?.tone, kit.id).not.toBe('muted');
       const shelf = sections[at + 1];
       expect(shelf.definitionId, kit.id).toBe('barrow.shop.product-grid');
       expect(shelf.props, kit.id).toMatchObject({ heading: 'Browse the shop', headingLevel: 'h2' });

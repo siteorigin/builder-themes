@@ -59,8 +59,9 @@
 	let short = $state(false);
 	const outcome = $derived(short ? text().searchShort : !settled ? '' : total === 0 ? emptyMessage.trim() || text().browseNone : total === 1 ? text().browseOne : fill(text().browseMany, { count: counted }));
 
-	// Each result sits one level under the search's own heading, so the outline has no gap.
-	const cardLevel = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
+	// Each result sits one level under the search's own heading, so the outline has no gap; with the heading cleared it
+	// takes that heading's place, but is never a page title.
+	const cardLevel = $derived(`h${Math.min(6, Math.max(2, Number(headingLevel.slice(1)) + (has(heading) ? 1 : 0)))}`);
 
 	// Back from a product brings the search back, with what it found.
 	onMount(() => (input ? rememberSearch(input, search.history) : undefined));

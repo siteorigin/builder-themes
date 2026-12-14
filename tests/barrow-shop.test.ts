@@ -15,17 +15,23 @@ import { BARROW_PACK } from '@themes/barrow/index';
 const site = globalThis as unknown as { __grid?: object; __search?: object };
 const PRODUCTS = [{ id: 'scarf', handle: 'scarf', title: 'Lambswool scarf' }];
 
-const STUB = `
-export const has = (v) => (typeof v === 'string' ? v.trim() !== '' : !!v && v.type !== 'none');
+/** One stand-in for each runtime module, so an import from the wrong one fails here as it would on a site. */
+const MODULES = {
+  'util.js': `export const has = (v) => (typeof v === 'string' ? v.trim() !== '' : !!v && v.type !== 'none');`,
+  'search-history.js': `export const rememberSearch = () => undefined;`,
+  'visitor-text.js': `
+export const fill = (words) => words;
+export const visitorText = () => () => ({ browseOne: '1 product', browseMany: 'products', searchLabel: 'Search', searchButton: 'Search' });
+`,
+  'shop.svelte.js': `
 export const shopOn = true;
 export const productGrid = () => globalThis.__grid;
 export const productSearch = () => globalThis.__search;
 export const productHref = (handle) => '/products/' + handle + '/';
 export const collectionHref = (handle) => '/collections/' + handle + '/';
-export const rememberSearch = () => undefined;
-export const fill = (words) => words;
-export const visitorText = () => () => ({ browseOne: '1 product', browseMany: 'products', searchLabel: 'Search', searchButton: 'Search' });
-`;
+`
+};
+const LINK = `<script>let { children } = $props();</script><a href="/shop/">{@render children?.()}</a>`;
 /** A card keeps the runtime's own default level, so a component that passes none is caught. */
 const CARD = `<script>let { product, heading = 'h3' } = $props();</script><svelte:element this={heading}>{product.title}</svelte:element>`;
 
@@ -35,17 +41,20 @@ const server = (source: string) => compile(source, { generate: 'server', runes: 
 beforeAll(() => {
   mkdirSync(resolve('.tmp'), { recursive: true });
   dir = mkdtempSync(join(resolve('.tmp'), 'barrow-shop-'));
-  writeFileSync(join(dir, 'stub.js'), STUB);
+  for (const [name, code] of Object.entries(MODULES)) writeFileSync(join(dir, name), code);
   writeFileSync(join(dir, 'ShopCard.js'), server(CARD));
-  for (const name of ['ShopNote', 'Link', 'Image']) writeFileSync(join(dir, `${name}.js`), server(''));
+  writeFileSync(join(dir, 'Link.js'), server(LINK));
+  for (const name of ['ShopNote', 'Image']) writeFileSync(join(dir, `${name}.js`), server(''));
 });
-afterAll(() => rmSync(dir, { recursive: true, force: true }));
+afterAll(() => {
+  if (dir) rmSync(dir, { recursive: true, force: true });
+});
 
 async function component(componentId: string): Promise<Component<Record<string, unknown>>> {
   const source = BARROW_PACK.components.find((c) => c.componentId === componentId)!.source!;
   const code = server(source)
     .replace(/(['"])\.\.\/runtime\/([\w-]+)\.svelte\1/g, "'./$2.js'")
-    .replace(/(['"])\.\.\/runtime\/[\w.-]+\.js\1/g, "'./stub.js'");
+    .replace(/(['"])\.\.\/runtime\/([\w.-]+\.js)\1/g, "'./$2'");
   const file = join(dir, `${componentId}.js`);
   writeFileSync(file, code);
   return (await import(/* @vite-ignore */ pathToFileURL(file).href)).default;
@@ -56,9 +65,13 @@ const draw = async (componentId: string, props: Record<string, unknown>) => rend
 describe("Barrow's search results", () => {
   it('head each result one level under the search’s own heading', async () => {
     site.__search = { query: 'scarf', typed: 'scarf', status: 'ready', results: { value: { products: PRODUCTS, totalCount: 1 } } };
-    expect(await draw('shop.search', { heading: 'Search the shop', headingLevel: 'h1' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+    const page = await draw('shop.search', { heading: 'Search the shop', headingLevel: 'h1' });
+    expect(page).toMatch(/<h1[^>]*>(<!--[^>]*-->)*Search the shop/);
+    expect(page).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
     expect(await draw('shop.search', { heading: 'Search the shop', headingLevel: 'h2' })).toMatch(/<h3[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
     expect(await draw('shop.search', { heading: '', headingLevel: 'h2' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+    // A cleared page title does not make every result a page title.
+    expect(await draw('shop.search', { heading: '', headingLevel: 'h1' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
   });
 });
 
@@ -68,13 +81,20 @@ describe("Barrow's product shelf", () => {
 
   it('draws its heading over the products it has', async () => {
     site.__grid = grid('ready', PRODUCTS);
-    expect(await draw('shop.product-grid', shelf)).toContain('Browse the shop');
+    expect(await draw('shop.product-grid', shelf)).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Browse the shop/);
   });
 
   it('draws nothing when there is nothing to read: a connected store, and no products chosen', async () => {
     site.__grid = grid('idle', []);
     expect(await draw('shop.product-grid', shelf)).not.toMatch(/Browse the shop|<section/);
     // A link still leads somewhere.
-    expect(await draw('shop.product-grid', { ...shelf, linkLabel: 'Shop all', link: { type: 'page', target: 'shop' } })).toContain('Browse the shop');
+    const linked = await draw('shop.product-grid', { ...shelf, linkLabel: 'Shop all', link: { type: 'page', target: 'shop' } });
+    expect(linked).toMatch(/<a href="\/shop\/">(<!--[^>]*-->)*Shop all/);
+  });
+
+  it('stays where jump links lead: an anchored shelf, and a grid in any other layout', async () => {
+    site.__grid = grid('idle', []);
+    expect(await draw('shop.product-grid', { ...shelf, so_id: 'products' })).toContain('id="products"');
+    expect(await draw('shop.product-grid', { ...shelf, variant_layout: 'default' })).toContain('<section');
   });
 });

@@ -121,9 +121,9 @@
 		const usable = [...(body?.querySelectorAll('.shop-filters input:not([disabled]), .shop-filters select:not([disabled]), .collection-filters__toggle') ?? [])];
 		(usable.find((el) => el.getClientRects().length > 0) ?? body?.querySelector('.collection-filters'))?.focus();
 	}
-	// Nothing to read (a connected store and no products chosen): no heading over an empty band. A link or filters
-	// still give the section something to do.
-	const bare = $derived(grid.status === 'idle' && !linked && !slot_filters);
+	// A shelf with nothing to read (a connected store and no products chosen): no heading over an empty band. A link,
+	// filters or an anchor that links lead to still give the section something to do.
+	const bare = $derived(variant_layout === 'shelf' && grid.status === 'idle' && !linked && !slot_filters && !so_id);
 	const cardLevel = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
 </script>
 
