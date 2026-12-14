@@ -76,7 +76,8 @@ async function measure(name: string, width: number, deviceScaleFactor: number) {
         if (entry === 'auto') continue;
         const [, condition, length] = entry.match(/^(\(.*\))?\s*(.+)$/)!;
         if (condition && !matchMedia(condition).matches) continue;
-        declared = (parseFloat(length) / 100) * innerWidth;
+        // Only `vw` is worked out here: any other length leaves NaN, which no assertion accepts.
+        declared = length.endsWith('vw') ? (parseFloat(length) / 100) * innerWidth : NaN;
         break;
       }
       const copies = source.srcset.split(',').map((c) => c.trim().split(/\s+/));
@@ -106,6 +107,7 @@ describe('the width Cruet’s split hero asks a picture for', () => {
     if (!browser) return ctx.skip();
     const { drawn, chosen, largest } = await measure('fork-across', 390, 2);
     expect(drawn).toBeCloseTo(877.5, 0);
+    expect(largest).toBe(2124);
     expect(chosen).toBe(largest);
   });
 
