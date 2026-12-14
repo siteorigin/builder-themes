@@ -74,15 +74,15 @@ const PROGRAMME_LIST = [
     },
     body: [
       'Foundations is where most people start. It is eight weeks, with two 45-minute sessions a week, to learn the movements that everything else is built on and to settle into a routine you can keep.',
-      '### What it covers',
+      '## What it covers',
       'Squatting, hinging, pushing, pulling and carrying, each at a comfortable load, plus the mobility work that makes them feel easier. Nothing gets heavier until it feels steady.',
-      '### How it is structured',
+      '## How it is structured',
       '- **Weeks 1 and 2:** a movement check, then technique at light loads.',
       '- **Weeks 3 to 6:** small, written increases, and your first routines to do on your own.',
       '- **Weeks 7 and 8:** we look back over the notes together and decide what comes next.',
-      '### Practical arrangements',
+      '## Practical arrangements',
       'Coached by Nia Hargreaves, one to one. Sessions are in the private studio, or by video if you prefer. Wear what you normally move in and bring water. If you have an injury or a health condition, tell me first and I will say whether it makes sense to check with your GP or physiotherapist.',
-      '### Your next step',
+      '## Your next step',
       'Request a consultation and we will arrange a short call to see whether Foundations suits you.'
     ].join('\n\n')
   },
@@ -113,15 +113,15 @@ const PROGRAMME_LIST = [
     },
     body: [
       'Strength Block is twelve weeks of steady, progressive lifting for people who already know their way around a barbell or a kettlebell and would like a plan with a clear shape.',
-      '### What it covers',
+      '## What it covers',
       'A handful of main lifts, practised often, with a few accessory exercises to support them. Loads change according to the notes we keep, not a fixed table.',
-      '### How it is structured',
+      '## How it is structured',
       '- **Weeks 1 to 4:** settle in and set working loads.',
       '- **Weeks 5 to 10:** gradual, written increases, with an easier week built in when you need it.',
       '- **Weeks 11 and 12:** consolidate, then review what the next block should be.',
-      '### Practical arrangements',
+      '## Practical arrangements',
       'Coached by Nia Hargreaves, one to one, in the private studio. Sessions are 60 minutes, two or three a week. Bring trainers and water.',
-      '### Your next step',
+      '## Your next step',
       'Request a consultation and tell me what you have been doing, so we can plan the first weeks around it.'
     ].join('\n\n')
   },
@@ -152,15 +152,15 @@ const PROGRAMME_LIST = [
     },
     body: [
       'Steady Outdoors takes training out of the studio for six weeks. One 60-minute session a week in the park, plus two short routines to do on your own, with very little kit.',
-      '### What it covers',
+      '## What it covers',
       'Loaded carries, step-ups, rows on a bar or a tree, bodyweight squats and lunges, and a good deal of walking and talking in between.',
-      '### How it is structured',
+      '## How it is structured',
       '- **Weeks 1 and 2:** find your pace and learn the basic movements.',
       '- **Weeks 3 to 5:** a little more distance, a little more load.',
       '- **Week 6:** a longer walk and a look back over what we did.',
-      '### Practical arrangements',
+      '## Practical arrangements',
       'Coached by Nia Hargreaves, one to one or with a friend or partner. We train in all but the worst weather and move to the studio or a video call if we have to. Wear layers and shoes you can walk in.',
-      '### Your next step',
+      '## Your next step',
       'Ask for a call and tell me which park is easiest for you to reach.'
     ].join('\n\n')
   },
@@ -191,15 +191,15 @@ const PROGRAMME_LIST = [
     },
     body: [
       'Online Check-in is for people who would like a coach and a plan but cannot, or would rather not, come to the studio. You train when it suits you, and we speak once a week.',
-      '### What it covers',
+      '## What it covers',
       'A written plan for the equipment you have, with short video notes on anything unfamiliar, and a plan that changes as your weeks do.',
-      '### How it is structured',
+      '## How it is structured',
       '- **Each week:** a 20-minute video check-in, and a plan for the week ahead.',
       '- **Between check-ins:** message me if something hurts or does not make sense.',
       '- **Every month:** a review, and a decision about whether to carry on, change format or stop.',
-      '### Practical arrangements',
+      '## Practical arrangements',
       'Coached by Nia Hargreaves. You need a phone, tablet or laptop with a camera, and space to move. There is no long contract: pause or stop at any monthly review.',
-      '### Your next step',
+      '## Your next step',
       'Request a consultation and tell me what you have at home, so I can plan the first fortnight around it.'
     ].join('\n\n')
   }

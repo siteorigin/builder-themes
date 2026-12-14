@@ -113,7 +113,7 @@ const SHARED = {
 };
 
 const CLOSING = [
-  '### Practical arrangements',
+  '## Practical arrangements',
   `You would see ${PRACTITIONER}, in a quiet room in Redland or online. Start with a free ${CALL_LENGTH} call; after that we agree how often to meet and look at how it is going together as we go. There is no set number of sessions.`
 ];
 
@@ -141,9 +141,9 @@ export const AREAS: Area[] = [
     suits: 'Adults whose worry takes up more room than they would like, whatever has set it off.',
     body: [
       'Worry is a normal part of life. For some people it becomes constant: a running commentary that makes it hard to sleep, concentrate or relax, or that keeps them from doing things they would like to do.',
-      '### What we might look at together',
+      '## What we might look at together',
       'In counselling we make room for the worry to be said out loud, notice when it tends to arrive and talk about what it may be trying to protect you from. If it would be useful, we can also try some practical ideas, such as noticing patterns in your thinking or slowing your body down, and keep only what suits you.',
-      '### What this is not',
+      '## What this is not',
       'Counselling is a conversation, not a diagnosis, and I do not advise on medication. If you are already seeing your GP or another professional, you are welcome to tell me and we can work alongside that.'
     ]
   },
@@ -157,9 +157,9 @@ export const AREAS: Area[] = [
     suits: 'Adults who feel low, flat or worn down and are not sure why, or who know exactly why and are tired of carrying it alone.',
     body: [
       'Low mood does not always look like sadness. It can look like tiredness, irritability, losing interest, or going through the day on autopilot. It can follow something clear, such as a loss or a difficult year, or arrive without any obvious reason.',
-      '### What we might look at together',
+      '## What we might look at together',
       'We start wherever you are. Often that is simply describing what it has been like, which people rarely get the chance to do without being hurried towards a solution. From there we can look at what has changed, what still matters to you and what small things feel possible.',
-      '### Alongside other support',
+      '## Alongside other support',
       'Counselling can sit beside what your GP or others are doing for you, and I am happy to hear how that is going. If you are ever worried about your safety, please use the urgent contacts on the Contact page.'
     ]
   },
@@ -173,9 +173,9 @@ export const AREAS: Area[] = [
     suits: 'Adults in demanding jobs or caring roles, or anyone who has been running on empty for a long time.',
     body: [
       'Stress can build up quietly until it shows in your body, your sleep or your temper. Many people only notice how much they have been carrying when they finally stop.',
-      '### What we might look at together',
+      '## What we might look at together',
       'We can talk about where the pressure comes from, what you are expected to hold, and what happens when you try to put some of it down. Sessions are somewhere to think without anyone needing anything from you, which is often a relief in itself.',
-      '### Fitting it in',
+      '## Fitting it in',
       'Many people choose online sessions around a working day, and early or late appointments are sometimes possible. Ask when you get in touch.'
     ]
   },
@@ -189,9 +189,9 @@ export const AREAS: Area[] = [
     suits: 'Adults going through a change they did not choose, or one they did choose that has turned out harder than expected.',
     body: [
       'Big changes unsettle us even when they are welcome. A relationship ending, a new baby, a move, redundancy, retirement, or the death of someone close can all leave us unsure who we are now and what comes next.',
-      '### What we might look at together',
+      '## What we might look at together',
       'Grief and change do not follow a timetable, and there is no right way through. In sessions you can talk about what you have lost, what you are afraid of and what you are curious about, in whatever order they come.',
-      '### Taking your time',
+      '## Taking your time',
       'You are welcome to bring photographs, letters or anything else that helps you talk. There is no pressure to say more than you want to.'
     ]
   }

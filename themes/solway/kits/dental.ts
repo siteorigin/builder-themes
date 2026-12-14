@@ -135,11 +135,11 @@ const TREATMENT_LIST = [
     fees: feesListed(`${FEE.newPatient} first adult visit`, `A routine adult check-up is ${FEE.checkup}. A child’s check-up is ${FEE.child}, including the first visit.`),
     body: [
       'A check-up is the regular look at your teeth, gums and mouth that helps keep small things small.',
-      '### What happens',
+      '## What happens',
       'Your dentist asks about your general health, your last visit and anything you have noticed, then examines your teeth, gums and the soft tissues of your mouth. They tell you what they find as they look, and agree with you how often to come back.',
-      '### What it can include',
+      '## What it can include',
       'X-rays are taken only when your dentist thinks they are needed, and they will say why. If something needs treatment, you are given the options and a written estimate before anything starts.',
-      '### Good to know',
+      '## Good to know',
       'A first visit as a new patient is a little longer, because your dentist also takes time to hear about you. If you are nervous, say so when you ask for your appointment. Ask for a check-up and use the checklist on the New patients page to pack for your visit.'
     ]
   },
@@ -159,11 +159,11 @@ const TREATMENT_LIST = [
     fees: feesListed(FEE.hygiene, 'For a 30-minute appointment with the hygienist.'),
     body: [
       'A hygiene appointment is time with the hygienist to have your teeth professionally cleaned and to talk about looking after them between visits.',
-      '### What happens',
+      '## What happens',
       'The hygienist cleans around your teeth and gums, and tells you what they are doing as they go. You can ask them to pause at any time.',
-      '### What you leave with',
+      '## What you leave with',
       'Advice that fits your own mouth and routine, including which brushing and cleaning methods suit you. There is no lecture.',
-      '### Good to know',
+      '## Good to know',
       'Hygiene appointments are separate from your check-up. Ask your dentist how often to come, then arrange a time with reception.'
     ]
   },
@@ -183,11 +183,11 @@ const TREATMENT_LIST = [
     fees: feesListed(FEE.child, 'For a check-up for anyone under 18.'),
     body: [
       'A child’s first visit is mostly about getting to know the practice. Nothing is done that your child is not comfortable with.',
-      '### What happens',
+      '## What happens',
       'Your child meets Samuel and can try the chair. If they’re ready, Samuel takes a look at their teeth. He explains what he is doing in words a child can follow.',
-      '### For parents and carers',
+      '## For parents and carers',
       'You stay with your child throughout. Tell us beforehand if there is anything that would help, and the team will plan around it. Mention that it’s your child’s first visit.',
-      '### Good to know',
+      '## Good to know',
       'Children can be seen at a family appointment, one after the other, when you ask the team to book them together.'
     ]
   },
@@ -207,11 +207,11 @@ const TREATMENT_LIST = [
     fees: feesListed(`From ${FEE.fillingFrom}`, 'Priced by the size and place of the filling, with an estimate before it starts.'),
     body: [
       'A filling repairs a tooth that has been damaged by decay or by a chip, restoring its shape so that you can use it comfortably.',
-      '### What happens',
+      '## What happens',
       'Your dentist numbs the area, takes away the damaged part of the tooth and fills the space. They check that your bite feels right before you leave.',
-      '### Choosing a material',
+      '## Choosing a material',
       'Your dentist explains the options for your tooth and what each involves, and you decide together.',
-      '### Good to know',
+      '## Good to know',
       'Your dentist usually recommends a filling at a check-up and offers to book it then. The numbness wears off over a few hours, and your dentist will tell you what to expect afterwards and how to reach the practice if you have a question.'
     ]
   },
@@ -231,11 +231,11 @@ const TREATMENT_LIST = [
     fees: ESTIMATE,
     body: [
       'Root canal treatment is for the inside of a tooth, where the nerve and blood supply sit, when it has become infected or injured.',
-      '### What happens',
+      '## What happens',
       'Your dentist numbs the tooth, cleans the inside and seals it. Often a final filling or a crown is needed afterwards, and they will explain which.',
-      '### Before you decide',
+      '## Before you decide',
       'Your dentist describes what is involved, the other options and what each would mean for the tooth, and answers your questions. The decision is yours.',
-      '### Good to know',
+      '## Good to know',
       'This treatment is planned after an examination, so the team books it with you once your dentist has recommended it. The visit is longer than a routine appointment, so say if you would like a break at any point.'
     ]
   },
@@ -256,11 +256,11 @@ const TREATMENT_LIST = [
     fees: ESTIMATE,
     body: [
       'Crowns, bridges and dentures are the ways a dentist can protect a weakened tooth or replace one that is missing.',
-      '### The options',
+      '## The options',
       'A crown covers a tooth to protect it. A bridge joins a replacement tooth to its neighbours. A denture replaces several teeth and can be taken out. Your dentist explains which could suit your mouth, and what each involves.',
-      '### What happens',
+      '## What happens',
       'The first visit is an examination and a conversation. Later visits take impressions and fit the finished work, with time between them. Your dentist explains each stage beforehand.',
-      '### Good to know',
+      '## Good to know',
       'Nothing is started until you have the options and an estimate in writing, and have decided. The team books each appointment with you as you go.'
     ]
   }
