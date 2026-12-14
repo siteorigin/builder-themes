@@ -33,44 +33,79 @@ afterAll(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-const site = (kit: string) => createStarterState(kit, 'Field Notes Quarterly', false, 'octavo');
+const site = (kit: string, pictures = false) => createStarterState(kit, 'Field Notes Quarterly', pictures, 'octavo');
 
 const homeId = (s: ProjectState) => s.site.pageOrder.find((id) => s.pages[id].route === '/')!;
 
-async function home(s: ProjectState): Promise<string> {
-  const [html] = await renderSitePages(generateProject(s), s, [homeId(s)]);
+/**
+ * A page as HTML: as published, or with every story list drawn as the editor's preview draws it in Edit, where its
+ * placement passes it `so_editing` true (a published page passes none).
+ */
+async function render(s: ProjectState, pageId: string, editing = false): Promise<string> {
+  const files = generateProject(s);
+  if (editing) {
+    const own = [...files].filter(([, source]) => source.includes("'posts',") && /^\t\tso_editing,$/m.test(source));
+    if (own.length !== 1) throw new Error(`found ${own.length} sources of blog.posts to draw in Edit`);
+    files.set(own[0][0], own[0][1].replace(/^\t\tso_editing,$/m, '\t\tso_editing = true,'));
+  }
+  const [html] = await renderSitePages(files, s, [pageId]);
   return html;
 }
+const home = (s: ProjectState, editing = false) => render(s, homeId(s), editing);
 
-/** Each story list on a page, in order: its own HTML. */
-const lists = (html: string) => [...html.matchAll(/<section\b[^>]*\bclass="posts\s[^"]*"[\s\S]*?<\/section>/g)].map(([m]) => m);
+/**
+ * Each story list on a page, in order: its HTML up to the next one (the last, up to the next section of the page). A
+ * list nests a section of its own (the rail), so it is cut at the next list's opening rather than at a closing tag.
+ */
+function lists(html: string): string[] {
+  const starts = [...html.matchAll(/<section\b[^>]*\bclass="posts\s[^"]*"/g)].map((m) => m.index);
+  return starts.map((at, i) => {
+    const end = starts[i + 1] ?? html.slice(at + 1).search(/<section\b(?![^>]*\bclass="posts)/);
+    return html.slice(at, i + 1 < starts.length ? end : end < 0 ? undefined : at + 1 + end);
+  });
+}
 
 /** The entry pages a piece of HTML links to, each once per link. */
-const entryLinks = (html: string, routes: Set<string>) =>
+const entryLinks = (html: string, routes: ReadonlySet<string>) =>
   [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map(([, href]) => href).filter((href) => routes.has(href));
+
+/** An entry's page, which every entry of these kits has. */
+function route(c: Collection, e: Collection['entries'][string]): string {
+  const at = entryRoute(c, e);
+  if (!at) throw new Error(`${e.title} has no page of its own`);
+  return at;
+}
 
 const articles = (s: ProjectState): Collection => Object.values(s.collections).find((c) => c.settings.route === '/articles/')!;
 
-/** The published articles, newest first, as the kit dates them. */
+/** The published articles, newest first, as the kit dates them (no two on one day). */
 const byDate = (c: Collection) =>
-  Object.values(c.entries).sort((a, b) => (String(a.publishedAt) < String(b.publishedAt) ? 1 : -1));
+  Object.values(c.entries).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
 
 /** The kit's articles, by title, newest first. */
 const TITLES = [...(PUBLICATION_COLLECTIONS.find((c) => c.key === 'articles')?.entries ?? [])]
-  .sort((a, b) => (String(a.publishedAt) < String(b.publishedAt) ? 1 : -1))
+  .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
   .map((e) => e.title);
+
+/** The lead story's card in a lead group: its whole article, found by the headline linked to `to`. */
+function leadCard(group: string, to: string): string {
+  const card = /<article\b[^>]*posts__card--lead[\s\S]*?<\/article>/.exec(group)?.[0];
+  if (!card) throw new Error('the lead group has no lead card');
+  expect(card).toMatch(new RegExp(`<h1\\b[\\s\\S]*?href="${to}"[\\s\\S]*?</h1>`));
+  return card;
+}
 
 describe('Field Notes Quarterly’s Home after a change of lead', () => {
   let start: ProjectState;
   let collection: Collection;
   let ordered: Collection['entries'][string][];
   let routes: Set<string>;
-  const topicOf = (route: string) => ordered.find((e) => entryRoute(collection, e) === route)?.terms?.categories?.[0];
+  const topicOf = (at: string) => ordered.find((e) => route(collection, e) === at)?.terms?.categories?.[0];
   beforeAll(() => {
-    start = site('niche-publication');
+    start = site('niche-publication', true);
     collection = articles(start);
     ordered = byDate(collection);
-    routes = new Set(ordered.map((e) => entryRoute(collection, e)));
+    routes = new Set(ordered.map((e) => route(collection, e)));
   });
 
   it('shows every story once as the kit makes it', async () => {
@@ -82,28 +117,28 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
 
   it.each(TITLES)('promotes “%s” to lead, without its picture, and still shows every story once', async (title) => {
     const id = ordered.find((e) => e.title === title)!.id;
-    const s = applyOperations(start, [
-      { type: 'entry.reorder', collectionId: collection.settings.id, entryIds: [id, ...ordered.map((e) => e.id).filter((x) => x !== id)] },
-      { type: 'entry.update', collectionId: collection.settings.id, entryId: id, featuredImage: null }
+    const lead = route(collection, collection.entries[id]);
+    const promoted = applyOperations(start, [
+      { type: 'entry.reorder', collectionId: collection.settings.id, entryIds: [id, ...ordered.map((e) => e.id).filter((x) => x !== id)] }
     ]).state;
+    // Promoted, it leads with its picture; with the picture taken away, the same card leads without one.
+    expect(leadCard(lists(await home(promoted))[0], lead)).toMatch(/<img\b/);
+    const s = applyOperations(promoted, [{ type: 'entry.update', collectionId: collection.settings.id, entryId: id, featuredImage: null }]).state;
     const html = await home(s);
     const [leadGroup, ...topics] = lists(html);
-    const lead = entryRoute(collection, s.collections[collection.settings.id].entries[id]);
+    expect(topics).toHaveLength(2);
 
     // The promoted story leads, as the page's one Heading 1, with no picture of its own.
     expect(entryLinks(leadGroup, routes)[0]).toBe(lead);
-    const h1 = [...html.matchAll(/<h1\b[\s\S]*?<\/h1>/g)].map(([m]) => m);
-    expect(h1).toHaveLength(1);
-    expect(h1[0]).toContain(`href="${lead}"`);
-    const leadCard = /<article\b[^>]*posts__card--lead[\s\S]*?<\/article>/.exec(leadGroup)?.[0] ?? '';
-    expect(leadCard).not.toMatch(/<img\b/);
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(leadCard(leadGroup, lead)).not.toMatch(/<img\b/);
 
     // Every story shows once, and a topic section lists only stories of its own topic.
     const shown = [leadGroup, ...topics].flatMap((l) => entryLinks(l, routes));
     expect(shown.filter((r, i) => shown.indexOf(r) !== i)).toEqual([]);
     expect(new Set(shown)).toEqual(routes);
     for (const [index, topic] of ['streets', 'rooms'].entries())
-      for (const r of entryLinks(topics[index] ?? '', routes)) expect(topicOf(r)).toBe(topic);
+      for (const r of entryLinks(topics[index], routes)) expect(topicOf(r)).toBe(topic);
   });
 
   it('shows a story filed under two topics once, in the section of the first', async () => {
@@ -112,13 +147,28 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     const s = applyOperations(start, [
       { type: 'entry.update', collectionId: collection.settings.id, entryId: market.id, terms: { categories: ['rooms', 'streets'] } }
     ]).state;
-    const [leadGroup, streets, rooms] = lists(await home(s));
-    const route = entryRoute(collection, market);
-    expect(entryLinks(leadGroup, routes)).not.toContain(route);
-    expect(entryLinks(streets, routes)).not.toContain(route);
-    expect(entryLinks(rooms, routes)).toContain(route);
-    const shown = lists(await home(s)).flatMap((l) => entryLinks(l, routes));
-    expect(new Set(shown).size).toBe(shown.length);
+    expect(s.collections[collection.settings.id].entries[market.id].terms?.categories).toEqual(['rooms', 'streets']);
+    const sections = lists(await home(s));
+    const [leadGroup, streets, rooms] = sections;
+    const at = route(collection, market);
+    expect(entryLinks(leadGroup, routes)).not.toContain(at);
+    expect(entryLinks(streets, routes)).not.toContain(at);
+    expect(entryLinks(rooms, routes)).toContain(at);
+    const shown = sections.flatMap((l) => entryLinks(l, routes));
+    expect(shown.filter((r, i) => shown.indexOf(r) !== i)).toEqual([]);
+    expect(new Set(shown)).toEqual(routes);
+  });
+
+  it('says in Edit, and only there, when no story is filed first under a section’s topic', async () => {
+    const page = start.pages[homeId(start)];
+    const rooms = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.topic === 'Rooms')!;
+    const s = applyOperations(start, [
+      { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: rooms.id, prop: 'topic', value: 'Spaces' }
+    ]).state;
+    const hint = 'No story here is filed first under “Spaces”.';
+    expect(lists(await home(s))).toHaveLength(2);
+    expect(await home(s)).not.toContain(hint);
+    expect(await home(s, true)).toContain(hint);
   });
 });
 
@@ -127,31 +177,43 @@ describe('Mara Linden’s Home after the books change order', () => {
     const start = createStarterState('author', 'Mara Linden', false, 'octavo');
     const books = Object.values(start.collections).find((c) => c.settings.route === '/books/')!;
     const ids = Object.keys(books.entries);
-    const ledger = books.entries['en_octavoledger'];
-    expect(ledger).toBeDefined();
+    expect(ids).toHaveLength(3);
+    const ledger = 'en_octavoledger';
+    expect(ids).toContain(ledger);
+    const routes = new Set(ids.map((id) => route(books, books.entries[id])));
     for (const first of ids) {
-      const s = applyOperations(start, [{ type: 'entry.reorder', collectionId: books.settings.id, entryIds: [first, ...ids.filter((x) => x !== first)] }]).state;
+      const order = [first, ...ids.filter((x) => x !== first)];
+      const s = applyOperations(start, [{ type: 'entry.reorder', collectionId: books.settings.id, entryIds: order }]).state;
+      expect(s.collections[books.settings.id].settings.entryOrder).toEqual(order);
       const also = lists(await home(s)).find((l) => l.includes('Also by Mara Linden'))!;
-      const routes = new Set(ids.map((id) => entryRoute(books, books.entries[id])));
-      const shown = entryLinks(also, routes);
-      expect(shown).not.toContain(entryRoute(books, ledger));
-      expect(new Set(shown)).toEqual(new Set([...routes].filter((r) => r !== entryRoute(books, ledger))));
+      expect(entryLinks(also, routes)).toEqual(order.filter((id) => id !== ledger).map((id) => route(books, books.entries[id])));
     }
   });
 });
 
 describe('the Home: publication page layout', () => {
-  it('continues after the lead group with the stories it leaves out, and leaves the list off while there are none', async () => {
+  const front = (s: ProjectState) =>
+    // The layout's lists read the blog, which on this site is Articles (the first collection by ID).
+    applyOperations(s, [{ type: 'page.create', pageId: 'pg_frontlayout', title: 'Front', route: '/front/', layoutId: 'home-publication' }]).state;
+
+  it('continues after the lead group with the stories it leaves out', async () => {
+    const s = front(site('niche-publication'));
+    const collection = articles(s);
+    const ordered = byDate(collection);
+    const routes = new Set(ordered.map((e) => route(collection, e)));
+    const [leadGroup, more] = lists(await render(s, 'pg_frontlayout'));
+    expect(entryLinks(leadGroup, routes)).toEqual(ordered.slice(0, 6).map((e) => route(collection, e)));
+    expect(more).toContain('More to read');
+    expect(entryLinks(more, routes)).toEqual(ordered.slice(6, 12).map((e) => route(collection, e)));
+  });
+
+  it('leaves More to read off the page while the lead group shows every story', async () => {
     const start = site('niche-publication');
     const collection = articles(start);
-    const ordered = byDate(collection);
-    const routes = new Set(ordered.map((e) => entryRoute(collection, e)));
-    // The layout's lists read the blog, which on this site is Articles (the first collection by ID).
-    const s = applyOperations(start, [{ type: 'page.create', pageId: 'pg_frontlayout', title: 'Front', route: '/front/', layoutId: 'home-publication' }]).state;
-    const [html] = await renderSitePages(generateProject(s), s, ['pg_frontlayout']);
-    const [leadGroup, more] = lists(html);
-    expect(entryLinks(leadGroup, routes)).toEqual(ordered.slice(0, 6).map((e) => entryRoute(collection, e)));
-    expect(entryLinks(more, routes)).toEqual(ordered.slice(6, 12).map((e) => entryRoute(collection, e)));
+    const later = byDate(collection).slice(6);
+    const s = front(applyOperations(start, later.map((e) => ({ type: 'entry.update' as const, collectionId: collection.settings.id, entryId: e.id, draft: true }))).state);
+    const html = await render(s, 'pg_frontlayout');
+    expect(lists(html)).toHaveLength(1);
+    expect(html).not.toContain('More to read');
   });
 });
-

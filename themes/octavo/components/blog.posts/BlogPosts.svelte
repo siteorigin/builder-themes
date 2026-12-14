@@ -81,14 +81,19 @@
 	const named = (text) => String(text ?? '').trim().toLocaleLowerCase();
 	// A row names its categories by label, in the order they were assigned, separated by commas.
 	const filedUnder = (item) => named(String(item.category ?? '').split(',')[0]);
-	const entries = $derived.by(() => {
-		const kept = (items ?? [])
+	const afterSkip = $derived(
+		(items ?? [])
 			.filter((item) => has(item.pageLink) && has(item.title) && !leftOut.has(hrefOf(item.pageLink)))
 			.slice(Math.max(0, Math.floor(Number(skip) || 0)))
-			.filter((item) => !has(topic) || filedUnder(item) === named(topic));
+	);
+	const entries = $derived.by(() => {
+		const kept = afterSkip.filter((item) => !has(topic) || filedUnder(item) === named(topic));
 		const most = Math.floor(Number(limit) || 0);
 		return most > 0 ? kept.slice(0, most) : kept;
 	});
+	// A topic is matched by its name, so renaming it in Content empties the section: in Edit it says why, where stories
+	// were left after skipping but none is filed first under the name given. A published page shows nothing of it.
+	const unmatched = $derived(so_editing && has(topic) && entries.length === 0 && afterSkip.length > 0);
 	/**
 	 * Each story's headline sits one level below the section's heading (Heading 6 at most), so the outline skips none;
 	 * with no heading shown, the stories' headlines take the heading's own level. In the Lead layout only the lead
@@ -329,6 +334,8 @@
 						</ul>
 					</div>
 				{/if}
+			{:else if unmatched}
+				<p class="posts__empty">No story here is filed first under “{topic}”. Check the topic’s name under Then only this topic.</p>
 			{:else if has(emptyText)}
 				<!-- Nothing to list yet: a plain line in the list's place. A lead group with no heading of its own gives it the
 				     heading's level, so a front page whose collection is still empty keeps its one main heading. -->
