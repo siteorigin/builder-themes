@@ -28,7 +28,7 @@ export const BARROW = createPack({
       'Open a home page with a campaign (Split hero) joined to priced products: a Product grid in its Shelf layout right under it or in its Products area, or its On the picture layout over a picture that shows the product. Further down, a second campaign uses the Story height.',
       'Keep the light tone as the default and use the muted tone to separate bands; use the inverse tone for one campaign and the footer. Product photography sits on quiet neutral grounds, so keep sections flat: no heavy shadows, no pills and badges for decoration.',
       'Sold-out, sale, selected and error states are always words as well as colour. Keep copy plain and specific: "Choose a size", "Add to cart", "Currently unavailable", "View materials".',
-      'Prefer site tokens (color.*, space.*, text.*) over literal values so that a brand change stays consistent; change the whole look with a style variation (Warm goods, Fresh goods, Bright goods, Cool goods, or the theme's own look, Barrow default) rather than recolouring sections one by one.',
+      'Prefer site tokens (color.*, space.*, text.*) over literal values so that a brand change stays consistent; change the whole look with a style variation (Warm goods, Fresh goods, Bright goods, Cool goods, or the theme’s own look, Barrow default) rather than recolouring sections one by one.',
       'Headings stay short (under ten words) and supporting text one or two sentences. A merchant\'s request to change a price or run a sale is a store change: say so, and do not fake it in the page.',
       'Style every secondary (outlined) button at once with color.button-secondary, color.button-secondary-edge and space.button-secondary-edge, not button by button.'
     ]
