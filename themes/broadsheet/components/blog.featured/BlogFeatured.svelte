@@ -4,8 +4,10 @@
 	 * kicker, a page-title headline, the excerpt as an italic standfirst and the byline with its date in small capitals)
 	 * and, in a narrow end column parted from it by a column rule, the section's heading and supporting text as the
 	 * editor's note on what else is inside. A picture can stand on either side of the story or, in Standard, over its
-	 * headline; Text only sets the story and the note entirely in type. With no note the story takes the measure; with no story yet the
-	 * note does.
+	 * headline; Text only sets the story and the note entirely in type, as the front page's spread (the lead headline, the
+	 * note's subject a section heading over a drop initial); Text only, quiet sets them in type at a page title's scale, as
+	 * Broadsheet was first published: the headline a page title, the note a short heading over plain paragraphs, with no
+	 * initial. With no note the story takes the measure; with no story yet the note does.
 	 *
 	 * Cover sets the story as the issue's own cover opened out: the whole section in the brand color, the issue line and
 	 * its title across the top, the headline as large as the page allows, and a drawing running edge to edge along the
@@ -60,10 +62,12 @@
 	const noteLevel = $derived(entries.length === 0 ? titleLevel : headingLevel);
 	// A wide first letter, or one behind an opening quotation mark, is set less deep, so it leaves the note its lines.
 	const wideInitial = $derived(/^\s*(?:\p{P}|[WMÆŒЖШЩЮ])/iu.test(String(lead ?? '')));
-	// Keep joined scripts, East Asian text and very short notes intact.
-	const drop = $derived(variant_initial !== 'none' && lead?.trim().length >= 40 && /^[\s\p{P}]*[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u.test(lead));
+	/** Text only, quiet: the story and the note in type with none of the spread's emphasis. */
+	const quiet = $derived(variant_layout === 'text-brief');
+	// Keep joined scripts, East Asian text and very short notes intact. The quiet layout sets no initial at all.
+	const drop = $derived(!quiet && variant_initial !== 'none' && lead?.trim().length >= 40 && /^[\s\p{P}]*[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u.test(lead));
 	const cover = $derived(variant_layout === 'cover');
-	const pictured = $derived(!cover && variant_layout !== 'text' && entries.some((item) => has(item.image)));
+	const pictured = $derived(!cover && variant_layout !== 'text' && !quiet && entries.some((item) => has(item.image)));
 	/** Cover's drawing: the one chosen for it, else the story's own picture. */
 	const plate = $derived(cover ? (has(coverImage) ? coverImage : entries.find((item) => has(item.image))?.image) : undefined);
 </script>
@@ -83,6 +87,7 @@
 		hasNote && entries.length > 0 && 'featured--noted',
 		wideInitial && 'featured--wide-letter',
 		hasNote && entries.length > 0 && !pictured && !cover && 'featured--type',
+		hasNote && entries.length > 0 && !pictured && !cover && !quiet && 'featured--spread',
 		cover && has(plate) && 'featured--plated',
 		has(eyebrow) && 'featured--issued',
 		so_o?.root,
@@ -223,7 +228,7 @@
 	}
 	/* Beside a story set all in type the note is the second column of writing: the issue's subject at the size of a
 	   section's heading, then the editor's paragraphs, the first opening on a drop initial. */
-	.featured__heading:where(.featured--type *) {
+	.featured__heading:where(.featured--spread *) {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -232,7 +237,7 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	/* Over a tall initial the subject is the issue's title, a step larger again. */
-	.featured__heading:where(.featured--type.featured--initial-tall *) {
+	.featured__heading:where(.featured--spread.featured--initial-tall *) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -343,10 +348,12 @@
 		text-wrap: balance;
 		overflow-wrap: anywhere;
 	}
-	/* Set all in type beside its note, the story is the front page: its headline takes the lead headline's size, in lines
-	   up to 1.1 times the standfirst's measure, which is as wide as the story's column then grows (D61). */
+	/* Set all in type beside its note, the story's headline runs in lines up to 1.1 times the standfirst's measure, which
+	   is as wide as the story's column then grows (D61). In the spread it is the front page: the lead headline's size. */
 	.featured__title:where(.featured--type *) {
 		max-width: min(100%, calc(var(--so-container-reading) * 1.1 * var(--featured-story-measure) / 100));
+	}
+	.featured__title:where(.featured--spread *) {
 		font-family: var(--so-text-headline-family, var(--so-text-h1-family));
 		font-size: var(--so-text-headline-size, var(--so-text-h1-size));
 		line-height: var(--so-text-headline-line-height, var(--so-text-h1-line-height));
@@ -367,7 +374,7 @@
 		text-wrap: pretty;
 	}
 	/* In the front page's spread the standfirst is balanced, and the byline closes the column a step further down. */
-	.featured__text:where(.featured--type *) {
+	.featured__text:where(.featured--spread *) {
 		text-wrap: balance;
 	}
 	/* The byline in its headline's ink and the date a step quieter in the ground's muted ink, so the name reads first
@@ -386,7 +393,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		font-variant-numeric: tabular-nums;
 	}
-	.featured__meta:where(.featured--type *) {
+	.featured__meta:where(.featured--spread *) {
 		margin-block-start: var(--so-space-xl);
 	}
 	.featured__byline {
@@ -504,8 +511,8 @@
 			max-width: none;
 			margin-block-start: 0;
 		}
-		/* The rule runs the height of the spread, whichever column is the longer. */
-		.featured__note:where(.featured--type *) {
+		/* The rule runs the height of the spread, whichever column is the longer; quiet, it runs the note's own height. */
+		.featured__note:where(.featured--spread *) {
 			align-self: stretch;
 		}
 		@supports (initial-letter: 3) {

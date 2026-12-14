@@ -236,7 +236,7 @@ strength of its column rules (`border.column`); Ink only also rules between sect
 
 ## Kits
 
-Each kit ships in a look of its own, shared with no other kit, and opens on a first screen of its own composition, its
+The Review, the Newsletter and the Institute each ship in a look of their own, and each opens on a first screen of its own composition, its
 loudest mark its own: the Review on its issue's cover, the lead story as its line over five spans of the
 bridge, a sculler under the widest, and their reflection in the river, whole in the first screen, the
 Newsletter on a navy letter ("Dear gardener") signed at its foot, a tall field the color of its paper under it and a sun print of fennel opposite, or under the field on a phone (the field takes that side with no picture), the Institute on its city as rings round the
@@ -249,6 +249,13 @@ terminal, drawn to scale on the brand color, the dearest rent in the one solid r
 - Institute: People five things on five hooks along one rail, each over a person's sentence, Data ten years of rents as four lines that cross, the cheapest streets now the dearest,
   each with its rent, over the tables with their sources in the margin and the newest year large,
   Contact a correction to finish as a sentence, then its desks.
+
+The Weekly is the quiet option: Broadsheet as it was first published, on the base look it shares with the Review and
+with none of the Review's marks. Its Home opens on the week's front-page story in type at a page title's size, beside a
+short note from the desk across a column rule (`blog.featured`'s Text only, quiet layout: no drop initial, the note's
+heading at `text.h3`), then section after section on the paper with space between them, a soft band for the sign-up and
+another for the closing notice. Nothing is drawn and no picture ships. Its inner pages open on their business in the
+same plain type: About on the paper's own story over the reading column, Support on the rates, Tips on the form.
 
 The Review's search page has the issue's index by subject under the field, and the Newsletter's lists its letters by their
 weather; the Review's Essays are a contents page by page number, the Newsletter's Archive one
@@ -266,6 +273,15 @@ a sentence of its own: the Review's four months, the Newsletter's "Until Friday,
 - `institute` (Late edition): Harbour Policy Lab, a fictional five-person research group. Pages: home (the city as rings round the terminal, each with its rent, then
   recent reports as an index, how the work is done on the soft paper, and a sign-up), Reports (collection, an entry with tables and figures), People (staff box), Data (tables with sources),
   Contact. Collection: reports.
+- `weekly` (base, no pictures): The Ashgrove Bulletin, a fictional reader-funded weekly paper for one town, the quiet,
+  minimal option. Pages: home (the newest front-page story in type beside the desk's note, the newest two from around
+  town, the last two printed editions with their contents, the Monday email on the soft paper, the Notebook, and the
+  membership notice), Stories (a collection filed by section and by edition, on the Article and Index layouts), About
+  (the paper's story, the newsroom, how a correction is made), Support (rates and questions), Tips (the form and the
+  desks), Search. Home's three lists are held to this week's edition by its tag, so each Thursday an editor files the new
+  edition's stories under its tag (the lead under Front page), then moves the issue line and the desk's note, Home's
+  tag, the two edition rows, and the masthead's and footer's This week on together.
+  Collection: stories.
 
 ## How it differs
 

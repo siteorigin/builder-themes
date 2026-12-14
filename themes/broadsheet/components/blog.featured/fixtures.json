@@ -1202,5 +1202,37 @@
 			"initial": "tall"
 		},
 		"lang": "ja"
+	},
+	"quiet-lead": {
+		"props": {
+			"eyebrow": "No. 412, Thursday 10 December 2026",
+			"heading": "This week",
+			"headingLevel": "h2",
+			"titleLevel": "h1",
+			"lead": "Wednesday’s council meeting ran past eleven. Our reporters stayed for all of it, and the vote on the library is on page one.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/stories/1"
+					},
+					"title": "The library will open on Sundays from January",
+					"date": "2026-12-10",
+					"dateLabel": "December 10, 2026",
+					"byline": "Nadia Okoro",
+					"excerpt": "The council voted six to three to keep the Market Square branch open from noon to five on Sundays, paid for by closing an hour earlier on Mondays.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Town hall"
+				}
+			]
+		},
+		"variants": {
+			"layout": "text-brief",
+			"initial": "tall"
+		}
 	}
 }

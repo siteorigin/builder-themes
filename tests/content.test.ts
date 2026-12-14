@@ -334,13 +334,14 @@ describe("Broadsheet's content", () => {
   const KITS = {
     review: { routes: ['/', '/issues/', '/about/', '/subscribe/', '/letters/', '/search/'], collection: 'essays', route: '/essays/', entries: 6, menu: ['Essays', 'Issues', 'About', 'Letters'] },
     newsletter: { routes: ['/', '/about/', '/sponsor/', '/questions/', '/search/'], collection: 'issues', route: '/archive/', entries: 5, menu: ['Archive', 'About', 'Questions'] },
-    institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] }
+    institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] },
+    weekly: { routes: ['/', '/about/', '/support/', '/tips/', '/search/'], collection: 'stories', route: '/stories/', entries: 8, menu: ['Stories', 'About', 'Tips'] }
   } as const;
 
   it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop, its current issue, the Newsletter’s sun prints and the Institute’s night bus', () => {
     expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
     expect(pack(THEME).switchFamily).toBe('broadsheet');
-    expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
+    expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute', 'weekly']);
     // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59), the current issue's cover on
     // the Review kit's Home (D60) with its bridge drawn out across the opening, and the Newsletter's sun prints, and nothing else names them but the components' review cases
     const review = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
@@ -460,7 +461,40 @@ describe("Broadsheet's content", () => {
       expect(props(kit), kit).toMatchObject({ showSearch: true, startLabel: kit === 'newsletter' ? 'Sponsor a letter' : 'Data and sources' });
       expect(props(kit).endLabel ?? '', kit).toBe('');
     }
+    expect(props('weekly')).toMatchObject({ showSearch: true, startLabel: 'This week', ctaLabel: 'Support' });
+    expect(props('weekly').endLabel ?? '').toBe('');
     for (const kit of Object.keys(KITS)) expect(props(kit).ctaStyle ?? 'secondary', kit).toBe('secondary');
+  });
+
+  it('sets the Weekly in the look Broadsheet was published in: no style of its own, no pictures, and the lead story in type at a page title’s scale', () => {
+    const weekly = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'weekly')!;
+    expect(weekly.variation).toBeUndefined();
+    expect(weekly.sampleSiteName).toBe('The Ashgrove Bulletin');
+    expect(weekly.tags).toEqual(expect.arrayContaining(['minimal', 'quiet']));
+    expect(JSON.stringify(weekly)).not.toContain('@media:');
+    const s = createStarterState('weekly', 'Harbor Review', false, THEME);
+    const home = pageAt(s, '/');
+    const placed = instances(s, home.id);
+    expect(placed[0].definitionId).toBe('broadsheet.blog.featured');
+    expect(placed[0].variants).toMatchObject({ layout: 'text-brief' });
+    expect(placed[0].props).toMatchObject({ titleLevel: 'h1', category: 'front', tag: 'no-412' });
+    // Every list on Home is this week's edition, so a story filed for next week waits for the page to turn.
+    for (const list of placed.filter((n) => n.definitionId.endsWith('blog.posts'))) expect(list.props.tag, String(list.props.heading)).toBe('no-412');
+    expect(placed.some((n) => n.definitionId.endsWith('hero.centered'))).toBe(false);
+    // The masthead's This week and each edition on Home lead to that edition's published stories.
+    const stories = Object.values(s.collections.stories.entries);
+    // This week has its front-page story, and Home's lists have stories to show.
+    expect(stories.filter((e) => e.terms?.categories?.includes('front') && e.terms?.tags?.includes('no-412'))).toHaveLength(1);
+    expect(placed.filter((n) => n.definitionId.endsWith('blog.posts')).map((n) => n.props.category)).toEqual(['town', 'notes']);
+    const editions = placed.find((n) => n.definitionId.endsWith('blog.issues'))!.props.items as Array<{ link: LinkValue }>;
+    expect(header(s).props.startLink).toEqual(editions[0].link);
+    expect(editions[0].link).toMatchObject({ term: { id: placed[0].props.tag } });
+    for (const link of [header(s).props.startLink as LinkValue, ...editions.map((e) => e.link)]) {
+      expect(link).toMatchObject({ type: 'collection', target: 'stories', term: { taxonomy: 'tags' } });
+      const tag = (link as { term: { id: string } }).term.id;
+      expect(stories.filter((e) => e.terms?.tags?.includes(tag)).length, tag).toBeGreaterThan(0);
+    }
+    expect(header(s).props.ctaLink).toEqual({ type: 'page', target: pageAt(s, '/support/').id });
   });
 
   it('sends the Institute’s action to the email sign-up on Home', () => {
@@ -951,6 +985,19 @@ describe("Broadsheet's lead story", () => {
     expect(style).toContain('--featured-story-measure: 100;');
     expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(calc\(var\(--so-container-reading\) \* 1\.2 \* var\(--featured-story-measure\) \/ 100\)\) minmax\(16rem, 1fr\);/);
     expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(/);
+  });
+  it('keeps the spread’s emphasis off the quiet layout: no lead headline, promoted note, drop initial or stretched rule (REVIEW.md D63)', () => {
+    const [markup, style] = readFileSync('themes/broadsheet/components/blog.featured/BlogFeatured.svelte', 'utf8').split('<style>') as [string, string];
+    expect(markup).toMatch(/const quiet = \$derived\(variant_layout === 'text-brief'\)/);
+    expect(markup).toMatch(/const drop = \$derived\(!quiet && /);
+    expect(markup).toMatch(/!pictured && !cover && !quiet && 'featured--spread'/);
+    // Each emphasis hangs on the spread, never on the type-only geometry the quiet layout shares.
+    for (const part of ['featured__heading', 'featured__title', 'featured__text', 'featured__meta']) {
+      expect(style, part).toMatch(new RegExp(`\\.${part}:where\\(\\.featured--spread \\*\\) \\{`));
+    }
+    expect(style).not.toMatch(/\.featured__(heading|text|meta):where\(\.featured--type[ .]/);
+    expect(style).not.toMatch(/\.featured__title:where\(\.featured--type \*\) \{[^}]*font-size/);
+    expect(style).not.toMatch(/\.featured__note:where\(\.featured--type \*\) \{\s*align-self: stretch/);
   });
 });
 

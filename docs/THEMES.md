@@ -65,11 +65,11 @@ classes are the theme contract (`shared/core-contract.ts`). Brief: `themes/found
 Published, MIT-0. Brief and the author's decisions: `themes/broadsheet/BRIEF.md`, `themes/broadsheet/REVIEW.md`.
 
 - **Audience:** sites whose product is writing: an essay quarterly, a one-writer weekly newsletter, a small research
-  group.
+  group, a local weekly paper.
 - **Mood:** edited and upright, ink on paper. Headlines lead, bylines and datelines are held close under them, and
   there are almost no containers.
-- **Signature:** a two-tier masthead over a Home that opens on one flat drawing or print in the look's own inks; under
-  it, newspaper columns of type parted by thin vertical rules.
+- **Signature:** a two-tier masthead over a Home that opens on one flat drawing or print in the look's own inks, or on
+  type alone in the quiet Weekly; under it, newspaper columns of type parted by thin vertical rules.
 - **Fonts:** Newsreader (optical sizes) for headlines and text; Libre Franklin in tracked capitals for every label.
   Newsprint sets headlines in Source Serif 4 and Ink only in Libre Franklin.
 - **Colour:** cool off-white paper, cool ink, one masthead red for the cover, kickers, numerals and the current
@@ -84,6 +84,8 @@ Published, MIT-0. Brief and the author's decisions: `themes/broadsheet/BRIEF.md`
   - Newsletter (Newsprint): "Dear gardener" and an email field beside a cream print of fennel, on one navy sheet with
     the masthead.
   - Institute (Late edition): the city's rents as half rings around the port on salmon, the dearest in the dark centre.
+  - Weekly (base, the quiet option): the week's front-page story in type beside a note from the desk, as Broadsheet was
+    first published, with nothing drawn.
 - **Looks:** its own; Late edition (near-black, coral); Newsprint (buff paper, one navy ink); Ink only (black on
   white, heavy sans headlines, thick rules), which is no kit's.
 - **Its own components:** `data.bars` (a few amounts as solid bars, with their source), `blog.issues` (back issues, as
