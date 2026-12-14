@@ -21,7 +21,10 @@ const sources = [
 /** What a generated site gives a component, as little of each as a search needs. */
 const STUBS: Record<string, string> = {
   '$app/state': `export const page = { get url() { return window.pageUrl ?? new URL(location.href); }, state: {} };
-    export const navigating = { get type() { return window.navigating ?? null; } };`,
+    export const navigating = {
+      get type() { return window.navigating ?? null; },
+      get to() { return window.navigatingTo ? { url: new URL(window.navigatingTo) } : null; }
+    };`,
   // As SvelteKit's: the address is written a tick after the call, and refused while the page is still starting.
   '$app/navigation': `export async function replaceState(url, state) {
     window.replaced.push(String(url));
@@ -245,6 +248,14 @@ describe.each(sources)("%s's site search", (theme, file) => {
     await page.locator('button[class*="__clear"]').click();
     expect(await address(page), 'cleared while a link loads').toEqual(onScreen(null));
     expect(await replaced(page), 'neither left for SvelteKit to write later').toBe(0);
+
+    // A link to this same page, pushed and still held before it is drawn: the entry in the address is the link's own.
+    await page.evaluate(`history.replaceState(null, '', '/search/?q=incoming&from=news#top'); window.navigatingTo = location.href`);
+    await submit('town');
+    expect(await address(page), 'sent once the link has pushed this page').toEqual(onScreen('incoming'));
+    await page.locator('button[class*="__clear"]').click();
+    expect(await address(page), 'cleared once the link has pushed this page').toEqual(onScreen('incoming'));
+    await page.evaluate(`window.navigatingTo = null; history.replaceState(null, '', '/search/?from=news#top')`);
 
     // Back or Forward has already moved to another entry.
     await page.evaluate(`window.navigating = 'popstate'`);

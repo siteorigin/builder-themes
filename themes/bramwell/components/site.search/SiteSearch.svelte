@@ -97,7 +97,7 @@
 	// entry is replaced, never added to, so Back stays as it was.
 	function address(searched) {
 		// Back, Forward or a link already followed has moved on from this search's entry, whose address is another's now.
-		if (navigating.type === 'popstate' || location.pathname !== page.url.pathname) return;
+		if (navigating.type === 'popstate' || location.pathname !== page.url.pathname || location.href === navigating.to?.url?.href) return;
 		const url = new URL(location.href);
 		if (searched) url.searchParams.set('q', searched);
 		else url.searchParams.delete('q');
