@@ -354,7 +354,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           privacyNotice: ['The sales team will use these details to answer your enquiry about Stonewater. Please leave financial details out of your message.'],
           fields: [
             { id: 'f4', label: 'I would like', name: 'request', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'r1', label: 'Current details of a home' }, { id: 'r2', label: 'The brochure' }, { id: 'r3', label: 'To talk to someone' }, { id: 'r4', label: 'Something else' }] },
-            { id: 'f1', label: 'Home', name: 'home', type: 'select', required: false, placeholder: 'No home in mind yet', hint: '', options: [{ id: 'o1', label: 'Quay One' }, { id: 'o2', label: 'Quay Two' }, { id: 'o3', label: 'Terrace Three' }, { id: 'o4', label: 'Roof Four' }] },
+            { id: 'f1', label: 'Home', name: 'home', type: 'select', required: false, placeholder: 'No home in mind yet', hint: '', prefillFrom: 'about', options: [{ id: 'o1', label: 'Quay One' }, { id: 'o2', label: 'Quay Two' }, { id: 'o3', label: 'Terrace Three' }, { id: 'o4', label: 'Roof Four' }] },
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f3', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f5', label: 'Message', name: 'message', type: 'textarea', required: false, placeholder: '', hint: '' }

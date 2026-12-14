@@ -20,7 +20,9 @@
  * one list alone (itinerary, particulars, plans, pictures) are placed only when the entry has rows in it.
  *
  * Every layout sends its action to the kit's page with the key `book` (a request, a viewing or an enquiry: each kit
- * words it), so a kit that uses one gives its enquiry page that key.
+ * words it), so a kit that uses one gives its enquiry page that key. The room, tour, property and home layouts' actions
+ * carry the entry's title and their own words there (`actionAbout`, `primaryAbout`), so a contact form field that starts
+ * with them (`prefillFrom`) arrives with this entry chosen; a choice there has to keep the entry's title as its label.
  */
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
@@ -231,6 +233,7 @@ export const STAY_LAYOUT = layout(
         priceNote: e('field.priceNote'),
         actionLabel: action,
         actionLink: pageLink('book'),
+        actionAbout: e('title'),
         note,
         image: e('featuredImage'),
         body: e('body'),
@@ -245,6 +248,7 @@ export const STAY_LAYOUT = layout(
           lead: 'Tell us your dates and who’s coming. We’ll write back within a day with the rooms we have free and the rates.',
           primaryLabel: action,
           primaryLink: pageLink('book'),
+          primaryAbout: e('title'),
           secondaryLabel: '',
           details: [],
           phone: e('field.phone'),
@@ -309,6 +313,7 @@ export const TOUR_LAYOUT = layout(
         priceNote: e('field.priceNote'),
         actionLabel: action,
         actionLink: pageLink('book'),
+        actionAbout: e('title'),
         note,
         images: PICTURES,
         items: PARTICULARS,
@@ -321,6 +326,7 @@ export const TOUR_LAYOUT = layout(
         lead: 'Tell us which tour, when you’d like to come and who’s coming. We’ll reply with dates and a price. We hold your place once you confirm.',
         primaryLabel: action,
         primaryLink: pageLink('book'),
+        primaryAbout: e('title'),
         secondaryLabel: '',
         details: [],
         phone: e('field.phone'),
@@ -350,6 +356,7 @@ export const PROPERTY_LAYOUT = layout(
       priceNote: e('field.priceNote'),
       actionLabel: e('field.action'),
       actionLink: pageLink('book'),
+      actionAbout: e('title'),
       note: 'A request is not an offer.',
       image: e('featuredImage'),
       body: e('body'),
@@ -369,6 +376,7 @@ export const PROPERTY_LAYOUT = layout(
         lead: e('field.closeLead'),
         primaryLabel: e('field.action'),
         primaryLink: pageLink('book'),
+        primaryAbout: e('title'),
         secondaryLabel: '',
         details: [],
         phone: e('field.phone'),
@@ -406,6 +414,7 @@ export const UNIT_LAYOUT = layout(
         priceNote: e('field.priceNote'),
         actionLabel: action,
         actionLink: pageLink('book'),
+        actionAbout: e('title'),
         note,
         images: PICTURES,
         body: e('body'),
@@ -419,6 +428,7 @@ export const UNIT_LAYOUT = layout(
         lead: 'Tell us which home interests you. We’ll send the current price and plans, and can arrange a visit to the sales suite.',
         primaryLabel: action,
         primaryLink: pageLink('book'),
+        primaryAbout: e('title'),
         secondaryLabel: '',
         details: [],
         phone: e('field.phone'),

@@ -382,7 +382,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           setupNote: 'You can call or email us directly.',
           privacyNotice: ['A guide will use your details to check the date and reply about your group. Please leave medical details out of your message.'],
           fields: [
-            { id: 'f1', label: 'Tour', name: 'tour', type: 'select', required: true, placeholder: 'Choose a tour', hint: '', options: [{ id: 'o1', label: 'Headland Walk' }, { id: 'o2', label: 'Estuary Paddle' }, { id: 'o3', label: 'Ridge Day' }, { id: 'o4', label: 'Marsh Birds' }, { id: 'o5', label: 'Valley Cycle' }, { id: 'o6', label: 'A private tour' }] },
+            { id: 'f1', label: 'Tour', name: 'tour', type: 'select', required: true, placeholder: 'Choose a tour', hint: '', prefillFrom: 'about', options: [{ id: 'o1', label: 'Headland Walk' }, { id: 'o2', label: 'Estuary Paddle' }, { id: 'o3', label: 'Ridge Day' }, { id: 'o4', label: 'Marsh Birds' }, { id: 'o5', label: 'Valley Cycle' }, { id: 'o6', label: 'A private tour' }] },
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f3', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f4', label: 'Preferred date', name: 'date', type: 'date', required: false, placeholder: '', hint: '', minDate: 'today' },

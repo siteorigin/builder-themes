@@ -258,6 +258,13 @@
 			},
 			"group": "Actions"
 		},
+		"actionAbout": {
+			"type": "string",
+			"label": "Primary button asks about",
+			"default": "",
+			"group": "Actions",
+			"description": "What the primary button asks about, such as the home’s name. A button to a page of this site carries it, with its own words, to the contact form there, whose fields can start with either. Empty: the form opens as it is."
+		},
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Second button label",

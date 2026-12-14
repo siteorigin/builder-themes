@@ -43,11 +43,19 @@
 	 *
 	 * Once a service has taken a message, a siteorigin:form-submitted event on the document tells the site's analytics,
 	 * with the form's name (formName, which also names a Netlify form) and never an answer.
+	 *
+	 * A field can start with what the visitor chose on the page that sent them here (its prefillFrom): the home, room or
+	 * tour an action asked about, or the action's own words ("Ask about similar homes"), which the action's link carries
+	 * in the address (?waypost-about=…&waypost-ask=…). A dropdown or single choice picks the one choice of that value or
+	 * label, and a text field takes the words, once the page is live and only while the field is unanswered, so an answer
+	 * the visitor gave and Back brought back stays theirs. The address then drops them, so Back, Forward or a reload to
+	 * this page never chooses again what the visitor has since changed or cleared. A link without them opens the form as
+	 * it is.
 	 */
 	import { flushSync, tick } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
-	import { afterNavigate } from '$app/navigation';
+	import { navigating, page } from '$app/state';
+	import { afterNavigate, replaceState } from '$app/navigation';
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
@@ -465,6 +473,69 @@
 		};
 	};
 
+	// What an action on the page before carries in the address: what it asks about, and its own words.
+	const CARRIED = { about: 'waypost-about', ask: 'waypost-ask' };
+	// The field types that can start with a carried answer: a choice from the list, or the words themselves.
+	const CARRIES = ['select', 'choice', 'text', 'textarea'];
+	let formElement = $state();
+	let carrying = 0;
+	// After SvelteKit gives back a draft (on Back, after these hooks; on arriving, just after them), so a carried answer
+	// only ever fills a field the draft left unanswered. Read from the address now: another form on the page may drop it first.
+	afterNavigate((navigation) => {
+		cancelAnimationFrame(carrying);
+		const url = navigation.to?.url;
+		if (so_editing || !url || !Object.values(CARRIED).some((key) => url.searchParams.has(key))) return;
+		const given = { about: url.searchParams.get(CARRIED.about) ?? '', ask: url.searchParams.get(CARRIED.ask) ?? '' };
+		carrying = requestAnimationFrame(() => carry(given, url));
+	});
+	$effect(() => () => cancelAnimationFrame(carrying));
+
+	// The one choice a carried answer names, by its value, else by its label, ignoring case and the spaces at either end; none when two would do.
+	function choiceFor(field, answer) {
+		const want = answer.trim().toLowerCase();
+		const choices = choicesOf(field);
+		for (const key of ['value', 'label']) {
+			const found = choices.filter((choice) => choice[key].trim().toLowerCase() === want);
+			if (found.length) return found.length === 1 ? found[0] : undefined;
+		}
+		return undefined;
+	}
+
+	// Fills each field that takes a carried answer and has none yet, with no input event: the visitor has not answered.
+	function carry(given, url) {
+		const form = formElement;
+		if (!form?.isConnected || so_editing || status === 'sending') return;
+		let picked = false;
+		(fields ?? []).forEach((field, i) => {
+			const answer = Object.hasOwn(given, field?.prefillFrom ?? '') ? given[field.prefillFrom].trim() : '';
+			if (!answer || !CARRIES.includes(field.type ?? 'text')) return;
+			const control = controlOf(form, i);
+			if (!control) return;
+			if (field.type === 'select' || field.type === 'choice') {
+				const choice = choiceFor(field, answer);
+				if (!choice) return;
+				if (field.type === 'select') {
+					const option = control.selectedOptions[0];
+					if (option?.value) return;
+					const at = choicesOf(field).indexOf(choice);
+					// The dropdown's first option is the empty one.
+					control.options[at + 1].selected = true;
+					picked = true;
+				} else {
+					const buttons = [...control.closest('fieldset').querySelectorAll('input[type="radio"]')];
+					if (buttons.some((button) => button.checked)) return;
+					buttons[choicesOf(field).indexOf(choice)].checked = true;
+				}
+			} else if (!control.value) control.value = answer.slice(0, 500);
+		});
+		if (picked) readers.forEach((read) => read());
+		// The address as it was before: the carried answers are used. Only while the visitor is still on that visit.
+		if (location.href !== url.href || navigating.type) return;
+		const left = new URL(location.href);
+		Object.values(CARRIED).forEach((key) => left.searchParams.delete(key));
+		replaceState(left, page.state).catch(() => {});
+	}
+
 	// An email address pasted with a space at either end would fail the browser's check, so the field drops it when
 	// the visitor moves on. Only the ends: the address's own case and characters are left as typed.
 	function trimmed(i, event) {
@@ -740,6 +811,7 @@
 						</div>
 					{/if}
 					<form
+						bind:this={formElement}
 						class={['so-form__form', so_o?.form]}
 						method="POST"
 						action={nativeAction}

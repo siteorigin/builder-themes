@@ -24,6 +24,7 @@
 		priceNote = '',
 		actionLabel = '',
 		actionLink = null,
+		actionAbout = '',
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = '',
@@ -70,6 +71,18 @@
 		const words = String(status ?? '').trim();
 		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
+
+	// The primary button's link, carrying what it asks about and its own words to the page it opens, whose contact form
+	// can start with them (?waypost-about=…&waypost-ask=…). Only to a page of this site: never a file or another site.
+	function carrying(link, about, words) {
+		const href = typeof link?.href === 'string' ? link.href : '';
+		if (!has(about) || !href.startsWith('/') || href.startsWith('//') || link.download) return link;
+		const url = new URL(href, 'https://site.invalid');
+		url.searchParams.set('waypost-about', String(about).trim());
+		if (has(words)) url.searchParams.set('waypost-ask', String(words).trim());
+		return { ...link, href: url.pathname + url.search + url.hash };
+	}
+	const carried = $derived(carrying(actionLink, actionAbout, actionLabel));
 </script>
 
 <!-- The rooms from one place in the walk to another, each in its own row of the list so the editor keeps its place. -->
@@ -139,7 +152,7 @@
 							<div class="house__ask">
 								<div class="house__actions">
 									{#if primary}
-										<SoLink link={actionLink} appearance="primary" class={['house__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+										<SoLink link={carried} appearance="primary" class={['house__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
 									{/if}
 									{#if secondary}
 										<SoLink link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['house__action', so_o?.secondaryAction]} data-so-text={so_text?.('secondaryLabel')}>{secondaryLabel}</SoLink>

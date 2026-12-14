@@ -27,6 +27,7 @@
 		priceNote = '',
 		actionLabel = '',
 		actionLink = null,
+		actionAbout = '',
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = '',
@@ -111,6 +112,18 @@
 		const index = plans.indexOf(plan);
 		return { id: plan.id, name: planName(plan, index), number: index + 1, src: String(plan.image.src ?? '') };
 	})));
+
+	// The primary button's link, carrying what it asks about and its own words to the page it opens, whose contact form
+	// can start with them (?waypost-about=…&waypost-ask=…). Only to a page of this site: never a file or another site.
+	function carrying(link, about, words) {
+		const href = typeof link?.href === 'string' ? link.href : '';
+		if (!has(about) || !href.startsWith('/') || href.startsWith('//') || link.download) return link;
+		const url = new URL(href, 'https://site.invalid');
+		url.searchParams.set('waypost-about', String(about).trim());
+		if (has(words)) url.searchParams.set('waypost-ask', String(words).trim());
+		return { ...link, href: url.pathname + url.search + url.hash };
+	}
+	const carried = $derived(carrying(actionLink, actionAbout, actionLabel));
 </script>
 
 {#snippet planLink(plan, name)}
@@ -245,7 +258,7 @@
 						<div class="unit__ask">
 							<div class="unit__actions">
 								{#if primary}
-									<SoLink link={actionLink} appearance="primary" class={['unit__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+									<SoLink link={carried} appearance="primary" class={['unit__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
 								{/if}
 								{#if secondary}
 									<SoLink link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['unit__action', so_o?.secondaryAction]} data-so-text={so_text?.('secondaryLabel')}>{secondaryLabel}</SoLink>

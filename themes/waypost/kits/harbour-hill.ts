@@ -364,8 +364,8 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           setupNote: 'You can call or email us directly.',
           privacyNotice: ['The office will use these details to follow up on your request. We will send details of similar homes only if you ask.'],
           fields: [
-            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
-            { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any' },
+            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: 'Choose one', hint: '', prefillFrom: 'ask', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Ask about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
+            { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any', prefillFrom: 'about' },
             { id: 'f3', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f4', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f5', label: 'Telephone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: '' },

@@ -346,6 +346,26 @@
 					"default": "",
 					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
 				},
+				"prefillFrom": {
+					"type": "enum",
+					"label": "Starts with",
+					"default": "none",
+					"options": [
+						{
+							"value": "none",
+							"label": "Nothing"
+						},
+						{
+							"value": "about",
+							"label": "What the visitor asked about"
+						},
+						{
+							"value": "ask",
+							"label": "The button the visitor chose"
+						}
+					],
+					"description": "On a dropdown, single choice or text field: what the button that opened this page carries, such as the home a listing’s enquiry button asks about, or that button’s own words. A dropdown or single choice picks the choice with that label, and stays at its placeholder when none has it. The visitor can change it. Needs JavaScript in the visitor’s browser."
+				},
 				"value": {
 					"type": "string",
 					"label": "Value",
