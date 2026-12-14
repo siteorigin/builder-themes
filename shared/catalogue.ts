@@ -393,6 +393,17 @@ function themeTags(release: CatalogueRelease): string[] {
   return [...new Set(release.offers.siteKits.flatMap((k) => k.tags))].slice(0, 40);
 }
 
+/**
+ * A replaced release as the index keeps it for the projects made with it (#280): archived, so Studio installs it only
+ * for a project that pins it (studio catalogueRelease, releaseForPin) and never offers it to a new one, with its
+ * archive, manifest digest, publish date and compatibility exactly as published. It offers nothing: no picker shows an
+ * archived release, so its kits and pictures would only weigh on every app's first download (siteorigin/studio#5877),
+ * and once the index stops naming its covers and captures the sweep deletes them, while its archive stays.
+ */
+export function archivedRelease(release: CatalogueRelease): CatalogueRelease {
+  return { ...release, status: 'archived', offers: { siteKits: [], styleVariations: [], fonts: [], covers: [] } };
+}
+
 
 /**
  * The index after `published` (null for the first): every release it lists, the staged releases it does not yet list,
@@ -423,6 +434,11 @@ export function nextIndex(
         throw new Error(
           `${s.theme.id} ${s.release.version} is already published as manifest ${listed.digest}, and this release is ${s.release.digest}: a version is published once, so give the theme a new version.`
         );
+      // An archived release is kept for recovery alone, as it was archived: it never gains pictures or counts again.
+      if (listed.status === 'archived') {
+        unchanged.push(`${s.theme.id}@${s.release.version}`);
+        continue;
+      }
       // Only what the listing lacks is added, never replaced: a capture it names stays named (so the sweep, which counts
       // from the release's publishedAt, never deletes a picture the index stopped naming moments ago), and its archive
       // and covers are the ones first published.
@@ -488,12 +504,17 @@ export function nextIndex(
     const clash = dateTheme(theme, entry, newest, kept);
     if (clash) clashes.push(clash);
   }
-  // A theme's new release replaces every one before it.
+  // A theme's new release replaces every one before it as the one listed. Each it replaces stays, archived, for the
+  // projects made with it (archivedRelease), unless it is withdrawn.
+  const withdrawn = (r: CatalogueRelease) => revoked.some((x) => x.digest === r.digest);
   for (const theme of themes.filter((t) => added.some((s) => s.theme.id === t.id))) {
     const newest = added.find((s) => s.theme.id === theme.id)!.release;
-    for (const r of theme.releases) if (r !== newest) replaced.push(`${theme.id}@${r.version}`);
-    theme.releases = [newest];
+    const before = theme.releases.filter((r) => r !== newest);
+    for (const r of before) if (r.status === 'listed') replaced.push(`${theme.id}@${r.version}`);
+    theme.releases = [newest, ...before.filter((r) => !withdrawn(r)).map(archivedRelease)];
   }
+  // An archived release withdrawn since leaves the index, so its archive is swept; its revocation stays.
+  for (const theme of themes) theme.releases = theme.releases.filter((r) => r.status === 'listed' || !withdrawn(r));
   // A kit no listed release offers any more loses its date, as the index requires.
   for (const theme of themes) {
     const offered = new Set(theme.releases.flatMap((r) => r.offers.siteKits.map((k) => k.id)));
