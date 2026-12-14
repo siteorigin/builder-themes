@@ -147,8 +147,8 @@ export const PURLIN_EXAMPLES: AiExample[] = [
   {
     id: 'content-routes-garage',
     componentId: 'content.routes',
-    keywords: ['routes', 'select', 'service', 'urgent', 'planned', 'choice', 'fault', 'options', 'repairs', 'repair'],
-    description: 'Guide two kinds of enquiry to different actions after the opening section',
+    keywords: ['routes', 'select', 'service', 'urgent', 'planned', 'choice', 'fault', 'options', 'repairs', 'repair', 'exception', 'call-out'],
+    description: 'Guide two kinds of enquiry to different actions after the opening section, with an exception that applies to one of them in its note under its action',
     variants: { emphasis: 'lead' },
     props: {
       eyebrow: 'Get started', heading: 'Something wrong, or due a service?', lead: '',
@@ -158,7 +158,8 @@ export const PURLIN_EXAMPLES: AiExample[] = [
           summary: 'The car is behaving differently.',
           signs: [{ type: 'check', items: [[{ text: 'A warning light has come on' }], [{ text: 'A new noise, a pull or a smell' }]] }],
           start: 'Call and describe what’s changed.',
-          linkLabel: 'Call the workshop', link: 'tel:+15550100136'
+          linkLabel: 'Call the workshop', link: 'tel:+15550100136',
+          note: 'If the car can’t be driven, say so when you call: collection is arranged and quoted separately.'
         },
         {
           tag: 'Planned', icon: 'calendar', title: 'A service or a check',
