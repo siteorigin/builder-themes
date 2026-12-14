@@ -47,7 +47,6 @@ export const THERAPIST_KIT: SiteKit = siteKit(
       'A solo counselling practice with a personal introduction, areas of support, a guide to the free first call, session fees and a short enquiry form.',
     siteTypes: ['business'],
     tags: ['counsellor', 'counselling', 'therapist', 'psychotherapy', 'mental health', 'therapy practice', 'solo practitioner', 'introductory call', 'fees'],
-    variation: 'sage-practice',
     sampleSiteName: 'Willow Counselling',
     siteDescription: '{siteName} offers one-to-one counselling for adults in Redland, Bristol, in person and online.',
     pages: [

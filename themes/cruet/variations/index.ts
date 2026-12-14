@@ -19,16 +19,6 @@ const type = (id: string, changes: Record<string, unknown>) => ({ ...(CRUET_TOKE
 
 const VARIATIONS: StyleVariation[] = [
   styleVariation({
-    id: 'terracotta-kitchen',
-    name: 'Terracotta Kitchen',
-    description: 'Light: buttercream paper, dark espresso ink and baked tomato red, with a large Fraunces masthead over Source Sans 3 and a solid red service strip.',
-    tags: ['warm', 'terracotta', 'cream', 'restaurant'],
-    tokens: {
-      'color.background': '#FBECCD',
-      'color.brand': '#8F301B'
-    }
-  }),
-  styleVariation({
     id: 'evening-service',
     name: 'Evening Service',
     description: 'Dark: ivory text and copper actions on deep espresso brown with oxblood service bands, a tall EB Garamond masthead, square frames and fine rules; a dining room after dark.',

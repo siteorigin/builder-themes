@@ -52,7 +52,7 @@ Those belong to other themes. If a Barrow page has no product, price or way to b
 
 | Look | Ground and accent | Character |
 |---|---|---|
-| Neutral | white, charcoal, mineral green `#154C42` | 650, 4 px actions, a 2 px shelf |
+| Barrow default (the theme's own) | white, charcoal, mineral green `#154C42` | 650, 4 px actions, a 2 px shelf |
 | Warm goods | sand `#E9D2B9`, brown `#55301D` | DM Sans 550, 8 px controls, wider gutters |
 | Fresh goods | mineral blue `#BCDBE4`, deep petrol | weight 400, pill actions |
 | Bright goods | roast orange `#F4692B`, espresso | weight 800, square |
@@ -64,7 +64,7 @@ Each is a different shop front in a colour scheme of its own, so that side by si
 
 | Kit | Look | First screen | Pages |
 |---|---|---|---|
-| Alder Thread (clothing) | Neutral | A red scarf blown straight out behind someone in an overshirt, across a charcoal stage, over a shelf five garments wide that starts with the scarf | Home, Shop, 3 collections, 9 products, About, Size and care, Delivery and returns, Search, Contact |
+| Alder Thread (clothing) | Barrow default | A red scarf blown straight out behind someone in an overshirt, across a charcoal stage, over a shelf five garments wide that starts with the scarf | Home, Shop, 3 collections, 9 products, About, Size and care, Delivery and returns, Search, Contact |
 | Form & Grain (furniture) | Warm goods | The title across the page over one shop window: the shelving, the stool and the lamp on one floor against a rust wall, each priced in its own bay | Home, Shop, 3 collections, 10 products, Rooms, Materials and care, About, Delivery and returns, Search, Contact; Guides |
 | Kindred Form (skin care) | Fresh goods | A cleanser, a serum and a cream with their ingredients on the labels fill the near half; the copy stands over the same three, priced, in the far half | Home, Shop, 3 collections, 8 products, Routine, Ingredients, About, Delivery and returns, Search, Contact; Guides |
 | Ember Parcel (coffee) | Bright goods | Orange over a dark brewing picture, beside a wall of six bags | Home, Shop, 3 collections, 9 products, Brewing, About, Delivery and returns, Search, Contact; Brew guides and Producers |

@@ -1,4 +1,4 @@
-/** Solway's tokens: Sage Practice, its default look. Clear Clinic and Warm Studio are variations (variations/). */
+/** Solway's tokens: its own look, pale sage, which Studio offers as Solway default. Clear Clinic and Warm Studio are variations (variations/). */
 import type { TokenDef } from '@shared/types';
 
 const display = { token: 'font.display' };

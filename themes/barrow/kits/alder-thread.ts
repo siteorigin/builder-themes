@@ -163,7 +163,6 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
     tags: ['clothing', 'fashion', 'apparel', 'accessories', 'boutique', 'size guide', 'online store', 'ecommerce', 'shopify'],
     sampleSiteName: 'Alder Thread',
     siteDescription: '{siteName}: everyday clothes and accessories in natural fibres, cut for use.',
-    variation: 'neutral',
     shopSamples: ALDER_THREAD_SHOP,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Everyday clothes in natural fibres, from {siteName}.' }, (b) => [
