@@ -40,8 +40,9 @@ export interface KitStart {
 export const kitLabel = (themeId: string, kit: string, samples: boolean) => `${themeId}: the ${kit} kit ${samples ? 'with' : 'without'} sample pictures`;
 
 /**
- * A new site from each kit, with and without sample pictures, made from the registered release `pack`: each made on
- * that very release and recorded as that kit's, or `wrong` says what it was made from instead.
+ * A new site from each kit, with and without sample pictures, made from the registered release `pack` (registered as
+ * the caller has it: `withOnly` registers it alone): each made on that very release and recorded as that kit's, or
+ * `wrong` says what it was made from instead.
  */
 export function kitStarts(pack: ThemePack, kits: readonly Pick<SiteKit, 'id'>[] = pack.siteKits ?? []): KitStart[] {
   return kits.flatMap((kit) =>
@@ -77,8 +78,11 @@ export function diagnosticPlace(s: ProjectState, d: Diagnostic): string {
   }
   const tree = owner ? treeFor(s, owner as Parameters<typeof treeFor>[1]) : undefined;
   const node = d.nodeId ? tree?.nodes[d.nodeId] : undefined;
-  if (d.nodeId) parts.push(node?.kind === 'instance' ? node.definitionId : d.nodeId);
-  const field = d.at ? `${d.at.prop}${d.at.itemId ? `[${d.at.itemId}]` : ''}${d.at.field ? `.${d.at.field}` : ''}` : (d.prop ?? (d.site && d.site !== d.nodeId ? d.site : undefined));
+  // The placement by its component and its ID, so two of the same component on a page read apart.
+  if (d.nodeId) parts.push(node?.kind === 'instance' ? `${node.definitionId} #${d.nodeId}` : `#${d.nodeId}`);
+  // A `site` that only repeats the element, or is a key Studio tells findings apart by (JSON), names no field.
+  const site = d.site && d.site !== d.nodeId && !d.site.startsWith('[') ? d.site : undefined;
+  const field = d.at ? `${d.at.prop}${d.at.itemId ? `[${d.at.itemId}]` : ''}${d.at.field ? `.${d.at.field}` : ''}` : (d.prop ?? site);
   if (field) parts.push(field);
   return parts.join(', ');
 }
@@ -95,26 +99,33 @@ export function newSiteHealth(s: ProjectState): { errors: Diagnostic[]; warnings
   return { errors: found.filter((d) => d.severity === 'error'), warnings: found.filter((d) => d.severity === 'warning') };
 }
 
-/** The errors a new site from each kit of the registered release `pack` starts with, each naming its kit and place. */
-export function kitHealthProblems(pack: ThemePack, kits?: readonly Pick<SiteKit, 'id'>[]): string[] {
-  return kitStarts(pack, kits).flatMap(({ label, state, wrong }) =>
-    wrong ? [`${label}: ${wrong}`] : newSiteHealth(state!).errors.map((d) => `${label}: reports ${describeDiagnostic(state!, d)}`)
-  );
-}
-
 /**
- * The errors a new site from each kit of the release in `dir` starts with: loaded as the app loads a theme, and
- * registered on its own for the check, as on a computer with only that theme installed. The registry is put back
- * as it was.
+ * `check` run with `pack` the only theme registered, as on a computer with only that theme installed, and the registry
+ * put back as it was after. Every caller checks a kit this way, so the tests and a release build find the same: with
+ * other themes registered, Studio would lend a kit's collections another theme's layouts.
  */
-export async function releaseKitHealthProblems(dir: string, parent: string): Promise<string[]> {
-  const { pack } = await loadPackDir(dir, { dir: parent, source: 'bundled' });
+export function withOnly<T>(pack: ThemePack, check: () => T): T {
   const previous = listThemes();
   const kept = keptReleases();
   registerPacks([pack]);
   try {
-    return kitHealthProblems(pack);
+    return check();
   } finally {
     registerPacks(previous, kept);
   }
+}
+
+/** The errors a new site from each kit of the release `pack` starts with, each naming its kit and place (`withOnly`). */
+export function kitHealthProblems(pack: ThemePack, kits?: readonly Pick<SiteKit, 'id'>[]): string[] {
+  return withOnly(pack, () =>
+    kitStarts(pack, kits).flatMap(({ label, state, wrong }) =>
+      wrong ? [`${label}: ${wrong}`] : newSiteHealth(state!).errors.map((d) => `${label}: reports ${describeDiagnostic(state!, d)}`)
+    )
+  );
+}
+
+/** The errors a new site from each kit of the release in `dir` starts with, loaded as the app loads a theme. */
+export async function releaseKitHealthProblems(dir: string, parent: string): Promise<string[]> {
+  const { pack } = await loadPackDir(dir, { dir: parent, source: 'bundled' });
+  return kitHealthProblems(pack);
 }

@@ -22,7 +22,7 @@ import { validateState } from '@pipeline/validate';
 import { generateProject } from '@generator/index';
 import { missingSectionLinks, unlinkedButtons, unlinkedMenuLinks } from '@generator/checks';
 import { sampleAssetId } from '@engine/theme-content';
-import { describeDiagnostic, kitStarts, newSiteHealth } from '../../shared/kit-health';
+import { describeDiagnostic, kitStarts, newSiteHealth, withOnly } from '../../shared/kit-health';
 
 export const instances = (s: ProjectState, pageId: string) => Object.values(s.pages[pageId].nodes).filter((n): n is InstanceNode => n.kind === 'instance');
 export const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!;
@@ -192,7 +192,8 @@ export function variationProblems(pack: ThemePack, variations: readonly StyleVar
 }
 
 /**
- * Each of the theme's site kits makes a whole site on the registered release `pack`, with and without sample pictures:
+ * Each of the theme's site kits makes a whole site on the release `pack`, registered alone as a release build checks
+ * it (shared/kit-health.ts, `withOnly`), with and without sample pictures:
  * its pages in order, nothing left behind, no pictures without samples and with them every one it or the layouts it
  * names (`layouts`) shows, every menu page in the header's menu, and a site that generates. Nor does the new site
  * start with an error in Studio's Project health (shared/kit-health.ts), so its owner has nothing to repair before
@@ -200,7 +201,7 @@ export function variationProblems(pack: ThemePack, variations: readonly StyleVar
  */
 export function kitProblems(pack: ThemePack, kits: readonly SiteKit[] = pack.siteKits ?? [], layouts: readonly PageLayout[] = pack.pageLayouts ?? []): string[] {
   const themeId = pack.id;
-  return kitStarts(pack, kits).flatMap(({ kit: kitId, samples, label, state, wrong }) => {
+  return withOnly(pack, () => kitStarts(pack, kits).flatMap(({ kit: kitId, samples, label, state, wrong }) => {
     if (wrong) return [`${label}: ${wrong}`];
     const kit = kits.find((k) => k.id === kitId)!;
     const s = state!;
@@ -233,7 +234,7 @@ export function kitProblems(pack: ThemePack, kits: readonly SiteKit[] = pack.sit
     } catch (e) {
       return [`${label}: threw ${e instanceof Error ? e.message : String(e)}`];
     }
-  });
+  }));
 }
 
 /** Every check of a loaded, registered theme's own content. */
