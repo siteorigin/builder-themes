@@ -51,12 +51,18 @@
 		{#if has(images)}
 			<ul class={['gallery__grid', so_o?.grid]}>
 				{#each images as item (item.id)}
+					<!-- Chromium names a link by nothing inside a figure, so a figure that a link wraps is presentational. -->
+					{@const href = item.action === 'link' ? item.link?.href : ''}
+					{@const wrapped = !!href || (item.action === 'image' && !!item.image?.src)}
+					{@const alt = item.image?.decorative ? '' : String(item.image?.alt ?? '').trim()}
+					{@const caption = String(item.caption ?? '').trim()}
+					{@const picture = item.action === 'image' ? thumbnail(item.image) : item.image}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+							<figure role={wrapped ? 'presentation' : undefined} class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 								<div class={['gallery__frame', so_o?.frame]}>
 									<SoImage
-										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										image={wrapped && alt && alt === caption ? { ...picture, alt: '' } : picture}
 										sizes="auto, 100vw"
 										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 										data-appear={settle ? 'settle' : undefined}
@@ -64,6 +70,8 @@
 									/>
 								</div>
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								<!-- With neither words for the picture nor a caption, the link is named by where it goes. -->
+								{#if href && !alt && !caption}<span class="so-visually-hidden">{href}</span>{/if}
 							</figure>
 						</SoAction>
 					</li>
