@@ -157,7 +157,6 @@
 					"type": "string",
 					"label": "Label",
 					"default": "",
-					"required": true,
 					"maxLength": 90
 				},
 				"link": {
