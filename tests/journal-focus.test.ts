@@ -34,11 +34,11 @@ afterAll(async () => {
   registerPacks(previous);
 });
 
-/** The focused slip: its ring, and how much of the ring's top and sides it paints itself (nothing lies over it). */
+/** The focused slip: its ring, and how much of each side of the ring it paints itself (nothing lies over it). */
 const readFocus = (page: Page) =>
   page.evaluate(() => {
     const el = document.activeElement as HTMLElement;
-    el.scrollIntoView({ block: 'center' });
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
     const style = getComputedStyle(el);
     const offset = parseFloat(style.outlineOffset);
     const width = parseFloat(style.outlineWidth);
@@ -61,11 +61,14 @@ const readFocus = (page: Page) =>
     return {
       href: el.getAttribute('href'),
       ring: style.outlineStyle,
+      // A colour with no opacity draws nothing, whatever else the outline says.
+      drawn: width > 0 && !/^transparent$|, 0\)$|\/ 0\)$/.test(style.outlineColor),
       offset,
       clearOfWords: Math.min(...paddings) + offset,
       top: painted([-x, -y], [x, -y]),
       left: painted([-x, -y], [-x, y]),
-      right: painted([x, -y], [x, y])
+      right: painted([x, -y], [x, y]),
+      bottom: painted([-x, y], [x, y])
     };
   });
 
@@ -77,13 +80,14 @@ describe('the Journal’s drawer of first thoughts, by keyboard', () => {
     const themeCss = [...generateProject(project.state)].find(([file]) => posix.basename(file) === 'theme.css')![1] as string;
     const rendered = await renderCases({ state: project.state, cases: [about] });
     try {
-      for (const [width, reducedMotion] of [[1280, 'no-preference'], [768, 'no-preference'], [360, 'reduce']] as const) {
+      // The last is a reader's enlarged text, which grows lengths in rem and leaves the spacing tokens' px.
+      for (const [width, reducedMotion, text] of [[1280, 'no-preference', 16], [768, 'no-preference', 16], [360, 'reduce', 16], [360, 'reduce', 32]] as const) {
         const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion });
         await page.route('**/*', (route) =>
           new URL(route.request().url()).pathname === '/about/' ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(0) }) : route.abort()
         );
         await page.goto(`${ORIGIN}/about/`, { waitUntil: 'load' });
-        await page.addStyleTag({ content: themeCss });
+        await page.addStyleTag({ content: `${themeCss}\nhtml { font-size: ${text}px; }` });
         const slips = page.locator('h2:has-text("went in a drawer") + div a');
         const hrefs = await slips.evaluateAll((all) => all.map((a) => a.getAttribute('href')));
         expect(hrefs.length).toBe(4);
@@ -98,13 +102,18 @@ describe('the Journal’s drawer of first thoughts, by keyboard', () => {
           // The lift takes a moment to arrive.
           await page.waitForTimeout(500);
           const focus = await readFocus(page);
-          const where = `${key} to ${href} at ${width}`;
-          expect(focus, where).toMatchObject({ href, ring: 'solid', offset: -12 });
+          const where = `${key} to ${href} at ${width}, ${text}px text`;
+          expect(focus, where).toMatchObject({ href, ring: 'solid', drawn: true, offset: -12 });
           expect(focus.clearOfWords, `${where}: the ring runs into the words`).toBeGreaterThanOrEqual(0);
           expect(focus.top, `${where}: top of the ring`).toBe(1);
           expect(focus.left, `${where}: left of the ring`).toBeGreaterThan(0.8);
           expect(focus.right, `${where}: right of the ring`).toBeGreaterThan(0.8);
+          // Stacked, the next slip lies over the foot of each but the last, whose foot is in the drawer.
+          if (width < 768 && href !== hrefs.at(-1)) expect(focus.bottom, `${where}: bottom of the ring`).toBe(1);
         }
+        // A control with no offset of its own keeps the theme's.
+        await page.keyboard.press('Shift+Tab');
+        expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineOffset), `before the drawer at ${width}`).toBe('3px');
         await page.close();
       }
     } finally {
