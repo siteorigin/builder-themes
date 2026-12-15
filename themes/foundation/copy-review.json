@@ -1,0 +1,94 @@
+{
+	"block.video": {
+		"source": "89de9ae562e5e0db5a31c9e73ec70bdac10765f4879068b9bb302cce84d5db46",
+		"pending": [
+			"caption"
+		]
+	},
+	"blog.posts": {
+		"source": "12b8341fef8f2e0f67fc2856f6542f2ba48fd1a31295b9d385d5933ee713fc6e",
+		"pending": [
+			"readMoreLabel"
+		]
+	},
+	"contact.details": {
+		"source": "ce912b9ea936efb6071653d910596ad3cbd5228232ca59dfcc08e6154d86452d",
+		"pending": [
+			"items.value"
+		]
+	},
+	"contact.form": {
+		"source": "53c7fe316c768bff7816e10fa4537250aa167d2c74c5017e14389607c2e7b9f6",
+		"pending": [
+			"heading"
+		]
+	},
+	"content.schedule": {
+		"source": "a1f056464cdb59b3e323a86aed34246df6b6dd482ffe21af30313ba9f356a0bc",
+		"pending": [
+			"items.time",
+			"items.title",
+			"items.details",
+			"items.place"
+		]
+	},
+	"content.steps-media": {
+		"source": "bec64d19e0bab6c0efa1049c36aee71f3fe293be6951ca1c298aae2fdd9f02af",
+		"pending": [
+			"steps.title",
+			"steps.description",
+			"steps.image",
+			"steps.linkLabel"
+		]
+	},
+	"hero.screenshot": {
+		"source": "4b7c5ef0238ba2d713b021ded60fc562e7d7dc368021c909c881154462043c19",
+		"pending": [
+			"image"
+		]
+	},
+	"hero.split": {
+		"source": "9a7994ef027fcaa4dc09ce9861b2349af9d02de118f60a4bf10802985960c2ce",
+		"pending": [
+			"heading"
+		]
+	},
+	"media.audio": {
+		"source": "d39ef1149cbcbff44d3f04fd247afe89c2afaf224f7b3ec0d02fc0b87ac4d71d",
+		"pending": [
+			"transcript"
+		]
+	},
+	"media.video": {
+		"source": "a213c808cce357fda7e71728f36a87048239285c5a38e0a5e621626c1b23551d",
+		"pending": [
+			"heading"
+		]
+	},
+	"pricing.menu": {
+		"source": "e8a1947f563c6ffdd34f9d6abe369088f59d339eb06ac5dd86198dfafecafa96",
+		"pending": [
+			"items.name",
+			"items.price",
+			"items.description"
+		]
+	},
+	"shell.footer": {
+		"source": "8f42b6d6bbd2575fb214cdffffc841ea85e4eea153286b2052c10aee7bc26fa3",
+		"pending": [
+			"links.label"
+		]
+	},
+	"tabs.showcase": {
+		"source": "a823ada2e5fc8ebe459a12097a95b41c54aff6fdac1c60311c74d6fe67c05616",
+		"pending": [
+			"heading",
+			"tabs.label",
+			"tabs.heading",
+			"tabs.copy",
+			"tabs.actionLabel",
+			"tabs.image",
+			"tabs.caption"
+		]
+	}
+}

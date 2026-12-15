@@ -1,0 +1,407 @@
+{
+	"block.audio": {
+		"source": "d2320e7f71d7314980cb814b1a011285e661f9cf8a5251a3ac52015207a3c912",
+		"pending": [
+			"transcript"
+		]
+	},
+	"block.download": {
+		"source": "7f4401bf86a9e81f6c54fbaa0f7c6fd6324bc3583ab8836566b6705ce3079584",
+		"pending": [
+			"files.title",
+			"files.format",
+			"files.size",
+			"files.description"
+		]
+	},
+	"block.embed": {
+		"source": "10f0b79411f3435efd7991b1da63f02f7c2beb6fcf4bdfe3c64835e9953dd711",
+		"pending": [
+			"caption",
+			"label",
+			"linkLabel"
+		]
+	},
+	"block.facts": {
+		"source": "3e8a516afcbde7b61d0895571c31066fd7dc8f9ee460ab6a626924d20a2c1fb2",
+		"pending": [
+			"items.label",
+			"items.value"
+		]
+	},
+	"block.map": {
+		"source": "b2f62d05daf1b6a20fba95d8ec7235e744295bd8fa46bc1a39003af3af2c186c",
+		"pending": [
+			"caption",
+			"label",
+			"linkLabel"
+		]
+	},
+	"block.signup": {
+		"source": "307730ca8e4c8971e73e6d3f86f133cd00028ac8fdcb99e57ea9285a2b790f73",
+		"pending": [
+			"heading"
+		]
+	},
+	"block.stat": {
+		"source": "295aa4a1fcc2fa66618cbe1e6db09ba6433f254430a792eed1955b8e5bdb4603",
+		"pending": [
+			"value",
+			"unit",
+			"label"
+		]
+	},
+	"block.testimonial": {
+		"source": "e5f70e2a871e2729f0451d61a017a104e5a0f9255bdd199b8d9a9d698aedb05b",
+		"pending": [
+			"quote"
+		]
+	},
+	"block.video": {
+		"source": "6f069509645308f0520a22c984927f75da374255d65a3e10e0cd448913ecfec9",
+		"pending": [
+			"caption",
+			"transcript"
+		]
+	},
+	"blog.featured": {
+		"source": "c1af6d6156c336b0810e4680955e3d4edb253d9518546dd8bc33104429b6c089",
+		"pending": [
+			"heading",
+			"readMoreLabel"
+		]
+	},
+	"blog.posts": {
+		"source": "2f984fc02d2fdac29413eeea858df3fc47f4e59070ce8c7a0cf4bf5a9b5d9c90",
+		"pending": [
+			"eyebrow",
+			"heading",
+			"lead",
+			"readMoreLabel"
+		]
+	},
+	"contact.details": {
+		"source": "955149ad62632ef098dab08492e83c396be74062b93a2315c41d8e6c8f4f839e",
+		"pending": [
+			"items.label",
+			"items.value",
+			"items.note"
+		]
+	},
+	"contact.form": {
+		"source": "09ca6210b85a49ad5d767791e8a0126eff1822f68127ed13ac6cc368f58773a9",
+		"pending": [
+			"heading"
+		]
+	},
+	"content.guide": {
+		"source": "0b263cf1d60f3a7d3fbe1f07295b0737b7cc038c0b1957dcaf4b657a86d49ef7",
+		"pending": [
+			"body",
+			"caption"
+		]
+	},
+	"content.media": {
+		"source": "915e4754a0a4f8dc38c630c7fd9f7e55f295c86009ee4ab94631a2222aac4dce",
+		"pending": [
+			"body",
+			"image",
+			"points.text",
+			"points.label",
+			"points.image"
+		]
+	},
+	"content.pages": {
+		"source": "5108bd3caaef077f3b41ac292a1cad312dc8645a9af2845cbad952dec9c85829",
+		"pending": [
+			"heading"
+		]
+	},
+	"content.ratio": {
+		"source": "a54235fe252e5bd5d1ccfc89788e86a65114c4c791a10aea86c1f1a84b7a740b",
+		"pending": [
+			"methods.note",
+			"methods.actionLabel"
+		]
+	},
+	"content.schedule": {
+		"source": "813aed2a38eb703b2054b7aa576ee79ce234340a9530fa5c694ce82c2a101217",
+		"pending": [
+			"heading",
+			"items.time",
+			"items.title",
+			"items.details",
+			"items.place",
+			"items.linkLabel"
+		]
+	},
+	"content.steps": {
+		"source": "e115fc7e48f08448de28702b3bb9c8f2fcd3b9fc834df54bdfc5ba1c35d3a158",
+		"pending": [
+			"heading",
+			"steps.title",
+			"steps.description",
+			"steps.linkLabel"
+		]
+	},
+	"content.steps-media": {
+		"source": "f2fb8184f3f16c19ffec6216c2bdbfc9070539e0e6984051e3141292391c53df",
+		"pending": [
+			"steps.title",
+			"steps.description",
+			"steps.image",
+			"steps.linkLabel"
+		]
+	},
+	"content.text": {
+		"source": "c06d998565eacc43e8555d2c324a548f1f21c9079f06612be928f80a868051bf",
+		"pending": [
+			"body"
+		]
+	},
+	"cta.banner": {
+		"source": "428f9a96f4733b7f7d03902b99295bd8b4dc8ed12b70f31cdba88dac7e5eeb70",
+		"pending": [
+			"image"
+		]
+	},
+	"faq.list": {
+		"source": "8046c7824028a1be9f7ad4666ca8b434b4d633fc6e2577c890f6b381e38b1dc0",
+		"pending": [
+			"items.question",
+			"items.answer"
+		]
+	},
+	"features.alternating": {
+		"source": "22a8c319a2397c5dc286d884832cf8f182424efcd6130614c17f397f058c748c",
+		"pending": [
+			"items.eyebrow",
+			"items.title",
+			"items.text",
+			"items.image",
+			"items.linkLabel"
+		]
+	},
+	"features.bento": {
+		"source": "c87f2816d2f211c699b1adec15be0600f7fb06b3d803645d6af0443792576494",
+		"pending": [
+			"items.title",
+			"items.description",
+			"items.image",
+			"items.linkLabel"
+		]
+	},
+	"features.grid": {
+		"source": "b1d70bb6aa770740e0afa0a38c82369ec7a8d1e06f278565eef64cdb61531ed6",
+		"pending": [
+			"heading",
+			"items.image",
+			"items.title",
+			"items.description",
+			"items.linkLabel"
+		]
+	},
+	"hero.centered": {
+		"source": "bbd5ce499e6208abfac63960c545734aeed83cc63e4b7c924f8d89fd1e45f484",
+		"pending": [
+			"first",
+			"last"
+		]
+	},
+	"hero.screenshot": {
+		"source": "1da20855cb8a8b695095157aad2c26a18f1139f6dfb2e6bbcd411f27fbde088d",
+		"pending": [
+			"image"
+		]
+	},
+	"hero.split": {
+		"source": "5ba15cae9a276630d482f9f1b534240ef5db3e722edd6dc59f78751b884dc902",
+		"pending": [
+			"image"
+		]
+	},
+	"intro.page": {
+		"source": "34d0e89cc3f90a627b6512ff336cacfa5688fd1d9375fa0de9d60b61e377b90e",
+		"pending": [
+			"image"
+		]
+	},
+	"logos.strip": {
+		"source": "abf9b4f8d4a9854ed3fa7698e115ae252855c6ec215ac9b11e31e79443a2810b",
+		"pending": [
+			"logos.caption"
+		]
+	},
+	"media.audio": {
+		"source": "5e0f5f12b33f9fbcbd97fa9a9cdac6adc269c319718cd3c09215e0b37c37b752",
+		"pending": [
+			"transcript"
+		]
+	},
+	"media.carousel": {
+		"source": "7aacb4859828d1e516447cc64e508d0fb60c65a8c70e08e7b73cac5334a63851",
+		"pending": [
+			"slides.caption"
+		]
+	},
+	"media.gallery": {
+		"source": "4ff2fb7f837c792d9692dbb98008a7178b4997e5542627efc7329bcba082a4bb",
+		"pending": [
+			"images.caption"
+		]
+	},
+	"media.video": {
+		"source": "9390628a1bde29738fa565d5abcf68841382ef16415c1c174e8c5499417d5b56",
+		"pending": [
+			"heading",
+			"caption",
+			"transcript"
+		]
+	},
+	"pricing.compare": {
+		"source": "363cfdc68387291c84367fb04fb113be15ed2a44f66140211876e5aea72b8bf1",
+		"pending": [
+			"heading"
+		]
+	},
+	"pricing.menu": {
+		"source": "a4c89bb6897559400723e2bcbe2b8abfd2e84c185ec100754570c809c9800785",
+		"pending": [
+			"items.name",
+			"items.price",
+			"items.description"
+		]
+	},
+	"pricing.plans": {
+		"source": "8be96cca9acf4aac7d78295e3098545b32b7acec114b86442b7abe74301e3596",
+		"pending": [
+			"plans.name",
+			"plans.pricePrefix",
+			"plans.price",
+			"plans.period",
+			"plans.priceNote",
+			"plans.description",
+			"plans.features",
+			"plans.actionLabel"
+		]
+	},
+	"pricing.toggle": {
+		"source": "9898ee5df1d518b098c0271c6e776cbd34ae6f80736fa2388178463ded175853",
+		"pending": [
+			"plans.name",
+			"plans.description",
+			"plans.features",
+			"plans.actionLabel"
+		]
+	},
+	"shell.footer": {
+		"source": "293d586192c5f63f0eb31376c3c41be253b0d9fdbbc9de79ea2ee7653c08c1d8",
+		"pending": [
+			"links.label",
+			"contact.label",
+			"legal.label"
+		]
+	},
+	"shop.collection-grid": {
+		"source": "259e32915432db7ada39b44a6c0a3efb0b1462aface6678bb481e19faf749c61",
+		"pending": [
+			"heading"
+		]
+	},
+	"shop.lineup": {
+		"source": "d85d93f7ec6d9b41852739e4b8afae5d6cb414b1e4ccc7a82aa6264d349f881d",
+		"pending": [
+			"items.name",
+			"items.image",
+			"items.size",
+			"unit",
+			"listLabel"
+		]
+	},
+	"shop.lookbook": {
+		"source": "d10332246dee86f5b05a543c5107da8b2481c86fc181f2f837a147ecea705362",
+		"pending": [
+			"image",
+			"products.name",
+			"products.note",
+			"products.image"
+		]
+	},
+	"shop.product-details": {
+		"source": "ebde04cee262c482209164915f36f27c5599e618ff77811c03a853d76e1d99ed",
+		"pending": [
+			"trail.label",
+			"statement",
+			"statementNote",
+			"choiceNote",
+			"choiceLinkLabel",
+			"buyNote",
+			"buyLinkLabel",
+			"soldOutNote",
+			"soldOutLabel",
+			"notes.title",
+			"notes.body",
+			"notes.linkLabel"
+		]
+	},
+	"shop.product-grid": {
+		"source": "52fc370c10a7217b868196b25211037a520577cfc4f8d778cbe5ba0a574a9ac7",
+		"pending": [
+			"heading"
+		]
+	},
+	"shop.search": {
+		"source": "424f90d02d253a805df48b007e906c86d43c4f672b2b80babb05bb807b2a2222",
+		"pending": [
+			"heading",
+			"lead"
+		]
+	},
+	"site.search": {
+		"source": "e1d8bedacff1d1eeb8ea441cd0c9151bc78887734d4962f6dce1e53a12fd3cdd",
+		"pending": [
+			"shortcuts.label"
+		]
+	},
+	"stats.row": {
+		"source": "9204f90a9ae54f2c005eedc9799340188676c876cb98690efa13aedfa46ce990",
+		"pending": [
+			"items.value",
+			"items.unit",
+			"items.label",
+			"items.context"
+		]
+	},
+	"tabs.showcase": {
+		"source": "46fb858be2b30af6a2811ac4a71d1d9000de4bc77f21e8c62af0cf01c57a4b96",
+		"pending": [
+			"heading",
+			"tabs.label",
+			"tabs.heading",
+			"tabs.copy",
+			"tabs.actionLabel",
+			"tabs.image"
+		]
+	},
+	"team.grid": {
+		"source": "52f3090461a1ead9be71f71b8bb834fad5c3dadb80b55e352dcba499f9ddd3d2",
+		"pending": [
+			"people.name",
+			"people.role",
+			"people.bio",
+			"people.portrait",
+			"people.linkLabel"
+		]
+	},
+	"testimonials.grid": {
+		"source": "52840e533570f905f6321b41b649391aa8f0098f361d77cf9b1391390095d119",
+		"pending": [
+			"items.quote",
+			"items.name",
+			"items.role",
+			"items.source",
+			"items.portrait",
+			"items.disclosure"
+		]
+	}
+}

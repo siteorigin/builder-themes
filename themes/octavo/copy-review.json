@@ -1,0 +1,438 @@
+{
+	"block.audio": {
+		"source": "528f728f085df3bba77d889ec5dcb389c5f965b150710a314436f119c41091b4",
+		"pending": [
+			"artist",
+			"title"
+		]
+	},
+	"block.byline": {
+		"source": "4afb5fb36a13a8de7d0db37f99d447571ec97b5453532684b3cb314c6212f58f",
+		"pending": [
+			"people.name",
+			"people.role",
+			"people.portrait"
+		]
+	},
+	"block.download": {
+		"source": "74e0755114a8acbd32789192b921d4e3ac9f7ac21fb49577c3925f043879f39c",
+		"pending": [
+			"files.title",
+			"files.format",
+			"files.size",
+			"files.description"
+		]
+	},
+	"block.facts": {
+		"source": "fcade5ba46f0fc43d64768c9b59ecd12ba4a5dc7453cab63502ea53a038c8dfc",
+		"pending": [
+			"items.label",
+			"items.value"
+		]
+	},
+	"block.stat": {
+		"source": "bf96dc32563f627c692d2562125d5e181ae2a8d3143b6924e30f4df06c00cdf9",
+		"pending": [
+			"value",
+			"unit"
+		]
+	},
+	"block.table": {
+		"source": "f7290b7a856db88180667d278704b12403c72230fa1b038f8bc7db96c2ce22c1",
+		"pending": [
+			"caption",
+			"source"
+		]
+	},
+	"block.video": {
+		"source": "d74ee328a3634229ba67156d7a0b5aecb3adbf1bd38c6322beadca49e2d46d50",
+		"pending": [
+			"caption"
+		]
+	},
+	"blog.featured": {
+		"source": "ed071851149c71f397ee9c54fe0d33442dc2b4ceca0a3cccce075286e5a50eb8",
+		"pending": [
+			"heading",
+			"readMoreLabel"
+		]
+	},
+	"blog.posts": {
+		"source": "6c69502fbbf8596c791170196fe3664840b27809d3e4e236dfb8d39ea919c802",
+		"pending": [
+			"heading",
+			"readMoreLabel",
+			"leadLabel",
+			"railLabel"
+		]
+	},
+	"book.excerpt": {
+		"source": "57a964cdc603b6d79c72cfbe219754d54b8e0231cbcbf1659f0814067d8a4294",
+		"pending": [
+			"heading",
+			"runningHead",
+			"pages.chapter",
+			"pages.body",
+			"pages.note"
+		]
+	},
+	"book.feature": {
+		"source": "ccc1dca6b81b3ba69b31875e7abc66e834622e25fa3dd4563acbe7bdaa9f5856",
+		"pending": [
+			"eyebrow",
+			"heading",
+			"subtitle",
+			"cover",
+			"coverTitle",
+			"coverAuthor",
+			"facts.label",
+			"facts.value",
+			"retailerHeading",
+			"retailers.label"
+		]
+	},
+	"book.shelf": {
+		"source": "d056455f4c38d2571e5492a3e61c403ab6f27d238977dc87dcc325b977ba037c",
+		"pending": [
+			"heading",
+			"items.title",
+			"items.author",
+			"items.kind",
+			"items.summary",
+			"items.cover",
+			"items.edition",
+			"items.linkLabel"
+		]
+	},
+	"contact.details": {
+		"source": "22ab8bdfd5a252d99eaf42545c8474aedd9d05f32a4e1d6833afef907755ba3a",
+		"pending": [
+			"items.label",
+			"items.value",
+			"items.detail"
+		]
+	},
+	"contact.form": {
+		"source": "fa9b87d482c4f3f8688d7e9d745ebc1dda9eb368f4d5792f3c9a18dd1fb18d33",
+		"pending": [
+			"eyebrow",
+			"heading",
+			"lead"
+		]
+	},
+	"content.media": {
+		"source": "9c36f87ee5e8d5652774148c9be59eee67dd8863cd1222dce11f3c635cbe1caf",
+		"pending": [
+			"eyebrow",
+			"heading",
+			"points.text",
+			"printed.text"
+		]
+	},
+	"content.pages": {
+		"source": "2560d605f84d6b53f7f923e23e58f0b96b7739e3f7eae4d3365268793a77c89a",
+		"pending": [
+			"heading"
+		]
+	},
+	"content.schedule": {
+		"source": "42585913b9e06cdcbce9eb3a95f66a27a6aa62fd8ecfeae352181566f489a85b",
+		"pending": [
+			"heading",
+			"items.time",
+			"items.title",
+			"items.details",
+			"items.place",
+			"items.linkLabel",
+			"upcomingLabel",
+			"pastLabel",
+			"soldOutLabel",
+			"emptyText"
+		]
+	},
+	"content.steps": {
+		"source": "8d9971379ea7e3c0d5162c9dafddf2b7505dd13a1ea7a44013248bef61702d9a",
+		"pending": [
+			"heading",
+			"steps.title",
+			"steps.description"
+		]
+	},
+	"content.steps-media": {
+		"source": "68f3759232d588181be188f3cd01ff7e6c30845cd4354486262d2c80d71de362",
+		"pending": [
+			"steps.title",
+			"steps.description",
+			"steps.image"
+		]
+	},
+	"content.text": {
+		"source": "db0c1f4cf11a21330c97ac339d6b2fbd45a1eef4f2ab8ab49d9784856c8a8e84",
+		"pending": [
+			"body",
+			"note"
+		]
+	},
+	"data.table": {
+		"source": "55abd736214931e2c6f3fcea7b066f8a23edade580a2f8ef5cc39ac4cd302242",
+		"pending": [
+			"heading",
+			"caption",
+			"source"
+		]
+	},
+	"edition.preview": {
+		"source": "46873fa3453a9c3247873e68448512df9e211522500c2d7d46637f8d57caa94f",
+		"pending": [
+			"heading",
+			"promise",
+			"promiseImage"
+		]
+	},
+	"episode.transcript": {
+		"source": "d1ff241257a53895c420e88d517f86fbe9c1d434e434218a805fbc5a216ed908",
+		"pending": [
+			"heading",
+			"turns.speaker",
+			"turns.chapter",
+			"turns.words",
+			"chapterLabel"
+		]
+	},
+	"faq.list": {
+		"source": "09291541467ef814e0b2be71a8a1dd06e72cdbea565a8ec5ab2d094e38312bcf",
+		"pending": [
+			"heading",
+			"items.question",
+			"items.answer"
+		]
+	},
+	"features.alternating": {
+		"source": "0d1e416fbdf8a68dfe3470cd79e676a455524084d24a60f479f4a46d9ddc5626",
+		"pending": [
+			"heading",
+			"items.eyebrow",
+			"items.title",
+			"items.text",
+			"items.image",
+			"items.linkLabel"
+		]
+	},
+	"features.bento": {
+		"source": "db03514323d4f74560fdf0958b6d23b3fd4eb8412d94ba01cbd63e4b8e7bbfd7",
+		"pending": [
+			"heading",
+			"items.title",
+			"items.description",
+			"items.image",
+			"items.linkLabel"
+		]
+	},
+	"features.grid": {
+		"source": "10f9432c35d9594a72f0e6c5088e911fa94f94d21ca6e5a54fde3141b5c7a168",
+		"pending": [
+			"heading",
+			"items.image",
+			"items.title",
+			"items.description",
+			"items.linkLabel"
+		]
+	},
+	"hero.centered": {
+		"source": "e64df49e5e17ea940ecd00a7897c2cca81bad7911ec305faf1eab7721230dcc1",
+		"pending": [
+			"heading"
+		]
+	},
+	"hero.split": {
+		"source": "8c8371ddf8ca5c655a47c92ad68b6707b94cb3703e28a485766f5bf887645a2c",
+		"pending": [
+			"eyebrow",
+			"heading",
+			"lead",
+			"primaryLabel",
+			"secondaryLabel",
+			"image",
+			"caption"
+		]
+	},
+	"issue.contents": {
+		"source": "c34b075da84bfd9dc7e25a83af4b5ca63e8af8bbbd9673c13f9882647f0090c4",
+		"pending": [
+			"heading",
+			"items.department",
+			"items.title",
+			"items.credit",
+			"items.summary",
+			"items.folio"
+		]
+	},
+	"logos.strip": {
+		"source": "9f0ea3162b7612e36ac9e297b77e579c6fa0cdebb5521383c962f9280024b7fc",
+		"pending": [
+			"logos.name",
+			"logos.logo"
+		]
+	},
+	"media.audio": {
+		"source": "3cbfbff2092226147714b3af20aeaebc5dee59f0b54a977e06867492d4f123a5",
+		"pending": [
+			"heading",
+			"artist",
+			"title"
+		]
+	},
+	"media.carousel": {
+		"source": "79a17f2d5ebfcc4ed93f361162bc4c717e0e77abd349f4f3bb4ed0d27de0da10",
+		"pending": [
+			"heading",
+			"slides.caption"
+		]
+	},
+	"media.compare": {
+		"source": "e69e100dc6993fc796e35f8d010652356b3dbb84f35a296924ec1801e35a8da5",
+		"pending": [
+			"heading",
+			"first",
+			"firstLabel",
+			"firstCaption",
+			"second",
+			"secondLabel",
+			"secondCaption"
+		]
+	},
+	"media.gallery": {
+		"source": "59db5a5953de15f2b4b28a6f30f671b52e0935625837647e124d12191c913709",
+		"pending": [
+			"images.caption"
+		]
+	},
+	"media.video": {
+		"source": "375d5f28a2da2a3d89250825381b937969e460a3a0e52fff8b135a736e9a6a50",
+		"pending": [
+			"heading",
+			"caption"
+		]
+	},
+	"nav.topics": {
+		"source": "5c71a515bcaffb0b26df1b0559c60c4eab2959b1e87bef171dbbeff47f1b459b",
+		"pending": [
+			"label",
+			"links.label"
+		]
+	},
+	"pricing.compare": {
+		"source": "0c845cf3a2965fc2d0493a918307ddb8e339b1d6cca7201df13c6f7d8196213c",
+		"pending": [
+			"heading",
+			"features.oneNote",
+			"features.twoNote",
+			"features.threeNote",
+			"features.fourNote",
+			"features.feature",
+			"features.detail"
+		]
+	},
+	"pricing.menu": {
+		"source": "55c33b0c9e74f32699443d6b495d68dc22be669619b0b78183a171ddcee0fa1a",
+		"pending": [
+			"heading",
+			"items.name",
+			"items.price",
+			"items.description",
+			"items.category",
+			"items.tags"
+		]
+	},
+	"pricing.plans": {
+		"source": "da54607777e56f7055951bd5bb2157fbf14ec5b3176a90dd68c033db5154a4f6",
+		"pending": [
+			"heading",
+			"plans.name",
+			"plans.pricePrefix",
+			"plans.price",
+			"plans.period",
+			"plans.priceNote",
+			"plans.description",
+			"plans.features",
+			"plans.actionLabel",
+			"plans.badge"
+		]
+	},
+	"pricing.toggle": {
+		"source": "58b9a0dde93c0b1da244216f71568b5330be482419ed90607035df29b6ca8c6e",
+		"pending": [
+			"heading",
+			"plans.name",
+			"plans.description",
+			"plans.features",
+			"plans.actionLabel",
+			"plans.badge",
+			"plans.monthlyPrice",
+			"plans.monthlyNote",
+			"plans.annualPrice",
+			"plans.annualNote",
+			"plans.annualActionLabel"
+		]
+	},
+	"shell.footer": {
+		"source": "0aa999888db0c1c37eed9ec5fcab29963d645692670bdbe5f48ef4d68bafb874",
+		"pending": [
+			"links.label",
+			"contact.label",
+			"legal.label"
+		]
+	},
+	"shop.search": {
+		"source": "e0189f2f4c91775d326c2f0e3a3e3dd8c7807cbf1c60bc402211a7c09ccb26e2",
+		"pending": [
+			"heading"
+		]
+	},
+	"site.search": {
+		"source": "5f79d70a89685bd2ce84e701f4669a1f3fef718eb53ff19ee903f2311e055cc5",
+		"pending": [
+			"heading"
+		]
+	},
+	"stats.row": {
+		"source": "ef0f6c562ead86f5c589ff53a74e8704f8af2e4bf4c53568e317a1215a2ed652",
+		"pending": [
+			"items.value",
+			"items.unit",
+			"items.label",
+			"items.context"
+		]
+	},
+	"tabs.showcase": {
+		"source": "de5e14849724ad31cee9dad407c4de6c486f723ec1ad6d816ef6347f7aeceb59",
+		"pending": [
+			"heading",
+			"tabs.label",
+			"tabs.heading",
+			"tabs.copy",
+			"tabs.actionLabel",
+			"tabs.image"
+		]
+	},
+	"team.grid": {
+		"source": "afed366f11fe40dd7ae35d28db0feffe593c54b5bad12da70c8c5070131e130e",
+		"pending": [
+			"heading",
+			"people.name",
+			"people.role",
+			"people.bio",
+			"people.portrait"
+		]
+	},
+	"testimonials.grid": {
+		"source": "2054bdecdca1b67177c1c6aa36b632d98c99fcca99381f1feb500c8fda3470e1",
+		"pending": [
+			"items.quote",
+			"items.name",
+			"items.role",
+			"items.source",
+			"items.portrait"
+		]
+	}
+}
