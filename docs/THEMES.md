@@ -58,7 +58,8 @@ classes are the theme contract (`shared/core-contract.ts`). Brief: `themes/found
   - `team`, `contact`: large portraits that become a compact directory on a phone; one ruled list of methods; a form
     question whose answers stand on one wide picture.
   - `cta`: a panel in the brand colour, or the surround's colour from edge to edge with nothing boxed in.
-  - `shell`: a quiet header with one outlined action; a footer that sets the name or one closing line large.
+  - `shell`: a quiet header with one outlined action; a footer that keeps the name smaller than the header's, and can close on
+    one large line.
 
 ## Broadsheet (`broadsheet`)
 

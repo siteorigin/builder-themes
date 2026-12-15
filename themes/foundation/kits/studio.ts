@@ -511,8 +511,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
       tagline: 'Tell us when you are usually home. We will come then.',
       copyright: '© {year} {siteName}. Interior design for homes and small workplaces.'
     }, { overrides: {
-      root: { base: { paddingBlock: tok('space.3xl'), customCss: 'background-image: radial-gradient(ellipse 46rem 24rem at 12% 112%, color-mix(in srgb, var(--so-color-accent) 46%, transparent), transparent)' }, phone: { customCss: 'background-image: radial-gradient(ellipse 26rem 18rem at 12% 106%, color-mix(in srgb, var(--so-color-accent) 46%, transparent), transparent)' } },
-      brand: { base: { textStyle: tok('text.h3') } },
+      root: { base: { customCss: 'background-image: radial-gradient(ellipse 46rem 24rem at 12% 112%, color-mix(in srgb, var(--so-color-accent) 46%, transparent), transparent)' }, phone: { customCss: 'background-image: radial-gradient(ellipse 26rem 18rem at 12% 106%, color-mix(in srgb, var(--so-color-accent) 46%, transparent), transparent)' } },
       tagline: { base: { textStyle: tok('text.h1'), color: tok('color.on-inverse'), maxWidth: '11em', customCss: 'text-wrap: balance' } },
       columns: { base: { rowGap: tok('space.2xl') } }
     } })]

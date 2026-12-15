@@ -535,11 +535,11 @@ export const JOURNAL_KIT: SiteKit = siteKit(
       tagline: 'Kept in Millbrook by Hannah Wells, Marcus Lee and Sofia Alvarez. Letters and corrections are welcome.',
       copyright: '© {year} {siteName}.'
     }, { variant: { tone: 'light' }, overrides: {
-      root: { base: { background: tok('color.surface'), paddingBlock: tok('space.3xl'), textAlign: 'center' }, phone: { paddingBlock: tok('space.2xl') } },
+      root: { base: { background: tok('color.surface'), textAlign: 'center' } },
       columns: { base: { gridAutoFlow: 'row', gridTemplate: 'repeat(2, minmax(0, 15rem))', justify: 'center', rowGap: tok('space.xl'), columnGap: tok('space.lg') }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
       brandStack: { base: { gap: tok('space.sm'), columnSpan: 'full', align: 'center' } },
-      brand: { base: { textStyle: tok('text.h2'), fontStyle: 'italic', fontWeight: '400' } },
-      tagline: { base: { textStyle: tok('text.h3'), color: tok('color.text'), maxWidth: '26em', fontWeight: '400', lineHeight: '1.6', customCss: 'text-wrap: balance' } },
+      brand: { base: { fontStyle: 'italic', fontWeight: '400' } },
+      tagline: { base: { maxWidth: '26em', customCss: 'text-wrap: balance' } },
       linkGroup: { base: { align: 'center' } },
       copyright: { base: { width: 'fill', textAlign: 'center', maxWidth: '100%' } }
     } })]
