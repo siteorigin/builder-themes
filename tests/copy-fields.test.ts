@@ -313,8 +313,17 @@ describe('reading the copy a section declares', () => {
         .replace("href={shown(heading) ? '/guide' : '/help'}", "href={shown(heading) && '/guide'}")
     );
     expect(lines(twice).filter((l) => l.startsWith('conflict:'))).toEqual([]);
+    // Imported in the module script alone, which the analysis does not read, the test is still never taken for the words.
+    const moduleOnly = section(
+      SECTION.replace("\timport { has } from '../runtime/util.js';\n", '')
+        .replace('<script>', "<script module>\n\timport { has } from '../runtime/util.js';\n</script>\n<script>")
+        .replace('<h2>{heading}</h2>{/if}', "<h2>{heading}</h2>{/if}\n<a href={(has(heading) && '/guide') || '/help'}>Help</a>")
+    );
+    expect(lines(moduleOnly).filter((l) => l.startsWith('conflict:'))).toEqual([]);
+    // The left of `||` is what it passes on: the words there are the destination.
+    expect(lines(changed('<h2>{heading}</h2>', "<h2>{heading}</h2>\n<a href={heading || '/help'}>Help</a>")).filter((l) => l.startsWith('conflict:'))).toHaveLength(1);
     // A conditional's test only decides the value, by whatever predicate: the words in it are not the destination.
-    for (const test of ['isSet(heading)', 'heading'])
+    for (const test of ['isSet(heading)', 'heading', "heading === 'Sale'", '!heading', "(heading && '/guide')"])
       expect(
         lines(
           section(

@@ -148,17 +148,25 @@ const IN_EXPRESSION = /^“([^”]+)” at line (\d+) is used in a \w+ inside a 
 /** Where Studio's analysis takes the runtime's presence test from, as it does: `has`, under whatever name it is imported. */
 const PRESENCE_FROM = '../runtime/util.js';
 
+/** The operators whose value is only ever true or false, whatever they are given. */
+const BOOLEAN_OPERATORS = new Set(['==', '!=', '===', '!==', '<', '<=', '>', '>=', 'in', 'instanceof']);
+
 /**
- * Whether a node only decides a value and never flows into it: inside a presence test (`has(…)`, by the name the
- * runtime's is imported under), or inside a conditional's test (`isSet(heading) ? '/guide' : '/help'`), whose value is
- * only ever true or false.
+ * Whether a node only decides a value and never flows into it, by JavaScript's own rules: inside a conditional's test
+ * (`isSet(heading) ? '/guide' : '/help'`), the left of `&&` (which passes on only what is false, and words never are),
+ * a `!`, a comparison, or the runtime's presence test (`has(…)`, by the name it is imported under).
  */
 const onlyDecides = (node: Js, parents: Js[], presence: string | undefined) =>
-  parents.some(
-    (p, i) =>
-      (p.type === 'ConditionalExpression' && (parents[i + 1] ?? node) === p.test) ||
+  parents.some((p, i) => {
+    const child = parents[i + 1] ?? node;
+    return (
+      (p.type === 'ConditionalExpression' && child === p.test) ||
+      (p.type === 'LogicalExpression' && p.operator === '&&' && child === p.left) ||
+      (p.type === 'UnaryExpression' && p.operator === '!') ||
+      (p.type === 'BinaryExpression' && BOOLEAN_OPERATORS.has(String(p.operator))) ||
       (!!presence && p.type === 'CallExpression' && (p.callee as Js)?.type === 'Identifier' && (p.callee as Js).name === presence)
-  );
+    );
+  });
 
 /**
  * Whether an expression may read a field, by its name: the property's, or the field's of a list's item (`row.title`,
