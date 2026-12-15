@@ -45,7 +45,8 @@ Staging, Languages, Courses at 768 px, seven trades and Workshop. The score of 7
 - **What to open.** One entry name, then a smaller basis. Set the practical question and its answer
   on a rule. Kestrel has room for two setups. Keep work prices and process together opposite the
   complete proof. A guide ends on its own measure and an enquiry can follow the proof without
-  repeating the heading.
+  repeating the heading. If the owner withdraws both starting choices, show the remaining
+  pairs in collection order on Home. At zero, let the two enquiry choices stand on their own.
 - **What comes next.** Let the hire list lead to Packages and close Home once. Keep the direct contact,
   preparation notes or address beside the fields. Disclose an unconnected form before the first input.
   A short footer keeps full-size targets. The long showcase menu uses the compact keyboard path.

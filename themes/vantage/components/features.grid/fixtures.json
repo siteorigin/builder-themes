@@ -465,6 +465,22 @@
 			]
 		}
 	},
+	"pair-alone": {
+		"props": {
+			"heading": "A → B",
+			"lead": "",
+			"visual": "none",
+			"routeView": "starts",
+			"items": [
+				{
+					"id": "pair",
+					"title": "English and British Sign Language",
+					"note": "Both directions",
+					"description": "Interpreting for meetings and video calls."
+				}
+			]
+		}
+	},
 	"new-pair-first": {
 		"props": {
 			"heading": "",

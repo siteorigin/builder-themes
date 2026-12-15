@@ -352,7 +352,7 @@
 				},
 				{
 					"value": "starts",
-					"label": "Only the starting choices"
+					"label": "Starting choices, or all if none are marked"
 				},
 				{
 					"value": "index",

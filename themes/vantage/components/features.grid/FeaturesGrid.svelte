@@ -41,8 +41,10 @@
 	// A list of starting choices can stand alone on Home. In the directory their short links
 	// precede the detailed rows in reading and keyboard order, even after a new item is added.
 	const start = (item) => has(item.kicker);
-	const inList = (item) => matches(item) && (routeView === 'all' || start(item) === (routeView === 'starts'));
-	const hasRows = $derived(items?.some((item) => matches(item) && (routeView !== 'starts' || start(item))));
+	// When the last starting choice is withdrawn, let the remaining services speak for themselves.
+	const startsOnly = $derived(routeView === 'starts' && items?.some((item) => matches(item) && start(item)));
+	const inList = (item) => matches(item) && (routeView === 'index' ? !start(item) : !startsOnly || start(item));
+	const hasRows = $derived(items?.some(matches));
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -74,7 +76,7 @@
 <section
 	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	hidden={!so_editing && !hasRows && (!hasIntro || !!profile)}
+	hidden={!so_editing && !hasRows && (!hasIntro || !!profile || routeView === 'starts')}
 >
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro && (routeView !== 'starts' || hasRows || so_editing)}
