@@ -17,6 +17,10 @@
 	 * (`imageLabel`) sits on its end corner in a card and under the picture, as a caption, in a row.
 	 *
 	 * A list with no entries, introduction or action keeps a dashed place to click in Edit.
+	 *
+	 * A list compared on the way to something else (a Home page's rooms or homes) can be set closer on a phone
+	 * (`phonePicture`: `beside`): each entry's picture stands smaller beside its name, with the facts and the price under
+	 * both. A plan is still drawn across the entry, and on a phone a picture's label stands under the picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -43,6 +47,7 @@
 		factLabel4 = '',
 		leadWith = 'picture',
 		firstEntry = 'same',
+		phonePicture = 'full',
 		items,
 		variant_layout = 'grid',
 		variant_tone = 'default',
@@ -57,6 +62,8 @@
 	} = $props();
 
 	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	/** Entries set closer on a phone, their picture beside the name; the colour column keeps its own arrangement. */
+	const beside = $derived(phonePicture === 'beside' && variant_layout !== 'column');
 	const caption = $derived(variant_layout === 'rows' || labelBelow || (imageLabel ?? '').length > 28);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** An entry needs a title; the rest of its ledger is left out when empty. */
@@ -191,6 +198,7 @@
 							{@const showCue = linked && has(cardCue)}
 							{@const labelled = !plan && has(item.image) && has(imageLabel)}
 							{@const below = labelled && caption}
+							{@const framed = below || (labelled && beside)}
 							{@const noted = statusByTitle || labelled || (item.status ?? '').length > 24}
 							{@const description = [kind && `${ref}-status`, has(item.price) && `${ref}-price`, has(item.price) && has(item.priceNote) && `${ref}-price-note`].filter(Boolean).join(' ')}
 							{#if opening && i === 0}
@@ -234,6 +242,7 @@
 									kind === 'closed' && 'listing__item--closed',
 									plan && 'listing__item--plan',
 									noted && 'listing__item--noted',
+									beside && !plan && 'listing__item--beside',
 									count === 1 && 'listing__item--alone',
 									count % 3 === 2 && card < 2 && 'listing__item--pair',
 									count > 1 && count % 2 === 1 && card === count - 1 && 'listing__item--last',
@@ -244,13 +253,14 @@
 										'listing__media',
 										plan && 'listing__media--plan',
 										below && 'listing__media--labelled',
-										!below && so_o?.media,
-										!below && so_oi?.[item.id]?.media
+										framed && !below && 'listing__media--framed',
+										!framed && so_o?.media,
+										!framed && so_oi?.[item.id]?.media
 									]}>
 										{#if plan}
 											<SoImage image={item.plan} sizes="(min-width: 768px) 40vw, 100vw" class={['listing__plan', so_o?.plan, so_oi?.[item.id]?.plan]} />
 										{:else if has(item.image)}
-											{#if below}
+											{#if framed}
 												<div class={['listing__crop', so_o?.media, so_oi?.[item.id]?.media]}>
 													<SoImage image={item.image} sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
 												</div>
@@ -526,6 +536,14 @@
 	.listing__crop {
 		position: relative;
 		aspect-ratio: 3 / 2;
+	}
+	/*
+	 * A labelled picture set beside the name on a phone has its own frame inside the entry's, so its label can stand on the
+	 * picture's corner from a tablet up and under it on a phone.
+	 */
+	.listing__media:where(.listing__media--framed) {
+		aspect-ratio: auto;
+		background: none;
 	}
 	:where(.listing__crop) :global(.listing__image) {
 		background: color-mix(in srgb, currentColor 7%, transparent);
@@ -1492,6 +1510,74 @@
 		}
 		.listing__fact:where(:not(:first-child)) {
 			border-block-start: 1px solid var(--listing-rule);
+		}
+	}
+	/*
+	 * Beside the name, on a phone: the picture takes two fifths of the entry, at a squarer crop, beside its status, kind,
+	 * name and summary; the facts and the price with its cue run under both. The picture's label stands under it, and the
+	 * status above the name.
+	 */
+	@media (max-width: 767.98px) {
+		.listing__item:where(.listing__item--beside) {
+			display: block;
+			grid-row: auto;
+		}
+		:where(.listing__item--beside) :global(.listing__card) {
+			display: grid;
+			grid-row: auto;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-md)) * 2 / 5 * var(--listing-picture-scale) / 100)) minmax(0, 1fr);
+			grid-template-rows: auto;
+			grid-template-areas: 'media body' 'facts facts' 'foot foot';
+			column-gap: var(--so-space-md);
+			align-items: start;
+		}
+		/* Whichever is taller, the picture with its label or the words, holds the facts off by the same space. */
+		.listing__media:where(.listing__item--beside *) {
+			grid-area: media;
+			aspect-ratio: 1;
+			margin-block-end: var(--so-space-md);
+		}
+		.listing__media:where(.listing__item--beside :is(.listing__media--labelled, .listing__media--framed)) {
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-xs);
+			aspect-ratio: auto;
+		}
+		.listing__image-label:where(.listing__item--beside *) {
+			position: static;
+			max-width: 100%;
+			padding: 0;
+			background: none;
+			color: var(--listing-muted);
+			font-size: var(--so-text-eyebrow-size);
+			text-wrap: balance;
+		}
+		.listing__crop:where(.listing__item--beside *) {
+			aspect-ratio: 1;
+		}
+		.listing__body:where(.listing__item--beside *) {
+			grid-area: body;
+			padding-block: 0 var(--so-space-md);
+		}
+		.listing__status:where(.listing__item--beside *) {
+			position: static;
+			align-self: flex-start;
+			max-width: 100%;
+			padding: 0;
+			background: none;
+			color: currentColor;
+		}
+		.listing__facts:where(.listing__item--beside *) {
+			grid-area: facts;
+		}
+		.listing__foot:where(.listing__item--beside *) {
+			grid-area: foot;
+			flex-flow: row wrap;
+			align-items: center;
+		}
+		.listing__cue:where(.listing__item--beside *) {
+			align-self: center;
+			margin-inline-start: 0;
 		}
 	}
 </style>

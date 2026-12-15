@@ -166,6 +166,9 @@
 											"tag": "p",
 											"text": {
 												"$item": "summary"
+											},
+											"when": {
+												"$prop": "showSummary"
 											}
 										},
 										{
@@ -572,6 +575,31 @@
 				}
 			],
 			"description": "Let the first entry open the list with a wide photograph and a line of its own. Without a line, its summary appears beside the price."
+		},
+		"phonePicture": {
+			"type": "enum",
+			"label": "Pictures on a phone",
+			"default": "full",
+			"options": [
+				{
+					"value": "full",
+					"label": "Across the entry"
+				},
+				{
+					"value": "beside",
+					"label": "Beside the name"
+				}
+			],
+			"description": "Beside the name sets a smaller picture beside each entry’s name on a phone, with the facts and price below. Plans stay across the entry, and a picture label moves below its picture.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "column"
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
