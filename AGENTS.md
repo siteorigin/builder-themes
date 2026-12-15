@@ -301,10 +301,10 @@ catalogue` (scripts/catalogue.ts, shared/catalogue.ts) builds the next index fro
 releases, each checked from its own archive (size, SHA-256, manifest digest, signature) and described from its own
 `pack.json` and the covers and captures beside it, and signs it with the catalogue key (`SOPACK_CATALOGUE_KEY`, read out of the environment
 before anything else loads, as the release key is). The rules: the index lists each theme's current release alone, so a new
-release replaces the one before it; a version is published once and versions only rise, so the same release at the
+release replaces the one before it, which stays in the index archived for the projects made with it (below); a version is published once and versions only rise, so the same release at the
 same version is left as it is, and another release at that version, or an older version, is refused (every app that
 saw a version remembers its digest and refuses an index that names it again as anything else, so a version is never
-overwritten: release the next one); revocations come only from `catalogue/revoked.json`, a reviewed change (a release no longer listed is
+overwritten: release the next one); revocations come only from `catalogue/revoked.json`, a reviewed change (a release the index no longer names is
 named by its manifest digest), and are never dropped; the sequence always rises. A release the index already lists at the same digest gains the content counts and
 full-length captures it lacks (re-indexed), and keeps everything else as first published. Each theme carries its
 `rating` and its launch date (`firstPublishedAt`) from `catalogue/editorial.json`, and each kit when it first appeared
@@ -323,9 +323,25 @@ width of a picture at its own address, only where nothing is, immutable and cach
 written, and the index last, only once every one is served as uploaded and only over the index it was built from
 (If-Match), cached for a minute. The renewal, which writes the index alone, uses scripts/catalogue-upload.sh. A daily
 sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, covers and renders (any width) the
-index no longer names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
-weekly renewal never moves), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
+index no longer names, 14 days after the release that stopped naming them (counted from the index's newest `publishedAt`, which the
+weekly renewal never moves): a replaced release's pictures and a withdrawn release's archive, so the bucket holds each
+theme's current release, the archives of the releases it keeps archived, and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
+
+**A replaced release stays recoverable** (#280). A project's theme lock pins the exact release it was made with (its
+manifest digest), and its pages are generated from that release's base CSS, fonts and defaults. So the release a new
+one replaces stays in the index as `archived` (`archivedRelease`, shared/catalogue.ts): Studio never offers it to a new
+project, and downloads it only for a project that pins it (Studio's `releaseForPin`), on a computer that never had it
+or beside a newer release installed there. It keeps its archive, manifest digest, publish date and compatibility as
+first published and offers nothing, so none of its kits or pictures reach any app's first download (#232); the sweep
+deletes its covers and captures and keeps its archive. Published again, it is left as it is. A Studio it doesn't run in
+is offered the current release instead. A withdrawn release is never kept archived: Studio refuses it once its
+revocation is published (a publish carries it, a renewal never adds one), and once a newer release has replaced it,
+the next run that adds a release, of any theme, takes it out of the index; the sweep deletes its archive 14 days after
+the index's newest publish. **The supported recovery period** is at least 730 days after the release that replaced it; nothing ages an
+archived release out yet. **Storage:** each archived release keeps its archive in the bucket (6 to 30 MB a release
+today) and about 700 bytes of the signed index. Studio holds a theme to 500 releases and the signed index to 16 MiB,
+and a publish stops rather than sign more. Releases replaced before this rule are not restored.
 
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
 The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release, each picture through
