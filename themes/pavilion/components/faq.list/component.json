@@ -590,7 +590,7 @@
 				"items": [
 					{
 						"id": "item-1",
-						"question": "10 am · Greenhouse",
+						"question": "10 am in the greenhouse",
 						"answer": [
 							{
 								"type": "p",
@@ -604,7 +604,7 @@
 					},
 					{
 						"id": "item-2",
-						"question": "10.30 am · Kitchen garden",
+						"question": "10.30 am in the kitchen garden",
 						"answer": [
 							{
 								"type": "p",

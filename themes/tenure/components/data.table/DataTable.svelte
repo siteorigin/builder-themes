@@ -1035,8 +1035,8 @@
 	:where(.data-table--brief) .data-table__value {
 		display: inline;
 	}
-	:where(.data-table--brief .data-table__pair + .data-table__pair)::before {
-		content: ' · ';
+	:where(.data-table--brief) .data-table__pair:where(:not(:last-child))::after {
+		content: '\2003';
 	}
 	:where(.data-table--brief) .data-table__key {
 		position: absolute;

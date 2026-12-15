@@ -59,7 +59,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'stacked' }, overrides: { container: { base: { 'var:headlineScale': 92 } }, figure: { base: { aspectRatio: '2.9 / 1' }, phone: { aspectRatio: '1.5 / 1' } }, media: { phone: { objectPosition: '19% 50%' } } } }),
         b.place('media.before-after', {
           ...kitchenPair,
-          eyebrow: 'Example project · Westmere',
+          eyebrow: 'Example project in Westmere',
           heading: 'A kitchen renovation',
           actionLabel: 'Read the kitchen brief',
           actionLink: entryLink('en_obkitchen')
@@ -231,7 +231,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
       kitPage({ key: 'on-site', title: 'On site', route: '/on-site/', description: 'Plan for the days when the builders are in. Examples of kitchen and loft work, the rooms it affects and a checklist to agree with {siteName}.' }, (b) => [
         // The temporary props stop at the photograph of the finished kitchen.
         b.place('content.steps-media', {
-          eyebrow: 'On site · A kitchen in Westmere',
+          eyebrow: 'On site at a kitchen in Westmere',
           heading: 'Living with the build',
           headingLevel: 'h1',
           lead: 'Can you stay at home while we work? That depends on which rooms you’ll lose, and for how long. Here’s what to plan for on a kitchen refit.',
@@ -243,7 +243,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           ]
         }, { variant: { layout: 'props', tone: 'inverse' } }),
         b.place('media.before-after', {
-          eyebrow: 'Loft conversion · Stonebridge',
+          eyebrow: 'Loft conversion in Stonebridge',
           heading: 'The work reaches downstairs',
           lead: 'The room was up in the roof, but the new stairs came through the landing. We agreed how the family would reach the bedrooms before we opened it up.',
           before: sampleImage('oakline-loft-before'),

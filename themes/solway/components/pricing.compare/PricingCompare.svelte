@@ -140,7 +140,7 @@
 										{#if acts(plan)}
 											<SoLink
 												link={plan.actionLink}
-												aria-label={has(plan.name) && !plan.actionLabel.includes(plan.name) ? [plan.actionLabel, plan.name].join(' · ') : undefined}
+												aria-label={has(plan.name) && !plan.actionLabel.includes(plan.name) ? [plan.actionLabel, plan.name].join(', ') : undefined}
 												appearance={plan.key === variant_highlight ? 'primary' : 'secondary'}
 												class={['compare__action', so_o?.action]}>{plan.actionLabel}
 											</SoLink>

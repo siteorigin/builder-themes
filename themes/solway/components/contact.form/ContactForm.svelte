@@ -122,7 +122,7 @@
 		const unique = new Set();
 		if (suggested >= 0) {
 			for (const item of suggestions ?? []) {
-				if (words(item.title)) unique.add([item.before, item.title, item.after].map(words).filter(Boolean).join(' · '));
+				if (words(item.title)) unique.add([item.before, item.title, item.after].map(words).filter(Boolean).join(', '));
 			}
 		}
 		return [...unique];

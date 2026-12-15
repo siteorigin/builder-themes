@@ -127,7 +127,7 @@
 		"note": {
 			"type": "string",
 			"label": "Practical line",
-			"default": "Millbrook Community Hall, 12 Cedar Lane · Lunch from noon to 2 pm",
+			"default": "Lunch from noon to 2 pm at Millbrook Community Hall, 12 Cedar Lane",
 			"description": "One practical line under a rule. Use it for a time, a price or where to meet.",
 			"group": "Actions",
 			"sampleDefault": true,

@@ -99,7 +99,7 @@
 </script>
 
 {#snippet sheet(data, unit)}
-	{@const title = [sheetName, unit].filter(Boolean).join(' · ')}
+	{@const title = [sheetName, unit].filter(Boolean).join(', ')}
 	<SoTable table={data} caption={unit ? title : caption} label={headingText} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
 {/snippet}
 

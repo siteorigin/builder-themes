@@ -483,10 +483,10 @@
 			"default": "issue",
 			"options": {
 				"issue": {
-					"label": "Quarterly · 4:5"
+					"label": "Quarterly (4:5)"
 				},
 				"book": {
-					"label": "Paperback · 2:3"
+					"label": "Paperback (2:3)"
 				},
 				"square": {
 					"label": "Square"

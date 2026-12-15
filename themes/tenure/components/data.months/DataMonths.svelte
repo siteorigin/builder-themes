@@ -54,7 +54,7 @@
 			while (i + 1 < names.length && fills(i + 2)) i++;
 			ranges.push(start === i ? names[i] : `${names[start]}–${names[i]}`);
 		}
-		return ranges.join(' · ');
+		return ranges.join(', ');
 	}
 </script>
 

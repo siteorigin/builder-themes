@@ -930,7 +930,7 @@
 			"features": [
 				{
 					"id": "item-1",
-					"feature": "Year 1 · Reading",
+					"feature": "Reading in year 1",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",
@@ -986,7 +986,7 @@
 				},
 				{
 					"id": "item-5",
-					"feature": "Year 1 · In print",
+					"feature": "In print in year 1",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",
@@ -1028,7 +1028,7 @@
 				},
 				{
 					"id": "item-8",
-					"feature": "Year 1 · Extras",
+					"feature": "Extras in year 1",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",
@@ -1070,7 +1070,7 @@
 				},
 				{
 					"id": "item-11",
-					"feature": "Year 2 · Reading",
+					"feature": "Reading in year 2",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",
@@ -1126,7 +1126,7 @@
 				},
 				{
 					"id": "item-15",
-					"feature": "Year 2 · In print",
+					"feature": "In print in year 2",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",
@@ -1168,7 +1168,7 @@
 				},
 				{
 					"id": "item-18",
-					"feature": "Year 2 · Extras",
+					"feature": "Extras in year 2",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",
@@ -1210,7 +1210,7 @@
 				},
 				{
 					"id": "item-21",
-					"feature": "Year 3 · Reading",
+					"feature": "Reading in year 3",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",
@@ -1266,7 +1266,7 @@
 				},
 				{
 					"id": "item-25",
-					"feature": "Year 3 · In print",
+					"feature": "In print in year 3",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",
@@ -1308,7 +1308,7 @@
 				},
 				{
 					"id": "item-28",
-					"feature": "Year 3 · Extras",
+					"feature": "Extras in year 3",
 					"detail": "",
 					"one": "text",
 					"oneNote": "",

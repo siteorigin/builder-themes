@@ -1,0 +1,45 @@
+{
+	"hero.plans": {
+		"source": "3eda87a84d63eab0f09eb6ddc1048ae839a4e8bed7c9f7d328fc6d017c336e99",
+		"reviewed": {
+			"caption": "The length sets the caption’s width. The words are only the caption.",
+			"heading": "Besides being shown, the words name the tabs for screen readers.",
+			"homes.linkLabel": "The home is found by its row. The words are only shown.",
+			"homes.name": "The home is found by its row. Besides being shown, the words describe its drawing and name its tab’s panel in print.",
+			"homes.plan": "Homes with no drawing are left out. The picture is only shown, and opens itself at full size.",
+			"homes.size": "The home is found by its row. Besides being shown, the words describe its drawing and name its tab’s panel in print.",
+			"homes.text": "The home is found by its row. The words are only shown.",
+			"image": "Whether there is a picture decides the layout."
+		}
+	},
+	"listing.unit": {
+		"source": "cfee6eb471c7e821f50d43af60f8d4d2213544edfc39c3840409f780cca234dc",
+		"reviewed": {
+			"actionLabel": "The words are the button’s. A link to a page of this site also carries them after its address, so that page’s form can start with them. Where the link leads does not change.",
+			"area": "The words are only shown.",
+			"details.text": "Details are matched to a plan by its reference. The words are only shown.",
+			"downloadLabel": "The words are only the download link’s.",
+			"facts.label": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"facts.value": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"heading": "The length sets its size. The words are the heading’s and start the name a downloaded plan is saved under, reduced to letters and numbers.",
+			"images.caption": "The picture is found by its row. The words are only the caption.",
+			"images.image": "The picture is shown, and opens itself at full size.",
+			"items.description": "Items are grouped by their own group field. The words are only shown.",
+			"items.title": "Items are grouped by their own group field. The words are only shown.",
+			"plans.area": "Plans are matched by their reference, never by this. The words are only shown.",
+			"plans.caption": "Plans are matched by their reference, never by this. The words are only shown.",
+			"plans.image": "The picture is shown, opens at full size, and is itself the file its download link saves.",
+			"plans.label": "Plans are matched by their reference, never by this. The words name the plan and the file it is saved as, reduced to letters and numbers."
+		}
+	},
+	"trip.departures": {
+		"source": "524f354c87d8baa4a31379f1d3a1e40854028f57112287907f8bf1f576fe839f",
+		"reviewed": {
+			"endLabel": "The same label is shown in each row.",
+			"heading": "Whether there is a heading sets the level of the headings under it. The words are only the heading’s.",
+			"items.details": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"items.status": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"startLabel": "The same label is shown in each row."
+		}
+	}
+}

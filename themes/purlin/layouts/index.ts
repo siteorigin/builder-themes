@@ -157,7 +157,7 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
   ]),
 
   pageLayout({ id: 'estimate', name: 'Visit estimate', description: 'Let customers try a visit fee, quantities and extras. Explain how to get a firm price. All rates are examples.', category: 'pricing', tags: ['estimate', 'calculator', 'costs', 'quote', 'visit', 'extras', 'garden'] }, (b) => [
-    b.place('pricing.estimate', { ...title, eyebrow: 'Garden care · Example prices' }, { variant: { tone: 'muted' } }),
+    b.place('pricing.estimate', { ...title, eyebrow: 'Example garden care prices' }, { variant: { tone: 'muted' } }),
     b.place('faq.list', {
       heading: 'Using the estimate', lead: '', actionLabel: 'Ask for a written quote', actionLink: pageLink('contact'),
       items: [

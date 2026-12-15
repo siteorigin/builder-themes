@@ -681,7 +681,7 @@
 			"items": [
 				{
 					"id": "job-0",
-					"title": "Garden 1 · A seat in the sun",
+					"title": "A seat in the sun in garden 1",
 					"group": "Borders",
 					"place": "Meadowvale",
 					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
@@ -698,7 +698,7 @@
 				},
 				{
 					"id": "job-1",
-					"title": "Garden 2 · Colour along the hedge",
+					"title": "Colour along the hedge in garden 2",
 					"group": "Planting",
 					"place": "Southfield",
 					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
@@ -715,7 +715,7 @@
 				},
 				{
 					"id": "job-2",
-					"title": "Garden 3 · A new edge for the lawn",
+					"title": "A new edge for the lawn in garden 3",
 					"group": "Planting",
 					"place": "Alder Bank",
 					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
@@ -732,7 +732,7 @@
 				},
 				{
 					"id": "job-3",
-					"title": "Garden 4 · A low wall for the bank",
+					"title": "A low wall for the bank in garden 4",
 					"group": "Borders",
 					"place": "Corbin Heath",
 					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
@@ -749,7 +749,7 @@
 				},
 				{
 					"id": "job-4",
-					"title": "Garden 5 · A seat in the sun",
+					"title": "A seat in the sun in garden 5",
 					"group": "Stonework",
 					"place": "Meadowvale",
 					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
@@ -766,7 +766,7 @@
 				},
 				{
 					"id": "job-5",
-					"title": "Garden 6 · Colour along the hedge",
+					"title": "Colour along the hedge in garden 6",
 					"group": "Planting",
 					"place": "Southfield",
 					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
@@ -783,7 +783,7 @@
 				},
 				{
 					"id": "job-6",
-					"title": "Garden 7 · A new edge for the lawn",
+					"title": "A new edge for the lawn in garden 7",
 					"group": "Borders",
 					"place": "Alder Bank",
 					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
@@ -800,7 +800,7 @@
 				},
 				{
 					"id": "job-7",
-					"title": "Garden 8 · A low wall for the bank",
+					"title": "A low wall for the bank in garden 8",
 					"group": "Stonework",
 					"place": "Corbin Heath",
 					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
@@ -817,7 +817,7 @@
 				},
 				{
 					"id": "job-8",
-					"title": "Garden 9 · A seat in the sun",
+					"title": "A seat in the sun in garden 9",
 					"group": "Stonework",
 					"place": "Meadowvale",
 					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
@@ -834,7 +834,7 @@
 				},
 				{
 					"id": "job-9",
-					"title": "Garden 10 · Colour along the hedge",
+					"title": "Colour along the hedge in garden 10",
 					"group": "Borders",
 					"place": "Southfield",
 					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
@@ -851,7 +851,7 @@
 				},
 				{
 					"id": "job-10",
-					"title": "Garden 11 · A new edge for the lawn",
+					"title": "A new edge for the lawn in garden 11",
 					"group": "Planting",
 					"place": "Alder Bank",
 					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
@@ -868,7 +868,7 @@
 				},
 				{
 					"id": "job-11",
-					"title": "Garden 12 · A low wall for the bank",
+					"title": "A low wall for the bank in garden 12",
 					"group": "Stonework",
 					"place": "Corbin Heath",
 					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
@@ -885,7 +885,7 @@
 				},
 				{
 					"id": "job-12",
-					"title": "Garden 13 · A seat in the sun",
+					"title": "A seat in the sun in garden 13",
 					"group": "Borders",
 					"place": "Meadowvale",
 					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
@@ -902,7 +902,7 @@
 				},
 				{
 					"id": "job-13",
-					"title": "Garden 14 · Colour along the hedge",
+					"title": "Colour along the hedge in garden 14",
 					"group": "Planting",
 					"place": "Southfield",
 					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
@@ -919,7 +919,7 @@
 				},
 				{
 					"id": "job-14",
-					"title": "Garden 15 · A new edge for the lawn",
+					"title": "A new edge for the lawn in garden 15",
 					"group": "Planting",
 					"place": "Alder Bank",
 					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
@@ -936,7 +936,7 @@
 				},
 				{
 					"id": "job-15",
-					"title": "Garden 16 · A low wall for the bank",
+					"title": "A low wall for the bank in garden 16",
 					"group": "Borders",
 					"place": "Corbin Heath",
 					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
@@ -953,7 +953,7 @@
 				},
 				{
 					"id": "job-16",
-					"title": "Garden 17 · A seat in the sun",
+					"title": "A seat in the sun in garden 17",
 					"group": "Stonework",
 					"place": "Meadowvale",
 					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
@@ -970,7 +970,7 @@
 				},
 				{
 					"id": "job-17",
-					"title": "Garden 18 · Colour along the hedge",
+					"title": "Colour along the hedge in garden 18",
 					"group": "Planting",
 					"place": "Southfield",
 					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",

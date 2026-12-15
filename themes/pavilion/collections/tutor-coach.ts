@@ -49,9 +49,8 @@ export const PROGRAMME_LAYOUT = collectionLayout(
             b.rich('objectives-body', { $entry: 'field.objectives' }, { name: 'Objectives', styles: { textStyle: tok('text.h3') } })
           ]),
           b.rich('body', { $entry: 'body' }, { name: 'Overview', when: { $entry: 'body' } }),
-          b.el('who', 'p', { name: 'Who it is for', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), fontWeight: 650, color: tok('color.brand') } } }, [
+          b.el('who', 'p', { name: 'Who it is for', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.lg'), fontWeight: 650, color: tok('color.brand') } } }, [
             b.text('level', 'span', { $entry: 'terms.levels' }, { name: 'Learner level', when: { $entry: 'terms.levels' } }),
-            b.text('between', 'span', '·', { name: 'Dot between', when: { $entry: 'terms.levels' } }),
             b.text('format', 'span', { $entry: 'field.format' }, { name: 'Format', when: { $entry: 'field.format' } })
           ])
         ])

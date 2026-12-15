@@ -43,7 +43,7 @@ export const kitchenPair = {
 };
 
 export const kitchenRecord = {
-  eyebrow: 'Kitchen renovation · Westmere',
+  eyebrow: 'Kitchen renovation in Westmere',
   heading: 'A brighter room in the same space',
   body: [
     'The owners liked the view from the sink and the short walk to the hob. We left the walls and the sink in place.',

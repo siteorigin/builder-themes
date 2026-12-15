@@ -122,7 +122,7 @@
 	},
 	"masthead": {
 		"props": {
-			"eyebrow": "Juniper Lane · dinner Tuesday to Sunday",
+			"eyebrow": "Dinner on Juniper Lane from Tuesday to Sunday",
 			"heading": "Seasonal plates from an open kitchen",
 			"lead": "Pasta rolled by hand each morning, fish from the harbour market and small plates that change with the season.",
 			"primaryLabel": "Request a table",
@@ -172,7 +172,7 @@
 	},
 	"masthead-no-picture": {
 		"props": {
-			"eyebrow": "Juniper Lane · dinner Tuesday to Sunday",
+			"eyebrow": "Dinner on Juniper Lane from Tuesday to Sunday",
 			"heading": "Seasonal plates from an open kitchen",
 			"lead": "Pasta rolled by hand each morning, fish from the harbour market and small plates that change with the season.",
 			"primaryLabel": "Request a table",

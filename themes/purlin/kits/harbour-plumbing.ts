@@ -455,7 +455,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         ctaLabel: 'Request a quote',
         ctaLink: pageLink('contact'),
         ctaStyle: 'home-secondary',
-        notice: `${AREA_SHORT} · ${HOURS}`,
+        notice: `${HOURS} in ${AREA_SHORT}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: TEL
       })

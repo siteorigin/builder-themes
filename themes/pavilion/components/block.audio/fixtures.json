@@ -2,7 +2,7 @@
 	"garden-note": {
 		"props": {
 			"title": "What to bring on Saturday",
-			"artist": "Mara Ellison · Open Hands Initiative",
+			"artist": "Mara Ellison of Open Hands Initiative",
 			"transcript": [
 				{
 					"type": "p",
@@ -22,7 +22,7 @@
 	"plain": {
 		"props": {
 			"title": "A dinosaur in the room",
-			"artist": "Listening game · Little Oaks",
+			"artist": "Listening game at Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -44,7 +44,7 @@
 		},
 		"props": {
 			"title": "A dinosaur in the room",
-			"artist": "Listening game · Little Oaks",
+			"artist": "Listening game at Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -69,7 +69,7 @@
 		},
 		"props": {
 			"title": "A dinosaur in the room",
-			"artist": "Listening game · Little Oaks",
+			"artist": "Listening game at Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -133,7 +133,7 @@
 		},
 		"props": {
 			"title": "A dinosaur in the room",
-			"artist": "Listening game · Little Oaks",
+			"artist": "Listening game at Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -207,7 +207,7 @@
 	"no-download": {
 		"props": {
 			"title": "A dinosaur in the room",
-			"artist": "Listening game · Little Oaks",
+			"artist": "Listening game at Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},

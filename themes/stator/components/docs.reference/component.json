@@ -171,10 +171,10 @@
 					],
 					"label": "All branches",
 					"command": "branchkit status",
-					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"output": "2 safe to tidy, 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
 					"alternateLabel": "Stale for 30 days",
 					"alternate": "branchkit status --stale 30 --exit-code",
-					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"alternateOutput": "1 stale for over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
 					"linkLabel": "",
 					"link": {
 						"type": "none",

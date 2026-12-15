@@ -65,7 +65,7 @@
   "sound-study": {
     "props": {
       "heading": "Sound studies",
-      "title": "Effects library · Dinosaur roar",
+      "title": "Dinosaur roar from the effects library",
       "artist": "MDN audio sample",
       "audio": { "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3" },
       "transcript": "[A low roar. It rises in pitch, then trails away.]"

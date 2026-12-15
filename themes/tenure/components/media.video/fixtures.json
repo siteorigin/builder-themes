@@ -1,7 +1,7 @@
 {
 	"introduction": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
 			"title": "The first conversation",
@@ -44,7 +44,7 @@
 				"alt": "",
 				"decorative": true
 			},
-			"caption": "With Mira Desai and Samuel Lane · 4 min"
+			"caption": "4 minutes with Mira Desai and Samuel Lane"
 		},
 		"variants": {
 			"tone": "default",
@@ -94,7 +94,7 @@
 	},
 	"open": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
 			"title": "The first conversation",
@@ -137,7 +137,7 @@
 				"alt": "",
 				"decorative": true
 			},
-			"caption": "With Mira Desai and Samuel Lane · 4 min",
+			"caption": "4 minutes with Mira Desai and Samuel Lane",
 			"transcriptLabel": "Read the conversation"
 		},
 		"variants": {
@@ -148,7 +148,7 @@
 	},
 	"in-print": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
 			"title": "The first conversation",
@@ -191,7 +191,7 @@
 				"alt": "",
 				"decorative": true
 			},
-			"caption": "With Mira Desai and Samuel Lane · 4 min",
+			"caption": "4 minutes with Mira Desai and Samuel Lane",
 			"transcriptLabel": ""
 		},
 		"variants": {
@@ -210,7 +210,7 @@
 				"alt": "",
 				"decorative": true
 			},
-			"caption": "With Mira Desai and Samuel Lane · 4 min",
+			"caption": "4 minutes with Mira Desai and Samuel Lane",
 			"notesLabel": "Read the notes"
 		},
 		"variants": {
@@ -227,7 +227,7 @@
 				"alt": "",
 				"decorative": true
 			},
-			"caption": "With Mira Desai and Samuel Lane · 4 min",
+			"caption": "4 minutes with Mira Desai and Samuel Lane",
 			"notesLink": {
 				"type": "url",
 				"target": "https://example.com/contact"
@@ -264,7 +264,7 @@
 	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
 			"title": "We ask three generations around the kitchen table what they would like to do next, who they can turn to and how they make time to discuss the questions everyone’s been meaning to ask.",
@@ -317,7 +317,7 @@
 	},
 	"unbroken": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
 			"title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
@@ -402,7 +402,7 @@
 	},
 	"narrow-intro": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
 			"title": "The first conversation",
@@ -445,7 +445,7 @@
 				"alt": "",
 				"decorative": true
 			},
-			"caption": "With Mira Desai and Samuel Lane · 4 min"
+			"caption": "4 minutes with Mira Desai and Samuel Lane"
 		},
 		"variants": {
 			"tone": "default",
@@ -461,7 +461,7 @@
 	},
 	"wide-intro": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
 			"title": "The first conversation",
@@ -504,7 +504,7 @@
 				"alt": "",
 				"decorative": true
 			},
-			"caption": "With Mira Desai and Samuel Lane · 4 min"
+			"caption": "4 minutes with Mira Desai and Samuel Lane"
 		},
 		"variants": {
 			"tone": "muted",
@@ -520,7 +520,7 @@
 	},
 	"no-video": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home."
 		},
@@ -553,7 +553,7 @@
 	},
 	"hosted": {
 		"props": {
-			"eyebrow": "Office hours · No. 4",
+			"eyebrow": "Office hours No. 4",
 			"heading": "What should I bring?",
 			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
 			"title": "The first conversation",
@@ -591,7 +591,7 @@
 			"url": {
 				"url": "https://vimeo.com/76979871"
 			},
-			"caption": "With Mira Desai and Samuel Lane · 4 min"
+			"caption": "4 minutes with Mira Desai and Samuel Lane"
 		},
 		"variants": {
 			"tone": "sheet"

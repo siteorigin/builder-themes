@@ -63,7 +63,7 @@
 								{#if has(kind.title)}<svelte:element this={under} data-so-text={so_text?.('kinds.title', kind.id)} class={['locks__title', so_o?.title, so_oi?.[kind.id]?.title]}>{kind.title}</svelte:element>{/if}
 								{#if has(kind.duration) || has(kind.format)}<p class={['locks__facts', so_o?.facts, so_oi?.[kind.id]?.facts]}>
 									{#if has(kind.duration)}<span data-so-text={so_text?.('kinds.duration', kind.id)}>{kind.duration}</span>{/if}
-									{#if has(kind.duration) && has(kind.format)}{' · '}{/if}
+									{#if has(kind.duration) && has(kind.format)}{'\u2003'}{/if}
 									{#if has(kind.format)}<span data-so-text={so_text?.('kinds.format', kind.id)}>{kind.format}</span>{/if}
 								</p>{/if}
 								{#if has(kind.description)}<p data-so-text={so_text?.('kinds.description', kind.id)} class={['locks__description', so_o?.description, so_oi?.[kind.id]?.description]}>{kind.description}</p>{/if}

@@ -1,7 +1,7 @@
 {
 	"kitchen": {
 		"props": {
-			"eyebrow": "Example project · Westmere",
+			"eyebrow": "Example project in Westmere",
 			"heading": "A kitchen renovation",
 			"before": {
 				"assetId": "@media:oakline-kitchen-before",
@@ -139,7 +139,7 @@
 			"shape": "portrait"
 		},
 		"props": {
-			"eyebrow": "Example project · Westmere",
+			"eyebrow": "Example project in Westmere",
 			"heading": "A kitchen renovation",
 			"before": {
 				"assetId": "@media:oakline-kitchen-before",

@@ -176,7 +176,7 @@
 												<time datetime={when.date}>
 													<span class="schedule__long-date" use:fitDate={line}>{line}</span>
 													{#if showWeekday || showYear}
-														<span class="schedule__context">{[when.weekday, when.year].filter(Boolean).join(' · ')}</span>
+														<span class="schedule__context">{[when.weekday, when.year].filter(Boolean).join(', ')}</span>
 													{/if}
 												</time>
 											</p>

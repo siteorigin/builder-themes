@@ -566,9 +566,9 @@
 			<div class={['so-header__notice-inner', so_o?.notice]}>
 				<p class={['so-header__notice-text', noticeLong && 'so-header__notice-text--long']}>
 					<span>{noticeWords.head}<span class={noticeWords.keep ? 'so-header__notice-last' : undefined}
-							>{noticeWords.last}{#if noticeLinkText}<span class="so-header__notice-dot" aria-hidden="true">·</span>{/if}</span
+							>{noticeWords.last}</span
 						></span
-					>{#if noticeLinkText}<wbr /><a
+					>{#if noticeLinkText}{' '}<a
 							class="so-header__notice-action"
 							href={href(noticeLink)}
 							download={download(noticeLink)}
@@ -778,7 +778,7 @@
 		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
 	}
-	/* PageSugar's announcement bar: one sentence, then a dot and the link with its arrow, centred on the band and
+	/* PageSugar's announcement bar: one sentence, then the link with its arrow a step after it, centred on the band and
 	   balanced when it wraps. A notice too long for one line is a short paragraph instead, its lines starting on one
 	   edge, held to 32em and centred as a block, with the link on a line of its own. */
 	.so-header__notice-text {
@@ -802,11 +802,7 @@
 	.so-header__notice-last {
 		white-space: nowrap;
 	}
-	/* The link's own inline padding (for its focus ring) makes up the space after the dot. */
-	.so-header__notice-dot {
-		margin-inline: 0.5em calc(0.5em - var(--so-space-sm));
-	}
-	/* The link, in the band's ink at the title weight with an arrow that leans forward under the pointer, needs no
+	/* The link's own inline padding (for its focus ring) sets it apart from the sentence. In the band's ink at the title weight with an arrow that leans forward under the pointer, needs no
 	   resting underline: the underline comes with the hover. It keeps its line's height, and the band's padding
 	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
 	.so-header__notice-action {
@@ -828,10 +824,7 @@
 	.so-header__notice-arrow:where(:global([dir='rtl'] *):not(:global([dir='rtl'] [dir='ltr'] *))) {
 		scale: -1 1;
 	}
-	/* Long, or on a phone, the link takes a row of its own under the words, 44 px tall, and the dot goes. */
-	:where(.so-header__notice-text--long) .so-header__notice-dot {
-		display: none;
-	}
+	/* Long, or on a phone, the link takes a row of its own under the words, 44 px tall. */
 	:where(.so-header__notice-text--long) .so-header__notice-action {
 		display: flex;
 		align-items: center;
@@ -1337,9 +1330,6 @@
 		.so-header__notice-text {
 			text-align: start;
 			text-wrap: pretty;
-		}
-		.so-header__notice-dot {
-			display: none;
 		}
 		.so-header__notice-action {
 			display: flex;

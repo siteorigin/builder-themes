@@ -2981,7 +2981,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/1"
 					},
-					"title": "Update 24 · Recurring tasks, in plain language",
+					"title": "Update 24: Recurring tasks, in plain language",
 					"category": "Release",
 					"date": "2026-12-02",
 					"dateLabel": "Dec 2, 2026",
@@ -2998,7 +2998,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/2"
 					},
-					"title": "Update 23 · Filter the review queue by reviewer",
+					"title": "Update 23: Filter the review queue by reviewer",
 					"category": "Release",
 					"date": "2026-11-18",
 					"dateLabel": "Nov 18, 2026",
@@ -3015,7 +3015,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/3"
 					},
-					"title": "Update 22 · Import tasks from a CSV file",
+					"title": "Update 22: Import tasks from a CSV file",
 					"category": "Release",
 					"date": "2026-11-04",
 					"dateLabel": "Nov 4, 2026",
@@ -3032,7 +3032,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/4"
 					},
-					"title": "Update 21 · How a team of six plans a week",
+					"title": "Update 21: How a team of six plans a week",
 					"category": "Guide",
 					"date": "2026-10-21",
 					"dateLabel": "Oct 21, 2026",
@@ -3049,7 +3049,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/5"
 					},
-					"title": "Update 20 · Weekly summaries, explained",
+					"title": "Update 20: Weekly summaries, explained",
 					"category": "Guide",
 					"date": "2026-10-07",
 					"dateLabel": "Oct 7, 2026",
@@ -3066,7 +3066,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/6"
 					},
-					"title": "Update 19 · Keyboard shortcuts for the board",
+					"title": "Update 19: Keyboard shortcuts for the board",
 					"category": "Tips",
 					"date": "2026-09-23",
 					"dateLabel": "Sep 23, 2026",
@@ -3083,7 +3083,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/7"
 					},
-					"title": "Update 18 · Recurring tasks, in plain language",
+					"title": "Update 18: Recurring tasks, in plain language",
 					"category": "Release",
 					"date": "2026-12-02",
 					"dateLabel": "Dec 2, 2026",
@@ -3100,7 +3100,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/8"
 					},
-					"title": "Update 17 · Filter the review queue by reviewer",
+					"title": "Update 17: Filter the review queue by reviewer",
 					"category": "Release",
 					"date": "2026-11-18",
 					"dateLabel": "Nov 18, 2026",
@@ -3117,7 +3117,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/9"
 					},
-					"title": "Update 16 · Import tasks from a CSV file",
+					"title": "Update 16: Import tasks from a CSV file",
 					"category": "Release",
 					"date": "2026-11-04",
 					"dateLabel": "Nov 4, 2026",
@@ -3134,7 +3134,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/10"
 					},
-					"title": "Update 15 · How a team of six plans a week",
+					"title": "Update 15: How a team of six plans a week",
 					"category": "Guide",
 					"date": "2026-10-21",
 					"dateLabel": "Oct 21, 2026",
@@ -3151,7 +3151,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/11"
 					},
-					"title": "Update 14 · Weekly summaries, explained",
+					"title": "Update 14: Weekly summaries, explained",
 					"category": "Guide",
 					"date": "2026-10-07",
 					"dateLabel": "Oct 7, 2026",
@@ -3168,7 +3168,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/12"
 					},
-					"title": "Update 13 · Keyboard shortcuts for the board",
+					"title": "Update 13: Keyboard shortcuts for the board",
 					"category": "Tips",
 					"date": "2026-09-23",
 					"dateLabel": "Sep 23, 2026",
@@ -3185,7 +3185,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/13"
 					},
-					"title": "Update 12 · Recurring tasks, in plain language",
+					"title": "Update 12: Recurring tasks, in plain language",
 					"category": "Release",
 					"date": "2026-12-02",
 					"dateLabel": "Dec 2, 2026",
@@ -3202,7 +3202,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/14"
 					},
-					"title": "Update 11 · Filter the review queue by reviewer",
+					"title": "Update 11: Filter the review queue by reviewer",
 					"category": "Release",
 					"date": "2026-11-18",
 					"dateLabel": "Nov 18, 2026",
@@ -3219,7 +3219,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/15"
 					},
-					"title": "Update 10 · Import tasks from a CSV file",
+					"title": "Update 10: Import tasks from a CSV file",
 					"category": "Release",
 					"date": "2026-11-04",
 					"dateLabel": "Nov 4, 2026",
@@ -3236,7 +3236,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/16"
 					},
-					"title": "Update 9 · How a team of six plans a week",
+					"title": "Update 9: How a team of six plans a week",
 					"category": "Guide",
 					"date": "2026-10-21",
 					"dateLabel": "Oct 21, 2026",
@@ -3253,7 +3253,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/17"
 					},
-					"title": "Update 8 · Weekly summaries, explained",
+					"title": "Update 8: Weekly summaries, explained",
 					"category": "Guide",
 					"date": "2026-10-07",
 					"dateLabel": "Oct 7, 2026",
@@ -3270,7 +3270,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/18"
 					},
-					"title": "Update 7 · Keyboard shortcuts for the board",
+					"title": "Update 7: Keyboard shortcuts for the board",
 					"category": "Tips",
 					"date": "2026-09-23",
 					"dateLabel": "Sep 23, 2026",
@@ -3287,7 +3287,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/19"
 					},
-					"title": "Update 6 · Recurring tasks, in plain language",
+					"title": "Update 6: Recurring tasks, in plain language",
 					"category": "Release",
 					"date": "2026-12-02",
 					"dateLabel": "Dec 2, 2026",
@@ -3304,7 +3304,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/20"
 					},
-					"title": "Update 5 · Filter the review queue by reviewer",
+					"title": "Update 5: Filter the review queue by reviewer",
 					"category": "Release",
 					"date": "2026-11-18",
 					"dateLabel": "Nov 18, 2026",
@@ -3321,7 +3321,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/21"
 					},
-					"title": "Update 4 · Import tasks from a CSV file",
+					"title": "Update 4: Import tasks from a CSV file",
 					"category": "Release",
 					"date": "2026-11-04",
 					"dateLabel": "Nov 4, 2026",
@@ -3338,7 +3338,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/22"
 					},
-					"title": "Update 3 · How a team of six plans a week",
+					"title": "Update 3: How a team of six plans a week",
 					"category": "Guide",
 					"date": "2026-10-21",
 					"dateLabel": "Oct 21, 2026",
@@ -3355,7 +3355,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/23"
 					},
-					"title": "Update 2 · Weekly summaries, explained",
+					"title": "Update 2: Weekly summaries, explained",
 					"category": "Guide",
 					"date": "2026-10-07",
 					"dateLabel": "Oct 7, 2026",
@@ -3372,7 +3372,7 @@
 						"type": "url",
 						"target": "https://example.com/posts/24"
 					},
-					"title": "Update 1 · Keyboard shortcuts for the board",
+					"title": "Update 1: Keyboard shortcuts for the board",
 					"category": "Tips",
 					"date": "2026-09-23",
 					"dateLabel": "Sep 23, 2026",

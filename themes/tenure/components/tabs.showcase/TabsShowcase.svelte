@@ -47,7 +47,7 @@
 	const tabId = (tab) => `${uid}-tab-${itemKey(tab.id)}`;
 	const panelId = (tab) => `${uid}-panel-${itemKey(tab.id)}`;
 	const label = (tab) => has(tab.label) ? tab.label : has(tab.heading) ? tab.heading : String(topics.indexOf(tab) + 1).padStart(2, '0');
-	const listName = $derived([indexLabel, heading, eyebrow].find(has) || topics.map(label).join(' · '));
+	const listName = $derived([indexLabel, heading, eyebrow].find(has) || topics.map(label).join(', '));
 
 	let chosen = $state(null);
 	const open = $derived(activeItem(topics, chosen, Math.max(0, startAt - 1)));

@@ -1,0 +1,12 @@
+{
+	"pricing.toggle": {
+		"source": "28792a77519500ab873075298a9bb86f4e0ece28bff5c6669dc36174344a35fa",
+		"reviewed": {
+			"heading": "Whether there is a heading sets the level of the headings under it. The words are only the heading’s.",
+			"plans.actionLabel": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.description": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.features": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.name": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown."
+		}
+	}
+}

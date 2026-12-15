@@ -31,7 +31,7 @@
 
 	const words = (item) => has(item.number) || has(item.title) || has(item.note);
 	const visible = (item) => has(item.cover) || words(item);
-	const name = (item) => [item.number, item.title, item.note].filter(has).join(' · ');
+	const name = (item) => [item.number, item.title, item.note].filter(has).join(', ');
 	const count = $derived(items?.filter(visible).length ?? 0);
 	const across = $derived(Math.min(columns, count));
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));

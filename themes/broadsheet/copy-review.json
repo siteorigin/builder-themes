@@ -1,0 +1,31 @@
+{
+	"blog.shelf": {
+		"source": "013116a42d90c3c938d0dfe15f36ee3d1d06dfc4369cde6330c43b8ad0a49d4b",
+		"reviewed": {
+			"items.note": "Whether a row has words decides if its caption shows. Joined, they describe a cover that has no caption. The list’s role is fixed.",
+			"items.number": "Whether a row has words decides if its caption shows. Joined, they describe a cover that has no caption. The list’s role is fixed.",
+			"items.title": "Whether a row has words decides if its caption shows. Joined, they describe a cover that has no caption. The list’s role is fixed."
+		}
+	},
+	"media.carousel": {
+		"source": "e247d661532b5517e73657eeb7c6c1603b75ceefd24ffdb7c973556c214d3ae6",
+		"reviewed": {
+			"heading": "Besides being shown, the words name the carousel for screen readers.",
+			"slides.caption": "With no caption, a linked slide shows where it leads instead. The words are only the caption, inside the slide’s link.",
+			"slides.credit": "The slides are counted to choose the layout. The words are only the credit, inside the slide’s link."
+		}
+	},
+	"media.gallery": {
+		"source": "1e52c1065d140246154920a3e00f0a1a0c52ff802ed3d46f39a7bed889430376",
+		"reviewed": {
+			"images.caption": "With no caption, a linked picture shows where it leads instead. The words are only the caption, inside the picture’s link.",
+			"images.credit": "The words are only the credit, inside the picture’s link."
+		}
+	},
+	"shop.product-grid": {
+		"source": "520419feb3baa2456f025af514fa7c839b24709a1e30587ba437c3185c841f72",
+		"reviewed": {
+			"heading": "Besides being shown, the words name the links to the collections for screen readers."
+		}
+	}
+}

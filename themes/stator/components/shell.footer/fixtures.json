@@ -1727,7 +1727,7 @@
 			"contact": [
 				{
 					"id": "c0",
-					"label": "Office 1  ·  9:00–18:00",
+					"label": "Office 1  open  9:00–18:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1735,7 +1735,7 @@
 				},
 				{
 					"id": "c1",
-					"label": "Office 2  ·  10:00–18:00",
+					"label": "Office 2  open  10:00–18:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1743,7 +1743,7 @@
 				},
 				{
 					"id": "c2",
-					"label": "Office 3  ·  11:00–18:00",
+					"label": "Office 3  open  11:00–18:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1751,7 +1751,7 @@
 				},
 				{
 					"id": "c3",
-					"label": "Office 4  ·  12:00–18:00",
+					"label": "Office 4  open  12:00–18:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1759,7 +1759,7 @@
 				},
 				{
 					"id": "c4",
-					"label": "Office 5  ·  13:00–18:00",
+					"label": "Office 5  open  13:00–18:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1767,7 +1767,7 @@
 				},
 				{
 					"id": "c5",
-					"label": "Office 6  ·  14:00–18:00",
+					"label": "Office 6  open  14:00–18:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1775,7 +1775,7 @@
 				},
 				{
 					"id": "c6",
-					"label": "Office 7  ·  15:00–18:00",
+					"label": "Office 7  open  15:00–18:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1783,7 +1783,7 @@
 				},
 				{
 					"id": "c7",
-					"label": "Office 8  ·  16:00–18:00",
+					"label": "Office 8  open  16:00–18:00",
 					"link": {
 						"type": "none",
 						"target": ""

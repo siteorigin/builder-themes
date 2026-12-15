@@ -156,7 +156,7 @@
 													inputmode="decimal"
 													dir="ltr"
 													autocomplete="off"
-													aria-label={`${name}${has(unit) ? ' (' + unit + ')' : ''} · ${method.name}`}
+													aria-label={`${name}${has(unit) ? ' (' + unit + ')' : ''}, ${method.name}`}
 													aria-invalid={quantities.invalid === side || undefined}
 													aria-describedby={quantities.invalid === side ? warning : undefined}
 													value={quantities[side]}
@@ -177,7 +177,7 @@
 										<p class={['ratio__note', so_o?.note, so_oi?.[method.id]?.note]} data-so-text={so_text?.('methods.note', method.id)}>{method.note}</p>
 									{/if}
 									<div class="ratio__actions">
-										<SoLink appearance="plain" so_control class={['ratio__reset', so_o?.reset]} aria-label={`${reset} · ${method.name}`} onclick={() => delete edits[method.id]}>{reset}</SoLink>
+										<SoLink appearance="plain" so_control class={['ratio__reset', so_o?.reset]} aria-label={`${reset}, ${method.name}`} onclick={() => delete edits[method.id]}>{reset}</SoLink>
 										{#if has(method.actionLabel) && has(method.actionLink)}
 											<SoLink appearance="text" link={method.actionLink} class={['ratio__action', so_o?.action, so_oi?.[method.id]?.action]} data-so-text={so_text?.('methods.actionLabel', method.id)}>{method.actionLabel}</SoLink>
 										{/if}

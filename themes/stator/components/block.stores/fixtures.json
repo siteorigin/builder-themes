@@ -247,7 +247,7 @@
 					"id": "linux",
 					"platform": "other",
 					"label": "Linux",
-					"hint": "AppImage · 41 MB",
+					"hint": "41 MB AppImage",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/linux"
@@ -257,7 +257,7 @@
 					"id": "mac",
 					"platform": "other",
 					"label": "Mac",
-					"hint": "Apple silicon · 31 MB",
+					"hint": "31 MB for Apple silicon",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/mac"
@@ -412,7 +412,7 @@
 					"id": "linux",
 					"platform": "other",
 					"label": "Linux",
-					"hint": "AppImage · 41 MB",
+					"hint": "41 MB AppImage",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/linux"
@@ -422,7 +422,7 @@
 					"id": "mac",
 					"platform": "other",
 					"label": "Mac",
-					"hint": "Apple silicon · 31 MB",
+					"hint": "31 MB for Apple silicon",
 					"link": {
 						"type": "none",
 						"target": ""

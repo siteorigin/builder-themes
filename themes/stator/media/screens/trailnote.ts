@@ -317,7 +317,7 @@ const nav = (back: string, end = '', title = '') => `<header class="nav"><span c
 /** The walk on the map: the loop with its three numbered notes, and the sheet listing them. */
 const mapScreen = () => screen('map', `${nav('Walks', `<span class="act">${icon('share')}</span><span class="act">${icon('more')}</span>`)}
   <div class="mapwrap">${bigMap()}<span class="scale">500 m<i></i></span></div>
-  <section class="sheet"><span class="grab"></span><div class="sheethead"><span class="t"><h2>${WALK.name}</h2><p class="meta">${WALK.km} · ${NOTES.length} notes</p></span><span class="btn sm">${icon('plus')}Note</span></div>
+  <section class="sheet"><span class="grab"></span><div class="sheethead"><span class="t"><h2>${WALK.name}</h2><p class="meta">${WALK.km} with ${NOTES.length} notes</p></span><span class="btn sm">${icon('plus')}Note</span></div>
     <div class="rows">${NOTES.map((x) => `<div class="row"><span class="num">${x.n}</span><span class="t"><b>${x.title}</b><small>${x.where}</small></span>${icon('chev')}</div>`).join('')}</div></section>`);
 
 /** One note: its photo, words, tags and where on the walk it was written. */
@@ -350,13 +350,13 @@ const newNoteScreen = () => {
 const walksScreen = () => screen('walks', `<div class="big"><h1>Walks</h1></div>
   <div class="search">${icon('search')}Search walks and notes</div>
   <p class="section">Recent</p>
-  <div class="list">${WALKS.map((w) => `<div class="item"><span class="thumb">${miniMap(w.seed)}</span><span class="t"><b>${w.name}</b><small>${w.km} · ${w.notes} notes</small></span><span class="date">${w.date.replace(/^\w+ /, '')}</span></div>`).join('')}</div>
+  <div class="list">${WALKS.map((w) => `<div class="item"><span class="thumb">${miniMap(w.seed)}</span><span class="t"><b>${w.name}</b><small>${w.km} with ${w.notes} notes</small></span><span class="date">${w.date.replace(/^\w+ /, '')}</span></div>`).join('')}</div>
   <span class="btn fab">${icon('plus')}Start a walk</span>`);
 
 /** Offline maps: the areas on this phone, one still to save, and the Wi-Fi setting. */
 const offlineScreen = () => screen('offline', `<div class="big"><h1>Offline maps</h1><p>Saved areas open without a signal.</p></div>
   <p class="section">On this phone</p>
-  <div class="list">${AREAS.saved.map((a) => `<div class="item"><span class="thumb">${miniMap(a.seed, false)}</span><span class="t"><b>${a.name}</b><small>${a.size} · ${a.when}</small></span><span class="ok">${icon('check')}</span></div>`).join('')}</div>
+  <div class="list">${AREAS.saved.map((a) => `<div class="item"><span class="thumb">${miniMap(a.seed, false)}</span><span class="t"><b>${a.name}</b><small>${a.size}, ${a.when.replace('Saved', 'saved')}</small></span><span class="ok">${icon('check')}</span></div>`).join('')}</div>
   <p class="section">Not saved yet</p>
   <div class="list">${AREAS.toSave.map((a) => `<div class="item"><span class="thumb">${miniMap(a.seed, false)}</span><span class="t"><b>${a.name}</b><small>${a.size}</small></span><span class="btn sm">Save</span></div>`).join('')}</div>
   <div class="toggle">${icon('wifi')}<span class="t">Save over Wi-Fi only</span><span class="sw"></span></div>`);
@@ -369,7 +369,7 @@ const SHARE_AS = [
   { k: 'gpx', icon: 'route', label: 'Route file', hint: 'GPX, for other map apps' }
 ];
 const shareScreen = (as: 'link' | 'pdf') => () => screen('walks', `${nav('Back', '', 'Share walk')}
-  <div class="card"><span class="thumb">${miniMap(0)}</span><span><b>${WALK.name}</b><span class="meta">${WALK.km} · ${NOTES.length} notes</span></span></div>
+  <div class="card"><span class="thumb">${miniMap(0)}</span><span><b>${WALK.name}</b><span class="meta">${WALK.km} with ${NOTES.length} notes</span></span></div>
   <p class="section">Share as</p>
   <div class="opts">${SHARE_AS.map((o) => `<div class="opt">${icon(o.icon)}<span class="t"><b>${o.label}</b><small>${o.hint}</small></span><span class="radio ${o.k === as ? 'on' : ''}"></span></div>`).join('')}</div>
   ${as === 'link'

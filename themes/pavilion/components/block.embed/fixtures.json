@@ -40,7 +40,7 @@
 		"props": {
 			"url": "https://radio.example.org/episodes/15",
 			"title": "Notes from the garden",
-			"caption": "Episode 15 · Sowing in trays",
+			"caption": "Episode 15 on sowing in trays",
 			"size": "fixed",
 			"height": 152
 		}

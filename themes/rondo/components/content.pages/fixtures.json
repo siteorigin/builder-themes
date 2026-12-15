@@ -95,145 +95,145 @@
 			"items": [
 				{
 					"id": "edition0",
-					"title": "Paper · Edition 1",
+					"title": "Paper edition 1",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/1" },
 					"group": "Print"
 				},
 				{
 					"id": "edition1",
-					"title": "Press · Edition 2",
+					"title": "Press edition 2",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/2" },
 					"group": "Process"
 				},
 				{
 					"id": "edition2",
-					"title": "Type · Edition 3",
+					"title": "Type edition 3",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/3" },
 					"group": "Design"
 				},
 				{
 					"id": "edition3",
-					"title": "Colour · Edition 4",
+					"title": "Colour edition 4",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/4" },
 					"group": "Reference"
 				},
 				{
 					"id": "edition4",
-					"title": "Paper · Edition 5",
+					"title": "Paper edition 5",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/5" },
 					"group": "Print"
 				},
 				{
 					"id": "edition5",
-					"title": "Press · Edition 6",
+					"title": "Press edition 6",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/6" },
 					"group": "Process"
 				},
 				{
 					"id": "edition6",
-					"title": "Type · Edition 7",
+					"title": "Type edition 7",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/7" },
 					"group": "Design"
 				},
 				{
 					"id": "edition7",
-					"title": "Colour · Edition 8",
+					"title": "Colour edition 8",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/8" },
 					"group": "Reference"
 				},
 				{
 					"id": "edition8",
-					"title": "Paper · Edition 9",
+					"title": "Paper edition 9",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/9" },
 					"group": "Print"
 				},
 				{
 					"id": "edition9",
-					"title": "Press · Edition 10",
+					"title": "Press edition 10",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/10" },
 					"group": "Process"
 				},
 				{
 					"id": "edition10",
-					"title": "Type · Edition 11",
+					"title": "Type edition 11",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/11" },
 					"group": "Design"
 				},
 				{
 					"id": "edition11",
-					"title": "Colour · Edition 12",
+					"title": "Colour edition 12",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/12" },
 					"group": "Reference"
 				},
 				{
 					"id": "edition12",
-					"title": "Paper · Edition 13",
+					"title": "Paper edition 13",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/13" },
 					"group": "Print"
 				},
 				{
 					"id": "edition13",
-					"title": "Press · Edition 14",
+					"title": "Press edition 14",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/14" },
 					"group": "Process"
 				},
 				{
 					"id": "edition14",
-					"title": "Type · Edition 15",
+					"title": "Type edition 15",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/15" },
 					"group": "Design"
 				},
 				{
 					"id": "edition15",
-					"title": "Colour · Edition 16",
+					"title": "Colour edition 16",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/16" },
 					"group": "Reference"
 				},
 				{
 					"id": "edition16",
-					"title": "Paper · Edition 17",
+					"title": "Paper edition 17",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/17" },
 					"group": "Print"
 				},
 				{
 					"id": "edition17",
-					"title": "Press · Edition 18",
+					"title": "Press edition 18",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/18" },
 					"group": "Process"
 				},
 				{
 					"id": "edition18",
-					"title": "Type · Edition 19",
+					"title": "Type edition 19",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/19" },
 					"group": "Design"
 				},
 				{
 					"id": "edition19",
-					"title": "Colour · Edition 20",
+					"title": "Colour edition 20",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/20" },
 					"group": "Reference"
 				},
 				{
 					"id": "edition20",
-					"title": "Paper · Edition 21",
+					"title": "Paper edition 21",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/21" },
 					"group": "Print"
 				},
 				{
 					"id": "edition21",
-					"title": "Press · Edition 22",
+					"title": "Press edition 22",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/22" },
 					"group": "Process"
 				},
 				{
 					"id": "edition22",
-					"title": "Type · Edition 23",
+					"title": "Type edition 23",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/23" },
 					"group": "Design"
 				},
 				{
 					"id": "edition23",
-					"title": "Colour · Edition 24",
+					"title": "Colour edition 24",
 					"pageLink": { "type": "url", "target": "https://example.com/editions/24" },
 					"group": "Reference"
 				}

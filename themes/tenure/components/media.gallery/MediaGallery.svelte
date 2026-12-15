@@ -87,7 +87,7 @@
 												<span data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>{item.caption}</span>
 											{/if}
 											{#if has(item.credit)}
-												{#if has(item.caption)}<span class="so-visually-hidden"> · </span>{/if}
+												{#if has(item.caption)}<span class="so-visually-hidden">, </span>{/if}
 												<span data-so-text={so_text?.('images.credit', item.id)} class={['gallery__credit', so_o?.credit, so_oi?.[item.id]?.credit]}>{item.credit}</span>
 											{/if}
 										</figcaption>

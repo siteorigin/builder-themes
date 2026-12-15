@@ -71,7 +71,7 @@
 			{#if paper.length}
 				<div class="data-table__paper">
 					{#each paper as sheet, index (index)}
-						<SoTable table={sheet} caption={(caption ? caption + ' · ' : '') + (index + 1) + ' / ' + paper.length} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={['data-table__head', so_o?.columnHead]} rowHeadClass={['data-table__rowhead', so_o?.rowHead]} groupHeadClass={['data-table__group', so_o?.groupHead]} cellClass={['data-table__cell', so_o?.cell]} />
+						<SoTable table={sheet} caption={caption ? `${caption} (${index + 1}/${paper.length})` : `${index + 1}/${paper.length}`} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={['data-table__head', so_o?.columnHead]} rowHeadClass={['data-table__rowhead', so_o?.rowHead]} groupHeadClass={['data-table__group', so_o?.groupHead]} cellClass={['data-table__cell', so_o?.cell]} />
 					{/each}
 				</div>
 			{/if}

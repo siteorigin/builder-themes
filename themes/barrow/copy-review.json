@@ -1,0 +1,9 @@
+{
+	"content.ratio": {
+		"source": "99a30a353b4a306d521091ed779a2ff0de871e7d80946f6ba4ebf806d9d9aee5",
+		"reviewed": {
+			"methods.actionLabel": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"methods.note": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown."
+		}
+	}
+}

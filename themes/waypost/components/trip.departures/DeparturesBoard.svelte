@@ -168,7 +168,7 @@
 										{#if has(item.status)}<p class={['departures__status', so_o?.status, so_oi?.[item.id]?.status]} data-so-text={so_text?.('items.status', item.id)}>{item.status}</p>{/if}
 										{#if action(item)}
 											<SoLink link={item.link} appearance="text" class={['departures__action', so_o?.action, so_oi?.[item.id]?.action]}
-												aria-label={[item.linkLabel, item.name, item.date, item.start].filter(has).join(' · ')}
+												aria-label={[item.linkLabel, item.name, item.date, item.start].filter(has).join(', ')}
 												data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</SoLink>
 										{/if}
 									</div>

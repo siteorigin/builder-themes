@@ -421,7 +421,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           facts: rows('fact', [
             { icon: 'map-pin', label: '2 Parkside Terrace' },
             { icon: 'accessibility', label: 'Step-free entrance' },
-            { icon: 'clock', label: 'First visit · 40 minutes for adults, 20 for children' }
+            { icon: 'clock', label: 'A 40 minute first visit, 20 for children' }
           ])
         }),
         // 2. The people who will see you, straight after the opening.
@@ -566,7 +566,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           smallText: 'for a child’s first visit',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          note: `${FEE.newPatient} for an adult · ${FEE.child} for a child`
+          note: `${FEE.newPatient}, or ${FEE.child} for a child`
         }),
         b.place('content.visit', {
           heading: 'A first visit, in four steps',

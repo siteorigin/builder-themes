@@ -187,7 +187,7 @@
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
-			"artist": "Jess · Moving well, episode four"
+			"artist": "Moving well with Jess, episode four"
 		},
 		"variants": {
 			"tone": "card"
@@ -242,7 +242,7 @@
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
-			"artist": "Jess · Moving well, episode four",
+			"artist": "Moving well with Jess, episode four",
 			"transcriptLabel": "Read the full transcript of the recording in plain text",
 			"transcriptOpen": true
 		},
@@ -274,7 +274,7 @@
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
-			"artist": "Jess · Moving well, episode four",
+			"artist": "Moving well with Jess, episode four",
 			"transcriptLabel": ""
 		}
 	},
@@ -302,7 +302,7 @@
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
-			"artist": "Jess · Moving well, episode four",
+			"artist": "Moving well with Jess, episode four",
 			"transcriptOpen": true
 		},
 		"overrides": {
@@ -337,7 +337,7 @@
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
-			"artist": "Jess · Moving well, episode four",
+			"artist": "Moving well with Jess, episode four",
 			"transcriptOpen": true
 		},
 		"variants": {
@@ -368,7 +368,7 @@
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
-			"artist": "Jess · Moving well, episode four",
+			"artist": "Moving well with Jess, episode four",
 			"showDownload": true,
 			"downloadLabel": "Save this episode"
 		}

@@ -5,7 +5,7 @@
 			"layout": "default"
 		},
 		"props": {
-			"note": "Workshop notes · Operations team",
+			"note": "Workshop notes for the operations team",
 			"indexLabel": "Preparing for the workshop"
 		}
 	},
@@ -15,7 +15,7 @@
 			"layout": "above"
 		},
 		"props": {
-			"note": "Workshop notes · Operations team",
+			"note": "Workshop notes for the operations team",
 			"numbered": false,
 			"indexLabel": "In this guide",
 			"backLabel": "Return to the guide"
@@ -28,7 +28,7 @@
 		},
 		"props": {
 			"numbered": false,
-			"note": "Workshop notes · Operations team"
+			"note": "Workshop notes for the operations team"
 		}
 	},
 	"no-numbers": {
@@ -124,7 +124,7 @@
 					]
 				}
 			],
-			"note": "Workshop notes · Operations team",
+			"note": "Workshop notes for the operations team",
 			"headingLevel": "h3"
 		},
 		"overrides": {
@@ -214,7 +214,7 @@
 					]
 				}
 			],
-			"note": "Workshop notes · Operations team",
+			"note": "Workshop notes for the operations team",
 			"headingLevel": "h4"
 		},
 		"overrides": {
@@ -243,7 +243,7 @@
 					]
 				}
 			],
-			"note": "Workshop notes · Operations team"
+			"note": "Workshop notes for the operations team"
 		}
 	},
 	"two": {
@@ -690,7 +690,7 @@
 	"empty": {
 		"props": {
 			"sections": [],
-			"note": "Workshop notes · Operations team"
+			"note": "Workshop notes for the operations team"
 		}
 	},
 	"no-titles": {

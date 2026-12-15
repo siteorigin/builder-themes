@@ -810,7 +810,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             feeNote: c.feeQualifier,
             // The trial price is named where it applies, so a beginner can tell it from the drop-in fee.
             feeLink: { ...pageLink('pricing'), anchor: 'passes' },
-            feeLinkLabel: c.level === 'Beginner' ? `First class ${PASS_LIST[0].price} · See passes` : 'See passes and memberships'
+            feeLinkLabel: c.level === 'Beginner' ? `See passes and the ${PASS_LIST[0].price} first class` : 'See passes and memberships'
           },
           body: c.body.join('\n\n')
         })))

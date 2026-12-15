@@ -177,7 +177,7 @@
 {#snippet sessionLink(item, includeTime = true)}
 	<SoLink link={item.link} appearance="text" class={['schedule__link', so_o?.link]}>
 		<span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span>
-		<span class="so-visually-hidden">{[item.title, includeTime && item.day, includeTime && item.time].filter(Boolean).join(' · ')}</span>
+		<span class="so-visually-hidden">{[item.title, includeTime && item.day, includeTime && item.time].filter(Boolean).join(', ')}</span>
 	</SoLink>
 {/snippet}
 
@@ -269,7 +269,7 @@
 											{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
 											{#if has(words(item.details)) || has(words(item.place))}
 												<!-- Who and where run on as one line, the dot between them held to the place's first word. -->
-												<div class={['schedule__meta', so_o?.meta]}>{#if has(words(item.details))}<span data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</span>{/if}{#if has(words(item.place))}<span data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</span>{/if}</div>
+												<div class={['schedule__meta', so_o?.meta]}>{#if has(words(item.details))}<span data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</span>{/if}{#if has(words(item.place))}{' '}<span data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</span>{/if}</div>
 											{/if}
 											{#if tags(item).length}
 												<ul class="schedule__tags" role="list">
@@ -470,7 +470,7 @@
 	:where(.schedule__time + .schedule__body) > .schedule__title {
 		grid-column: 2;
 	}
-	/* Who and where run on as one line ("With Marisol Dean · Studio 1"), wrapping as words do. */
+	/* Who and where run on as one line ("With Marisol Dean", "Studio 1"), a wide space between them, wrapping as words do. */
 	.schedule__meta {
 		grid-column: 1 / -1;
 		max-width: 27em;
@@ -478,25 +478,16 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	.schedule__details,
-	.schedule__place {
-		display: inline;
-	}
-	.schedule__place:where(.schedule__details + *)::before {
-		content: '\00B7';
-		margin-inline: var(--so-space-xs);
+	.schedule__details:where(:not(:last-child))::after {
+		content: '\2002';
 	}
 	.schedule__tags {
 		grid-column: 1 / -1;
 		display: flex;
 		flex-wrap: wrap;
+		column-gap: var(--so-space-md);
 	}
-	.schedule__tag:where(:not(:last-child))::after {
-		content: '\00B7';
-		margin-inline: var(--so-space-xs);
-	}
-	/* Level and format as plain words run together ("Beginner · Mat"), not boxes: quieter than the class name, and
-	   never wrapping one box under another. */
+	/* Level and format as plain words set apart by space ("Beginner", "Mat"), not boxes: quieter than the class name. */
 	.schedule__tag {
 		color: var(--schedule-quiet);
 		font-size: var(--so-text-small-size);
@@ -644,7 +635,7 @@
 	.schedule__meta:where(.schedule--layout-board *) {
 		display: grid;
 	}
-	.schedule__place:where(.schedule--layout-board *)::before {
+	.schedule__details:where(.schedule--layout-board *)::after {
 		content: none;
 	}
 	/* With no time the words take the whole line. */
@@ -876,7 +867,7 @@
 			display: grid;
 			gap: var(--so-space-xs);
 		}
-		.schedule__place:where(.schedule--layout-week *)::before {
+		.schedule__details:where(.schedule--layout-week *)::after {
 			content: none;
 		}
 		:where(.schedule--layout-week) .schedule__day-heading {

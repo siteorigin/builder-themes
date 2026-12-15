@@ -415,7 +415,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               scope: 'Account set-up or a rebuild, campaign structure, advert copy and landing page briefs, and weekly care of the account.',
               nextStep: 'A discovery call, then a review of any existing accounts with you in the room.',
               exampleFormat: 'advert',
-              exampleLine: 'Sponsored · parcelunion.example',
+              exampleLine: 'Sponsored by parcelunion.example',
               exampleTitle: 'Six parcels. One van.',
               exampleText: 'Send them together before noon and they travel together.',
               exampleImage: sampleImage('gm-case-parcelunion'),

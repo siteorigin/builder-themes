@@ -106,7 +106,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', ctaLinks, dark)
   ]),
   pageLayout({ id: 'home-install', name: 'Home: developer tool', description: 'An install command hero beside what the tool prints, what the tool does, a worked example, how to start and a call to action.', category: 'home', tags: ['home', 'developer', 'cli', 'open source', 'tool'] }, (b) => [
-    b.place('hero.install', { note: 'Example commands, for macOS, Linux and Windows.', frameTitle: 'Sample output · ~/website', output: INSTALL_OUTPUT }),
+    b.place('hero.install', { note: 'Example commands, for macOS, Linux and Windows.', frameTitle: 'Sample output from ~/website', output: INSTALL_OUTPUT }),
     b.place('features.grid', {}, muted),
     b.place('demo.example', { heading: 'Add a task, get its number', lead: 'One worked example, so you can see what a command prints before you install anything.', provenance: 'Written by hand to show the format. Not a live run.', inputLabel: 'Command', input: 'example-cli add "Check links"', output: paragraphs('Added task 16: Check links', 'Assigned to you, no due date') }, { variant: { format: 'code' } }),
     b.place('content.steps', {}, muted),

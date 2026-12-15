@@ -16,7 +16,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'Millbrook Community Hall, 12 Cedar Lane · Lunch from noon to 2 pm',
+		note = 'Lunch from noon to 2 pm at Millbrook Community Hall, 12 Cedar Lane',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

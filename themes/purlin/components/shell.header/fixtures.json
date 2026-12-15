@@ -740,7 +740,7 @@
 				"target": "https://example.com/visit"
 			},
 			"arrangement": "strip",
-			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+			"notice": "Monday to Friday in Harbour Bay, Eastside, North Quay and Millbrook"
 		}
 	},
 	"below-long-contact": {
@@ -783,7 +783,7 @@
 				"target": "https://example.com/visit"
 			},
 			"arrangement": "below",
-			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+			"notice": "Monday to Friday in Harbour Bay, Eastside, North Quay and Millbrook"
 		}
 	},
 	"bar-long-contact": {
@@ -826,7 +826,7 @@
 				"target": "https://example.com/visit"
 			},
 			"arrangement": "bar",
-			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+			"notice": "Monday to Friday in Harbour Bay, Eastside, North Quay and Millbrook"
 		}
 	},
 	"stacked-long-contact": {
@@ -869,7 +869,7 @@
 				"target": "https://example.com/visit"
 			},
 			"arrangement": "stacked",
-			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+			"notice": "Monday to Friday in Harbour Bay, Eastside, North Quay and Millbrook"
 		}
 	},
 	"plate-long-contact": {
@@ -912,7 +912,7 @@
 				"target": "https://example.com/visit"
 			},
 			"arrangement": "plate",
-			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+			"notice": "Monday to Friday in Harbour Bay, Eastside, North Quay and Millbrook"
 		}
 	},
 	"centered-long-contact": {
@@ -955,7 +955,7 @@
 				"target": "https://example.com/visit"
 			},
 			"arrangement": "centered",
-			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+			"notice": "Monday to Friday in Harbour Bay, Eastside, North Quay and Millbrook"
 		}
 	},
 	"bar-with-logo": {

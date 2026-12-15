@@ -127,9 +127,7 @@
 			{#if flagged}
 				<!-- At narrow widths give the label a full line. Its accessible copy stays in the column heading. -->
 				<caption class="compare__recommendation" aria-hidden="true">
-					<span data-so-text={so_text?.('highlightLabel')}>{highlightLabel}</span>
-					<span> · </span>
-					<bdi data-so-text={so_text?.(`${recommended.prop}.name`)}>{recommended.name}</bdi>
+					<span data-so-text={so_text?.('highlightLabel')}>{highlightLabel}</span><span>:{'\u00a0'}</span><bdi data-so-text={so_text?.(`${recommended.prop}.name`)}>{recommended.name}</bdi>
 				</caption>
 			{/if}
 			<thead class="compare__head" role="rowgroup" bind:this={head}>

@@ -1,0 +1,65 @@
+{
+	"data.months": {
+		"source": "3fe5230bde04acc752a0b884835585d028ece172390afe480cedf75a853e7dc7",
+		"reviewed": {
+			"items.text": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"items.title": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"months": "The words are split at their commas into the names of the months, which are only shown and read out."
+		}
+	},
+	"hero.year": {
+		"source": "ab17690d55bbd8645db27ce63b5cc66d892d4ccece986a959ebf159dff588086",
+		"reviewed": {
+			"dropLabel": "Joined with their months, the words also describe the drawing for screen readers. They are otherwise only shown.",
+			"event": "Joined with their months, the words also describe the drawing for screen readers. They are otherwise only shown.",
+			"firstLabel": "Joined with their months, the words also describe the drawing for screen readers. They are otherwise only shown.",
+			"items.label": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"lastLabel": "Joined with their months, the words also describe the drawing for screen readers. They are otherwise only shown.",
+			"months": "The words are split at their commas into the names of the months, which are only shown and read out."
+		}
+	},
+	"media.carousel": {
+		"source": "9391517549c262d016b524e661f5ec7055037456f78fe75b380bf6a55360eefe",
+		"reviewed": {
+			"heading": "Besides being shown, the words name the carousel for screen readers.",
+			"slides.caption": "A slide links only when it has words to name the link, a caption or a description. Where it leads has its own field.",
+			"slides.credit": "The words are only the credit, inside the slide’s link."
+		}
+	},
+	"media.gallery": {
+		"source": "dec844e45b22989dadfc8ddcedcd862428a4daaac6e8ff3d8bdc16528a6fa5a5",
+		"reviewed": {
+			"images.caption": "A picture links only when it has words to name the link, a caption or a description. Where it leads has its own field.",
+			"images.credit": "The words are only the credit, inside the picture’s link."
+		}
+	},
+	"pricing.toggle": {
+		"source": "6ab8367c35a6dc94e471cfaa226faa5b34d1d37b080b17a520e124c9f6f83575",
+		"reviewed": {
+			"heading": "Whether there is a heading sets the level of the headings under it. The words are only the heading’s.",
+			"note": "Whether there is a note decides the layout. The words are only shown.",
+			"noteLabel": "The words are only shown, in a part whose role is fixed.",
+			"plans.actionLabel": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches.",
+			"plans.annualNote": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches.",
+			"plans.annualPrice": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches.",
+			"plans.badge": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches.",
+			"plans.description": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches.",
+			"plans.features": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches.",
+			"plans.monthlyNote": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches.",
+			"plans.monthlyPrice": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches.",
+			"plans.name": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown. Whether there are two prices decides if a plan switches."
+		}
+	},
+	"tabs.showcase": {
+		"source": "595b68ee14353d8dc94c051d0f3d25159f3034ba716522a465e46096e85d17ec",
+		"reviewed": {
+			"eyebrow": "Besides being shown, the words name the list of tabs when it has no label or heading for screen readers.",
+			"heading": "Whether there is a heading sets the level of the headings under it, and the words name the list of tabs when it has no label.",
+			"tabs.actionLabel": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"tabs.copy": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"tabs.heading": "A tab with no label takes its heading, and a label that matches the heading is not repeated. IDs come from the row’s own. The words are only shown.",
+			"tabs.image": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"tabs.label": "A tab with no label takes its heading, and a label that matches the heading is not repeated. IDs come from the row’s own. The words are only shown."
+		}
+	}
+}

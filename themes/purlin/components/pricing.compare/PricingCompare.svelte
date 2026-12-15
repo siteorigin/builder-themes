@@ -121,7 +121,7 @@
 							<td headers={uid + '-' + plan.key} class={['compare__action-cell', !linked(plan) && 'compare__action-cell--empty', plan.key === variant_highlight && 'compare__cell--highlight']}>
 								{#if linked(plan)}
 									<span class="compare__reference" aria-hidden="true">{plan.name}</span>
-									<SoLink link={plan.actionLink} aria-label={plan.actionLabel + ' · ' + plan.name} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
+									<SoLink link={plan.actionLink} aria-label={plan.actionLabel + ', ' + plan.name} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
 								{/if}
 							</td>
 						{/each}

@@ -377,17 +377,13 @@
 	.posts__meta {
 		display: flex;
 		flex-wrap: wrap;
-		column-gap: var(--so-space-xs);
+		column-gap: var(--so-space-md);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--posts-quiet);
-	}
-	.posts__meta > :where(* + *)::before {
-		content: '·';
-		margin-inline-end: var(--so-space-xs);
 	}
 	/* The summary is what a reader decides on, so it is set at reading size; quiet, but not small print. */
 	/* Only in the editor, under a hand-picked title that has no destination yet. */
@@ -514,9 +510,6 @@
 			grid-column: 1;
 			grid-row: 1 / span 4;
 			flex-direction: column;
-		}
-		:where(.posts--layout-standard, .posts--layout-text) .posts__meta > :where(* + *)::before {
-			content: none;
 		}
 	}
 

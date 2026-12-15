@@ -54,7 +54,7 @@ export const WAYPOST_LAYOUTS: PageLayout[] = [
       {
         eyebrow: 'Guided days out', heading: 'Guided days on the coast', lead: 'Walks, paddles and hill days in small groups, with a local guide from start to finish.', image: sampleImage('ot-hero'),
         primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact'), routesLabel: 'The days out',
-        routes: TOURS.map((t) => ({ id: t.id, label: t.title, text: `${t.kicker} · ${t.fact1} · ${t.fact2}`, image: { assetId: null, alt: '' }, linkLabel: '', link: { type: 'none', target: '' } }))
+        routes: TOURS.map((t) => ({ id: t.id, label: t.title, text: `${t.fact2} ${t.kicker.toLowerCase()} over ${t.fact1}`, image: { assetId: null, alt: '' }, linkLabel: '', link: { type: 'none', target: '' } }))
       },
       { variant: { layout: 'index' } }
     ),
