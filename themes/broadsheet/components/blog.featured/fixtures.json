@@ -464,6 +464,44 @@
 			}
 		}
 	},
+	"cover-replaced": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"titleLevel": "h1",
+			"lead": "",
+			"showCategory": false,
+			"collection": "essays",
+			"category": "lead",
+			"tag": "issue-14",
+			"coverImage": {
+				"assetId": "@media:crossings-bridge",
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/2"
+					},
+					"title": "The last ferry across the estuary, and the eleven people who still take it every night because the bridge was never built",
+					"date": "2026-12-08",
+					"dateLabel": "December 8, 2026",
+					"byline": "Mara Quinn",
+					"excerpt": "A winter of crossings on the Gull, the city’s last foot ferry, with the night nurses, bakers and students who would rather wait for it than drive round by the ring road.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": ""
+					},
+					"category": "Lead essay"
+				}
+			]
+		},
+		"variants": {
+			"layout": "cover"
+		}
+	},
 	"signed": {
 		"props": {
 			"items": [
