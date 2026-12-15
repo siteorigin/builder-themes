@@ -1,13 +1,5 @@
 <script>
-	/**
-	 * Vantage's picture guide: a square-cornered picture at its own proportions, its details marked by small numbered
-	 * ink discs ringed in white where they sit in the picture, and beside it (or under it) the note of the one chosen:
-	 * its number in figures, its name, a sentence and an optional link, over a hairline. The numbers are tabs: arrow
-	 * keys move between them, and the notes not chosen stay in the page for print and for pages without scripts.
-	 *
-	 * When two numbers would touch, or the picture is too small for them, or Numbers is set to Below the picture, they
-	 * line up under the picture as a row of discs and one small marker shows the chosen spot on it.
-	 */
+
 	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -176,7 +168,6 @@
 	.guide__frame { position: relative; min-height: 8rem; overflow: clip; border-radius: var(--so-radius-picture, 0); background: var(--guide-empty); }
 	:where(.guide__frame) :global(.guide__image) { display: block; width: 100%; height: auto; }
 
-	/* The numbers: ink discs ringed in white, on the picture where they fit, else in a row under it. */
 	.guide__numbers { display: flex; flex-wrap: wrap; gap: var(--so-space-xs); margin-block-start: var(--so-space-md); }
 	:where(.guide__stage:not([data-below])) .guide__numbers { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 	.guide__pin {
@@ -188,9 +179,9 @@
 		aspect-ratio: 1;
 		padding: 0;
 		border: 0;
-		border-radius: 50%;
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
+		border-radius: 0;
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 		box-shadow: 0 0 0 3px var(--so-color-background);
 		font-family: var(--so-font-figures, var(--so-font-body));
 		font-size: var(--so-text-small-size);
@@ -209,7 +200,7 @@
 		top: clamp(26px, var(--pin-y), 100% - 26px);
 		translate: -50% -50%;
 	}
-	/* In the row under the picture they sit on the section's ground, which needs no ring; on charcoal they lighten. */
+
 	:where(.guide__stage[data-below]) .guide__pin { box-shadow: none; }
 	:where(.guide--tone-inverse .guide__stage[data-below]) .guide__pin { background: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse)); color: var(--so-color-on-inverse); }
 	.guide__pin:where([aria-selected='true']) { background: var(--so-color-brand); color: var(--so-color-on-brand); }
@@ -230,7 +221,7 @@
 		width: 1.25rem;
 		aspect-ratio: 1;
 		translate: -50% -50%;
-		border-radius: 50%;
+		border-radius: 0;
 		background: var(--so-color-brand);
 		box-shadow: 0 0 0 3px var(--so-color-background);
 		pointer-events: none;

@@ -1,9 +1,4 @@
 <script>
-	/**
-	 * Vantage's two roles, stage by stage, as a ruled list: each stage's name on a column of mist, what each side does
-	 * beside it, and the result they reach under both. Read one stage at a time. Each task carries its role name even
-	 * when the two names also head the columns; it shows wherever the columns are not there to name it.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -100,17 +95,10 @@
 </section>
 
 <style>
-	/*
-	 * A ruled list, read row by row: each stage's name on one continuous column of mist down the list's start, the two
-	 * roles' tasks side by side on the page's ground, and the result on a band of mist joined to the name's column.
-	 * Numbered stages carry their number in a small ink disc on the edge between the two grounds.
-	 */
 	.roles {
 		--roles-ground: var(--so-color-background);
 		--roles-fill: var(--so-color-surface-alt);
 		--roles-rule: var(--so-color-border);
-		--roles-disc: calc(var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem)) * 0.6);
-		--roles-ring: var(--so-space-detail-ring, 6px);
 		align-content: center;
 		background-color: var(--roles-ground);
 		color: var(--so-color-text);
@@ -147,12 +135,9 @@
 	.roles__name { margin: 0; padding-inline: var(--so-space-lg); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	.roles__name:where(.roles__name--first) { grid-column: 2; }
 	.roles__name:where(.roles__name--second) { grid-column: 3; }
-	:where([data-numbered]) .roles__name { padding-inline-start: calc(var(--roles-disc) / 2 + var(--so-space-lg)); }
 	:where([data-numbered]) .roles__name--second { padding-inline-start: var(--so-space-lg); }
 
-	/* The rows: the name's column of mist runs the list's whole height. */
 	.roles__list { position: relative; margin: 0; padding: 0; list-style: none; counter-reset: roles; }
-	.roles__list::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--roles-name); background: var(--roles-fill); }
 	.roles__stage {
 		position: relative;
 		display: grid;
@@ -175,39 +160,16 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
 	}
-	:where([data-numbered]) .roles__title { padding-inline-end: calc(var(--roles-disc) / 2 + var(--so-space-md)); }
 	.roles__side { grid-row: 1; min-width: 0; padding: var(--so-space-lg); }
 	.roles__side:where(.roles__side--first) { grid-column: 2; }
 	.roles__side:where(.roles__side--second) { grid-column: 3; }
-	:where([data-numbered]) .roles__side--first { padding-inline-start: calc(var(--roles-disc) / 2 + var(--so-space-lg)); }
 	.roles__label { display: none; margin-block-end: var(--so-space-2xs); color: var(--so-color-muted); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	:where(.roles--tone-inverse) .roles__label { color: color-mix(in srgb, currentColor 78%, transparent); }
 	:where([data-repeat]) .roles__label { display: block; }
 	.roles__task { margin: 0; max-width: 34em; text-wrap: pretty; }
 
-	/* The number: a small ink disc on the edge between the mist and the page. */
-	:where([data-numbered]) .roles__stage::after {
-		content: counter(roles);
-		position: absolute;
-		inset-block-start: var(--so-space-lg);
-		inset-inline-start: calc(var(--roles-name) - var(--roles-disc) / 2);
-		display: grid;
-		place-items: center;
-		width: var(--roles-disc);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--roles-ring) var(--roles-ground);
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
-		font-family: var(--so-font-figures, var(--so-font-body));
-		font-size: calc(var(--roles-disc) * 0.4);
-		font-weight: var(--so-text-turn-weight, 750);
-		font-variant-numeric: tabular-nums;
-		line-height: 1;
-	}
-	:where(.roles--tone-inverse[data-numbered]) .roles__stage::after { background: var(--so-color-accent); color: var(--so-color-inverse); }
+	:where([data-numbered]) .roles__title::before { content: counter(roles, decimal-leading-zero); display: block; margin-block-end: var(--so-space-sm); font-size: var(--so-text-small-size); }
 
-	/* The result: a band of mist joined to the name's column, a ruled line, or plain words. */
 	.roles__outcome {
 		grid-column: 2 / -1;
 		margin: 0 0 var(--so-space-lg);
@@ -216,10 +178,8 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		text-wrap: pretty;
 	}
-	:where([data-numbered]) .roles__outcome { padding-inline-start: calc(var(--roles-disc) / 2 + var(--so-space-lg)); }
 	:where([data-outcome='band']) .roles__outcome { background: var(--roles-fill); }
 	:where([data-outcome='line']) .roles__outcome { margin-inline-start: var(--so-space-lg); padding-inline-start: 0; border-block-start: 1px solid var(--roles-rule); }
-	:where([data-numbered][data-outcome='line']) .roles__outcome { margin-inline-start: calc(var(--roles-disc) / 2 + var(--so-space-lg)); }
 	:where([data-outcome='plain']) .roles__outcome { padding-block-start: 0; }
 
 	/* Compact rows: tighter, the name at body size. */
@@ -232,20 +192,16 @@
 	:where(.roles--layout-stacked) .roles__stage { grid-template-columns: var(--roles-name) minmax(0, 1fr); }
 	:where(.roles--layout-stacked) .roles__side--first { grid-column: 2; grid-row: 1; padding-block-end: 0; }
 	:where(.roles--layout-stacked) .roles__side--second { grid-column: 2; grid-row: 2; padding-inline-start: var(--so-space-lg); }
-	:where(.roles--layout-stacked[data-numbered]) .roles__side--second { padding-inline-start: calc(var(--roles-disc) / 2 + var(--so-space-lg)); }
 	:where(.roles--layout-stacked) .roles__title { grid-row: 1 / span 2; }
 	:where(.roles--layout-stacked) .roles__label { display: block; }
 
 	.roles__next { margin-block-start: var(--so-space-2xl); }
 
-	/* On a phone each stage's name is a band of mist, its number on the band's lower edge, the tasks named under it. */
 	@media (max-width: 767.98px) {
 		.roles__labels { display: none; }
-		.roles__list::before { content: none; }
 		.roles__stage { display: block; border-block-end: 0; margin-block-end: var(--so-space-xl); }
 		.roles__tasks { display: block; }
-		.roles__title { padding: var(--so-space-md); background: var(--roles-fill); }
-		:where([data-numbered]) .roles__title { min-height: calc(var(--roles-disc) + 2 * var(--so-space-sm)); padding-inline-end: calc(var(--roles-disc) + var(--so-space-lg)); }
+		.roles__title { padding-block: var(--so-space-md); border-block-start: 2px solid currentColor; }
 		.roles__side { padding-block: var(--so-space-md) 0; padding-inline: 0; }
 		:where([data-numbered]) .roles__side--first { padding-inline-start: 0; }
 		:where(.roles--layout-stacked[data-numbered]) .roles__side--second { padding-inline-start: 0; }
@@ -254,6 +210,5 @@
 		:where([data-numbered]) .roles__outcome { padding-inline-start: 0; }
 		:where([data-outcome='band']) .roles__outcome { padding-inline: var(--so-space-md); }
 		:where([data-outcome='line'], [data-numbered][data-outcome='line']) .roles__outcome { margin-inline-start: 0; padding-block-start: var(--so-space-sm); }
-		:where([data-numbered]) .roles__stage::after { inset-block-start: var(--so-space-sm); inset-inline: auto var(--so-space-sm); box-shadow: none; }
 	}
 </style>

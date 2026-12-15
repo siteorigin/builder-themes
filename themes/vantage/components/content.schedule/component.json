@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "A timetable: each day's name over a rule, then its items as rows, the time in tabular figures on a column of mist and the title, details and place beside it, with a button after them.",
+	"description": "A timetable with a heading for each day and aligned times and descriptions.",
 	"category": "content",
 	"tags": [
 		"schedule",

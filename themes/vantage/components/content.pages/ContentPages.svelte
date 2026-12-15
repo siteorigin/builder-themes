@@ -1,16 +1,4 @@
 <script>
-	/**
-	 * Page list, in Vantage's language: the pages of this site the author chose, in their order. The Directory sets
-	 * each as a row, its name (and category) on a continuous column of mist and its description on the page's ground,
-	 * a small circular picture on the edge between the two when there is one. The column layouts set plain cards: the
-	 * picture square-cornered across the column, or a 2 px rule where there is none. First page large opens with the
-	 * first page beside a panel of mist, and the Picture list sets a small picture beside each page's words over a
-	 * hairline. Studio fills each card from its page unless the card has its own; the whole card answers to its link.
-	 *
-	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter
-	 * buttons above them shows one category at a time: the cards of the others stay in the page with `so-state-off`,
-	 * which the theme hides while scripts run, and the buttons wait for the page's script.
-	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
 	import { rememberSearch } from '../runtime/search-history.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
@@ -58,7 +46,7 @@
 	const sizes = $derived(
 		variant_layout === 'directory' ? '6rem' : variant_layout === 'rows' ? '(min-width: 768px) 14rem, 30vw' : variant_layout === 'four-columns' ? '(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw' : variant_layout === 'two-columns' ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
 	);
-	/** A directory with any circle keeps room for one on every row, so the words beside them line up. */
+
 	const marked = $derived(variant_layout === 'directory' && cards.some((item) => pictured(item)));
 	/** First page large: the first card the filter shows. */
 	const first = $derived(cards.find((item) => active === null || filterKey(item.group) === active));
@@ -165,13 +153,11 @@
 </section>
 
 <style>
-	/* Each tone paints its ground; the directory's column is mist on white, white on mist, a lighter charcoal on charcoal. */
+
 	.page-list {
 		--pages-ground: var(--so-color-background);
 		--pages-column: var(--so-color-surface-alt);
 		--pages-rule: var(--so-color-border);
-		--pages-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
-		--pages-ring: var(--so-space-detail-ring, 6px);
 		--pages-ratio: 4 / 3;
 		background-color: var(--pages-ground);
 		color: var(--so-color-text);
@@ -237,7 +223,6 @@
 	}
 	:where(.page-list--layout-default, .page-list--layout-two-columns, .page-list--layout-four-columns, .page-list--layout-feature) .page-list__card:where(.page-list__card--bare) { padding-block-start: var(--so-space-md); border-block-start: 2px solid currentColor; }
 
-	/* First page large: across the row, its picture beside its words on a panel of mist. */
 	:where(.page-list--layout-feature) .page-list__item:where(.page-list__item--first) { grid-column: 1 / -1; }
 	:where(.page-list__item--first) .page-list__card { gap: 0; }
 	:where(.page-list__item--first) .page-list__name, :where(.page-list__item--first) .page-list__body { padding-inline: var(--so-space-xl); background: var(--pages-column); }
@@ -277,52 +262,9 @@
 		:where(.page-list--layout-rows) .page-list__frame { grid-row: auto; }
 	}
 
-	/* Directory: the name on a continuous column of mist, the words beside it, the circle on the edge between. */
-	:where(.page-list--layout-directory) .page-list__card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; }
-	:where(.page-list--layout-directory) .page-list__name {
-		grid-column: 1 / span var(--pages-split);
-		grid-row: 1;
-		justify-content: center;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		background: var(--pages-column);
-	}
-	:where(.page-list--layout-directory) .page-list__body {
-		grid-column: calc(var(--pages-split) + 1) / -1;
-		grid-row: 1;
-		display: flex;
-		align-items: center;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg) 0;
-		border-block-end: 1px solid var(--pages-rule);
-	}
-	:where(.page-list--layout-directory .page-list__item:last-child) .page-list__body { border-block-end-color: transparent; }
-	/* A name with no words beside it still draws its hairline across the row. */
-	:where(.page-list--layout-directory) .page-list__card:where(:not(:has(.page-list__body)))::after { content: ''; grid-column: calc(var(--pages-split) + 1) / -1; grid-row: 1; border-block-end: 1px solid var(--pages-rule); }
-	:where(.page-list--layout-directory) .page-list__name { position: relative; }
-	:where(.page-list--layout-directory) .page-list__frame {
-		position: absolute;
-		z-index: 1;
-		inset-block-start: 50%;
-		inset-inline-end: calc(var(--pages-disc) / -2);
-		width: var(--pages-disc);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		translate: 0 -50%;
-		box-shadow: 0 0 0 var(--pages-ring) var(--pages-ground);
-	}
-	:where(.page-list--layout-directory) :global(.page-list__image) { height: 100%; aspect-ratio: 1; }
-	:where(.page-list--marked) .page-list__name { min-height: calc(var(--pages-disc) + 2 * var(--so-space-md)); padding-inline-end: calc(var(--pages-disc) / 2 + var(--so-space-md)); }
-	:where(.page-list--marked) .page-list__body { padding-inline-start: calc(var(--pages-disc) / 2 + var(--so-space-lg)); }
-	@media (max-width: 767.98px) {
-		/* On a phone the name is a band of mist, the circle on its lower edge at the end, the words under it. */
-		:where(.page-list--layout-directory) .page-list__card { grid-template-columns: minmax(0, 1fr); }
-		:where(.page-list--layout-directory) .page-list__name { grid-column: 1; padding: var(--so-space-md); }
-		:where(.page-list--layout-directory) .page-list__body { grid-column: 1; grid-row: 2; padding-block: var(--so-space-sm) var(--so-space-lg); padding-inline: var(--so-space-md); }
-		:where(.page-list--layout-directory) .page-list__card:where(:not(:has(.page-list__body)))::after { grid-column: 1; grid-row: 2; }
-		:where(.page-list--layout-directory) .page-list__frame { inset-block-start: 100%; inset-inline-end: var(--so-space-md); }
-		:where(.page-list--marked) .page-list__name { min-height: calc(var(--pages-disc) * 0.75); padding-inline-end: calc(var(--pages-disc) + var(--so-space-lg)); }
-		:where(.page-list--layout-directory .page-list__card:not(.page-list__card--bare)) > .page-list__body { padding-block-start: calc(var(--pages-disc) / 2 + var(--so-space-xs)); }
-		:where(.page-list--marked) .page-list__body { padding-inline-start: var(--so-space-md); }
+	:where(.page-list--layout-directory) .page-list__card { display: grid; align-items: start; gap: var(--so-space-md) var(--so-space-xl); border-block-start: 1px solid var(--pages-rule); padding-block: var(--so-space-lg); }
+	:where(.page-list--layout-directory) .page-list__frame { width: 7rem; aspect-ratio: 1; }
+	@media (min-width: 768px) {
+		:where(.page-list--layout-directory) .page-list__card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 	}
 </style>

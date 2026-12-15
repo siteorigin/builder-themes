@@ -1,15 +1,4 @@
 <script>
-	/**
-	 * Vantage's events: a list of dated activities to filter by kind, each with its booking link. In the Date list each
-	 * event is a row of a directory: its date and time on a continuous column of mist, a small circle on the column's
-	 * edge holding the event's picture (none without one), and what it
-	 * is, where and what it costs on the page's ground. Photo columns sets each event under its picture, the date disc
-	 * crossing the picture's foot; Short rows keeps to ruled lines with no circle.
-	 *
-	 * The disc is drawn only on a poster, from a date that names a day's number and a month ("Sat 14 March", "June 3"),
-	 * over its picture; the date itself is always written out. In the list an event without a picture has no circle: its
-	 * date, set large in the column, is the fact, so the circle is kept for a real close view.
-	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
 	import { rememberSearch } from '../runtime/search-history.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
@@ -39,14 +28,6 @@
 	} = $props();
 
 	const text = visitorText();
-	/** A date's day number and the first three letters of its month, for the disc; none when it names no such pair. */
-	const leaf = (date) => {
-		const words = String(date ?? '').trim();
-		const day = /(?<!\p{Nd})(\p{Nd}{1,2})(?!\p{Nd})/u.exec(words);
-		if (!day) return null;
-		const month = words.slice(day.index + day[0].length).match(/\p{L}{3,}/u)?.[0] ?? words.slice(0, day.index).match(/\p{L}{3,}(?=\P{L}*$)/u)?.[0];
-		return month ? { day: day[1], month: Array.from(month).slice(0, 3).join('') } : null;
-	};
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const entries = $derived((events ?? []).filter((item) => has(item.title) || so_editing));
 	const categories = $derived(showFilters ? filterCategories(entries, 'group') : []);
@@ -102,21 +83,17 @@
 				{#each events as item (item.id)}
 					{#if has(item.title) || so_editing}
 						{@const pictured = showImages && has(item.image)}
-						{@const disc = variant_layout === 'posters' ? leaf(item.date) : null}
-						<li class={['events__event', active !== null && filterKey(item.group) !== active && 'so-state-off', (pictured || disc) && 'events__event--marked', so_o?.event, so_oi?.[item.id]?.event]}>
-							{#if has(item.date) || has(item.time) || pictured || disc}
+						<li class={['events__event', active !== null && filterKey(item.group) !== active && 'so-state-off', (pictured) && 'events__event--marked', so_o?.event, so_oi?.[item.id]?.event]}>
+							{#if has(item.date) || has(item.time) || pictured}
 								<div class="events__when">
 									{#if has(item.date)}<p class={['events__date', so_o?.date, so_oi?.[item.id]?.date]} data-so-text={so_text?.('events.date', item.id)}>{item.date}</p>{/if}
 									{#if has(item.time)}<p class={['events__time', so_o?.time, so_oi?.[item.id]?.time]} data-so-text={so_text?.('events.time', item.id)}><bdi>{item.time}</bdi></p>{/if}
-									{#if pictured || disc}
+									{#if pictured}
 										<div class={['events__mark', pictured && 'events__mark--pictured']}>
 											{#if pictured}
 												<div class={['events__frame', so_o?.frame, so_oi?.[item.id]?.frame]}>
 													<SoImage image={item.image} eager={so_eager} sizes={variant_layout === 'posters' ? 'auto, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw' : '6rem'} class={['events__image', so_o?.image, so_oi?.[item.id]?.image]} />
 												</div>
-											{/if}
-											{#if disc}
-												<p class="events__leaf" aria-hidden="true"><span class="events__leaf-day">{disc.day}</span><span class="events__leaf-month">{disc.month}</span></p>
 											{/if}
 										</div>
 									{/if}
@@ -152,10 +129,6 @@
 		--events-column: var(--so-color-surface-alt);
 		--events-rule: var(--so-color-border);
 		--events-quiet: var(--so-color-muted);
-		--events-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
-		--events-ring: var(--so-space-detail-ring, 6px);
-		--events-disc-fill: var(--so-color-disc, var(--so-color-inverse));
-		--events-disc-text: var(--so-color-on-disc, var(--so-color-on-inverse));
 		background-color: var(--events-ground);
 		color: var(--so-color-text);
 		padding-block: var(--so-space-section);
@@ -166,8 +139,6 @@
 		--events-column: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		--events-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 		--events-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
-		--events-disc-fill: var(--so-color-accent);
-		--events-disc-text: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 	.events__inner {
@@ -205,66 +176,16 @@
 	.events__cost { margin: 0; font-family: var(--so-font-figures, var(--so-font-body)); font-variant-numeric: tabular-nums lining-nums; font-weight: var(--so-text-button-weight); }
 	:global(.events__action) { margin-block-start: var(--so-space-2xs); }
 
-	/* The circle: the event's picture, or its day and month in an ink disc, ringed in the section's ground. */
 	.events__mark { position: relative; }
 	.events__frame { overflow: hidden; margin: 0; }
 	:global(.events__image) { display: block; width: 100%; height: 100%; object-fit: cover; }
-	.events__leaf {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		width: var(--events-disc);
-		aspect-ratio: 1;
-		margin: 0;
-		border-radius: 50%;
-		background: var(--events-disc-fill);
-		color: var(--events-disc-text);
-		box-shadow: 0 0 0 var(--events-ring) var(--events-ground);
-		line-height: 1;
-		text-align: center;
+	:where(.events--layout-default) .events__event { display: grid; align-items: start; gap: var(--so-space-md); border-block-start: 1px solid var(--events-rule); padding-block: var(--so-space-lg); }
+	:where(.events--layout-default) .events__frame { width: 6rem; aspect-ratio: 1; margin-block-start: var(--so-space-sm); }
+	@media (min-width: 768px) {
+		:where(.events--layout-default) .events__event { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); }
+		:where(.events--layout-default) .events__description { grid-column: 2; }
+		:where(.events--layout-default) .events__description:where(:last-child) { grid-column-end: -1; }
 	}
-	.events__leaf-day { font-family: var(--so-font-figures, var(--so-font-body)); font-size: calc(var(--events-disc) * 0.36); font-variant-numeric: tabular-nums lining-nums; font-weight: var(--so-text-turn-weight, 750); letter-spacing: 0; }
-	.events__leaf-month { margin-block-start: calc(var(--events-disc) * 0.03); font-size: calc(var(--events-disc) * 0.16); font-weight: var(--so-text-button-weight); }
-
-	/* Date list: one row per event, its date's column of mist, the circle on its edge, the rest on the page's ground. */
-	:where(.events--layout-default) .events__event { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-	:where(.events--layout-default) .events__when {
-		position: relative;
-		grid-column: 1 / span var(--events-split);
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: var(--so-space-2xs);
-		min-height: calc(var(--events-disc) + 2 * var(--so-space-md));
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		background: var(--events-column);
-	}
-	:where(.events--layout-default .events__event--marked) .events__when { padding-inline-end: calc(var(--events-disc) / 2 + var(--so-space-md)); }
-	:where(.events--layout-default) .events__mark { position: absolute; z-index: 1; inset-block-start: 50%; inset-inline-end: calc(var(--events-disc) / -2); translate: 0 -50%; }
-	:where(.events--layout-default) .events__frame { width: var(--events-disc); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 var(--events-ring) var(--events-ground); }
-	:where(.events--layout-default .events__mark--pictured) > .events__leaf { display: none; }
-	:where(.events--layout-default) :is(.events__description, .events__booking) { padding-block: var(--so-space-lg); border-block-end: 1px solid var(--events-rule); }
-	:where(.events--layout-default) .events__description { grid-column: calc(var(--events-split) + 1) / span 6; justify-content: center; padding-inline: var(--so-space-xl) var(--so-space-lg); }
-	:where(.events--layout-default .events__event--marked) .events__description { padding-inline-start: calc(var(--events-disc) / 2 + var(--so-space-xl)); }
-	:where(.events--layout-default .events__event:not(:has(.events__booking))) .events__description { grid-column-end: -1; }
-	:where(.events--layout-default) .events__booking { grid-column: calc(var(--events-split) + 7) / -1; justify-content: center; }
-	:where(.events--layout-default .events__event:last-child) > :is(.events__description, .events__booking) { border-block-end-color: transparent; }
-	@media (max-width: 1023.98px) {
-		:where(.events--layout-default) .events__event { grid-template-columns: minmax(0, 1fr); }
-		:where(.events--layout-default) :is(.events__when, .events__description, .events__booking) { grid-column: 1; }
-		:where(.events--layout-default) .events__when { min-height: calc(var(--events-disc) * 0.8); padding-block: var(--so-space-md); padding-inline: var(--so-space-md); }
-		:where(.events--layout-default .events__event--marked) .events__when { padding-inline-end: calc(var(--events-disc) + var(--so-space-lg)); }
-		:where(.events--layout-default) .events__mark { inset-block-start: 100%; inset-inline-end: var(--so-space-md); }
-		:where(.events--layout-default) :is(.events__description, .events__booking) { padding-inline: var(--so-space-md); border-block-end: 0; }
-		:where(.events--layout-default) .events__description { padding-block: var(--so-space-md) 0; }
-		:where(.events--layout-default .events__event--marked) .events__description { padding-block-start: calc(var(--events-disc) / 2 + var(--so-space-xs)); padding-inline-start: var(--so-space-md); }
-		:where(.events--layout-default) .events__booking { padding-block: var(--so-space-sm) var(--so-space-xl); }
-		:where(.events--layout-default .events__event:not(:has(.events__booking))) .events__description { padding-block-end: var(--so-space-xl); }
-	}
-
-	/* Photo columns: each event under its picture, the date disc crossing the picture's foot. */
 	:where(.events--layout-posters) .events__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--so-space-2xl) var(--so-grid-gutter); }
 	@media (min-width: 1024px) {
 		:where(.events--layout-posters) .events__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -272,15 +193,12 @@
 	:where(.events--layout-posters) .events__event { display: flex; flex-direction: column; gap: var(--so-space-sm); }
 	:where(.events--layout-posters) .events__when { display: flex; flex-direction: column; gap: var(--so-space-2xs); }
 	:where(.events--layout-posters) .events__mark { order: -1; margin-block-end: var(--so-space-xs); }
-	:where(.events--layout-posters) .events__mark--pictured { margin-block-end: calc(var(--events-disc) / 2 + var(--so-space-xs)); }
 	:where(.events--layout-posters) .events__frame { aspect-ratio: 1; border-radius: var(--so-radius-picture, 0); }
 	:where(.events--shape-landscape.events--layout-posters) .events__frame { aspect-ratio: 4 / 3; }
 	:where(.events--shape-portrait.events--layout-posters) .events__frame { aspect-ratio: 4 / 5; }
-	:where(.events--layout-posters .events__mark--pictured) > .events__leaf { position: absolute; inset-block-end: calc(var(--events-disc) / -2); inset-inline-start: var(--so-space-md); }
 	:where(.events--layout-posters) .events__event:where(:not(:has(.events__mark--pictured))) { padding-block-start: var(--so-space-md); border-block-start: 2px solid currentColor; }
 	:where(.events--layout-posters) .events__booking { margin-block-start: auto; padding-block-start: var(--so-space-xs); }
 
-	/* Short rows: date, what and where on one ruled line each, no circle. */
 	:where(.events--layout-compact) .events__list { border-block-start: 1px solid var(--events-rule); }
 	:where(.events--layout-compact) .events__event { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); row-gap: var(--so-space-xs); padding-block: var(--so-space-md); border-block-end: 1px solid var(--events-rule); }
 	:where(.events--layout-compact) .events__mark { display: none; }

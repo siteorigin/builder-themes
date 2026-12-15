@@ -1,10 +1,4 @@
 <script>
-	/**
-	 * Vantage's people. In the grids each person is a plain card: a square-cornered portrait (or a circle), the name,
-	 * the role and a short bio, under no box. The Ruled directory sets them as Services does its offers: the name and
-	 * role on a continuous column of mist, the bio on the page's ground, and the portrait a small circle on the edge
-	 * between the two; without a portrait the circle is left out and its space closes.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -78,8 +72,6 @@
 		--team-ground: var(--so-color-background);
 		--team-column: var(--so-color-surface-alt);
 		--team-rule: var(--so-color-border);
-		--team-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
-		--team-ring: var(--so-space-detail-ring, 6px);
 		padding-block: var(--so-space-section);
 		align-content: center;
 		background-color: var(--team-ground);
@@ -125,7 +117,6 @@
 	.team__bio { margin: 0; max-width: 34em; text-wrap: pretty; }
 	:global(.team__portrait) { display: block; width: 100%; object-fit: cover; border-radius: var(--so-radius-picture, 0); }
 
-	/* The grids: plain cards under no box, the portrait across the card, square-cornered or a circle. */
 	:where(.team--layout-default, .team--layout-two-columns, .team--layout-four-columns) .team__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -156,48 +147,9 @@
 		:where(.team--layout-two-columns) .team__member:where(:not(:has(.team__portrait))) { display: flex; }
 	}
 
-	/*
-	 * Ruled directory: one row a person, the name and role on a continuous column of mist, the bio on the ground,
-	 * the portrait a small circle on the edge between them.
-	 */
-	:where(.team--layout-directory) .team__member { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; }
-	:where(.team--layout-directory) .team__id {
-		grid-column: 1 / span 4;
-		justify-content: center;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg) calc(var(--team-disc) / 2 + var(--so-space-md));
-		background: var(--team-column);
-	}
-	:where(.team--layout-directory) :global(.team__portrait) {
-		position: absolute;
-		z-index: 1;
-		inset-block-start: 50%;
-		inset-inline-end: calc(var(--team-disc) / -2);
-		width: var(--team-disc);
-		aspect-ratio: 1;
-		translate: 0 -50%;
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--team-ring) var(--team-ground);
-	}
-	:where(.team--layout-directory) .team__bio {
-		grid-column: 5 / -1;
-		align-self: stretch;
-		display: flex;
-		align-items: center;
-		max-width: none;
-		padding-block: var(--so-space-lg);
-		padding-inline: calc(var(--team-disc) / 2 + var(--so-space-lg)) 0;
-		border-block-end: 1px solid var(--team-rule);
-	}
-	:where(.team--layout-directory .team__member:last-child) > .team__bio { border-block-end-color: transparent; }
-	/* Without a portrait the circle's space closes on both sides; without a bio the column takes the row. */
-	:where(.team--layout-directory) .team__id:where(:not(:has(.team__portrait))) { padding-inline-end: var(--so-space-lg); }
-	:where(.team--layout-directory .team__member:not(:has(.team__portrait))) > .team__bio { padding-inline-start: var(--so-space-lg); }
-	@media (max-width: 767.98px) {
-		:where(.team--layout-directory) .team__member { grid-template-columns: minmax(0, 1fr); }
-		:where(.team--layout-directory) .team__id { grid-column: 1; min-height: calc(var(--team-disc) * 0.75); padding-block: var(--so-space-md); padding-inline: var(--so-space-md) calc(var(--team-disc) + var(--so-space-lg)); }
-		:where(.team--layout-directory) :global(.team__portrait) { inset-block-start: 100%; inset-inline-end: var(--so-space-md); }
-		:where(.team--layout-directory) .team__bio { grid-column: 1; display: block; padding-block: calc(var(--team-disc) / 2 + var(--so-space-xs)) var(--so-space-xl); padding-inline: var(--so-space-md); }
-		:where(.team--layout-directory .team__member:not(:has(.team__portrait))) > .team__bio { padding-block-start: var(--so-space-md); }
+	:where(.team--layout-directory) .team__member { display: grid; gap: var(--so-space-md) var(--so-space-xl); padding-block: var(--so-space-lg); border-block-start: 1px solid currentColor; }
+	:where(.team--layout-directory) :global(.team__portrait) { width: 7rem; aspect-ratio: 1; object-fit: cover; border-radius: 0; }
+	@media (min-width: 768px) {
+		:where(.team--layout-directory) .team__member { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 	}
 </style>

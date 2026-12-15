@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A process told one step at a time: each step's number in a small disc on a rule that joins them, the open step's disc in ink, and beside the list a photograph that follows the open step and runs out to the window's edge.",
+	"description": "A process with a picture and an expandable explanation for each step.",
 	"category": "content",
 	"tags": [
 		"steps",

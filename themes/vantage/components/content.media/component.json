@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A large photograph running to the window's edge beside a heading, text, an optional list of points and up to two actions, a small close-up or fact in a circle on the picture's inner edge. The picture can come first or last, or run across the window above or below the words.",
+	"description": "A large photograph beside a heading, text, optional points and up to two actions.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -163,24 +163,6 @@
 			"group": "Picture",
 			"description": "A credit or detail below the image. Hidden until you choose a picture."
 		},
-		"detail": {
-			"type": "image",
-			"label": "Close-up in the circle",
-			"default": {
-				"assetId": null,
-				"alt": ""
-			},
-			"group": "Picture",
-			"description": "A close picture of one detail of the main picture, shown in a small circle on its edge. Leave it empty for no circle."
-		},
-		"fact": {
-			"type": "string",
-			"label": "Fact in the circle",
-			"default": "",
-			"maxLength": 12,
-			"group": "Picture",
-			"description": "A short, true fact (A5, 2 days, From 25) shown in the circle when there is no close-up."
-		},
 		"pictureFormat": {
 			"type": "enum",
 			"label": "Picture shape",
@@ -338,9 +320,7 @@
 		"points.text",
 		"actionLabel",
 		"linkLabel",
-		"caption",
-		"detail",
-		"fact"
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -443,20 +423,6 @@
 							"id": "frame",
 							"tag": "figure",
 							"children": [
-								{
-									"kind": "text",
-									"id": "detail",
-									"tag": "p",
-									"text": {
-										"$prop": "fact"
-									},
-									"when": {
-										"$prop": "fact"
-									},
-									"unless": {
-										"$prop": "detail"
-									}
-								},
 								{
 									"kind": "text",
 									"id": "caption",
@@ -642,26 +608,6 @@
 				"color"
 			],
 			"list": "points"
-		},
-		"detail": {
-			"nodeId": "detail",
-			"label": "Detail circle",
-			"styleControls": [
-				"width",
-				"background",
-				"color"
-			]
-		},
-		"detailImage": {
-			"nodeId": "detailImage",
-			"label": "Close-up",
-			"styleControls": [
-				"objectPosition",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
-			]
 		}
 	},
 	"handles": [
@@ -716,7 +662,6 @@
 		}
 	},
 	"clippedPictures": [
-		"media",
-		"detailImage"
+		"media"
 	]
 }

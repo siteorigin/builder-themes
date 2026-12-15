@@ -8,11 +8,6 @@
 				"assetId": "@media:foldwell-letterpress",
 				"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
 			},
-			"detail": {
-				"assetId": null,
-				"alt": ""
-			},
-			"detailFact": "Unit 4",
 			"address": "Unit 4, Tanner’s Yard\nKendal LA9 4HE",
 			"directionsLabel": "Get directions",
 			"directionsLink": {
@@ -205,10 +200,6 @@
 			"image": {
 				"assetId": "@media:foldwell-horizon",
 				"alt": "A row of cloth-bound books on a workshop bench"
-			},
-			"detail": {
-				"assetId": "@media:foldwell-spine",
-				"alt": "The kettle stitches on a book's spine"
 			},
 			"address": "Unit 4, Tanner’s Yard\nKendal LA9 4HE",
 			"hours": [

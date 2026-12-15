@@ -1,9 +1,4 @@
 <script>
-	/**
-	 * Vantage's quotes: plain blocks of text, each under a rule, signed with a name, a role and where it was given. A
-	 * portrait is a small circle crossing the rule at the quote's start, ringed in the section's ground; without one the
-	 * rule runs clear and the quote starts under it. A quote set large takes two columns and a larger, lighter face.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 
@@ -71,8 +66,6 @@
 <style>
 	.testimonials {
 		--testimonials-ground: var(--so-color-background);
-		--testimonials-disc: calc(var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem)) * 0.8);
-		--testimonials-ring: var(--so-space-detail-ring, 6px);
 		padding-block: var(--so-space-section);
 		align-content: center;
 		background-color: var(--testimonials-ground);
@@ -106,9 +99,6 @@
 		padding: 0;
 		list-style: none;
 	}
-	/* With portraits, room above each rule for the half of a circle that rises over it, and the words of every quote
-	   start at the same depth under their rules. */
-	.testimonials__grid:where(:has(.testimonials__card--portrait)) { row-gap: calc(var(--so-space-2xl) + var(--testimonials-disc) / 2); padding-block-start: calc(var(--testimonials-disc) / 2); }
 	@media (min-width: 768px) {
 		.testimonials__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
@@ -117,7 +107,6 @@
 		.testimonials__card:where(.testimonials__card--featured) { grid-column: span 2; }
 	}
 
-	/* A quote: the rule above it, the portrait crossing the rule, the words, then who said it. */
 	.testimonials__card {
 		display: flex;
 		flex-direction: column;
@@ -125,17 +114,12 @@
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 2px solid currentColor;
 	}
-	:where(.testimonials__grid:has(.testimonials__card--portrait)) .testimonials__card { padding-block-start: calc(var(--testimonials-disc) / 2 + var(--so-space-md)); }
-	.testimonials__card:where(.testimonials__card--portrait) { padding-block-start: 0; }
 	:global(.testimonials__portrait) {
 		order: -1;
 		display: block;
 		flex: none;
-		width: var(--testimonials-disc);
+		width: 5rem; margin-block-end: var(--so-space-md);
 		aspect-ratio: 1;
-		margin-block: calc(var(--testimonials-disc) / -2 - 1px) var(--so-space-md);
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--testimonials-ring) var(--testimonials-ground);
 		object-fit: cover;
 	}
 	.testimonials__blockquote { margin: 0 0 var(--so-space-lg); }

@@ -1,13 +1,4 @@
 <script>
-	/**
-	 * Vantage's visit: where the business is and when it is open. The place comes first: a picture of the front or the
-	 * way in, square-cornered, with a small circle on its lower edge holding a close detail (the sign on the door) or,
-	 * without one, an ink disc with a short fact ("Unit 4"); then the address large, the directions link and how to
-	 * arrive, and a map or entrance placed in the slot. The hours follow as a ruled directory: each day on a continuous
-	 * column of mist, its times in tabular figures beside it, a note under them; then a notice and the action.
-	 *
-	 * With no picture the circle is left out and the address leads; with no detail and no fact, the picture stands alone.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -18,8 +9,6 @@
 		headingLevel = 'h2',
 		lead = '',
 		image = { assetId: null, alt: '' },
-		detail = { assetId: null, alt: '' },
-		detailFact = '',
 		address = '4 Mill Lane\nRiverside',
 		directionsLabel = '',
 		directionsLink = null,
@@ -49,8 +38,6 @@
 	const booking = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const pictured = $derived(has(image));
-	const detailed = $derived(pictured && has(detail));
-	const fact = $derived(pictured && !detailed && has(detailFact));
 </script>
 
 <section
@@ -70,17 +57,10 @@
 					</div>
 				{/if}
 				{#if pictured}
-					<div class={['visit__figure', (detailed || fact) && 'visit__figure--detailed']}>
+					<div class={['visit__figure']}>
 						<div class="visit__frame">
 							<SoImage {image} eager={so_eager} sizes="auto, (min-width: 1024px) 50vw, 100vw" class={['visit__image', so_o?.picture]} />
 						</div>
-						{#if detailed}
-							<div class="visit__detail">
-								<SoImage image={detail} sizes="6rem" class="visit__detail-image" />
-							</div>
-						{:else if fact}
-							<p data-so-text={so_text?.('detailFact')} class="visit__detail visit__detail--fact">{detailFact}</p>
-						{/if}
 					</div>
 				{/if}
 				{#if has(address) || directions}
@@ -142,8 +122,6 @@
 		--visit-column: var(--so-color-surface-alt);
 		--visit-rule: var(--so-color-border);
 		--visit-quiet: var(--so-color-muted);
-		--visit-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
-		--visit-ring: var(--so-space-detail-ring, 6px);
 		--visit-row: var(--so-space-md);
 		background-color: var(--visit-ground);
 		color: var(--so-color-text);
@@ -176,55 +154,25 @@
 		:where(.visit--layout-default, .visit--layout-hours-first) :where(.visit__inner) > :only-child { grid-column: 1 / -1; }
 	}
 
-	/* The place: the introduction, the picture with its circle, the address and the way there. */
 	.visit__place { display: flex; flex-direction: column; gap: var(--so-space-lg); min-width: 0; }
 	.visit__intro { display: flex; flex-direction: column; gap: var(--so-space-sm); }
 	.visit__eyebrow { margin: 0; color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	.visit__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.visit__lead { margin: 0; max-width: 30em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 	.visit__figure { position: relative; margin-block-start: var(--so-space-xs); }
-	.visit__figure:where(.visit__figure--detailed) { margin-block-end: calc(var(--visit-disc) / 2 - var(--so-space-xs)); }
-	.visit__frame { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--so-radius-picture, 0); background: var(--visit-column); }
+	.visit__frame { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--so-radius-picture, 0); }
 	:global(.visit__image) { display: block; width: 100%; height: 100%; object-fit: cover; }
-	.visit__detail {
-		position: absolute;
-		inset-block-end: calc(var(--visit-disc) / -2);
-		inset-inline-end: var(--so-space-lg);
-		display: grid;
-		place-items: center;
-		width: var(--visit-disc);
-		aspect-ratio: 1;
-		margin: 0;
-		overflow: hidden;
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--visit-ring) var(--visit-ground);
-	}
-	:global(.visit__detail-image) { display: block; width: 100%; height: 100%; object-fit: cover; }
-	.visit__detail:where(.visit__detail--fact) {
-		padding: calc(var(--visit-disc) * 0.12);
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
-		font-family: var(--so-font-display);
-		font-size: calc(var(--visit-disc) * 0.2);
-		font-weight: var(--so-text-turn-weight, 750);
-		line-height: 1;
-		letter-spacing: var(--so-text-h3-tracking);
-		text-align: center;
-		overflow-wrap: anywhere;
-	}
-	:where(.visit--tone-inverse) .visit__detail--fact { background: var(--so-color-accent); color: var(--so-color-inverse); }
 	.visit__where { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-xs); }
 	.visit__address { margin: 0; max-width: 22em; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); white-space: pre-line; overflow-wrap: anywhere; }
 	.visit__access { margin: 0; max-width: 34em; color: var(--visit-quiet); white-space: pre-line; text-wrap: pretty; }
 	.visit__location { min-width: 0; }
 
-	/* The hours: each day on a column of mist, its times in figures beside it, a hairline between rows. */
 	.visit__schedule { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-lg); min-width: 0; }
 	.visit__hours { align-self: stretch; min-width: 0; }
 	.visit__title { margin: 0 0 var(--so-space-md); font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); }
 	.visit__ledger { margin: 0; padding: 0; list-style: none; }
 	.visit__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-width: 0; }
-	.visit__day-cell { padding-block: var(--visit-row); padding-inline: var(--so-space-md); background: var(--visit-column); }
+	.visit__day-cell { padding-block: var(--visit-row); padding-inline: var(--so-space-md); }
 	.visit__day { margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
 	.visit__times { min-width: 0; padding-block: var(--visit-row); padding-inline: var(--so-space-lg) 0; border-block-end: 1px solid var(--visit-rule); }
 	:where(.visit__row:last-child) > .visit__times { border-block-end-color: transparent; }

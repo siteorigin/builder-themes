@@ -2,7 +2,7 @@
 	"componentId": "content.events",
 	"contractVersion": 1,
 	"name": "Events and classes",
-	"description": "Dated events to filter by kind: each a row with its date and time on a column of mist, a small circle on the edge holding its picture or its day and month, and what, where and how much beside it. Or under its picture in photo columns, or as short ruled rows.",
+	"description": "A list of events with dates, times, pictures, filters and booking links.",
 	"category": "content",
 	"tags": [
 		"events",

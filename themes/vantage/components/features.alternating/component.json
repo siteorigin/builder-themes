@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "Offers told in pictures, one row each: the words beside a photograph that runs out to the window's edge, alternating sides or on one side, with a small close-up or fact in a circle on the picture's inner edge.",
+	"description": "A photograph and description for each offer, alternating sides or on one side.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -111,22 +111,6 @@
 						"alt": ""
 					}
 				},
-				"detail": {
-					"type": "image",
-					"label": "Close-up in the circle",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					},
-					"description": "A close picture of one detail of the row's picture, shown in a small circle on its edge. Leave it empty for no circle."
-				},
-				"fact": {
-					"type": "string",
-					"label": "Fact in the circle",
-					"default": "",
-					"maxLength": 12,
-					"description": "A short, true fact (A5, 2 days, From 25) shown in the circle when there is no close-up."
-				},
 				"side": {
 					"type": "enum",
 					"label": "Picture side",
@@ -185,12 +169,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"caption": "",
-					"detail": {
-						"assetId": null,
-						"alt": ""
-					},
-					"fact": ""
+					"caption": ""
 				},
 				{
 					"id": "item-2",
@@ -207,12 +186,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"caption": "",
-					"detail": {
-						"assetId": null,
-						"alt": ""
-					},
-					"fact": "1 copy"
+					"caption": ""
 				},
 				{
 					"id": "item-3",
@@ -229,12 +203,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"caption": "",
-					"detail": {
-						"assetId": null,
-						"alt": ""
-					},
-					"fact": "A6"
+					"caption": ""
 				}
 			],
 			"max": 6,
@@ -253,7 +222,7 @@
 				},
 				{
 					"value": "all",
-					"label": "On a mist mount"
+					"label": "Inset"
 				},
 				{
 					"value": "plain",
@@ -313,9 +282,7 @@
 		"items.text",
 		"items.image",
 		"items.linkLabel",
-		"items.caption",
-		"items.detail",
-		"items.fact"
+		"items.caption"
 	],
 	"outline": {
 		"root": {
@@ -404,20 +371,6 @@
 											"appearance": "text",
 											"when": {
 												"$item": "linkLabel"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "rowDetail",
-											"tag": "p",
-											"text": {
-												"$item": "fact"
-											},
-											"when": {
-												"$item": "fact"
-											},
-											"unless": {
-												"$item": "detail"
 											}
 										}
 									]
@@ -595,16 +548,6 @@
 			"label": "Row eyebrow",
 			"styleControls": [
 				"textStyle",
-				"color"
-			],
-			"list": "items"
-		},
-		"rowDetail": {
-			"nodeId": "rowDetail",
-			"label": "Detail circle",
-			"styleControls": [
-				"width",
-				"background",
 				"color"
 			],
 			"list": "items"

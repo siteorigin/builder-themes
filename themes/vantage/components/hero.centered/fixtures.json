@@ -19,10 +19,6 @@
 			"image": {
 				"assetId": "@media:foldwell-horizon",
 				"alt": "A row of cloth-bound books in muted colours on a workshop bench, a sewn book block, bone folder and thread beside them"
-			},
-			"detail": {
-				"assetId": "@media:foldwell-spine",
-				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
 			}
 		}
 	},
@@ -64,7 +60,6 @@
 				"target": "https://example.com/courses"
 			},
 			"note": "Materials included in every course fee.",
-			"detailFact": "3 hrs",
 			"image": {
 				"assetId": "@media:saturday-horizon",
 				"alt": "Children and adults making pots and painting around a long table in a bright art room"
@@ -86,8 +81,7 @@
 				"type": "url",
 				"target": "https://example.com/contact"
 			},
-			"note": "Hire rates are per day.",
-			"detailFact": "1 day"
+			"note": "Hire rates are per day."
 		},
 		"variants": {
 			"tone": "inverse"

@@ -2,7 +2,7 @@
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
 	"name": "Pricing with billing switch",
-	"description": "Plans as rows of a directory with a plain Monthly and Annual switch above them: each plan's name on a column of mist, the chosen period's price in a disc on the column's edge (action blue for the recommended plan), what it includes and its action beside it. There is no checkout.",
+	"description": "Compare plans and switch between two billing periods.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -530,7 +530,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",

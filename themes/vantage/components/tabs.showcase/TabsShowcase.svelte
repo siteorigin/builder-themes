@@ -1,9 +1,5 @@
 <script>
-	/**
-	 * Vantage's tabbed showcase: the tabs are plain words on a charcoal strip, like the header's band, and the tab
-	 * chosen is a tab of the section's own ground that joins the panel under it. Each panel sets its words beside a
-	 * square-cornered picture. Each panel keeps its place in print. Only sets with two or more panels need a tab list.
-	 */
+
 	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -159,8 +155,8 @@
 	/* Each tone paints its ground; the chosen tab takes the same ground, so it reads as part of the panel under it. */
 	.tabs {
 		--tabs-ground: var(--so-color-background);
-		--tabs-strip: var(--so-color-menubar, var(--so-color-inverse));
-		--tabs-on-strip: var(--so-color-on-menubar, var(--so-color-on-inverse));
+		--tabs-strip: var(--so-color-inverse);
+		--tabs-on-strip: var(--so-color-on-inverse);
 		--tabs-ring: var(--so-color-brand);
 		align-content: center;
 		background-color: var(--tabs-ground);
@@ -187,12 +183,11 @@
 	.tabs__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.tabs__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 
-	/* The strip: plain words on charcoal, the chosen one a tab of the page's ground standing on the panel. */
 	.tabs__showcase { display: flex; flex-direction: column; row-gap: 0; }
-	.tabs__rail { background: var(--tabs-strip); color: var(--tabs-on-strip); }
+	.tabs__rail { border-block-end: 1px solid currentColor; }
 	:where(:global(:root:not(.so-js))) .tabs__rail { display: none; }
 	.tabs__list {
-		--so-surface-ink: var(--so-color-accent);
+		--so-surface-ink: currentColor;
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		display: flex;
@@ -220,19 +215,11 @@
 		transition: background-color 140ms ease;
 	}
 	@media (hover: hover) {
-		:where(.tabs__list) :global(.tabs__tab:where(:hover:not([aria-selected='true']))) { background: color-mix(in srgb, var(--tabs-on-strip) 12%, transparent); }
+		:where(.tabs__list) :global(.tabs__tab:where(:hover:not([aria-selected='true']))) { background: color-mix(in srgb, currentColor 9%, transparent); }
 	}
 	:where(.tabs__list) :global(.tabs__tab:where([aria-selected='true'])) {
-		--so-surface-ink: var(--tabs-ground);
-		--so-surface-ink-secondary: initial;
-		--so-surface-ink-secondary-edge: initial;
-		background: var(--tabs-ground);
+		box-shadow: inset 0 -4px currentColor;
 	}
-	/* The base stylesheet gives a chosen tab its row's colour; the words take the panel's ink instead. */
-	.tabs__label:where(.tabs__label--current), :where(.tabs__list) :global(.tabs__icon--current) { color: var(--so-color-text); }
-	:where(.tabs--tone-inverse) .tabs__label--current, :where(.tabs--tone-inverse) :global(.tabs__icon--current) { color: var(--so-color-on-inverse); }
-	/* The chosen tab's own ring, inside it: the strip's ring colour would vanish on its ground. */
-	:where(.tabs__list) :global(.tabs__tab:where([aria-selected='true']:focus-visible)) { box-shadow: inset 0 0 0 2px var(--tabs-ring); }
 	.tabs__label { min-width: 0; overflow-wrap: anywhere; }
 
 	/* The panel: its words beside a square-cornered picture, on the section's own ground. */

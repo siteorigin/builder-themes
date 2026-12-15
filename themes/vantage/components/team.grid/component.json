@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio: plain cards in a grid, or a ruled directory with each name on a column of mist and the portrait a small circle on its edge.",
+	"description": "Portraits, names, roles and biographies in columns or a ruled directory.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -95,7 +95,7 @@
 					"value": "round"
 				}
 			],
-			"description": "Applies to all photos in the grids. The Ruled directory always shows each portrait as a small circle on the edge of the name column. Choose Original proportions for uncropped portraits."
+			"description": "Applies to the grids. The directory uses a square portrait."
 		},
 		"people": {
 			"type": "list",

@@ -1,14 +1,5 @@
 <script>
-	/**
-	 * Vantage's before and after: two square-cornered pictures of the same view, one over the other, and a seam the
-	 * visitor drags (or taps along, or moves with the arrow keys) to show more of either. The seam carries a small ink
-	 * disc on the edge between the two views, ringed in the section's ground: the theme's detail circle as the handle.
-	 * Under the pictures each view's label and caption sit in their own column. Side by side and One above the other
-	 * show both pictures whole; Slider beside text sets the introduction in a column beside the comparison.
-	 *
-	 * The comparison is a native range input stretched over the pictures, so it works with a pointer, touch and the
-	 * keyboard. Without the page's script the two pictures simply show one after the other with their notes.
-	 */
+
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import { visitorText } from '../runtime/visitor-text.js';
@@ -124,7 +115,7 @@
 		--compare-ground: var(--so-color-background);
 		--compare-empty: var(--so-color-surface-alt);
 		--compare-rule: var(--so-color-border);
-		--compare-handle: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
+		--compare-handle: 3.5rem;
 		background-color: var(--compare-ground);
 		color: var(--so-color-text);
 		padding-block: var(--so-space-section);
@@ -222,7 +213,7 @@
 		margin-inline-start: -1px;
 		background: var(--compare-color, var(--so-color-accent));
 	}
-	/* The handle: a small ink disc on the seam, ringed in the section's ground. */
+
 	.compare__handle {
 		position: absolute;
 		inset-block-start: 50%;
@@ -232,15 +223,15 @@
 		width: calc(var(--compare-handle) * 0.6);
 		aspect-ratio: 1;
 		translate: -50% -50%;
-		border-radius: 50%;
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
-		box-shadow: 0 0 0 var(--so-space-detail-ring, 6px) var(--compare-ground);
+		border-radius: 0;
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		box-shadow: 0 0 0 3px var(--compare-ground);
 	}
 	.compare__handle:where(:dir(rtl)) { translate: 50% -50%; }
 	:where(.compare--tone-inverse) .compare__handle { background: var(--so-color-accent); color: var(--so-color-inverse); }
 	:where(.compare__handle) svg { display: block; width: 1.25rem; height: 1.25rem; }
-	:where(.compare__slider:has(:focus-visible)) .compare__handle { outline: 2px solid var(--so-color-focus); outline-offset: calc(var(--so-space-detail-ring, 6px) + 2px); }
+	:where(.compare__slider:has(:focus-visible)) .compare__handle { outline: 2px solid var(--so-color-focus); outline-offset: calc(3px + 2px); }
 	:where(.compare--tone-inverse .compare__slider:has(:focus-visible)) .compare__handle { outline-color: var(--so-color-accent); }
 	@media (forced-colors: active) {
 		:where(.compare__slider:has(:focus-visible)) .compare__handle { outline-color: Highlight; }

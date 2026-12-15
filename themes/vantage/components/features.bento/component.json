@@ -278,7 +278,7 @@
 					"value": "brand"
 				}
 			],
-			"description": "Dark sets the featured tile on charcoal (on a dark section, on the page's light ground)."
+			"description": "Dark sets the featured tile on the inverse ground (on a dark section, on the page's light ground)."
 		},
 		"picturePosition": {
 			"type": "enum",

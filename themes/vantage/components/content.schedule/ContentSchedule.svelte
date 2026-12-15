@@ -1,12 +1,5 @@
 <script>
-	/**
-	 * Vantage's schedule: the items in the author's order under their day's heading, each a row of a directory. Its time
-	 * sits in tabular figures on a continuous column of mist, its title, details and place on the page's ground beside
-	 * it, a hairline between rows; the action follows the last day.
-	 *
-	 * Each run of items that name the same day is listed under it, in the author's order; items that name none run under
-	 * no heading. Each item's time comes first in it, so it is read before its title.
-	 */
+
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -142,10 +135,9 @@
 	.schedule__day { align-self: stretch; min-width: 0; }
 	.schedule__day-heading { margin: 0; padding-block: var(--so-space-md); border-block-start: 2px solid currentColor; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
 
-	/* The rows: the time on a column of mist, what happens beside it, a hairline between. */
 	.schedule__items { --schedule-split: 3; margin: 0; padding: 0; list-style: none; }
 	.schedule__item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); min-width: 0; }
-	.schedule__when { grid-column: 1 / span var(--schedule-split); padding: var(--so-space-md) var(--so-space-lg); background: var(--schedule-column); }
+	.schedule__when { grid-column: 1 / span var(--schedule-split); padding: var(--so-space-md) var(--so-space-lg); }
 	.schedule__time { margin: 0; font-family: var(--so-font-figures, var(--so-font-body)); font-variant-numeric: tabular-nums lining-nums; font-weight: var(--so-text-button-weight); white-space: nowrap; }
 	.schedule__what { grid-column: calc(var(--schedule-split) + 1) / -1; display: flex; flex-direction: column; gap: var(--so-space-2xs); min-width: 0; padding-block: var(--so-space-md); padding-inline: var(--so-space-xl) 0; border-block-end: 1px solid var(--schedule-rule); }
 	:where(.schedule__item:last-child) > .schedule__what { border-block-end-color: transparent; }

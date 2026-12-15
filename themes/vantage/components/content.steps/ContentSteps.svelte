@@ -1,9 +1,4 @@
 <script>
-	/**
-	 * Vantage's process: each step's number (or icon) in a small ink disc sitting on one rule that joins the steps,
-	 * across the row on a wide screen and down the side on a phone, the disc ringed in the section's ground so the rule
-	 * reads as passing behind it. Only steps with content advance the count.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -67,7 +62,7 @@
 							{#if markerStyle !== 'none'}
 								<div class="steps__track" aria-hidden="true">
 									<div class={['steps__marker', so_o?.marker, so_oi?.[item.id]?.marker]}>
-										{#if markerStyle === 'icon'}<SoIcon name={item.icon} class="steps__icon" />{:else}{i + 1}{/if}
+										{#if markerStyle === 'icon'}<SoIcon name={item.icon} class="steps__icon" />{:else}{String(i + 1).padStart(2, '0')}{/if}
 									</div>
 								</div>
 							{/if}
@@ -99,8 +94,6 @@
 <style>
 	.steps {
 		--steps-ground: var(--so-color-background);
-		--steps-disc: calc(var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem)) * 0.68);
-		--steps-ring: var(--so-space-detail-ring, 6px);
 		--steps-rule: var(--so-color-border);
 		padding-block: var(--so-space-section);
 		align-content: center;
@@ -131,61 +124,14 @@
 	.steps__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.steps__lead { margin: var(--so-space-md) 0 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 
-	/* Every layout starts as a column: the disc at the start of each step, the rule running down from it to the next. */
-	.steps__list {
-		display: grid;
-		gap: var(--so-space-xl);
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	.steps__list { margin: 0; padding: 0; display: grid; gap: var(--so-space-xl) var(--so-grid-gutter); list-style: none; }
+	.steps__step { min-width: 0; padding-block-start: var(--so-space-md); border-block-start: 2px solid currentColor; }
+	.steps__marker { margin-block-end: var(--so-space-lg); font: 780 var(--so-text-h2-size)/1 var(--so-font-display); letter-spacing: var(--so-text-display-tracking); }
+	:global(.steps__icon) { width: 1em; height: 1em; }
+	:where(.steps--layout-cards) .steps__step { padding: var(--so-space-lg); background: color-mix(in srgb,currentColor 5%,transparent); }
+	@media (min-width: 768px) {
+		:where(.steps--layout-default,.steps--layout-cards) .steps__list { grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
 	}
-	.steps__step {
-		position: relative;
-		display: grid;
-		grid-template-columns: var(--steps-disc) minmax(0, 1fr);
-		column-gap: var(--so-space-lg);
-		min-width: 0;
-	}
-	.steps__step:where(:not(:has(.steps__track))) { grid-template-columns: minmax(0, 1fr); }
-	.steps__track { position: relative; }
-	/* The rule: from this disc's centre to the next one's, behind the ring. */
-	.steps__track::before {
-		position: absolute;
-		inset-block: calc(var(--steps-disc) / 2) calc(-1 * var(--so-space-xl));
-		inset-inline-start: calc(var(--steps-disc) / 2 - 1px);
-		width: 2px;
-		background: var(--steps-rule);
-		content: '';
-	}
-	:where(.steps__step:last-child) > .steps__track::before { display: none; }
-
-	/*
-	 * The marker: a plain figure (or an icon) on the section's ground, cut out of the rule that joins the steps. The
-	 * circle is kept for details and deciding facts, so a sequence reads by its numbers alone.
-	 */
-	.steps__marker {
-		position: relative;
-		z-index: 1;
-		display: grid;
-		place-items: center start;
-		width: max-content;
-		min-width: 1.5ch;
-		min-height: var(--steps-disc);
-		padding-inline-end: var(--so-space-sm);
-		background: var(--steps-ground);
-		color: inherit;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		font-weight: var(--so-text-h2-weight);
-		font-variant-numeric: tabular-nums lining-nums;
-		line-height: 1;
-	}
-	:where(.steps__step) .steps__marker:where([data-marker='icon'] *) { color: var(--so-surface-ink, var(--so-color-brand)); }
-	:global(.steps__icon) { width: calc(var(--steps-disc) * 0.5); height: calc(var(--steps-disc) * 0.5); }
-
-	/* The words of a step. */
-	.steps__body { min-width: 0; padding-block: calc(var(--steps-disc) / 2 - 0.75em) 0; }
-	:where(.steps__step:not(:has(.steps__track))) > .steps__body { padding-block-start: var(--so-space-md); border-block-start: 2px solid currentColor; }
 	.steps__title { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
 	.steps__timing {
 		margin: var(--so-space-2xs) 0 0;
@@ -200,34 +146,6 @@
 	.steps__text { margin: var(--so-space-sm) 0 0; max-width: 34em; text-wrap: pretty; }
 	:global(.steps__link) { margin-block-start: var(--so-space-sm); }
 	:global(.steps__action) { margin-block-start: var(--so-space-2xl); }
-
-	/*
-	 * Steps in a row, and Cards: on a wide screen the steps sit side by side, the discs on one rule across them (up to
-	 * three steps from tablet width, any number from desktop width).
-	 */
-	@media (min-width: 768px) {
-		:where(.steps--layout-default, .steps--layout-cards) .steps__list:where(:not(:has(> :nth-child(4)))) { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--so-grid-gutter); }
-		:where(.steps--layout-default, .steps--layout-cards) :where(.steps__list:not(:has(> :nth-child(4)))) > .steps__step { grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-lg); align-content: start; }
-		:where(.steps--layout-default, .steps--layout-cards) :where(.steps__list:not(:has(> :nth-child(4)))) .steps__track::before { inset-block: calc(var(--steps-disc) / 2 - 1px) auto; inset-inline: calc(var(--steps-disc) / 2) calc(-1 * var(--so-grid-gutter) - var(--steps-disc) / 2); width: auto; height: 2px; }
-		:where(.steps--layout-default, .steps--layout-cards) :where(.steps__list:not(:has(> :nth-child(4)))) .steps__body { padding-block-start: 0; }
-	}
-	@media (min-width: 1024px) {
-		:where(.steps--layout-default, .steps--layout-cards) .steps__list { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--so-grid-gutter); }
-		:where(.steps--layout-default, .steps--layout-cards) .steps__step { grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-lg); align-content: start; }
-		:where(.steps--layout-default, .steps--layout-cards) .steps__track::before { inset-block: calc(var(--steps-disc) / 2 - 1px) auto; inset-inline: calc(var(--steps-disc) / 2) calc(-1 * var(--so-grid-gutter) - var(--steps-disc) / 2); width: auto; height: 2px; }
-		:where(.steps--layout-default, .steps--layout-cards) .steps__body { padding-block-start: 0; }
-	}
-
-	/* Cards: the same row, each step a plain card on a mist ground with its disc crossing the card's top edge. */
-	:where(.steps--layout-cards) .steps__list { row-gap: calc(var(--steps-disc) / 2 + var(--so-space-xl)); }
-	:where(.steps--layout-cards) .steps__step { padding: 0 var(--so-space-lg) var(--so-space-xl); background: var(--so-color-surface-alt); grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-md); margin-block-start: calc(var(--steps-disc) / 2); }
-	:where(.steps--layout-cards.steps--tone-muted) .steps__step { background: var(--so-color-background); }
-	:where(.steps--layout-cards.steps--tone-inverse) .steps__step { background: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse)); }
-	:where(.steps--layout-cards) .steps__track { margin-block-start: calc(var(--steps-disc) / -2); }
-	:where(.steps--layout-cards) .steps__track::before { display: none; }
-	:where(.steps--layout-cards) .steps__marker { background: none; }
-	:where(.steps--layout-cards) .steps__body { padding-block-start: 0; }
-	:where(.steps--layout-cards) .steps__step:where(:not(:has(.steps__track))) { padding-block-start: var(--so-space-lg); }
 
 	/* Heading beside steps: the heading pinned in its columns, the steps down the rule beside it. */
 	@media (min-width: 768px) {
@@ -244,6 +162,5 @@
 
 	/* Vertical timeline: the column at every width, a little more room between steps. */
 	:where(.steps--layout-timeline) .steps__intro { margin-inline: 0; }
-	:where(.steps--layout-timeline) .steps__list { gap: var(--so-space-2xl); max-width: calc(var(--so-container-reading) + var(--steps-disc) + var(--so-space-lg)); }
-	:where(.steps--layout-timeline) .steps__track::before { inset-block-end: calc(-1 * var(--so-space-2xl)); }
+	:where(.steps--layout-timeline) .steps__list { gap: var(--so-space-2xl); max-width: var(--so-container-reading); }
 </style>

@@ -1,9 +1,4 @@
 <script>
-	/**
-	 * A process told one step at a time: a ruled list of native disclosures, each step's number in a small disc on a
-	 * rule that joins them, the open step's disc in ink. When every step has a picture, a square-cornered photograph
-	 * beside the list follows the open step and runs out to the window's edge.
-	 */
 	import { tick } from 'svelte';
 	import { activeItem, has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -96,7 +91,7 @@
 									ontoggle={(event) => { if (!expanded && event.currentTarget.open) chosen = step.id; }}
 								>
 									<summary class={['tour__trigger', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]} onclick={(event) => choose(step.id, event)}>
-										<span aria-hidden="true" class="tour__disc">{#if numbered}{entries.findIndex((entry) => entry.id === step.id) + 1}{/if}</span>
+										<span aria-hidden="true" class="tour__number">{#if numbered}{entries.findIndex((entry) => entry.id === step.id) + 1}{/if}</span>
 										<span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{step.title}</span>
 										{#if !expanded}<SoIcon name="plus" class="tour__toggle-icon" />{/if}
 									</summary>
@@ -135,17 +130,12 @@
 </section>
 
 <style>
-	/*
-	 * The section is the measure for its own layout (a container), so the steps lay out the same in a narrow slot as on a
-	 * narrow screen, and the picture can reach the window's edge: the page gutter, or the margin beside the content width.
-	 * The discs are ringed in the ground's colour, so the rule joining them stops short of each.
-	 */
+
 	.tour {
 		--tour-ground: var(--so-color-background);
 		--tour-closed: var(--so-color-surface-alt);
 		--tour-rule: var(--so-color-border);
-		--tour-disc: calc(var(--so-text-body-size) * 2.25);
-		--tour-ring: var(--so-space-detail-ring, 6px);
+		--tour-number: calc(var(--so-text-body-size) * 2.25);
 		--tour-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		container: tour / inline-size;
 		align-content: center;
@@ -194,27 +184,17 @@
 	}
 	.tour__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 
-	/* The steps: a ruled list, the discs joined by a rule down their centres. */
 	.tour__layout { --tour-split: 6; display: flex; flex-direction: column; row-gap: var(--so-space-2xl); }
 	.tour__steps { min-width: 0; margin: 0; padding: 0; list-style: none; }
 	/* With no picture beside it, the list keeps to the reading measure. */
-	.tour__steps:where(:not(.tour__layout--staged > *)) { max-width: calc(var(--so-container-reading) + var(--tour-disc) + var(--so-space-md)); }
+	.tour__steps:where(:not(.tour__layout--staged > *)) { max-width: calc(var(--so-container-reading) + var(--tour-number) + var(--so-space-md)); }
 	.tour__step { position: relative; }
-	.tour__step::before {
-		content: '';
-		position: absolute;
-		inset-block: 0;
-		inset-inline-start: calc(var(--tour-disc) / 2 - 1px);
-		border-inline-start: 2px solid var(--tour-rule);
-	}
-	.tour__step:where(:first-child)::before { inset-block-start: calc(var(--so-space-md) + var(--tour-disc) / 2); }
-	.tour__step:where(:last-child)::before { inset-block-end: auto; block-size: calc(var(--so-space-md) + var(--tour-disc) / 2); }
-	.tour__step:where(:only-child)::before { content: none; }
+
 	.tour__step::after {
 		content: '';
 		position: absolute;
 		inset-block-end: 0;
-		inset-inline: calc(var(--tour-disc) + var(--so-space-md)) 0;
+		inset-inline: calc(var(--tour-number) + var(--so-space-md)) 0;
 		border-block-end: 1px solid var(--tour-rule);
 	}
 	.tour__step:where(:last-child)::after { content: none; }
@@ -235,29 +215,6 @@
 	:global(.tour__toggle-icon) { flex: none; width: 1.1em; height: 1.1em; color: var(--so-surface-ink, var(--so-color-brand)); }
 	:where(.tour--tone-inverse) :global(.tour__toggle-icon) { color: var(--so-color-accent); }
 
-	/* The disc: the step's number in figures, mist while closed and ink while open. Unnumbered, a small dot. */
-	.tour__disc {
-		display: grid;
-		flex: none;
-		place-items: center;
-		width: var(--tour-disc);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: var(--tour-closed);
-		box-shadow: 0 0 0 var(--tour-ring) var(--tour-ground);
-		color: inherit;
-		font-family: var(--so-font-figures, var(--so-font-body));
-		font-size: var(--so-text-small-size);
-		font-weight: var(--so-text-eyebrow-weight);
-		font-variant-numeric: tabular-nums;
-		line-height: 1;
-		transition: background-color 140ms ease, color 140ms ease;
-	}
-	.tour__disc:where(details[open] *) { background: var(--so-color-disc, var(--so-color-inverse)); color: var(--so-color-on-disc, var(--so-color-on-inverse)); }
-	.tour__disc:where(.tour--tone-inverse details[open] *) { background: var(--so-color-accent); color: var(--so-color-inverse); }
-	.tour__disc:where(.tour:not(.tour--numbered) *) { background-clip: content-box; padding: calc(var(--tour-disc) * 0.34); }
-	@media (prefers-reduced-motion: reduce) { .tour__disc { transition: none; } }
-
 	/* What a step opens to, under its title, beside the rule. */
 	.tour__details {
 		display: flex;
@@ -265,7 +222,7 @@
 		align-items: flex-start;
 		gap: var(--so-space-sm);
 		padding-block: 0 var(--so-space-lg);
-		padding-inline: calc(var(--tour-disc) + var(--so-space-md)) 0;
+		padding-inline: calc(var(--tour-number) + var(--so-space-md)) 0;
 	}
 	.tour__text { margin: 0; max-width: 34em; text-wrap: pretty; }
 	:where(.tour--tone-inverse) .tour__text { color: color-mix(in srgb, currentColor 86%, transparent); }
@@ -291,4 +248,6 @@
 		.tour__figure:where(.tour--layout-media-first *) { margin-inline: calc(-1 * var(--tour-edge)) 0; }
 		.tour__inline { max-width: 36rem; }
 	}
+	.tour__number { width: var(--tour-number); flex: none; font-weight: var(--so-text-h3-weight); font-variant-numeric: tabular-nums; }
+	.tour__number:where(.tour:not(.tour--numbered) *) { display: none; }
 </style>

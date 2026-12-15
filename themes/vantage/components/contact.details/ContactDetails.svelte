@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Vantage's contact details: a directory of the ways to reach the business. Each way is a row: its icon and label on
-	 * a continuous column of mist, its value (an email address, a phone number, an address) large on the page's ground,
-	 * a link where it has one, with a hairline between rows. The introduction and an optional action sit beside the
-	 * list, after it, or above it; Columns sets the ways side by side, each under a rule.
-	 */
+
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -118,11 +113,9 @@
 		:where(.contact--layout-default, .contact--layout-details-first) :where(.contact__inner) > :only-child { grid-column: 1 / -1; }
 	}
 
-	/* The directory: each way's icon and label on a column of mist, its value on the page's ground. */
-	/* A column of ways in, touching by default so the mist runs unbroken; the row gap control opens them apart. */
 	.contact__list { --contact-label: minmax(0, 4fr); display: flex; flex-direction: column; row-gap: 0; margin: 0; padding: 0; list-style: none; min-width: 0; }
 	.contact__method { display: grid; grid-template-columns: var(--contact-label) minmax(0, 8fr); min-width: 0; }
-	.contact__name { display: flex; align-items: center; gap: var(--so-space-sm); min-width: 0; padding: var(--so-space-lg); background: var(--contact-column); }
+	.contact__name { display: flex; align-items: center; gap: var(--so-space-sm); min-width: 0; padding: var(--so-space-lg); }
 	:where(.contact--icons-above) .contact__name { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--so-space-xs); }
 	.contact__icon { display: flex; flex: none; color: var(--so-surface-ink, var(--so-color-brand)); }
 	.contact__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
@@ -153,7 +146,7 @@
 	:where(.contact--layout-columns) :global(.contact__value) { padding: 0; border: 0; }
 
 	@media (max-width: 767.98px) {
-		/* On a phone the label sits on a band of mist over its value. */
+
 		.contact__method:where(:not(.contact--layout-columns *)) { grid-template-columns: minmax(0, 1fr); }
 		:where(.contact--layout-default, .contact--layout-details-first, .contact--layout-stacked) .contact__name { flex-direction: row; align-items: center; padding-block: var(--so-space-sm); padding-inline: var(--so-space-md); }
 		.contact__icon :global(svg) { width: 1.25rem; height: 1.25rem; }

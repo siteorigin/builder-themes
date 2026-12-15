@@ -14,10 +14,6 @@
 						"assetId": "@media:foldwell-horizon",
 						"alt": "A row of cloth-bound books on a workshop bench"
 					},
-					"detail": {
-						"assetId": "@media:foldwell-spine",
-						"alt": "The kettle stitches across a sewn spine"
-					},
 					"side": "auto",
 					"linkLabel": "Book printing",
 					"link": {
@@ -35,11 +31,6 @@
 						"assetId": "@media:foldwell-letterpress",
 						"alt": "A cast-iron platen press beside a stack of printed cards"
 					},
-					"detail": {
-						"assetId": null,
-						"alt": ""
-					},
-					"fact": "A6",
 					"side": "auto",
 					"linkLabel": "Letterpress cards",
 					"link": {
@@ -57,11 +48,6 @@
 						"assetId": "@media:foldwell-large-format",
 						"alt": "A wide-format printer feeding out a large poster"
 					},
-					"detail": {
-						"assetId": null,
-						"alt": ""
-					},
-					"fact": "",
 					"side": "auto",
 					"linkLabel": "Large format",
 					"link": {
@@ -224,10 +210,6 @@
 						"assetId": "@media:saturday-horizon",
 						"alt": "Children and adults making pots around a long table"
 					},
-					"detail": {
-						"assetId": "@media:saturday-thumbprint",
-						"alt": "A small pinch pot with thumbprints in its rim"
-					},
 					"side": "auto",
 					"linkLabel": "Ask about a place",
 					"link": {
@@ -245,11 +227,6 @@
 						"assetId": "@media:saturday-painting",
 						"alt": "Adults painting watercolour landscapes at easels"
 					},
-					"detail": {
-						"assetId": null,
-						"alt": ""
-					},
-					"fact": "6 weeks",
 					"side": "auto",
 					"linkLabel": "Evening watercolour",
 					"link": {

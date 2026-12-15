@@ -31,10 +31,6 @@
 				"assetId": "@media:foldwell-sewing",
 				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
 			},
-			"detail": {
-				"assetId": "@media:foldwell-spine",
-				"alt": "Close up of the kettle stitches across a sewn spine"
-			},
 			"actionLabel": "Get a quote",
 			"actionLink": {
 				"type": "url",
@@ -181,7 +177,6 @@
 				"assetId": "@media:morrow-workshop",
 				"alt": "A mechanic truing a wheel in a truing stand"
 			},
-			"fact": "5 days",
 			"actionLabel": "Book in your bike",
 			"actionLink": {
 				"type": "url",
@@ -211,10 +206,6 @@
 			"image": {
 				"assetId": "@media:kestrel-staging",
 				"alt": "Two crew carrying a length of truss across a field beside a marquee at sunset"
-			},
-			"detail": {
-				"assetId": "@media:kestrel-faders",
-				"alt": "A finger resting on a fader of a mixing desk"
 			},
 			"linkLabel": "See outdoor packages",
 			"link": {

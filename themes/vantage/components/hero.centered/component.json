@@ -2,12 +2,10 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Centered hero",
-	"description": "A centred opening: a two-part headline (a light statement and its bold turn), a sentence, the actions and a short note, with an optional wide picture under the words and a detail circle on its top edge. Start-aligned puts the words at the start edge.",
+	"description": "A centred or start-aligned headline above a sentence, actions and an optional wide photograph.",
 	"category": "hero",
 	"tags": [
 		"banner",
-		"circle",
-		"detail",
 		"headline",
 		"hero",
 		"image",
@@ -32,7 +30,7 @@
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 120,
-			"description": "The statement, set light. Keep it short: the turn under it makes the point."
+			"description": "The statement, set in display type. Keep it short: the turn under it makes the point."
 		},
 		"turn": {
 			"type": "string",
@@ -153,24 +151,6 @@
 			},
 			"group": "Media",
 			"description": "A wide photograph of the place or the work, across the window under the words."
-		},
-		"detail": {
-			"type": "image",
-			"label": "Detail",
-			"default": {
-				"assetId": null,
-				"alt": ""
-			},
-			"group": "Media",
-			"description": "A close-up of something in the picture, shown in a circle on its top edge. Leave it empty to show the fact instead."
-		},
-		"detailFact": {
-			"type": "string",
-			"label": "Fact in the circle",
-			"default": "3 day quotes",
-			"group": "Media",
-			"maxLength": 24,
-			"description": "A short, true fact shown in an ink circle when there is no detail picture, such as “3 day quotes” or “A5”."
 		}
 	},
 	"copyFields": [
@@ -181,9 +161,7 @@
 		"primaryLabel",
 		"secondaryLabel",
 		"note",
-		"image",
-		"detail",
-		"detailFact"
+		"image"
 	],
 	"parts": {
 		"root": {
@@ -319,13 +297,6 @@
 				"objectFit",
 				"objectPosition",
 				"parallax"
-			]
-		},
-		"detail": {
-			"nodeId": "detail",
-			"label": "Detail circle",
-			"styleControls": [
-				"hidden"
 			]
 		}
 	},

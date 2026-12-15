@@ -1,11 +1,5 @@
 <script>
-	/**
-	 * Vantage's showcase opening: the headline in two parts (a light statement and its bold turn) at the start with the
-	 * sentence and actions at the end of the row, then one large picture of the work: a screenshot, a sample page or a
-	 * photograph. The window frame sets it under a thin charcoal bar carrying its title, like the site's own navigation
-	 * band; the plain frame shows the picture alone, square-cornered; edge to edge runs it across the window. Centred
-	 * and stacked change only the introduction; picture first puts the picture above it.
-	 */
+
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -177,14 +171,14 @@
 	.hero__frame { min-width: 0; }
 	:where(.hero--frame-window) .hero__frame { border: 1px solid var(--so-color-border); background: var(--so-color-background); }
 	:where(.hero--tone-inverse.hero--frame-window) .hero__frame { border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent); }
-	/* The window's bar: a thin charcoal band, like the site's navigation, with the page or project's name in it. */
+
 	.hero__frame-title {
 		margin: 0;
 		padding: var(--so-space-xs) var(--so-space-md);
-		background: var(--so-color-menubar, var(--so-color-inverse));
-		color: var(--so-color-on-menubar, var(--so-color-on-inverse));
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		line-height: var(--so-text-small-line-height);
 		white-space: nowrap;
 		overflow: hidden;

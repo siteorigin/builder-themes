@@ -1,11 +1,4 @@
 <script>
-	/**
-	 * Vantage's summary: a list of short statements, each a sentence whose opening words are set bold. Hanging
-	 * paragraphs reads them down the reading width; Two columns sets them side by side; Subject and detail makes the
-	 * list a directory, each subject on one continuous mist column and its detail opposite on white, a hairline between
-	 * the rows on the white side only. Numbered points carry their number in the margin, or in a small disc on the
-	 * column's edge. The opening words and the rest are one sentence. Either can stand alone.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -76,7 +69,6 @@
 		--points-ground: var(--so-color-background);
 		--points-column: var(--so-color-surface-alt);
 		--points-rule: var(--so-color-border);
-		--points-disc: var(--so-space-2xl);
 		--points-name: 34%;
 		padding-block: var(--so-space-section);
 		background-color: var(--points-ground);
@@ -145,72 +137,12 @@
 		.points__item:where(.points--layout-columns[data-rules='strong'] *) { border-block-start-width: 2px; }
 	}
 
-	/*
-	 * Subject and detail: a directory. The subject on one continuous mist column, its detail and link opposite on the
-	 * page's ground, a rule under each row on that side only. A number sits in a small disc on the column's edge.
-	 */
-	.points__list:where(.points--layout-ledger *) { gap: 0; max-width: none; }
-	.points__item:where(.points--layout-ledger *) {
-		position: relative;
-		display: grid;
-		grid-template-columns: var(--points-name) minmax(0, 1fr);
-		grid-template-rows: auto auto;
-		gap: 0;
-		align-items: start;
-		padding: 0;
-		border: 0;
-	}
-	.points__item:where(.points--layout-ledger *)::before { content: ''; grid-column: 1; grid-row: 1 / span 2; align-self: stretch; background: var(--points-column); }
-	.points__item:where(.points--layout-ledger[data-rules] *)::after { content: ''; grid-column: 2; grid-row: 1 / span 2; align-self: stretch; border-block-end: 1px solid var(--points-rule); pointer-events: none; }
-	.points__item:where(.points--layout-ledger[data-rules='strong'] *)::after { border-block-end-width: 2px; }
-	.points__item:where(.points--layout-ledger[data-rules] *):where(:last-child)::after { border-block-end-color: transparent; }
-	.points__paragraph:where(.points--layout-ledger *) { display: contents; }
-	.points__title:where(.points--layout-ledger *) {
-		grid-column: 1;
-		grid-row: 1 / span 2;
-		align-self: center;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
-		line-height: var(--so-text-h3-line-height);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-wrap: balance;
-	}
-	.points__text:where(.points--layout-ledger *) { grid-column: 2; grid-row: 1; padding-block: var(--so-space-lg); padding-inline: var(--so-space-xl) 0; max-width: calc(36em + var(--so-space-xl)); }
-	:where(.points--layout-ledger) :global(.points__link) { grid-column: 2; grid-row: 2; justify-self: start; margin-block: calc(-1 * var(--so-space-sm)) var(--so-space-lg); margin-inline-start: var(--so-space-xl); }
-	.points__number:where(.points--layout-ledger *) {
-		position: absolute;
-		z-index: 1;
-		inset-block-start: 50%;
-		inset-inline-start: calc(var(--points-name) - var(--points-disc) / 2);
-		translate: 0 -50%;
-		display: grid;
-		place-items: center;
-		width: var(--points-disc);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--so-space-2xs) var(--points-ground);
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
-	}
-	:where(.points--tone-inverse.points--layout-ledger) .points__number { background: var(--so-color-accent); color: var(--so-color-inverse); }
-	:where(.points--layout-ledger[data-numbered]) .points__title { padding-inline-end: calc(var(--points-disc) / 2 + var(--so-space-md)); }
-	:where(.points--layout-ledger[data-numbered]) :is(.points__text, .points__link) { margin-inline-start: 0; padding-inline-start: calc(var(--points-disc) / 2 + var(--so-space-lg)); }
-	:where(.points--layout-ledger[data-numbered]) :global(.points__link) { margin-inline-start: calc(var(--points-disc) / 2 + var(--so-space-lg)); padding-inline-start: 0; }
-	@media (max-width: 767.98px) {
-		/* On a phone the subject is a mist band over its detail. */
-		.points__item:where(.points--layout-ledger *) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
-		.points__item:where(.points--layout-ledger *)::before { grid-column: 1; grid-row: 1; }
-		.points__item:where(.points--layout-ledger[data-rules] *)::after { grid-column: 1; grid-row: 2 / span 2; }
-		.points__title:where(.points--layout-ledger *) { grid-row: 1; align-self: stretch; padding: var(--so-space-md); }
-		.points__text:where(.points--layout-ledger *) { grid-column: 1; grid-row: 2; padding-block: var(--so-space-md); padding-inline: 0; }
-		:where(.points--layout-ledger) :global(.points__link) { grid-column: 1; grid-row: 3; margin-inline-start: 0; }
-		.points__number:where(.points--layout-ledger *) { inset-block-start: 0; inset-inline: auto var(--so-space-md); translate: 0 -25%; }
-		:where(.points--layout-ledger[data-numbered]) .points__title { padding-inline-end: calc(var(--points-disc) + var(--so-space-lg)); }
-		:where(.points--layout-ledger[data-numbered]) .points__text { padding-inline-start: 0; }
-		:where(.points--layout-ledger[data-numbered]) :global(.points__link) { margin-inline-start: 0; }
-		.points__item:where(.points--layout-ledger .points__item + *) { margin-block-start: var(--so-space-lg); }
+	:where(.points--layout-ledger) .points__item { padding-block: var(--so-space-md); border-block-start: 1px solid currentColor; }
+	:where(.points--layout-ledger) .points__title { font: 740 var(--so-text-h3-size)/1.1 var(--so-font-display); letter-spacing: var(--so-text-h3-tracking); }
+	:where(.points--layout-ledger) .points__title { display: block; margin-block-end: var(--so-space-xs); }
+	@media (min-width: 768px) {
+		:where(.points--layout-ledger) .points__list { max-width: none; }
+		:where(.points--layout-ledger) .points__paragraph { display: grid; grid-template-columns: minmax(0,4fr) minmax(0,8fr); gap: var(--so-space-lg); }
+		:where(.points--layout-ledger) .points__text:where(:only-child) { grid-column: 1 / -1; }
 	}
 </style>

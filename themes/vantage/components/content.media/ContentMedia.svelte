@@ -1,10 +1,4 @@
 <script>
-	/**
-	 * Picture and story. The photograph runs out to the window's edge beside the words, square-cornered, and where there
-	 * is a close-up (or a short fact) a small circle sits on the picture's inner edge, half on the picture and half on
-	 * the page. The stacked layouts run a wide picture across the window above or below the words, the circle on the
-	 * edge between them. With no close-up and no fact there is no circle, and no room is kept for one.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -23,8 +17,6 @@
 		linkLabel = '',
 		link = null,
 		caption = '',
-		detail = { src: null, alt: '' },
-		fact = '',
 		pictureFormat = 'default',
 		pictureFrame = 'default',
 		mobileOrder = 'default',
@@ -48,7 +40,6 @@
 	const more = $derived(has(linkLabel) && (has(link) || so_editing));
 	const worded = $derived(has(heading) && (has(body) || has(points) || button || more));
 	const stacked = $derived(variant_layout === 'stack' || variant_layout === 'stack-end');
-	const detailed = $derived(pictured && (has(detail) || has(fact)));
 	const first = $derived(stacked ? variant_layout === 'stack' : mobileOrder === 'first' || (mobileOrder === 'default' && variant_layout === 'default'));
 </script>
 
@@ -56,7 +47,7 @@
 	class={[
 		'media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`,
 		`media--shape-${pictureFormat}`, `media--frame-${pictureFrame}`, `media--mark-${marker}`,
-		first && 'media--first', stacked && 'media--stacked', !pictured && 'media--words', detailed && 'media--detailed',
+		first && 'media--first', stacked && 'media--stacked', !pictured && 'media--words',
 		!pictured && worded && 'media--split', !so_editing && 'media--site', so_o?.root, className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -102,15 +93,6 @@
 				<div class="media__crop">
 					<SoImage {image} eager={so_eager} sizes={stacked ? '100vw' : '(min-width: 1280px) 760px, (min-width: 768px) 62vw, 100vw'} class={['media__image', so_o?.media]} />
 				</div>
-				{#if detailed}
-					{#if has(detail)}
-						<div class={['media__detail', so_o?.detail]}>
-							<SoImage image={detail} sizes="6rem" class={['media__detail-image', so_o?.detailImage]} />
-						</div>
-					{:else}
-						<p data-so-text={so_text?.('fact')} class={['media__detail', 'media__detail--fact', so_o?.detail]}>{fact}</p>
-					{/if}
-				{/if}
 				{#if has(caption)}
 					<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>
 				{/if}
@@ -120,16 +102,10 @@
 </section>
 
 <style>
-	/*
-	 * The section is the measure for its own layout (a container), so it lays out the same in a narrow slot as on a
-	 * narrow screen, and the picture can reach the window's edge: the edge is the page gutter, or the margin beside the
-	 * content width on a wide window. The circle's ring is the ground's colour, so it reads as cut from the page.
-	 */
+
 	.media {
 		--media-ground: var(--so-color-background);
 		--media-mount: var(--so-color-surface-alt);
-		--media-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
-		--media-ring: var(--so-space-detail-ring, 6px);
 		--media-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		container: media / inline-size;
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
@@ -158,7 +134,6 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	.media__inner:where(.media--detailed *) { row-gap: calc(var(--media-disc) / 2 + var(--so-space-lg)); }
 
 	/* The words. */
 	.media__content { display: flex; flex-direction: column; align-items: start; min-width: 0; }
@@ -232,7 +207,7 @@
 	:where(.media--shape-portrait .media__crop) :global(.media__image) { aspect-ratio: 4 / 5; }
 	:where(.media--shape-natural .media__crop) :global(.media__image) { aspect-ratio: auto; object-fit: contain; }
 	:where(.media--stacked:not(.media--shape-square, .media--shape-portrait, .media--shape-natural) .media__crop) :global(.media__image) { aspect-ratio: 21 / 9; }
-	/* Wide mount: the picture inset in a mist ground that runs on to the window's edge. */
+
 	.media__frame:where(.media--frame-wide *) { padding: var(--so-space-xl); background: var(--media-mount); }
 	/* Plain: the picture keeps to the content's columns. */
 	.media__frame:where(.media--frame-plain *) { margin-inline: 0; }
@@ -248,43 +223,6 @@
 	}
 	:where(.media--tone-inverse) .media__caption { color: color-mix(in srgb, currentColor 78%, transparent); }
 	.media__caption:where(.media--frame-plain *, .media--frame-wide *) { padding-inline: 0; }
-
-	/* The circle: a close-up or a short fact, on the edge between the picture and the page. Stacked, it sits on the
-	   picture's edge nearest the words, at the end of the content's width. */
-	.media__detail {
-		position: relative;
-		z-index: 1;
-		grid-area: 1 / 1;
-		align-self: end;
-		justify-self: end;
-		width: var(--media-disc);
-		aspect-ratio: 1;
-		margin-block: 0 calc(var(--media-disc) / -2);
-		margin-inline: 0 var(--media-edge);
-		overflow: hidden;
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--media-ring) var(--media-ground);
-	}
-	.media__detail:where(.media--frame-plain *, .media--frame-wide *) { margin-inline-end: var(--so-space-lg); }
-	.media__detail:where(.media:not(.media--first) *) { align-self: start; margin-block: calc(var(--media-disc) / -2) 0; }
-	:global(.media__detail-image) { display: block; width: 100%; height: 100%; object-fit: cover; }
-	.media__detail:where(.media__detail--fact) {
-		display: grid;
-		place-items: center;
-		padding: calc(var(--media-disc) * 0.12);
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
-		font-family: var(--so-font-display);
-		font-size: calc(var(--media-disc) * 0.22);
-		font-weight: var(--so-text-turn-weight, 750);
-		line-height: 1;
-		letter-spacing: var(--so-text-h3-tracking);
-		text-align: center;
-		overflow-wrap: anywhere;
-	}
-	:where(.media--tone-inverse) .media__detail--fact { background: var(--so-color-accent); color: var(--so-color-inverse); }
-	/* A caption under a picture whose circle crosses its foot keeps clear of the circle's lower half. */
-	.media__caption:where(.media--detailed.media--first *) { padding-inline-end: calc(var(--media-edge) + var(--media-disc) + var(--so-space-md)); }
 
 	/* Stacked, the picture's place in the reading is its side: first, unless the layout puts it last. */
 	.media__frame:where(.media--first *) { order: -1; }
@@ -306,13 +244,6 @@
 		.media__frame:where(.media--frame-plain *) { margin-inline: 0; }
 		.media__caption:where(:not(.media--stacked *)) { padding-inline: var(--media-edge) 0; }
 		.media__caption:where(.media--layout-media-end *) { padding-inline: 0 var(--media-edge); }
-		.media__caption:where(.media--detailed.media--first *) { padding-inline-end: 0; }
-
-		/* Beside the words the circle crosses the picture's inner edge, low on it, and the words keep clear of its half. */
-		.media__detail:where(:not(.media--stacked *)) { align-self: end; margin-block: 0 var(--so-space-2xl); margin-inline: 0 calc(var(--media-disc) / -2); }
-		.media__detail:where(.media--layout-media-end *) { justify-self: start; margin-inline: calc(var(--media-disc) / -2) 0; }
-		.media__content:where(.media--detailed:not(.media--stacked) *) { padding-inline-start: calc(var(--media-disc) / 2 + var(--so-space-xl)); }
-		.media__content:where(.media--detailed.media--layout-media-end *) { padding-inline: 0 calc(var(--media-disc) / 2 + var(--so-space-xl)); }
 		.media__frame:where(.media--frame-wide:not(.media--stacked) *) { align-self: stretch; align-content: center; }
 	}
 
