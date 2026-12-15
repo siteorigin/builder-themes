@@ -51,6 +51,14 @@ jobs:
       - name: Tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
+      # The browser tests skip above, where Chromium is not installed. Owner edits to another theme's component on every
+      # published theme (tests/owner-edits.test.ts) must run: with Playwright's pinned headless shell, and failing
+      # rather than skipping when it does not start.
+      - name: Owner edits in Chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          npx playwright install --only-shell chromium
+          OWNER_EDITS_REQUIRE_BROWSER=1 npx vitest run tests/owner-edits.test.ts
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast
