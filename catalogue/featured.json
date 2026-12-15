@@ -1,5 +1,10 @@
 [
+  { "theme": "purlin", "kit": "westside-workshop" },
+  { "theme": "rondo", "kit": "branding-agency" },
+  { "theme": "cruet", "kit": "juniper-table" },
+  { "theme": "barrow", "kit": "form-and-grain" },
   { "theme": "foundation", "kit": "business" },
-  { "theme": "foundation", "kit": "studio" },
-  { "theme": "foundation", "kit": "journal" }
+  { "theme": "octavo", "kit": "niche-publication" },
+  { "theme": "pavilion", "kit": "tutor-coach" },
+  { "theme": "tenure", "kit": "estate-practice" }
 ]
