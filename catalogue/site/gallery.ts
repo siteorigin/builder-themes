@@ -79,8 +79,8 @@ function filter() {
   const words = fold(search.value).split(/\s+/).filter(Boolean);
   const selected = types.filter(t => t.checked).map(t => t.value);
   const device = viewport('gallery');
-  const kits = view() === 'kits';
-  if (kits && !kitCards) buildKits();
+  const byKit = view() === 'kits';
+  if (byKit && !kitCards) buildKits();
   let count = 0;
   for (const entry of cards) {
     // Theme tags also include the tags of every kit. Match kit keywords and site type on the same kit.
@@ -89,14 +89,14 @@ function filter() {
       (!selected.length || k.types.some(type => selected.includes(type))) && kitWords.every(word => k.keywords.includes(word))
     );
     entry.match = entry.matches[0];
-    entry.card.hidden = kits || (!entry.match && (selected.length > 0 || kitWords.length > 0));
+    entry.card.hidden = byKit || (!entry.match && (selected.length > 0 || kitWords.length > 0));
     if (!entry.card.hidden) {
       count++;
       showCover(entry.link, entry.match, device);
     }
   }
   for (const k of kitCards || []) {
-    k.card.hidden = !kits || !k.entry.matches.includes(k.kit);
+    k.card.hidden = !byKit || !k.entry.matches.includes(k.kit);
     if (!k.card.hidden) {
       count++;
       showCover(k.link, k.kit, device);
@@ -105,13 +105,13 @@ function filter() {
   const filtered = words.length || selected.length;
   clear.hidden = !search.value;
   one('kbd').hidden = !clear.hidden;
-  one('#heading').textContent = filtered ? 'Results' : kits ? 'All site kits' : 'All themes';
+  one('#heading').textContent = filtered ? 'Results' : byKit ? 'All site kits' : 'All themes';
   one('#count').textContent = '(' + count + ')';
-  one('.themes').hidden = kits || count === 0;
-  if (kitList) kitList.hidden = !kits || count === 0;
+  one('.themes').hidden = byKit || count === 0;
+  if (kitList) kitList.hidden = !byKit || count === 0;
   one('#empty').hidden = count > 0;
-  one('#empty h2').textContent = kits ? 'No matching site kits' : 'No matching themes';
-  one('#empty .reset').textContent = kits ? 'Show all site kits' : 'Show all themes';
+  one('#empty h2').textContent = byKit ? 'No matching site kits' : 'No matching themes';
+  one('#empty .reset').textContent = byKit ? 'Show all site kits' : 'Show all themes';
   one('#types .reset').hidden = !selected.length;
   if (toggle) {
     const label = one('span', toggle);
