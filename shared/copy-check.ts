@@ -429,8 +429,11 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
     if (!markup) return 'review';
     const raw = RAW_HTML.exec(use);
     if (raw && raw[1] === path) {
+      // Raw markup the words provably only decide (`{@html heading && '<hr>'}`: read there, and never where they could
+      // flow) is reviewed; any other, a snippet's parameter included, is taken for them.
       const there = at(markup.raw, use);
-      return there.length && there.every(helped) ? 'review' : 'conflict';
+      const decidedOnly = (p: Place) => p.expressions.some(reads) && !p.expressions.some(carriesWords);
+      return there.length && there.every((p) => helped(p) || decidedOnly(p)) ? 'review' : 'conflict';
     }
     const attribute = ATTRIBUTE.exec(use);
     if (attribute && attribute[1] === path) {

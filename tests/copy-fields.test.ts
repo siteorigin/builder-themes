@@ -322,18 +322,21 @@ describe('reading the copy a section declares', () => {
     expect(lines(moduleOnly).filter((l) => l.startsWith('conflict:'))).toEqual([]);
     // The left of `||` is what it passes on: the words there are the destination.
     expect(lines(changed('<h2>{heading}</h2>', "<h2>{heading}</h2>\n<a href={heading || '/help'}>Help</a>")).filter((l) => l.startsWith('conflict:'))).toHaveLength(1);
-    // A conditional's test only decides the value, by whatever predicate: the words in it are not the destination.
-    for (const test of ['isSet(heading)', 'heading', "heading === 'Sale'", '!heading', "(heading && '/guide')"])
-      expect(
-        lines(
-          section(
-            SECTION.replace('so_id = undefined } = $props();', 'so_id = undefined } = $props();\n\tconst isSet = (value) => !!value;').replace(
-              '<h2>{heading}</h2>{/if}',
-              `<h2>{heading}</h2>{/if}\n<a href={${test} ? '/guide' : '/help'}>Help</a>`
-            )
+    // A read whose value is only true or false decides the destination, by whatever predicate, and is never it: alone,
+    // and beside the words' own use on its line, which the analysis names.
+    const decided = (sink: string) =>
+      lines(
+        section(
+          SECTION.replace('so_id = undefined } = $props();', 'so_id = undefined } = $props();\n\tconst isSet = (value) => !!value;').replace(
+            '<h2>{heading}</h2>{/if}',
+            `<h2>{heading}</h2>{/if}\n${sink}`
           )
-        ).filter((l) => l.startsWith('conflict:'))
-      ).toEqual([]);
+        )
+      ).filter((l) => l.startsWith('conflict:'));
+    for (const href of ["isSet(heading) ? '/guide' : '/help'", "heading ? '/guide' : '/help'", "'/help?empty=' + !heading", "'/help?sale=' + (heading === 'Sale')", "(heading && '/guide') || '/help'"])
+      for (const beside of ['', ' title={heading.trim()}']) expect(decided(`<a href={${href}}${beside}>Help</a>`), href + beside).toEqual([]);
+    expect(decided("{@html heading && '<hr>'}")).toEqual([]);
+    expect(decided("{@html heading || '<hr>'}")).toHaveLength(1);
     // Its own use there is the analysis's, not read twice.
     expect(lines(changed('<h2>{heading}</h2>', '<h2 id={heading}>{heading}</h2>')).filter((l) => l.includes('decides'))).toEqual([]);
   });
