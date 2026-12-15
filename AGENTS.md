@@ -187,8 +187,9 @@ base>`) and run those files (`npx vitest run <files>`), never the whole suite fo
 and `npm run build:fast`. The whole suite (`npm test`) is for the stabilization pass after merging and a release.
 
 [PR CI](.github/workflows/ci.yml) runs on Linux with Node 24 and the pinned Studio. `Check` runs
-`npm run typecheck`, `npm test`, [owner edits to another theme's component](tests/owner-edits.test.ts) in the
-Chromium it installs for them (so they fail there rather than skip) and `npm run build:fast`. `Kit pictures` draws
+`npm run typecheck`, `npm test`, [owner edits to another theme's component](tests/owner-edits.test.ts) and
+[Foundation's submenu on a plain HTML page](tests/foundation-plain-submenu.test.ts) in the Chromium it installs for
+them (so they fail there rather than skip) and `npm run build:fast`. `Kit pictures` draws
 unsigned covers and full-length captures for [affected published themes](shared/theme-reach.ts), split into
 [whole kits](scripts/kit-picture-themes.ts), and builds each of those kits as a website. It draws nothing when none
 are affected. Inspect the theme, kit, page, style and screen in a picture's failure, and the theme, kit, stage and

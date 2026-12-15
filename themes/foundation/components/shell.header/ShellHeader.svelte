@@ -706,11 +706,11 @@
 					{#if children.length}
 						<li class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
 							{@render menuLink(item)}
-							<!-- tabindex: Safari gives a button focus on a press only with one, and focus is what opens the submenu
-							     where no script runs. -->
+							<!-- tabindex: until the script starts (or where it never runs), focus is what opens the submenu, and Safari
+							     gives a button focus on a press only with one. Once it runs, Safari's own Tab stops hold again. -->
 							<button
 								type="button"
-								tabindex="0"
+								tabindex={live ? undefined : 0}
 								class="so-header__sub-toggle"
 								aria-expanded={live ? openSub === item.id : undefined}
 								aria-controls={subId(item.id)}
@@ -751,9 +751,9 @@
 </header>
 
 <!-- A link with nowhere to go yet shows its words as a placeholder (an <a> without href): it neither jumps to the top
-     of the page nor closes the menu, and a submenu under it still opens from its button. A link in a submenu takes
-     focus on a press in every browser (Safari gives a link focus only with a tabindex), so where no script runs the
-     submenu its focus holds open stays under the finger until the link is followed. -->
+     of the page nor closes the menu, and a submenu under it still opens from its button. Until the script starts (or
+     where it never runs), a link in a submenu takes focus on a press in every browser (Safari gives a link focus only
+     with a tabindex), so the submenu its focus holds open stays under the finger until the link is followed. -->
 {#snippet menuLink(item, inSub = false)}
 	<a
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}
@@ -763,7 +763,7 @@
 		rel={relOf(item.link)}
 		data-siteorigin-event={item.link?.event}
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
-		tabindex={inSub && href(item.link) ? 0 : undefined}
+		tabindex={inSub && !live && href(item.link) ? 0 : undefined}
 		lang={item.lang}
 		hreflang={item.lang}
 		dir={item.dir}

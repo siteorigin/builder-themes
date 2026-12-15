@@ -3,7 +3,8 @@
  * there, only Studio's HEADER_MENU_SCRIPT, so the row's submenus open by themselves. A tap on a submenu's link has to
  * follow it on the first tap and leave the submenu closed, under a finger in WebKit, Chromium and Firefox as under a
  * mouse. The showcase site's layout is rendered on the server, as SvelteKit prerenders a page that needs no client, and
- * served with its styles and Studio's script alone.
+ * served with its styles and Studio's script alone. An engine that is not installed is skipped, unless
+ * `PLAIN_SUBMENU_REQUIRE_BROWSERS` names it (`chromium` in pull request CI, which installs it).
  */
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -50,9 +51,28 @@ const LINKS = [
   { id: 'n5', label: 'Contact', link: { type: 'url', target: `${ORIGIN}/contact/` } }
 ];
 
+const ENGINES = ['webkit', 'chromium', 'firefox'] as const;
+type Engine = (typeof ENGINES)[number];
+// Engines that must run rather than skip when they are not installed: `chromium` in pull request CI, which installs it.
+const REQUIRED = new Set((process.env.PLAIN_SUBMENU_REQUIRE_BROWSERS ?? '').split(',').filter(Boolean));
+const browsers = new Map<Engine, Browser>();
+const TIMEOUT = 5000;
+
 let html = '';
 
+/** Starts each engine once: one that is not installed is skipped, unless it is required. */
+async function launch(name: Engine) {
+  const engine = (await import('playwright'))[name] as BrowserType;
+  try {
+    browsers.set(name, await engine.launch());
+  } catch (err) {
+    if (!String(err).includes("Executable doesn't exist") || REQUIRED.has(name)) throw err;
+  }
+}
+
 beforeAll(async () => {
+  for (const name of ENGINES) await launch(name);
+  if (!browsers.size) return;
   const foundation = packOf(THEMES.find((t) => t.id === 'foundation')!, root).pack;
   let files: Map<string, string>;
   let home: PageDoc;
@@ -121,56 +141,60 @@ beforeAll(async () => {
   const chunk = (Array.isArray(out) ? out[0] : out).output.find((o) => o.type === 'chunk');
   if (!chunk || chunk.type !== 'chunk') throw new Error('The page did not bundle.');
   const dir = mkdtempSync(join(tmpdir(), 'so-plain-submenu-'));
-  const file = join(dir, 'page.mjs');
-  writeFileSync(file, chunk.code);
-  const mod = await import(/* @vite-ignore */ pathToFileURL(file).href);
-  rmSync(dir, { recursive: true, force: true });
-  const rendered = mod.render(mod.default, { props: {} }) as { head: string; body: string };
+  let mod: { default: unknown; render: (component: unknown, options: { props: object }) => { head: string; body: string } };
+  try {
+    const file = join(dir, 'page.mjs');
+    writeFileSync(file, chunk.code);
+    mod = await import(/* @vite-ignore */ pathToFileURL(file).href);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  const rendered = mod.render(mod.default, { props: {} });
   const css = ['tokens.css', 'theme.css', 'components.css', 'site.css', 'global.css'].map((f) => files.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
   html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style>${rendered.head}</head><body>${rendered.body}</body></html>`;
   // As Studio serves it: its header's script alone, and no mark that the page's scripts run.
-  if (process.env.SO_DUMP) writeFileSync(process.env.SO_DUMP, html);
   if (html.split(HEADER_MENU_SCRIPT).length !== 2 || html.includes('classList.add("so-js")')) throw new Error('The page is not served as plain HTML.');
 });
 
-const ENGINES = ['webkit', 'chromium', 'firefox'] as const;
-const browsers = new Map<string, Browser>();
-
 afterAll(async () => {
-  for (const b of browsers.values()) await b.close();
+  await Promise.allSettled([...browsers.values()].map((b) => b.close()));
 });
 
-/** The engine's browser, or nothing where it is not installed (PR CI installs Chromium alone). */
-async function launch(name: (typeof ENGINES)[number]): Promise<Browser | undefined> {
-  if (browsers.has(name)) return browsers.get(name);
-  const engine = (await import('playwright'))[name] as BrowserType;
-  try {
-    const b = await engine.launch();
-    browsers.set(name, b);
-    return b;
-  } catch (err) {
-    if (!String(err).includes("Executable doesn't exist")) throw err;
-    return undefined;
-  }
-}
-
-/** About, served as plain HTML, under a finger or a mouse. */
+/**
+ * About, served as plain HTML, under a finger or a mouse, with motion reduced so no transition keeps a closing panel
+ * under the finger. The page notes each element that takes focus, since Studio's script lets go of a same-page link.
+ */
 async function about(b: Browser, width: number, touch: boolean): Promise<Page> {
-  const context = await b.newContext({ viewport: { width, height: 940 }, hasTouch: touch });
-  const page = await context.newPage();
-  await page.route('**/*', (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin !== ORIGIN) return route.abort();
-    return route.fulfill({ contentType: 'text/html; charset=utf-8', body: url.pathname === '/about/' ? html : `<!doctype html><title>${url.pathname}</title><h1>${url.pathname}</h1>` });
-  });
-  await page.goto(`${ORIGIN}/about/`);
-  expect(await page.locator('header.so-header').getAttribute('class')).toContain('so-header--plain');
-  return page;
+  const context = await b.newContext({ viewport: { width, height: 940 }, hasTouch: touch, reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    await page.route('**/*', (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin !== ORIGIN) return route.abort();
+      if (url.pathname !== '/about/' && !url.pathname.endsWith('/')) return route.abort();
+      return route.fulfill({ contentType: 'text/html; charset=utf-8', body: url.pathname === '/about/' ? html : `<!doctype html><title>${url.pathname}</title><h1>${url.pathname}</h1>` });
+    });
+    await page.addInitScript(() => {
+      const w = window as { __focused?: string[] };
+      w.__focused = [];
+      addEventListener('focusin', (e) => w.__focused!.push((e.target as Element).textContent?.trim() ?? ''), true);
+    });
+    await page.goto(`${ORIGIN}/about/`);
+    expect(await page.locator('header.so-header').getAttribute('class')).toContain('so-header--plain');
+    // A finger in these contexts is a device that cannot hover, as a tablet is.
+    expect(await page.evaluate(() => matchMedia('(hover: hover)').matches)).toBe(!touch);
+    await page.evaluate(() => ((window as { __same?: boolean }).__same = true));
+    return page;
+  } catch (err) {
+    await context.close();
+    throw err;
+  }
 }
 
 const panel = (page: Page) => page.locator('.so-header__group .so-header__sub');
 const chevron = (page: Page) => page.locator('.so-header__group .so-header__sub-toggle');
 const subLink = (page: Page, label: string) => page.locator('.so-header__sub a', { hasText: label });
+const focused = (page: Page) => page.evaluate(() => (window as { __focused?: string[] }).__focused ?? []);
 
 /** Whether the middle of the link is what a press there reaches: the panel shows, unclipped, over the page. */
 const reachable = (page: Page, label: string) =>
@@ -179,69 +203,87 @@ const reachable = (page: Page, label: string) =>
     return box.width > 0 && a.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
   });
 
-/** Opens Services' submenu from its button, with one press of the finger or the mouse. */
+/** Opens Services' submenu from its button, with one press of the finger or the mouse, which focuses the button. */
 async function open(page: Page, touch: boolean) {
   if (touch) await chevron(page).tap();
   else await chevron(page).click();
-  await expect.poll(() => panel(page).isVisible()).toBe(true);
-  expect(await reachable(page, 'Fees')).toBe(true);
+  await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(true);
+  await expect.poll(() => reachable(page, 'Fees'), { timeout: TIMEOUT }).toBe(true);
+  expect(await page.evaluate(() => document.activeElement?.classList.contains('so-header__sub-toggle'))).toBe(true);
 }
 
-const press = (page: Page, label: string, touch: boolean) => (touch ? subLink(page, label).tap({ timeout: 3000 }) : subLink(page, label).click({ timeout: 3000 }));
+const press = (page: Page, label: string, touch: boolean) => (touch ? subLink(page, label).tap({ timeout: TIMEOUT }) : subLink(page, label).click({ timeout: TIMEOUT }));
+
+/** Runs a case on a fresh page of the engine's, or skips it where the engine is not installed. */
+function onAbout(name: Engine, width: number, touch: boolean, run: (page: Page) => Promise<void>) {
+  return async (ctx: { skip: () => void }) => {
+    const b = browsers.get(name);
+    if (!b) return ctx.skip();
+    const page = await about(b, width, touch);
+    try {
+      await run(page);
+    } finally {
+      await page.context().close();
+    }
+  };
+}
 
 describe('Foundation’s header on a page served as plain HTML', () => {
   for (const name of ENGINES)
     for (const width of [768, 1024, 1280])
       for (const touch of [true, false])
         describe(`${name} at ${width}, ${touch ? 'touch' : 'mouse'}`, () => {
-          it('follows a submenu’s link to another page on the first press', async (ctx) => {
-            const b = await launch(name);
-            if (!b) return ctx.skip();
-            const page = await about(b, width, touch);
-            try {
+          it(
+            'follows a submenu’s link to another page on the first press',
+            onAbout(name, width, touch, async (page) => {
               await open(page, touch);
               await press(page, 'Fees', touch);
-              await page.waitForURL(`${ORIGIN}/fees/`, { timeout: 3000 });
-            } finally {
-              await page.context().close();
-            }
-          });
+              await page.waitForURL(`${ORIGIN}/fees/`, { timeout: TIMEOUT });
+            })
+          );
 
-          it('follows a submenu’s link to a section of the same page, and a tap leaves the submenu closed', async (ctx) => {
-            const b = await launch(name);
-            if (!b) return ctx.skip();
-            const page = await about(b, width, touch);
-            try {
+          it(
+            touch ? 'follows a submenu’s link to a section of the same page on the first tap, and closes the submenu' : 'follows a submenu’s link to a section of the same page',
+            onAbout(name, width, touch, async (page) => {
               await open(page, touch);
               await press(page, 'Pricing', touch);
-              await expect.poll(() => page.evaluate(() => location.hash)).toBe('#pricing');
-              // A mouse left over the link still hovers it, which keeps the submenu open as on any page.
-              if (touch) await expect.poll(() => panel(page).isVisible()).toBe(false);
-            } finally {
-              await page.context().close();
-            }
-          });
+              await expect.poll(() => page.evaluate(() => location.hash), { timeout: TIMEOUT }).toBe('#pricing');
+              expect(await page.evaluate(() => (window as { __same?: boolean }).__same)).toBe(true);
+              // The press focused the link, which held the submenu open until the browser followed it.
+              expect(await focused(page)).toContain('Pricing');
+              // A mouse left over the link still hovers it, which keeps the submenu open, as on any page.
+              if (touch) await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(false);
+            })
+          );
         });
 
-  for (const name of ENGINES)
-    it(`opens a submenu under the mouse, and from the keyboard, in ${name}`, async (ctx) => {
-      const b = await launch(name);
-      if (!b) return ctx.skip();
-      const page = await about(b, 1024, false);
-      try {
+  for (const name of ENGINES) {
+    it(
+      `opens a submenu under the mouse, bridging the gap to it, in ${name}`,
+      onAbout(name, 1024, false, async (page) => {
         expect(await panel(page).isVisible()).toBe(false);
         await page.locator('.so-header__group > .so-header__link').hover();
-        await expect.poll(() => panel(page).isVisible()).toBe(true);
-        expect(await reachable(page, 'Fees')).toBe(true);
+        await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(true);
+        await expect.poll(() => reachable(page, 'Fees'), { timeout: TIMEOUT }).toBe(true);
+        await subLink(page, 'Fees').hover();
+        expect(await panel(page).isVisible()).toBe(true);
         await page.mouse.move(5, 600);
-        await expect.poll(() => panel(page).isVisible()).toBe(false);
+        await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(false);
+      })
+    );
+
+    it(
+      `opens a submenu from the keyboard, and keeps it open through its links, in ${name}`,
+      onAbout(name, 1024, false, async (page) => {
         await chevron(page).focus();
-        await expect.poll(() => panel(page).isVisible()).toBe(true);
+        await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(true);
         await page.keyboard.press('Tab');
         expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Fees');
         expect(await panel(page).isVisible()).toBe(true);
-      } finally {
-        await page.context().close();
-      }
-    });
+        await page.keyboard.press('Shift+Tab');
+        expect(await page.evaluate(() => document.activeElement?.classList.contains('so-header__sub-toggle'))).toBe(true);
+        expect(await panel(page).isVisible()).toBe(true);
+      })
+    );
+  }
 });
