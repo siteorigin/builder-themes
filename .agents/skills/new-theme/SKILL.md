@@ -48,7 +48,8 @@ approvals in the worktree's Git directory (`<git-dir>/new-theme/<id>/state.json`
 reaches it; `run-state show` prints the path), and the project's hooks (`.claude/settings.json`) print it at the start
 of every turn. The evidence the run writes (pool, synthesis, previews, notes, packets) stays in `.tmp/new-theme/<id>/`. Start a new theme with `npm run run-state -- start <id>`. Adopt one begun before run state with
 `--at <stage> --approved A1=<sha>[,A2=<sha>]`, naming the revisions the author approved. It opens A1 once, for the
-reference pool, then continues at that stage. An existing state wins. One run per worktree.
+reference pool, then continues at that stage. A2 opens too if the foundations or usage map moved since the named
+revision, whose foundations are read from that commit. An existing state wins. One run per worktree.
 
 - **Move only with `npm run run-state -- next <id>`.** It refuses a move the step table doesn't list, uncommitted work,
   and any commit since the step began that touched a path the step may not change, whoever made it. The steps are
@@ -58,7 +59,8 @@ reference pool, then continues at that stage. An existing state wins. One run pe
 - **Each step changes only its own files.** The hooks refuse an edit or a commit outside them. At a gate only `BRIEF.md`
   and `REVIEW.md` change: values move in the usage map, never in `tokens.ts` or a component. In `components` and
   `content` the files that carry values (`tokens.ts`, `fonts.ts`, `base.css.ts`, `contrast.ts`) are closed. A value
-  changes through a round, which writes it in the usage map first. Working notes under `.tmp/new-theme/<id>/` stay open.
+  changes through a round, which writes it in the usage map first. A foundation changed anywhere else (the pack,
+  the motion default in content) reopens A2 at the next gate. Working notes under `.tmp/new-theme/<id>/` stay open.
   The state, the hooks, this runbook and the run-state tooling are closed for the whole run.
 - **Record evidence as it lands**: `npm run run-state -- score <id> <value> --commit <sha> --surface foundations|theme`
   for the design loop's score of the revision it reviewed, and `npm run run-state -- audit <id> <report.json>` for the
@@ -96,14 +98,12 @@ At a gate:
    the design loop's score, the round's findings and candidates, the process audit, and the question.
    A1 shows the brief and the reference pool instead of previews and a score. The packet fails on a
    preview missing or serving another revision, a score older than a change to the theme, a missing or
-   failed process audit, and a value left open in the usage map or the brief. Once A2 has approved the
-   foundations, it also fails on a token whose value changed with no Decisions row, changed since then,
-   naming that token. A round that changes the foundations (tokens, fonts, base CSS, contrast, the motion
-   default) goes back through A2 from its rescore whatever its findings named, and an adopted run whose
-   foundations moved since the revision A2 approved shows A2 again; B fails on foundations A2 did not
-   approve. Resuming after Stop here continues the stopped step, so what was committed meanwhile is held
-   to it. It fails on a synthesis that measured a site outside the pool approved at A1. An
-   answer counts only for the packet it was asked about.
+   failed process audit, and a value left open in the usage map or the brief. At A2 after an earlier
+   approval it also fails on a token whose resolved value changed with no Decisions row, changed since
+   then, naming that token. It fails while an earlier gate's approval no longer holds (below), and on a
+   synthesis that measured a site outside the pool approved at A1. Resuming after Stop here continues the
+   stopped step, so what was committed meanwhile is held to it. An answer counts only for the packet it
+   was asked about.
 3. Run the [process audit](references/codex.md#process-audit-each-gate) on the inputs digest the
    packet prints, record it, and build the packet again. A process failure blocks the gate like any
    other.
@@ -114,9 +114,14 @@ At a gate:
    option carries a value. The PostToolUse hook stores the author's answer. An answer that is exactly
    Approve or Stop here, character for character, is that answer. Anything else typed is Change notes.
    A dismissed question leaves the gate open, and only one session's question can be open at a time.
-5. `npm run run-state -- next <id>` acts on the stored answer. Approve records the gate as approved
-   at the packet's commit and moves on. Change opens a round of notes. Stop here stops the run. A
-   message in the chat never approves.
+   Asking again sets aside every earlier answer not yet acted on, so a dismissed second dialog leaves
+   nothing to act on, and `next` acts on nothing while a question is open.
+5. `npm run run-state -- next <id>` acts on the stored answer. Approve first checks that every preview
+   still serves the revision and site the packet showed, then records the gate as approved at the
+   packet's commit (A2 with a snapshot of the effective foundations) and moves on. That last successful
+   check is what the approval covers: no render is kept, so a preview that changes afterwards is not
+   compared. Change opens a round of notes. Stop here stops the run. A message in the chat never
+   approves.
 
 Record the decision, date and revision in Progress as a summary of what the state recorded. Keep private
 wording out of committed files. Process every change request through [owner review](references/owner-review.md).
@@ -124,11 +129,31 @@ Before the scaffold, keep findings in the brief or local notes and transfer the 
 once the folder can hold it. The [gate study](references/gate-answers.md) records what a hook can see of
 an answer. Its [probe](scripts/gate-answer-probe.mjs) is research tooling, separate from running a theme.
 
-**An approval covers what it showed.** Compare the approved revision to the current tree, including
-uncommitted changes, before later gates. A changed purpose or family structure reopens A1. Changed
-foundations, motion or usage rules reopen A2. Show the difference beside the earlier approved rendering
-at the next gate. After B take changed visible work back to B before handover. Changes to Progress alone
-leave the design approval intact.
+**An approval covers what it showed**, and `run-state` checks it against what each gate approved, not only
+against the findings a round declared:
+
+- **A1** reopens when `BRIEF.md` outside its `## Progress` section differs from the brief at the approved
+  commit (any change, trailing spaces aside: code doesn't judge whether prose is material), when `pool.json`
+  is not the pool it approved, or when a finding names A1. Changes to Progress alone leave it intact.
+- **A2** reopens when the effective base foundations differ from the snapshot taken at approval, or a usage-map
+  rule changed, or a finding names A2. The foundations are read from the pack the theme exports
+  (`scripts/run-state-foundations.ts`), as the release reads it: every token by ID, the contrast pairs, the base
+  CSS, the fonts with their files, and the default motion, wherever they are written (`pack.ts`, an imported
+  module, a constant). Kit content, style variations and the rest of the pack don't count. The usage-map rules
+  are the Decisions rows whose Kind is not `component` ([review template](references/review-template.md)).
+- **Missing evidence counts as a change**: a commit that can't be read, or an A2 approval with no snapshot.
+  A missing `pool.json` is restored from the copy kept at approval (the message names it). Foundations that
+  can't be resolved stop the move.
+
+`next` runs these checks at several points: when a round's rescore picks its gate, when a step enters a gate,
+when an approval moves on (the later gates are checked too), on adoption, and when handover ends. A gate's
+packet checks the gates before it. A moved approval reopens its gate, and the run goes there first. The gate it was
+heading for follows, and Gate B follows at handover, so the run comes back through A1, A2 and B in order and then
+continues where it was. A Change at a reopened gate carries on after the last gate still to pass. At a gate whose
+earlier approval moved, the packet fails and says so. `npm run run-state -- next <id>` then takes the run back to
+that gate with no answer, packet or revert needed. This includes foundations a base merge brought in. Nothing moves
+while the gate's question is open. Show the difference at the next gate, beside a capture of the earlier rendering
+where one was kept. After B take changed visible work back to B before handover.
 
 ## 1. Brief
 

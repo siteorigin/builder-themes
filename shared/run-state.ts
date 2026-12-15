@@ -48,6 +48,8 @@ export interface Approval {
   receipt?: string;
   /** At A1: the digest of the reference pool it approved. */
   pool?: string;
+  /** At A2: the effective base foundations it approved, resolved from the pack (scripts/run-state-foundations.ts). */
+  foundations?: FoundationsSnapshot;
 }
 
 export interface Receipt {
@@ -62,7 +64,10 @@ export interface Receipt {
   sessionId: string;
   toolUseId: string;
   at: string;
-  /** False when the packet had changed by the time the answer arrived: such a receipt is never consumed. */
+  /**
+   * False when the packet had changed by the time the answer arrived, or when the question was asked again after it
+   * (a dismissed or replaced dialog supersedes every earlier answer): such a receipt is never consumed.
+   */
   current: boolean;
   consumed: boolean;
 }
@@ -349,6 +354,8 @@ export interface DecisionRow {
   id: string;
   line: number;
   decision: string;
+  /** The Kind cell: `component` for a decision about one component or family; anything else is a usage-map rule. */
+  kind: string;
   row: string;
 }
 
@@ -360,7 +367,7 @@ export function decisions(md: string): Map<string, DecisionRow> {
   for (const row of firstTable(block)) {
     const id = row.cells['id'] ?? '';
     if (!/^D\d+$/.test(id)) continue;
-    out.set(id, { id, line: row.line, decision: column(row, 'decision'), row: JSON.stringify(row.cells) });
+    out.set(id, { id, line: row.line, decision: column(row, 'decision'), kind: column(row, 'kind').trim().toLowerCase(), row: JSON.stringify(row.cells) });
   }
   return out;
 }
@@ -374,6 +381,33 @@ export function changedDecisions(before: string, after: string): { added: string
     changed: [...b.keys()].filter((k) => a.has(k) && a.get(k)!.row !== b.get(k)!.row),
     removed: [...a.keys()].filter((k) => !b.has(k)),
   };
+}
+
+/**
+ * The usage map's rules: every Decisions row but those whose Kind is `component`. A row with no Kind counts as a rule,
+ * so leaving the column out never takes a rule out of what Gate A2 approved.
+ */
+export function usageRules(md: string): Map<string, string> {
+  return new Map([...decisions(md).values()].filter((d) => d.kind !== 'component').map((d) => [d.id, d.row]));
+}
+
+/** The usage-map rules added, changed or removed between two versions of REVIEW.md, a row that changed kind included. */
+export function changedUsageRules(before: string, after: string): string[] {
+  const a = usageRules(before);
+  const b = usageRules(after);
+  return [...new Set([...a.keys(), ...b.keys()])].filter((id) => a.get(id) !== b.get(id)).sort();
+}
+
+/** The brief as Gate A1 approves it: everything but its `## Progress` section, trailing spaces aside. */
+export function briefSubstance(md: string): string {
+  const progress = section(md, /^##\s+Progress\s*$/);
+  const lines = md.split('\n');
+  const kept = progress ? [...lines.slice(0, progress.start), ...lines.slice(progress.start + progress.lines.length)] : lines;
+  // Leading spaces stay: four of them make a line code.
+  return kept
+    .map((l) => l.replace(/\s+$/, ''))
+    .join('\n')
+    .replace(/^\n+|\n+$/g, '');
 }
 
 /** The highest round REVIEW.md records. */
@@ -469,19 +503,46 @@ export function openBriefLines(md: string, file = 'BRIEF.md'): OpenValue[] {
   return out;
 }
 
-/** Each token's definition in a tokens.ts, by ID: the text from its `id:` to the next one's. */
-export function tokenChunks(source: string): Map<string, string> {
-  const out = new Map<string, string>();
-  const marks = [...source.matchAll(/\bid:\s*['"]([^'"]+)['"]/g)];
-  marks.forEach((m, i) => out.set(m[1], source.slice(m.index, marks[i + 1]?.index ?? source.length).replace(/\s+/g, ' ').trim()));
-  return out;
+// ---------------------------------------------------------------------------------------------------------------
+// The effective base foundations Gate A2 approves, resolved from the theme's pack (scripts/run-state-foundations.ts)
+// rather than read as text: an imported value, an override in pack.ts or a constant several modules away counts.
+
+export interface FoundationsSnapshot {
+  /** Each token's definition, as canonical JSON, by ID. */
+  tokens: Record<string, string>;
+  /** SHA-256 of the contrast pairs, as canonical JSON. */
+  contrast: string;
+  /** SHA-256 of the base stylesheet. */
+  baseCss: string;
+  /** SHA-256 of each font as the release builds it, its faces and the bytes of each file, by name. */
+  fonts: Record<string, string>;
+  /** The default motion (`defaults.motion`), as canonical JSON. */
+  motion: string;
 }
 
-/** Token IDs whose definition differs between two versions of tokens.ts. */
-export function changedTokens(before: string, after: string): string[] {
-  const a = tokenChunks(before);
-  const b = tokenChunks(after);
-  return [...new Set([...a.keys(), ...b.keys()])].filter((id) => a.get(id) !== b.get(id)).sort();
+/** JSON with every object's keys sorted, so the same value always reads the same. */
+export function canonical(value: unknown): string {
+  return JSON.stringify(value, (_key, v) =>
+    v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, (v as Record<string, unknown>)[k]])) : v,
+  );
+}
+
+/** Token IDs added, removed or redefined between two snapshots. */
+export function changedTokenIds(before: FoundationsSnapshot, after: FoundationsSnapshot): string[] {
+  return [...new Set([...Object.keys(before.tokens), ...Object.keys(after.tokens)])].filter((id) => before.tokens[id] !== after.tokens[id]).sort();
+}
+
+/** What of the foundations differs between two snapshots, in words. */
+export function foundationChanges(before: FoundationsSnapshot, after: FoundationsSnapshot): string[] {
+  const out: string[] = [];
+  const tokens = changedTokenIds(before, after);
+  if (tokens.length) out.push(`tokens ${tokens.join(', ')}`);
+  if (before.contrast !== after.contrast) out.push('the contrast pairs');
+  if (before.baseCss !== after.baseCss) out.push('the base CSS');
+  const fonts = [...new Set([...Object.keys(before.fonts), ...Object.keys(after.fonts)])].filter((f) => before.fonts[f] !== after.fonts[f]).sort();
+  if (fonts.length) out.push(`fonts ${fonts.join(', ')}`);
+  if (before.motion !== after.motion) out.push('the default motion');
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------------------------

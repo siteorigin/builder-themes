@@ -16,9 +16,10 @@ export const REVISION_FILE = 'showcase-revision.json';
 export interface ShowcaseStamp {
   theme: string;
   starter: string | null;
+  /** The style variation the site is drawn in: the one asked for, else the kit's own; null when unvaried. */
   variation: string | null;
   tree: string;
-  /** The code outside the theme that drew it: the pinned Builder and this repository's shared helpers. */
+  /** The code outside the theme that drew it: the pinned Studio and this repository's shared helpers. */
   renderer: string;
   /** The other themes the showcase's Mixed page draws from, if any. */
   mix: string[] | null;
@@ -53,13 +54,13 @@ export function themeTreeDigest(root: string, theme: string): string {
   return hash.digest('hex');
 }
 
-/** The Builder submodule's checked-out commit: `none` without a checkout, `unreadable` when Git can't say. */
-export function builderHead(root: string): string {
-  if (!existsSync(join(root, 'builder', '.git'))) return 'none';
+/** The Studio submodule's checked-out commit, or nothing when there is no checkout or Git can't read it. */
+export function studioHead(root: string): string | undefined {
+  if (!existsSync(join(root, 'studio', '.git'))) return undefined;
   try {
-    return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: join(root, 'builder'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefined } }).trim();
+    return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: join(root, 'studio'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefined } }).trim() || undefined;
   } catch {
-    return 'unreadable';
+    return undefined;
   }
 }
 
@@ -78,14 +79,16 @@ function rendererFiles(root: string): string[] {
 }
 
 /**
- * A digest of what renders a theme besides its own files: the Builder submodule's checked-out commit (its generator,
+ * A digest of what renders a theme besides its own files: the Studio submodule's checked-out commit (its generator,
  * runtime and templates), every file under `shared/`, the showcase scripts, and the trees of the themes a Mixed page
- * draws from. A preview drawn before any of them moved no longer shows the theme as it renders now.
+ * draws from. A preview drawn before any of them moved no longer shows the theme as it renders now. Throws when the
+ * Studio revision can't be read, so a digest never silently leaves the renderer out.
  */
 export function rendererDigest(root: string, mix: string[] = []): string {
+  const studio = studioHead(root);
+  if (!studio) throw new Error("the Studio submodule's revision (studio/) can't be read: run npm run setup");
   const hash = createHash('sha256');
-  const builder = builderHead(root);
-  hash.update(`builder ${builder}\0`);
+  hash.update(`studio ${studio}\0`);
   for (const f of rendererFiles(root)) {
     hash.update(f);
     hash.update('\0');

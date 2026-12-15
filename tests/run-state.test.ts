@@ -3,7 +3,8 @@
  * gate refuses to leave open (held against every real REVIEW.md and BRIEF.md, so a settled rule never trips them),
  * the reference pool and synthesis, the gate question, and where an answer moves the run.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -15,7 +16,10 @@ import {
   decisions,
   gatePrerequisites,
   GATE_OPTIONS,
-  changedTokens,
+  briefSubstance,
+  changedTokenIds,
+  changedUsageRules,
+  foundationChanges,
   gateQuestion,
   globToRegExp,
   mayChange,
@@ -25,9 +29,15 @@ import {
   questionProblem,
   readAnswer,
   roundFindings,
+  type FoundationsSnapshot,
   type Pool,
   type RunState,
 } from '../shared/run-state';
+import { rendererDigest, studioHead } from '../shared/run-state-tree';
+import { builtinFont } from '@catalogue/builtin-fonts';
+import { foundationsOf } from '../scripts/run-state-foundations';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 const themes = join(process.cwd(), 'themes');
 
@@ -170,11 +180,67 @@ describe('values left open for the author', () => {
     expect(roundFindings(md.replace('Wide.', ''), 2).notes).toBe(false);
   });
 
-  it('names the tokens whose values changed', () => {
-    const before = "[{ id: 'text.body', value: '18px' }, { id: 'space.md', value: '16px' }, { id: 'color.brand', value: '#b4231a' }]";
-    const after = "[{ id: 'text.body', value: '19px' }, { id: 'space.md', value: '16px' }, { id: 'radius.sm', value: '0' }]";
-    expect(changedTokens(before, after)).toEqual(['color.brand', 'radius.sm', 'text.body']);
-    expect(changedTokens(before, before)).toEqual([]);
+  it('names what of the effective foundations changed, by token ID', () => {
+    const snap = (over: Partial<FoundationsSnapshot> = {}): FoundationsSnapshot => ({
+      tokens: { 'text.body': '{"value":"18px"}', 'space.md': '{"value":"16px"}', 'color.brand': '{"value":"#b4231a"}' },
+      contrast: 'c',
+      baseCss: 'b',
+      fonts: { Inter: 'i' },
+      motion: '{"entrance":"lift"}',
+      ...over,
+    });
+    const after = snap({ tokens: { 'text.body': '{"value":"19px"}', 'space.md': '{"value":"16px"}', 'radius.sm': '{"value":"0"}' } });
+    expect(changedTokenIds(snap(), after)).toEqual(['color.brand', 'radius.sm', 'text.body']);
+    expect(foundationChanges(snap(), snap())).toEqual([]);
+    expect(foundationChanges(snap(), snap({ baseCss: 'b2', fonts: { Inter: 'i2' }, motion: '{"entrance":"rise"}', contrast: 'c2' }))).toEqual([
+      'the contrast pairs',
+      'the base CSS',
+      'fonts Inter',
+      'the default motion',
+    ]);
+  });
+
+  it('resolves fonts down to their files and the packages the lockfile pins', () => {
+    const root = process.cwd();
+    const inter = builtinFont('Inter');
+    const base = foundationsOf({ fonts: [inter] }, root);
+    expect(Object.keys(base.fonts)).toEqual(['Inter']);
+    // Fewer files shipped is another font.
+    expect(foundationsOf({ fonts: [{ ...inter, subsets: ['latin'] }] }, root).fonts.Inter).not.toBe(base.fonts.Inter);
+    // The same files under another pin of their package are too: an older revision read with today's packages.
+    const pinned = foundationsOf({ fonts: [inter] }, root, { 'node_modules/@fontsource-variable/inter': { version: '5.0.0', integrity: 'sha512-a' } });
+    expect(pinned.fonts.Inter).not.toBe(base.fonts.Inter);
+    // Only the bytes it pins count, not the lockfile's bookkeeping.
+    const dev = foundationsOf({ fonts: [inter] }, root, { 'node_modules/@fontsource-variable/inter': { version: '5.0.0', integrity: 'sha512-a', dev: true } });
+    expect(dev.fonts.Inter).toBe(pinned.fonts.Inter);
+    expect(foundationsOf({ fonts: [inter] }, root).fonts.Inter).toBe(base.fonts.Inter);
+    // Contrast pairs and motion are read, not assumed.
+    expect(foundationsOf({ contrastPairs: [{ fg: 'color.text', bg: 'color.background', min: 4.5 }] as never }, root).contrast).not.toBe(foundationsOf({}, root).contrast);
+    expect(foundationsOf({ defaults: { motion: { entrance: 'rise', speed: 'standard' } } } as never, root).motion).not.toBe(foundationsOf({}, root).motion);
+  });
+
+  it('reads the usage map as every Decisions row but those of kind component', () => {
+    const table = (rows: string[]) => ['## Decisions', '', '| ID | Decision | Kind | From |', '|---|---|---|---|', ...rows, ''].join('\n');
+    const before = table(['| D1 | Rhythm: 24 px | usage map | A2 |', '| D2 | The hero keeps its rule | component | round 1 |']);
+    // A component decision can change without touching what Gate A2 approved; a rule can't, nor can a row change kind.
+    expect(changedUsageRules(before, table(['| D1 | Rhythm: 24 px | usage map | A2 |', '| D2 | The hero drops its rule | component | round 2 |']))).toEqual([]);
+    expect(changedUsageRules(before, table(['| D1 | Rhythm: 32 px | usage map | round 2 |', '| D2 | The hero keeps its rule | component | round 1 |']))).toEqual(['D1']);
+    expect(changedUsageRules(before, table(['| D1 | Rhythm: 24 px | component | A2 |', '| D2 | The hero keeps its rule | component | round 1 |']))).toEqual(['D1']);
+    // With no Kind column every row is a rule.
+    const plain = ['## Decisions', '', '| ID | Decision | From |', '|---|---|---|', '| D1 | Rhythm: 24 px | A2 |', ''].join('\n');
+    expect(changedUsageRules(plain, plain.replace('24 px', '28 px'))).toEqual(['D1']);
+  });
+
+  it('reads the brief Gate A1 approves as everything outside its Progress section', () => {
+    const brief = ['# Quill', '', 'A quiet journal.', '', '## Progress', '', '| Step | Status |', '| --- | --- |', '', '## Owner edits', '', 'Swap the masthead.', ''].join('\n');
+    expect(briefSubstance(brief.replace('| --- | --- |', '| --- | --- |\n| Gate A2 | approved |'))).toBe(briefSubstance(brief));
+    expect(briefSubstance(brief.replace('A quiet journal.', 'A quiet journal.  '))).toBe(briefSubstance(brief));
+    expect(briefSubstance(brief.replace('# Quill', '    # Quill'))).not.toBe(briefSubstance(brief));
+    expect(briefSubstance(brief.replace('A quiet journal.', 'A loud journal.'))).not.toBe(briefSubstance(brief));
+    expect(briefSubstance(brief.replace('Swap the masthead.', 'Swap the footer.'))).not.toBe(briefSubstance(brief));
+    // Only the Progress section itself: a section whose heading merely starts with the word is the brief's.
+    const metrics = brief.replace('## Owner edits', '## Progress metrics\n\nReaders finish an essay.\n\n## Owner edits');
+    expect(briefSubstance(metrics.replace('finish an essay', 'subscribe'))).not.toBe(briefSubstance(metrics));
   });
 
   it('names the Decision IDs a change touched', () => {
@@ -289,5 +355,30 @@ describe('where an answer moves the run', () => {
     const approved = { commit: 'a', at: '', provenance: 'dialog' as const };
     expect(gatePrerequisites(state({ approvals: { A1: approved, A2: approved } }), 'B')).toEqual([]);
     expect(gatePrerequisites(state({ approvals: { A1: approved, A2: approved }, outstanding: ['A2'] }), 'B')).toHaveLength(1);
+  });
+});
+
+describe('what drew a preview', () => {
+  it('reads the renderer from the Studio submodule, and never digests one it can’t read', () => {
+    expect(studioHead(process.cwd())).toMatch(/^[0-9a-f]{40}$/);
+    expect(rendererDigest(process.cwd())).toMatch(/^[0-9a-f]{64}$/);
+    const empty = mkdtempSync(join(tmpdir(), 'run-state-renderer-'));
+    try {
+      expect(studioHead(empty)).toBeUndefined();
+      expect(() => rendererDigest(empty)).toThrow(/Studio submodule's revision \(studio\/\) can't be read/);
+      // The Studio revision is part of the digest: another commit of it is another renderer.
+      const studio = join(empty, 'studio');
+      mkdirSync(studio);
+      const git = (...args: string[]) => execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=T', ...args], { cwd: studio, env: { ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefined } });
+      git('init', '-q');
+      writeFileSync(join(studio, 'a.txt'), '1');
+      git('add', '-A');
+      git('commit', '-q', '-m', 'one');
+      const one = rendererDigest(empty);
+      git('commit', '-q', '--allow-empty', '-m', 'two');
+      expect(rendererDigest(empty)).not.toBe(one);
+    } finally {
+      rmSync(empty, { recursive: true, force: true });
+    }
   });
 });

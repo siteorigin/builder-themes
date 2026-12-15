@@ -12,13 +12,16 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
-  FOUNDATION_FILES,
+  GATES,
   STEPS,
+  briefSubstance,
   changedDecisions,
-  changedTokens,
+  changedTokenIds,
+  changedUsageRules,
   checkPool,
   checkSynthesis,
   decisions,
+  foundationChanges,
   gatePrerequisites,
   gateQuestion,
   mayChange,
@@ -27,6 +30,7 @@ import {
   roundFindings,
   section,
   slicePaths,
+  type FoundationsSnapshot,
   type Gate,
   type PacketRecord,
   type Pool,
@@ -166,7 +170,12 @@ export function withLock<T>(root: string, fn: () => T): T {
   try {
     return fn();
   } finally {
-    if (lockOwner(lock) === token) rmSync(lock, { recursive: true, force: true });
+    // Renamed aside before it is removed: a lock emptied in place could take a contender's rename onto it.
+    if (lockOwner(lock) === token) {
+      const released = `${lock}-released-${process.pid}-${Math.random().toString(36).slice(2)}`;
+      renameSync(lock, released);
+      rmSync(released, { recursive: true, force: true });
+    }
   }
 }
 
@@ -288,43 +297,96 @@ export function scaffoldedAt(root: string, state: RunState): boolean {
   }
 }
 
-/** The motion default a theme's content sets (`motion: { … }`), whitespace aside: a foundation decision kept in content.ts. */
-function motionOf(text: string): string {
-  const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/[^\n]*/g, '$1');
-  const value = /\bmotion\s*:\s*(\{[^{}]*\}|[A-Za-z_$][\w$.]*)/.exec(code)?.[1] ?? '';
-  // Held in a constant: the object the constant names, where this file defines it.
-  const named = /^[A-Za-z_$]/.test(value) ? new RegExp(`\\b${value.replace(/[.$]/g, '\\$&')}\\s*(?::[^=]*)?=\\s*(\\{[^{}]*\\})`).exec(code)?.[1] : undefined;
-  return (named ? `${value}=${named}` : value).replace(/\s+/g, '');
+/**
+ * The theme's effective base foundations (scripts/run-state-foundations.ts): at the working tree, or at `commit`, whose
+ * theme and shared helpers are extracted under `.tmp/` and read with this checkout's packages. Throws with the reason
+ * when the pack can't be read: a gate never counts foundations it couldn't resolve as unchanged.
+ */
+export function foundationsSnapshot(root: string, theme: string, commit?: string): FoundationsSnapshot {
+  const tsx = join(root, 'node_modules', '.bin', 'tsx');
+  if (!existsSync(tsx)) throw new Error('the foundations are read with tsx, which is not installed: run npm run setup');
+  const checkout = commit ? join(root, '.tmp', 'run-state-foundations', `${commit.slice(0, 12)}-${process.pid}`) : root;
+  try {
+    if (commit) {
+      // The theme and shared helpers as they were, and the lockfile that pinned the font packages then.
+      rmSync(checkout, { recursive: true, force: true });
+      mkdirSync(checkout, { recursive: true });
+      const paths = [`themes/${theme}`, 'shared', ...(readAt(root, commit, 'package-lock.json') ? ['package-lock.json'] : [])];
+      const tar = execFileSync('git', ['archive', '--format=tar', commit, '--', ...paths], { cwd: root, maxBuffer: 1024 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+      execFileSync('tar', ['-x', '-C', checkout], { input: tar, stdio: ['pipe', 'ignore', 'pipe'] });
+    }
+    const out = execFileSync(tsx, ['--tsconfig', join(root, 'tsconfig.json'), join(root, 'scripts', 'run-state-foundations.ts'), theme, checkout], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    return JSON.parse(out) as FoundationsSnapshot;
+  } catch (e) {
+    const err = e as { stderr?: string | Buffer; message: string };
+    const lines = String(err.stderr ?? '').split('\n');
+    const at = lines.findIndex((l) => /Error\b/.test(l));
+    const why = at >= 0 ? lines.slice(at, at + 3).map((l) => l.trim()).filter(Boolean).join(' ') : err.message.split('\n')[0];
+    throw new Error(`${theme}'s foundations can't be read${commit ? ` at ${commit.slice(0, 7)}` : ''}: ${why}`);
+  } finally {
+    if (checkout !== root) rmSync(checkout, { recursive: true, force: true });
+  }
 }
 
 /**
- * What of the foundations changed since Gate A2 approved them: the value files, and the motion default. A round that
- * changes any of it goes back through A2, and Gate B shows only foundations A2 approved.
+ * Why each approved gate no longer holds what the author approved, by gate (#103). Gate A1: the brief outside its
+ * Progress section differs from the one at the approved commit, or pool.json from the pool it approved. Gate A2: the
+ * effective base foundations differ from the snapshot taken at approval, or a usage-map rule in REVIEW.md's Decisions
+ * changed since. Missing evidence counts as a change, never as a pass. Only the gates named are checked, so the
+ * foundations are resolved only when they are asked about. Read at HEAD (the records) and the working tree (the pack).
  */
-export function foundationsMoved(root: string, state: RunState): string[] {
-  const a2 = state.approvals.A2?.commit;
-  if (!a2) return [];
+export function approvalsMoved(
+  root: string,
+  state: RunState,
+  gates: readonly Gate[] = GATES,
+  current: () => FoundationsSnapshot = () => foundationsSnapshot(root, state.theme),
+): Map<Gate, string[]> {
+  const out = new Map<Gate, string[]>();
   const t = `themes/${state.theme}`;
-  const files = git(root, ['diff', '--name-only', a2, 'HEAD', '--', ...FOUNDATION_FILES.map((f) => `:(glob)${f.replace(/^T/, t)}`)]).split('\n').filter(Boolean);
-  if (motionOf(readAt(root, a2, `${t}/content.ts`)) !== motionOf(readAt(root, 'HEAD', `${t}/content.ts`))) files.push(`${t}/content.ts (motion)`);
-  return files;
+  const a1 = state.approvals.A1;
+  if (a1 && gates.includes('A1')) {
+    const why: string[] = [];
+    if (!commitExists(root, a1.commit)) why.push(`the brief Gate A1 approved (${a1.commit.slice(0, 7)}) can't be read`);
+    else if (briefSubstance(readAt(root, a1.commit, `${t}/BRIEF.md`)) !== briefSubstance(readAt(root, 'HEAD', `${t}/BRIEF.md`))) {
+      why.push('the brief changed outside its Progress section');
+    }
+    const pool = readIf(runPaths(root, state.theme).pool);
+    // A missing pool is restored, not taken for a new one.
+    if (a1.pool && pool === undefined) throw new Error(`pool.json is missing: restore the pool Gate A1 approved from ${runPaths(root, state.theme).approvedPool}`);
+    if (a1.pool && pool !== undefined && sha256(pool) !== a1.pool) why.push('pool.json is not the reference pool it approved');
+    if (why.length) out.set('A1', why);
+  }
+  const a2 = state.approvals.A2;
+  if (a2 && gates.includes('A2')) {
+    const why: string[] = [];
+    if (!a2.foundations) why.push('no snapshot of the foundations it approved is recorded');
+    else {
+      const changed = foundationChanges(a2.foundations, current());
+      if (changed.length) why.push(`the foundations changed: ${changed.join('; ')}`);
+    }
+    if (!commitExists(root, a2.commit)) why.push(`the usage map Gate A2 approved (${a2.commit.slice(0, 7)}) can't be read`);
+    else {
+      const rules = changedUsageRules(readAt(root, a2.commit, `${t}/REVIEW.md`), readAt(root, 'HEAD', `${t}/REVIEW.md`));
+      if (rules.length) why.push(`usage-map rules changed: ${rules.join(', ')}`);
+    }
+    if (why.length) out.set('A2', why);
+  }
+  return out;
 }
 
 /** Every path changed since the step began, committed or not, that the step may not change. */
 export function stepViolations(root: string, state: RunState): string[] {
   const scaffolded = scaffoldedAt(root, state);
   const paths = new Set([...committedPathsSince(root, state.stepCommit), ...dirtyPaths(root)]);
-  const out = [...paths].flatMap((p) => {
+  return [...paths].flatMap((p) => {
     const r = mayChange({ theme: state.theme, step: state.step, scaffolded }, p);
     return r.ok ? [] : [r.reason!];
   });
-  // The motion default is a foundation kept in content.ts: it changes where the value files do, and nowhere else.
-  const file = `themes/${state.theme}/content.ts`;
-  const now = existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : '';
-  if (!['scaffold', 'foundations', 'apply'].includes(state.step) && motionOf(readAt(root, state.stepCommit, file)) !== motionOf(now)) {
-    out.push(`the motion default in ${file} changed in step ${state.step}: it is a foundation, changed at the foundations or in a round's apply`);
-  }
-  return out;
 }
 
 export function readAt(root: string, commit: string, rel: string): string {
@@ -448,6 +510,19 @@ export async function checkPreviews(
   if (!inputs.previews.length) failures.push(`previews.json lists no live preview; Gate ${gate} shows the real pages`);
   const served = new Set<string>();
   const kits = new Set<string>();
+  // The renderer as this checkout has it: one whose Studio revision can't be read stands for nothing.
+  const renderers = new Map<string, string | Error>();
+  const renderer = (mix: string[]) => {
+    const key = mix.join(',');
+    if (!renderers.has(key)) {
+      try {
+        renderers.set(key, rendererDigest(root, mix));
+      } catch (e) {
+        renderers.set(key, e as Error);
+      }
+    }
+    return renderers.get(key)!;
+  };
   for (const p of inputs.previews) {
     const stamp = await fetchStamp(p.url);
     if (typeof stamp === 'string') {
@@ -459,7 +534,8 @@ export async function checkPreviews(
     const was = expected?.find((e) => e.url === p.url);
     if (stamp.theme !== state.theme) failures.push(`${p.url} serves ${stamp.theme}, not ${state.theme}`);
     else if (stamp.tree !== inputs.tree) failures.push(`${p.url} serves another revision of ${state.theme}: rebuild it or run it with --watch`);
-    else if (stamp.renderer !== rendererDigest(root, stamp.mix ?? [])) failures.push(`${p.url} was drawn by another Builder or shared helpers than this checkout has: restart it`);
+    else if (renderer(stamp.mix ?? []) instanceof Error) failures.push(`${p.url} can't be checked: ${(renderer(stamp.mix ?? []) as Error).message}`);
+    else if (stamp.renderer !== renderer(stamp.mix ?? [])) failures.push(`${p.url} was drawn by another Studio or shared helpers than this checkout has: restart it`);
     else if (expected && (!was || JSON.stringify(was) !== JSON.stringify(id))) failures.push(`${p.url} serves another site than the packet showed`);
     else served.add(id.starter ?? 'showcase');
     for (const k of stamp.kits ?? []) kits.add(k);
@@ -512,32 +588,39 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
     failures.push(`${o.file}:${o.line}${o.id ? ` ${o.id}` : ''} leaves a value open (${o.what}): settle it by synthesis or the brief, with the reason`);
   }
 
-  // Changes since the last approval of this gate, first.
-  const base = state.approvals[gate]?.commit ?? state.startCommit;
-  const changedFiles = git(root, ['diff', '--name-status', base, 'HEAD', '--', t]).trim();
-  const dec = changedDecisions(readAt(root, base, `${t}/REVIEW.md`), review);
-  const a2 = state.approvals.A2?.commit;
-  if (gate === 'B') {
-    // The foundations Gate B shows are the ones Gate A2 approved. A round that changes them goes back through A2 on its
-    // own; a change made outside a round (the motion default in content) is put back.
-    const moved = foundationsMoved(root, state);
-    if (moved.length) failures.push(`the foundations changed since Gate A2 approved them (${moved.slice(0, 3).join(', ')}): put them back as A2 approved them (git checkout ${a2!.slice(0, 7)} -- <file>), or make the change in a round, which takes it back through A2`);
+  // Changes since the last approval of this gate, first: from the run's start when that revision can't be read.
+  const approvedAt = state.approvals[gate]?.commit;
+  const base = [approvedAt, state.startCommit].find((c): c is string => !!c && commitExists(root, c));
+  const changedFiles = base ? git(root, ['diff', '--name-status', base, 'HEAD', '--', t]).trim() : '';
+  const dec = changedDecisions(base ? readAt(root, base, `${t}/REVIEW.md`) : '', review);
+  // An earlier gate whose approval no longer holds comes first: `next` takes the run back to it, with no answer.
+  let snapshot: FoundationsSnapshot | undefined;
+  const current = () => (snapshot ??= foundationsSnapshot(root, theme));
+  try {
+    for (const [g, why] of approvalsMoved(root, state, GATES.slice(0, GATES.indexOf(gate)), current)) {
+      failures.push(`Gate ${g}'s approval no longer holds (${why.join('; ')}): \`npm run run-state -- next ${theme}\` takes the run back through Gate ${g}`);
+    }
+  } catch (e) {
+    failures.push((e as Error).message);
   }
-  if (gate !== 'A1' && a2) {
-    // Once Gate A2 has approved the foundations, every token whose value changes has a Decisions row, changed in the
-    // same range, that names it: a value is settled in the usage map first, then applied. Before then the foundations
-    // are still being set, and A2 itself shows them.
-    const was = readAt(root, a2, `${t}/tokens.ts`);
-    const now = readIf(join(root, t, 'tokens.ts')) ?? '';
-    const before = decisions(readAt(root, a2, `${t}/REVIEW.md`));
-    const touched = [...decisions(review).values()].filter((d) => before.get(d.id)?.row !== d.row).map((d) => d.row);
-    const tokens = changedTokens(was, now);
-    const unexplained = tokens.filter((id) => !touched.some((row) => row.includes(id)));
-    if (unexplained.length) {
-      failures.push(`tokens.ts changed ${unexplained.join(', ')} since Gate A2 with no Decisions row changed that names ${unexplained.length > 1 ? 'them' : 'it'}: a value is settled in the usage map first`);
-    } else if (!tokens.length && was !== now && !touched.length) {
-      // A change no token entry shows (a shared value or helper above them) still needs the usage map to move.
-      failures.push('tokens.ts changed since Gate A2 with no Decisions row changed: a value is settled in the usage map first');
+  const a2 = state.approvals.A2;
+  const foundationLines: string[] = [];
+  if (gate === 'A2' && a2?.foundations) {
+    // Once Gate A2 has approved the foundations, every token whose resolved value changes has a Decisions row, changed
+    // since, that names it: a value is settled in the usage map first, then applied.
+    try {
+      const now = current();
+      const before = decisions(readAt(root, a2.commit, `${t}/REVIEW.md`));
+      const touched = [...decisions(review).values()].filter((d) => before.get(d.id)?.row !== d.row).map((d) => d.row);
+      const unexplained = changedTokenIds(a2.foundations, now).filter((id) => !touched.some((row) => row.includes(id)));
+      if (unexplained.length) {
+        failures.push(`tokens ${unexplained.join(', ')} changed since Gate A2 with no Decisions row changed that names ${unexplained.length > 1 ? 'them' : 'it'}: a value is settled in the usage map first`);
+      }
+      const changed = foundationChanges(a2.foundations, now);
+      const rules = changedUsageRules(readAt(root, a2.commit, `${t}/REVIEW.md`), review);
+      foundationLines.push(`Foundations changed: ${changed.join('; ') || 'none'}. Usage-map rules changed: ${rules.join(', ') || 'none'}.`, '');
+    } catch (e) {
+      failures.push((e as Error).message);
     }
   }
 
@@ -548,9 +631,8 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
     if (!decisions(review).size) failures.push(`${t}/REVIEW.md has no Decisions: the usage map comes before Gate A2`);
     const approvedPool = state.approvals.A1?.pool;
     if (!approvedPool) failures.push('no reference pool was approved at Gate A1');
-    else if (inputs.poolSha !== approvedPool) {
-      failures.push(`pool.json changed after Gate A1 approved it: restore it from ${runPaths(root, theme).approvedPool}, or take a new pool through a round that reopens A1`);
-    }
+    // A changed pool reopens Gate A1 (above); a missing one is restored.
+    else if (!inputs.pool) failures.push(`pool.json is missing: restore it from ${runPaths(root, theme).approvedPool}`);
     if (inputs.synthesis) failures.push(...checkSynthesis(inputs.synthesis, inputs.pool, state.round));
   }
   failures.push(...scoreProblems(root, state, gate));
@@ -577,11 +659,12 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
   const md: string[] = [`# Gate ${gate}: ${theme}, round ${state.round}`, '', `Commit ${inputs.head}. Inputs ${inputs.digest}.`, ''];
   md.push('## Changes since the last approval', '');
   md.push(
-    state.approvals[gate]
+    state.approvals[gate] && base === approvedAt
       ? `Since Gate ${gate} was approved at ${state.approvals[gate]!.commit.slice(0, 7)} (${state.approvals[gate]!.provenance}, ${state.approvals[gate]!.at}).`
-      : `Gate ${gate} has not been approved before; compared with ${base.slice(0, 7)}, where the run began.`,
+      : `${approvedAt ? `The revision Gate ${gate} approved (${approvedAt.slice(0, 7)}) can't be read` : `Gate ${gate} has not been approved before`}; ${base ? `compared with ${base.slice(0, 7)}, where the run began` : 'no earlier revision can be read to compare with'}.`,
   );
   md.push('', `Decisions added: ${dec.added.join(', ') || 'none'}. Changed: ${dec.changed.join(', ') || 'none'}. Removed: ${dec.removed.join(', ') || 'none'}.`, '');
+  md.push(...foundationLines);
   md.push(changedFiles ? ['```text', changedFiles, '```'].join('\n') : 'No file under the theme changed.', '');
   if (gate === 'A1') {
     md.push('## The brief', '', `${t}/BRIEF.md at ${inputs.head.slice(0, 7)}.`, '');

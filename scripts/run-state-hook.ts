@@ -119,6 +119,8 @@ export async function run(input: HookInput, root: string, theme: string): Promis
           held = 'a rebuilt packet';
           return;
         }
+        // Asking again replaces every answer not yet acted on: if this dialog is dismissed, none of them is taken up.
+        for (const r of s.receipts) if (r.gate === gate && !r.consumed) r.current = false;
         s.pending = {
           gate,
           round: s.round,
@@ -582,7 +584,7 @@ export function bashProblem(
       const sub = args[i];
       // `-` is the previous checkout, for checkout and switch as for cd.
       const rest = args.slice(i + 1).map((x, k, all) => (x === '-' && (sub === 'checkout' || sub === 'switch') && all[k - 1] !== '--pathspec-from-file' ? '@{-1}' : x));
-      // Only this checkout's own repository: the Builder submodule or another clone keeps its own history.
+      // Only this checkout's own repository: the Studio submodule or another clone keeps its own history.
       if (topLevel(gitDir) !== realRoot) continue;
       if (sub === 'add' || sub === 'rm' || sub === 'mv') staged = true;
       if (['rm', 'mv', 'restore', 'checkout', 'switch', 'reset', 'stash'].includes(sub)) {

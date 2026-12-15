@@ -27,8 +27,8 @@
  * The SvelteKit project lives in `.tmp/showcase/` and keeps its node_modules between runs; the first run installs
  * the Studio template's locked dependencies (network needed once).
  */
-// First, so it reads the Builder's commit before any Builder module loads.
-import { BUILDER_AT_START } from './showcase-start';
+// First, so it reads Studio's commit before any Studio module loads.
+import { STUDIO_AT_START } from './showcase-start';
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, watch, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -42,7 +42,7 @@ import { renderSiteIcons } from '@builder/main/project/image-variants';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
 import { sampleSiteName } from '../shared/sample-name';
-import { REVISION_FILE, builderHead, newestChange, rendererDigest, rendererNewestChange, themeTreeDigest, type ShowcaseStamp } from '../shared/run-state-tree';
+import { REVISION_FILE, studioHead, newestChange, rendererDigest, rendererNewestChange, themeTreeDigest, type ShowcaseStamp } from '../shared/run-state-tree';
 import { firstFixture, openingFixture, showcasePages, showcaseState } from './showcase-state';
 
 const root = process.cwd();
@@ -174,7 +174,9 @@ const treeAfter = themeTreeDigest(root, THEME);
 const stamp: ShowcaseStamp = {
   theme: THEME,
   starter: STARTER ?? null,
-  variation: VARIATION ?? null,
+  // The variation the site is drawn in, as the generated site records it: the one asked for, else the kit's own, and
+  // none for --no-variation, so a kit drawn in its own look and unvaried never share a stamp.
+  variation: state.tokens.variation?.id ?? null,
   tree: treeAfter === treeBefore && newestChange(root, THEME) < performance.timeOrigin ? treeAfter : 'changed while generating',
   renderer: rendererStamp(),
   mix: MIX ?? null,
@@ -185,7 +187,7 @@ put(join(out, 'static', REVISION_FILE), JSON.stringify(stamp) + '\n');
 /** The renderer's digest, read after generating; or why it can't stand for what this process loaded. */
 function rendererStamp(): string {
   const digest = rendererDigest(root, MIX ?? []);
-  const moved = builderHead(root) !== BUILDER_AT_START || rendererNewestChange(root, MIX ?? []) >= performance.timeOrigin;
+  const moved = studioHead(root) !== STUDIO_AT_START || rendererNewestChange(root, MIX ?? []) >= performance.timeOrigin;
   return moved ? 'changed while generating' : digest;
 }
 const pages = state.site.pageOrder.map((id) => state.pages[id]);

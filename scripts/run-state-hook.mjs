@@ -5,7 +5,7 @@
 //
 // The run is found by walking up, from the file a tool would change, the event's `cwd` and the launch directory in
 // turn, to the first checkout whose Git directory holds `new-theme/active` (a linked worktree's `.git` file names its
-// own): a session working in a worktree, its Builder submodule or a scratch folder still meets the run of the checkout
+// own): a session working in a worktree, its Studio submodule or a scratch folder still meets the run of the checkout
 // it touches. While a run is active a guard that can't load or fails refuses the tool call, and `"onFailure": "block"`
 // in settings does the same if this process can't start at all.
 

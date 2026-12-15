@@ -11,9 +11,18 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { rendererDigest, themeTreeDigest } from '../shared/run-state-tree';
-import { GATE_OPTIONS, type RunState } from '../shared/run-state';
+import { GATE_OPTIONS, type FoundationsSnapshot, type RunState } from '../shared/run-state';
 
-const FILES = ['scripts/run-state.ts', 'scripts/run-state-hook.mjs', 'scripts/run-state-hook.ts', 'shared/run-state.ts', 'shared/run-state-io.ts', 'shared/run-state-tree.ts'];
+const FILES = [
+  'scripts/run-state.ts',
+  'scripts/run-state-hook.mjs',
+  'scripts/run-state-hook.ts',
+  'scripts/run-state-foundations.ts',
+  'shared/run-state.ts',
+  'shared/run-state-io.ts',
+  'shared/run-state-tree.ts',
+  'tsconfig.json',
+];
 const T = 'quill';
 
 let dir: string;
@@ -148,6 +157,41 @@ async function blockedOnLock(): Promise<void> {
   }
 }
 
+/**
+ * The theme's scaffold: a pack whose foundations come from its own modules, as a real theme's do, the motion default
+ * imported from a module of its own so only the resolved pack shows it.
+ */
+function scaffold(): void {
+  write(
+    `themes/${T}/index.ts`,
+    [
+      "import { TOKENS } from './tokens.ts';",
+      "import { BASE_CSS } from './base.css.ts';",
+      "import { CONTENT } from './content.ts';",
+      `export const QUILL_PACK = { id: '${T}', tokens: TOKENS, baseCss: BASE_CSS, fonts: [], contrastPairs: [], ...CONTENT };`,
+      '',
+    ].join('\n'),
+  );
+  if (!existsSync(join(dir, `themes/${T}/tokens.ts`))) write(`themes/${T}/tokens.ts`, 'export const TOKENS = [];\n');
+  write(`themes/${T}/base.css.ts`, "export const BASE_CSS = '';\n");
+  write(`themes/${T}/motion.ts`, "export const MOTION = { entrance: 'none', speed: 'standard' };\n");
+  write(`themes/${T}/content.ts`, "import { MOTION } from './motion.ts';\nexport const CONTENT = { defaults: { motion: MOTION }, siteKits: [] };\n");
+  write(`themes/${T}/components/order.json`, '[]\n');
+  write('themes/index.ts', "import { QUILL_PACK } from './quill';\nexport const IN_PROGRESS_THEMES = [QUILL_PACK];\n");
+}
+
+/** The theme's effective foundations now, as run state resolves them. */
+function foundationsNow(): FoundationsSnapshot {
+  return JSON.parse(execFileSync(join(dir, 'node_modules/.bin/tsx'), ['--tsconfig', 'tsconfig.json', 'scripts/run-state-foundations.ts', T], { cwd: dir, encoding: 'utf8' }));
+}
+
+/** Lets go of a lock the test holds as the run-state tooling does: renamed aside first, so a waiting rename can't land in it. */
+function releaseLock(lock: string): void {
+  const aside = `${lock}-released-test`;
+  renameSync(lock, aside);
+  rmSync(aside, { recursive: true, force: true });
+}
+
 function gateAnswer(value: string, id: string): void {
   const q = state().packet!.question;
   expect(denied(ask(q, id))).toBe(false);
@@ -160,7 +204,11 @@ beforeAll(async () => {
     mkdirSync(join(dir, dirname(f)), { recursive: true });
     copyFileSync(join(process.cwd(), f), join(dir, f));
   }
-  write('.gitignore', '.tmp/\n');
+  write('.gitignore', '.tmp/\nnode_modules\nstudio\n');
+  write('package.json', '{ "type": "module" }\n');
+  // The foundations are resolved from the pack with this checkout's packages and Studio, as in the real repository.
+  symlinkSync(join(process.cwd(), 'node_modules'), join(dir, 'node_modules'));
+  symlinkSync(join(process.cwd(), 'studio'), join(dir, 'studio'));
   write('themes/index.ts', 'export const IN_PROGRESS_THEMES = [];\n');
   write(`themes/${T}/BRIEF.md`, '# Quill\n\nA quiet journal.\n\n## Progress\n\n| Step | Status |\n| --- | --- |\n');
   write('docs/THEMES.md', '# Themes\n');
@@ -382,13 +430,28 @@ describe('a new-theme run, held to its steps', () => {
     expect(state().receipts).toHaveLength(0);
     expect(state().pending).toBeUndefined();
     expect(denied(ask(q, 'q1'))).toBe(false);
-    expect(cli('next', T).out).toMatch(/no answer from the author/);
+    // Nothing moves while the question is open.
+    expect(cli('next', T).out).toMatch(/question is open/);
   });
 
   it('leaves the gate open when the author dismisses the question', () => {
     hook({ hook_event_name: 'Interrupt', prompt_id: 'P', reason: 'permission_denied' });
     expect(state().pending).toBeUndefined();
     expect(cli('next', T).out).toMatch(/no answer from the author/);
+  });
+
+  it('drops an earlier answer once the question is asked again, so a dismissed dialog leaves nothing to act on', () => {
+    const q = state().packet!.question;
+    gateAnswer('Approve', 'q-early');
+    expect(state().receipts.at(-1)).toMatchObject({ toolUseId: 'q-early', current: true });
+    expect(denied(ask(q, 'q-again'))).toBe(false);
+    expect(state().receipts.at(-1)).toMatchObject({ toolUseId: 'q-early', current: false });
+    expect(cli('next', T).out).toMatch(/question is open/);
+    hook({ hook_event_name: 'Interrupt', prompt_id: 'P', reason: 'permission_denied' });
+    expect(state().pending).toBeUndefined();
+    expect(cli('next', T).out).toMatch(/no longer stands/);
+    expect(state().step).toBe('gate-A1');
+    expect(hook({ hook_event_name: 'Stop' })?.decision).toBe('block');
   });
 
   it('refuses a question about a packet that changed at the same commit', () => {
@@ -402,7 +465,7 @@ describe('a new-theme run, held to its steps', () => {
   it('ignores an answer to a call it did not see asked, and moves on the author’s Approve', () => {
     const q = state().packet!.question;
     answer(q, 'forged', 'Approve');
-    expect(state().receipts).toHaveLength(0);
+    expect(state().receipts.some((r) => r.toolUseId === 'forged')).toBe(false);
     const out = answer(q, 'q2', 'Approve');
     expect(out?.hookSpecificOutput?.additionalContext).toMatch(/recorded the author's answer, Approve/);
     const r = cli('next', T);
@@ -411,13 +474,11 @@ describe('a new-theme run, held to its steps', () => {
     expect(s.step).toBe('scaffold');
     expect(s.approvals.A1?.provenance).toBe('dialog');
     expect(s.approvals.A1?.pool).toMatch(/^[0-9a-f]{64}$/);
-    expect(s.receipts[0].consumed).toBe(true);
+    expect(s.receipts.find((r) => r.toolUseId === 'q2')?.consumed).toBe(true);
   });
 
   it('holds every commit of a step to its paths, including ones the hooks never saw', () => {
-    write(`themes/${T}/index.ts`, 'export const QUILL_PACK = {};\n');
-    write(`themes/${T}/components/order.json`, '[]\n');
-    write('themes/index.ts', "import { QUILL_PACK } from './quill';\nexport const IN_PROGRESS_THEMES = [QUILL_PACK];\n");
+    scaffold();
     write('README.md', 'off-step\n');
     commit('scaffold, and an off-step file committed from a subprocess');
     expect(cli('next', T).out).toMatch(/README\.md is outside what step scaffold may change/);
@@ -429,9 +490,7 @@ describe('a new-theme run, held to its steps', () => {
 
   it('takes Gate A2 to live previews of this revision and a fresh score', () => {
     sh('git', ['reset', '-q', '--hard', 'HEAD~2']);
-    write(`themes/${T}/index.ts`, 'export const QUILL_PACK = {};\n');
-    write(`themes/${T}/components/order.json`, '[]\n');
-    write('themes/index.ts', "import { QUILL_PACK } from './quill';\nexport const IN_PROGRESS_THEMES = [QUILL_PACK];\n");
+    scaffold();
     commit('scaffold');
     expect(cli('next', T).code).toBe(0);
     write(`themes/${T}/tokens.ts`, 'export const TOKENS = [{ id: "text.body", value: "18px" }];\n');
@@ -446,8 +505,8 @@ describe('a new-theme run, held to its steps', () => {
     expect(r.out).toMatch(/D1 leaves a value open/);
     expect(r.out).toMatch(/no design-loop score/);
     expect(r.out).toMatch(/serves another revision/);
-    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: 'an older Builder', mix: null });
-    expect(auditAndPacket().out).toMatch(/drawn by another Builder or shared helpers/);
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: 'an older Studio', mix: null });
+    expect(auditAndPacket().out).toMatch(/drawn by another Studio or shared helpers/);
 
     write(`themes/${T}/REVIEW.md`, '# Quill: review\n\n## Decisions\n\n| ID | Decision | From |\n|---|---|---|\n| D1 | Body (`text.body`) is 18 px, so a phone line keeps 45 characters | A2 |\n');
     commit('settle D1');
@@ -489,7 +548,7 @@ describe('a new-theme run, held to its steps', () => {
     await blockedOnLock();
     write(`themes/${T}/REVIEW.md`, readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8').replace('| 1.1 | wide on phones | A2 | D1 |', '| 1.1 | wide on phones |  | D1 |'));
     commit('a finding with no gate');
-    rmSync(lock, { recursive: true, force: true });
+    releaseLock(lock);
     expect(await exited, raced).not.toBe(0);
     expect(state().step).toBe('trace');
     sh('git', ['reset', '-q', '--hard', findings]);
@@ -571,7 +630,7 @@ describe('a new-theme run, held to its steps', () => {
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('gate-A2');
     stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: rendererDigest(dir), mix: null });
-    expect(auditAndPacket().out).toMatch(/tokens\.ts changed text\.body since Gate A2 with no Decisions row changed that names it/);
+    expect(auditAndPacket().out).toMatch(/tokens text\.body changed since Gate A2 with no Decisions row changed that names it/);
     write(`themes/${T}/REVIEW.md`, readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8').replace('is 18 px', 'is 19 px'));
     commit('D1 in the usage map');
     r = auditAndPacket();
@@ -616,7 +675,7 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
   });
 
-  it('reads the scaffold from where the step began, and holds Gate B to the foundations Gate A2 approved', () => {
+  it('reads the scaffold from where the step began, and takes a round’s gates at the rescore', () => {
     const file = join(dir, '.git/new-theme', T, 'state.json');
     const saved = readFileSync(file, 'utf8');
     const put = (over: Partial<RunState>) => writeFileSync(file, JSON.stringify({ ...JSON.parse(saved), ...over }));
@@ -630,7 +689,8 @@ describe('a new-theme run, held to its steps', () => {
       // A gate a finding names by the rescore is taken, even one added after decide.
       const now = sh('git', ['rev-parse', 'HEAD']).trim();
       const fromApply = [...JSON.parse(saved).history, { from: 'apply', to: 'rescore', at: new Date().toISOString(), commit: now }];
-      const fresh = { round: 1, stepCommit: now, outstanding: [], roundGates: [], continuation: 'components', approvals: { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: now } } } as Partial<RunState>;
+      const approvals = { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: now, foundations: foundationsNow() } };
+      const fresh = { round: 1, stepCommit: now, outstanding: [], roundGates: [], continuation: 'components', approvals } as Partial<RunState>;
       put({ ...fresh, step: 'rescore', history: fromApply });
       const taken = cli('next', T);
       expect(`${taken.out} ${state().step}`).toMatch(/rescore can't move to gate-A2|gate-A2$/);
@@ -638,51 +698,220 @@ describe('a new-theme run, held to its steps', () => {
       // The whole theme's rescore after review leaves the gates the round already took alone.
       put({ ...fresh, step: 'rescore', history: [...JSON.parse(saved).history, { from: 'review', to: 'rescore', at: new Date().toISOString(), commit: now }] });
       expect(`${cli('next', T).out} ${state().step}`).not.toMatch(/gate-A2/);
-      // The foundations Gate B shows are the ones A2 approved: the value files and the motion default.
-      const content = join(dir, `themes/${T}/content.ts`);
-      const text = existsSync(content) ? readFileSync(content, 'utf8') : 'export const CONTENT = {};\n';
-      write(`themes/${T}/content.ts`, `${text}export const DEFAULTS = { motion: { entrance: 'none', speed: 'standard' } };\n`);
-      const head = commit('a motion default');
-      const approvals = { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: head } };
-      put({ step: 'gate-B', stepCommit: head, approvals });
-      expect(cli('packet', T).out).not.toMatch(/foundations changed since Gate A2/);
-      write(`themes/${T}/base.css.ts`, 'export const BASE_CSS = "p { line-height: 1.7 }";\n');
-      // A comment that shows the old value doesn't hide the new one.
-      write(`themes/${T}/content.ts`, `${text}// was: motion: { entrance: 'none', speed: 'standard' }\nexport const DEFAULTS = { motion: { entrance: 'rise', speed: 'standard' } };\n`);
-      const after = commit('a line-height correction and an entrance');
-      put({ step: 'gate-B', stepCommit: after, approvals });
-      expect(cli('packet', T).out).toMatch(/foundations changed since Gate A2 approved them \(themes\/quill\/base\.css\.ts, themes\/quill\/content\.ts \(motion\)\): put them back/);
-      // Outside a round's apply and the foundations, a change to the motion default is off the step, held in a constant too.
-      put({ step: 'content', stepCommit: head, approvals });
-      expect(cli('next', T).out).toMatch(/the motion default in themes\/quill\/content\.ts changed in step content/);
-      write(`themes/${T}/content.ts`, `${text}const MOTION = { entrance: 'none', speed: 'standard' };\nexport const DEFAULTS = { motion: MOTION };\n`);
-      const held = commit('motion in a constant');
-      put({ step: 'content', stepCommit: held, approvals });
-      expect(cli('next', T).out).not.toMatch(/the motion default/);
-      write(`themes/${T}/content.ts`, `${text}const MOTION = { entrance: 'rise', speed: 'standard' };\nexport const DEFAULTS = { motion: MOTION };\n`);
-      commit('a new entrance, in the constant');
-      put({ step: 'content', stepCommit: held, approvals });
-      expect(cli('next', T).out).toMatch(/the motion default in themes\/quill\/content\.ts changed in step content/);
-      sh('git', ['reset', '-q', '--hard', after]);
-      // A round that changed them goes back through A2 from the rescore, whatever its findings named.
-      put({ step: 'rescore', stepCommit: after, approvals, outstanding: ['B'] });
+    } finally {
+      writeFileSync(file, saved);
+    }
+  });
+
+  it('reopens Gate A2 when the effective foundations or the usage map move, however they were written', () => {
+    const file = join(dir, '.git/new-theme', T, 'state.json');
+    const saved = readFileSync(file, 'utf8');
+    const put = (over: Partial<RunState>) => writeFileSync(file, JSON.stringify({ ...JSON.parse(saved), packet: undefined, pending: undefined, ...over }));
+    const start = sh('git', ['rev-parse', 'HEAD']).trim();
+    const branch = sh('git', ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
+    const reviewFile = `themes/${T}/REVIEW.md`;
+    try {
+      // A usage map with its kinds: D1 a rule, D2 one component's decision.
+      write(
+        reviewFile,
+        '# Quill: review\n\n## Decisions\n\n| ID | Decision | Kind | From |\n|---|---|---|---|\n| D1 | Body (`text.body`) is 19 px, so a phone line keeps 45 characters | usage map | A2 |\n| D2 | The masthead keeps one hairline | component | round 2 |\n',
+      );
+      const approved = commit('usage map with kinds');
+      const approvals = { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: approved, foundations: foundationsNow() } };
+      const atB = { step: 'gate-B', stepCommit: approved, approvals, outstanding: ['B'], round: 2 } as Partial<RunState>;
+      const holds = () => {
+        const out = cli('packet', T).out;
+        expect(out).toMatch(/Packet: /);
+        return out.match(/Gate A2's approval no longer holds \(([^)]*)\)/)?.[1];
+      };
+      put(atB);
+      expect(holds()).toBeUndefined();
+      // Kit content and a component's decision are not the foundations.
+      write(`themes/${T}/content.ts`, "import { MOTION } from './motion.ts';\nexport const CONTENT = { defaults: { motion: MOTION }, siteKits: [{ id: 'journal', name: 'Journal' }] };\n");
+      write(reviewFile, readFileSync(join(dir, reviewFile), 'utf8').replace('keeps one hairline', 'drops its hairline'));
+      const unrelated = commit('a kit and a component decision');
+      expect(holds()).toBeUndefined();
+      // Nor are a style variation and the pack's own metadata.
+      const index = readFileSync(join(dir, `themes/${T}/index.ts`), 'utf8');
+      write(`themes/${T}/index.ts`, index.replace("contrastPairs: [],", "contrastPairs: [], name: 'Quill', styleVariations: [{ id: 'night', name: 'Night', tokens: { 'text.body': '21px' } }],"));
+      commit('a variation and a name');
+      expect(holds()).toBeUndefined();
+      sh('git', ['reset', '-q', '--hard', unrelated]);
+      // The contrast pairs are.
+      write(`themes/${T}/index.ts`, index.replace('contrastPairs: []', "contrastPairs: [{ fg: 'color.text', bg: 'color.background', min: 4.5 }]"));
+      commit('a contrast pair');
+      expect(holds()).toMatch(/the contrast pairs/);
+      sh('git', ['reset', '-q', '--hard', unrelated]);
+      // The motion default, changed in the module content.ts imports it from.
+      write(`themes/${T}/motion.ts`, "export const MOTION = { entrance: 'rise', speed: 'standard' };\n");
+      commit('a new entrance, imported');
+      expect(holds()).toMatch(/the default motion/);
+      sh('git', ['reset', '-q', '--hard', unrelated]);
+      // A token the pack overrides, with tokens.ts untouched.
+      write(`themes/${T}/index.ts`, readFileSync(join(dir, `themes/${T}/index.ts`), 'utf8').replace('tokens: TOKENS', "tokens: TOKENS.map((t) => (t.id === 'text.body' ? { ...t, value: '20px' } : t))"));
+      commit('a token set in the pack');
+      expect(holds()).toMatch(/tokens text\.body/);
+      sh('git', ['reset', '-q', '--hard', unrelated]);
+      // A usage-map rule, with no value moved.
+      write(reviewFile, readFileSync(join(dir, reviewFile), 'utf8').replace('keeps 45 characters', 'keeps 50 characters'));
+      commit('a rule rewritten');
+      expect(holds()).toMatch(/usage-map rules changed: D1/);
+      sh('git', ['reset', '-q', '--hard', unrelated]);
+      // The base CSS, brought in by a merge of the base: the run goes back through Gate A2 from B, with no answer, and
+      // nothing to revert.
+      sh('git', ['checkout', '-q', '-b', 'base-css', unrelated]);
+      write(`themes/${T}/base.css.ts`, "export const BASE_CSS = 'p { line-height: 1.7 }';\n");
+      commit('base css on the base');
+      sh('git', ['update-ref', 'refs/remotes/origin/develop', 'HEAD']);
+      sh('git', ['checkout', '-q', branch]);
+      sh('git', ['merge', '-q', '--no-ff', '-m', 'merge the base', 'base-css']);
+      put({ ...atB, stepCommit: unrelated });
+      const out = cli('packet', T).out;
+      expect(out).toMatch(/Gate A2's approval no longer holds \(the foundations changed: the base CSS\)/);
+      expect(out).not.toMatch(/outside what step/);
+      expect(state().packet?.ok).toBe(false);
+      // The way back holds the gate's own commits to its paths, as any move does.
+      write('docs/at-gate-b.md', 'off-step\n');
+      commit('off-step at B');
+      expect(cli('next', T).out).toMatch(/Gate B can't go back to gate-A2 yet:[\s\S]*docs\/at-gate-b\.md/);
+      sh('git', ['reset', '-q', '--hard', 'HEAD~1']);
+      // It needs no packet, and no answer.
+      put({ ...atB, stepCommit: unrelated });
+      const back = cli('next', T);
+      expect(back.code, back.out).toBe(0);
+      expect(back.out).toMatch(/Gate A2's approval no longer holds: the foundations changed: the base CSS/);
+      expect(state().step).toBe('gate-A2');
+      expect(state().outstanding).toEqual(['A2', 'B']);
+      // Back at A2, nothing moves while its question is open, not even a move back to A1. Change then opens a round
+      // that carries on after B, the last gate still to pass, rather than after A2.
+      writeFileSync(file, JSON.stringify({ ...state(), round: 0, continuation: undefined }));
+      expect(cli('score', T, '8.5', '--commit', sh('git', ['rev-parse', 'HEAD']).trim(), '--surface', 'foundations').code).toBe(0);
+      stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: rendererDigest(dir), mix: null });
+      const packet = auditAndPacket();
+      expect(packet.code, packet.out).toBe(0);
+      const q = state().packet!.question;
+      expect(denied(ask(q, 'q-a2'))).toBe(false);
+      const poolFile = join(dir, `.tmp/new-theme/${T}/pool.json`);
+      const poolText = readFileSync(poolFile, 'utf8');
+      writeFileSync(poolFile, JSON.stringify(pool(17)));
+      expect(cli('next', T).out).toMatch(/question is open/);
+      // A packet rebuilt meanwhile leaves the dialog open too.
+      expect(cli('packet', T).code).not.toBe(0);
+      expect(state().pending?.toolUseId).toBe('q-a2');
+      expect(cli('next', T).out).toMatch(/question is open/);
+      expect(state().step).toBe('gate-A2');
+      writeFileSync(poolFile, poolText);
+      expect(cli('packet', T).code).toBe(0);
+      answer(q, 'q-a2', 'Change');
+      const change = cli('next', T);
+      expect(change.code, change.out).toBe(0);
+      expect(state()).toMatchObject({ step: 'notes', outstanding: ['A2', 'B'], continuation: 'handover' });
+      // A round's rescore that moved them goes to Gate A2 whatever its findings named.
+      put({ step: 'rescore', stepCommit: sh('git', ['rev-parse', 'HEAD']).trim(), approvals, outstanding: ['B'], round: 2 });
+      expect(cli('score', T, '8.5', '--commit', sh('git', ['rev-parse', 'HEAD']).trim(), '--surface', 'theme').code).toBe(0);
       const routed = cli('next', T);
-      expect(`${routed.out} ${state().step}`).toMatch(/rescore can't move to gate-A2|gate-A2$/);
-      expect(routed.out).not.toMatch(/move to gate-B/);
-      // An adopted run whose foundations moved since the revision A2 approved shows A2 again.
+      expect(routed.code, routed.out).toBe(0);
+      expect(state()).toMatchObject({ step: 'gate-A2', outstanding: ['A2', 'B'] });
+      // An adopted run reads the foundations at the revision A2 approved, and shows A2 again only if they moved since.
       renameSync(join(dir, '.git/new-theme', T), join(dir, '.git/new-theme', `${T}-saved`));
       rmSync(join(dir, MARKER));
       try {
-        const adopted = cli('start', T, '--at', 'content', '--approved', `A1=${head},A2=${head}`);
+        let adopted = cli('start', T, '--at', 'content', '--approved', `A1=${unrelated},A2=${unrelated}`);
         expect(adopted.code, adopted.out).toBe(0);
         expect(state().outstanding).toEqual(['A1', 'A2']);
+        expect(state().approvals.A2?.foundations?.baseCss).toBe(approvals.A2.foundations.baseCss);
+        rmSync(join(dir, '.git/new-theme', T), { recursive: true, force: true });
+        rmSync(join(dir, MARKER));
+        adopted = cli('start', T, '--at', 'content', '--approved', `A1=${unrelated},A2=HEAD`);
+        expect(adopted.code, adopted.out).toBe(0);
+        expect(state().outstanding).toEqual(['A1']);
+        // A usage-map rule rewritten while A1 was open: approving A1 shows A2 again rather than going on to content.
+        write(reviewFile, readFileSync(join(dir, reviewFile), 'utf8').replace('keeps 45 characters', 'keeps 48 characters'));
+        commit('a rule rewritten at A1');
+        expect(auditAndPacket().code).toBe(0);
+        gateAnswer('Approve', 'q-adopted');
+        const approved = cli('next', T);
+        expect(approved.code, approved.out).toBe(0);
+        expect(state()).toMatchObject({ step: 'gate-A2', outstanding: ['A2'], continuation: 'content' });
+        // The revision it read is extracted under .tmp and removed again.
+        const extracted = join(dir, '.tmp/run-state-foundations');
+        expect(existsSync(extracted) ? readdirSync(extracted) : []).toEqual([]);
       } finally {
         rmSync(join(dir, '.git/new-theme', T), { recursive: true, force: true });
         renameSync(join(dir, '.git/new-theme', `${T}-saved`), join(dir, '.git/new-theme', T));
         write(MARKER, `${T}\n`);
       }
-      sh('git', ['reset', '-q', '--hard', 'HEAD~2']);
     } finally {
+      sh('git', ['checkout', '-q', branch]);
+      sh('git', ['reset', '-q', '--hard', start]);
+      sh('git', ['branch', '-q', '-D', 'base-css']);
+      sh('git', ['update-ref', '-d', 'refs/remotes/origin/develop']);
+      writeFileSync(file, saved);
+    }
+  });
+
+  it('reopens Gate A1 when the brief outside Progress or the pool changes, and goes back through each gate at handover', () => {
+    const file = join(dir, '.git/new-theme', T, 'state.json');
+    const saved = readFileSync(file, 'utf8');
+    const put = (over: Partial<RunState>) => writeFileSync(file, JSON.stringify({ ...JSON.parse(saved), packet: undefined, pending: undefined, ...over }));
+    const start = sh('git', ['rev-parse', 'HEAD']).trim();
+    const brief = `themes/${T}/BRIEF.md`;
+    const poolFile = join(dir, `.tmp/new-theme/${T}/pool.json`);
+    const poolText = readFileSync(poolFile, 'utf8');
+    try {
+      const was = JSON.parse(saved).approvals;
+      const approvals = { ...was, A1: { ...was.A1, commit: start }, A2: { ...was.A2, commit: start, foundations: foundationsNow() } };
+      const atFoundations = { step: 'foundations', stepCommit: start, approvals, outstanding: [], continuation: undefined, round: 2 } as Partial<RunState>;
+      // Progress is the run's record: a line there leaves A1 as approved.
+      write(brief, readFileSync(join(dir, brief), 'utf8').replace('| --- | --- |', '| --- | --- |\n| Foundations | done |'));
+      const progress = commit('progress');
+      put(atFoundations);
+      let r = cli('next', T);
+      expect(r.code, r.out).toBe(0);
+      expect(state().step).toBe('gate-A2');
+      // The brief's substance, changed without a finding, takes the run to A1 first, then A2.
+      write(brief, readFileSync(join(dir, brief), 'utf8').replace('A quiet journal.', 'A quiet journal for poets.'));
+      commit('the purpose, rewritten');
+      put(atFoundations);
+      r = cli('next', T);
+      expect(r.code, r.out).toBe(0);
+      expect(r.out).toMatch(/Gate A1's approval no longer holds: the brief changed outside its Progress section/);
+      expect(state().step).toBe('gate-A1');
+      expect(state().outstanding).toEqual(['A1', 'A2']);
+      // So does another pool.
+      sh('git', ['reset', '-q', '--hard', progress]);
+      writeFileSync(poolFile, JSON.stringify(pool(16)));
+      put(atFoundations);
+      r = cli('next', T);
+      expect(r.out).toMatch(/pool\.json is not the reference pool it approved/);
+      expect(state().step).toBe('gate-A1');
+      // A missing pool is restored, not taken for a new one.
+      rmSync(poolFile);
+      put(atFoundations);
+      expect(cli('next', T).out).toMatch(/pool\.json is missing: restore the pool Gate A1 approved/);
+      expect(state().step).toBe('foundations');
+      writeFileSync(poolFile, poolText);
+      // An approved revision Git can't read counts as moved, and the gate it reopens still builds its packet.
+      put({ ...atFoundations, approvals: { ...approvals, A1: { ...approvals.A1, commit: 'f'.repeat(40) } } });
+      r = cli('next', T);
+      expect(r.out).toMatch(/the brief Gate A1 approved \(fffffff\) can't be read/);
+      expect(state().step).toBe('gate-A1');
+      const built = cli('packet', T).out.match(/Packet: (\S+)/);
+      expect(built).not.toBeNull();
+      expect(readFileSync(built![1], 'utf8')).toMatch(/The revision Gate A1 approved \(fffffff\) can't be read; compared with \w{7}, where the run began/);
+      // At handover, a brief rewritten after Gate B goes back through A1, then B, then on to handover.
+      write(brief, readFileSync(join(dir, brief), 'utf8').replace('A quiet journal.', 'A journal for essays.'));
+      commit('the purpose, at handover');
+      put({ step: 'handover', stepCommit: progress, approvals: { ...approvals, B: { commit: progress, at: '', provenance: 'dialog' } }, outstanding: [], continuation: undefined, round: 2 });
+      expect(cli('next', T, 'done').out).toMatch(/handover moves to gate-A1, not done/);
+      r = cli('next', T);
+      expect(r.code, r.out).toBe(0);
+      expect(state().step).toBe('gate-A1');
+      expect(state().outstanding).toEqual(['A1', 'B']);
+      expect(state().continuation).toBe('handover');
+    } finally {
+      writeFileSync(poolFile, poolText);
+      sh('git', ['reset', '-q', '--hard', start]);
       writeFileSync(file, saved);
     }
   });
@@ -817,7 +1046,7 @@ describe('a new-theme run, held to its steps', () => {
     const was = JSON.parse(readFileSync(file, 'utf8')) as RunState;
     writeFileSync(
       file,
-      JSON.stringify({ ...was, step: 'gate-B', stepCommit: head, outstanding: [], continuation: undefined, opened: undefined, packet: undefined, pending: undefined, approvals: { ...was.approvals, A2: { ...was.approvals.A2!, commit: head } } }),
+      JSON.stringify({ ...was, step: 'gate-B', stepCommit: head, outstanding: [], continuation: undefined, opened: undefined, packet: undefined, pending: undefined, approvals: { ...was.approvals, A2: { ...was.approvals.A2!, commit: head, foundations: foundationsNow() } } }),
     );
     write(MARKER, `${T}\n`);
     const kitServer = spawn('node', ['-e', SERVER, join(dir, '.tmp/stamp-kit.json')], { stdio: ['ignore', 'pipe', 'inherit'] });
@@ -845,7 +1074,7 @@ describe('a new-theme run, held to its steps', () => {
       await blockedOnLock();
       write(`themes/${T}/REVIEW.md`, `${readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8')}\nA late line.\n`);
       commit('a late change');
-      rmSync(lock, { recursive: true, force: true });
+      releaseLock(lock);
       expect(await exited, raced).not.toBe(0);
       expect(raced).toMatch(/A commit landed after the packet was built/);
       expect(state().step).toBe('gate-B');

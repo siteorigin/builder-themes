@@ -215,7 +215,9 @@ Record the rendered recheck separately from any independent score.
 Re-score the applied result with the design loop and record the score against the commit it reviewed
 (`npm run run-state -- score`): once the theme renders, a round never reaches a gate unscored. A round before the
 scaffold changes only the brief, and goes to A1 without a score. Then go to the earliest gate the round's findings
-reopened (the Findings table's Gate column) and build its packet (`npm run run-state -- packet <id>`): what changed
+reopened (the Findings table's Gate column), or whose approval the round's changes moved: the brief outside Progress
+or the pool for A1, the resolved foundations or a usage-map rule for A2 (SKILL.md, "An approval covers what it
+showed"). `next` from the rescore picks it. Build its packet (`npm run run-state -- packet <id>`): what changed
 since that gate's approval first, the live previews at this revision, the score, the round's findings table
 (observation, measurement and source, question, decision, change, before and after), the candidates beside each
 settled value, and the process audit. Ask the packet's one question. The author's next notes open the next round.

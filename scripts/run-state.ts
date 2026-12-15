@@ -35,6 +35,7 @@ import {
   openBriefLines,
   openDecisions,
   roundFindings,
+  type FoundationsSnapshot,
   type Gate,
   type Pool,
   type RunState,
@@ -43,6 +44,7 @@ import {
 import {
   activeFile,
   activeTheme,
+  approvalsMoved,
   branchOf,
   buildPacket,
   checkPreviews,
@@ -52,7 +54,7 @@ import {
   headOf,
   isAncestor,
   loadState,
-  foundationsMoved,
+  foundationsSnapshot,
   packetFileProblems,
   packetInputs,
   positionProblems,
@@ -137,10 +139,63 @@ function withFindingGates(state: RunState): RunState {
   return { ...state, outstanding: GATES.filter((g) => state.outstanding.includes(g) || (named.has(g) && state.approvals[g])) };
 }
 
-/** The state with Gate A2 outstanding when the foundations changed since it approved them. */
-function withA2(state: RunState): RunState {
-  if (state.outstanding.includes('A2') || !foundationsMoved(root, state).length) return state;
-  return { ...state, outstanding: GATES.filter((g) => g === 'A2' || state.outstanding.includes(g)) };
+/**
+ * The approved gates among `gates` that no longer hold what the author approved (shared/run-state-io.ts
+ * approvalsMoved): the brief or pool for A1, the effective foundations or usage map for A2. Foundations that can't be
+ * resolved stop the move rather than count as unchanged.
+ */
+function moved(state: RunState, gates: readonly Gate[], cache: Resolved = {}): Map<Gate, string[]> {
+  try {
+    return approvalsMoved(root, state, gates, () => (cache.foundations ??= cleanSnapshot(state.theme)));
+  } catch (e) {
+    refuse((e as Error).message);
+  }
+}
+
+/** The foundations at HEAD: read from the working tree, so only from a clean one. */
+function cleanSnapshot(theme: string): FoundationsSnapshot {
+  const dirty = dirtyPaths(root);
+  if (dirty.length) refuse(`commit or discard the uncommitted changes first (${dirty.slice(0, 3).join(', ')}${dirty.length > 3 ? ', …' : ''}): the foundations are checked at HEAD`);
+  return foundationsSnapshot(root, theme);
+}
+
+/** The foundations resolved once per command: HEAD and a clean tree are held for its length, so they can't move. */
+interface Resolved {
+  foundations?: FoundationsSnapshot;
+}
+
+/** Under the lock, the approvals checked again, the foundations aside: a pool or record that moved meanwhile stops the move. */
+function movedAgain(state: RunState, gates: readonly Gate[], cache: Resolved, m: Map<Gate, string[]>): void {
+  if (JSON.stringify([...moved(state, gates, cache)]) !== JSON.stringify([...m])) refuse('The approved evidence changed while checking; run next again.');
+}
+
+/** The state with every gate whose approval moved outstanding. */
+function withMoved(state: RunState, m: Map<Gate, string[]>): RunState {
+  return { ...state, outstanding: GATES.filter((g) => state.outstanding.includes(g) || m.has(g)) };
+}
+
+/** The gates a move into `to` rests on: those before the gate it enters, or all of them when the run ends. */
+function gatesBefore(to: Step): Gate[] {
+  const gate = STEPS[to].gate;
+  return to === 'done' ? GATES : gate ? GATES.slice(0, GATES.indexOf(gate)) : [];
+}
+
+/**
+ * Where a move into a gate, or out of the run, goes when an approval it rests on moved: the earliest such gate, with
+ * the moved gates and the one it was going to (Gate B, for the end of the run) outstanding after it, so the run comes
+ * back through each in order. Changes `s` to match.
+ */
+function reroute(s: RunState, to: Step, m: Map<Gate, string[]>): Step {
+  const back = gatesBefore(to).filter((g) => m.has(g));
+  if (!back.length) return to;
+  const then: Gate = STEPS[to].gate ?? 'B';
+  s.outstanding = GATES.filter((g) => s.outstanding.includes(g) || back.includes(g) || g === then);
+  if (to === 'done') s.continuation ??= 'handover';
+  return gateStep(back[0]);
+}
+
+function movedLines(m: Map<Gate, string[]>): string[] {
+  return [...m].map(([g, why]) => `Gate ${g}'s approval no longer holds: ${why.join('; ')}.`);
 }
 
 function moveTo(state: RunState, to: Step, head = headOf(root)): void {
@@ -189,11 +244,20 @@ function start(args: string[]): void {
         if (!commitExists(root, commit) || !isAncestor(root, commit, 'HEAD')) refuse(`${commit} is not a commit in this branch.`);
         state.approvals[g as Gate] = { commit: git(root, ['rev-parse', commit]).trim(), at: now(), provenance: 'adopted' };
       }
+      // The foundations the adopted revision had are what Gate A2 approved. Ones that can't be read there leave A2 with
+      // no snapshot, which reopens it.
+      const a2 = state.approvals.A2;
+      if (a2) {
+        try {
+          a2.foundations = foundationsSnapshot(root, theme, a2.commit);
+        } catch (e) {
+          console.log(`${(e as Error).message}. Gate A2 opens again.`);
+        }
+      }
       // No reference pool was approved at A1 before run state, so the adopted run opens A1 once, then carries on; and
-      // A2 again when the foundations changed since the revision it approved.
+      // A2 again when the foundations or usage map changed since the revision it approved.
       state.step = 'gate-A1';
-      state.outstanding = ['A1'];
-      state.outstanding = withA2(state).outstanding;
+      state.outstanding = withMoved({ ...state, outstanding: ['A1'] }, moved(state, ['A2'])).outstanding;
       state.continuation = at;
     }
     saveState(root, state);
@@ -314,36 +378,53 @@ async function next(args: string[]): Promise<void> {
   if (want && !STEP_IDS.includes(want)) refuse(`${want} is not a step.`);
   const before = must(theme);
   if (before.step === 'stopped') {
-    const moved = positionProblems(root, before);
-    if (moved.length) refuse([`${theme} stopped where the checkout no longer stands:`, ...moved.map((p) => `- ${p}`)]);
+    const away = positionProblems(root, before);
+    if (away.length) refuse([`${theme} stopped where the checkout no longer stands:`, ...away.map((p) => `- ${p}`)]);
   } else requireActive(theme);
   const gate = STEPS[before.step].gate;
   if (gate) return await nextFromGate(theme, gate, want);
-  let to: Step;
   if (before.step === 'done') refuse('The run is done.');
+  // The approvals a move rests on are checked against what each approved, at this commit.
+  const head = headOf(root);
+  let plan: RunState = structuredClone(before);
+  let to: Step;
+  let m = new Map<Gate, string[]>();
+  let checkedGates: Gate[] = [];
+  const cache: Resolved = {};
+  let intended: Step | undefined;
   if (before.step === 'stopped') to = before.stoppedAt ?? 'gate-A1';
-  else if (before.step === 'rescore') to = afterRescore(withA2(withFindingGates(before)));
-  else {
+  else if (before.step === 'rescore') {
+    checkedGates = GATES;
+    m = moved(before, GATES, cache);
+    plan = withMoved(withFindingGates(before), m);
+    to = afterRescore(plan);
+  } else {
     const allowed = STEPS[before.step].next;
-    to = want ?? allowed[0];
-    if (!allowed.includes(to)) refuse(`${before.step} moves to ${allowed.join(' or ')}, not ${to}.`);
+    intended = want ?? allowed[0];
+    if (!allowed.includes(intended)) refuse(`${before.step} moves to ${allowed.join(' or ')}, not ${intended}.`);
+    checkedGates = gatesBefore(intended);
+    m = moved(before, checkedGates, cache);
+    to = reroute(plan, intended, m);
   }
+  if (m.size) console.log(movedLines(m).join('\n'));
   if (want && want !== to) refuse(`${before.step} moves to ${to}, not ${want}.`);
-  const problems = before.step === 'stopped' ? [] : exitProblems(before, to);
+  const problems = before.step === 'stopped' ? [] : exitProblems(plan, to);
   if (problems.length) refuse([`${before.step} can't move to ${to} yet:`, ...problems.map((p) => `- ${p}`)]);
   const state = updateState(root, theme, (s) => {
-    // The commit the next step starts from, read before the checks that hold it.
+    // The commit the next step starts from, read before the checks that hold it: the one the approvals were checked at.
     const checked = headOf(root);
+    if (checked !== head) refuse('A commit landed while checking; run next again.');
     if (s.step !== before.step) refuse('The state changed while checking; run next again.');
     if (s.step !== 'stopped' && activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
+    movedAgain(s, checkedGates, cache, m);
+    if (s.step === 'rescore') {
+      s.outstanding = withMoved(withFindingGates(s), m).outstanding;
+      if (afterRescore(s) !== to) refuse('The state changed while checking; run next again.');
+    } else if (intended && reroute(s, intended, m) !== to) refuse('The state changed while checking; run next again.');
     // The exit checks run again under the lock, on that commit.
     if (s.step !== 'stopped') {
       const now = exitProblems(s, to);
       if (now.length) refuse([`${s.step} can't move to ${to} yet:`, ...now.map((p) => `- ${p}`)]);
-    }
-    if (s.step === 'rescore') {
-      s.outstanding = withA2(withFindingGates(s)).outstanding;
-      if (afterRescore(s) !== to) refuse('The state changed while checking; run next again.');
     }
     if (to === 'notes') {
       s.round = Math.max(s.round, maxRound(review(theme))) + 1;
@@ -391,18 +472,63 @@ async function next(args: string[]): Promise<void> {
   show([state.theme]);
 }
 
+/**
+ * From a gate whose earlier approval no longer holds, back to the earliest such gate, with no packet or answer needed:
+ * the gate it leaves, and every moved gate, stay outstanding, so the run comes back through each in order. The step's
+ * own commits are held to its paths first, as any move holds them.
+ */
+function backFromGate(theme: string, gate: Gate, m: Map<Gate, string[]>, want: Step | undefined, before: RunState, head: string, cache: Resolved): void {
+  const to = gateStep(GATES.find((g) => m.has(g))!);
+  console.log(movedLines(m).join('\n'));
+  if (want && want !== to) refuse(`Gate ${gate} goes back to ${to} first, not ${want}.`);
+  const problems = [...positionProblems(root, before), ...stepViolations(root, before), ...dirtyPaths(root).slice(0, 3).map((f) => `${f} has uncommitted changes`)];
+  if (problems.length) refuse([`Gate ${gate} can't go back to ${to} yet:`, ...problems.map((p) => `- ${p}`)]);
+  const state = updateState(root, theme, (s) => {
+    if (s.step !== before.step || s.round !== before.round || headOf(root) !== head || dirtyPaths(root).length) refuse('The state changed while checking; run next again.');
+    if (s.pending) refuse(`Gate ${gate}'s question was asked while checking: act once the author has answered it.`);
+    if (activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
+    movedAgain(s, GATES.slice(0, GATES.indexOf(gate)), cache, m);
+    s.outstanding = GATES.filter((g) => s.outstanding.includes(g) || m.has(g) || g === gate);
+    // An answer to this gate's packet no longer stands once the run has left it.
+    for (const r of s.receipts) if (r.gate === gate && !r.consumed) r.current = false;
+    moveTo(s, to, head);
+  });
+  show([state.theme]);
+}
+
 async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): Promise<void> {
   const before = must(theme);
+  // Nothing moves while the author has the question open.
+  if (before.pending) refuse(`Gate ${gate}'s question is open (asked at ${before.pending.at}): act once the author has answered it, or ask it again.`);
+  // An earlier approval that no longer holds comes first, whatever this gate's packet says.
+  const head = headOf(root);
+  const cache: Resolved = {};
+  const earlier = GATES.slice(0, GATES.indexOf(gate));
+  const m = moved(before, earlier, cache);
+  if (m.size) return backFromGate(theme, gate, m, want, before, head, cache);
   const stale = packetStale(root, before);
   if (stale.length) refuse([`Gate ${gate} has no current packet:`, ...stale.map((p) => `- ${p}`)]);
   const p = before.packet!;
   const receipt = [...before.receipts].reverse().find((r) => r.gate === gate && r.round === before.round && r.inputs === p.inputs && r.packet === p.digest && !r.consumed);
   if (!receipt) refuse(`Gate ${gate} has no answer from the author to this packet to act on. Ask: "${p.question}" with Approve, Change, Stop here.`);
-  if (!receipt.current) refuse('The answer came after the packet changed; build the packet again and ask again.');
+  if (!receipt.current) refuse('That answer no longer stands: the packet changed after it, or the question was asked again. Build the packet again if it moved, and ask again.');
+  // What Gate A2 approves is recorded as the effective foundations at the packet's commit, the checkout being clean.
+  let foundations: FoundationsSnapshot | undefined;
+  // A later gate whose approval moved while this one was open is shown again after it.
+  const later = receipt.answer === 'Approve' ? GATES.slice(GATES.indexOf(gate) + 1) : [];
+  let laterMoved = new Map<Gate, string[]>();
   if (receipt.answer === 'Approve') {
     // What was approved is still what the previews serve.
     const previews = await checkPreviews(root, before, gate, packetInputs(root, before, gate), p.previews);
     if (previews.failures.length) refuse([`The previews no longer show what Gate ${gate}'s packet showed:`, ...previews.failures.map((f) => `- ${f}`)]);
+    if (gate === 'A2') {
+      try {
+        foundations = cache.foundations ??= cleanSnapshot(theme);
+      } catch (e) {
+        refuse((e as Error).message);
+      }
+    }
+    laterMoved = moved(before, later, cache);
   }
   const poolFile = runPaths(root, theme).pool;
   const state = updateState(root, theme, (s) => {
@@ -411,7 +537,8 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     if (checked !== p.head) refuse('A commit landed after the packet was built; build the packet again and ask again.');
     const r = s.receipts.find((x) => x.toolUseId === receipt.toolUseId && x.sessionId === receipt.sessionId);
     const same = s.packet && s.packet.digest === p.digest && s.packet.inputs === p.inputs && s.audit?.report === before.audit?.report;
-    if (!r || r.consumed || s.step !== before.step || s.round !== before.round || !same) refuse('The state changed while checking; run next again.');
+    if (!r || r.consumed || !r.current || s.step !== before.step || s.round !== before.round || !same) refuse('The state changed while checking; run next again.');
+    if (s.pending) refuse(`Gate ${gate}'s question was asked again while checking: act once the author has answered it.`);
     // Only the latest answer to this packet counts: one given after it supersedes it.
     const latest = [...s.receipts].reverse().find((x) => x.gate === gate && x.round === s.round && x.inputs === p.inputs && x.packet === p.digest && !x.consumed);
     if (latest !== r) refuse('A newer answer to this packet arrived while checking; run next again.');
@@ -424,6 +551,8 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     const moved = [...positionProblems(root, s), ...dirtyPaths(root).slice(0, 3).map((f) => `${f} has uncommitted changes`)];
     if (moved.length) refuse(['The checkout changed while checking:', ...moved.map((m) => `- ${m}`)]);
     if (activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
+    movedAgain(s, earlier, cache, new Map());
+    movedAgain(s, later, cache, laterMoved);
     // The answer acted on settles this packet: an earlier answer to it can't be taken up later.
     for (const x of s.receipts) if (x.gate === gate && x.round === s.round && x.packet === p.digest) x.consumed = true;
     let to: Step;
@@ -435,13 +564,9 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
         inputs: s.packet!.inputs,
         receipt: r.toolUseId,
         pool: pool ? sha256(pool) : s.approvals.A1?.pool,
+        ...(foundations ? { foundations } : {}),
       };
-      // The approved pool is kept, so a later edit to pool.json can always be undone.
-      if (pool) {
-        mkdirSync(dirname(runPaths(root, theme).approvedPool), { recursive: true });
-        writeFileSync(runPaths(root, theme).approvedPool, pool);
-      }
-      s.outstanding = s.outstanding.filter((g) => g !== gate);
+      s.outstanding = GATES.filter((g) => g !== gate && (s.outstanding.includes(g) || laterMoved.has(g)));
       to = afterGate(s, gate);
       if (gate === 'A1' && to === 'scaffold' && scaffolded(theme)) to = 'foundations';
       if (!STEPS[to].gate) {
@@ -451,8 +576,10 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     } else if (r.answer === 'Change') {
       s.round = Math.max(s.round, maxRound(review(theme))) + 1;
       s.opened = s.step;
-      s.continuation ??= gate === 'A1' && scaffolded(theme) ? 'foundations' : AFTER_GATE[gate];
       if (!s.outstanding.includes(gate)) s.outstanding = GATES.filter((g) => g === gate || s.outstanding.includes(g));
+      // Once the round is through, the run carries on after the last gate it still has to pass.
+      const last = GATES.filter((g) => s.outstanding.includes(g)).at(-1)!;
+      s.continuation ??= last === 'A1' && scaffolded(theme) ? 'foundations' : AFTER_GATE[last];
       if (r.text !== 'Change') {
         const dir = runPaths(root, theme).dir;
         mkdirSync(dir, { recursive: true });
@@ -466,6 +593,11 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     }
     if (want && want !== to) refuse(`The author's answer (${r.answer}) moves Gate ${gate} to ${to}, not ${want}.`);
     if (headOf(root) !== checked) refuse('A commit landed while checking; run next again.');
+    // The approved pool is kept, so a later edit to pool.json can always be undone: written once nothing can refuse.
+    if (r.answer === 'Approve' && pool) {
+      mkdirSync(dirname(runPaths(root, theme).approvedPool), { recursive: true });
+      writeFileSync(runPaths(root, theme).approvedPool, pool);
+    }
     moveTo(s, to, checked);
     if (to === 'stopped') release(theme);
   });
@@ -531,8 +663,8 @@ async function packet(args: string[]): Promise<void> {
   updateState(root, theme, (s) => {
     const same = s.step === state.step && s.round === state.round && JSON.stringify(s.score) === JSON.stringify(state.score) && JSON.stringify(s.audit) === JSON.stringify(state.audit);
     if (!same) refuse('The state changed while building; build again.');
-    // A question already asked about this very packet stays open; one about another packet can't be answered for this.
-    if (!s.pending || s.pending.inputs !== built.record.inputs || s.pending.packet !== built.record.digest) s.pending = undefined;
+    // A question already asked stays open until its dialog ends, whatever is rebuilt meanwhile: its answer is recorded
+    // as not current if it was about another packet (the PostToolUse hook), and nothing moves while it is open.
     s.packet = built.record;
     // Written under the lock, once this build is known to be the one recorded.
     writePacket(built);

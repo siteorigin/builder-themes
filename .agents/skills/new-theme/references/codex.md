@@ -89,7 +89,7 @@ the inputs digest and fails only on the missing audit if everything else holds. 
 the run reached the gate, not the design: the files can be right and the process wrong, and a process failure blocks
 the gate.
 
-> You are auditing how a SiteOrigin Builder theme run reached Gate <gate>, round <round>, for `<id>`. You are in a
+> You are auditing how a SiteOrigin Studio theme run reached Gate <gate>, round <round>, for `<id>`. You are in a
 > read-only sandbox: read files and run read-only commands (`git log`, `git diff`, `cat`), but do not write any. Read
 > `.agents/skills/new-theme/SKILL.md` ("Run state", "Author decisions") and `references/owner-review.md`, then the
 > packet `<packet path>`, the run state (the path `npm run run-state -- show <id>` prints), `themes/<id>/BRIEF.md`, `themes/<id>/REVIEW.md`,
