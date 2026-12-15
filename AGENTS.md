@@ -170,6 +170,7 @@ npm run outlines -- --theme <id> --component <componentId>   # each case read as
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run kit-pictures -- --only <id>    # its kit covers and full-length captures drawn as a release draws them, nothing signed
+npm run test:kit-websites              # proof that a kit which does not build as a website stops a release (real builds)
 npm run sopack                         # every published theme's signed .sopack, covers and release record, in dist/sopack/
 npm run sopack -- --only foundation --reproducible   # one of them, built twice and compared
 npm run catalogue -- --releases <dir> --current <index.json>   # the next catalogue index from a release run's output, test-signed
@@ -189,8 +190,9 @@ and `npm run build:fast`. The whole suite (`npm test`) is for the stabilization 
 `npm run typecheck`, `npm test`, [owner edits to another theme's component](tests/owner-edits.test.ts) in the
 Chromium it installs for them (so they fail there rather than skip) and `npm run build:fast`. `Kit pictures` draws
 unsigned covers and full-length captures for [affected published themes](shared/theme-reach.ts), split into
-[whole kits](scripts/kit-picture-themes.ts). It draws nothing when none are affected. Inspect the
-theme, kit, page, style and screen in each failure. [Reproduce a picture job](docs/IMAGES.md#check-the-catalogue-pictures)
+[whole kits](scripts/kit-picture-themes.ts), and builds each of those kits as a website. It draws nothing when none
+are affected. Inspect the theme, kit, page, style and screen in a picture's failure, and the theme, kit, stage and
+compiler error in a website's. [Reproduce a picture job](docs/IMAGES.md#check-the-catalogue-pictures)
 before the release.
 
 ## Making a theme
@@ -262,6 +264,15 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   in, and put through Studio's index parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
   page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
   captures in the kit's own style.
+
+Before a release is recorded as built, each of its site kits is built as the production website Studio's Export files
+builds (`shared/kit-websites.ts`): made as New project makes it, with its own style, examples, fonts and sample pictures
+(a shop from its sample products, offline, the template's store rule allowing only their addresses as pages it does
+not make), its generated files built by the pinned Studio's SvelteKit template with that template's locked packages
+(installed once from its lockfile, with network) and stock production settings, and every public page found in the
+result, with none of the editor's markup. A kit that
+does not build stops the release, named by theme, kit, stage and the compiler's error; pull request CI builds the kits
+of each shard it draws the same way.
 
 A published theme's release can attest components as rendering the same without JavaScript, which a Studio honours
 from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).

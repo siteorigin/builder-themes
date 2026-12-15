@@ -64,6 +64,17 @@ export interface StagedRelease {
 }
 
 /**
+ * The release as `npm run sopack` signs it: releaseOf, with the components `staticHtml` declares attested for plain
+ * HTML in its pack (shared/static-html.ts), which changes the route modules Studio's generator writes for a page built
+ * only from them. Anything that builds the release's kits as websites starts from this, as the release does.
+ */
+export async function attestedRelease(authored: AuthoredPack, root: string, staticHtml?: StaticHtmlDeclaration): Promise<Awaited<ReturnType<typeof releaseOf>>> {
+  const built = await releaseOf(authored, root);
+  const record = staticHtml ? await attest(built.pack, staticHtml) : {};
+  return Object.keys(record).length ? { ...built, pack: { ...built.pack, staticHtml: { ...record } } } : built;
+}
+
+/**
  * Write `authored`'s release into `dir`, as Studio's `npm run build:packs` writes one: the pack, its fonts, its
  * sample pictures, with `previews` its thumbnails (cached in `previews.cache`), and with `staticHtml` the code of the
  * components it declares checked to render the same without JavaScript (shared/static-html.ts), recorded in its
@@ -79,9 +90,7 @@ export async function stageRelease(
   previews?: { require: boolean; cache: string; pictures?: string },
   staticHtml?: StaticHtmlDeclaration
 ): Promise<StagedRelease> {
-  const built = await releaseOf(authored, root);
-  const record = staticHtml ? await attest(built.pack, staticHtml) : {};
-  const release = Object.keys(record).length ? { ...built, pack: { ...built.pack, staticHtml: { ...record } } } : built;
+  const release = await attestedRelease(authored, root, staticHtml);
   const { pack, files, bytes: media } = release;
   // Drawing gives the thumbnails and the site kits as the release lists them (without pictures), which replace the
   // pack's own, as Studio's build:packs writes them.
