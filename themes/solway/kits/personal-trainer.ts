@@ -276,20 +276,21 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             },
             { variant: { tone: 'muted', layout: 'profile' } }
           ),
+          // Where coaching happens, kept to hairline rows of facts so it reads apart from the programme panels that follow:
+          // which plan fits. Coaching's formats carry the pictures, who each place suits and the longer descriptions.
           b.place(
             'features.grid',
             {
-              eyebrow: 'Ways to train',
-              heading: 'Choose where and how you train',
-              lead: 'The coaching is the same wherever it happens: a plan written for you, and someone paying attention to how you move.',
+              eyebrow: 'Where we train',
+              heading: 'Where would suit you?',
+              lead: 'The coaching is the same in each place, and you can mix them across a month.',
               items: [
                 {
                   image: sampleImage('trainer-space'),
                   icon: 'dumbbell',
                   title: 'In the studio',
-                  description:
-                    'One-to-one sessions in a small private studio with a barbell rack, kettlebells and a quiet floor. Just you and your coach.',
-                  suits: 'Anyone who likes equipment, company and a little structure',
+                  description: 'A small private studio with a barbell rack and kettlebells. Just you and your coach.',
+                  suits: '',
                   duration: '45 or 60 minutes',
                   format: 'In person, one to one',
                   fee: `${RATE.short} or ${RATE.hour}`,
@@ -300,9 +301,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   image: sampleImage('trainer-outdoor'),
                   icon: 'leaf',
                   title: 'Outdoors',
-                  description:
-                    'Walking, carrying, pulling and bodyweight work in a local park, one to one or with a friend. Simple kit, fresh air and a plan B for the rain.',
-                  suits: 'People who would rather not be indoors, or who like to keep things simple',
+                  description: 'A local park, one to one or with a friend, with a plan B for the rain.',
+                  suits: '',
                   duration: '60 minutes',
                   format: 'In person, one to one or in a pair',
                   fee: OUTDOOR_FEE,
@@ -313,25 +313,24 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   image: sampleImage('trainer-online'),
                   icon: 'video',
                   title: 'Online',
-                  description:
-                    'A written plan you follow at home or in a gym near you, with a live video session or a weekly check-in to keep it on track.',
-                  suits: 'Busy weeks, travel, or living too far to come to the studio',
+                  description: 'A written plan for home or your own gym, with a live session or a weekly check-in.',
+                  suits: '',
                   duration: '45 minutes live or 20 minutes a week',
                   format: 'Video call and a shared plan',
-                  fee: `${RATE.video} live or ${RATE.plan} a month`,
+                  fee: `${RATE.video} a live session or ${RATE.plan} a month`,
                   linkLabel: 'About online coaching',
                   link: { ...pageLink('coaching'), anchor: 'formats' }
                 }
               ]
             },
-            { variant: { tone: 'default' } }
+            { variant: { tone: 'default', layout: 'list' } }
           ),
           connect(
             b,
             b.place('features.grid', {
               eyebrow: 'Programmes',
-              heading: 'How a week might look',
-              lead: 'Start with the time you have. Each programme has a rhythm of its own, with a chance to review it together.',
+              heading: 'Which programme fits?',
+              lead: 'Compare who each one suits and how often you train. Open one for the full plan and how to start.',
               showPictures: false,
               items: PROGRAMME_LIST.map(({ entryId, title, excerpt, featuredImage, values }) => ({
                 image: { assetId: featuredImage, alt: '' },
