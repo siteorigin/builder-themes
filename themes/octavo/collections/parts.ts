@@ -186,7 +186,11 @@ function colophonRow(b: ContentBuilder, id: string, label: string, field: string
 export interface ReadingOptions {
   /** An entry's picture field shown after the text, from edge to edge: what the opening picture has become since. */
   lastPicture?: string;
-  /** The label over the entry's tags ("More by", "With"); left out, the tags are not shown. */
+  /**
+   * The label over the entry's tags ("Tagged"); left out, the tags are not shown. Tags are the owner's own grouping,
+   * kept apart from the byline, so the label never says who wrote the entry: a byline changed for one entry leaves
+   * its tags as they were, and "More by" over them would invite the reader to someone it no longer credits (#332).
+   */
   tags?: string;
   /** Whether the entry's topics close the text ("Filed under"). */
   topics?: boolean;
