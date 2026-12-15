@@ -37,7 +37,7 @@ export const VANTAGE_VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'spoke', name: 'Spoke', tags: ['lime', 'shop', 'workshop', 'sport'],
     description: 'High-visibility lime and deep marine blue for a busy shop or workshop.',
-    tokens: palette('#c1f64a', '#082a3a', '#fbfdf9', '#edf3ee', '#3d5661', '#c0d0d2')
+    tokens: palette('#c9eb7a', '#082a3a', '#fbfdf9', '#edf3ee', '#3d5661', '#c0d0d2')
   }),
   styleVariation({
     id: 'orchard', name: 'Orchard', tags: ['warm', 'apricot', 'plum', 'school'],

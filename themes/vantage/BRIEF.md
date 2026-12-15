@@ -90,7 +90,7 @@ page links and direct contact on deep ink. Keep the content in reading order whe
 | Vantage · Foldwell | Press yellow `#FFDA35` and near-black `#171912` | Big two-line title and the stack of paper on the bench. |
 | Copybook · Common Tongue | Mint `#97E4C7` and green-black `#072F29` | The headline and two service names do the work alone. |
 | After Hours · Kestrel | Lilac `#B2ADFF` and midnight `#101024` | A dark page beneath the stage, with pale ink for the list. |
-| Spoke · Morrow | Lime `#C1F64A` and marine `#082A3A` | High visibility against a cool workshop, then three direct choices. |
+| Spoke · Morrow | Lime `#C9EB7A` and marine `#082A3A` | A quieter lime above a cool workshop, then three direct choices. |
 | Orchard · Saturday | Apricot `#FFAC79` and damson `#3B122D` | Warm paper and clay, with dates leading the courses. |
 
 A look changes the colour pair throughout. The same type, opening geometry and ordering work for each

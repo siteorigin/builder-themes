@@ -205,12 +205,17 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'quote', title: 'Get a quote', route: '/quote/', inMenu: false, description: 'Ask the workshop for a price and a date.' }, (b) => [
-        intro(b, { heading: 'Get a quote.', turn: 'A price in three working days.', lead: 'Describe the job and we’ll reply with a paper, a binding and a price. Nothing is printed until you say so.' }),
+        intro(b, { heading: 'Get a quote.', turn: '', lead: 'Within three working days we’ll suggest a paper and a binding, and give you a price. Nothing is printed until you say so.' }),
         b.place('contact.form', {
+          brief: [
+            { id: 'note-1', label: 'Run', detail: 'How many copies and when do you need them?' },
+            { id: 'note-2', label: 'Paper', detail: 'Tell us the finished size and how the piece should feel in the hand.' },
+            { id: 'note-3', label: 'File', detail: 'Wait for our reply before sending the PDF by email or bringing it to the workshop.' }
+          ],
           enquiryField: 'kind',
           eyebrow: '',
-          heading: 'About the job',
-          lead: 'Don’t attach the file yet: when we reply, send the PDF by email, or bring it to the workshop.',
+          heading: 'Your print brief',
+          lead: '',
           directHeading: 'Or ring or write to us',
           direct: direct(EMAIL, PHONE),
           fields: [

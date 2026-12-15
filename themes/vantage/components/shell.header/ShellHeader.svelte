@@ -100,7 +100,10 @@
 	});
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
 	const straplineText = $derived(typeof strapline === 'string' ? strapline.trim() : '');
-	// Only a header with links or an action has a menu: a button that opens nothing is left out.
+	// Count the visible labels, including an action, before the first paint. Submenu links need no space here.
+	const crowded = $derived(groups.length > 6 || groups.reduce((n, group) => n + (group.item?.label?.length ?? 0) + 3, 0)
+		+ (nameShown ? name.length * 2 : 0) + (ctaShown ? ctaLabel.length : 0) + straplineText.length > 107);
+	// Leave out a menu with nothing to open.
 	const hasMenu = $derived(groups.length > 0 || ctaShown);
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
@@ -360,7 +363,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', crowded && 'so-header--compact', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', so_o?.noticeInner]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -462,7 +465,9 @@
 {/snippet}
 
 <style>
+	.so-header:where(.so-header--compact) { --compact-menu: yes; }
 	.so-header {
+		container-type: inline-size;
 		--so-header-band: var(--so-color-inverse);
 		--so-header-on-band: var(--so-color-on-inverse);
 		--so-header-gap: clamp(1rem, 2.2vw, 2.5rem);
@@ -625,8 +630,8 @@
 	:where(.so-header__menu[open]) .so-header__toggle::after { height: 16px; box-shadow: none; rotate: 45deg; background: linear-gradient(currentColor 0 0) center / 2px 100% no-repeat, linear-gradient(currentColor 0 0) center / 100% 2px no-repeat; }
 	.so-header__toggle:where(:focus-visible) { outline-color: currentColor; }
 
-	/* Below 1024 px: one charcoal bar, 64 px tall, and a panel of links under it. */
-	@media (max-width: 1023.98px) {
+	/* A long menu uses the same disclosure and keyboard path at every width. */
+	@container (max-width: 1023.98px) or style(--compact-menu: yes) {
 		.so-header__inner { gap: 6px; min-height: 68px; }
 		.so-header__brand { font-size: clamp(1.12em, 4.85cqw, 1.55em); }
 		.so-header__strapline { display: none; }

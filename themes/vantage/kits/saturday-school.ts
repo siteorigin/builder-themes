@@ -116,11 +116,15 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }), 'tutors', { title: 'title', description: 'excerpt', link: 'entryLink' }, { empty: 'No tutors are listed yet. See Courses for current dates.' })
       ]),
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
-        intro(b, { heading: 'Ask about a place.', turn: 'Which Saturday?', lead: 'Give us the course name and date, or tell us what you’d like to learn. We’ll check for space and reply by email. A request doesn’t reserve a place.' }),
+        intro(b, { heading: 'Ask about a place.', turn: '', lead: 'Give us the course name and date, or tell us what you’d like to learn. We’ll check for space and reply by email. A request doesn’t reserve a place.' }),
         b.place('contact.form', {
+          brief: [
+            { id: 'note-1', label: 'Venue', detail: 'St Anne’s Hall, Orchard Road' },
+            { id: 'note-2', label: 'Access', detail: 'Step-free into the hall and garden.' }
+          ],
           enquiryField: 'course', sessionLabel: 'Date in your link',
           sessionLinkLabel: 'Check current courses', sessionLink: pageLink('courses'),
-          eyebrow: '', heading: 'Your enquiry', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
+          eyebrow: '', heading: 'Where we meet', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
@@ -130,11 +134,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           ],
           submitLabel: 'Send enquiry', successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry. ' }, { text: 'How we use your details', link: pageLink('privacy') }] }]
-        }),
-        b.place('contact.visit', {
-          eyebrow: '', heading: 'Where we meet', lead: '', address: 'St Anne’s Hall\nOrchard Road',
-          directionsLabel: '', directionsLink: NONE, access: 'Step-free into the hall and garden.', hoursHeading: '', hours: [], notice: '', actionLabel: '', actionLink: NONE
-        }, muted)
+        })
       ]),
       ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check for a place and reply to your enquiry.', email: EMAIL })
     ],

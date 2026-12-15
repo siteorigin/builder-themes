@@ -20,6 +20,7 @@ const ITEMS = [
   {
     id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: 'Per deck, per day', pictureFit: 'contain', image: 'kestrel-staging', alt: 'Two crew carrying aluminium truss across a field',
     excerpt: 'Level, skirted stage decks with steps and handrails, built on any floor or field.',
+    comparison: 'Footprint', option: 'Send the usable width and depth, allowing room for the steps and handrails.',
     bodyTitle: 'Stage height',
     body: ['Decks are set at 40 or 60 cm with a black skirt, and built level on a sloping field as well as a hall floor.']
   },
@@ -27,20 +28,23 @@ const ITEMS = [
     id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Seated or standing', fact: '', price: 'Per day', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
     excerpt: 'Two speakers for up to 100 guests, or four and a sub for up to 200 seated. Tell us the guest count and seating plan for a quote.',
     // The room it suits, said here and nowhere else, so a visitor with 200 guests knows before they ask (app review A1-08).
+    comparison: 'For a band', option: 'Tell us which instruments need microphones and how much room there is beside the stage.',
     bodyTitle: 'With either rig',
-    body: ['Both setups include a desk, two radio microphones and an engineer who stays until the last song. For a band, tell us which instruments need microphones and how much room there is beside the stage.']
+    body: ['Both setups include a desk, two radio microphones and an engineer who stays until the last song.']
   },
   {
     id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: 'Per day', image: 'kestrel-hall', alt: 'A hall lit with festoon lights above long tables',
     excerpt: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.',
-    bodyTitle: 'Hall or stage?',
-    body: ['For dinner, strings of warm bulbs trace the length of the tables.', 'For a band, a colour wash lights the stage while the audience stays in the dark. Tell us the stage width and how many people will be performing.']
+    comparison: 'In the hall', option: 'Strings of warm bulbs trace the length of the tables. Send the room dimensions and a rough seating plan.',
+    bodyTitle: 'On stage',
+    body: ['A colour wash lights the band while the audience stays in the dark. Tell us the stage width and how many people will be performing.']
   },
   {
     id: 'en_power', slug: 'power', title: 'Power', note: 'Quiet generators', fact: '6 kW', price: 'Per day', image: '', alt: '',
     excerpt: 'For a field or a barn with no supply, with every cable run safely and taped down.',
+    comparison: 'Included', option: 'A quiet generator, fuel for the event and cable runs to the equipment.',
     bodyTitle: 'What needs power?',
-    body: ['Fuel and cable runs are included. Send the power requirements for the stage, lights and catering so the crew can plan the supply together.']
+    body: ['Send the power requirements for the stage, lights and catering so the crew can plan the supply together.']
   }
 ];
 
@@ -64,7 +68,7 @@ const HIRE_ITEMS = offerCollection({
     draft: false,
     excerpt: t.excerpt,
     ...(t.image ? { featuredImage: sampleRef(t.image) } : {}),
-    values: { bodyTitle: t.bodyTitle, otherLabel: 'Compare packages', otherLink: pageLink('packages'), pictureFit: t.pictureFit ?? 'auto', note: t.note, fact: t.fact, price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
+    values: { bodyTitle: t.bodyTitle, comparison: t.comparison, option: t.option, otherLabel: 'Compare packages', otherLink: pageLink('packages'), pictureFit: t.pictureFit ?? 'auto', note: t.note, fact: t.fact, price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
     body: t.body
   }))
 });
@@ -154,13 +158,18 @@ export const KESTREL_KIT: SiteKit = siteKit(
         b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, carryTitle: true, plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', inMenu: false, description: 'Ask whether a date is free and what it costs.' }, (b) => [
-        intro(b, { heading: 'Check a date.', turn: 'Free or not, and a price.', lead: 'Tell us about the event and we’ll reply with both within two working days.', actionLabel: 'Check delivery limits', actionLink: pageLink('packages') }),
+        intro(b, { heading: 'Check a date.', turn: '', lead: 'Tell us about the event. Within two working days we’ll confirm availability and give you a price.', actionLabel: 'Check delivery limits', actionLink: pageLink('packages') }),
         b.place('contact.form', {
+          brief: [
+            { id: 'note-1', label: 'Venue', detail: 'Tell us the room size and how many people will sit or stand.' },
+            { id: 'note-2', label: 'Crew', detail: 'Who’s speaking or playing? Tell us when the stage needs to be ready.' },
+            { id: 'note-3', label: 'Delivery', detail: 'Include the postcode and any steps or narrow entrances along the way in.' }
+          ],
           enquiryField: 'needs',
           eyebrow: '',
           heading: 'The event',
           lead: '',
-          directHeading: 'Or ring or write with the date, the place and what you need',
+          directHeading: 'Or give the crew your brief directly',
           direct: direct(EMAIL, PHONE),
           fields: [
             field('Your name', 'name', 'text', { required: true }),

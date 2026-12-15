@@ -41,6 +41,8 @@ const BASIC_FIELDS = {
 export const SERVICE_FIELDS = {
   ...BASIC_FIELDS,
   pictureFit,
+  comparison: text('First detail', 'A label for an optional fact before the description, such as “Included”.'),
+  option: text('Explanation', 'A short explanation beside the first detail. Leave empty for a single section.'),
   bodyTitle: text('Section heading', 'Introduce the details under the offer. Leave blank for a single paragraph.'),
   otherLabel: text('Second route’s words', 'Optional. For a service with a second destination, name that action.'),
   otherLink: { type: 'link', label: 'Second route', default: NO_LINK, description: 'For example, a page describing the rates.' }

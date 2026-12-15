@@ -128,8 +128,13 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         ) }, muted)
       ]),
       kitPage({ key: 'contact', title: REQUEST, route: '/request/', inMenu: false, description: 'Ask about an interpreter for your languages, meeting place and date.' }, (b) => [
-        intro(b, { heading: 'Request an interpreter.', turn: 'Is your date free?', lead: 'Include both languages, the date, times and place. We’ll reply with availability and a quote. Your meeting is only reserved once we confirm it in writing.' }),
+        intro(b, { heading: 'Request an interpreter.', turn: '', lead: 'We’ll reply with availability and a quote for the time you need. Your meeting is only reserved once we confirm it in writing.' }),
         b.place('contact.form', {
+          brief: [
+            { id: 'note-1', label: 'Languages', detail: 'Which languages will people speak? Include the region or dialect.' },
+            { id: 'note-2', label: 'Time', detail: 'Give both start and finish in the same time zone.' },
+            { id: 'note-3', label: 'Format', detail: 'For a room, give the address. For video, name the platform.' }
+          ],
           enquiryField: 'languages',
           eyebrow: '', heading: 'Your meeting', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
           fields: [

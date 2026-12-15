@@ -77,7 +77,7 @@
 	hidden={!so_editing && !hasRows && (!hasIntro || !!profile)}
 >
 	<div class={['features__inner', so_o?.container]}>
-		{#if hasIntro}
+		{#if hasIntro && (routeView !== 'starts' || hasRows || so_editing)}
 			<div class={['features__intro', so_o?.intro]}>
 				<div class={['features__intro-split', so_o?.introSplit]}>
 					{#if has(eyebrow) || has(heading)}

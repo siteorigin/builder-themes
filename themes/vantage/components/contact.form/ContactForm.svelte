@@ -51,6 +51,7 @@
 		redirect = null,
 		directHeading = '',
 		direct = [],
+		brief = [],
 		fieldStyle = 'boxed',
 		pairFields = true,
 		messageRows = 5,
@@ -148,6 +149,7 @@
 	});
 
 	// The ways to reach the business without the form, each with words to show and somewhere to go.
+	const notes = $derived((Array.isArray(brief) ? brief : []).filter((item) => has(item?.detail)));
 	const directLinks = $derived((Array.isArray(direct) ? direct : []).filter((item) => has(item?.label)));
 	// An email address breaks only before its @, never a letter at a time.
 	const breakAt = (label) => {
@@ -515,7 +517,7 @@
 	data-appear-stagger={so_stagger}
 >
 	<div class={['so-form__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || reminder || directLinks.length}
+		{#if has(eyebrow) || has(heading) || has(lead) || reminder || directLinks.length || notes.length}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
@@ -535,6 +537,16 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if notes.length}
+					<dl class="so-form__notes">
+						{#each notes as note (note.id)}
+							<div class="so-form__note">
+								<dt data-so-text={so_text?.('brief.label', note.id)}>{note.label}</dt>
+								<dd data-so-text={so_text?.('brief.detail', note.id)}>{note.detail}</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
 				{#if directLinks.length}
 					<div class={['so-form__direct', !ready && 'so-form__direct--answer', so_o?.direct]}>
 						{#if has(directHeading)}<p data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</p>{/if}
@@ -687,25 +699,29 @@
 	.so-form__inner {
 		--form-split: 5;
 		display: grid;
-		gap: var(--so-space-2xl) var(--so-grid-gutter);
+		gap: var(--so-space-lg) var(--so-grid-gutter);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
 	:where(.so-form--layout-stacked, .so-form--layout-centered) .so-form__inner { max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter)); }
-	@media (min-width: 1024px) {
+	@media (min-width: 768px) {
 		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
-		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__intro { position: sticky; inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl)); grid-column: span var(--form-split); padding-inline-end: var(--so-space-xl); }
+		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__intro { position: sticky; inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl)); grid-column: span var(--form-split); padding-inline-end: min(2cqw, var(--so-space-xl)); }
 		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__body { grid-column: span calc(12 - var(--form-split)); }
 		:where(.so-form--layout-form-first) .so-form__intro { order: 1; padding-inline: var(--so-space-xl) 0; }
 		:where(.so-form--layout-default, .so-form--layout-form-first) :where(.so-form__inner) > .so-form__body:where(:only-child) { grid-column: 2 / span 10; }
 	}
 
 	/* The introduction. */
+	.so-form__notes { margin: var(--so-space-sm) 0 0; max-width: 26em; }
+	.so-form__note { display: grid; grid-template-columns: minmax(4.5em, 28%) 1fr; gap: var(--so-space-sm); padding-block: var(--so-space-sm); border-block-start: 1px solid var(--form-rule); }
+	:where(.so-form__note) dt { font-weight: var(--so-text-button-weight); }
+	:where(.so-form__note) dd { margin: 0; text-wrap: pretty; }
 	.so-form__intro { display: flex; flex-direction: column; gap: var(--so-space-sm); min-width: 0; }
 	:where(.so-form--layout-centered) .so-form__intro { align-items: center; text-align: center; }
 	.so-form__eyebrow { margin: 0; color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
-	.so-form__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.so-form__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-trade-size, var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.so-form__lead { margin: 0; max-width: 30em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 
 	/* The direct ways in: a quiet line under the introduction, or, while the form cannot send, the answer itself. */
@@ -721,13 +737,13 @@
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
-		overflow-wrap: normal;
+		overflow-wrap: anywhere;
 	}
 	:where(.so-form__direct--answer) .so-form__direct-heading { color: inherit; font-size: var(--so-text-body-size); }
 	:where(.so-form__direct--answer) :global(.so-form__direct-link) {
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-turn-weight, 750);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-button-weight);
 		line-height: 1.2;
 		letter-spacing: var(--so-text-h3-tracking);
 	}
@@ -851,7 +867,7 @@
 	.so-form__messages:where(:not(:has(.so-form__status:not(:empty)))) { position: absolute; }
 	.so-form__status { margin: 0; max-width: 40em; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__status:where(:not(:empty)) { padding-block: var(--so-space-sm); padding-inline: var(--so-space-md); border-inline-start: 3px solid var(--so-surface-ink, var(--so-color-brand)); background: var(--form-panel); }
-	.so-form__status:where(.so-form__status--setup) { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
+	.so-form__status:where(.so-form__status--setup) { background: none; padding: 0 0 var(--so-space-sm); border: 0; border-block-end: 1px solid var(--form-rule); color: var(--form-quiet); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--form-error); color: var(--form-error); font-weight: var(--so-text-button-weight); }
 	.so-form__status:where(.so-form__status--sent) { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
 </style>

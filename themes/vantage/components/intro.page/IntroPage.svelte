@@ -239,6 +239,11 @@
 		:where(.intro:not(.intro--pictured).intro--layout-split) .intro__content:where(:has(.intro__description:not(:empty))) {
 			grid-template-columns: minmax(0, calc(95% * var(--intro-share, 7) / 12)) minmax(0, 1fr);
 		}
+		/* Use the same five columns and gutter as an adjoining enquiry form. */
+		:where(.intro:not(.intro--pictured).intro--layout-split:has(+ :global(.so-form))) .intro__content {
+			grid-template-columns: minmax(0, calc((100% + var(--so-grid-gutter)) * 5 / 12 - var(--so-grid-gutter))) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+		}
 		:where(.intro--whole) .intro__container {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}

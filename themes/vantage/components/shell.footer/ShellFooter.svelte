@@ -213,9 +213,14 @@
 	:where(.footer--layout-minimal) .footer__name { font-size: var(--so-text-h3-size); }
 	:where(.footer--layout-minimal) .footer__inner { padding-block-start: var(--so-space-2xl); }
 	@media (max-width: 767.98px) {
-		.footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.footer__brand { grid-column: 1 / -1; padding: 0; }
+		.footer__inner { padding-block: var(--so-space-xl) var(--so-space-sm); }
+		.footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--so-space-lg); }
+		.footer__column:where(nav:only-of-type) { grid-column: 1 / -1; }
+		:where(nav:only-of-type) .footer__list { display: flex; flex-wrap: wrap; column-gap: var(--so-space-md); }
+		.footer__copyright { margin-block-start: var(--so-space-md); padding-block-start: var(--so-space-xs); }
+		.footer__heading { margin: 0; }
+		.footer__brand { grid-column: 1 / -1; padding: 0; gap: var(--so-space-xs); }
 		.footer__column:where(:has(.footer__contact)) { grid-column: 1 / -1; }
-		.footer__legal { margin-block-start: var(--so-space-xs); }
+		.footer__legal { margin: 0; }
 	}
 </style>

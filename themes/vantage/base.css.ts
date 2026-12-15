@@ -424,7 +424,12 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
 /* Room on both sides, so the line never sits against the section after it. */
 :where(.so-container:has(> .so-collection-empty:only-child)) { padding-block: var(--so-space-xl); }
 :where(.so-section[hidden] + .so-container:has(> .so-collection-empty:only-child)) { padding-block-start: var(--so-space-section); }
-:where(.so-container > .so-collection-empty:only-child) { margin: 0; max-width: var(--so-container-reading); font-size: var(--so-text-body-size); overflow-wrap: anywhere; }
+:where(.so-container > .so-collection-empty:only-child) { margin: 0; max-width: 50ch; font-size: var(--so-text-lead-size); overflow-wrap: anywhere; text-wrap: pretty; }
+.so-section:is(.features, .menu):has(+ .so-container > .so-collection-empty:only-child) :is(.features__intro, .menu__intro) { margin-block-end: 0; }
+.so-section:is(.features, .menu):not([hidden]):has(+ .so-container > .so-collection-empty:only-child) + .so-container { padding-block: var(--so-space-md) var(--so-space-2xl); }
+@media (max-width: 767.98px) {
+  .so-container > .so-collection-empty:only-child { font-size: var(--so-text-body-size); }
+}
 /* After a contrasting section the line stays on the band: its ground runs on to the page's edges under it. */
 :where(.so-section${ends('--tone-muted')}:not([hidden]) + .so-container:has(> .so-collection-empty:only-child)) {
   padding-block-end: var(--so-space-section);
@@ -543,7 +548,11 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 ${BAND_AFTER_SAME_TONE} { padding-block-start: 0; }
 /* A final sign meets the stepped footer without a third colour between them. */
 main > .cta--frame-band.cta--tone-muted:last-child { padding-block-end: 6vw; background: var(--so-color-accent); }
-main:has(> .cta--frame-band.cta--tone-muted:last-child) + .footer { margin-block-start: 0; }
+main > :is(.faq--tone-muted, .visit--tone-muted, .so-form--tone-muted):last-child { padding-block-end: max(7vw, var(--so-space-section)); }
+main:has(> :is(.cta--frame-band.cta--tone-muted, .faq--tone-muted, .visit--tone-muted, .so-form--tone-muted):last-child) + .footer { margin-block-start: 0; }
+/* With the last feed gone the sign meets the footer directly. */
+main > .intro:last-child::after { content: none; }
+main:has(> .intro:last-child) + .footer { margin-block-start: 0; }
 `;
 
 const VANTAGE_RULES = `:is(h1, h2, h3) :is(strong, b) { font-weight: var(--so-text-turn-weight, 750); }`;

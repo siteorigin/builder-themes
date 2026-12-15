@@ -62,18 +62,20 @@ export const SERVICE_LAYOUT = collectionLayout(
   },
   (b) => {
     const intro = b.place('intro.page', { otherLabel: { $entry: 'field.otherLabel' }, otherLink: { $entry: 'field.otherLink' }, eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, terms: { $entry: 'field.price' }, pictureFit: { $entry: 'field.pictureFit' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
-    // Let a short practical question and its answer share the same baseline as the directory.
-    const content = b.el('details', 'div', { name: 'Service details', when: { $entry: 'body' }, styles: {
-      base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
-    } }, [
-      b.el('measure', 'div', { name: 'Details width', styles: {
-        base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.lg'), maxWidth: tok('container.content'), marginInline: 'auto', align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') },
+    // A short offer needs only its description. A hire item can compare two setups side by side with their labels.
+    const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
+      b.el(id, 'div', { name: 'Practical detail', when: { $entry: value }, styles: {
+        base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.lg'), maxWidth: tok('container.content'), width: 'fill', marginInline: 'auto', align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') },
         phone: { layout: 'stack', gap: tok('space.md') }
       } }, [
-        b.text('subject', 'h2', { $entry: 'field.bodyTitle' }, { name: 'Subject', when: { $entry: 'field.bodyTitle' }, styles: { textStyle: tok('text.trade'), customCss: 'margin: 0' } }),
-        b.rich('body', { $entry: 'body' }, { name: 'Description', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } } })
-      ])
-    ]);
+        b.text(id + '-title', 'h2', { $entry: label }, { name: 'Subject', when: { $entry: label }, styles: { textStyle: tok('text.trade'), customCss: 'margin: 0' } }),
+        value === 'body'
+          ? b.rich('body', { $entry: 'body' }, { name: 'Description', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } } })
+          : b.text('option', 'p', { $entry: value }, { name: 'Explanation', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1; margin: 0' } } })
+      ]);
+    const content = b.el('details', 'div', { name: 'Service details', collapseEmpty: true, styles: {
+      base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
+    } }, [detail('comparison', 'field.comparison', 'field.option'), detail('description', 'field.bodyTitle', 'body')]);
     return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b, true)])];
   }
 );

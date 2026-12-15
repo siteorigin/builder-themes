@@ -497,6 +497,28 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"brief": {
+			"type": "list",
+			"label": "Enquiry notes",
+			"itemLabel": "Note",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Subject",
+					"default": ""
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				}
+			},
+			"default": [],
+			"max": 6,
+			"titleField": "label",
+			"group": "Text",
+			"description": "Short, practical notes beside the fields, such as what to include or where to meet."
 		}
 	},
 	"copyFields": [

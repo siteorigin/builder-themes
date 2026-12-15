@@ -143,10 +143,14 @@ export const MORROW_KIT: SiteKit = siteKit(
         connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop jobs', lead: '', items: PRICES, priceStyle: 'display', note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW, { empty: EMPTY }),
         // A request, never a booking (BRIEF): the day is the shop's to confirm, by email.
         b.place('contact.form', {
+          brief: [
+            { id: 'note-1', label: 'Drop-off', detail: 'Request a day. We’ll confirm by email or offer another day.' },
+            { id: 'note-2', label: 'Pickup', detail: 'For Saturday collection, agree a time with us before you travel.' }
+          ],
           enquiryField: 'work',
           eyebrow: '',
           heading: 'Arrange a service',
-          lead: 'Request a day below. We’ll confirm by email or offer another day. For Saturday pickup, agree a time before you travel.',
+          lead: '',
           directHeading: 'Or ring or write to the shop',
           direct: direct(EMAIL, PHONE),
           fields: [
