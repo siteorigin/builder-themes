@@ -416,11 +416,12 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             action: { type: 'string', label: 'Action', default: 'Request a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold. The contact form’s “I would like to” starts with the choice of the same words, so keep them one of its choices.' }, plans: planList('Floorplans'),
             closeLead: { type: 'string', label: 'Closing lead', default: 'Tell us when you could view and an agent will arrange a time with you.', description: 'What the closing band asks for, for example details of similar homes once this one has sold.' },
             ...contactFields('+44 1632 960482', 'office@harbourandhill.example'),
-            showOnHomeMap: { type: 'boolean', label: 'On the Home map', default: false, group: 'Home map', description: 'Stand this property on the drawing of the town on Home, with its Price line, or its status.' },
+            price: { type: 'string', label: 'Price line', default: '', description: 'The amount alone, such as £395,000: the Properties list, this page and the Home map all show it. Put words such as Guide price in the Price note. Leave empty to show none.' },
+            showOnHomeMap: { type: 'boolean', label: 'On the Home map', default: false, group: 'Home map', description: 'Stand this property on the drawing of the town on Home, with its Price line, or its status. The map shows up to ten.' },
             mapAcross: { type: 'number', label: 'Across the picture', default: 0, min: 0, max: 100, group: 'Home map', description: 'Where the foot of its post stands: 1 is the left of the picture, 100 the right.' },
             mapDown: { type: 'number', label: 'Down the picture', default: 0, min: 0, max: 100, group: 'Home map', description: '1 is the top of the picture, 100 the bottom. The roof of the home is a good place.' },
-            mapAway: { type: 'boolean', label: 'Not in the picture', default: false, group: 'Home map', description: 'Named in the line under the picture instead.' },
-            showStatusOnMap: { type: 'boolean', label: 'Show the status on the map', default: false, group: 'Home map', description: 'Show its Status, such as Under offer, on the map in place of its price.' }
+            mapAway: { type: 'boolean', label: 'Not in the picture', default: false, group: 'Home map', description: 'Named in the line under the picture instead. A property with no place across and down is named there too.' },
+            showStatusOnMap: { type: 'boolean', label: 'Show the status on the map', default: false, group: 'Home map', description: 'Show its Status, such as Under offer, on the map in place of its price. With no Status, the map shows its name alone.' }
           })
         },
         entryLayout: 'property',

@@ -125,7 +125,7 @@
 					"type": "boolean",
 					"label": "Show the status",
 					"default": false,
-					"description": "Show the status in place of the price, so a list connected to a collection can keep each home's price and status in one place."
+					"description": "Show the status in place of the price, so a list connected to a collection can keep each home's price and status in one place. With no status, the home is shown by its name alone."
 				},
 				"link": {
 					"type": "link",

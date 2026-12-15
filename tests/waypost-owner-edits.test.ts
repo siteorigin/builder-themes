@@ -445,6 +445,34 @@ describe('Harbour & Hill’s asking prices', () => {
     }
   });
 
+  it('draw a home’s status on its plate in place of its price while its entry asks for it, and its price once it no longer does', async () => {
+    const s = site();
+    const flat = titled(s, 'Harbour Apartment');
+    const price = String(flat.values!.price);
+    const home: Case[] = [{ name: 'home', pageId: s.site.homePageId }];
+    /** What each home's plate on the town says, by the home's name. */
+    const plates = async (state: ProjectState) =>
+      Object.fromEntries(pieces(body((await drawn(state, home))[0]), 'town__listing').map((plate) => [textOf(plate, 'town__name'), texts(plate, 'town__price')]));
+    const flag = (status: string, on: boolean) => edit(s, [update(s, flat.id, { status, showStatusOnMap: on })]);
+    expect((await plates(s))['Harbour Apartment']).toEqual(['Under offer']);
+    expect((await plates(flag('Sale agreed', true)))['Harbour Apartment']).toEqual(['Sale agreed']);
+    expect((await plates(flag('Sale agreed', false)))['Harbour Apartment']).toEqual([price]);
+    expect((await plates(flag('', true)))['Harbour Apartment']).toEqual([]);
+    // The others show their prices throughout.
+    expect((await plates(s))['Quay Cottage']).toEqual(['£395,000']);
+  });
+
+  it('describe each property’s link on the Properties list by its status, its price and what the price is', async () => {
+    const s = site();
+    const list: Case[] = [{ name: 'properties', pageId: Object.values(s.pages).find((p) => p.route === '/properties/')!.id }];
+    const html = body((await drawn(s, list))[0]);
+    const described = tags(html, 'a', 'so-card-link').map((t) => attr(t, 'aria-describedby'));
+    expect(described.length).toBe(6);
+    const words = (ids: string) => ids.split(' ').map((id) => decode(new RegExp(`\\sid="${id}"[^>]*>([^<]*)<`).exec(html)?.[1] ?? '').trim());
+    const quay = described.map((ids) => words(ids!)).find((w) => w.includes('£395,000'));
+    expect(quay).toEqual(['Available', '£395,000', 'Illustrative guide price']);
+  });
+
   it('show a home’s status in place of its price while its entry asks for it, and its price once it no longer does', () => {
     const s = site();
     const flat = titled(s, 'Harbour Apartment');
