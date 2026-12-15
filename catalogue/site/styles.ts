@@ -143,6 +143,9 @@ dd { text-align: right; color: var(--ink); }
 .stage img { display: block; width: 100%; margin-inline: auto; box-shadow: 0 4px 24px #0001; }
 .stage .phone { max-width: 390px; }
 .stage p:not(:empty) { text-align: center; padding-top: 40px; color: var(--muted); }
+/* A render of the top of a longer page fades out above the notice that says so (gallery.ts). */
+.stage img.cut { -webkit-mask-image: linear-gradient(#000 calc(100% - 96px), #0003); mask-image: linear-gradient(#000 calc(100% - 96px), #0003); }
+.stage #ends { padding-top: 18px; color: var(--ink); font-size: .9375rem; font-weight: 500; }
 
 @media (min-width: 900px) and (min-height: 540px) {
   #types { position: sticky; top: 16px; }

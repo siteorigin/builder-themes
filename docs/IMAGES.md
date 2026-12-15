@@ -244,6 +244,30 @@ npm run kit-pictures -- --only broadsheet
   screen with the rest of the page. For in-progress themes keep using the captures, Studio and
   preview checks below. Once listed, check the actual catalogue pictures too.
 
+### A page longer than its preview
+
+A full-length capture is a preview of the page, and can stop before the page does. Studio draws it at
+2× and cuts it at 8,191 CSS pixels on a phone (390 wide) and 8,000 at desktop width (1280), where a
+WebP picture ends, at the end of a section a little above that, or higher still to keep the picture
+within 4 MB ([`CAPTURE_VIEWPORTS`](../studio/src/catalogue/content.ts)). Long phone pages reach the
+limit first: a page's sections stack there, so the same Home that fits at desktop width can be cut on
+a phone.
+
+Studio records the cut in the picture's alt text, which the signed index publishes: "the top part
+of the … page" for a cut capture, "the whole … page" for a complete one. The gallery reads that
+sentence ([`renderExtent`](../catalogue/site/page.ts)), never the picture's height, and says
+"Preview ends here. The page continues." under a cut one. A kit's Home with only a cover is said to
+show only the first screen. A structured flag waits for the catalogue's preview records (#232).
+
+Keep the page's design independent of the limit. Don't shorten a page, or move its footer up, to fit
+the preview. To see the whole page, render it from the source with its shell (each width photographed
+whole), or check it as Studio exports it:
+
+```sh
+npm run capture -- --theme <id> --starter <kit> --shell --widths 390,1280
+npm run studio:check -- <id>   # kit pages exported and photographed whole at 1280 and 390 px (40 a case by default)
+```
+
 ## Inspect the delivered result
 
 The quick capture uses [source dimensions and source files](../shared/media.ts). The
