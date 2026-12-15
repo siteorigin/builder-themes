@@ -58,6 +58,7 @@
 		buttonAlign = 'auto',
 		variant_layout = 'default',
 		variant_tone = 'default',
+		so_editing = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -501,6 +502,19 @@
 	{/if}
 {/snippet}
 
+{#snippet channels()}
+	{#if directLinks.length}
+		<div class={['so-form__direct', !ready && 'so-form__direct--answer', so_o?.direct]}>
+			{#if has(directHeading)}<p data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</p>{/if}
+			<ul class="so-form__direct-list">
+				{#each directLinks as item (item.id)}
+					<li><SoLink link={item.link} appearance="plain" class="so-form__direct-link" data-so-text={so_text?.('direct.label', item.id)}>{#each breakAt(item.label) as piece, i (i)}{#if i}<wbr />{/if}{piece}{/each}</SoLink></li>
+				{/each}
+			</ul>
+		</div>
+	{/if}
+{/snippet}
+
 <section
 	class={[
 		'so-form', 'so-section',
@@ -537,26 +551,23 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if !ready}{@render channels()}{/if}
 				{#if notes.length}
 					<dl class="so-form__notes">
 						{#each notes as note (note.id)}
-							<div class="so-form__note">
+							<div class={['so-form__note', note.label?.length > 10 && 'so-form__note--long']}>
 								<dt data-so-text={so_text?.('brief.label', note.id)}>{note.label}</dt>
-								<dd data-so-text={so_text?.('brief.detail', note.id)}>{note.detail}</dd>
+								<dd>
+									<span data-so-text={so_text?.('brief.detail', note.id)}>{note.detail}</span>
+									{#if has(note.linkLabel) && (has(note.link) || so_editing)}
+										<SoLink link={note.link} appearance="text" data-so-text={so_text?.('brief.linkLabel', note.id)} class="so-form__more">{note.linkLabel}</SoLink>
+									{/if}
+								</dd>
 							</div>
 						{/each}
 					</dl>
 				{/if}
-				{#if directLinks.length}
-					<div class={['so-form__direct', !ready && 'so-form__direct--answer', so_o?.direct]}>
-						{#if has(directHeading)}<p data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</p>{/if}
-						<ul class="so-form__direct-list">
-							{#each directLinks as item (item.id)}
-								<li><SoLink link={item.link} appearance="plain" class="so-form__direct-link" data-so-text={so_text?.('direct.label', item.id)}>{#each breakAt(item.label) as piece, i (i)}{#if i}<wbr />{/if}{piece}{/each}</SoLink></li>
-							{/each}
-						</ul>
-					</div>
-				{/if}
+				{#if ready}{@render channels()}{/if}
 			</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
@@ -715,10 +726,10 @@
 
 	/* The introduction. */
 	.so-form__notes { margin: var(--so-space-sm) 0 0; max-width: 26em; }
-	.so-form__note { display: grid; grid-template-columns: minmax(4.5em, 28%) 1fr; gap: var(--so-space-sm); padding-block: var(--so-space-sm); border-block-start: 1px solid var(--form-rule); }
+	.so-form__note { display: grid; grid-template-columns: minmax(6em, 28%) minmax(0, 1fr); gap: var(--so-space-sm); padding-block: var(--so-space-sm); border-block-start: 1px solid var(--form-rule); }
 	:where(.so-form__note) dt { font-weight: var(--so-text-button-weight); }
 	:where(.so-form__note) dd { margin: 0; text-wrap: pretty; }
-	.so-form__intro { display: flex; flex-direction: column; gap: var(--so-space-sm); min-width: 0; }
+	.so-form__intro { container: brief / inline-size; display: flex; flex-direction: column; gap: var(--so-space-sm); min-width: 0; }
 	:where(.so-form--layout-centered) .so-form__intro { align-items: center; text-align: center; }
 	.so-form__eyebrow { margin: 0; color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	.so-form__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-trade-size, var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
@@ -748,6 +759,12 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
+	.so-form__note:where(.so-form__note--long) { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); }
+	:global(.so-form__more) { display: flex; width: fit-content; align-items: center; min-height: 44px; }
+	@container brief (width < 20rem) {
+		.so-form__note { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); }
+		:where(.so-form__direct) :global(.so-form__direct-link) { font-size: var(--so-text-body-size); }
+	}
 	/* The form: two columns that short answers share, everything else across both. */
 	.so-form__body { container: so-form-body / inline-size; display: flex; flex-direction: column; gap: var(--so-space-md); min-width: 0; }
 	.so-form__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-lg) var(--so-space-lg); min-width: 0; }

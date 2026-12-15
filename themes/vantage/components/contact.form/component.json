@@ -512,6 +512,19 @@
 					"type": "string",
 					"label": "Detail",
 					"default": ""
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Supporting link text",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [],

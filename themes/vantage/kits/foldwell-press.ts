@@ -216,7 +216,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Your print brief',
           lead: '',
-          directHeading: 'Or ring or write to us',
+          directHeading: 'Talk to the printer',
           direct: direct(EMAIL, PHONE),
           fields: [
             field('Your name', 'name', 'text', { required: true }),

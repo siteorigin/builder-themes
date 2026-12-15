@@ -158,18 +158,18 @@ export const KESTREL_KIT: SiteKit = siteKit(
         b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, carryTitle: true, plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', inMenu: false, description: 'Ask whether a date is free and what it costs.' }, (b) => [
-        intro(b, { heading: 'Check a date.', turn: '', lead: 'Tell us about the event. Within two working days we’ll confirm availability and give you a price.', actionLabel: 'Check delivery limits', actionLink: pageLink('packages') }),
+        intro(b, { heading: 'Check a date.', turn: '', lead: 'Tell us about the event. Within two working days we’ll confirm availability and give you a price.' }),
         b.place('contact.form', {
           brief: [
             { id: 'note-1', label: 'Venue', detail: 'Tell us the room size and how many people will sit or stand.' },
             { id: 'note-2', label: 'Crew', detail: 'Who’s speaking or playing? Tell us when the stage needs to be ready.' },
-            { id: 'note-3', label: 'Delivery', detail: 'Include the postcode and any steps or narrow entrances along the way in.' }
+            { id: 'note-3', label: 'Delivery', detail: 'Include the postcode and any steps or narrow entrances along the way in.', linkLabel: 'Check delivery limits', link: pageLink('packages') }
           ],
           enquiryField: 'needs',
           eyebrow: '',
           heading: 'The event',
           lead: '',
-          directHeading: 'Or give the crew your brief directly',
+          directHeading: 'Give the crew your brief directly',
           direct: direct(EMAIL, PHONE),
           fields: [
             field('Your name', 'name', 'text', { required: true }),

@@ -124,7 +124,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           ],
           enquiryField: 'course', sessionLabel: 'Date in your link',
           sessionLinkLabel: 'Check current courses', sessionLink: pageLink('courses'),
-          eyebrow: '', heading: 'Where we meet', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
+          eyebrow: '', heading: 'Where we meet', lead: '', directHeading: 'Email the school', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),

@@ -136,7 +136,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
             { id: 'note-3', label: 'Format', detail: 'For a room, give the address. For video, name the platform.' }
           ],
           enquiryField: 'languages',
-          eyebrow: '', heading: 'Your meeting', lead: '', directHeading: 'Or email the details', direct: direct(EMAIL),
+          eyebrow: '', heading: 'Your meeting', lead: '', directHeading: 'Email your meeting details', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),
