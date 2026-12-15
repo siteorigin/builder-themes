@@ -33,22 +33,22 @@ const OFFERS = [
     written: true
   },
   {
-    id: 'en_french', bodyTitle: 'Meeting minutes', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
+    id: 'en_french', comparison: 'In the room', option: 'Give us the agenda and the time allowed for discussion. Leave a pause for the interpreter after each point.', bodyTitle: 'In the minutes', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
     excerpt: 'Interpreting for meetings and translation of documents, including minutes.',
-    turn: 'In the room or on paper.',
-    body: ['If the minutes will circulate afterwards, include their approximate length in your request. We’ll quote for the conversation and the written record separately.']
+    turn: 'Meeting and minutes.',
+    body: ['Which language will you write the minutes in? Give us the approximate word count for a separate translation quote.']
   },
   {
-    id: 'en_spanish', bodyTitle: 'Who’s joining?', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
+    id: 'en_spanish', bodyTitle: 'Around the table', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
     excerpt: 'Interpreting for conversations, from a one-to-one appointment to a group discussion.',
-    turn: 'For conversation.',
-    body: ['Tell us where the participants are joining from and which varieties of Spanish they speak. For a group, include the number of people taking part.']
+    turn: 'Live interpreting.',
+    body: ['How many people will speak, and which varieties of Spanish do they use? For a video call, tell us where each person will join from and give one time zone for the meeting.']
   },
   {
-    id: 'en_italian', bodyTitle: 'Captions and reports', slug: 'italian-to-english', title: 'Italian to English', note: 'One direction',
-    excerpt: 'Written translation of captions, letters and reports.',
-    turn: 'For readers.',
-    body: ['For captions, include any limits on space. For a report, tell us whether the tables, figure labels and footnotes also need translating.'],
+    id: 'en_italian', comparison: 'Captions', option: 'Send the character limit for each line, including spaces. Tell us where each caption will appear.', bodyTitle: 'Reports', slug: 'italian-to-english', title: 'Italian to English', note: 'Into English only',
+    excerpt: 'Translation of captions, letters and reports.',
+    turn: 'Written English.',
+    body: ['Count the Italian words in the main text. List any tables, figure labels and footnotes you want in English so we can include them in the quote.'],
     written: true
   }
 ];
@@ -59,7 +59,7 @@ const SERVICES = offerCollection({
   entries: OFFERS.map((o) => ({
     entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
     values: {
-      bodyTitle: o.bodyTitle, route: o.route ?? '', note: o.note, price: o.turn, carry: !o.written && !o.route,
+      bodyTitle: o.bodyTitle, comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn, carry: !o.written && !o.route,
       ...(o.both ? { otherLabel: WRITTEN, otherLink: pageLink('rates') } : {}),
       next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? WRITTEN : REQUEST
     }

@@ -81,7 +81,7 @@
 			"default": "",
 			"group": "Text",
 			"maxLength": 80,
-			"description": "A few words over the direct ways to reach you, such as “Or write to us”."
+			"description": "A few words over the direct ways to reach you, such as “Write to us”."
 		},
 		"direct": {
 			"type": "list",

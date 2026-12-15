@@ -29,11 +29,36 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D9 | Use plain figures, open rows, fine rules and complete proof art. After a course moves the dated list is the route between sessions. | Workshop, Packages, Book printing and the February course move. |
 | D10 | Keep the motion decision. No entrance by default. Changes of tone take 140–150 ms and the menu opens in 220 ms. Respect reduced motion. | Motion defaults, base stylesheet and header. |
 
+## After the fourth visual review · 15 December 2026
+
+The independent 8.0 applies to `2e9b6d23e`. The author delegated Cut to the coordinator.
+Keep the five openings. Judge the revision through the weakest entry and the enquiry on a phone.
+
+- **At the form.** While sending is unavailable, offer the real contact first and keep the setup
+  notice with the fields. Once connected, put the alternative below the preparation notes.
+  Stack notes when their own column is narrow. Keep a long label clear of its answer.
+- **Morrow.** Compare the three prices before the wheel and fitting promise. Give the weekly
+  departures a marine ground and big lime times. Use the same three columns for dated events.
+  Set the preceding introduction’s edge to inverse while the weekly timetable uses that tone.
+- **Common Tongue.** Read direction immediately under each pair. Use the owner’s Short note.
+  Distinguish meeting time from written minutes, who will speak from where, and the character
+  limit for a caption from the word count for a report. Keep the service choices compact.
+- **Kestrel.** Start with date, venue and guests. Give the delivery note one supporting link
+  to the conditions maintained with Packages. The check for a date remains the only primary job.
+- **Saturday.** Give time and fee together under the lesson name. Use When for both the
+  displayed date and the reminder passed to Ask. Lead the contact column with the hall and access.
+- **Foldwell.** Read the price and process opposite the proof, with the second enquiry one
+  space below the process. On smaller screens read the proof first. Balance neighbouring guide
+  titles on the reading measure. Keep run, stock and file with the printer’s contact.
+- **Reusable components.** Keep a banner fact with its actions. Remove the proof frame,
+  bar and caption together when the image is absent. Keep the image control in the editor.
+  The separate Studio limitation on populating other preview tiles still applies.
+
 ## After the third visual review · 15 December 2026
 
 The five-page comparison at the start of repair 09 sets the order of decisions for Cut. Start with
 Staging, Languages, Courses at 768 px, seven trades and Workshop. The score of 7.2 belongs to
-`0d72c5438`. The author and independent reviewer have yet to judge the changes below.
+`0d72c5438`. Design 04 rechecked the changes below.
 
 - **People and tools.** Check both edges and the phone turn. A landscape can need as much protection
   as a portrait. Give each hire item and class its own crop choice. Show the carriers and painting

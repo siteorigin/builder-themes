@@ -168,7 +168,7 @@ export const MORROW_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'rides', title: 'Rides', route: '/rides/', description: 'Saturday rides and workshop evenings from the shop on Ferry Road.' }, (b) => [
         // Every ride time is in the two lists below and nowhere else: the weekly rides, then the dates of their own.
-        intro(b, { heading: 'Rides and evenings.', turn: '', inverseEdge: true, lead: 'A chatty pace on the lanes. We wait at the top of every hill.' }),
+        intro(b, { heading: 'Rides and evenings.', turn: '', inverseEdge: true, lead: 'A chatty pace on the lanes. No one is left behind.' }),
         b.place('content.schedule', {
           eyebrow: '',
           heading: 'Every week',

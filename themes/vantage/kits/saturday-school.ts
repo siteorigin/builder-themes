@@ -116,15 +116,13 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }), 'tutors', { title: 'title', description: 'excerpt', link: 'entryLink' }, { empty: 'No tutors are listed yet. See Courses for current dates.' })
       ]),
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
-        intro(b, { heading: 'Ask about a place.', turn: '', lead: 'Give us the course name and date, or tell us what you’d like to learn. We’ll check for space and reply by email. A request doesn’t reserve a place.' }),
+        intro(b, { heading: 'Ask about a place.', turn: '', lead: 'Tell us which class and date you have in mind. We’ll check for space and email you. Asking doesn’t reserve a place.' }),
         b.place('contact.form', {
-          brief: [
-            { id: 'note-1', label: 'Venue', detail: 'St Anne’s Hall, Orchard Road' },
-            { id: 'note-2', label: 'Access', detail: 'Step-free into the hall and garden.' }
-          ],
           enquiryField: 'course', sessionLabel: 'Date in your link',
           sessionLinkLabel: 'Check current courses', sessionLink: pageLink('courses'),
-          eyebrow: '', heading: 'Where we meet', lead: '', directHeading: 'Email the school', direct: direct(EMAIL),
+          eyebrow: 'Where we meet', heading: 'St Anne’s Hall',
+          lead: 'Orchard Road. Step-free access to the hall and garden.',
+          directHeading: 'Email the school', direct: direct(EMAIL),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
             field('Email', 'email', 'email', { required: true }),

@@ -152,7 +152,7 @@
 	// The ways to reach the business without the form, each with words to show and somewhere to go.
 	const notes = $derived((Array.isArray(brief) ? brief : []).filter((item) => has(item?.detail)));
 	const directLinks = $derived((Array.isArray(direct) ? direct : []).filter((item) => has(item?.label)));
-	// An email address breaks only before its @, never a letter at a time.
+	// Prefer a break before @ when an address needs two lines.
 	const breakAt = (label) => {
 		const at = String(label).indexOf('@');
 		return at > 0 ? [String(label).slice(0, at), String(label).slice(at)] : [String(label)];
@@ -759,6 +759,11 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
+	:where(.so-form__direct--answer) :global(.so-form__direct-link:where([href^="tel:"])) {
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		font-variant-numeric: tabular-nums;
+	}
 	.so-form__note:where(.so-form__note--long) { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); }
 	:global(.so-form__more) { display: flex; width: fit-content; align-items: center; min-height: 44px; }
 	@container brief (width < 20rem) {

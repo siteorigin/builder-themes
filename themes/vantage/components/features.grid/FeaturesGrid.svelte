@@ -405,7 +405,7 @@
 		gap: 0 var(--so-space-sm);
 		margin-block-start: var(--so-space-xs);
 	}
-	:where(.features--index) .features__note { font-size: clamp(1.2em, 1.55cqw, 1.26em); font-weight: 650; color: inherit; }
+	:where(.features--index) .features__note { font-size: clamp(1.2em, 1.55cqw, 1.26em); font-weight: var(--so-text-eyebrow-weight); color: inherit; }
 	:where(.features--index) .features__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));

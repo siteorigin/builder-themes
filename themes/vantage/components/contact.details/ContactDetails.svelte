@@ -141,7 +141,7 @@
 	:where(.contact--ruled .contact__method:not(:last-child)) > :global(.contact__value) { border-block-end: 1px solid var(--contact-rule); }
 
 	@media (max-width: 767.98px) {
-		:global(.contact__email) { font-size: 1.17647em; text-wrap: wrap; }
+		:global(.contact__email) { font-size: calc(1.25 * var(--so-text-button-size)); text-wrap: wrap; }
 	}
 
 	/* Columns: each way under a rule, its label over its value. */

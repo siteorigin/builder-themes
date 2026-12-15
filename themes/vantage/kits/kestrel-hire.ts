@@ -158,26 +158,26 @@ export const KESTREL_KIT: SiteKit = siteKit(
         b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, carryTitle: true, plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', inMenu: false, description: 'Ask whether a date is free and what it costs.' }, (b) => [
-        intro(b, { heading: 'Check a date.', turn: '', lead: 'Tell us about the event. Within two working days we’ll confirm availability and give you a price.' }),
+        intro(b, { heading: 'Check a date.', turn: '', lead: 'Start with the date, venue and guest count. Within two working days we’ll confirm availability and give you a price.' }),
         b.place('contact.form', {
           brief: [
-            { id: 'note-1', label: 'Venue', detail: 'Tell us the room size and how many people will sit or stand.' },
-            { id: 'note-2', label: 'Crew', detail: 'Who’s speaking or playing? Tell us when the stage needs to be ready.' },
-            { id: 'note-3', label: 'Delivery', detail: 'Include the postcode and any steps or narrow entrances along the way in.', linkLabel: 'Check delivery limits', link: pageLink('packages') }
+            { id: 'note-1', label: 'Venue', detail: 'Room size and numbers seated or standing.' },
+            { id: 'note-2', label: 'Crew', detail: 'Who’s on stage and when is soundcheck?' },
+            { id: 'note-3', label: 'Delivery', detail: 'Postcode, steps and narrow entrances.', linkLabel: 'Check delivery limits', link: pageLink('packages') }
           ],
           enquiryField: 'needs',
           eyebrow: '',
           heading: 'The event',
           lead: '',
-          directHeading: 'Give the crew your brief directly',
+          directHeading: 'Call or email the crew',
           direct: direct(EMAIL, PHONE),
           fields: [
-            field('Your name', 'name', 'text', { required: true }),
-            field('Email', 'email', 'email', { required: true }),
-            field('Phone', 'phone', 'tel'),
             field('Date', 'date', 'date', { required: true }),
             field('Where is it?', 'venue', 'text', { required: true }),
             field('How many guests?', 'guests', 'number', { required: true }),
+            field('Your name', 'name', 'text', { required: true }),
+            field('Email', 'email', 'email', { required: true }),
+            field('Phone', 'phone', 'tel'),
             field('What would you like?', 'needs', 'text', { hint: 'Describe the setup in your own words. Include an item or package name if you know it.' }),
             field('Tell us more', 'message', 'textarea', { hint: 'Seated or standing? Include the room size, access and what’s on stage.' })
           ],

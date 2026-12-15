@@ -208,9 +208,9 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         intro(b, { heading: 'Get a quote.', turn: '', lead: 'Within three working days we’ll suggest a paper and a binding, and give you a price. Nothing is printed until you say so.' }),
         b.place('contact.form', {
           brief: [
-            { id: 'note-1', label: 'Run', detail: 'How many copies and when do you need them?' },
-            { id: 'note-2', label: 'Paper', detail: 'Tell us the finished size and how the piece should feel in the hand.' },
-            { id: 'note-3', label: 'File', detail: 'Wait for our reply before sending the PDF by email or bringing it to the workshop.' }
+            { id: 'note-1', label: 'Run', detail: 'Number of copies and delivery date.' },
+            { id: 'note-2', label: 'Stock', detail: 'Finished size and how the paper should feel in the hand.' },
+            { id: 'note-3', label: 'File', detail: 'Wait for our reply, then email the PDF or bring it to the workshop.' }
           ],
           enquiryField: 'kind',
           eyebrow: '',
