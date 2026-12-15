@@ -142,6 +142,13 @@ describe('reading the copy a section declares', () => {
     expect(lines(changed('h2 { color: red; }', '@scope ([ti\\74 le="Old"]) { h2 { display: none; } }'))).toContainEqual(
       'review: example / example.section / heading: “heading” may set the title its stylesheet selects on: @scope ([ti\\74 le="Old"]).'
     );
+    // A name made all of escapes is read in one pass, however many there are, and the rules after it are read too.
+    const escapes = '\\74\\72\\61\\6e\\73\\6c'.repeat(12);
+    const started = performance.now();
+    expect(lines(changed('h2 { color: red; }', `@scope ([data-${escapes}]) { h2 { color: red; } } :global(img[alt="Archived"]) { display: none; }`))).toEqual([
+      'review: example / example.section / image: “image” may set the alt its stylesheet selects on: :global(img[alt="Archived"]).'
+    ]);
+    expect(performance.now() - started).toBeLessThan(1000);
     // An escape no character has reads as the replacement character, and the rules after it are read all the same.
     const escaped = changed('h2 { color: red; }', '@scope ([data-\\ffffff="x"]) { h2 { color: red; } } :global(img[alt="Archived"]) { display: none; }');
     expect(lines(escaped)).toEqual([
@@ -284,6 +291,13 @@ describe('reading the copy a section declares', () => {
         l.startsWith('conflict:')
       )
     ).toHaveLength(1);
+    // The runtime's test by the name it is imported under, as the analysis takes it; another function named so is not it.
+    const aliased = section(
+      SECTION.replace("import { has } from '../runtime/util.js';", "import { has as shown } from '../runtime/util.js';")
+        .replace(/\bhas\(/g, 'shown(')
+        .replace('<h2>{heading}</h2>{/if}', "<h2>{heading}</h2>{/if}\n<a href={shown(heading) ? '/guide' : '/help'} title={heading.trim()}>Help</a>")
+    );
+    expect(lines(aliased).filter((l) => l.startsWith('conflict:'))).toEqual([]);
     // Its own use there is the analysis's, not read twice.
     expect(lines(changed('<h2>{heading}</h2>', '<h2 id={heading}>{heading}</h2>')).filter((l) => l.includes('decides'))).toEqual([]);
   });

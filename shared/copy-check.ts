@@ -145,9 +145,15 @@ const RAW_HTML = /^“([^”]+)” at line (\d+) is used in a (?:HtmlTag\b|\w+ i
 /** …for a field used inside an expression (a call, a template string, a member): an attribute's value, perhaps. */
 const IN_EXPRESSION = /^“([^”]+)” at line (\d+) is used in a \w+ inside a \w+/;
 
-/** Whether a node is inside a presence test, `has(…)`, which reads whether the words are set and never the words. */
-const inPresenceTest = (parents: Js[]) =>
-  parents.some((p) => p.type === 'CallExpression' && (p.callee as Js)?.type === 'Identifier' && (p.callee as Js).name === 'has');
+/** Where Studio's analysis takes the runtime's presence test from, as it does: `has`, under whatever name it is imported. */
+const PRESENCE_FROM = '../runtime/util.js';
+
+/**
+ * Whether a node is inside a presence test (`has(…)`, by the name the runtime's is imported under), which reads whether
+ * the words are set and never the words. With no such import, nothing is one.
+ */
+const inPresenceTest = (parents: Js[], presence: string | undefined) =>
+  !!presence && parents.some((p) => p.type === 'CallExpression' && (p.callee as Js)?.type === 'Identifier' && (p.callee as Js).name === presence);
 
 /**
  * Whether an expression may read a field, by its name: the property's, or the field's of a list's item (`row.title`,
@@ -158,7 +164,7 @@ function readsField(
   expression: Js | undefined,
   list: string,
   field: string | undefined,
-  names: Pick<Markup, 'props' | 'items'>,
+  names: Pick<Markup, 'props' | 'items' | 'presence'>,
   words = false
 ): boolean {
   // A name in a member's or a key's place (`route.heading`, `{ heading: … }`) is that object's, not a variable.
@@ -190,7 +196,7 @@ function readsField(
     nodesIn(
       expression,
       (n, parents) =>
-        !(words && inPresenceTest(parents)) &&
+        !(words && inPresenceTest(parents, names.presence)) &&
         (field === undefined ? named(n, parents, list) : (named(n, parents, field) && !names.items.has(field)) || member(n))
     ).length > 0
   );
@@ -254,6 +260,8 @@ interface Markup {
   props: Set<string>;
   /** The names `{#each … as name}` gives whole items. */
   items: Set<string>;
+  /** The name the runtime's presence test is imported under, if it is. */
+  presence?: string;
   /** Each snippet's parameters, in order, each as the names it binds, by the snippet's name. */
   snippets: Map<string, Array<Set<string>>>;
   /** Each `{@render snippet(…)}`, with its lines and its arguments. */
@@ -348,7 +356,10 @@ function markupOf(source: string): Markup | null {
         ? [{ snippet: String(callee.name), from: line(node.start as number), to: line(node.end as number), args: (call.arguments as Js[]) ?? [] }]
         : [];
     });
-    out = { sinks, raw, values, props, items, snippets, renders };
+    const presence = nodesIn(ast, (node) => node.type === 'ImportDeclaration' && (node.source as Js)?.value === PRESENCE_FROM)
+      .flatMap((node) => (node.specifiers as Js[]) ?? [])
+      .find((spec) => spec.type === 'ImportSpecifier' && (spec.imported as Js)?.name === 'has');
+    out = { sinks, raw, values, props, items, snippets, renders, presence: presence ? String((presence.local as Js)?.name) : undefined };
   } catch {
     // Source that does not parse is named as a conflict by the analysis itself.
   }
@@ -429,7 +440,7 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
       const params = new Set(passed.flatMap((i) => [...(all[i] ?? [])]));
       const carries = (p: Place) =>
         p.expressions.some(carriesWords) ||
-        (params.size > 0 && p.expressions.some((e) => nodesIn(e, (n, parents) => !inPresenceTest(parents) && n.type === 'Identifier' && params.has(String(n.name))).length > 0));
+        (params.size > 0 && p.expressions.some((e) => nodesIn(e, (n, parents) => !inPresenceTest(parents, markup.presence) && n.type === 'Identifier' && params.has(String(n.name))).length > 0));
       return at([...markup.sinks, ...markup.raw], use).some((p) => !helped(p) && carries(p)) ? 'conflict' : 'review';
     }
     return 'review';
@@ -511,10 +522,16 @@ const WORD_ATTRIBUTES = new Set([
 ]);
 
 /**
+ * One character of a CSS name, escapes included, matched one way only: a hex escape takes six digits or every digit
+ * there is, so a name full of escapes is read in one pass, never retried a digit at a time.
+ */
+const NAME_CHAR = String.raw`(?:[\w-]|\\(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{1,5}(?![0-9a-fA-F]))\s?|\\[^0-9a-fA-F])`;
+
+/**
  * An attribute selector on a value, as an at-rule's prelude (`@scope ([title="…"])`) writes it, escapes and a
  * namespace (`*|alt`, `svg|title`) and all.
  */
-const VALUE_SELECTOR = /\[\s*(?:(?:[\w-]|\\.)*\*?\|(?!=))?((?:[\w-]|\\[0-9a-fA-F]{1,6}\s?|\\.)+)\s*[~|^$*]?=/g;
+const VALUE_SELECTOR = new RegExp(String.raw`\[\s*(?:${NAME_CHAR}*\*?\|(?!=))?(${NAME_CHAR}+)\s*[~|^$*]?=`, 'g');
 
 /** A CSS name as it reads once its escapes are undone (`data-\6c abel` is `data-label`), in lower case. */
 const cssName = (name: string) =>
