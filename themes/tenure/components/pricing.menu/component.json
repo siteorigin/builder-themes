@@ -644,26 +644,36 @@
 							}
 						},
 						{
-							"kind": "text",
-							"id": "price",
-							"tag": "p",
-							"text": {
-								"$item": "price"
-							},
+							"kind": "element",
+							"id": "md-price",
+							"tag": "div",
 							"when": {
 								"$item": "price"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "period",
-							"tag": "p",
-							"text": {
-								"$item": "period"
 							},
-							"when": {
-								"$item": "period"
-							}
+							"children": [
+								{
+									"kind": "text",
+									"id": "price",
+									"tag": "p",
+									"text": {
+										"$item": "price"
+									},
+									"when": {
+										"$item": "price"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "period",
+									"tag": "p",
+									"text": {
+										"$item": "period"
+									},
+									"when": {
+										"$item": "period"
+									}
+								}
+							]
 						},
 						{
 							"kind": "text",

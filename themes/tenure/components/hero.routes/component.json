@@ -361,27 +361,96 @@
 													"children": [
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "md-label-link",
 															"link": {
 																"$item": "link"
 															},
 															"label": {
 																"$item": "label"
 															},
-															"appearance": "plain"
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-label-plain",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"unless": {
+																"$item": "link"
+															}
 														}
 													]
 												},
 												{
-													"kind": "text",
-													"id": "text",
-													"tag": "p",
-													"text": {
-														"$item": "text"
-													},
+													"kind": "element",
+													"id": "md-details",
+													"tag": "div",
 													"when": {
-														"$item": "text"
-													}
+														"$prop": "showDetails"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "text",
+															"tag": "p",
+															"when": {
+																"$item": "text"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "text"
+																	},
+																	"when": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-text-alone",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "label"
+																	},
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-text-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "text"
+																			},
+																			"appearance": "plain",
+																			"when": {
+																				"$item": "link"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-text-plain",
+																			"tag": "span",
+																			"text": {
+																				"$item": "text"
+																			},
+																			"unless": {
+																				"$item": "link"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}

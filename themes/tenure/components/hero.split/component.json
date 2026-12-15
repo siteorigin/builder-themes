@@ -117,7 +117,8 @@
 			},
 			"default": [],
 			"max": 5,
-			"group": "Actions"
+			"group": "Actions",
+			"titleField": "label"
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -293,6 +294,76 @@
 									"text": {
 										"$prop": "lead"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "routes",
+									"tag": "ul",
+									"when": {
+										"$prop": "routes"
+									},
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-routes",
+											"list": "routes",
+											"children": [
+												{
+													"kind": "element",
+													"id": "route",
+													"tag": "li",
+													"when": {
+														"$item": "label"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-route-label",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-route-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "label"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-route-plain",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "md-route-text",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															},
+															"when": {
+																"$item": "text"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								},
 								{
 									"kind": "element",

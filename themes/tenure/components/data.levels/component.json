@@ -277,6 +277,9 @@
 																	},
 																	"when": {
 																		"$item": "firstText"
+																	},
+																	"unless": {
+																		"$prop": "usePercentages"
 																	}
 																}
 															]
@@ -306,6 +309,9 @@
 																	},
 																	"when": {
 																		"$item": "secondText"
+																	},
+																	"unless": {
+																		"$prop": "usePercentages"
 																	}
 																}
 															]

@@ -526,7 +526,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-eleanor-harrow'),
               inviteLabel: 'Write to Eleanor',
               inviteLink: { type: 'email', target: 'eleanor@harrowlane.example' },
-              facts: [row('Usually begins', 'Ten to fifteen years before retiring'), row('You receive', 'A written plan and a yearly cash-flow review'), row('Fee', 'Fixed, and quoted first')]
+              facts: [row('Usually begins', 'Ten to fifteen years before retiring'), row('You receive', 'A written plan and a yearly cash-flow review'), row('Fee', 'Fixed, and quoted first', pageLink('fees'))]
             },
             body: [
               'Retirement is a long stretch of life to pay for, and most of the important decisions are made in the few years before it begins.',
@@ -552,7 +552,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-mira-desai'),
               inviteLabel: 'Write to Mira',
               inviteLink: { type: 'email', target: 'mira@harrowlane.example' },
-              facts: [row('Covers', 'Life and income protection, wills and gifts, education costs'), row('You receive', 'A written review of your cover and your plans'), row('Fee', 'Fixed, and quoted first')]
+              facts: [row('Covers', 'Life and income protection, wills and gifts, education costs'), row('You receive', 'A written review of your cover and your plans'), row('Fee', 'Fixed, and quoted first', pageLink('fees'))]
             },
             body: [
               'Planning for a family is planning for things that might never happen and things that certainly will: school, a first home, the gap if one income stopped.',
@@ -575,7 +575,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Samuel',
               inviteLink: { type: 'email', target: 'samuel@harrowlane.example' },
               adviserLink: personLink('samuel-lane'),
-              facts: [row('Covers', 'Profit extraction, director pensions, succession and sale'), row('Works with', 'Your accountant and solicitor'), row('Fee', 'Fixed, and quoted first')]
+              facts: [row('Covers', 'Profit extraction, director pensions, succession and sale'), row('Works with', 'Your accountant and solicitor'), row('Fee', 'Fixed, and quoted first', pageLink('fees'))]
             },
             body: [
               'For most owners, the business is both their income and their largest asset. We help you plan for both, alongside your accountant.',

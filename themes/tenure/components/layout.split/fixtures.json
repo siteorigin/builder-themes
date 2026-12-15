@@ -1376,5 +1376,102 @@
 			}
 		},
 		"lang": "ar"
+	},
+	"routes-in-a-column": {
+		"slots": {
+			"primary": [
+				{
+					"component": "hero.routes",
+					"props": {
+						"primaryLabel": "Arrange a first conversation",
+						"secondaryLabel": "How we work",
+						"items": [
+							{
+								"id": "item-3",
+								"label": "Helping the children",
+								"text": "What to give, and when",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							},
+							{
+								"id": "item-2",
+								"label": "Selling the business",
+								"text": "Before, during and after the sale",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							},
+							{
+								"id": "item-1",
+								"label": "Stopping work",
+								"text": "What you can spend, and for how long",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							},
+							{
+								"id": "item-4",
+								"label": "Growing old at home",
+								"text": "Later life, planned with Eleanor",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						],
+						"image": {
+							"assetId": "@media:shoes-path",
+							"alt": ""
+						},
+						"primaryLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						},
+						"secondaryLink": {
+							"type": "url",
+							"target": "https://example.com/services"
+						},
+						"headingLevel": "h2"
+					},
+					"variants": {
+						"layout": "path",
+						"tone": "default"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Not sure where to start?",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Ring the office and ask for whichever planner is free. They will tell you which of these is yours.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"divider": "line"
+		}
 	}
 }
