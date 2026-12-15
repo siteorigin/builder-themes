@@ -164,6 +164,8 @@
 	:where(.hero--whole) .hero__container { gap: var(--so-grid-gutter); padding-block: min(4cqw, 4rem) min(7cqw, 7rem); }
 	:where(.hero--size-large) .hero__heading { font-size: min(9.75cqw, 9.355em); line-height: 0.9; }
 	:where(.hero--long) .hero__heading { font-size: min(4.6cqw, 4.706em); line-height: 1; }
+	:where(.hero--long.hero--size-large) .hero__heading { font-size: min(5.2cqw, 5.177em); }
+	:where(.hero--long.hero--size-compact) .hero__heading { font-size: min(3.65cqw, 3.765em); font-variation-settings: 'wdth' 87; }
 
 	@container (min-width: 768px) {
 		:where(.hero:not(.hero--pictured)) .hero__content:where(:has(.hero__description:not(:empty))) {
@@ -199,6 +201,8 @@
 		.hero__heading { font-size: min(11.6cqw, 4.235em); }
 		:where(.hero--size-large) .hero__heading { font-size: min(17.8cqw, 6.024em); }
 		:where(.hero--size-compact, .hero--long) .hero__heading { font-size: min(10cqw, 3.765em); line-height: 1; }
+		:where(.hero--long.hero--size-large) .hero__heading { font-size: min(11.2cqw, 4.235em); }
+		:where(.hero--long.hero--size-compact) .hero__heading { font-size: min(8.4cqw, 3.177em); font-variation-settings: 'wdth' 87; }
 		.hero__eyebrow { margin-block-end: 20px; font-size: var(--so-text-eyebrow-size); }
 		.hero__lead { font-size: var(--so-text-button-size); max-width: 38ch; }
 		:where(.hero) :global(.hero__action) { min-height: 48px; font-size: var(--so-text-small-size); }
