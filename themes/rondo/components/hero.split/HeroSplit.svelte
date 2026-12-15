@@ -26,7 +26,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'Printed identity, packaging and stationery laid out together on one table' },
+		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -452,7 +452,7 @@
 		}
 		.hero__copy:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *)::before {
 			inset: calc(-1 * var(--hero-rise)) calc(-1 * var(--so-container-gutter)) calc(-1 * var(--hero-step));
-			border-image: none;
+			border-image-source: none;
 			clip-path: polygon(
 				calc(100% - var(--hero-riser)) 0,
 				100% 0,

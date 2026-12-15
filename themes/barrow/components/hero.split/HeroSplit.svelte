@@ -293,8 +293,9 @@
 		--shelf-inset: 0px;
 		min-width: 0;
 	}
-	/* Facts in the products' place, such as what is in each, start on the copy's own edges. */
-	.hero__products:where(:has(> :global(.facts))) {
+	/* Facts in the products' place, such as what is in each or how to care for it, start on the copy's own edges. In
+	   the editor they stand one wrapper further in (the placement's own), and take the same edges there. */
+	.hero__products:where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
 		padding: 0 var(--so-container-gutter) var(--so-space-xl);
 	}
 	/* The wall opens with the copy: then the picture, then the products it belongs to. */
@@ -430,11 +431,18 @@
 			margin-block: calc(-1 * var(--so-space-2xl)) var(--so-space-xl);
 			margin-inline-start: var(--hero-edge);
 		}
+		/* Facts, such as how to look after what is shown, have no width of their own: they keep to the copy's column, on
+		   the same ground, under the copy. */
+		.hero__products:where(.hero--layout-stage *):where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
+			width: min(44%, 40rem);
+			padding-inline: 0;
+		}
 	}
 
 	/* A tablet's copy takes more of the band, so the ground holds further across before it gives way to the picture. */
 	@container storefront (min-width: 768px) and (max-width: 1023.98px) {
-		.hero__content:where(.hero--layout-stage *) {
+		.hero__content:where(.hero--layout-stage *),
+		.hero__products:where(.hero--layout-stage *):where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
 			width: 39%;
 		}
 		.hero__heading:where(.hero--layout-stage *) {
@@ -684,11 +692,11 @@
 	}
 	/* A product wall made of instructions has no second row of merchandise. */
 	@container storefront (min-width: 1024px) {
-		:where(.hero--layout-wall) .hero__products:where(:has(> :global(.facts))) {
+		:where(.hero--layout-wall) .hero__products:where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
 			align-content: center;
 			padding-block: var(--so-space-xl);
 		}
-		:where(.hero--layout-wall) .hero__inner:where(:has(.hero__products > :global(.facts))) {
+		:where(.hero--layout-wall) .hero__inner:where(:has(.hero__products > :global(.facts), .hero__products > :global([data-so-node]) > :global(.facts))) {
 			grid-template-rows: auto minmax(14rem, 1fr);
 		}
 	}
@@ -745,8 +753,10 @@
 		max-width: 100%;
 		margin: 0;
 	}
-	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products:where(:has(> :global(.facts))) {
+	/* Facts keep the copy's edges here too, however Stage set them beside a picture. */
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products:where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
 		max-width: 56rem;
+		padding-inline: var(--so-container-gutter);
 	}
 	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture .hero__inner:has(.hero__products > :global(*))) .hero__content {
 		padding-block: var(--so-space-xl) var(--so-space-lg);

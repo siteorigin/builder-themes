@@ -103,8 +103,7 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					},
-					"required": true
+					}
 				},
 				"title": {
 					"type": "string",

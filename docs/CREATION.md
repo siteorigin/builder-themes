@@ -150,8 +150,9 @@ node scripts/measure.mjs http://localhost:4173/ --width 1280
 Write the [usage map](../.agents/skills/new-theme/references/review-template.md) in `REVIEW.md`. Record a
 role, its value or range, what a reader gains and a way to check it. For Pressroom, “the fee shares a row
 with the date so two sessions can be compared, then goes below it before either wraps into the other” can
-be tested on two long dates. “More breathing room” leaves every family to guess. Show the page and the
-sheet together at A2. Record which version the author saw.
+be tested on two long dates. “More breathing room” leaves every family to guess. Mark a decision about one
+component or family as Kind `component`. Every other row is a rule of the map, and A2 approves the rules with the
+foundations. Show the page and the sheet together at A2. Record which version the author saw.
 
 ## Make one journey work first
 
@@ -234,6 +235,59 @@ unobtrusive block needs as much editing care as a hero. Useful questions by fami
 | Calls to action, contact, forms | What happens on activation? | Remove the service, trigger errors locally, try long help text and a multi-line action. [Solway](research/services.md#solway) distinguishes asking from booking. |
 | Layout and blocks | What happens inside another container? | Nest in a narrow column on a wide desktop, drag, reset, paste, change the grid and reverse direction. |
 
+### Check what the owner can change
+
+Each distinctive section has a visitor task and an owner edit from the brief. Decide what supports the
+edit: a control, a slot for blocks, a data binding, or a design deliberately left fixed. The theme chooses;
+no section needs a slot or a set number of controls. Two examples show the difference:
+
+- **A useful slot.** Purlin's [job sheet](../themes/purlin/components/layout.job-sheet/component.json) has
+  `work` and `details` slots. On Circuit Electrical's Lighting page the owner swaps the contact facts for
+  another block while the checklist stays put, and details still follow work on a phone.
+- **A design left fixed.** Waypost's [floorplan sheet](../themes/waypost/components/floorplan.sheet/component.json)
+  offers plan rows and three layouts (Tabs, Side by side, Down the page), but no slot or crop. The owner
+  replaces a drawing or rewrites a caption; each drawing keeps its proportions, with its caption and any
+  download below it, so walls stay visible and facts stay with the right floor.
+
+Pictures that depend on each other need the same decision for the sequence as a whole. Millbrook
+Interiors' Home answers “can I see a room before paying to build it?” with a card model, the same corner
+before and after a cut, and the finished kitchen. Owners with three unrelated photos keep a working page and
+lose the story: on a desktop a portrait loses its subject in the panorama, and the words still promise a cut corner.
+Their way out uses what Foundation already has: **Inset portrait** for one photo, the paired layer deleted
+as a whole, words about the room actually shown, and the steps told in a text pattern. Record the visitor
+question, the dependent pictures, what stays in the crop and the words that change, then render the
+sample art, ordinary photos with a portrait, and no pictures with a longer heading, through the next
+action at both widths. See [the worked example](IMAGES.md#when-the-pictures-tell-one-story), with Northline
+Advisory's opening as the contrasting case.
+
+For each family, and once for the IDs that share a decision, check and record in the brief's Progress:
+
+1. **The edit.** Make the owner edit through the support named and follow it to the rendering and reset
+   ([theme-component](../.agents/skills/theme-component/SKILL.md#design-the-edit-before-the-styling)).
+2. **What Studio reads.** Run `npm run copy-check -- --theme <id> --component <componentId> --all`: each field
+   `copyFields` declares shows only as words, a picture or rich text, never a destination or an ID
+   ([#284](https://github.com/siteorigin/studio-themes/issues/284)). Read every use it reports, pending ones
+   included, then change the markup, narrow the declaration, or record in `copy-review.json` why the use is copy
+   all the same ([SVELTE](SVELTE.md)). Copy the section does not mean to offer stays undeclared.
+   Where the section has an outline (a section with slots has none), it matches the rendering in fixtures
+   that hide a part, repeat a list or change a heading level
+   ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why a section with words and no
+   slots has none. `shownWhen` covers exactly the marked text the markup shows only in some states, under
+   the same conditions. The rules are in [SVELTE](SVELTE.md) and the pinned `studio/docs/themes.md`.
+3. **Assistant examples.** Open a project from a kit that has the route, collection or host slot each
+   example in `ai-examples.ts` needs, and record whether Studio's `examplesFor` returns it for that
+   component. Studio drops one that does not validate
+   ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
+4. **Rebuild.** Record the reason the pinned Studio's `rebuildRefusal` (`studio/src/shared/theme-rebuild.ts`)
+   gives for Make it my own: offered, excluded for a reason the theme accepts (a shell part, form, store,
+   block, live list, player, or behaviour only its code has), or refused as unreviewed. Until
+   [siteorigin/studio#6330](https://github.com/siteorigin/studio/issues/6330) gives other themes a review path,
+   the last is a Studio limitation, not the theme's.
+5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
+   ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
+
+Use the linked checks once they land; until then record what was tried by hand and what was not.
+
 ## Turn the journey into a theme
 
 Follow [CONTENT](CONTENT.md) for the DSL and [IMAGES](IMAGES.md) for the assets. Every site needs a reason
@@ -248,8 +302,11 @@ contact. It needn't retell the story of the business.
   entries, a missing optional field, a draft and a direct visit. See [Pavilion](research/places.md#pavilion).
 - **Wire the kits.** Give each a unique `sampleSiteName`, actual `siteTypes`, specific tags, description,
   Home, routes, header, footer and a deliberate starting look. Check every label against the destination
-  and every number against the same offer elsewhere. Repeat once without pictures. Put useful edit
-  instructions in the fields people will see. Keep notes to implementers out of visitor copy.
+  and every number against the same offer elsewhere. Repeat once without pictures, and once with ordinary
+  photos in place of any [pictures that depend on each other](IMAGES.md#when-the-pictures-tell-one-story).
+  Put useful edit instructions in the fields people will see; an image field's own description is not one
+  of them yet ([Studio gaps](studio-gaps.md#boundaries-that-still-matter)). Keep notes to implementers out
+  of visitor copy.
 - **Extract reusable arrangements.** Insert each pattern away from the kit. Create a page with each layout,
   including `intro`, `services`, `about`, `contact`, `pricing` and `faq`. Inspect missing links, heading levels,
   slot content, sample text and the joins between sections. Test the entry and archive layouts with real
@@ -306,7 +363,12 @@ npm run audit -- --theme pavilion --starter conference --widths 360,768,1280
 | It works in a capture but fails after export | Stubbed runtime, generated route, sample import, processed image or Studio version | Compare the built audit site with a fresh Studio project at the pinned revision |
 
 Bring the actual sites and the strongest before/after pair to B. Record the author's response against the
-version shown. Route a change of intent back to A1 and a change of materials back to A2. Revisit the same role
+version shown. Route a change of intent back to A1 and a change of materials back to A2. A run held by
+[run state](../.agents/skills/new-theme/SKILL.md#run-state) does this on its own as well: any change to the brief outside
+Progress, or to the reference pool, reopens A1. Any change to the foundations the pack resolves (tokens, fonts,
+base CSS, contrast pairs, default motion) or to a usage-map rule reopens A2, and the run goes back through each gate
+in order. When `next` acts on an Approve, it checks the live previews again. The approval covers what that check
+found. No render of them is kept. Revisit the same role
 in every affected kit. [Owner review](../.agents/skills/new-theme/references/owner-review.md) shows how to
 turn the feedback into decisions. Keep exceptions and untested states visible. A score cannot sign off a
 broken contrast pair, a dead control or a missing journey.
@@ -338,13 +400,20 @@ Leave the full suite to PR CI and the post-merge check. Choose additional eviden
 
 1. Replace the planned [theme entry](THEMES.md) with the design as built. Update the brief's progress,
    decisions, known exceptions, checks, evidence and remaining gaps. Compare the actual list of kits, fonts,
-   looks, components and pages with the descriptions one last time.
+   looks, components and pages with the descriptions one last time. Every ID in `order.json` and every
+   kit has a row in Progress with its [owner editing result](#check-what-the-owner-can-change).
 2. Run `npm run build -- --only <id>` with thumbnails and a [Studio pass](STUDIO.md) on the final
    version. Include the revision, preview command, starter, a useful route to click, a change to try in
    the editor, the reports and anything still unverified in the handover. Use
    [theme-rating](../.agents/skills/theme-rating/SKILL.md) to assess each site kit and the pack as a
    whole against the agreed tasks. Record business fit, the weakest journey, editing limits and any
    blocked or incomplete result. A surface review score cannot stand in for these marks.
+   Show one owner edit to a distinctive section surviving save, reopen and export at 390 and 1280 px
+   ([the editor driver](STUDIO.md#agents-driving-the-editor)), and that section placed on another
+   theme's site. Reuse a run whose revision and inputs still match. Where a kit's pictures tell one story,
+   name the layers and choices an owner with unrelated photos should use
+   ([IMAGES](IMAGES.md#give-the-owner-a-way-to-choose)). Keep three lists apart: checks
+   performed, intentional exclusions with their reasons, and unresolved Studio limitations with their issues.
 3. Keep unfinished work in `IN_PROGRESS_THEMES`. For a completed theme approved for inclusion, move
    its line to `PUBLISHED_THEMES`, add the [README](../README.md) row and record the agreed
    [rating and launch date](RATING.md#record-and-publish-separately). Check the version. Run

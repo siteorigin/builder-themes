@@ -65,5 +65,6 @@
 	"shop.product-gallery",
 	"shop.variant-selector",
 	"shop.price",
-	"shop.purchase"
+	"shop.purchase",
+	"block.process-cards"
 ]

@@ -3,8 +3,9 @@
  * firm for families, people near retirement and business owners.
  *
  * Route plan
- *   /                          Home                         static page (key `home`): plaque, figures, why
- *                                                           independent, the people, services, the cycle, insights
+ *   /                          Home                         static page (key `home`): the routes, figures, the
+ *                                                           people, services, why independent, insights, then the
+ *                                                           first hour as the closing invitation, on the footer
  *   /first-meeting/            Your first meeting           static page: the invitation and a printable list of questions
  *   /approach/                 How we work                  static page: the first meetings, the cycle, questions
  *   /services/                 Services index               collection `services` (structured), archive layout
@@ -200,7 +201,8 @@ export const PLANNER_KIT: SiteKit = siteKit(
           SERVICE_FIELDS,
           'asc'
         );
-        // The second deep moment of the page: what the first meeting is, as particulars, with routes to prepare and book.
+        // The closing invitation, after the articles about a first meeting: what that meeting is, as particulars, with links
+        // to prepare for it and to ask for one. Its plaque meets the footer, which carries the telephone, email and address.
         const firstHour = b.place('cta.banner', {
           eyebrow: 'The first conversation',
           heading: 'What happens in the first hour',
@@ -220,20 +222,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           { eyebrow: 'Insights', heading: 'The questions people bring to a first meeting', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false, archiveLabel: 'All insights', archiveLink: collectionLink('insights') },
           { variant: { layout: 'text' } }
         );
-        const begin = b.place(
-          'cta.banner',
-          {
-            eyebrow: 'Start with a conversation',
-            heading: 'Tell us what is on your mind',
-            lead: 'Call, write or use the form. One of our planners will reply.',
-            primaryLabel: 'Send us a message',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: '',
-            secondaryLink: null
-          },
-          { variant: { tone: 'inverse' } }
-        );
-        return [hero, figures, people, services, independent, firstHour, insights, begin];
+        return [hero, figures, people, services, independent, insights, firstHour];
       }),
 
       kitPage({ key: 'approach', title: 'How we work', route: '/approach/', description: 'How {siteName} works: a first conversation with no charge, a written plan at the second meeting, and a review at least once a year.' }, (b) => [
@@ -526,7 +515,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-eleanor-harrow'),
               inviteLabel: 'Write to Eleanor',
               inviteLink: { type: 'email', target: 'eleanor@harrowlane.example' },
-              facts: [row('Usually begins', 'Ten to fifteen years before retiring'), row('You receive', 'A written plan and a yearly cash-flow review'), row('Fee', 'Fixed, and quoted first')]
+              facts: [row('Usually begins', 'Ten to fifteen years before retiring'), row('You receive', 'A written plan and a yearly cash-flow review'), row('Fee', 'Fixed, and quoted first', pageLink('fees'))]
             },
             body: [
               'Retirement is a long stretch of life to pay for, and most of the important decisions are made in the few years before it begins.',
@@ -552,7 +541,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-mira-desai'),
               inviteLabel: 'Write to Mira',
               inviteLink: { type: 'email', target: 'mira@harrowlane.example' },
-              facts: [row('Covers', 'Life and income protection, wills and gifts, education costs'), row('You receive', 'A written review of your cover and your plans'), row('Fee', 'Fixed, and quoted first')]
+              facts: [row('Covers', 'Life and income protection, wills and gifts, education costs'), row('You receive', 'A written review of your cover and your plans'), row('Fee', 'Fixed, and quoted first', pageLink('fees'))]
             },
             body: [
               'Planning for a family is planning for things that might never happen and things that certainly will: school, a first home, the gap if one income stopped.',
@@ -575,7 +564,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Samuel',
               inviteLink: { type: 'email', target: 'samuel@harrowlane.example' },
               adviserLink: personLink('samuel-lane'),
-              facts: [row('Covers', 'Profit extraction, director pensions, succession and sale'), row('Works with', 'Your accountant and solicitor'), row('Fee', 'Fixed, and quoted first')]
+              facts: [row('Covers', 'Profit extraction, director pensions, succession and sale'), row('Works with', 'Your accountant and solicitor'), row('Fee', 'Fixed, and quoted first', pageLink('fees'))]
             },
             body: [
               'For most owners, the business is both their income and their largest asset. We help you plan for both, alongside your accountant.',

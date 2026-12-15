@@ -56,6 +56,30 @@ export function srcset(picture: Pick<CataloguePicture, 'url' | 'width' | 'sizes'
 const shot = (picture: CataloguePicture | undefined) => picture && { src: picture.url, srcset: srcset(picture) };
 
 /**
+ * How much of its page a preview shows: `whole`, the page from top to bottom; `cut`, the top of a page longer than a
+ * render can be (CATALOGUE_PICTURE_LIMITS: 8,191 CSS pixels tall on a phone, or less to fit the byte limit); `cover`,
+ * the first screen alone, shown when the release has no render of the page; or undefined for a render that says
+ * neither, of which nothing is claimed.
+ */
+export type Extent = 'whole' | 'cut' | 'cover';
+
+/**
+ * A render's extent, read from the alt text Studio writes for it (captureAlt in studio/scripts/packs/previews.ts):
+ * `<Theme>: the top part of the <Page> page of its <Kit> site kit…` when the page goes on past it, and `<Theme>: the
+ * whole <Page> page of its <Kit> site kit…` when it does not. It is the only record of the cut a signed index holds,
+ * every published release included; a picture's height says nothing, since a page can end at the limit or be cut at a
+ * section well above it. The whole stem is matched, names and all, so a title that contains either phrase changes
+ * nothing, and a render that matches neither (another wording, a renamed theme) is claimed to be neither.
+ */
+export function renderExtent(alt: string, names: { theme: string; page: string; kit: string }): Extent | undefined {
+  const rest = ` ${names.page} page of its ${names.kit} site kit`;
+  if (alt.startsWith(`${names.theme}: the top part of the${rest}`)) return 'cut';
+  if (alt.startsWith(`${names.theme}: the whole${rest}`)) return 'whole';
+  return undefined;
+}
+
+
+/**
  * How wide a card's cover is shown, in CSS pixels, as an image's `sizes` (styles.ts): the wrapper, at most 1,840 pixels
  * less its gutters (3.5vw, 80 pixels at most), less the filters column (12vw, 150 to 210 pixels) and its gap (4vw, 72 at
  * most) from 900 pixels up, shared among the columns less their gaps (2.4vw, 24 to 42 pixels): one on a phone (its
@@ -80,23 +104,34 @@ const cardSizes = (pair: boolean, phone: boolean) => {
 export const PREVIEW_SIZES = { desktop: '(max-width: 899px) 94vw, min(calc(90.24vw - 300.8px), 1353.6px)', phone: 'min(390px, 94vw)' } as const;
 
 /** Use the kit's own style first. A picture in a different style always names that variation. */
-function previews(offers: CatalogueOffers) {
+function previews(theme: string, offers: CatalogueOffers) {
   const { covers, renders = [], siteKits, defaultKit, styleVariations = [] } = offers;
   const kits = siteKits.toSorted((a, b) => Number(b.id === defaultKit) - Number(a.id === defaultKit));
   const home = new Map(kits.map((k) => [k.id, k.home]));
-  const pictures = new Map<string, CataloguePicture>();
+  const pictures = new Map<string, { picture: CataloguePicture; render: boolean }>();
   // A full-page render wins over a cover of the same page in the preview, never in the grid.
-  for (const p of [...covers, ...renders]) {
-    if (p.page === home.get(p.kit)) pictures.set(`${p.kit}/${p.variation ?? ''}/${p.viewport}`, p);
+  for (const [list, render] of [[covers, false], [renders, true]] as const) {
+    for (const picture of list) {
+      if (picture.page === home.get(picture.kit)) pictures.set(`${picture.kit}/${picture.variation ?? ''}/${picture.viewport}`, { picture, render });
+    }
   }
+  // A picture for the preview: its widths, its own alt text, and how much of its page it shows.
+  const pick = (kit: CatalogueOffers['siteKits'][number], key: string) => {
+    const found = pictures.get(key);
+    if (!found) return undefined;
+    const { picture, render } = found;
+    const page = kit.pages?.find((p) => p.key === kit.home)?.title;
+    const extent = !render ? 'cover' : page === undefined ? undefined : renderExtent(picture.alt, { theme, page, kit: kit.name });
+    return { ...shot(picture)!, alt: picture.alt, extent };
+  };
   const grid = covers.filter((c) => !c.variation && c.page === home.get(c.kit));
   return kits.map((k) => {
     const own = styleVariations.find((v) => v.id === k.variation);
     const choices = [own, ...styleVariations.filter((v) => v !== own)];
     const styles = choices.flatMap((v) => {
       const key = `${k.id}/${v === own ? '' : v?.id}/`;
-      const desktop = shot(pictures.get(key + 'desktop'));
-      const phone = shot(pictures.get(key + 'phone'));
+      const desktop = pick(k, key + 'desktop');
+      const phone = pick(k, key + 'phone');
       return desktop || phone ? [{ name: v?.name ?? 'Default', desktop, phone }] : [];
     });
     const types = k.siteTypes ?? [];
@@ -112,7 +147,7 @@ function previews(offers: CatalogueOffers) {
 function themeCard(theme: CatalogueTheme, release: CatalogueRelease, position: number, pair: boolean): string {
   const { offers, version, archive } = release;
   const { siteKits, covers, styleVariations = [] } = offers;
-  const kits = previews(offers);
+  const kits = previews(theme.name, offers);
   const first = kits.find((k) => k.desktop);
   const cover = covers.find((c) => c.url === first?.desktop?.src) ?? covers.find((c) => !c.variation && c.viewport === 'desktop');
   const search = [theme.name, theme.description, ...theme.tags, ...styleVariations.map((v) => v.name), ...(offers.fonts ?? [])].join(' ');
@@ -160,7 +195,25 @@ function catalogue(index: CatalogueIndex) {
   }).sort((a, b) => score(b.theme) - score(a.theme));
 }
 
+/**
+ * A site kit's card, which the script fills from its theme card's `data-kits` once a visitor browses by kit: the kit's
+ * own Home cover, its name and its theme's. Its download is the theme's, cloned from the theme card. The kits are
+ * listed only with the script, so the page without it keeps the theme cards alone.
+ */
+function kitTemplate(pair: boolean): string {
+  return `<template id="kit-card"><li class="kit">
+    <a class="cover"><img alt="" loading="lazy" data-desktop-sizes="${cardSizes(pair, false)}" data-phone-sizes="${cardSizes(pair, true)}"><span>Preview site kit ${arrow}</span></a>
+    <div class="caption">
+      <div>
+        <h2></h2>
+        <p></p>
+      </div>
+    </div>
+  </li></template>`;
+}
+
 function gallery(themes: ReturnType<typeof catalogue>): string {
+  const kitCount = themes.reduce((n, { release }) => n + release.offers.siteKits.length, 0);
   const available = new Set(themes.flatMap(({ release }) => release.offers.siteKits.flatMap((k) => k.siteTypes)));
   const choices = Object.entries(siteTypes).filter(([id]) => available.has(id as SiteType)).map(([id, label]) =>
     `<label><input type="checkbox" value="${id}">${escape(label)}</label>`
@@ -168,6 +221,10 @@ function gallery(themes: ReturnType<typeof catalogue>): string {
   return `<section class="catalogue" aria-label="Browse themes">
     <div class="tools">
       <h2 aria-live="polite"><span id="heading">All themes</span> <span id="count">(${themes.length})</span></h2>
+      ${kitCount ? `<div class="views" role="group" aria-label="Browse by">
+        <label><input type="radio" name="view" value="themes" checked>Themes</label>
+        <label><input type="radio" name="view" value="kits">Site kits</label>
+      </div>` : ''}
       ${choices ? `<button id="toggle" aria-expanded="false" aria-controls="types">${filters}<span>Filters</span></button>` : ''}
       ${devices('gallery')}
     </div>
@@ -176,6 +233,7 @@ function gallery(themes: ReturnType<typeof catalogue>): string {
       <button type="button" class="reset" hidden>Clear filters</button>
     </aside>
     <ul class="themes${themes.length <= 2 ? ' pair' : ''}">${themes.map(({ theme, release }, i) => themeCard(theme, release, i, themes.length <= 2)).join('\n')}</ul>
+    ${kitCount ? `<ul class="kits${kitCount <= 2 ? ' pair' : ''}" hidden></ul>${kitTemplate(kitCount <= 2)}` : ''}
     <div id="empty" hidden>
       <h2>No matching themes</h2>
       <p>Try another search or clear your filters.</p>
@@ -193,10 +251,12 @@ function gallery(themes: ReturnType<typeof catalogue>): string {
       <div class="options">
         <label>Site kit<select id="kit"></select></label>
         <label>Style<select id="style"></select></label>
+        <p id="installs"></p>
         <details id="details"><summary>Theme details</summary></details>
       </div>
       <div class="stage" tabindex="0" role="region" aria-label="Website preview">
-        <img id="picture" alt="" data-desktop-sizes="${PREVIEW_SIZES.desktop}" data-phone-sizes="${PREVIEW_SIZES.phone}">
+        <img id="picture" alt="" aria-describedby="ends" data-desktop-sizes="${PREVIEW_SIZES.desktop}" data-phone-sizes="${PREVIEW_SIZES.phone}">
+        <p id="ends" hidden></p>
         <p role="status"></p>
       </div>
     </div>

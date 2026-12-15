@@ -311,8 +311,9 @@
 				"feature": {
 					"type": "string",
 					"label": "Feature",
-					"default": "",
+					"default": "A feature",
 					"required": true,
+					"sampleDefault": true,
 					"maxLength": 160
 				},
 				"detail": {

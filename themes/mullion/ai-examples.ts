@@ -30,6 +30,25 @@ export const MULLION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'hero-split-whole-portrait',
+    componentId: 'hero.split',
+    keywords: ['home', 'opening', 'hero', 'portrait', 'upright', 'tall', 'whole', 'uncropped', 'crop', 'artwork', 'print', 'caption', 'credit', 'mat'],
+    description:
+      'Home opening that shows an upright portrait or an artwork whole, never cut, on a mat beside a short title. The caption names the work; set its work link to that project’s entry (entry:<its ID>) so the name leads to its page. A long caption or a photo credit goes in the caption, under the picture, never on it. Keep the picture cut to the window (no mat) and move its Image focus instead when the window should be filled.',
+    variants: { layout: 'cover', mat: 'mat' },
+    props: {
+      eyebrow: 'Portrait photography',
+      heading: 'Just after the pose',
+      lead: '',
+      primaryLabel: 'Enquire about a session',
+      primaryLink: { type: 'url', target: '/contact/' },
+      image: NO_IMAGE,
+      captionTitle: 'Project title',
+      captionLink: NO_LINK,
+      caption: 'Who or what it shows, where and when. Photograph: name'
+    }
+  },
+  {
     id: 'intro-page-service',
     componentId: 'intro.page',
     keywords: ['intro', 'service', 'inner', 'page', 'about', 'title'],

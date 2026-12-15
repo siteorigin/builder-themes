@@ -13,7 +13,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { entryLink, listFrom, listing, listingFields, pictureList, pictures, PLAN_CARD_FIELDS, contactFields } from './shared';
+import { entryLink, listFrom, listing, listingFields, pictureList, pictures, planList, PLAN_CARD_FIELDS, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NO_PICTURE = { assetId: null, alt: '' };
@@ -41,9 +41,9 @@ const HOMES = [
       body: ['Quay One is the smallest home in the development. Its kitchen runs along one wall of the living room.'],
       extra: {
         plan: { assetId: sampleRef('sr-plan-a'), alt: 'Plan of Quay One, one floor' },
-        plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into the hall. The bedroom is across the hall from the living room, with the bathroom and a store beside it.']]),
+        plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into the hall. The bedroom is across the hall from the living room, with the bathroom and a store beside it.']]).map((plan) => ({ ...plan, reference: 'A' })),
         planDetails: [{
-          id: 'd1', plan: 1, x: 60, y: 14, width: 36.5, height: 40,
+          id: 'd1', plan: 'A', x: 60, y: 14, width: 36.5, height: 40,
           title: 'A store by the bedroom door',
           text: 'It is 2.4 m long and sits between the bedroom and the bathroom.'
         }]
@@ -69,9 +69,9 @@ const HOMES = [
       body: ['The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space.'],
       extra: {
         plan: { assetId: sampleRef('sr-plan-b'), alt: 'Plan of Quay Two, one floor' },
-        plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The second bedroom, a store and the shared bathroom all open off the passage.']]),
+        plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The second bedroom, a store and the shared bathroom all open off the passage.']]).map((plan) => ({ ...plan, reference: 'A' })),
         planDetails: [{
-          id: 'd1', plan: 1, x: 59, y: 30, width: 37.5, height: 26.5,
+          id: 'd1', plan: 'A', x: 59, y: 30, width: 37.5, height: 26.5,
           title: 'Two doors off the main bedroom',
           text: 'One leads to the en-suite shower room. The other opens into the walk-in wardrobe.'
         }]
@@ -97,9 +97,9 @@ const HOMES = [
       body: ['Terrace Three has its own front door. On the ground floor, a wide opening connects the living room to the kitchen and dining area.'],
       extra: {
         plan: { assetId: sampleRef('sr-plan-c'), alt: 'Plan of Terrace Three, both floors' },
-        plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing.']]),
+        plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing.']]).map((plan) => ({ ...plan, reference: 'A' })),
         planDetails: [{
-          id: 'd1', plan: 1, x: 0.5, y: 59, width: 29.5, height: 40.5,
+          id: 'd1', plan: 'A', x: 0.5, y: 59, width: 29.5, height: 40.5,
           title: 'Kitchen and garden terrace',
           text: 'From the dining area you can step straight out onto the garden terrace.'
         }]
@@ -125,9 +125,9 @@ const HOMES = [
       body: ['Roof Four takes the top floor. The lift opens into its own lobby, and the entrance hall leads through to the living room and kitchen.'],
       extra: {
         plan: { assetId: sampleRef('sr-plan-d'), alt: 'Plan of Roof Four, top floor' },
-        plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall.']]),
+        plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall.']]).map((plan) => ({ ...plan, reference: 'A' })),
         planDetails: [{
-          id: 'd1', plan: 1, x: 41, y: 62, width: 36, height: 30,
+          id: 'd1', plan: 'A', x: 41, y: 62, width: 36, height: 30,
           title: 'Living room and roof terrace',
           text: 'The living room opens onto a terrace facing the water. It measures 7 m by 3 m.'
         }]
@@ -210,9 +210,11 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           image: { assetId: null, alt: '' },
           caption: ''
         }),
+        // The plans above compare the homes by size and shape; this list compares what each has and leads to each home's
+        // page. On a phone each picture stands beside its name, so two homes can be read at once.
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'Apartments over the water, a townhouse with a garden terrace and a penthouse with a roof terrace. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside' }, { variant: { tone: 'muted', layout: 'rows' } }),
+          b.place('listing.cards', { eyebrow: 'Homes', heading: 'Compare the homes', headingLevel: 'h2', lead: 'Bedrooms, floor area and outside space, side by side. Open any home for its plan. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', phonePicture: 'beside' }, { variant: { tone: 'muted', layout: 'rows' } }),
           'homes'
         ),
         // The scheme is told by its drawing, at the drawing's own ratio: the plan's thin lines are this kit's place cue.
@@ -354,7 +356,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           privacyNotice: ['The sales team will use these details to answer your enquiry about Stonewater. Please leave financial details out of your message.'],
           fields: [
             { id: 'f4', label: 'I would like', name: 'request', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'r1', label: 'Current details of a home' }, { id: 'r2', label: 'The brochure' }, { id: 'r3', label: 'To talk to someone' }, { id: 'r4', label: 'Something else' }] },
-            { id: 'f1', label: 'Home', name: 'home', type: 'select', required: false, placeholder: 'No home in mind yet', hint: '', options: [{ id: 'o1', label: 'Quay One' }, { id: 'o2', label: 'Quay Two' }, { id: 'o3', label: 'Terrace Three' }, { id: 'o4', label: 'Roof Four' }] },
+            { id: 'f1', label: 'Home', name: 'home', type: 'select', required: false, placeholder: 'No home in mind yet', hint: '', prefillFrom: 'about', options: [{ id: 'o1', label: 'Quay One' }, { id: 'o2', label: 'Quay Two' }, { id: 'o3', label: 'Terrace Three' }, { id: 'o4', label: 'Roof Four' }] },
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f3', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f5', label: 'Message', name: 'message', type: 'textarea', required: false, placeholder: '', hint: '' }
@@ -389,15 +391,15 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           pages: { detail: true, archive: false },
           fields: listingFields({
             plan: { type: 'image', label: 'Plan on the card', default: { assetId: null, alt: '' }, description: 'The plan the homes list shows for this home, whole, in place of its picture.' },
-            plans: pictureList('Floorplans'),
+            plans: planList('Floorplans'),
             planDetails: {
               type: 'list',
               label: 'Enlarged details',
               itemLabel: 'Detail',
               titleField: 'title',
-              description: 'Measure from the top left of the whole drawing, including its margins. Give each distance as a percentage of the picture width or height.',
+              description: 'Measure from the top left of the whole drawing, including its margins. Give each distance as a percentage of the picture width or height. Measure again when you change the plan’s picture.',
               fields: {
-                plan: { type: 'number', label: 'Plan number, starting at 1', default: 1, min: 1, max: 24, step: 1 },
+                plan: { type: 'string', label: 'Plan reference', default: '', maxLength: 24, description: 'The reference of the plan this detail enlarges, exactly as that plan gives it, capitals included. The detail stays with that drawing wherever it moves in the list, and shows nowhere when no plan, or more than one, has the reference.' },
                 x: { type: 'number', label: 'From left (%)', default: 0, min: 0, max: 99, step: 0.1 },
                 y: { type: 'number', label: 'From top (%)', default: 0, min: 0, max: 99, step: 0.1 },
                 width: { type: 'number', label: 'Width (%)', default: 30, min: 1, max: 100, step: 0.1 },

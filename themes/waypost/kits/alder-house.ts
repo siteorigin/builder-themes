@@ -152,7 +152,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'inside' }, overrides: { image: { base: { objectPosition: '80% 50%' } } } }),
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'From a small double in the old gatehouse to a two-room suite under the beams. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { tone: 'muted' } }),
+          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'From a small double in the old gatehouse to a two-room suite under the beams. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size', phonePicture: 'beside' }, { variant: { tone: 'muted' } }),
           'rooms'
         ),
         // The whole front, from its chimneys to the door and the lawn, with nothing stepped over it.
@@ -320,7 +320,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f3', label: 'Arrival', name: 'arrival', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today' },
             { id: 'f4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today', after: 'arrival', afterMessage: 'Choose a departure after your arrival.' },
-            { id: 'f7', label: 'Room', name: 'room', type: 'select', required: false, placeholder: 'No preference', hint: 'Or leave it and we will suggest one', options: [{ id: 'o1', label: 'Valley Room' }, { id: 'o2', label: 'Loft Suite' }, { id: 'o3', label: 'Garden Room' }, { id: 'o4', label: 'Gatehouse Room' }] },
+            { id: 'f7', label: 'Room', name: 'room', type: 'select', required: false, placeholder: 'No preference', hint: 'Or leave it and we will suggest one', prefillFrom: 'about', options: [{ id: 'o1', label: 'Valley Room' }, { id: 'o2', label: 'Loft Suite' }, { id: 'o3', label: 'Garden Room' }, { id: 'o4', label: 'Gatehouse Room' }] },
             { id: 'f5', label: 'Guests', name: 'guests', type: 'number', required: true, placeholder: '', hint: 'Adults and children together, up to 6', minNumber: '1', maxNumber: '6', wholeNumbers: true },
             { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'For example, a ground-floor room or a place for a dog' }
           ],

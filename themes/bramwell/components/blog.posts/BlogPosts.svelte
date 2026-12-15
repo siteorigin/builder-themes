@@ -57,6 +57,8 @@
 	const shape = $derived(SHAPES.includes(imageShape) ? imageShape :
 		imageShape === 'original' || variant_layout === 'masonry' ? 'original' : '3/2');
 	const more = $derived(showReadMore && has(readMoreLabel));
+	/** A hand-picked publication with a title but no destination yet: shown while editing, left off the published page. */
+	const unlinked = (item) => manual && so_editing && has(item.title) && !has(item.pageLink);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 	const sizes = (first) => {
@@ -124,6 +126,7 @@
 										{#if manual}<span data-so-text={so_text?.('selection.title', item.id)}>{item.title}</span>{:else}{item.title}{/if}
 									</SoLink>
 								</svelte:element>
+								{#if unlinked(item)}<p class="posts__note">Choose a link to show this publication on the website.</p>{/if}
 								{#if dated(item) || authored(item)}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if dated(item)}
@@ -387,6 +390,14 @@
 		margin-inline-end: var(--so-space-xs);
 	}
 	/* The summary is what a reader decides on, so it is set at reading size; quiet, but not small print. */
+	/* Only in the editor, under a hand-picked title that has no destination yet. */
+	.posts__note {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--posts-quiet);
+	}
 	.posts__text {
 		max-width: 40em;
 		font-family: var(--so-text-body-family);

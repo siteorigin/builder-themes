@@ -24,7 +24,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'Printed identity, packaging and a website for one project, laid out together' },
+		image = { src: null, alt: '' },
 		frameTitle = 'Project title, year',
 		caption = 'Sample project. Replace this picture and caption with your own work.',
 		variant_tone = 'default',

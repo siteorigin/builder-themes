@@ -43,11 +43,19 @@
 	 *
 	 * Once a service has taken a message, a siteorigin:form-submitted event on the document tells the site's analytics,
 	 * with the form's name (formName, which also names a Netlify form) and never an answer.
+	 *
+	 * A field can start with what the visitor chose on the page that sent them here (its prefillFrom): the home, room or
+	 * tour an action asked about, or the action's own words ("Ask about similar homes"), which the action's link carries
+	 * in the address (?waypost-about=…&waypost-ask=…). A dropdown or single choice picks the one choice of that label or
+	 * value, and a text field takes the words, once the page is live and only while the field is unanswered, so an answer
+	 * the visitor gave and Back brought back stays theirs. Back and Forward carry nothing, and the address drops them once
+	 * used, so a return to this page never chooses again what the visitor has since changed or cleared. A link without
+	 * them opens the form as it is.
 	 */
 	import { flushSync, tick } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
-	import { afterNavigate } from '$app/navigation';
+	import { navigating, page } from '$app/state';
+	import { afterNavigate, replaceState } from '$app/navigation';
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
@@ -394,6 +402,141 @@
 		else delete afterMin[i];
 	}
 
+	// A closed dropdown shows its answer on one line. An answer too long for it is written out in full under it, so the
+	// visitor reads what they chose without opening it again; screen readers hear it from the dropdown itself.
+	let chosen = $state({});
+	// What sets the width of a line of text, copied from a dropdown to a hidden line of its answer to measure it.
+	const TYPE = ['font-family', 'font-size', 'font-style', 'font-weight', 'font-stretch', 'font-variant', 'font-feature-settings', 'font-variation-settings', 'font-kerning', 'font-size-adjust', 'letter-spacing', 'word-spacing', 'text-transform', 'direction'];
+	// Whether a choice's label is wider than the closed dropdown's room for it, in the dropdown's own type and language,
+	// in layout pixels (a scaled form scales both alike). The browser keeps a few pixels of its own inside the padding,
+	// and more for an arrow it draws itself (Safari's dropdowns, or forced colours), so a label within them of the edge
+	// counts as cut short too. A dropdown the theme draws that grows with its answer (field-sizing: content) holds just
+	// its answer, so only a label wider than that is cut short.
+	function cutShort(select, label) {
+		if (!select.getClientRects().length) return false;
+		const style = getComputedStyle(select);
+		const line = document.createElement('span');
+		for (const name of TYPE) line.style.setProperty(name, style.getPropertyValue(name));
+		line.style.cssText += '; position: absolute; inset-block-start: 0; inset-inline-start: 0; visibility: hidden; white-space: pre;';
+		line.textContent = label;
+		select.after(line);
+		const width = line.offsetWidth;
+		line.remove();
+		const kept = style.appearance && style.appearance !== 'none' ? 36 : style.getPropertyValue('field-sizing') === 'content' ? -2 : 6;
+		return width > select.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd) - kept;
+	}
+	// Reads a dropdown's answer again whenever it may have changed or lost room: a choice, the form cleared, its choices
+	// edited, a new width, a font arriving, and an answer given back by the draft keeper (which picks it with no event)
+	// on Back or Forward or on arriving at the page again, which happens after afterNavigate and before the next frame.
+	const readers = new Set();
+	afterNavigate(() => readers.forEach((read) => read()));
+	const readBack = (i) => (select) => {
+		let frame = 0;
+		let gone = false;
+		const read = () => {
+			if (gone) return;
+			const option = select.selectedOptions[0];
+			const label = option?.value ? option.label.trim() : '';
+			const shown = label && cutShort(select, label) ? label : '';
+			if (chosen[i] !== shown) chosen[i] = shown;
+		};
+		const later = () => {
+			cancelAnimationFrame(frame);
+			if (!gone) frame = requestAnimationFrame(read);
+		};
+		const sized = new ResizeObserver(later);
+		const edits = new MutationObserver(later);
+		const form = select.form;
+		const fonts = document.fonts;
+		sized.observe(select);
+		edits.observe(select, { childList: true, subtree: true, characterData: true });
+		select.addEventListener('change', read);
+		form?.addEventListener('reset', later);
+		window.addEventListener('pageshow', later);
+		window.addEventListener('popstate', later);
+		fonts?.addEventListener?.('loadingdone', later);
+		fonts?.ready?.then(later);
+		readers.add(later);
+		later();
+		return () => {
+			gone = true;
+			cancelAnimationFrame(frame);
+			sized.disconnect();
+			edits.disconnect();
+			select.removeEventListener('change', read);
+			form?.removeEventListener('reset', later);
+			window.removeEventListener('pageshow', later);
+			window.removeEventListener('popstate', later);
+			fonts?.removeEventListener?.('loadingdone', later);
+			readers.delete(later);
+			delete chosen[i];
+		};
+	};
+
+	// What an action on the page before carries in the address: what it asks about, and its own words.
+	const CARRIED = { about: 'waypost-about', ask: 'waypost-ask' };
+	// The field types that can start with a carried answer: a choice from the list, or the words themselves.
+	const CARRIES = ['select', 'choice', 'text', 'textarea'];
+	let formElement = $state();
+	let carrying = 0;
+	// After SvelteKit gives back a draft (on Back, after these hooks; on arriving, just after them), so a carried answer
+	// only ever fills a field the draft left unanswered. Read from the address now: another form on the page may drop it first.
+	// Back and Forward return to answers the visitor already had, which may be a choice they cleared: nothing is carried then.
+	afterNavigate((navigation) => {
+		cancelAnimationFrame(carrying);
+		const url = navigation.to?.url;
+		if (so_editing || navigation.type === 'popstate' || !url || !Object.values(CARRIED).some((key) => url.searchParams.has(key))) return;
+		const given = { about: url.searchParams.get(CARRIED.about) ?? '', ask: url.searchParams.get(CARRIED.ask) ?? '' };
+		carrying = requestAnimationFrame(() => carry(given, url));
+	});
+	$effect(() => () => cancelAnimationFrame(carrying));
+
+	// Where the one choice a carried answer names is among the field's choices, by its label (the words a visitor reads, as a
+	// listing's title is), else by the value it is sent as, ignoring case and the spaces at either end: -1 for none, and
+	// when two would do. A renamed choice keeps its first label as its value, so the label comes first.
+	function choiceFor(field, answer) {
+		const want = answer.trim().toLowerCase();
+		const choices = choicesOf(field);
+		for (const key of ['label', 'value']) {
+			const found = choices.flatMap((choice, at) => (choice[key].trim().toLowerCase() === want ? [at] : []));
+			if (found.length) return found.length === 1 ? found[0] : -1;
+		}
+		return -1;
+	}
+
+	// Fills each field that takes a carried answer and has none yet, with no input event: the visitor has not answered.
+	function carry(given, url) {
+		const form = formElement;
+		if (!form?.isConnected || so_editing || status === 'sending') return;
+		let picked = false;
+		(fields ?? []).forEach((field, i) => {
+			const answer = Object.hasOwn(given, field?.prefillFrom ?? '') ? given[field.prefillFrom].trim() : '';
+			if (!answer || !CARRIES.includes(field.type ?? 'text')) return;
+			const control = controlOf(form, i);
+			if (!control) return;
+			if (field.type === 'select' || field.type === 'choice') {
+				const at = choiceFor(field, answer);
+				if (at < 0) return;
+				if (field.type === 'select') {
+					// The dropdown's first option is the empty one.
+					if (control.selectedOptions[0]?.value || !control.options[at + 1]) return;
+					control.options[at + 1].selected = true;
+					picked = true;
+				} else {
+					const buttons = [...(control.closest('fieldset')?.querySelectorAll('input[type="radio"]') ?? [])];
+					if (buttons.some((button) => button.checked) || !buttons[at]) return;
+					buttons[at].checked = true;
+				}
+			} else if (!control.value) control.value = answer.slice(0, 500);
+		});
+		if (picked) readers.forEach((read) => read());
+		// The address as it was before: the carried answers are used. Only while the visitor is still on that visit.
+		if (location.href !== url.href || navigating.type) return;
+		const left = new URL(location.href);
+		Object.values(CARRIED).forEach((key) => left.searchParams.delete(key));
+		replaceState(left, page.state).catch(() => {});
+	}
+
 	// An email address pasted with a space at either end would fail the browser's check, so the field drops it when
 	// the visitor moves on. Only the ends: the address's own case and characters are left as typed.
 	function trimmed(i, event) {
@@ -539,6 +682,7 @@
 				aria-invalid={problems[i] ? 'true' : undefined}
 				aria-describedby={describedBy(field, i)}
 				oninput={(event) => edited(i, event)}
+				{@attach readBack(i)}
 			>
 				<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
 				<option value="">{field.placeholder || text().formChoose}</option>
@@ -547,6 +691,7 @@
 				{/each}
 			</select>
 		</span>
+		{#if chosen[i]}<span class="so-form__chosen" aria-hidden="true">{chosen[i]}</span>{/if}
 	{:else if field.type === 'file'}
 		<!-- A file chooser cannot be read-only, so it is disabled while a message sends: its file was already taken. A
 		     chosen file cannot be given back to a page, so it is no part of a kept draft. -->
@@ -667,6 +812,7 @@
 						</div>
 					{/if}
 					<form
+						bind:this={formElement}
 						class={['so-form__form', so_o?.form]}
 						method="POST"
 						action={nativeAction}
@@ -693,7 +839,7 @@
 								<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 								<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 								     problem. A group of checkboxes is a group by its legend. -->
-								<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+								<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-required={field.type === 'choice' && field.required ? 'true' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 									<!-- A checkbox in a required group is not itself required, so the group says so in its name, in the page's words. -->
 									<legend class={['so-form__label', so_o?.label]}>{fieldLabel(field, i)}{@render required(field)}{#if field.type === 'checkboxes' && field.required}<span class="so-visually-hidden" lang={textLang('formChooseSome')}>{' '}{text().formChooseSome}</span>{/if}</legend>
 									<div class="so-form__options">
@@ -1128,6 +1274,15 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
+	}
+	/* The whole of an answer its closed dropdown cuts short, on the lines under it: the answer itself, so in the
+	   field's own ink, where the hint is quiet. */
+	.so-form__chosen {
+		display: block;
+		margin-block-start: var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
 	}
 	/* The privacy notice, across the form above its button: small and quiet, its links the theme's own. */
 	:where(.so-form__form) > :global(.so-form__privacy) {

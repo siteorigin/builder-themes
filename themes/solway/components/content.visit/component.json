@@ -30,6 +30,7 @@
 			"label": "Heading",
 			"default": "Your first visit",
 			"sampleDefault": true,
+			"description": "In the unfinished sentence, its start: each stage title is an ending that reads on from it. Cleared, the titles stand as headings of their own.",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -315,15 +316,25 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "stepWhen",
-													"tag": "p",
-													"text": {
-														"$item": "when"
-													},
+													"kind": "element",
+													"id": "md-when-shown",
+													"tag": "div",
 													"when": {
-														"$item": "when"
-													}
+														"$prop": "showLabels"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "stepWhen",
+															"tag": "p",
+															"text": {
+																"$item": "when"
+															},
+															"when": {
+																"$item": "when"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -335,26 +346,46 @@
 													"itemHeading": true
 												},
 												{
-													"kind": "text",
-													"id": "md-text-label",
-													"tag": "p",
-													"text": {
-														"$prop": "textLabel"
-													},
-													"when": {
-														"$prop": "textLabel"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "stepText",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													},
+													"kind": "element",
+													"id": "md-said",
+													"tag": "div",
 													"when": {
 														"$item": "description"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-text-label-shown",
+															"tag": "div",
+															"when": {
+																"$prop": "showLabels"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-text-label",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "textLabel"
+																	},
+																	"when": {
+																		"$prop": "textLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "stepText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "description"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
@@ -365,15 +396,25 @@
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-note-label",
+															"kind": "element",
+															"id": "md-note-label-shown",
 															"tag": "span",
-															"text": {
-																"$prop": "noteLabel"
-															},
 															"when": {
-																"$prop": "noteLabel"
-															}
+																"$prop": "showLabels"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-note-label",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "noteLabel"
+																	},
+																	"when": {
+																		"$prop": "noteLabel"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -392,18 +433,28 @@
 							]
 						},
 						{
-							"kind": "link",
-							"id": "action",
-							"link": {
+							"kind": "element",
+							"id": "md-action-shown",
+							"tag": "div",
+							"when": {
 								"$prop": "actionLink"
 							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -437,6 +488,11 @@
 					"max": 7,
 					"step": 1,
 					"default": 5,
+					"variants": {
+						"layout": [
+							"phrase"
+						]
+					},
 					"presets": [
 						{
 							"value": 4,
@@ -502,6 +558,11 @@
 					"max": 1.35,
 					"step": 0.05,
 					"default": 1,
+					"variants": {
+						"layout": [
+							"mirror"
+						]
+					},
 					"presets": [
 						{
 							"value": 0.75,
@@ -535,6 +596,11 @@
 					"max": 1.25,
 					"step": 0.05,
 					"default": 1,
+					"variants": {
+						"layout": [
+							"mat"
+						]
+					},
 					"presets": [
 						{
 							"value": 0.8,

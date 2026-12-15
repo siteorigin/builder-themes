@@ -19,7 +19,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'A large round subject seen from straight above' },
+		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_shape = 'artwork',
 		so_text,

@@ -78,13 +78,20 @@ export interface DrawnPictures {
 }
 
 /**
- * Draw the covers and full-length captures of `kits` (every kit when not given) of `authored`'s release into `cacheDir`
+ * Draw the covers and full-length captures of `kits` (every kit when not given) of `authored`'s release (`built`, when
+ * the caller has already made it) into `cacheDir`
  * with Studio's renderer, requiring every one, as a release does. Throws with the renderer's reason, which names
  * the kit, page, style and screen of each picture at fault (namedFailure), or when it returns fewer pictures than the
  * kits' pages in each style on each screen.
  */
-export async function drawKitPictures(authored: AuthoredPack, root: string, cacheDir: string, kits?: readonly string[]): Promise<DrawnPictures> {
-  const release = await releaseOf(authored, root);
+export async function drawKitPictures(
+  authored: AuthoredPack,
+  root: string,
+  cacheDir: string,
+  kits?: readonly string[],
+  built?: Awaited<ReturnType<typeof releaseOf>>
+): Promise<DrawnPictures> {
+  const release = built ?? (await releaseOf(authored, root));
   const absent = absentMedia(release);
   if (absent.length) throw new Error(`the release lists sample pictures it does not carry: ${absent.join(', ')}.`);
   const all = release.pack.siteKits ?? [];

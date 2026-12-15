@@ -166,7 +166,7 @@
 			"max": 80,
 			"step": 1,
 			"group": "Output",
-			"description": "Height in rem. Use 0 for no limit. Prose fades from 5 rem up, only with a working full example link and no links inside the output. Terminal output scrolls from 3 rem up."
+			"description": "Height in rem. Use 0 for no limit. Prose fades from 5 rem up, only with a working full example link and no links inside the output. With something to check, the whole draft shows whenever the cut would hide a marked phrase. Terminal output scrolls from 3 rem up."
 		},
 		"wrapOutput": {
 			"type": "boolean",

@@ -755,6 +755,22 @@
 			height: 0;
 			min-height: 100%;
 		}
+		/* Whole, on a mat, the work is never cut, so the words never stand on it either: the picture keeps to the first
+		   column, wherever the opening's width puts its end. The mat is laid under the whole plate first, edge to edge,
+		   so it runs on past the picture above the panel and the words still stand in a corner cut out of it. */
+		.hero__figure:where(.hero--layout-cover.hero--mat-mat:has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *) {
+			grid-column: 1;
+			margin-inline-end: 0;
+		}
+		.hero__container:where(.hero--layout-cover.hero--mat-mat:has(.hero__plate):has(.hero__content :is(.hero__eyebrow, .hero__heading, .hero__lead, :global(.hero__action))) *)::after {
+			content: '';
+			order: -1;
+			grid-column: 1 / -1;
+			grid-row: 1 / 3;
+			align-self: stretch;
+			margin-inline: var(--hero-edge);
+			background: var(--so-color-mat, var(--so-color-surface-alt));
+		}
 		.hero__content:where(.hero--layout-cover:has(.hero__plate) *) {
 			display: flex;
 			position: relative;

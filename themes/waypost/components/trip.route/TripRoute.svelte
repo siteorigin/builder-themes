@@ -29,6 +29,7 @@
 		priceNote = '',
 		actionLabel = '',
 		actionLink = null,
+		actionAbout = '',
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = '',
@@ -119,6 +120,21 @@
 		'M50 0 C50 23 95 25 92 50 S50 74 50 100',
 		'M50 0 C50 22 3 44 14 65 S50 74 50 100'
 	];
+
+	// The primary button's link, carrying what it asks about and its own words to the page it opens, whose contact form
+	// can start with them (?waypost-about=…&waypost-ask=…). Only to a page of this site: never a file or another site.
+	function carrying(link, about, words) {
+		const href = typeof link?.href === 'string' ? link.href : '';
+		if (typeof about !== 'string' || !about.trim() || !href.startsWith('/') || href.startsWith('//') || link.download) return link;
+		const carried = new URLSearchParams({ 'waypost-about': about.trim() });
+		if (typeof words === 'string' && words.trim()) carried.set('waypost-ask', words.trim());
+		// After the link's own query as it is written, less any answers it already carried, and before its place on the page.
+		const at = href.includes('#') ? href.indexOf('#') : href.length;
+		const [path, query = ''] = href.slice(0, at).split(/\?(.*)/s);
+		const kept = query.split('&').filter((pair) => pair && !/^waypost-(?:about|ask)(?:=|$)/.test(pair));
+		return { ...link, href: path + '?' + [...kept, String(carried)].join('&') + href.slice(at) };
+	}
+	const carried = $derived(carrying(actionLink, actionAbout, actionLabel));
 </script>
 
 {#snippet stroke(kind, d)}
@@ -296,7 +312,7 @@
 						{#if action}
 							<div class="route__actions">
 								{#if primary}
-									<SoLink link={actionLink} appearance="primary" class={['route__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+									<SoLink link={carried} appearance="primary" class={['route__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
 								{/if}
 								{#if secondary}
 									<SoLink link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['route__action', so_o?.secondaryAction]} data-so-text={so_text?.('secondaryLabel')}>{secondaryLabel}</SoLink>

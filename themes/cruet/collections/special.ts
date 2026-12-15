@@ -99,17 +99,25 @@ export const SPECIALS_LAYOUT = collectionLayout(
           }
         }
       }, [
-        b.place('block.stat', {
-          value: { $item: 'field.price' }, unit: { $item: 'field.unit' }, label: '', footnote: ''
-        }, {
-          variant: { layout: 'centered' },
-          overrides: {
-            root: { base: { background: tok('color.background'), border: 'none', paddingBlock: '0px', paddingInline: '0px' } },
-            value: { base: { textStyle: tok('text.h2'), color: tok('color.brand') } },
-            unit: { base: { textStyle: tok('text.small') } },
-            reading: { phone: { justify: 'space-between' } }
+        // Plain text, not a Stat card: the whole row is the dish's link, so nothing inside it may place links or controls.
+        b.el('reading', 'p', {
+          name: 'Price and unit',
+          styles: {
+            base: {
+              layout: 'row', wrap: true, align: 'baseline', justify: 'center', columnGap: tok('space.xs'), rowGap: tok('space.2xs'),
+              customCss: 'font-variant-numeric: lining-nums tabular-nums'
+            },
+            phone: { justify: 'space-between' }
           }
-        })
+        }, [
+          // A range of figures alone (10–12) keeps its order on a right-to-left site: its direction is its own text's.
+          b.text('price', 'span', { $item: 'field.price' }, {
+            name: 'Price', styles: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'unicode-bidi: plaintext' }
+          }),
+          b.text('unit', 'span', { $item: 'field.unit' }, {
+            name: 'Price unit', when: { $item: 'field.unit' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') }
+          })
+        ])
       ])
     ]);
     return [

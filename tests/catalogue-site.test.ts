@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { type Browser, chromium } from 'playwright';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogueIndex, CatalogueRelease, CatalogueTheme } from '@catalogue/catalogue-index';
 import { PUBLISHED_THEMES } from '@themes/index';
 import { readEditorial } from '../shared/catalogue';
 import editorial from '../catalogue/editorial.json';
-import { PREVIEW_SIZES, renderPage, srcset } from '../catalogue/site/page';
+import { PREVIEW_SIZES, renderExtent, renderPage, srcset } from '../catalogue/site/page';
 import worker, { readIndex } from '../catalogue/site/worker';
 
 const release = (version: string, digest: string, status: CatalogueRelease['status'] = 'listed'): CatalogueRelease =>
@@ -55,7 +55,89 @@ const theme = (over: Partial<CatalogueTheme>): CatalogueTheme =>
 const index = (themes: CatalogueTheme[], revoked: CatalogueIndex['revoked'] = []): CatalogueIndex =>
   ({ format: 1, sequence: 3, issuedAt: '2026-12-09T06:56:59Z', expiresAt: '2027-01-08T06:56:59Z', revoked, themes }) as CatalogueIndex;
 
+/**
+ * A release whose Business kit's Home ("Start", listed second) has a render of the top of the page on a phone and of
+ * the whole page at desktop width, each with a height that says the opposite (the cut one under the phone's limit, the
+ * whole one at the desktop's), and in its Night style a phone cover alone and a desktop render of the whole page. Its
+ * Journal kit's Home has covers, and on a phone a render whose alt is not Studio's wording. Every other alt is
+ * Studio's (captureAlt, coverAlt).
+ */
+const extents = (): CatalogueRelease => {
+  const r = release('2.0.0', 'x');
+  const at = (name: string) => `https://themes.siteorigin.com/renders/${name}.webp`;
+  const cover = (name: string) => `https://themes.siteorigin.com/covers/${name}.webp`;
+  r.offers.siteKits = [
+    { id: 'business', name: 'Business', home: 'start', pages: [{ key: 'about', title: 'About' }, { key: 'start', title: 'Start' }], siteTypes: ['business'] },
+    { id: 'journal', name: 'Journal', home: 'home', pages: [{ key: 'home', title: 'The whole story' }], siteTypes: ['publication'] }
+  ] as CatalogueRelease['offers']['siteKits'];
+  r.offers.renders = [
+    { kit: 'business', page: 'start', viewport: 'phone', url: at('cut'), width: 780, height: 9000, alt: 'Foundation: the top part of the Start page of its Business site kit, on a phone.' },
+    { kit: 'business', page: 'start', viewport: 'desktop', url: at('whole'), width: 2560, height: 16000, alt: 'Foundation: the whole Start page of its Business site kit, at desktop width.' },
+    { kit: 'business', page: 'start', viewport: 'desktop', variation: 'night', url: at('night'), width: 2560, height: 9000, alt: 'Foundation: the whole Start page of its Business site kit in its Night style, at desktop width.' },
+    { kit: 'journal', page: 'home', viewport: 'phone', url: at('journal-phone'), width: 780, height: 9000, alt: 'Journal on a phone' }
+  ] as CatalogueRelease['offers']['renders'];
+  r.offers.covers = [
+    { kit: 'business', page: 'start', viewport: 'phone', variation: 'night', url: cover('night-phone'), width: 780, height: 1688, alt: 'Foundation: the Start page of its Business site kit in its Night style, on a phone.' },
+    { kit: 'journal', page: 'home', viewport: 'desktop', url: cover('journal'), width: 2560, height: 1600, alt: 'Foundation: the The whole story page of its Journal site kit, at desktop width.' },
+    { kit: 'journal', page: 'home', viewport: 'desktop', variation: 'night', url: cover('journal-night'), width: 2560, height: 1600, alt: 'Foundation: the The whole story page of its Journal site kit in its Night style, at desktop width.' },
+    { kit: 'business', page: 'start', viewport: 'desktop', url: cover('start'), width: 2560, height: 1600, alt: 'Foundation: the Start page of its Business site kit, at desktop width.' }
+  ] as CatalogueRelease['offers']['covers'];
+  return r;
+};
+
 const signed = (i: CatalogueIndex) => ({ keyId: 'k', signature: 's', payload: Buffer.from(JSON.stringify(i)).toString('base64') });
+
+type Kit = { id: string; name: string; types?: string[]; tags?: string[]; pictures?: 'both' | 'desktop' | 'phone' | 'night' | 'none' };
+
+/**
+ * A release of the kits given, the first the default unless another is named: each with its own Home cover on both
+ * screens and a full-page desktop render (`both`), or a desktop cover and render alone (`desktop`), a phone cover alone
+ * (`phone`), only a render in Night (`night`), or no picture at all (`none`).
+ */
+const kitsRelease = (themeId: string, kits: Kit[], defaultKit = kits[0].id): CatalogueRelease => {
+  const picture = (kit: string, viewport: 'desktop' | 'phone', folder = 'covers', variation?: string) => ({
+    kit, page: 'home', viewport, ...(variation ? { variation } : {}),
+    url: `https://themes.siteorigin.com/${folder}/${themeId}-${kit}-${viewport}${variation ? `-${variation}` : ''}.webp`,
+    width: viewport === 'desktop' ? 2560 : 780, height: viewport === 'desktop' ? 1600 : 1688, alt: `${kit} ${viewport}`
+  });
+  const has = (k: Kit, ...kinds: string[]) => kinds.includes(k.pictures ?? 'both');
+  return {
+    version: '1.0.0', digest: themeId, status: 'listed',
+    archive: { url: `https://themes.siteorigin.com/releases/${themeId}/1.0.0/${themeId}.sopack`, size: 2_000_000, sha256: themeId },
+    offers: {
+      siteKits: kits.map((k) => ({ id: k.id, name: k.name, home: 'home', siteTypes: k.types ?? ['business'], tags: k.tags ?? [] })),
+      defaultKit,
+      styleVariations: [{ id: 'night', name: 'Night', swatches: [] }],
+      covers: kits.flatMap((k) => [
+        ...(has(k, 'both', 'desktop') ? [picture(k.id, 'desktop')] : []),
+        ...(has(k, 'both', 'phone') ? [picture(k.id, 'phone')] : [])
+      ]),
+      renders: kits.flatMap((k) => [
+        ...(has(k, 'both', 'desktop') ? [picture(k.id, 'desktop', 'renders')] : []),
+        ...(has(k, 'night') ? [picture(k.id, 'desktop', 'renders', 'night')] : [])
+      ])
+    }
+  } as unknown as CatalogueRelease;
+};
+
+/** The page as the Worker serves it, opened in Chromium with every picture answered by a blank one and recorded. */
+async function openGallery(browser: Browser, data: CatalogueIndex, viewport: { width: number; height: number }) {
+  const origin = 'https://themes.siteorigin.com';
+  vi.stubGlobal('fetch', async () => Response.json(signed(data)));
+  const response = await worker.fetch(new Request(origin));
+  const body = await response.text();
+  const page = await browser.newPage({ viewport, hasTouch: viewport.width < 900 });
+  const errors: string[] = [];
+  const pictures: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.route('**/*', (route) => {
+    if (route.request().url() === origin + '/') return route.fulfill({ body, headers: Object.fromEntries(response.headers) });
+    pictures.push(route.request().url().slice(origin.length));
+    return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' });
+  });
+  await page.goto(origin);
+  return { page, errors, pictures };
+}
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -109,10 +191,41 @@ describe('the catalogue home page', () => {
     expect(html).toContain('full-640.webp 640w, https://themes.siteorigin.com/renders/full-1280.webp 1280w, https://themes.siteorigin.com/renders/full.webp 2560w');
     expect(html).toContain('&quot;srcset&quot;:&quot;https://themes.siteorigin.com/covers/night.webp 1280w&quot;');
     expect(html).toContain(
-      '<img id="picture" alt="" data-desktop-sizes="(max-width: 899px) 94vw, min(calc(90.24vw - 300.8px), 1353.6px)" data-phone-sizes="min(390px, 94vw)">'
+      '<img id="picture" alt="" aria-describedby="ends" data-desktop-sizes="(max-width: 899px) 94vw, min(calc(90.24vw - 300.8px), 1353.6px)" data-phone-sizes="min(390px, 94vw)">'
     );
     // A URL keeps to one candidate.
     expect(srcset({ url: 'https://x.test/a b,c.webp', width: 10 })).toBe('https://x.test/a%20b%2Cc.webp 10w');
+  });
+
+  it('says how much of its page each preview shows, from the published alt text and never the picture’s height', () => {
+    const html = renderPage(index([theme({ releases: [extents()] })]));
+    const data = (html.match(/data-kits="([^"]*)"/)![1]).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+    const kits = JSON.parse(data) as { name: string; styles: { name: string; desktop?: { src: string; alt: string; extent?: string }; phone?: { src: string; alt: string; extent?: string } }[] }[];
+    const [business, journal] = kits;
+    const [own, night] = business.styles;
+    // The top of a longer page, and a whole page, whatever their heights: each keeps the alt text that says which.
+    expect(own.phone).toMatchObject({ extent: 'cut', alt: 'Foundation: the top part of the Start page of its Business site kit, on a phone.' });
+    expect(own.desktop).toMatchObject({ extent: 'whole', src: 'https://themes.siteorigin.com/renders/whole.webp' });
+    // In another style, its Home read by key, not as the kit's first page; a cover stands in where there is no render.
+    expect(night.desktop).toMatchObject({ extent: 'whole', src: 'https://themes.siteorigin.com/renders/night.webp' });
+    expect(night.phone).toMatchObject({ extent: 'cover', src: 'https://themes.siteorigin.com/covers/night-phone.webp' });
+    // A render that says neither is claimed to be neither, and keeps its alt.
+    expect(journal.styles[0].phone!.alt).toBe('Journal on a phone');
+    expect(journal.styles[0].phone!.extent).toBeUndefined();
+    expect(journal.styles[0].desktop).toMatchObject({ extent: 'cover' });
+    expect(journal.styles[1].desktop).toMatchObject({ extent: 'cover', src: 'https://themes.siteorigin.com/covers/journal-night.webp' });
+    // The whole stem is read, so a page, kit or theme named with either phrase changes nothing.
+    const names = { theme: 'Foundation', page: 'The whole story', kit: 'Journal' };
+    expect(renderExtent('Foundation: the top part of the The whole story page of its Journal site kit, on a phone.', names)).toBe('cut');
+    expect(renderExtent('Foundation: the whole The whole story page of its Journal site kit, on a phone.', names)).toBe('whole');
+    const tricky = { theme: 'Notes', page: 'Notes: the top part of the story', kit: 'Journal' };
+    expect(renderExtent('Notes: the whole Notes: the top part of the story page of its Journal site kit, at desktop width.', tricky)).toBe('whole');
+    const start = { theme: 'Foundation', page: 'Start', kit: 'Business' };
+    expect(renderExtent('Foundation: the top part of the Start page of its Business site kit in its Night style, on a phone.', start)).toBe('cut');
+    expect(renderExtent('Renamed: the whole Start page of its Business site kit, on a phone.', start)).toBeUndefined();
+    expect(renderExtent('Foundation: the top part of the About page of its Business site kit, on a phone.', start)).toBeUndefined();
+    expect(renderExtent('Foundation: the top part of the Start page of its Journal site kit, on a phone.', start)).toBeUndefined();
+    expect(renderExtent('', names)).toBeUndefined();
   });
 
   it('gives each published theme, and no other, a rating on the 0–10 scale and a launch date that is an instant', () => {
@@ -236,7 +349,7 @@ describe('the catalogue home page', () => {
         return page;
       };
       const plain = await openPage(false);
-      expect(await plain.locator('search:visible, #toggle:visible, .devices:visible').count()).toBe(0);
+      expect(await plain.locator('search:visible, #toggle:visible, .devices:visible, .views:visible, .kit').count()).toBe(0);
       expect(await plain.locator('.theme summary').isVisible()).toBe(true);
       expect(await plain.getByRole('link', { name: 'Download Foundation' }).isVisible()).toBe(true);
       await plain.close();
@@ -284,14 +397,317 @@ describe('the catalogue home page', () => {
     }
   }, 30_000);
 
+  it.skipIf(!existsSync(chromium.executablePath()))('tells a visitor when a preview ends before its page does, and only for the picture shown', async () => {
+    const origin = 'https://themes.siteorigin.com';
+    vi.stubGlobal('fetch', async () => Response.json(signed(index([theme({ releases: [extents()] })]))));
+    const response = await worker.fetch(new Request(origin));
+    const body = await response.text();
+    const browser = await chromium.launch();
+    try {
+      const errors: string[] = [];
+      const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
+      page.on('pageerror', (e) => errors.push(e.message));
+      // Pictures answer at once unless held, and fail when listed in `broken`.
+      const held = new Set<string>();
+      const waiting = new Map<string, () => void>();
+      const broken = new Set<string>();
+      /** Lets a held picture's response go, once its request has come. */
+      const release = async (name: string) => {
+        await expect.poll(() => waiting.has(name)).toBe(true);
+        held.delete(name);
+        waiting.get(name)!();
+        waiting.delete(name);
+      };
+      await page.route('**/*', async (route) => {
+        const url = route.request().url();
+        if (url === origin + '/') return route.fulfill({ body, headers: Object.fromEntries(response.headers) });
+        const name = new URL(url).pathname;
+        if (held.has(name)) await new Promise<void>((go) => waiting.set(name, go));
+        if (broken.has(name)) return route.fulfill({ status: 404, body: '' });
+        return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' });
+      });
+      await page.goto(origin);
+      const picture = page.locator('#picture');
+      const notice = page.locator('#ends');
+      const status = page.getByRole('status');
+      const cut = 'Preview ends here. The page continues.';
+      const first = 'This preview shows only the first screen.';
+      /** Nothing is said under the picture, and nothing is left in its description. */
+      const silent = async () => {
+        expect(await notice.isHidden()).toBe(true);
+        expect(await notice.textContent()).toBe('');
+      };
+      const loading = async () => {
+        await expect.poll(() => status.textContent()).toBe('Loading preview…');
+        expect(await picture.isHidden()).toBe(true);
+        await silent();
+      };
+      const shows = async (src: string, words: string | null) => {
+        await expect.poll(() => picture.isVisible()).toBe(true);
+        expect(await picture.getAttribute('src')).toBe(origin + src);
+        expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+        expect(await status.textContent()).toBe('');
+        if (words === null) await silent();
+        else {
+          expect(await notice.isVisible()).toBe(true);
+          expect(await notice.textContent()).toBe(words);
+        }
+      };
+      const screen = (name: 'Desktop' | 'Mobile') => page.getByRole('dialog').getByLabel(name).check();
+
+      // A phone preview of a page longer than its render: the notice under it, as its description, and its own alt.
+      await page.getByRole('radio', { name: 'Mobile' }).first().check({ force: true });
+      held.add('/renders/cut.webp');
+      await page.getByRole('link', { name: 'Preview Foundation' }).click();
+      expect(await page.locator('#kit').inputValue()).toBe('Business');
+      await loading();
+      await release('/renders/cut.webp');
+      await shows('/renders/cut.webp', cut);
+      expect(await picture.getAttribute('alt')).toBe('Foundation: the top part of the Start page of its Business site kit, on a phone.');
+      expect(await picture.getAttribute('class')).toContain('cut');
+      expect(await page.getByRole('img', { description: cut }).count()).toBe(1);
+
+      // The whole page at desktop width, in an image of its own: the notice goes as soon as the choice changes.
+      const retired = (await picture.elementHandle())!;
+      held.add('/renders/whole.webp');
+      await screen('Desktop');
+      await loading();
+      expect(await retired.evaluate((img) => img.isConnected)).toBe(false);
+      // A late load or error of the picture it replaced, while this one still loads, says nothing of this one.
+      await retired.evaluate((img) => img.dispatchEvent(new Event('load')));
+      await loading();
+      await retired.evaluate((img) => img.dispatchEvent(new Event('error')));
+      await loading();
+      await release('/renders/whole.webp');
+      await shows('/renders/whole.webp', null);
+      expect(await picture.getAttribute('class')).not.toContain('cut');
+      expect(await picture.getAttribute('alt')).toBe('Foundation: the whole Start page of its Business site kit, at desktop width.');
+
+      // On a phone from style to style: cut, a cover alone, cut again; then the other style's whole page at desktop width.
+      await screen('Mobile');
+      await shows('/renders/cut.webp', cut);
+      await page.locator('#style').selectOption({ label: 'Night' });
+      await shows('/covers/night-phone.webp', first);
+      expect(await picture.getAttribute('class')).not.toContain('cut');
+      await page.locator('#style').selectOption({ label: 'Default' });
+      await shows('/renders/cut.webp', cut);
+      await page.locator('#style').selectOption({ label: 'Night' });
+      await screen('Desktop');
+      await shows('/renders/night.webp', null);
+
+      // Another kit: its Home's cover alone, then on a phone a render that says neither, of which nothing is claimed.
+      await page.locator('#kit').selectOption({ label: 'Journal' });
+      await shows('/covers/journal.webp', first);
+      await screen('Mobile');
+      await shows('/renders/journal-phone.webp', null);
+      expect(await picture.getAttribute('alt')).toBe('Journal on a phone');
+
+      // A picture shown, then failing (another width of it, say): its notice goes with it.
+      await screen('Desktop');
+      await shows('/covers/journal.webp', first);
+      await picture.evaluate((img) => img.dispatchEvent(new Event('error')));
+      expect(await status.textContent()).toBe('This preview is unavailable.');
+      expect(await picture.isHidden()).toBe(true);
+      await silent();
+      // A picture that never arrives.
+      broken.add('/covers/journal-night.webp');
+      await page.locator('#style').selectOption({ label: 'Night' });
+      await expect.poll(() => status.textContent()).toBe('This preview is unavailable.');
+      expect(await picture.isHidden()).toBe(true);
+      await silent();
+
+      // Closed: nothing said, even by a load that arrives afterwards. Opened again on the phone, the cut page's notice
+      // comes back with its picture.
+      await page.locator('#kit').selectOption({ label: 'Business' });
+      await screen('Mobile');
+      await shows('/renders/cut.webp', cut);
+      const closed = (await picture.elementHandle())!;
+      await page.keyboard.press('Escape');
+      await expect.poll(() => page.getByRole('dialog').isHidden()).toBe(true);
+      await silent();
+      await closed.evaluate((img) => img.dispatchEvent(new Event('load')));
+      await silent();
+      await page.getByRole('link', { name: 'Preview Foundation' }).click();
+      await shows('/renders/cut.webp', cut);
+      expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  }, 30_000);
+
+  it.skipIf(!existsSync(chromium.executablePath()))('browses every site kit with its theme, filtered and previewed under the Worker policy', async () => {
+    const workshop = kitsRelease('workshop', [
+      { id: 'harbour', name: 'Harbour Plumbing', tags: ['plumber', 'workshop'], pictures: 'desktop' },
+      { id: 'westside', name: 'Westside Workshop', tags: ['mechanic'] },
+      { id: 'grain', name: 'Form & Grain', tags: ['joinery'], pictures: 'phone' },
+      { id: 'estates', name: 'Wills & Estates', tags: ['legal'], pictures: 'night' },
+      { id: 'learning', name: 'Clear Path Learning', types: ['community'], tags: ['tutor'], pictures: 'none' }
+    ], 'westside');
+    const data = index([
+      theme({ id: 'workshop', name: 'Workshop', rating: 8, tags: ['plumber', 'workshop', 'mechanic', 'joinery', 'legal', 'tutor'], releases: [workshop] }),
+      theme({ rating: 9, tags: ['newsletter', 'interiors'], releases: [release('1.0.0', 'a')] })
+    ]);
+    const browser = await chromium.launch();
+    try {
+      const { page, errors, pictures } = await openGallery(browser, data, { width: 360, height: 800 });
+      const heading = () => page.locator('.tools h2').textContent();
+      const kits = () => page.locator('.kit:visible h2').allTextContents();
+      const focused = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label'));
+      const renders = () => pictures.filter((p) => p.startsWith('/renders/'));
+      expect(await heading()).toBe('All themes (2)');
+      expect(await page.locator('.kit').count()).toBe(0);
+
+      // The switch is a pair of radios: the arrow key moves to the kits, which keep the themes' order and their own.
+      await page.getByRole('radio', { name: 'Themes' }).focus();
+      await page.keyboard.press('ArrowRight');
+      expect(await heading()).toBe('All site kits (7)');
+      expect(await kits()).toEqual(['Business', 'Journal', 'Westside Workshop', 'Harbour Plumbing', 'Form & Grain', 'Wills & Estates', 'Clear Path Learning']);
+      expect(await page.locator('.kit p').allTextContents()).toEqual([...Array(2).fill('Foundation theme'), ...Array(5).fill('Workshop theme')]);
+      expect(await page.locator('.theme:visible').count()).toBe(0);
+      expect(await page.locator('.kit img').evaluateAll((imgs) => imgs.map((img) => img.getAttribute('loading')))).toEqual(Array(5).fill('lazy'));
+      // On a phone the switch takes a row of its own above the heading, one card to a row, nothing wider than the screen.
+      const [views, tools, title] = await Promise.all(['.views', '.tools', '.tools h2'].map((s) => page.locator(s).boundingBox()));
+      expect(views!.width).toBe(tools!.width);
+      expect(views!.y + views!.height).toBeLessThanOrEqual(title!.y);
+      expect(await page.locator('.kits').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+      // A kit with only a phone cover shows it on Desktop too.
+      expect(await page.locator('.kit').nth(4).locator('img').evaluate((img) => [img.getAttribute('src'), img.className]))
+        .toEqual(['https://themes.siteorigin.com/covers/workshop-grain-phone.webp', 'phone']);
+      // A kit with no picture keeps its name and its theme's download, and has nothing to preview.
+      const learning = page.locator('.kit').nth(6);
+      expect(await learning.locator('div.cover').textContent()).toBe('Clear Path Learning');
+      expect(await learning.getByRole('link', { name: /^Preview/ }).count()).toBe(0);
+      expect(await learning.getByRole('link', { name: 'Download Workshop 1.0.0, 2.0 MB' }).getAttribute('href')).toBe('https://themes.siteorigin.com/releases/workshop/1.0.0/workshop.sopack');
+      // One with pictures only in another style shows its name and previews that style.
+      expect(await page.locator('.kit').nth(5).locator('a.cover b').textContent()).toBe('Wills & Estates');
+
+      // A theme-view search swaps in its first matching kit, not the default.
+      await page.getByRole('radio', { name: 'Themes' }).click();
+      await page.getByRole('searchbox').fill('plumber');
+      expect(await heading()).toBe('Results (1)');
+      expect(await page.locator('.theme:visible .cover img').getAttribute('src')).toBe('https://themes.siteorigin.com/covers/workshop-harbour-desktop.webp');
+      // Two kits of one theme match one search: the theme view shows the theme once, the kit view both.
+      await page.getByRole('searchbox').fill('workshop');
+      expect(await heading()).toBe('Results (1)');
+      await page.getByRole('radio', { name: 'Site kits' }).click();
+      expect(await heading()).toBe('Results (2)');
+      expect(await kits()).toEqual(['Westside Workshop', 'Harbour Plumbing']);
+      // The screen chosen applies to each kit that has a phone cover.
+      await page.locator('.tools').getByLabel('Mobile').check();
+      expect(await page.locator('.kit:visible .cover img').evaluateAll((imgs) => imgs.map((img) => [img.getAttribute('src'), img.className])))
+        .toEqual([['https://themes.siteorigin.com/covers/workshop-westside-phone.webp', 'phone'], ['https://themes.siteorigin.com/covers/workshop-harbour-desktop.webp', '']]);
+      // Nothing so far has fetched a render.
+      expect(renders()).toEqual([]);
+
+      // The second match opens itself, its render loading only now; focus returns to it even when it never had focus.
+      const harbour = 'Preview Harbour Plumbing, a site kit in Workshop';
+      await page.getByRole('searchbox').focus();
+      await page.getByRole('link', { name: harbour }).dispatchEvent('click');
+      const dialog = page.getByRole('dialog');
+      expect(await dialog.isVisible()).toBe(true);
+      expect(await page.locator('#kit').inputValue()).toBe('Harbour Plumbing');
+      expect(await page.locator('#picture').getAttribute('src')).toBe('https://themes.siteorigin.com/renders/workshop-harbour-desktop.webp');
+      await expect.poll(renders).toEqual(['/renders/workshop-harbour-desktop.webp']);
+      await page.keyboard.press('Escape');
+      await expect.poll(focused).toBe(harbour);
+
+      // From the keyboard a kit opens in its own style, says which theme the download installs, and takes focus back.
+      await page.getByRole('searchbox').fill('mechanic');
+      const westside = 'Preview Westside Workshop, a site kit in Workshop';
+      await page.getByRole('link', { name: westside }).focus();
+      await page.keyboard.press('Enter');
+      expect(await page.locator('#kit').inputValue()).toBe('Westside Workshop');
+      expect(await page.locator('#style').inputValue()).toBe('Default');
+      expect(await page.locator('#picture').getAttribute('src')).toBe('https://themes.siteorigin.com/covers/workshop-westside-phone.webp');
+      expect(await page.locator('#installs').textContent()).toBe('The download installs the whole Workshop theme: 5 site kits and 1 variation.');
+      const download = dialog.getByRole('link', { name: /^Download/ });
+      expect(await download.evaluate((a) => [a.getAttribute('href'), a.getAttribute('download')]))
+        .toEqual(['https://themes.siteorigin.com/releases/workshop/1.0.0/workshop.sopack', 'workshop-1.0.0.sopack']);
+      await page.keyboard.press('Escape');
+      expect(await dialog.isVisible()).toBe(false);
+      expect(await focused()).toBe(westside);
+
+      // A kit whose only pictures are in Night opens in Night, and the close button gives focus back to it.
+      await page.getByRole('searchbox').fill('legal');
+      await page.getByRole('link', { name: 'Preview Wills & Estates, a site kit in Workshop' }).click();
+      expect(await page.locator('#kit').inputValue()).toBe('Wills & Estates');
+      expect(await page.locator('#style').inputValue()).toBe('Night');
+      expect(await page.locator('#picture').getAttribute('src')).toBe('https://themes.siteorigin.com/renders/workshop-estates-desktop-night.webp');
+      await page.getByRole('button', { name: 'Close preview' }).click();
+      expect(await focused()).toBe('Preview Wills & Estates, a site kit in Workshop');
+
+      // Another theme's kit names that theme's download.
+      await page.getByRole('searchbox').fill('newsletter');
+      await page.getByRole('link', { name: 'Preview Journal, a site kit in Foundation' }).click();
+      expect(await page.locator('#installs').textContent()).toBe('The download installs the whole Foundation theme: 2 site kits and 1 variation.');
+      expect(await download.evaluate((a) => [a.getAttribute('href'), a.getAttribute('download')]))
+        .toEqual(['https://themes.siteorigin.com/releases/foundation/1.0.0/a.sopack', 'foundation-1.0.0.sopack']);
+      await page.keyboard.press('Escape');
+
+      // The site type and the search apply to the same kit: a Business kit's word with Community finds nothing.
+      await page.getByRole('searchbox').fill('');
+      await page.getByRole('button', { name: 'Filters' }).click();
+      await page.getByLabel('Community').check();
+      expect(await kits()).toEqual(['Clear Path Learning']);
+      await page.getByRole('searchbox').fill('mechanic');
+      expect(await heading()).toBe('Results (0)');
+      expect(await page.locator('.kit:visible').count()).toBe(0);
+      expect(await page.getByRole('heading', { name: 'No matching site kits' }).isVisible()).toBe(true);
+      await page.getByRole('button', { name: 'Show all site kits' }).click();
+      expect(await heading()).toBe('All site kits (7)');
+      expect(await page.getByLabel('Community').isChecked()).toBe(false);
+      expect(await page.getByRole('heading', { name: 'No matching site kits' }).isVisible()).toBe(false);
+      expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  }, 30_000);
+
+  it.skipIf(!existsSync(chromium.executablePath()))('lists a large catalogue’s kits in the themes’ order, loading covers as they come into view', async () => {
+    // Rated in reverse of the catalogue's order, each with its third kit as the default.
+    const themes = Array.from({ length: 25 }, (_, t) => theme({
+      id: `t${t}`, name: `Theme ${t}`, rating: t / 10,
+      releases: [kitsRelease(`t${t}`, Array.from({ length: 6 }, (_, k) => ({ id: `k${k}`, name: `Kit ${t}.${k}` })), 'k2')]
+    }));
+    const browser = await chromium.launch();
+    try {
+      const { page, errors, pictures } = await openGallery(browser, index(themes), { width: 1280, height: 900 });
+      const order = themes.toReversed().map((_, i) => 24 - i);
+      expect(await page.locator('.theme h2').allTextContents()).toEqual(order.map((t) => `Theme ${t}`));
+      await page.getByRole('radio', { name: 'Site kits' }).check();
+      expect(await page.locator('.tools h2').textContent()).toBe('All site kits (150)');
+      expect(await page.locator('.kit h2').allTextContents()).toEqual(order.flatMap((t) => [2, 0, 1, 3, 4, 5].map((k) => `Kit ${t}.${k}`)));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
+      expect(await page.locator('.kits').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(3);
+      // A kit cover the theme view never showed loads at the top; the last waits until it is near, and no render loads
+      // before a preview opens.
+      await expect.poll(() => pictures.includes('/covers/t24-k0-desktop.webp')).toBe(true);
+      expect(pictures).not.toContain('/covers/t0-k5-desktop.webp');
+      await page.locator('.kit').last().scrollIntoViewIfNeeded();
+      await expect.poll(() => pictures.includes('/covers/t0-k5-desktop.webp')).toBe(true);
+      expect(pictures.filter((p) => p.startsWith('/renders/'))).toEqual([]);
+      await page.getByRole('link', { name: 'Preview Kit 0.5, a site kit in Theme 0' }).click();
+      await expect.poll(() => pictures.filter((p) => p.startsWith('/renders/'))).toEqual(['/renders/t0-k5-desktop.webp']);
+      await page.keyboard.press('Escape');
+      await page.getByRole('searchbox').fill('kit 13.4');
+      expect(await page.locator('.kit:visible h2').allTextContents()).toEqual(['Kit 13.4']);
+      expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  }, 30_000);
+
   // Each place's `sizes` says how wide it really is: never narrower (a blurred picture), and never so much wider that it
   // fetches a larger width than the place needs.
   it.skipIf(!existsSync(chromium.executablePath()))('sizes each card and the preview to the place it fills', async () => {
     const origin = 'https://themes.siteorigin.com';
     const browser = await chromium.launch();
     try {
-      for (const count of [1, 3]) {
-        const data = index(['a', 'b', 'c'].slice(0, count).map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] })));
+      // One theme of two kits, three of two, and one theme of three kits: each grid sizes by its own count.
+      const trio = kitsRelease('trio', ['x', 'y', 'z'].map((id) => ({ id, name: id })));
+      for (const count of [1, 3, 'trio'] as const) {
+        const data = index(count === 'trio' ? [theme({ id: 'a', name: 'a', releases: [trio] })] : ['a', 'b', 'c'].slice(0, count).map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] })));
         const body = renderPage(data);
         for (const width of [360, 600, 800, 1000, 1280, 1600, 1800, 2000]) {
           const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -322,6 +738,18 @@ describe('the catalogue home page', () => {
           };
           near(await measure('.cover img', 'desktopSizes'), `${count}-theme card`);
           near(await measure('.cover img', 'phoneSizes', true), `${count}-theme phone card`);
+          await page.getByRole('radio', { name: 'Site kits' }).check();
+          if (width === 1280) {
+            // Each grid's columns follow its own count: one theme of three kits stands two to a row, its kits three.
+            const columns = (selector: string) => page.locator(selector).evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+            await page.getByRole('radio', { name: 'Themes' }).check();
+            expect(await columns('.themes'), `${count} themes`).toBe(count === 3 ? 3 : 2);
+            await page.getByRole('radio', { name: 'Site kits' }).check();
+            expect(await columns('.kits'), `${count} kits`).toBe(count === 1 ? 2 : 3);
+          }
+          near(await measure('.kit .cover img', 'desktopSizes'), `${count}-theme kit card`);
+          near(await measure('.kit .cover img', 'phoneSizes', true), `${count}-theme phone kit card`);
+          await page.getByRole('radio', { name: 'Themes' }).check();
           if (count === 1) {
             await page.getByRole('link', { name: 'Preview a' }).click();
             await page.locator('#picture').evaluate((img: HTMLImageElement) => { img.hidden = false; img.classList.remove('phone'); });

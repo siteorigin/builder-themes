@@ -30,6 +30,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
+	// What the weekly times say when a message is left empty: a rule holds whatever its words.
+	const CLOSED_DAY = 'That day is closed. Please choose another day.';
+	const UNOFFERED_TIME = 'That time is not offered on the day you chose. That day, choose from: {times}.';
+
 	let {
 		eyebrow = 'Catering and private dining',
 		heading = 'Tell us about your event',
@@ -46,6 +50,11 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		weeklyTimes = '',
+		weeklyDate = 'date',
+		weeklyChoice = 'time',
+		closedDayMessage = CLOSED_DAY,
+		unofferedTimeMessage = UNOFFERED_TIME,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -274,7 +283,7 @@
 		// A group of checkboxes is answered by any one of them. The browser would require every box, so none is marked
 		// required and the form checks the group, in the page's own words.
 		if (fields?.[i]?.type === 'checkboxes') return fields[i].required && control && !control.closest('fieldset').querySelector(':checked') ? text().formChooseSome : '';
-		return control && !control.validity.valid ? control.validationMessage : '';
+		return control && !control.validity.valid ? control.validationMessage : scheduleProblem(form, i);
 	}
 	// A date field's earliest and latest dates, and a number field's least and greatest numbers, as the browser's own
 	// min and max, which it checks with JavaScript or without. A limit that is not a date or a number is left out, and so
@@ -303,6 +312,121 @@
 		return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n, k) => String(n).padStart(k ? 2 : 4, '0')).join('-');
 	}
 
+	/**
+	 * The weekly times: which of a question's choices are offered on which days of the week, one rule a line, the days
+	 * then the choice, such as "Sat, Sun | 12 noon" or "Tuesday to Saturday | 9 pm". A rule names a choice by the value it
+	 * is sent as, or else by its label. They hold the date field and the single choice (a dropdown or radio buttons) named
+	 * by weeklyDate and weeklyChoice, by field name: a day with no choice offered is closed, and a choice is refused on a
+	 * day no rule gives it. A choice no rule names, or a rule whose days cannot be read, is offered on no day, so a
+	 * mistake shows as a refusal rather than letting a closed day through, and rules naming a field the form lacks say so
+	 * under the form. The answers are checked as they change, again when a draft is given back, and when the form is sent.
+	 * Without JavaScript the published hours are the guide.
+	 */
+	const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+	// A day of the week by its name or at least its first three letters (Mon, Tues, Thursday), or -1.
+	function weekdayNamed(word) {
+		const name = String(word).trim().toLowerCase().replace(/\.$/, '');
+		return name.length < 3 ? -1 : WEEKDAYS.findIndex((day) => day.startsWith(name));
+	}
+	// The days a rule's list names: days, runs of days (Tue to Sat, Fri-Sun, which may wrap past Sunday), weekdays,
+	// weekends and every day. None when any part names no day, or a run lacks an end.
+	function daysNamed(text) {
+		const days = new Set();
+		for (const part of String(text).split(/,\s*(?:and\b|&)?|\band\b|&/i)) {
+			const words = part.trim().toLowerCase();
+			if (!words) return new Set();
+			if (/^(?:every ?day|daily|all week)$/.test(words)) WEEKDAYS.forEach((_, n) => days.add(n));
+			else if (/^weekdays?$/.test(words)) [1, 2, 3, 4, 5].forEach((n) => days.add(n));
+			else if (/^weekends?$/.test(words)) [0, 6].forEach((n) => days.add(n));
+			else {
+				const run = words.split(/\s*(?:-|–|—|\bto\b|\bthrough\b|\buntil\b)\s*/);
+				const [from, to] = [weekdayNamed(run[0]), weekdayNamed(run[run.length - 1])];
+				if (run.length > 2 || from < 0 || to < 0) return new Set();
+				for (let n = from; ; n = (n + 1) % 7) {
+					days.add(n);
+					if (n === to) break;
+				}
+			}
+		}
+		return days;
+	}
+	// Each named choice's days, by its name in lower case.
+	const weekly = $derived.by(() => {
+		const rules = new Map();
+		for (const line of String(weeklyTimes ?? '').split('\n')) {
+			const cut = line.indexOf('|');
+			const choice = line.slice(cut + 1).trim().toLowerCase();
+			if (cut < 0 || !choice) continue;
+			rules.set(choice, new Set([...(rules.get(choice) ?? []), ...daysNamed(line.slice(0, cut))]));
+		}
+		return rules;
+	});
+	const daysOf = (choice) => weekly.get(choice.value.trim().toLowerCase()) ?? weekly.get(choice.label.trim().toLowerCase());
+	// The date and the single choice the weekly times hold, by position; null while there are no rules, and broken while
+	// they name a field the form lacks.
+	const schedule = $derived.by(() => {
+		if (!String(weeklyTimes ?? '').trim()) return null;
+		const at = (wanted, types) => {
+			const key = /[\p{L}\p{N}_]/u.test(String(wanted ?? '')) && fieldName({ name: wanted }, 0);
+			return key ? (fields ?? []).findIndex((field, i) => types.includes(field?.type) && fieldName(field, i) === key) : -1;
+		};
+		const [day, time] = [at(weeklyDate, ['date']), at(weeklyChoice, ['select', 'choice'])];
+		return day < 0 || time < 0 ? { broken: true } : { day, time };
+	});
+	// The day of the week of a date as a date field writes it (2027-01-24), on the calendar rather than at a moment, so
+	// no time zone moves it; -1 for anything else.
+	function weekdayOf(value) {
+		const parts = /^(\d{4,6})-(\d{2})-(\d{2})$/.exec(String(value));
+		if (!parts) return -1;
+		const [year, month, date] = parts.slice(1).map(Number);
+		const day = new Date(0);
+		day.setUTCFullYear(year, month - 1, date);
+		return day.getUTCMonth() === month - 1 && day.getUTCDate() === date ? day.getUTCDay() : -1;
+	}
+	// What the weekly times find wrong with the day or the choice they hold, or '' when nothing is. An empty answer is
+	// the browser's to judge.
+	function scheduleProblem(form, i) {
+		if (!schedule || schedule.broken || (i !== schedule.day && i !== schedule.time)) return '';
+		const weekday = weekdayOf(controlOf(form, schedule.day)?.value ?? '');
+		if (weekday < 0) return '';
+		const offered = choicesOf(fields[schedule.time]).filter((choice) => daysOf(choice)?.has(weekday));
+		if (i === schedule.day) return offered.length ? '' : has(closedDayMessage) ? closedDayMessage : CLOSED_DAY;
+		const control = controlOf(form, i);
+		const value = control?.type === 'radio' ? (control.closest('fieldset')?.querySelector(':checked')?.value ?? '') : (control?.value ?? '');
+		if (!value || !offered.length || offered.some((choice) => choice.value === value)) return '';
+		return fill(has(unofferedTimeMessage) ? unofferedTimeMessage : UNOFFERED_TIME, { times: offered.map((choice) => choice.label).join(', ') });
+	}
+	// The day or the choice changed, or was given back: each of the two says at once what is wrong with it once the
+	// weekly times find something (the browser's own word first, as when it is sent), and a problem it had goes once its
+	// answer is right. A question still to answer is not called missing yet. What newly went wrong is read out, since
+	// the visitor may be on the other of the two.
+	let scheduleNote = $state('');
+	function rescheduled(form) {
+		if (!schedule || schedule.broken || !form) return;
+		const said = [];
+		for (const j of [schedule.day, schedule.time]) {
+			const problem = scheduleProblem(form, j) && problemOf(form, j);
+			if (problem) {
+				if (problems[j] !== problem) said.push(problem);
+				problems[j] = problem;
+			} else if (problems[j]) {
+				const now = problemOf(form, j);
+				if (now) problems[j] = now;
+				else delete problems[j];
+			}
+		}
+		scheduleNote = said.join(' ');
+	}
+	// A draft given back on Back or Forward, or on arriving at the page again, sets the answers with no event; they are
+	// read once it has, in the next frame.
+	let rereading = 0;
+	function reread() {
+		cancelAnimationFrame(rereading);
+		rereading = requestAnimationFrame(() => schedule && !schedule.broken && rescheduled(document.getElementById(uid + '-' + schedule.day)?.form));
+	}
+	afterNavigate(reread);
+	$effect(() => () => cancelAnimationFrame(rereading));
+
 	// The line under a visible field's control that says what it takes ("Weekdays only"), or '' for none.
 	const hintOf = (field) => (isHidden(field) ? '' : String(field?.hint ?? '').trim());
 	// The ids of what describes a field's control: its hint, then what is wrong with it.
@@ -312,11 +436,83 @@
 	// that was wrong keeps saying what is wrong with it now, and loses its message as soon as its answer is right.
 	function edited(i, event) {
 		if (status === 'sent' || status === 'error') status = 'idle';
+		if (schedule && !schedule.broken && (i === schedule.day || i === schedule.time)) rescheduled(event.currentTarget.form);
 		if (!problems[i]) return;
 		const problem = problemOf(event.currentTarget.form, i);
 		if (problem) problems[i] = problem;
 		else delete problems[i];
 	}
+
+	// A closed dropdown shows its answer on one line. An answer too long for it is written out in full under it, so the
+	// visitor reads what they chose without opening it again; screen readers hear it from the dropdown itself.
+	let chosen = $state({});
+	// What sets the width of a line of text, copied from a dropdown to a hidden line of its answer to measure it.
+	const TYPE = ['font-family', 'font-size', 'font-style', 'font-weight', 'font-stretch', 'font-variant', 'font-feature-settings', 'font-variation-settings', 'font-kerning', 'font-size-adjust', 'letter-spacing', 'word-spacing', 'text-transform', 'direction'];
+	// Whether a choice's label is wider than the closed dropdown's room for it, in the dropdown's own type and language,
+	// in layout pixels (a scaled form scales both alike). The browser keeps a few pixels of its own inside the padding,
+	// and more for an arrow it draws itself (Safari's dropdowns, or forced colours), so a label within them of the edge
+	// counts as cut short too. A dropdown the theme draws that grows with its answer (field-sizing: content) holds just
+	// its answer, so only a label wider than that is cut short.
+	function cutShort(select, label) {
+		if (!select.getClientRects().length) return false;
+		const style = getComputedStyle(select);
+		const line = document.createElement('span');
+		for (const name of TYPE) line.style.setProperty(name, style.getPropertyValue(name));
+		line.style.cssText += '; position: absolute; inset-block-start: 0; inset-inline-start: 0; visibility: hidden; white-space: pre;';
+		line.textContent = label;
+		select.after(line);
+		const width = line.offsetWidth;
+		line.remove();
+		const kept = style.appearance && style.appearance !== 'none' ? 36 : style.getPropertyValue('field-sizing') === 'content' ? -2 : 6;
+		return width > select.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd) - kept;
+	}
+	// Reads a dropdown's answer again whenever it may have changed or lost room: a choice, the form cleared, its choices
+	// edited, a new width, a font arriving, and an answer given back by the draft keeper (which picks it with no event)
+	// on Back or Forward or on arriving at the page again, which happens after afterNavigate and before the next frame.
+	const readers = new Set();
+	afterNavigate(() => readers.forEach((read) => read()));
+	const readBack = (i) => (select) => {
+		let frame = 0;
+		let gone = false;
+		const read = () => {
+			if (gone) return;
+			const option = select.selectedOptions[0];
+			const label = option?.value ? option.label.trim() : '';
+			const shown = label && cutShort(select, label) ? label : '';
+			if (chosen[i] !== shown) chosen[i] = shown;
+		};
+		const later = () => {
+			cancelAnimationFrame(frame);
+			if (!gone) frame = requestAnimationFrame(read);
+		};
+		const sized = new ResizeObserver(later);
+		const edits = new MutationObserver(later);
+		const form = select.form;
+		const fonts = document.fonts;
+		sized.observe(select);
+		edits.observe(select, { childList: true, subtree: true, characterData: true });
+		select.addEventListener('change', read);
+		form?.addEventListener('reset', later);
+		window.addEventListener('pageshow', later);
+		window.addEventListener('popstate', later);
+		fonts?.addEventListener?.('loadingdone', later);
+		fonts?.ready?.then(later);
+		readers.add(later);
+		later();
+		return () => {
+			gone = true;
+			cancelAnimationFrame(frame);
+			sized.disconnect();
+			edits.disconnect();
+			select.removeEventListener('change', read);
+			form?.removeEventListener('reset', later);
+			window.removeEventListener('pageshow', later);
+			window.removeEventListener('popstate', later);
+			fonts?.removeEventListener?.('loadingdone', later);
+			readers.delete(later);
+			delete chosen[i];
+		};
+	};
 
 	// An email address pasted with a space at either end would fail the browser's check, so the field drops it when
 	// the visitor moves on. Only the ends: the address's own case and characters are left as typed.
@@ -467,6 +663,7 @@
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			oninput={(event) => edited(i, event)}
+			{@attach readBack(i)}
 		>
 			<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
 			<option value="">{field.placeholder || text().formChoose}</option>
@@ -474,6 +671,7 @@
 				<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
 			{/each}
 		</select>
+		{#if chosen[i]}<span class="so-form__chosen" aria-hidden="true">{chosen[i]}</span>{/if}
 	{:else if field.type === 'file'}
 		<input
 			class={['so-form__control', so_o?.field]}
@@ -515,6 +713,9 @@
 	{/if}
 {/snippet}
 
+<!-- A draft given back on Back or Forward has its answers checked against the weekly times again. -->
+<svelte:window onpageshow={reread} onpopstate={reread} />
+
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', bare && 'so-form__inner--bare', so_o?.container]}>
 		{#if !bare}
@@ -540,6 +741,10 @@
 		     send yet is read before its questions; the stylesheet shows how sending goes under the form, by the button. -->
 		<div class="so-form__messages">
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+			<!-- Weekly times that name a date or a question the form lacks hold nothing, and say so to the site's owner. -->
+			{#if schedule?.broken}<p class="so-form__status so-form__status--setup">The weekly times name a date or a question this form doesn’t have, so they aren’t checked.</p>{/if}
+			<!-- What the weekly times newly find wrong with the day or the choice, read out wherever the visitor is. -->
+			<p class="so-visually-hidden" aria-live="polite">{scheduleNote}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{has(errorMessage) ? errorMessage : text().formFailed}{/if}</p>
 		</div>
 		<form
@@ -578,7 +783,7 @@
 					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
-					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-required={field.type === 'choice' && field.required ? 'true' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 						<legend class={['so-form__label', so_o?.label]}>{@render fieldLabel(field, i)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
 							<label class="so-form__option">
@@ -952,6 +1157,14 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--form-quiet);
 	}
+	/* The whole of an answer its dropdown cuts short: the answer itself, in the field's ink, set as the line under it. */
+	.so-form__chosen {
+		display: block;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--form-ink);
+		overflow-wrap: anywhere;
+	}
 	.so-form__error {
 		margin: 0;
 		font-size: var(--so-text-small-size);
@@ -1172,7 +1385,7 @@
 		min-block-size: 5rem;
 		font: inherit;
 	}
-	:where(:is(.so-form--layout-reservation, .so-form--layout-table) .so-form__field) > :is(.so-form__hint, .so-form__error) {
+	:where(:is(.so-form--layout-reservation, .so-form--layout-table) .so-form__field) > :is(.so-form__chosen, .so-form__hint, .so-form__error) {
 		padding: 0 var(--so-space-md) var(--so-space-sm);
 	}
 	:where(.so-form--layout-reservation, .so-form--layout-table) .so-form__choices {

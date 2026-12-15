@@ -93,7 +93,7 @@ themes/
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
 scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
-catalogue/featured.json   the designs Studio leads with, in order
+catalogue/featured.json   the designs Studio leads with, in order (FEATURED.md: why)
 catalogue/editorial.json  each published theme's rating (editorial priority) and launch date, for the signed index
 catalogue/site/           the Cloudflare Worker that serves the gallery and the readable catalogue
 catalogue/revoked.json    withdrawn releases
@@ -166,9 +166,13 @@ npm run showcase                       # a whole site from a theme (Foundation b
 npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes' sections between the site theme's own
 node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
+npm run outlines -- --theme <id> --component <componentId>   # each case read as its outline says (docs/SVELTE.md)
+npm run copy-check -- --theme <id> [--component <componentId>]   # its declared copy read against its Svelte (docs/SVELTE.md)
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
+npm run run-state -- show <id>         # a new-theme run's step and gate; also start, next, score, audit, packet (SKILL.md "Run state")
 npm run kit-pictures -- --only <id>    # its kit covers and full-length captures drawn as a release draws them, nothing signed
+npm run test:kit-websites              # proof that a kit which does not build as a website stops a release (real builds)
 npm run sopack                         # every published theme's signed .sopack, covers and release record, in dist/sopack/
 npm run sopack -- --only foundation --reproducible   # one of them, built twice and compared
 npm run catalogue -- --releases <dir> --current <index.json>   # the next catalogue index from a release run's output, test-signed
@@ -185,10 +189,13 @@ base>`) and run those files (`npx vitest run <files>`), never the whole suite fo
 and `npm run build:fast`. The whole suite (`npm test`) is for the stabilization pass after merging and a release.
 
 [PR CI](.github/workflows/ci.yml) runs on Linux with Node 24 and the pinned Studio. `Check` runs
-`npm run typecheck`, `npm test` and `npm run build:fast`. `Kit pictures` draws unsigned covers and
-full-length captures for [affected published themes](shared/theme-reach.ts), split into
-[whole kits](scripts/kit-picture-themes.ts). It draws nothing when none are affected. Inspect the
-theme, kit, page, style and screen in each failure. [Reproduce a picture job](docs/IMAGES.md#check-the-catalogue-pictures)
+`npm run typecheck`, `npm test`, [owner edits to another theme's component](tests/owner-edits.test.ts) and
+[Foundation's submenu on a plain HTML page](tests/foundation-plain-submenu.test.ts) in the Chromium it installs for
+them (so they fail there rather than skip) and `npm run build:fast`. `Kit pictures` draws
+unsigned covers and full-length captures for [affected published themes](shared/theme-reach.ts), split into
+[whole kits](scripts/kit-picture-themes.ts), and builds each of those kits as a website. It draws nothing when none
+are affected. Inspect the theme, kit, page, style and screen in a picture's failure, and the theme, kit, stage and
+compiler error in a website's. [Reproduce a picture job](docs/IMAGES.md#check-the-catalogue-pictures)
 before the release.
 
 ## Making a theme
@@ -227,6 +234,14 @@ and page layouts it asks a site's theme for by name (`layout.section` with a `co
 `contact`, `pricing` and `faq` layouts), each in the shape Studio writes into it. `tests/ship-readiness.test.ts`
 holds every published theme, and both releases committed to Studio, to them and names what a theme lacks.
 
+Studio lets a live session's Copy Editor change what a signed release's `copyFields` declare, so each published
+theme's declared copy is read against its components' Svelte by the pinned Studio's own analysis
+(`shared/copy-check.ts`, `npm run copy-check`). A field that names an element or a destination is never copy. Any
+other use the analysis cannot show to be copy is recorded as read in `themes/<id>/copy-review.json`, bound to the
+component's source, or the markup or declaration changes ([SVELTE](docs/SVELTE.md)). The first report's unread
+fields still qualify, frozen in `shared/copy-first-report.json` and pinned by its digest, each only in the source it
+was found in; nothing joins them. `tests/copy-fields.test.ts` and `npm run sopack` refuse what is left over.
+
 ## Publishing a theme
 
 Move the theme's line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/index.ts`). `npm test` then holds it
@@ -260,6 +275,15 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   in, and put through Studio's index parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
   page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
   captures in the kit's own style.
+
+Before a release is recorded as built, each of its site kits is built as the production website Studio's Export files
+builds (`shared/kit-websites.ts`): made as New project makes it, with its own style, examples, fonts and sample pictures
+(a shop from its sample products, offline, the template's store rule allowing only their addresses as pages it does
+not make), its generated files built by the pinned Studio's SvelteKit template with that template's locked packages
+(installed once from its lockfile, with network) and stock production settings, and every public page found in the
+result, with none of the editor's markup. A kit that
+does not build stops the release, named by theme, kit, stage and the compiler's error; pull request CI builds the kits
+of each shard it draws the same way.
 
 A published theme's release can attest components as rendering the same without JavaScript, which a Studio honours
 from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).
@@ -299,10 +323,10 @@ catalogue` (scripts/catalogue.ts, shared/catalogue.ts) builds the next index fro
 releases, each checked from its own archive (size, SHA-256, manifest digest, signature) and described from its own
 `pack.json` and the covers and captures beside it, and signs it with the catalogue key (`SOPACK_CATALOGUE_KEY`, read out of the environment
 before anything else loads, as the release key is). The rules: the index lists each theme's current release alone, so a new
-release replaces the one before it; a version is published once and versions only rise, so the same release at the
+release replaces the one before it, which stays in the index archived for the projects made with it (below); a version is published once and versions only rise, so the same release at the
 same version is left as it is, and another release at that version, or an older version, is refused (every app that
 saw a version remembers its digest and refuses an index that names it again as anything else, so a version is never
-overwritten: release the next one); revocations come only from `catalogue/revoked.json`, a reviewed change (a release no longer listed is
+overwritten: release the next one); revocations come only from `catalogue/revoked.json`, a reviewed change (a release the index no longer names is
 named by its manifest digest), and are never dropped; the sequence always rises. A release the index already lists at the same digest gains the content counts and
 full-length captures it lacks (re-indexed), and keeps everything else as first published. Each theme carries its
 `rating` and its launch date (`firstPublishedAt`) from `catalogue/editorial.json`, and each kit when it first appeared
@@ -321,9 +345,25 @@ width of a picture at its own address, only where nothing is, immutable and cach
 written, and the index last, only once every one is served as uploaded and only over the index it was built from
 (If-Match), cached for a minute. The renewal, which writes the index alone, uses scripts/catalogue-upload.sh. A daily
 sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, covers and renders (any width) the
-index no longer names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
-weekly renewal never moves), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
+index no longer names, 14 days after the release that stopped naming them (counted from the index's newest `publishedAt`, which the
+weekly renewal never moves): a replaced release's pictures and a withdrawn release's archive, so the bucket holds each
+theme's current release, the archives of the releases it keeps archived, and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
+
+**A replaced release stays recoverable** (#280). A project's theme lock pins the exact release it was made with (its
+manifest digest), and its pages are generated from that release's base CSS, fonts and defaults. So the release a new
+one replaces stays in the index as `archived` (`archivedRelease`, shared/catalogue.ts): Studio never offers it to a new
+project, and downloads it only for a project that pins it (Studio's `releaseForPin`), on a computer that never had it
+or beside a newer release installed there. It keeps its archive, manifest digest, publish date and compatibility as
+first published and offers nothing, so none of its kits or pictures reach any app's first download (#232); the sweep
+deletes its covers and captures and keeps its archive. Published again, it is left as it is. A Studio it doesn't run in
+is offered the current release instead. A withdrawn release is never kept archived: Studio refuses it once its
+revocation is published (a publish carries it, a renewal never adds one), and once a newer release has replaced it,
+the next run that adds a release, of any theme, takes it out of the index; the sweep deletes its archive 14 days after
+the index's newest publish. **The supported recovery period** is at least 730 days after the release that replaced it; nothing ages an
+archived release out yet. **Storage:** each archived release keeps its archive in the bucket (6 to 30 MB a release
+today) and about 700 bytes of the signed index. Studio holds a theme to 500 releases and the signed index to 16 MiB,
+and a publish stops rather than sign more. Releases replaced before this rule are not restored.
 
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
 The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release, each picture through

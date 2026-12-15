@@ -11,7 +11,8 @@
 	 *
 	 * Cover sets the story as the issue's own cover opened out: the whole section in the brand color, the issue line and
 	 * its title across the top, the headline as large as the page allows, and a drawing running edge to edge along the
-	 * foot (the story's picture, where no drawing is given).
+	 * foot (the story's picture, where no drawing is given). The title in the strap is plain text by default (the
+	 * heading level's Plain text, the Cover's own default), so a cover never reads as a second story under the lead.
 	 *
 	 * Studio fills `items` with one entry, the newest of the collection, category and tag chosen or the one `entry`
 	 * pins; the component only draws it. Its one link is the headline, a heading at the level the author gives it (a
@@ -58,7 +59,8 @@
 	// A missing title would leave a nameless link. The editor's note can stand on its own until publication.
 	const entries = $derived((items ?? []).filter((item) => has(item.pageLink) && has(item.title)).slice(0, 1));
 	const hasNote = $derived(has(heading) || has(lead));
-	// With no story yet, a front page whose story was its h1 keeps one: the note's heading takes the level.
+	// With no story yet, a front page whose story was its h1 keeps one: the note's heading, or the cover's title, takes
+	// the level. With a story, Plain text sets it as a paragraph.
 	const noteLevel = $derived(entries.length === 0 ? titleLevel : headingLevel);
 	// A wide first letter, or one behind an opening quotation mark, is set less deep, so it leaves the note its lines.
 	const wideInitial = $derived(/^\s*(?:\p{P}|[WMÆŒЖШЩЮ])/iu.test(String(lead ?? '')));

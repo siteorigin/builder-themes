@@ -15,7 +15,8 @@ import { DRAWING_ENTRIES, GLOBAL_INPUTS, importClosure, publishedFolders, reache
 const render = vi.hoisted(() => ({ fn: vi.fn() }));
 const release = vi.hoisted(() => ({ value: undefined as unknown }));
 vi.mock('@builder-scripts/packs/previews', async (actual) => ({ ...(await actual<object>()), renderKitPictures: render.fn }));
-vi.mock('../shared/release', async (actual) => ({ ...(await actual<object>()), releaseOf: async () => release.value }));
+const releaseOf = vi.hoisted(() => vi.fn());
+vi.mock('../shared/release', async (actual) => ({ ...(await actual<object>()), releaseOf }));
 
 const { drawKitPictures, kitShards, kitWeight, namedFailure, parseShard } = await import('../shared/kit-pictures');
 
@@ -164,6 +165,8 @@ describe('drawing kit pictures', () => {
   beforeEach(() => {
     release.value = { pack, files, bytes };
     render.fn.mockReset();
+    releaseOf.mockReset();
+    releaseOf.mockImplementation(async () => release.value);
   });
 
   it("draws the chosen kits' covers and captures as a release requires them, and counts every one", async () => {
@@ -175,6 +178,16 @@ describe('drawing kit pictures', () => {
     expect(drawnPack.media).toBe(pack.media);
     expect([drawnFiles, cache]).toEqual([files, '/cache']);
     expect(opts).toEqual({ require: true, media: bytes, covers: true, captures: true });
+  });
+
+  it('draws from a release the caller has already made, rather than making it again', async () => {
+    render.fn.mockResolvedValue({ covers: rendered(12), captures: rendered(12) });
+    const own = { pack, files: new Map([['fonts/x.woff2', '/x.woff2']]), bytes };
+    await expect(drawKitPictures(authored, root, '/cache', ['two'], own)).resolves.toMatchObject({ kits: ['two'], covers: 12 });
+    expect(render.fn.mock.calls[0][1]).toBe(own.files);
+    expect(releaseOf).not.toHaveBeenCalled();
+    await drawKitPictures(authored, root, '/cache', ['two']);
+    expect(releaseOf).toHaveBeenCalledTimes(1);
   });
 
   it('fails when fewer pictures come back than the kits have pages in each style on each screen', async () => {

@@ -31,7 +31,7 @@ picture is a dish, its name runs to its price on a **dotted leader**, as it does
 ## Materials
 
 - **Faces.** Source Sans 3 for reading, labels and buttons in every look. The display face belongs to the look: Fraunces
-  (Terracotta Kitchen, and at its heaviest in Neighbourhood Bakery), EB Garamond (Evening Service, Garden Party) and
+  (Cruet default, and at its heaviest in Neighbourhood Bakery), EB Garamond (Evening Service, Garden Party) and
   Bricolage Grotesque (Street Corner).
 - **Colour.** A paper ground and warm ink, with one strong opening colour, one strip colour and one brand colour for
   actions per look (see Variations). Dark bands are `color.inverse`. `color.olive` is an ornament for small marks, never
@@ -43,7 +43,7 @@ picture is a dish, its name runs to its price on a **dotted leader**, as it does
   stops, the footer; ordinary section heads go without, so the rule keeps its weight), and **dotted hairlines** between menu rows and list entries.
 - **Shape.** Corners belong to the look, from square to a few pixels; buttons are modest rectangles, never pills.
 - **Imagery.** Close, natural-light food and the hands that serve it. `space.mat` decides how a picture is framed: a paper
-  mat in Terracotta Kitchen and Evening Service, bare edges in the others. Galleries can lead with one large picture.
+  mat in Cruet default and Evening Service, bare edges in the others. Galleries can lead with one large picture.
   Never text over a busy dish; words stand on their own ground beside or below it.
 - **Motion.** 140 to 200 ms colour and fade transitions only. No parallax, no autoplay, no rotating offers, nothing
   animated on prices. Reduced motion and `so_editing` honoured.
@@ -177,7 +177,7 @@ The four openings differ in composition as well as colour, so no two read as one
 
 | Kit | Look | First screen | Below it |
 | --- | --- | --- | --- |
-| Juniper Table | Terracotta Kitchen | A forkful: the fork comes in from the window's edge with the pappardelle wound round it, the heading under its handle, the dish and its price below; tomato strip | The menu as a paper sheet beside the fish, the hours and the invitation on the table linen, questions |
+| Juniper Table | Cruet default | A forkful: the fork comes in from the window's edge with the pappardelle wound round it, the heading under its handle, the dish and its price below; tomato strip | The menu as a paper sheet beside the fish, the hours and the invitation on the table linen, questions |
 | Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | A small menu, the bread bag with its order and address, notes |
 | Gather Catering | Garden Party | A laid table from above, edge to edge, with the words and three menus to follow on its bare green cloth | The four events on a stack of plates, a set menu in three columns on green, the area, questions |
 | Rolling Ember | Street Corner | Mustard; a painted sign and the truck standing on the week, beside the hatch; a quiet dark strip | The flatbreads on near-black, a space to park at yours, coming to a stop |
@@ -198,7 +198,7 @@ confirmation: reservations and orders go to a real destination the owner connect
 
 | Look | Opening and strip | Display face | Pictures |
 | --- | --- | --- | --- |
-| Terracotta Kitchen (default) | cream, tomato strip | Fraunces | paper mat |
+| Cruet default (the theme's own) | cream, tomato strip | Fraunces | paper mat |
 | Evening Service | warm near-black, oxblood strip, apricot actions | EB Garamond | dark mat |
 | Neighbourhood Bakery | gold, dark green actions | Fraunces, heavy | bare |
 | Garden Party | deep garden green, plum labels on paper | EB Garamond | bare, square |

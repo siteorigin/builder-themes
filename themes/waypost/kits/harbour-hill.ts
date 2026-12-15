@@ -11,11 +11,36 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, pictureList, pictures, contactFields, entryLink } from './shared';
+import { listFrom, listing, listingFields, pictures, planList, contactFields, entryLink } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NO_PICTURE = { assetId: null, alt: '' };
-const NOTE = 'Illustrative price';
+const NOTE = 'Illustrative guide price';
+
+/**
+ * Where a home stands on Home's drawing of the town, kept on its entry with its price so the map never holds a copy of
+ * either: `across` and `down` are the foot of its post (percentages of the picture), `away` names it under the picture
+ * instead, and `status` shows its status (Under offer) on the map in place of its price.
+ */
+const onMap = (across: number, down: number, opts: { away?: boolean; status?: boolean } = {}) => ({
+  showOnHomeMap: true,
+  mapAcross: across,
+  mapDown: down,
+  mapAway: opts.away ?? false,
+  showStatusOnMap: opts.status ?? false
+});
+
+/** How a home on the town reads its entry. */
+const MAP_FIELDS = {
+  name: 'title',
+  price: 'field.price',
+  status: 'field.status',
+  showStatus: 'field.showStatusOnMap',
+  link: 'entryLink',
+  across: 'field.mapAcross',
+  down: 'field.mapDown',
+  away: 'field.mapAway'
+};
 
 /** The homes the opening shows, named so its links lead to their pages. */
 const ID = {
@@ -43,12 +68,12 @@ const PROPERTIES = [
       excerpt: 'A stone cottage on the quay with a blue front door and a view of the boats.',
       image: 'hh-p1-1',
       card: ['2', '1', '82 m²', 'Freehold'],
-      price: 'Guide price £395,000',
+      price: '£395,000',
       priceNote: NOTE,
       status: 'Available',
       facts: [['Type', 'Terraced cottage'], ['Bedrooms', '2'], ['Bathrooms', '1'], ['Floor area', '82 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p1-1', ['hh-p1-2', 'The sitting room, beams and all'], ['hh-p1-3', 'The kitchen is small, and looks over the harbour']],
-      extra: { action: 'Request a viewing' },
+      extra: { action: 'Request a viewing', ...onMap(40.4, 61) },
       body: ['Quay Cottage is one of a short terrace of fishermen’s houses facing the harbour. The ground floor has a sitting room with a fireplace. The kitchen is small, and looks over the harbour. Two bedrooms and a bathroom are upstairs.', 'There is no parking at the house. The public car park is a two-minute walk away.']
     },
     4
@@ -69,13 +94,13 @@ const PROPERTIES = [
       excerpt: 'A detached stone villa at the top of a tree-lined hill, built around one long kitchen.',
       image: 'hh-p2-1',
       card: ['4', '2', '188 m²', 'Freehold'],
-      price: 'Guide price £925,000',
+      price: '£925,000',
       priceNote: NOTE,
       status: 'Available',
       facts: [['Type', 'Detached house'], ['Bedrooms', '4'], ['Bathrooms', '2 and a WC'], ['Floor area', '188 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p2-1', ['hh-p2-2', 'One long kitchen, with the garden past its doors'], ['hh-p2-3', 'The bay window in the principal bedroom']],
       body: ['Hillside Villa stands in a mature garden at the top of the hill, with a gravel drive and space for two cars. The ground floor is built around a long kitchen and dining room that opens through garden doors.', 'The principal bedroom has a bay window over the hill gardens. The floorplan below shows every room on both floors.'],
-      extra: { action: 'Request a viewing', plans: pictures([
+      extra: { action: 'Request a viewing', ...onMap(74, 37), plans: pictures([
           ['hh-plan-p2-g', 'Ground floor', 'The hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC.'],
           ['hh-plan-p2-f', 'First floor', 'The main bedroom with its en-suite, three more bedrooms, the bathroom and a linen store off the landing.']
         ]) }
@@ -96,12 +121,12 @@ const PROPERTIES = [
       excerpt: 'Two bedrooms, a lift, and a balcony over the harbour.',
       image: 'hh-p3-1',
       card: ['2', '1', '74 m²', 'Leasehold'],
-      price: 'Guide price £340,000',
+      price: '£340,000',
       priceNote: NOTE,
       status: 'Under offer',
       facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Bathrooms', '1'], ['Floor area', '74 m²'], ['Tenure', 'Leasehold']],
       gallery: ['hh-p3-1', ['hh-p3-2', 'The living room, with the harbour past the balcony']],
-      extra: { action: 'Request a viewing' },
+      extra: { action: 'Request a viewing', ...onMap(64, 57, { status: true }) },
       body: ['An open-plan living room opens to a balcony that looks over the harbour. The building has a lift and secure entry.']
     },
     5
@@ -120,12 +145,12 @@ const PROPERTIES = [
       excerpt: 'A stone mill beside a stream. You cross a short bridge to reach it.',
       image: 'hh-p4-1',
       card: ['5', '3', '240 m²', 'Freehold'],
-      price: 'Guide price £1,150,000',
+      price: '£1,150,000',
       priceNote: NOTE,
       status: 'Available',
       facts: [['Type', 'Converted mill'], ['Bedrooms', '5'], ['Bathrooms', '3'], ['Floor area', '240 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p4-1', ['hh-p4-2', 'Two floors high, with books up on the gallery'], ['hh-p4-3', 'The stream again, from a bedroom']],
-      extra: { action: 'Request a viewing' },
+      extra: { action: 'Request a viewing', ...onMap(0, 0, { away: true }) },
       body: ['The mill keeps its arched windows and its beams. The living space rises through two floors, and the bedrooms look onto the stream.']
     },
     2
@@ -145,12 +170,12 @@ const PROPERTIES = [
       excerpt: 'A single-storey house under a green roof, with sliding doors to the orchard.',
       image: 'hh-p6-1',
       card: ['3', '2', '165 m²', 'Freehold'],
-      price: 'Guide price £780,000',
+      price: '£780,000',
       priceNote: NOTE,
       status: 'Available',
       facts: [['Type', 'Detached bungalow'], ['Bedrooms', '3'], ['Bathrooms', '2'], ['Floor area', '165 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p6-1', ['hh-p6-2', 'The kitchen and living space, looking to the orchard'], ['hh-p6-3', 'A bedroom that opens onto gravel']],
-      extra: { action: 'Request a viewing' },
+      extra: { action: 'Request a viewing', ...onMap(87, 24.5) },
       body: ['Orchard House is on one level, with an open-plan kitchen and living space that looks to the orchard.']
     },
     0
@@ -192,7 +217,8 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         // The town they sell, whole, and a price on each home for sale in it: where a house is, before what it is.
-        b.place('hero.town', {
+        // Each home stands where its entry says, with the entry's own price or status, so a price is typed once.
+        listFrom(b, b.place('hero.town', {
           heading: 'Homes by the harbour and hill',
           headingLevel: 'h1',
           lead: 'A few at a time, on streets we know.',
@@ -201,15 +227,13 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           secondaryLabel: 'Ask for a valuation',
           secondaryLink: pageLink('book'),
           image: sampleImage('hh-town'),
-          homes: [
-            { id: 'r1', name: 'Quay Cottage', price: '£395,000', link: entryLink(ID.quayCottage), across: 40.4, down: 61, away: false },
-            { id: 'r5', name: 'Harbour Apartment', price: 'Under offer', link: entryLink(ID.harbourApartment), across: 64, down: 57, away: false },
-            { id: 'r2', name: 'Hillside Villa', price: '£925,000', link: entryLink(ID.hillsideVilla), across: 74, down: 37, away: false },
-            { id: 'r4', name: 'Orchard House', price: '£780,000', link: entryLink(ID.orchardHouse), across: 87, down: 24.5, away: false },
-            { id: 'r3', name: 'Mill House', price: '£1,150,000', link: entryLink(ID.millHouse), across: 50, down: 50, away: true }
-          ],
           awayLabel: 'And inland, in the village:',
           note: 'Guide prices are illustrative.'
+        }), 'properties', {
+          prop: 'homes',
+          fields: MAP_FIELDS,
+          where: [{ field: 'field.showOnHomeMap', op: 'eq', value: true }],
+          sort: [{ field: 'field.mapAway' }, { field: 'field.mapAcross' }]
         }),
         // Through the door of the home that is not in the picture: its one great room, as large as the page allows.
         b.place('hero.split', {
@@ -364,8 +388,8 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           setupNote: 'You can call or email us directly.',
           privacyNotice: ['The office will use these details to follow up on your request. We will send details of similar homes only if you ask.'],
           fields: [
-            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
-            { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any' },
+            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: 'Choose one', hint: '', prefillFrom: 'ask', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Ask about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
+            { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any', prefillFrom: 'about' },
             { id: 'f3', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f4', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f5', label: 'Telephone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: '' },
@@ -389,9 +413,15 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           kind: 'structured',
           pages: { detail: true, archive: false },
           fields: listingFields({
-            action: { type: 'string', label: 'Action', default: 'Request a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold.' }, plans: pictureList('Floorplans'),
+            action: { type: 'string', label: 'Action', default: 'Request a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold. The contact form’s “I would like to” starts with the choice of the same words, so keep them one of its choices.' }, plans: planList('Floorplans'),
             closeLead: { type: 'string', label: 'Closing lead', default: 'Tell us when you could view and an agent will arrange a time with you.', description: 'What the closing band asks for, for example details of similar homes once this one has sold.' },
-            ...contactFields('+44 1632 960482', 'office@harbourandhill.example')
+            ...contactFields('+44 1632 960482', 'office@harbourandhill.example'),
+            price: { type: 'string', label: 'Price line', default: '', description: 'The amount alone, such as £395,000: the Properties list, this page and the Home map all show it. Put words such as Guide price in the Price note. Leave empty to show none.' },
+            showOnHomeMap: { type: 'boolean', label: 'On the Home map', default: false, group: 'Home map', description: 'Stand this property on the drawing of the town on Home, with its Price line, or its status. The map shows up to ten.' },
+            mapAcross: { type: 'number', label: 'Across the picture', default: 0, min: 0, max: 100, group: 'Home map', description: 'Where the foot of its post stands: 1 is the left of the picture, 100 the right.' },
+            mapDown: { type: 'number', label: 'Down the picture', default: 0, min: 0, max: 100, group: 'Home map', description: '1 is the top of the picture, 100 the bottom. The roof of the home is a good place.' },
+            mapAway: { type: 'boolean', label: 'Not in the picture', default: false, group: 'Home map', description: 'Named in the line under the picture instead. A property with no place across and down is named there too.' },
+            showStatusOnMap: { type: 'boolean', label: 'Show the status on the map', default: false, group: 'Home map', description: 'Show its Status, such as Under offer, on the map in place of its price. With no Status, the map shows its name alone.' }
           })
         },
         entryLayout: 'property',

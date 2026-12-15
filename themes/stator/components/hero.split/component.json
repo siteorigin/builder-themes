@@ -151,7 +151,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A narrow version to show on phones. If it is the only picture, it also appears on larger screens.",
+			"description": "The same screen cropped for phones, shown in place of Image on a phone. Replace it or clear it whenever Image changes, or phones keep showing the old screen. If it is the only picture, it also appears on larger screens.",
 			"group": "Media"
 		}
 	},

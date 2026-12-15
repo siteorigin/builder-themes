@@ -220,13 +220,13 @@ ${SURFACES}
 html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer {
   /* Close and the arrows keep a 44 px target but stop growing with the visitor's text size once the screen is small,
-     and the padding stays put, so enlarged text leaves the photo its room. */
+     and the padding follows the screen's shorter side, so enlarged text leaves the photo its room. */
   --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: 1.25rem; --so-viewer-figure-gap: 0.75rem;
-  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: min(0.75rem, 12px);
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: clamp(min(0.75rem, 12px), 3vmin, min(1.5rem, 24px));
   border: 0; background: rgb(12 12 14 / 0.94); color: #f4f4f5; font-family: var(--so-font-body);
 }
 /* One column no wider than the screen: nothing inside can widen the viewer and make it pan sideways. */
-.so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; }
+.so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0.5rem; }
 .so-viewer::backdrop { background: rgb(0 0 0 / 0.5); }
 .so-viewer__close, .so-viewer__step {
   display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: 50%;
@@ -236,12 +236,16 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer__close:hover, .so-viewer__step:hover { background: rgb(255 255 255 / 0.24); }
 .so-viewer svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .so-viewer :focus-visible { outline-color: #fff; }
-/* The caption takes at most half the figure and scrolls within it, so a long caption never squeezes the photo away. */
+/* The photo takes the room the controls leave it. A caption sits just under it, and the two rest on the arrows below, so
+   the picture, its words and the way on read as one, and a photo keeps its place as a gallery steps past captions; a
+   photo alone, with neither, is centred. The caption takes at most half the figure and scrolls within it, so a long
+   caption never squeezes the photo away. */
 .so-viewer__figure {
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) fit-content(max(0px, 50% - var(--so-viewer-figure-gap)));
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: fit-content(max(0px, 50% - var(--so-viewer-figure-gap)));
   place-items: center; gap: var(--so-viewer-figure-gap); min-height: 0;
 }
-.so-viewer__img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.so-viewer__img { align-self: end; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.so-viewer:where(:not(:has(.so-viewer__nav))) .so-viewer__img:where(:only-child) { align-self: center; }
 .so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: rgb(244 244 245 / 0.86); }
 .so-viewer__caption:focus-visible { outline-offset: 2px; }
 .so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
@@ -249,7 +253,31 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
 .so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-@media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
+/* A screen wider than a 3:2 photo, a phone turned sideways or a widescreen display, where a photo runs out of height
+   first: Close and the arrows move to the sides, so the photo has the whole height, with its caption and the count
+   under it, and the photo and caption are centred between the arrows. Previous stays at the start, Close and Next at
+   the end. A gallery moves its controls aside a little sooner, from 7:5: stacked, it gives up a row for the arrows as
+   well as Close. */
+@media (min-aspect-ratio: 7/5) {
+  .so-viewer[open]:where(:has(> .so-viewer__nav)) { grid-template-columns: var(--so-viewer-control) minmax(0, 1fr) var(--so-viewer-control); grid-template-rows: minmax(0, 1fr); gap: 0.25rem var(--so-viewer-figure-gap); }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__close { grid-area: 1 / 3; align-self: start; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__figure { grid-area: 1 / 2; grid-template-rows: minmax(0, auto); align-content: center; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__nav { display: contents; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step { grid-row: 1 / span 2; align-self: center; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step:where(:first-child) { grid-column: 1; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step:where(:last-child) { grid-column: 3; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__count { grid-area: 2 / 2; }
+}
+@media (min-aspect-ratio: 3/2) {
+  .so-viewer[open] { grid-template-columns: var(--so-viewer-control) minmax(0, 1fr) var(--so-viewer-control); grid-template-rows: minmax(0, 1fr); gap: 0.25rem var(--so-viewer-figure-gap); }
+  .so-viewer__close { grid-area: 1 / 3; align-self: start; }
+  .so-viewer__figure { grid-area: 1 / 2; grid-template-rows: minmax(0, auto); align-content: center; }
+  .so-viewer__nav { display: contents; }
+  .so-viewer__step { grid-row: 1 / span 2; align-self: center; }
+  .so-viewer__step:where(:first-child) { grid-column: 1; }
+  .so-viewer__step:where(:last-child) { grid-column: 3; }
+  .so-viewer__count { grid-area: 2 / 2; }
+}
 
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
@@ -724,6 +752,14 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
  * The cart a connected store adds: the drawer and the /cart/ page, which the runtime draws with plain markup and
  * zero-specificity rules. Barrow sets them like its product page: the page's title and edges on the site's grid, the
  * lines between hairlines, prices in tabular figures, square-cornered controls, and a retry that is a real button.
+ *
+ * Each line reads across, in the drawer as on the page: the product and its option (a size or colour, set as a tag so a
+ * bare "8" still reads as the one chosen), then the quantity and, at the end of the same row, what the line costs, so
+ * the prices make one column to run down. The page is the cart laid out to check before paying: from 768px the lines
+ * are a table whose quantities and prices line up from row to row, and from 1200px the summary (code, totals and
+ * checkout) stands beside them, so the whole order and its total are in view together (a cart with lines that can't
+ * be bought keeps them before the checkout instead). Its title stands on the shop's campaign ground, the ground the
+ * empty cart's poster fills.
  */
 const CART_SKIN = `.so-cart-page {
   max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); padding-block: var(--so-space-2xl) var(--so-space-section); padding-inline: var(--so-container-gutter);
@@ -731,7 +767,10 @@ const CART_SKIN = `.so-cart-page {
 .so-cart-page > h1 {
   margin: 0 0 var(--so-space-lg); font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-weight: var(--so-text-h1-weight); letter-spacing: var(--so-text-h1-tracking);
 }
-.so-cart-page > .so-cart { max-width: 40rem; }
+.so-cart-page:not(:has(.so-cart__empty)) > h1 {
+  margin-block-end: var(--so-space-xl); padding-block-end: var(--so-space-lg);
+  background: var(--so-color-campaign, var(--so-color-surface-alt)); box-shadow: 0 0 0 100vmax var(--so-color-campaign, var(--so-color-surface-alt)); clip-path: inset(calc(-1 * var(--so-space-2xl)) -100vmax 0);
+}
 .so-cart-drawer__head { padding-inline: var(--so-space-lg) var(--so-space-sm); }
 .so-cart-drawer__title { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-cart-drawer__close { border-radius: var(--so-radius-sm); }
@@ -739,8 +778,26 @@ const CART_SKIN = `.so-cart-page {
 .so-cart__lines { gap: 0; border-block-start: 1px solid var(--so-color-border); }
 .so-cart__line { grid-template-columns: 4rem minmax(0, 1fr); padding-block: var(--so-space-md); border-block-end: 1px solid var(--so-color-border); }
 .so-cart__image { width: 4rem; height: 5rem; border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
-.so-cart__title { font-weight: 500; }
+/* The product and its option across the top, then the quantity with the line's price at the row's end. The price comes
+   first in the markup; dense placement puts the controls back beside it. The quantity keeps its width, the remove
+   button wraps under it when room runs short, and a price too long for what is left wraps rather than overlapping. */
+.so-cart__details { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, max-content); grid-auto-flow: row dense; align-items: center; gap: var(--so-space-2xs) var(--so-space-sm); }
+.so-cart__title, .so-cart__variant, .so-cart__status { grid-column: 1 / -1; }
+.so-cart__actions { grid-column: 1; margin-block-start: var(--so-space-xs); }
+.so-cart__price { grid-column: 2; align-self: start; display: flex; align-items: center; justify-content: end; min-height: 44px; margin-block-start: var(--so-space-xs); text-align: end; overflow-wrap: anywhere; }
+/* In a cart narrower than a quantity and a price side by side (a small phone, or larger text), the price takes its own
+   row under the quantity, still at the end. Measured in rem, so larger text reaches it sooner. */
+.so-cart { container-type: inline-size; }
+@container (width < 18rem) {
+  .so-cart__price { grid-column: 1 / -1; order: 1; margin-block-start: 0; }
+}
+.so-cart__title { font-weight: 500; overflow-wrap: anywhere; }
+.so-cart__variant {
+  justify-self: start; max-width: 100%; padding: 0.125rem var(--so-space-xs); border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt);
+  font-weight: 500; overflow-wrap: anywhere;
+}
 .so-cart__variant, .so-cart__empty, .so-cart__note, .so-cart__status { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+.so-cart__variant { color: var(--so-color-text); }
 .so-cart__price, .so-cart__totals dd, .so-cart__count { font-variant-numeric: tabular-nums; }
 .so-cart__price { font-weight: 600; }
 .so-cart__quantity, .so-cart__remove, .so-cart__discount input { border-radius: var(--so-radius-sm); }
@@ -752,11 +809,49 @@ const CART_SKIN = `.so-cart-page {
 }
 .so-cart__retry:focus-visible { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
 .so-cart__code { padding-block: 0; border-radius: var(--so-radius-sm); border: 1px solid var(--so-color-border); background: var(--so-color-surface-alt); font-size: var(--so-text-small-size); font-weight: 500; }
+/* The lines above already end on a hairline. */
+.so-cart__lines + .so-cart__unavailable { border-block-start: 0; }
 .so-cart__totals { padding-block-start: var(--so-space-sm); }
 .so-cart__totals .so-cart__total { padding-block-start: var(--so-space-xs); border-block-start: 1px solid var(--so-color-border); }
 /* An empty drawer does not offer a page that would be just as empty. */
 .so-cart:has(> .so-cart__empty) > .so-cart__page { display: none; }
 .so-cart__page { align-self: center; min-height: 44px; display: inline-flex; align-items: center; color: inherit; font-size: var(--so-text-small-size); font-weight: 600; text-underline-offset: 0.2em; }
+/* The page's summary: the total outweighs the subtotal, and the checkout is as wide as the summary. */
+.so-cart-page .so-cart__totals .so-cart__total { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
+.so-cart-page .so-cart__checkout { display: flex; width: 100%; min-height: 48px; }
+/* The page's breakpoints are in em, so a larger default text size moves them out with the text it has to fit. */
+@media (min-width: 48em) {
+  .so-cart-page > .so-cart > :is(.so-cart__discount, .so-cart__codes, .so-cart__totals, .so-cart__note, .so-cart__checkout) { width: min(100%, 24rem); margin-inline-start: auto; }
+}
+/* A table from 768px: picture, product, quantity and price in columns that every line shares, through subgrids. */
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 48em) {
+    .so-cart-page .so-cart__image { width: 5rem; height: 6.25rem; }
+    .so-cart-page .so-cart__lines { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(11rem, max-content) minmax(6rem, max-content); column-gap: var(--so-space-lg); }
+    .so-cart-page .so-cart__line { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+    .so-cart-page .so-cart__details { grid-column: 2 / -1; grid-template-columns: subgrid; grid-auto-flow: row; row-gap: var(--so-space-xs); }
+    .so-cart-page .so-cart__details > :is(.so-cart__title, .so-cart__variant, .so-cart__status) { grid-column: 1; }
+    .so-cart-page .so-cart__details > :is(.so-cart__actions, .so-cart__price) { grid-row: 1 / span 3; align-self: center; margin: 0; }
+    .so-cart-page .so-cart__actions { grid-column: 2; justify-content: space-between; }
+    .so-cart-page .so-cart__line--unavailable .so-cart__actions { justify-content: end; }
+    .so-cart-page .so-cart__count { min-width: 3ch; }
+    .so-cart-page .so-cart__price { grid-column: 3; font-size: var(--so-text-h4-size, 1.125rem); }
+  }
+}
+/* From 1200px, where the table still leaves a long product name its room, the lines take the page and the summary
+   stands at its end, beside them, however many lines there are. A cart holding lines that can't be bought stays
+   stacked, so those lines and their note come before the checkout rather than below it in the other column. */
+@supports (float: inline-start) {
+  @media (min-width: 75em) {
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) { display: flow-root; }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > * { margin-block: 0 var(--so-space-md); }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > .so-cart__lines { float: inline-start; width: calc(100% - 24rem - var(--so-space-3xl)); margin-block-end: var(--so-space-xl); }
+    /* Every part of the summary starts its own formatting context, so it keeps clear of the floated lines; a retry
+       takes its own row above them. */
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > :is(.so-cart__note, .so-cart__retry) { display: flow-root; }
+    .so-cart-page > .so-cart:not(:has(> .so-cart__unavailable)) > .so-cart__retry { width: fit-content; }
+  }
+}
 `;
 
 /** How tall the empty cart's drawing stands: only one of them has a height in any one look. */

@@ -592,5 +592,47 @@
   "emphasis": {
     "props": { "iconPlacement": "above" },
     "overrides": { "value": { "base": { "textStyle": { "token": "text.h3" } } }, "label": { "base": { "color": { "token": "color.brand" } } } }
+  },
+  "lettering": {
+    "props": {
+      "eyebrow": "", "heading": "", "lead": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" }, "iconPlacement": "hidden", "showRules": false,
+      "items": [
+        { "id": "item-1", "icon": "phone", "label": "", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "item-2", "icon": "mail", "label": "", "value": "hello@example.com", "link": { "type": "email", "target": "hello@example.com" } },
+        { "id": "item-3", "icon": "map-pin", "label": "", "value": "12 Harbor Lane, Millbrook", "link": { "type": "none", "target": "" } },
+        { "id": "item-4", "icon": "clock", "label": "", "value": "Monday to Friday, 9am – 5pm", "link": { "type": "none", "target": "" } }
+      ]
+    },
+    "variants": { "layout": "lettering", "tone": "inverse" }
+  },
+  "lettering-long": {
+    "props": {
+      "eyebrow": "", "heading": "", "lead": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" }, "iconPlacement": "hidden", "showRules": false,
+      "items": [
+        { "id": "item-1", "icon": "phone", "label": "", "value": "+44 (0) 20 7946 0958 extension 4471", "link": { "type": "tel", "target": "+442079460958" } },
+        { "id": "item-2", "icon": "mail", "label": "", "value": "first-visit-and-design-appointments@millbrookarchitectureanddesign.example.com", "link": { "type": "email", "target": "first-visit-and-design-appointments@millbrookarchitectureanddesign.example.com" } },
+        { "id": "item-3", "icon": "map-pin", "label": "", "value": "Millbrook Community Workshop, 44 East Harbour Road, behind the market, Millbrook", "link": { "type": "none", "target": "" } }
+      ]
+    },
+    "variants": { "layout": "lettering" }
+  },
+  "inline": {
+    "props": {
+      "eyebrow": "", "heading": "", "lead": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" }, "iconPlacement": "hidden", "showRules": false,
+      "items": [
+        { "id": "item-1", "icon": "phone", "label": "", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "item-2", "icon": "mail", "label": "", "value": "hello@example.com", "link": { "type": "email", "target": "hello@example.com" } }
+      ]
+    },
+    "variants": { "layout": "inline" }
+  },
+  "inline-one": {
+    "props": {
+      "eyebrow": "", "heading": "", "lead": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" }, "iconPlacement": "hidden", "showRules": false,
+      "items": [
+        { "id": "item-2", "icon": "mail", "label": "", "value": "hello@example.com", "link": { "type": "email", "target": "hello@example.com" } }
+      ]
+    },
+    "variants": { "layout": "inline", "tone": "muted" }
   }
 }

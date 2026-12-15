@@ -121,7 +121,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": "A large round subject seen from straight above"
+				"alt": ""
 			},
 			"group": "Media",
 			"description": "A square cut-out can run over the edge. For a photograph, choose the circle and adjust its focus."
@@ -420,7 +420,7 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand"
+					"label": "Solid field"
 				}
 			}
 		},

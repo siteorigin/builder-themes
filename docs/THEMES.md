@@ -165,14 +165,14 @@ Published, MIT-0. Brief: `themes/cruet/BRIEF.md`.
   cloth, on a building's corner or beside the truck, on a full ground of the look's colour. Each kit has a menu only its
   kitchen would print. Prices on a Home run along **dotted leaders**.
 - **Fonts:** Source Sans 3 for reading and labels in every look. The display face belongs to the look: Fraunces
-  (Terracotta Kitchen, and heavier in Neighbourhood Bakery), EB Garamond (Evening Service, Garden Party) or Bricolage
+  (Cruet default, and heavier in Neighbourhood Bakery), EB Garamond (Evening Service, Garden Party) or Bricolage
   Grotesque (Street Corner).
 - **Colour:** paper and warm ink, with one opening colour, one strip colour and one action colour to a look.
 - **Surface model:** flat paper and cut-out pictures standing on plain colour; a double masthead rule over key heads
   only, dotted hairlines between rows; corners from square to a few pixels, never pills.
 - **Motion:** colour and fade changes; on a phone, a line under a gallery's long picture follows the swipe.
 - **Kits:**
-  - Juniper Table (restaurant, the default; Terracotta Kitchen): a fork of pappardelle coming in from the window's edge
+  - Juniper Table (restaurant, the default; Cruet default): a fork of pappardelle coming in from the window's edge
     over the heading and the priced dish, then a tomato strip of hours, address and phone.
   - Morning Crumb (café and bakery; Neighbourhood Bakery): a centred heading and the hours, address and phone on gold,
     over a torn bun and loaves across the whole width.
@@ -180,7 +180,7 @@ Published, MIT-0. Brief: `themes/cruet/BRIEF.md`.
     bare green cloth.
   - Rolling Ember (food truck; Street Corner): the truck on mustard beside "Find the truck", standing on the week's
     stops and times, with a flatbread held out beside them.
-- **Looks:** Terracotta Kitchen (cream and tomato, the theme's own values); Evening Service (espresso and oxblood, no
+- **Looks:** Cruet default (cream and tomato, the theme's own values); Evening Service (espresso and oxblood, no
   kit's); Neighbourhood Bakery (gold and deep olive); Garden Party (garden green and plum); Street Corner (truck red and
   mustard).
 - **Its own components:** `visit.strip` (address, hours and the next action; also a bread bag, a counter, a flower stall
@@ -333,19 +333,19 @@ Published, MIT-0. Brief: `themes/barrow/BRIEF.md`.
   page keeps its picture, facts and answers.
 - **Fonts:** Manrope for everything, its weight set by the look. Warm goods is set in DM Sans and Cool goods in
   Archivo capitals. Prices are tabular.
-- **Colour:** a white shop floor, a campaign ground of its own and one deep action colour: mineral green in Neutral.
+- **Colour:** a white shop floor, a campaign ground of its own and one deep action colour: mineral green in Barrow default.
 - **Surface model:** flat; product pictures at 4:5 that meet on a shelf; square to softly rounded pictures by look; no
   resting shadows. Only Cool goods sets its products on tiles.
 - **Motion:** none on entrance.
 - **Kits:**
-  - Alder Thread (clothing, the default; Neutral): a red scarf blown out across charcoal, over a shelf of garments.
+  - Alder Thread (clothing, the default; Barrow default): a red scarf blown out across charcoal, over a shelf of garments.
   - Form & Grain (homeware; Warm goods): the title over one shop window: a shelf, a stool and a lamp, each priced.
   - Kindred Form (skin care; Fresh goods): three products with their ingredients on the labels, beside the same three
     priced.
   - Ember Parcel Coffee (coffee; Bright goods): orange over a pour-over, beside a wall of six bags.
   - [Relay Sound](../themes/barrow/kits/relay-sound.ts) (audio, Cool goods) pairs headphones and players
     on a midnight shelf with the connectors and accessories that fit them.
-- **Looks:** Neutral (the theme's own values); Warm goods (sand and walnut); Fresh goods (mineral blue, pill buttons);
+- **Looks:** Barrow default (the theme's own values); Warm goods (sand and walnut); Fresh goods (mineral blue, pill buttons);
   Bright goods (ember orange, square); Cool goods (dark denim and ice blue).
 - **Its own components:** `content.guide` (an article as plain text, a room, a counter or a landscape).
 - **Layouts worth knowing:** four more category pages (title on a picture, in a side column, beside a picture or over a
@@ -447,12 +447,12 @@ Published, MIT-0. Brief: `themes/solway/BRIEF.md`.
   practical facts, returns on some inner pages.
 - **Fonts:** Lora for headings, Source Sans 3 for reading. Clear Clinic and Morning Light set headings in Source Serif
   4; Track Day and Charcoal Room in heavy Source Sans 3.
-- **Colour:** one opening ground to a look, then a light page: sage, ivory and deep green in Sage Practice.
+- **Colour:** one opening ground to a look, then a light page: sage, ivory and deep green in Solway default.
 - **Surface model:** flat grounds and drawings, soft panels, corners set by the look, buttons rounded but never pills;
   the visit card is the one raised object.
 - **Motion:** a short, brisk lift on entrance.
 - **Kits:**
-  - Willow Counselling (therapist, the default; Sage Practice): "Say as much or as little as you like." between two
+  - Willow Counselling (therapist, the default; Solway default): "Say as much or as little as you like." between two
     faces in profile, over the counsellor's portrait and name (`hero.between`). About and Fees open on one of the faces
     (`hero.quiet`); About has `content.letter`.
   - Move Well Practice (physiotherapist; Morning Light): "Show me how you get up." under three drawings of someone
@@ -467,7 +467,7 @@ Published, MIT-0. Brief: `themes/solway/BRIEF.md`.
     (`hero.sentence`), then twelve weeks drawn as columns (`content.progress`). About has `content.growing`.
   - Kindred Salon (Warm Studio): "How much off?" among four hair lengths, each priced (`hero.looks`), then three
     appointments as locks of hair (`features.locks`).
-- **Looks:** Sage Practice (the theme's own values), Clear Clinic, Warm Studio (burnt sienna), Morning Light, First
+- **Looks:** Solway default (the theme's own values), Clear Clinic, Warm Studio (burnt sienna), Morning Light, First
   Light, Track Day (flamingo pink) and Charcoal Room (charcoal and coral), which is no kit's.
 - **Layouts worth knowing:** the service and the person have entry and index layouts as picture-first, centred and
   headline entries; lists, cards, wide rows, rosters, round and tall portraits.

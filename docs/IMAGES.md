@@ -38,6 +38,127 @@ for approvals, reuse sites and the state of each crop. Plot where copy, controls
 under long text. A useful shot list also says **what can be lost**. Here a corner of the bench may go,
 the intersection of the inks must stay.
 
+### When the pictures tell one story
+
+A kit can keep rendering after an owner swaps its pictures while the explanation stops making sense. One
+replaced picture is easy to judge. A sequence fails between pictures: a before needs its after, a heading
+sits on a wall painted to match, a caption names what the last frame proves. Plan the whole sequence the
+way the shot list plans one picture, then try it with the photos an owner actually has.
+
+For each sequence, write down four things before drawing the first frame.
+
+1. **The visitor's question** the pictures answer together, and the next action they lead to.
+2. **Which pictures depend on each other.** Name the shared camera, object, wall colour or position, and
+   anything placed over a picture that only lines up with this one.
+3. **What has to stay in the crop** at each width, including placement styles such as a focal point set
+   for this subject.
+4. **Which words, captions and links change** if the pictures go: copy that claims what the pictures
+   show, an anchor others link to, a label printed over the picture.
+
+Two published kits show both kinds of sequence. Millbrook Interiors
+([Foundation Business](../themes/foundation/kits/business.ts)) builds its sequence from placed components
+and plain elements. Northline Advisory ([Bramwell Consultant](../themes/bramwell/kits/consultant.ts))
+builds its opening from plain elements alone, with a label laid over a photograph.
+
+| | Millbrook Interiors | Northline Advisory |
+| --- | --- | --- |
+| Question and next action | Can I see a room before paying to build it? **Start a project**, then the fee list's **Request a call**, both to `/contact/` | Why does every quote wait for one person, and can that change? **Discuss your needs**, then **Read the installer’s story** |
+| Pictures that depend on each other | `model` (a hand sets a stool in a card kitchen), `corner-square` and `corner-round` (the same card island before and after the cut, same camera), `green-kitchen` (that curve, built) | `queue-above` (plain wall in the queue's paint, behind the heading), `queue-door` (the queue at one yellow door), `queue-gone` (the same wall, one person left) |
+| What stays in the crop | The hand, the stool and the cut card edge. A phone holds the model wall to wall (`objectPosition: 24% 50%`). Both corner shots keep the island's end | The door at the right edge, which both crops anchor at `100% 50%` (12:5, and square for the second scene on a phone), and calm wall on the left for the words |
+| Words and links that depend on them | The lead (“Move a stool… It is still only card”), “This corner would have caught your hip”, “So we cut it off”, “Then, at full size”, “The curve you walk past is the one you tried”, the `#work` anchor | The **Owner** door plate, set in `vw` over the painted door; “Now only the exceptions wait”, set on the empty wall; the heading's contrast, which the paint supplies |
+
+#### The same Home four ways
+
+Each kit's Home was rendered with its shell, in its own look, at 360 and 1280 px, in four states: the
+sample art; ordinary unrelated photos from the same theme (one of them a portrait) with every word
+unchanged; no pictures and a longer first heading; and the owner fallback below. The pages were made with
+`starterProject` and `renderCases` ([capture-project.ts](../scripts/capture-project.ts)). The ordinary
+photos were substituted before rendering, with their own alt text and every visible word kept. The empty
+and fallback states changed the Home page's values as an owner's edit does. Positions are the top of the
+first action in a 900 px tall window. The sheets run through the sequence and the action after it.
+
+![Millbrook Interiors Home at 1280 px in four states: sample art, ordinary photos, no pictures with a longer heading, and the owner fallback](images/replace-pictures-millbrook-desktop.webp)
+
+![The same four states at 360 px](images/replace-pictures-millbrook-phone.webp)
+
+- **Ordinary photos.** Nothing moves: **Start a project** stays at 704 px on the phone and 729 px on the
+  desktop. Everything the page claims breaks. The desktop panorama keeps the focal point set for the model,
+  so the portrait loses its lamp and shows a side table and an armchair. A desk and a staircase sit
+  under “So we cut it off”. A dining room follows “The curve you walk past is the one you tried”.
+- **No pictures, longer heading.** The Split hero collapses as designed. The four-line heading lifts
+  **Start a project** to 460 px on the phone and 488 px on the desktop. The corner pair is plain elements, so clearing them
+  publishes two empty placeholder frames beside the words about the cut. Clearing a plain picture does
+  not remove it. In Edit, Studio still shows them so they can be selected.
+- **Owner fallback.** One photo in the Split hero's **Picture layout → Inset portrait**, a heading and
+  lead that no longer mention card, the **The corner** layer deleted as a whole (deleting one picture
+  leaves the grid's reading order wrong), and the **Showcase hero** kept for one finished room, with words
+  about that room. It keeps the `#work` anchor; if it goes, move the anchor to what replaces it. In each
+  placement's Style → Part menu, reset every part the kit changed, at every size. For the Split hero
+  that is **Image**, **Container**, **Heading** and **Supporting text**, set for the model. For the
+  Showcase hero it is **Whole showcase hero** (its top padding, taken off because it followed the pair),
+  **Heading** and **Picture crop**, which is square on a phone for the kitchen.
+  **Start a project** sits at 797 px on the phone, inside the first 900 px screen, and 672 px on the
+  desktop. **Request a call** follows in every state.
+
+![Northline Advisory Home at 1280 px in the same four states](images/replace-pictures-northline-desktop.webp)
+
+![The same four states at 360 px](images/replace-pictures-northline-phone.webp)
+
+- **Ordinary photos.** **Discuss your needs** stays at 321 px on the phone and 227 px on the desktop.
+  The white heading and lead lose their contrast over the bright parts of an office photo, and “Now only
+  the exceptions wait” over a clock, with its link too on the desktop; on a phone the link sits below
+  the picture on solid ground. The **Owner** plate floats over an empty desk.
+- **No pictures, longer heading.** Bramwell hides an empty plain picture, so the queue's wall collapses
+  and takes the plate with it. The heading falls back to the section's solid ground. The five-line phone
+  heading moves **Discuss your needs** to 402 px, and 374 px on the desktop. This state clears every
+  picture placed on Home, so the advisers' portraits fall back to their initials. The case study cards
+  keep their pictures, because they come from the collection. **Read the installer’s story** stays below
+  the result in every state.
+- **Owner fallback.** Clear the three queue pictures instead of swapping them (the layers **The wall
+  above**, **The queue → Picture** and **The same wall, afterwards → Picture**), keep the portraits, and
+  make the result heading a statement that stands alone, such as “Estimators now send routine quotes
+  themselves”. The installer link still fits, and the positions match the sample's. On a phone that heading keeps the half-width column set for
+  sitting beside the door, so keep it short.
+
+#### Give the owner a way to choose
+
+A replacement needs a decision, not a better photo. Offer the simpler composition with what the theme
+already has, and say when to choose it:
+
+- **A variant that holds any photo.** Foundation's Split hero offers **Inset portrait** and **Original
+  proportions**. Bramwell's **Framed picture hero** offers **Picture crop → Whole picture** and
+  **Portrait**.
+- **A designed empty state.** Both Split heroes drop the picture's space when it is empty. Clearing is the
+  right edit for Northline's opening, because Bramwell's base styles hide an empty plain picture from
+  visitors. Foundation's do not, so a plain picture there is deleted with its words.
+- **An existing section or pattern.** Three unrelated photos become three examples, each with its own
+  caption, as the fallback above does with one. To keep the process, insert Foundation's **Process and a
+  call to action** in place of **The corner** and tell the steps in words. Check its button: it starts
+  as **Book the first visit**, linked to Contact.
+
+Write the help where Studio shows it. Read from the source of the pinned Studio
+([`d6683c386`](https://github.com/siteorigin/studio/commit/d6683c3866f420a073e36719e361e7354dc57ea5)):
+
+| Where the help is written | What the owner sees |
+| --- | --- |
+| `description` of a text, single-choice, link or switch property | An info button beside the field's label ([`scalar-field.tsx`](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/renderer/src/panels/prop-editors/scalar-field.tsx#L170-L171)). Foundation's **Picture layout** already says “Choose Original proportions for a picture that must stay whole.” Its options show their labels alone, so the advice goes in the field's own description. A multiple-choice field shows its description under the choices |
+| `description` of an image property, or of a collection's image field | Not on the image card, in the Inspector or the entry editor: the card gets the label alone. Only developer mode's **View source → Properties** shows a component's, and **Collection settings** a field's (as **Hint (optional)**). Write it anyway, and put the same advice in a visible choice and the handover. See [Studio gaps](studio-gaps.md#boundaries-that-still-matter) |
+| A plain `b.image` element | No help text. Its `name` labels the layer in Layers and the Inspector, so name what it is for: “Before”, “After”, “The wall above” |
+| The handover | The route, the layer names and what to do with unrelated photos |
+
+Sample wording for each concern, to adapt to the field and the theme's own words:
+
+- **Shape.** “A wide photo, about 3:2. A phone crops it square: check the subject stays in. For a tall
+  photo choose Picture layout → Inset portrait.”
+- **Focal area.** “Set Image focus on the detail to keep. The sample's focus was set for the sample: reset
+  it after choosing another picture.”
+- **Transparency.** “A transparent PNG or WebP of the object alone sits on the section colour. A photo with
+  its own background belongs in an inset layout.”
+- **Background.** “The heading sits on this picture. Choose one with calm, dark space on the left, or
+  clear it to put the heading on the section's colour.”
+- **A simpler composition.** “These two pictures show the same corner before and after. With unrelated
+  photos, delete The corner section and describe the change in words.”
+
 ## Choose the medium
 
 | Need | Make | Study |
@@ -244,6 +365,30 @@ npm run kit-pictures -- --only broadsheet
   screen with the rest of the page. For in-progress themes keep using the captures, Studio and
   preview checks below. Once listed, check the actual catalogue pictures too.
 
+### A page longer than its preview
+
+A full-length capture is a preview of the page, and can stop before the page does. Studio draws it at
+2× and cuts it at 8,191 CSS pixels on a phone (390 wide) and 8,000 at desktop width (1280), where a
+WebP picture ends, at the end of a section a little above that, or higher still to keep the picture
+within 4 MB ([`CAPTURE_VIEWPORTS`](../studio/src/catalogue/content.ts)). Long phone pages reach the
+limit first: a page's sections stack there, so the same Home that fits at desktop width can be cut on
+a phone.
+
+Studio records the cut in the picture's alt text, which the signed index publishes: "the top part
+of the … page" for a cut capture, "the whole … page" for a complete one. The gallery reads that
+sentence ([`renderExtent`](../catalogue/site/page.ts)), never the picture's height, and says
+"Preview ends here. The page continues." under a cut one. A kit's Home with only a cover is said to
+show only the first screen. A structured flag waits for the catalogue's preview records (#232).
+
+Keep the page's design independent of the limit. Don't shorten a page, or move its footer up, to fit
+the preview. To see the whole page, render it from the source with its shell (each width photographed
+whole), or check it as Studio exports it:
+
+```sh
+npm run capture -- --theme <id> --starter <kit> --shell --widths 390,1280
+npm run studio:check -- <id>   # kit pages exported and photographed whole at 1280 and 390 px (40 a case by default)
+```
+
 ## Inspect the delivered result
 
 The quick capture uses [source dimensions and source files](../shared/media.ts). The
@@ -276,6 +421,7 @@ Before accepting a set, compare the following at actual size, on a phone and as 
   actual viewer, next and previous items, close, keyboard focus, touch, a long caption and a missing one.
 - **Import and export.** Test a new project twice. Replace a sample with a portrait and a wide image.
   Clear it. Look for a blank strip, stranded shadow, orphan caption, stale alt text or hidden action.
+  Swap a whole sequence too, and read its words again ([the worked example](#when-the-pictures-tell-one-story)).
   Inspect network failures, the real generated file, the gallery cover and the full exported page.
 
 Record the picture ID, placement, look, width and decision after a correction. That lets a future change

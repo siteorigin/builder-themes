@@ -218,13 +218,13 @@ ${SURFACES}
 html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer {
   /* Close and the arrows keep a 44 px target but stop growing with the visitor's text size once the screen is small,
-     and the padding stays put, so enlarged text leaves the photo its room. */
+     and the padding follows the screen's shorter side, so enlarged text leaves the photo its room. */
   --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: 1.25rem; --so-viewer-figure-gap: 0.75rem;
-  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: min(0.75rem, 12px);
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: clamp(min(0.75rem, 12px), 3vmin, min(1.5rem, 24px));
   border: 0; background: rgb(12 12 14 / 0.94); color: #f4f4f5; font-family: var(--so-font-body);
 }
 /* One column no wider than the screen: nothing inside can widen the viewer and make it pan sideways. */
-.so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; }
+.so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0.5rem; }
 .so-viewer::backdrop { background: rgb(0 0 0 / 0.5); }
 .so-viewer__close, .so-viewer__step {
   display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: var(--so-radius-sm);
@@ -234,12 +234,16 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (hover: hover) { .so-viewer__close:hover, .so-viewer__step:hover { background: rgb(255 255 255 / 0.24); } }
 .so-viewer svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .so-viewer :focus-visible { outline-color: #fff; }
-/* The caption takes at most half the figure and scrolls within it, so a long caption never squeezes the photo away. */
+/* The photo takes the room the controls leave it. A caption sits just under it, and the two rest on the arrows below, so
+   the picture, its words and the way on read as one, and a photo keeps its place as a gallery steps past captions; a
+   photo alone, with neither, is centred. The caption takes at most half the figure and scrolls within it, so a long
+   caption never squeezes the photo away. */
 .so-viewer__figure {
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) fit-content(max(0px, 50% - var(--so-viewer-figure-gap)));
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: fit-content(max(0px, 50% - var(--so-viewer-figure-gap)));
   place-items: center; gap: var(--so-viewer-figure-gap); min-height: 0;
 }
-.so-viewer__img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.so-viewer__img { align-self: end; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.so-viewer:where(:not(:has(.so-viewer__nav))) .so-viewer__img:where(:only-child) { align-self: center; }
 .so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: rgb(244 244 245 / 0.86); }
 .so-viewer__caption:focus-visible { outline-offset: 2px; }
 .so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
@@ -247,7 +251,31 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
 .so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-@media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
+/* A screen wider than a 3:2 photo, a phone turned sideways or a widescreen display, where a photo runs out of height
+   first: Close and the arrows move to the sides, so the photo has the whole height, with its caption and the count
+   under it, and the photo and caption are centred between the arrows. Previous stays at the start, Close and Next at
+   the end. A gallery moves its controls aside a little sooner, from 7:5: stacked, it gives up a row for the arrows as
+   well as Close. */
+@media (min-aspect-ratio: 7/5) {
+  .so-viewer[open]:where(:has(> .so-viewer__nav)) { grid-template-columns: var(--so-viewer-control) minmax(0, 1fr) var(--so-viewer-control); grid-template-rows: minmax(0, 1fr); gap: 0.25rem var(--so-viewer-figure-gap); }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__close { grid-area: 1 / 3; align-self: start; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__figure { grid-area: 1 / 2; grid-template-rows: minmax(0, auto); align-content: center; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__nav { display: contents; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step { grid-row: 1 / span 2; align-self: center; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step:where(:first-child) { grid-column: 1; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__step:where(:last-child) { grid-column: 3; }
+  .so-viewer:where(:has(> .so-viewer__nav)) .so-viewer__count { grid-area: 2 / 2; }
+}
+@media (min-aspect-ratio: 3/2) {
+  .so-viewer[open] { grid-template-columns: var(--so-viewer-control) minmax(0, 1fr) var(--so-viewer-control); grid-template-rows: minmax(0, 1fr); gap: 0.25rem var(--so-viewer-figure-gap); }
+  .so-viewer__close { grid-area: 1 / 3; align-self: start; }
+  .so-viewer__figure { grid-area: 1 / 2; grid-template-rows: minmax(0, auto); align-content: center; }
+  .so-viewer__nav { display: contents; }
+  .so-viewer__step { grid-row: 1 / span 2; align-self: center; }
+  .so-viewer__step:where(:first-child) { grid-column: 1; }
+  .so-viewer__step:where(:last-child) { grid-column: 3; }
+  .so-viewer__count { grid-area: 2 / 2; }
+}
 
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }

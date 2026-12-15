@@ -1475,5 +1475,95 @@
 				"target": ""
 			}
 		}
+	},
+	"therapist-phrase-edited": {
+		"variants": {
+			"layout": "phrase"
+		},
+		"props": {
+			"heading": "You won’t need to",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "have the right words.",
+					"description": "Send a line or two, or ring and leave your name. We start with a free 15-minute call, and I will ask the first question.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "",
+					"title": "travel far.",
+					"description": "Meet me in the ground-floor room in Redland, step-free from the street, or by video from somewhere private at home.",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"when": "",
+					"title": "explain it all at once.",
+					"description": "In the first 50 minutes I explain how confidentiality and my notes work. Then you say as much or as little as you like.",
+					"note": ""
+				},
+				{
+					"id": "item-4",
+					"when": "",
+					"title": "commit to anything.",
+					"description": "Book another session, take some time to think, or leave it there.",
+					"note": ""
+				}
+			],
+			"actionLabel": "What happens on the first call?",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "text"
+		}
+	},
+	"phrase-heading-cleared": {
+		"variants": {
+			"layout": "phrase"
+		},
+		"props": {
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "A short call first",
+					"description": "Send a line or two, or ring and leave your name. We start with a free 15-minute call, and I will ask the first question.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "",
+					"title": "In the room or by video",
+					"description": "Meet me in the ground-floor room in Redland, step-free from the street, or by video from somewhere private at home.",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"when": "",
+					"title": "Your first session",
+					"description": "In the first 50 minutes I explain how confidentiality and my notes work. Then you say as much or as little as you like.",
+					"note": ""
+				},
+				{
+					"id": "item-4",
+					"when": "",
+					"title": "Afterwards, it’s up to you",
+					"description": "Book another session, take some time to think, or leave it there.",
+					"note": ""
+				}
+			],
+			"actionLabel": "What happens on the first call?",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "text"
+		}
 	}
 }

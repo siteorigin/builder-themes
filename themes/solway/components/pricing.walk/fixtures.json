@@ -323,5 +323,46 @@
 				}
 			}
 		}
+	},
+	"physio-fee-edited": {
+		"props": {
+			"heading": "£65 for your first 45 minutes.",
+			"lead": "The fee is the same whichever physiotherapist you see, and you are told it before you book.",
+			"fees": [
+				{
+					"id": "fee-1",
+					"name": "Initial assessment",
+					"minutes": "45",
+					"price": "£65",
+					"description": "Your first appointment: we talk through what has been happening, look at how you move and agree a plan together.",
+					"tag": ""
+				},
+				{
+					"id": "fee-2",
+					"name": "Follow-up and exercise review",
+					"minutes": "30–40",
+					"price": "from £55",
+					"description": "A regular appointment with the same physiotherapist. It runs longer when your exercises change.",
+					"tag": ""
+				},
+				{
+					"id": "fee-3",
+					"name": "Extended follow-up",
+					"minutes": "1 hour",
+					"price": "£72",
+					"description": "More time when there is a lot to cover, for example a new exercise programme or more than one area.",
+					"tag": ""
+				},
+				{
+					"id": "fee-4",
+					"name": "Online follow-up",
+					"minutes": "30 min",
+					"price": "£45",
+					"description": "A video call to review your exercises and plan.",
+					"tag": "Video call"
+				}
+			],
+			"note": "Paid on the day, by card or cash. Please give 24 hours’ notice to change a time."
+		}
 	}
 }

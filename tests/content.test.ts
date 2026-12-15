@@ -15,11 +15,19 @@ import { PAGE_LAYOUT_CATEGORIES } from '@catalogue/content';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState, startersFor } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
+import { collectionSourceProblems } from '@engine/collection-sources';
 import { sampleAssetId } from '@engine/theme-content';
 import { installComponent, makeInstance } from '@engine/install';
 import { unlinkedButtons } from '@generator/checks';
+import { generateProject } from '@generator/index';
+import { entryFile } from '@generator/routes';
+import { entryRoute } from '@shared/collections';
+import { validateState } from '@pipeline/validate';
+import { checkExample, retrieveExamples } from '@agent/examples';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
+import { MULLION_PACK } from '@themes/mullion/index';
 import { loadedRelease } from './helpers/release';
+import { kitStartErrors } from '../shared/kit-health';
 import { instances, kitProblems, layoutProblems, leftovers, pageAt, patternProblems, siteWithPages, strandedIn, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
@@ -130,7 +138,11 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('%s content', (themeId, the
   });
 
   it('makes a whole site from each of its kits, with and without sample pictures', () => {
-    expect(kitProblems(themeId, theme.siteKits ?? [], theme.pageLayouts ?? [])).toEqual([]);
+    expect(kitProblems(pack(themeId), theme.siteKits ?? [], theme.pageLayouts ?? [])).toEqual([]);
+  });
+
+  it('starts each kit’s new site with no error in Project health beside every other theme, which may lend it layouts', () => {
+    expect(kitStartErrors(pack(themeId), theme.siteKits ?? [])).toEqual([]);
   });
 });
 
@@ -206,7 +218,7 @@ describe('the Business kit', () => {
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
     expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'pricing.menu', 'cta.banner']);
     expect(ids(about.id)).toEqual(['hero.screenshot', 'media.gallery']);
-    expect(ids(contact.id)).toEqual(['hero.screenshot', 'hero.screenshot', 'faq.list']);
+    expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'faq.list']);
 
     const [hero, finished, prices, cta] = sections(home.id);
     // The card model leads, then one corner of it before and after the scissors, then the kitchen it became.
@@ -242,16 +254,19 @@ describe('the Business kit', () => {
     // One room in card twice, its table turned between them.
     expect((turned.props.images as Array<{ image: ImageValue }>).map((i) => i.image.assetId)).toEqual([picture('table-long'), picture('table-turned')]);
     expect(Object.values(about.nodes).flatMap((n) => (n.kind === 'link' ? [[n.label, n.link]] : []))).toEqual([['Arrange a call', { type: 'page', target: contact.id }]]);
-    // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint.
-    const [visit] = sections(contact.id);
+    // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint,
+    // in fields that follow Site details (tests/kit-contact-details.test.ts).
+    const [visit, lettering] = sections(contact.id);
     expect(visit.props).toMatchObject({ heading: 'Look for the green door' });
     expect((visit.props.image as ImageValue).assetId).toBe(picture('green-door'));
-    const lettering = Object.values(contact.nodes);
-    expect(lettering.flatMap((n) => (n.kind === 'link' ? [[n.label, n.link]] : []))).toEqual([
+    expect(lettering.variants).toEqual({ layout: 'lettering', tone: 'inverse' });
+    expect((lettering.props.items as Array<{ value: string; link: LinkValue }>).map((i) => [i.value, i.link])).toEqual([
       ['+1 555 0134', { type: 'tel', target: '+15550134' }],
-      ['hello@example.com', { type: 'email', target: 'hello@example.com' }]
+      ['hello@example.com', { type: 'email', target: 'hello@example.com' }],
+      ['12 Harbor Lane, Millbrook', { type: 'none', target: '' }],
+      ['Monday to Friday, 9am – 5pm', { type: 'none', target: '' }]
     ]);
-    expect(lettering.flatMap((n) => (n.kind === 'text' ? [n.text] : []))).toEqual(expect.arrayContaining(['12 Harbor Lane, Millbrook', 'Monday to Friday, 9am to 5pm']));
+    expect(Object.values(contact.nodes).filter((n) => n.kind === 'link')).toEqual([]);
 
     const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
     expect(header.props).toMatchObject({ siteName: 'Harbor Studio', ctaLabel: 'Get in touch', ctaLink: { type: 'page', target: contact.id } });
@@ -1102,5 +1117,183 @@ describe("Broadsheet's footer", () => {
     expect(rule('.footer__heading')).toContain('font-size: var(--so-text-label-size');
     expect(rule(':where(.footer__list) :global(.footer__link)')).toContain('color: var(--footer-quiet)');
     expect(rule('.footer__heading')).not.toMatch(/text-transform|eyebrow-(size|tracking)/);
+  });
+});
+
+/**
+ * Mullion's openings name the work they show and lead to its page (#295). A picture, its title and its link stay one
+ * entry as the owner reorders the projects, so nothing on Home can name one work under another's picture.
+ */
+describe("Mullion's opening works", () => {
+  const entriesOf = (s: ProjectState) => Object.values(s.collections).flatMap((c) => Object.values(c.entries).map((entry) => ({ entry, collection: c })));
+  /** Every placement on every page that names a work in its caption, with the link it gives it. */
+  const captions = (s: ProjectState) =>
+    Object.values(s.pages).flatMap((page) =>
+      Object.values(page.nodes).flatMap((n) => {
+        const props = n.kind === 'instance' ? (n as InstanceNode).props : undefined;
+        return typeof props?.captionTitle === 'string' && props.captionTitle ? [{ page, title: props.captionTitle, link: props.captionLink as LinkValue }] : [];
+      })
+    );
+  /** The entries Home's Recent work lists, as the generated page hands them to it. */
+  const recentWork = (files: Map<string, unknown>) => {
+    const json = /\titems=\{(\[.*?\])\}\n/s.exec(String(files.get('src/routes/+page.svelte')))![1];
+    return (JSON.parse(json) as Array<{ id: string; title: string; pageLink: { href: string }; image: { src: string | null } }>).map((i) => ({ id: i.id, title: i.title, href: i.pageLink.href, src: i.image.src }));
+  };
+
+  it.each([
+    ['mullion-photographer', ['Cold Water']],
+    ['mullion-architect', ['Meadow House', 'Moor House', 'Moor House', 'Moor House', 'Orchard Pavilion']],
+    ['mullion-interiors', ['Blue Landing']],
+    ['mullion-artist', ['Long Shore', 'Night Garden I', 'The Greenhouse at Night']]
+  ] as const)('links each work an opening names to that work’s page in %s', (kit, titles) => {
+    const s = createStarterState(kit, 'Harbor Studio', false, 'mullion');
+    const files = generateProject(s);
+    const named = captions(s).filter((c) => entriesOf(s).some(({ entry }) => entry.title === c.title));
+    expect(named.map((c) => c.title).sort(), kit).toEqual([...titles]);
+    for (const { page, title, link } of named) {
+      const found = entriesOf(s).find(({ entry }) => entry.title === title)!;
+      expect(link, `${kit} ${page.route} ${title}`).toEqual({ type: 'entry', target: found.entry.id });
+      const route = entryRoute(found.collection, found.entry)!;
+      const source = String(files.get(`src/routes${page.route}+page.svelte`));
+      expect(source, `${kit} ${page.route}`).toContain(`captionLink={{"href":"${route}"}}`);
+    }
+  });
+
+  it('answers a request for a whole portrait in the opening with an example that fits the Split hero', () => {
+    const s = createStarterState('mullion-photographer', 'Mira Field', false, 'mullion');
+    const asked = retrieveExamples(s, 'Put an upright portrait in the home opening, whole and uncropped, with a long caption and a photo credit');
+    for (const ex of MULLION_PACK.aiProfile.examples ?? []) expect(checkExample(s, ex), ex.id).toEqual([]);
+    expect(asked.map((ex) => ex.id)).toContain('hero-split-whole-portrait');
+  });
+
+  it('keeps each project’s picture, title and link together as Photographer Home’s work is reordered', () => {
+    const s = createStarterState('mullion-photographer', 'Mira Field', true, 'mullion');
+    const before = recentWork(generateProject(s));
+    const ids = Object.values(s.collections.work.entries).map((e) => e.id);
+    const reversed = [...ids].reverse();
+    const r = applyOperations(s, [{ type: 'entry.reorder', collectionId: 'work', entryIds: reversed }]);
+    expect(validateState(r.state).filter((d) => d.severity === 'error')).toEqual([]);
+    const files = generateProject(r.state);
+    const after = recentWork(files);
+    expect(after.map((i) => i.id)).toEqual(reversed.slice(0, 5));
+    // The work the Home opening names is now listed too, and it still leads to the page its caption does.
+    const cold = after.find((i) => i.title === 'Cold Water')!;
+    expect(cold.href).toBe('/work/cold-water/');
+    for (const item of [...before, ...after]) {
+      const entry = r.state.collections.work.entries[item.id];
+      expect(item.title).toBe(entry.title);
+      expect(item.href).toBe(entryRoute(r.state.collections.work, entry));
+      // Each picture is its own entry's, wherever the entry stands.
+      expect(item.src, item.title).toMatch(new RegExp(`^/assets/${entry.featuredImage}\\.`));
+    }
+    // The opening still names Cold Water and leads to it.
+    expect(String(files.get('src/routes/+page.svelte'))).toContain('captionLink={{"href":"/work/cold-water/"}}');
+  });
+});
+
+describe("Mullion's Artist kit", () => {
+  const KIT = 'mullion-artist';
+  const errors = (s: ProjectState) => validateState(s).filter((d) => d.severity === 'error').map((d) => `${d.code} ${d.message}`);
+  const work = (s: ProjectState) => s.collections.work;
+  const titled = (s: ProjectState, title: string) => Object.values(work(s).entries).find((e) => e.title === title)!;
+  const entryPage = (s: ProjectState, files: Map<string, unknown>, title: string) => String(files.get(entryFile(entryRoute(work(s), titled(s, title))!)));
+  /** The status shown under an artwork on the wall: the text of the Work layout's Availability line. */
+  const shownStatus = (page: string) => [...page.matchAll(/<p class=\{\["[^"]+"\]\}>\{"(Available|Enquiry only|Edition closed|[a-z-]+)"\}<\/p>/g)].map((m) => m[1]);
+  /** The availability each entry is filtered by in the archive's browse index. */
+  const browsed = (files: Map<string, unknown>, id: string) => {
+    const index = String(files.get('src/lib/siteorigin/runtime/collections/work.js'));
+    return index.match(new RegExp(`"${id}","values":\\{[^}]*"field\\.availability":(\\[[^\\]]*\\])`))?.[1];
+  };
+
+  it.each([true, false])('opens as a new site with no problems in Project health, sample pictures %s', (samples) => {
+    const s = createStarterState(KIT, 'Rowan Vale Studio', samples, 'mullion');
+    expect(work(s).settings.fields.availability?.type).toBe('enum');
+    expect(errors(s)).toEqual([]);
+  });
+
+  it("shows each work's availability by its name, and moves a work between the available and enquiry-only views when its choice changes", () => {
+    const s = createStarterState(KIT, 'Rowan Vale Studio', false, 'mullion');
+    const wading = titled(s, 'Wading Birds, Low Tide');
+    const files = generateProject(s);
+    expect(shownStatus(entryPage(s, files, 'Wading Birds, Low Tide'))).toEqual(['Available']);
+    expect(shownStatus(entryPage(s, files, 'Strata'))).toEqual(['Enquiry only']);
+    expect(shownStatus(entryPage(s, files, 'Lantern Moths'))).toEqual(['Edition closed']);
+    const listed = String(files.get('src/routes/available/+page.svelte'));
+    expect(listed).toContain(`"id":"${wading.id}"`);
+    expect(listed).not.toContain(`"id":"${titled(s, 'Strata').id}"`);
+    expect(listed).not.toContain(`"id":"${titled(s, 'Lantern Moths').id}"`);
+    expect(browsed(files, wading.id)).toBe('["available"]');
+    const archive = String(files.get('src/routes/work/+page.svelte'));
+    expect(archive).toContain('{"key":"field.availability","kind":"choice","label":"Availability","options":[{"value":"available","label":"Available"},{"value":"enquiry-only","label":"Enquiry only"},{"value":"edition-closed","label":"Edition closed"}]}');
+
+    const r = applyOperations(s, [{ type: 'entry.update', collectionId: 'work', entryId: wading.id, values: { availability: 'enquiry-only' } }]);
+    expect(errors(r.state)).toEqual([]);
+    const after = generateProject(r.state);
+    expect(shownStatus(entryPage(r.state, after, 'Wading Birds, Low Tide'))).toEqual(['Enquiry only']);
+    const available = String(after.get('src/routes/available/+page.svelte'));
+    expect(available).not.toContain(`"id":"${wading.id}"`);
+    expect(available).toContain(`"id":"${titled(r.state, 'Long Shore').id}"`);
+    expect(available).not.toContain(`"id":"${titled(r.state, 'Lantern Moths').id}"`);
+    expect(browsed(after, wading.id)).toBe('["enquiry-only"]');
+    expect(String(after.get('src/routes/work/+page.svelte'))).toContain('"key":"field.availability"');
+  });
+});
+
+/** A question's entry body is optional, so Pavilion's FAQ lists show only the entries that have one. */
+describe.each([
+  ['community-faith', '/about/', 'Ask the welcome team about your first visit.'],
+  ['tutor-coach', '/faqs/', 'Ask Nadia about lessons, formats and fees.']
+] as const)('the FAQs of Pavilion’s %s kit', (kit, route, empty) => {
+  const kitSite = () => createStarterState(kit, 'Harbor Studio', false, 'pavilion');
+  const faqsOf = (s: ProjectState) => Object.values(s.collections!).find((c) => c.settings.name === (kit === 'tutor-coach' ? 'FAQs' : 'Newcomer questions'))!;
+  const pageFile = (s: ProjectState) => generateProject(s).get(`src/routes${route}+page.svelte`) as string;
+  const added = (s: ProjectState, entryId: string, title: string, body?: string) =>
+    applyOperations(s, [{ type: 'entry.create', collectionId: faqsOf(s).settings.id, entryId, title, draft: false, ...(body === undefined ? {} : { body }) }]).state;
+
+  it('shows a changed, formatted answer, and a new question only once it has one, after the others', () => {
+    const s = kitSite();
+    const first = Object.values(faqsOf(s).entries)[0];
+    const changed = applyOperations(s, [{ type: 'entry.update', collectionId: faqsOf(s).settings.id, entryId: first.id, body: 'Come **as you are**.' }]).state;
+    expect(pageFile(changed)).toContain('{"text":"as you are","strong":true}');
+
+    const unanswered = added(changed, 'en_unanswered', 'Is there parking?');
+    expect(collectionSourceProblems(unanswered)).toEqual([]);
+    expect(pageFile(unanswered)).not.toContain('Is there parking?');
+
+    const withAnswer = added(changed, 'en_answered', 'Is there parking?', 'Behind the building.');
+    const answered = pageFile(withAnswer);
+    expect(answered).toContain('Behind the building.');
+    const cleared = applyOperations(withAnswer, [{ type: 'entry.update', collectionId: faqsOf(s).settings.id, entryId: 'en_answered', body: '' }]).state;
+    expect(pageFile(cleared)).not.toContain('Is there parking?');
+    expect(answered.indexOf('Is there parking?')).toBeGreaterThan(answered.indexOf(first.title));
+  });
+
+  it('says where to ask when no question has an answer', () => {
+    const s = kitSite();
+    const collectionId = faqsOf(s).settings.id;
+    expect(pageFile(s)).not.toContain(empty);
+    const none = applyOperations(s, Object.keys(faqsOf(s).entries).map((entryId) => ({ type: 'entry.remove' as const, collectionId, entryId }))).state;
+    expect(pageFile(none)).toContain(empty);
+    expect(pageFile(added(none, 'en_unanswered', 'Is there parking?'))).toContain(empty);
+  });
+});
+
+describe("Barrow's search pages", () => {
+  it('name the shelf under the results and set it on its own ground, so it never reads as more matches', () => {
+    const kits = pack('barrow').siteKits!;
+    expect(kits.length).toBeGreaterThan(0);
+    for (const kit of kits) {
+      const s = createStarterState(kit.id, 'Harbor Studio', true, 'barrow');
+      const page = pageAt(s, '/search/');
+      const sections = instances(s, page.id).filter((n) => page.rootIds.includes(n.id));
+      const at = sections.findIndex((n) => n.definitionId === 'barrow.shop.search');
+      expect(at, kit.id).toBeGreaterThan(-1);
+      // Its own ground differs from the results' above it.
+      expect(sections[at].variants?.tone, kit.id).not.toBe('muted');
+      const shelf = sections[at + 1];
+      expect(shelf.definitionId, kit.id).toBe('barrow.shop.product-grid');
+      expect(shelf.props, kit.id).toMatchObject({ heading: 'Browse the shop', headingLevel: 'h2' });
+      expect(shelf.variants, kit.id).toMatchObject({ layout: 'shelf', tone: 'muted' });
+    }
   });
 });

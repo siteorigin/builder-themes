@@ -67,14 +67,28 @@
 			capped = false;
 			return;
 		}
+		const node = inner;
+		// Read here so an edit that keeps the draft's height (a mark moved, a check added) measures it again.
+		void [output, transcript, checks];
 		const measure = () => {
 			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+			const cap = limit * rem;
 			// An inline link must remain reachable by mouse, touch and keyboard.
-			capped = !inner.querySelector('a') && inner.offsetHeight > limit * rem + 1;
+			if (node.querySelector('a') || node.offsetHeight <= cap + 1) {
+				capped = false;
+				return;
+			}
+			// With a check beside the draft, the marked words are what the example is for: the draft is cut only when every
+			// line of every mark ends in the cut's upper half, which the fade (at most half its height) never reaches. Lines
+			// are measured on screen and brought back to the page's own pixels, in case something around it is scaled.
+			const box = node.getBoundingClientRect();
+			const scale = box.height / node.offsetHeight || 1;
+			const hidden = checks && [...node.querySelectorAll('strong')].some((mark) => [...mark.getClientRects()].some((line) => (line.bottom - box.top) / scale > cap / 2));
+			capped = !hidden;
 		};
 		measure();
 		const watch = new ResizeObserver(measure);
-		watch.observe(inner);
+		watch.observe(node);
 		return () => watch.disconnect();
 	});
 </script>

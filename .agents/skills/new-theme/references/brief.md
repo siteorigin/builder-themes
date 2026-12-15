@@ -55,13 +55,15 @@ Include owner replacements, captions and alternative text. Track unresolved righ
 
 ## Components and editing
 
-| Family | Structural choice and reason | What the owner can change | Adverse case | Closest existing design |
-| --- | --- | --- | --- | --- |
-| shell | … | … | … | … |
-| … | … | … | … | … |
+| Family or IDs | Structural choice and reason | Visitor task and owner edit | Support | Adverse case | Closest existing design |
+| --- | --- | --- | --- | --- | --- |
+| shell | … | … | … | … | … |
+| … | … | … | … | … | … |
 
 Cover all prefixes in the scaffold, including blocks, layout and shop. Name any added ID, the job
-it performs, why a placement or variant is insufficient and which peers to compare.
+it performs, why a placement or variant is insufficient and which peers to compare. Under Support name
+the control, slot, data binding or fixed design decision that serves the edit. Group IDs that share
+a decision and name the exceptions. Add families and IDs that arrive after the brief here.
 
 ## How it differs
 
@@ -88,17 +90,21 @@ Local rubric target 8 when scored.
 | B showcase and sites | pending | | | |
 | Handover | pending | | | |
 
-| Family | Status | Weakest case or host | Distinctness and send-backs | Score and scored revision if any | Verified revision |
-| --- | --- | --- | --- | --- | --- |
-| shell | pending | | | | |
-| … | | | | | |
+| Family and IDs covered | Status | Weakest case or host | Distinctness and send-backs | Owner edit, declarations and rebuild | Score and scored revision if any | Verified revision |
+| --- | --- | --- | --- | --- | --- | --- |
+| shell | pending | | | | | |
+| … | | | | | | |
 
-| Kit and look | Path and edit tried | Pictures present and absent | Review and checks | Revision | Gaps |
+| Kit and look | Route, visitor task and edit tried | Pictures present and absent | Review, examples and checks | Revision | Gaps |
 | --- | --- | --- | --- | --- | --- |
 | … | … | … | … | … | … |
 ```
 
-Record gate decisions as pending, approved or reopened with the reason. Preserve under-bar outcomes,
+Every ID in `components/order.json` and every kit the pack ships appears in a row. Mark each
+owner-editing result as checked, excluded with its reason or limited by Studio with the issue that
+tracks it. Record gate decisions as pending, approved or reopened with the reason. Progress is the only section a
+run may change without reopening A1. Any other change to the brief after A1, however small, takes the run back to
+A1 at its next gate. Preserve under-bar outcomes,
 send-backs, owner exceptions and unjudged cases. Amend Progress after the referenced commit exists.
 Keep lasting evidence in words, file paths and commands. Disposable paths alone cannot survive a new
 worktree. Track later changes to the design in [the review record](review-template.md).

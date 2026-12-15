@@ -8,6 +8,7 @@ import type { InstanceNode, ResponsiveStyles, StyleProps } from '@shared/types';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { ACROSS } from '../content-styles';
+import { contactLines } from './contact-lines';
 
 /**
  * The light of each strip carried down into its column: the ground, and the ink that reads on it. Dawn is a shade under
@@ -56,7 +57,7 @@ const UNDER_THE_LAMP = 'We set\nthe lamp when\nyou are sitting down';
 /** The room in the form widens at both ends of the line. */
 const widen = (margin: string) => ({ marginInlineStart: margin, marginInlineEnd: margin });
 /** A phone number or an address in a line of its own, as tall as a thumb. */
-const DIRECT_LINK = { base: { textStyle: tok('text.h2'), align: 'center', minHeight: '44px', customCss: 'display: inline-flex' } };
+const DIRECT_LINK = { base: { textStyle: tok('text.h2') } };
 
 /** Both pictures of the corner cut alike, so the table, the chair and the lamp stand in the same place in each. */
 const SAME_SPOT: ResponsiveStyles['base'] = { width: 'fill', aspectRatio: '6/5', objectFit: 'cover', objectPosition: '50% 72%', radius: '0px' };
@@ -494,10 +495,8 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.el('visit', 'section', { name: 'Talk to the studio', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') } } }, [
           b.el('visit-details', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: tok('container.reading'), marginInline: 'auto' } } }, [
             b.text('talk', 'p', 'Prefer to talk it through with Hannah, Sofia or Marcus?', { name: 'Words', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }),
-            b.el('direct', 'div', { name: 'Phone and email', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xl') } } }, [
-              b.link('call', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: DIRECT_LINK }),
-              b.link('write', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: DIRECT_LINK })
-            ])
+            // The site's own phone and email, from Site details, once its owner has filled them in.
+            contactLines(b, ['phone', 'email'], { layout: 'inline', name: 'Phone and email', overrides: { value: DIRECT_LINK } })
           ])
         ])
       ])

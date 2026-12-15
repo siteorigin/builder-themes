@@ -127,7 +127,7 @@
 					"label": "Value",
 					"default": "",
 					"description": "Enter the number, address or hours to display. Rows with no value stay off the published page.",
-					"maxLength": 300
+					"maxLength": 2000
 				},
 				"link": {
 					"type": "link",
@@ -553,6 +553,12 @@
 				},
 				"columns": {
 					"label": "Columns"
+				},
+				"lettering": {
+					"label": "Large lettering"
+				},
+				"inline": {
+					"label": "In a line"
 				}
 			}
 		}

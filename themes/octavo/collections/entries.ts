@@ -42,7 +42,7 @@ export const CONTRIBUTED_ARTICLE_LAYOUT = collectionLayout(
   {
     id: 'contributed-article',
     name: 'Article with contributors',
-    description: 'A spread: the picture fills one side of the page and the headline, deck and date stand on cover ink beside it. Then the byline, the text ending on an end mark, a last picture from edge to edge when there is one (a picture field named Later: the opening picture again, after what the story tells), links to more by each contributor (the collection\'s tags) and the topic, previous and next, and more stories that repeat neither.',
+    description: 'A spread: the picture fills one side of the page and the headline, deck and date stand on cover ink beside it. Then the byline, the text ending on an end mark, a last picture from edge to edge when there is one (a picture field named Later: the opening picture again, after what the story tells), the tags (labelled Tagged) and the topic, each a link to its archive while it has one (the byline alone names who wrote it, linked to their archive while they have one), previous and next, and more stories that repeat neither.',
     tags: ['article', 'magazine', 'publication', 'contributors', 'story'],
     target: 'entry',
     kind: 'editorial'
@@ -60,7 +60,7 @@ export const CONTRIBUTED_ARTICLE_LAYOUT = collectionLayout(
         ]
       }),
       credits(b, [{ id: 'author', label: 'By', field: 'authors.links' }]),
-      reading(b, { tags: 'More by', topics: true, lastPicture: 'field.later' }),
+      reading(b, { tags: 'Tagged', topics: true, lastPicture: 'field.later' }),
       neighbours(b, 'stacked', DATED)
     ]),
     related(b, 'More stories', 'board')
@@ -92,7 +92,7 @@ export const EPISODE_LAYOUT = collectionLayout(
   {
     id: 'episode',
     name: 'Episode',
-    description: 'The title (which opens with the episode’s number) and summary with a drawn waveform running from the page’s edge into the artwork, which fills the other side; then the guest, length, date and topic in the margin, and the show notes and transcript beside them with each speaker’s name at the side; previous and next, and more episodes by number.',
+    description: 'The title (which opens with the episode’s number when it has one, such as “Episode 7 The tide table”, which the lists of episodes set apart) and summary with a drawn waveform running from the page’s edge into the artwork, which fills the other side; then the guest, length, date and topic in the margin, and the show notes and transcript beside them with each speaker’s name at the side; previous and next, and more episodes by number.',
     tags: ['podcast', 'episode', 'show notes', 'transcript', 'audio'],
     target: 'entry',
     kind: 'editorial'

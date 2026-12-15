@@ -73,6 +73,8 @@
 	});
 	// Route IDs ("/about") do not depend on the base path the site is published under.
 	const current = $derived(page.route.id);
+	/** A path without the slash that ends it, but the root's. */
+	const trimSlash = (path) => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once.
 	const name = $derived(typeof siteName === 'string' ? siteName.trim() : '');
 	const nameShown = $derived(!!name && (showSiteName || !logo?.src));
@@ -105,7 +107,7 @@
 	 */
 	const searchPage = visitorSearch();
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
-	const onSearchPage = $derived(!!searchRoute && (searchRoute.length > 1 && searchRoute.endsWith('/') ? searchRoute.slice(0, -1) : searchRoute) === current);
+	const onSearchPage = $derived(!!searchRoute && trimSlash(searchRoute) === current);
 	let searchLink = $state();
 
 	/**
@@ -439,9 +441,10 @@
 	// (whose position SvelteKit has restored) keeps that position, and a header shown again later in the visit
 	// leaves the page where it is.
 	let stopReveal;
-	afterNavigate(({ type }) => {
+	afterNavigate(({ type, event }) => {
 		// Arriving on another page folds the menu away; the page the visit starts on keeps it as the visitor left it.
 		if (type !== 'enter') closeMenu();
+		arriveAtSearch(event);
 		stopReveal?.();
 		stopReveal = undefined;
 		const win = header?.ownerDocument.defaultView;
@@ -449,10 +452,14 @@
 		if (win.performance.getEntriesByType?.('navigation')[0]?.type !== 'navigate' || win.history.scrollRestoration === 'manual') return;
 		stopReveal = revealBookmark(header);
 	});
-	// Leaving the page, the outgoing one stays put until the next one renders.
-	beforeNavigate(() => {
+	// Leaving the page, the outgoing one stays put until the next one renders. A visit the visitor sets off themself
+	// (a press on a link, Back), or one that heads anywhere but the search page, overtakes the shortcut's.
+	beforeNavigate(({ to, event }) => {
 		stopReveal?.();
 		stopReveal = undefined;
+		const win = header?.ownerDocument.defaultView;
+		const note = win && readSearchNote(win);
+		if (note && (event?.isTrusted || note.path !== trimSlash(to?.url.pathname ?? ''))) takeSearchNote(win);
 	});
 	onMount(() => () => stopReveal?.());
 	// A menu opened before the script started, which focus has since left for the page, folds away as it starts.
@@ -469,9 +476,10 @@
 
 	// Up and Down Arrow, Home and End move through an open submenu's links. Escape closes an open submenu first, back
 	// to its toggle, and then the phone menu, back to its button. Focus goes back only from inside the header (or from
-	// nowhere), never from the page.
+	// nowhere), never from the page. A key already handled, such as the Down Arrow a submenu's button opens with, is left
+	// alone: the button moves to the first link before the key reaches the window.
 	function onKeydown(event) {
-		if (searchKey(event)) return;
+		if (event.defaultPrevented || searchKey(event)) return;
 		const active = header?.ownerDocument.activeElement;
 		if (openSub !== null && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
 			const links = subLinks(openSub);
@@ -519,11 +527,73 @@
 		if (!(event.key === 'k' || event.key === 'K') || event.ctrlKey === event.metaKey || typing(event)) return false;
 		const doc = link.ownerDocument;
 		if (!shown(link) || [...doc.querySelectorAll('dialog[open], [aria-modal="true"]')].some(shown)) return false;
-		const box = onSearchPage ? [...doc.querySelectorAll('input[type="search"]')].find((el) => !el.matches(':disabled') && !el.closest('[inert]') && shown(el)) : null;
+		const box = onSearchPage ? searchBox(doc) : null;
 		event.preventDefault();
 		if (box) box.focus();
-		else link.click();
+		else {
+			leaveSearchNote(doc.defaultView, link);
+			link.click();
+		}
 		return true;
+	}
+
+	/** The search box on the page the visitor can type in: a Site search's query first, else any search field shown. */
+	function searchBox(doc) {
+		const usable = (el) => !el.matches(':disabled') && !el.closest('[inert]') && shown(el);
+		const boxes = [...doc.querySelectorAll('input[type="search"]')].filter(usable);
+		return boxes.find((el) => el.name === 'q') ?? boxes[0];
+	}
+
+	/**
+	 * Cmd+K or Ctrl+K from another page leaves a note for the page it leads to, as the visit sets off: there the search
+	 * box takes the focus, so the visitor can type straight away. The note is kept in the tab's session storage, so it
+	 * holds across a visit that loads a whole new page (as every link does on a site with password protected pages),
+	 * and in memory only where that storage is refused. It names the page and the time, the page the visit arrives at
+	 * reads it once, and a visit that heads anywhere else, or that the visitor sets off themself, drops it. A visit by
+	 * the link itself leaves none, so the focus stays where the page puts it, as on any other visit. A page served as
+	 * plain HTML follows the link with a script of its own, which leaves no note.
+	 */
+	const SEARCH_NOTE = 'so-search-key';
+	const SEARCH_NOTE_MS = 60_000;
+	let searchNote = null;
+	function leaveSearchNote(win, link) {
+		const note = { path: trimSlash(link.pathname), at: Date.now() };
+		try {
+			win.sessionStorage.setItem(SEARCH_NOTE, JSON.stringify(note));
+			searchNote = null;
+		} catch {
+			searchNote = note;
+		}
+	}
+	function readSearchNote(win) {
+		try {
+			const kept = JSON.parse(win.sessionStorage.getItem(SEARCH_NOTE) ?? 'null');
+			if (typeof kept?.path === 'string' && typeof kept.at === 'number') return kept;
+		} catch {}
+		return searchNote;
+	}
+	function takeSearchNote(win) {
+		const note = readSearchNote(win);
+		searchNote = null;
+		try {
+			win.sessionStorage.removeItem(SEARCH_NOTE);
+		} catch {}
+		return note;
+	}
+
+	/**
+	 * Arriving by Cmd+K or Ctrl+K, the search box takes the focus that the visit has just put back at the start of the
+	 * page. Focus the new page has put somewhere itself stays there, and a visit the visitor set off themself (one that
+	 * overtook the shortcut's while it loaded) only uses the note up.
+	 */
+	function arriveAtSearch(event) {
+		const win = header?.ownerDocument.defaultView;
+		const note = win && takeSearchNote(win);
+		const age = note ? Date.now() - note.at : -1;
+		if (!note || event?.isTrusted || age < 0 || age > SEARCH_NOTE_MS || note.path !== trimSlash(win.location.pathname)) return;
+		const doc = win.document;
+		if (doc.activeElement && doc.activeElement !== doc.body) return;
+		searchBox(doc)?.focus();
 	}
 
 	// A press outside the open submenu's link and list closes it; one outside the header closes the phone menu.
@@ -636,8 +706,11 @@
 					{#if children.length}
 						<li class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
 							{@render menuLink(item)}
+							<!-- tabindex: until the script starts (or where it never runs), focus is what opens the submenu, and Safari
+							     gives a button focus on a press only with one. Once it runs, Safari's own Tab stops hold again. -->
 							<button
 								type="button"
+								tabindex={live ? undefined : 0}
 								class="so-header__sub-toggle"
 								aria-expanded={live ? openSub === item.id : undefined}
 								aria-controls={subId(item.id)}
@@ -652,7 +725,7 @@
 							</button>
 							<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
 								{#each children as child (child.id)}
-									<li>{@render menuLink(child)}</li>
+									<li>{@render menuLink(child, true)}</li>
 								{/each}
 							</ul>
 						</li>
@@ -678,8 +751,10 @@
 </header>
 
 <!-- A link with nowhere to go yet shows its words as a placeholder (an <a> without href): it neither jumps to the top
-     of the page nor closes the menu, and a submenu under it still opens from its button. -->
-{#snippet menuLink(item)}
+     of the page nor closes the menu, and a submenu under it still opens from its button. Until the script starts (or
+     where it never runs), a link in a submenu takes focus on a press in every browser (Safari gives a link focus only
+     with a tabindex), so the submenu its focus holds open stays under the finger until the link is followed. -->
+{#snippet menuLink(item, inSub = false)}
 	<a
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}
 		href={href(item.link)}
@@ -688,6 +763,7 @@
 		rel={relOf(item.link)}
 		data-siteorigin-event={item.link?.event}
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
+		tabindex={inSub && !live && href(item.link) ? 0 : undefined}
 		lang={item.lang}
 		hreflang={item.lang}
 		dir={item.dir}
@@ -1190,14 +1266,24 @@
 	.so-header__sub:where([hidden]) {
 		display: none;
 	}
-	/* Before the script, a submenu shows under the pointer (bridging the gap above it) or focus. */
+	/* Before the script (or on a page served as plain HTML, where it never runs), a submenu shows while focus is in its
+	   group: a press on its button, which takes focus there in every browser (see its tabindex), or a key. A press on one
+	   of its links keeps focus inside, so the panel holds until the browser follows the link, and Studio's script lets go
+	   of a link to a section of the same page, which closes it (#343). */
 	:where(.so-header--plain) .so-header__sub {
 		display: none;
 	}
-	/* design-lint-allow hover-guard selector-weight: without scripts, hover is how a finger opens a submenu too, and the
-	   group's class outweighs the submenu's own display at every size */
-	:where(.so-header--plain) .so-header__group:where(:hover, :focus-within) > .so-header__sub {
+	/* design-lint-allow selector-weight: the group's class outweighs the submenu's own display at every size */
+	:where(.so-header--plain) .so-header__group:where(:focus-within) > .so-header__sub {
 		display: flex;
+	}
+	/* Under a mouse it also shows under the pointer (bridging the gap above it). A finger's tap never opens it by hover,
+	   which would stay stuck on the tapped link and hold the panel over the section it led to. */
+	@media (hover: hover) {
+		/* design-lint-allow selector-weight: the group's class outweighs the submenu's own display at every size */
+		:where(.so-header--plain) .so-header__group:where(:hover) > .so-header__sub {
+			display: flex;
+		}
 	}
 	/* Any pointer that can hover crosses the gap: a mouse on a touch-first tablet included. */
 	@media (min-width: 768px) and (any-hover: hover) {
@@ -1269,13 +1355,14 @@
 	}
 
 	/* Where a long menu may not fit, the row keeps to one line until the script has measured it, rather than wrapping
-	   for a moment. Where no script runs it wraps, so every link stays in reach. */
-	@media (min-width: 768px) and (max-width: 1199.98px) and (scripting: enabled) {
-		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__nav {
+	   for a moment. Where no script runs (scripts off, or a page served as plain HTML: the page never takes so-js) it
+	   wraps, so every link stays in reach and a submenu hangs below it unclipped. */
+	@media (min-width: 768px) and (max-width: 1199.98px) {
+		:where(:global(.so-js) .so-header--unmeasured:not(.so-header--measure)) .so-header__nav {
 			min-width: 0;
 			overflow: clip;
 		}
-		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__list {
+		:where(:global(.so-js) .so-header--unmeasured:not(.so-header--measure)) .so-header__list {
 			flex-wrap: nowrap;
 			white-space: nowrap;
 		}
@@ -1283,48 +1370,48 @@
 
 	/* On a small tablet a row known to be too long starts as the menu button it is about to become. Opened before the
 	   script has measured it, the links show in the row below, so they are in reach whatever the script does. */
-	@media (min-width: 768px) and (max-width: 899.98px) and (scripting: enabled) {
-		:where(.so-header--tight:not(.so-header--measure)) .so-header__menu {
+	@media (min-width: 768px) and (max-width: 899.98px) {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure)) .so-header__menu {
 			display: block;
 		}
-		:where(.so-header--tight:not(.so-header--measure)) .so-header__nav {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure)) .so-header__nav {
 			display: none;
 		}
-		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
 			display: flex;
 			flex-basis: 100%;
 		}
-		:where(.so-header--tight:not(.so-header--measure)) .so-header__inner {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure)) .so-header__inner {
 			flex-wrap: wrap;
 		}
 		/* The row wraps for the opened links alone: a long name gives way inside its own room, beside the button. */
-		:where(.so-header--tight:not(.so-header--measure)) .so-header__brand {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure)) .so-header__brand {
 			flex: 1 1 0;
 		}
-		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
 			flex-wrap: wrap;
 		}
 	}
 
 	/* A longer row still (a long name beside a long action) does the same up to the width that would hold it. */
-	@media (min-width: 900px) and (max-width: 1199.98px) and (scripting: enabled) {
-		:where(.so-header--long:not(.so-header--measure)) .so-header__menu {
+	@media (min-width: 900px) and (max-width: 1199.98px) {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure)) .so-header__menu {
 			display: block;
 		}
-		:where(.so-header--long:not(.so-header--measure)) .so-header__nav {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure)) .so-header__nav {
 			display: none;
 		}
-		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
 			display: flex;
 			flex-basis: 100%;
 		}
-		:where(.so-header--long:not(.so-header--measure)) .so-header__inner {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure)) .so-header__inner {
 			flex-wrap: wrap;
 		}
-		:where(.so-header--long:not(.so-header--measure)) .so-header__brand {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure)) .so-header__brand {
 			flex: 1 1 0;
 		}
-		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
 			flex-wrap: wrap;
 		}
 	}

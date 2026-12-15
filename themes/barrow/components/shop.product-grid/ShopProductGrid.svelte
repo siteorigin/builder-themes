@@ -121,13 +121,20 @@
 		const usable = [...(body?.querySelectorAll('.shop-filters input:not([disabled]), .shop-filters select:not([disabled]), .collection-filters__toggle') ?? [])];
 		(usable.find((el) => el.getClientRects().length > 0) ?? body?.querySelector('.collection-filters'))?.focus();
 	}
-	const cardLevel = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
+	// A shelf with nothing to read (a connected store and no products chosen): no heading over an empty band; and tall
+	// bays with no words of their own, no empty band in an opening's Products area. A link, filters or an anchor that
+	// links lead to still give the section something to do.
+	const bare = $derived(
+		(variant_layout === 'shelf' || (variant_layout === 'bays' && !has(heading) && !has(lead))) && grid.status === 'idle' && !linked && !slot_filters && !so_id
+	);
+	// Each card one level under the grid's heading; with the heading cleared, at its level, never a second page title.
+	const cardLevel = $derived(`h${Math.min(6, Math.max(2, Number(headingLevel.slice(1)) + (has(heading) ? 1 : 0)))}`);
 </script>
 
 <!-- With no store connected and no samples to show (a published site before its store is connected), the section
      draws nothing: no heading, control or note over an empty space. A listing page, which is nothing without its
      products, can say so instead. -->
-{#if shopOn}
+{#if shopOn && !bare}
 <section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-shop-bays={variant_layout === 'bays' ? '' : undefined} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead) || linked}
@@ -166,7 +173,7 @@
 		</div>
 	</div>
 </section>
-{:else if has(unavailableMessage)}
+{:else if !shopOn && has(unavailableMessage)}
 <section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, 'product-grid--away', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-grid__inner', so_o?.container]}>
 		<p data-so-text={so_text?.('unavailableMessage')} class="product-grid__away">{unavailableMessage}</p>

@@ -170,5 +170,81 @@
 				"alt": "Two chairs and a low table in the consulting room"
 			}
 		}
+	},
+	"therapist-opening-edited": {
+		"props": {
+			"heading": "You can take your time deciding what to say.",
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online. Sessions are 50 minutes, £60 online or £65 in person.",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "The room is step-free from the street. Tell me if anything would make arriving easier.",
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "Eleanor Marsh, counsellor, in the consulting room"
+			}
+		}
+	},
+	"therapist-opening-short": {
+		"props": {
+			"heading": "Start wherever you like.",
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online. Sessions are 50 minutes, £60 online or £65 in person.",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "Bring nothing but yourself: the first call is by phone.",
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "Eleanor Marsh, counsellor, in the consulting room"
+			}
+		}
+	},
+	"therapist-opening": {
+		"props": {
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online. Sessions are 50 minutes, £60 online or £65 in person.",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "Eleanor Marsh, counsellor, in the consulting room"
+			}
+		}
+	},
+	"therapist-opening-no-portrait": {
+		"props": {
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online. Sessions are 50 minutes, £60 online or £65 in person.",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"therapist-opening-long-heading": {
+		"props": {
+			"heading": "You can say as much or as little as you like, and stop when you need to.",
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online. Sessions are 50 minutes, £60 online or £65 in person.",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "Eleanor Marsh, counsellor, in the consulting room"
+			}
+		}
 	}
 }

@@ -20,7 +20,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'One printed picture shown in several places' },
+		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_framing = 'crop',
 		so_text,

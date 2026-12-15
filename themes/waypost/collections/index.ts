@@ -20,7 +20,9 @@
  * one list alone (itinerary, particulars, plans, pictures) are placed only when the entry has rows in it.
  *
  * Every layout sends its action to the kit's page with the key `book` (a request, a viewing or an enquiry: each kit
- * words it), so a kit that uses one gives its enquiry page that key.
+ * words it), so a kit that uses one gives its enquiry page that key. The room, tour, property and home layouts' actions
+ * carry the entry's title and their own words there (`actionAbout`, `primaryAbout`), so a contact form field that starts
+ * with them (`prefillFrom`) arrives with this entry chosen; a choice there has to keep the entry's title as its label.
  */
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
@@ -29,7 +31,9 @@ import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from 
 const e = (field: string, fields?: Record<string, string>) => ({ $entry: field, ...(fields ? { fields } : {}) });
 const FACTS = e('field.facts', { label: 'label', value: 'value' });
 const PICTURES = e('field.gallery', { image: 'image', caption: 'caption' });
-const PLANS = e('field.plans', { image: 'image', label: 'caption', caption: 'description' });
+const PLANS = e('field.plans', { image: 'image', label: 'caption', area: 'area', caption: 'description' });
+/** A home's plans, each with the reference its enlarged details find it by. */
+const UNIT_PLANS = e('field.plans', { image: 'image', label: 'caption', area: 'area', reference: 'reference', caption: 'description' });
 const PARTICULARS = e('field.particulars', { group: 'group', title: 'label', description: 'detail' });
 
 type Bound = ReturnType<typeof e>;
@@ -231,6 +235,7 @@ export const STAY_LAYOUT = layout(
         priceNote: e('field.priceNote'),
         actionLabel: action,
         actionLink: pageLink('book'),
+        actionAbout: e('title'),
         note,
         image: e('featuredImage'),
         body: e('body'),
@@ -245,6 +250,7 @@ export const STAY_LAYOUT = layout(
           lead: 'Tell us your dates and who’s coming. We’ll write back within a day with the rooms we have free and the rates.',
           primaryLabel: action,
           primaryLink: pageLink('book'),
+          primaryAbout: e('title'),
           secondaryLabel: '',
           details: [],
           phone: e('field.phone'),
@@ -309,6 +315,7 @@ export const TOUR_LAYOUT = layout(
         priceNote: e('field.priceNote'),
         actionLabel: action,
         actionLink: pageLink('book'),
+        actionAbout: e('title'),
         note,
         images: PICTURES,
         items: PARTICULARS,
@@ -321,6 +328,7 @@ export const TOUR_LAYOUT = layout(
         lead: 'Tell us which tour, when you’d like to come and who’s coming. We’ll reply with dates and a price. We hold your place once you confirm.',
         primaryLabel: action,
         primaryLink: pageLink('book'),
+        primaryAbout: e('title'),
         secondaryLabel: '',
         details: [],
         phone: e('field.phone'),
@@ -350,6 +358,7 @@ export const PROPERTY_LAYOUT = layout(
       priceNote: e('field.priceNote'),
       actionLabel: e('field.action'),
       actionLink: pageLink('book'),
+      actionAbout: e('title'),
       note: 'A request is not an offer.',
       image: e('featuredImage'),
       body: e('body'),
@@ -357,7 +366,7 @@ export const PROPERTY_LAYOUT = layout(
     }),
     only(
       b,
-      b.place('floorplan.sheet', { eyebrow: '', heading: 'Floorplans', headingLevel: 'h2', lead: '', items: PLANS, note: 'Plans are for guidance only and are not to scale.' }, { variant: { tone: 'muted' } }),
+      b.place('floorplan.sheet', { eyebrow: '', heading: 'Floorplans', headingLevel: 'h2', homeName: e('title'), lead: '', items: PLANS, note: 'Plans are for guidance only and are not to scale.' }, { variant: { tone: 'muted' } }),
       'field.plans'
     ),
     entryNav(b),
@@ -369,6 +378,7 @@ export const PROPERTY_LAYOUT = layout(
         lead: e('field.closeLead'),
         primaryLabel: e('field.action'),
         primaryLink: pageLink('book'),
+        primaryAbout: e('title'),
         secondaryLabel: '',
         details: [],
         phone: e('field.phone'),
@@ -395,7 +405,7 @@ export const UNIT_LAYOUT = layout(
         showBreadcrumbs: true,
         kind: e('field.kicker'),
         area: e('field.fact2'),
-        plans: PLANS,
+        plans: UNIT_PLANS,
         details: e('field.planDetails', {
           plan: 'plan', x: 'x', y: 'y', width: 'width', height: 'height', title: 'title', text: 'text'
         }),
@@ -406,6 +416,7 @@ export const UNIT_LAYOUT = layout(
         priceNote: e('field.priceNote'),
         actionLabel: action,
         actionLink: pageLink('book'),
+        actionAbout: e('title'),
         note,
         images: PICTURES,
         body: e('body'),
@@ -419,6 +430,7 @@ export const UNIT_LAYOUT = layout(
         lead: 'Tell us which home interests you. We’ll send the current price and plans, and can arrange a visit to the sales suite.',
         primaryLabel: action,
         primaryLink: pageLink('book'),
+        primaryAbout: e('title'),
         secondaryLabel: '',
         details: [],
         phone: e('field.phone'),

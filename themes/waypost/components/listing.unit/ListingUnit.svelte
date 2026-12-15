@@ -27,6 +27,7 @@
 		priceNote = '',
 		actionLabel = '',
 		actionLink = null,
+		actionAbout = '',
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = '',
@@ -76,20 +77,71 @@
 		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
 
-	// Plan numbers count even empty rows. Removing a picture must never move its detail to another drawing.
-	const windows = (index) => (details ?? []).filter((d) =>
-		d.plan === index + 1 && has(d.title) && d.x >= 0 && d.y >= 0 &&
-		d.width >= 1 && d.height >= 1 && d.x + d.width <= 100 && d.y + d.height <= 100
-	);
+	/**
+	 * A detail belongs to the one plan that carries its reference, wherever that plan sits in the list: moving a plan,
+	 * or removing another, never moves a detail onto a different drawing. A reference no plan carries, or more than one
+	 * does, enlarges nothing. Spaces around a reference don't count; its letters and their case do.
+	 */
+	// Letter for letter, as the plan gives it: folding case would join references in some scripts that are different words.
+	const reference = (value) => String(value ?? '').normalize('NFC').trim();
+	const planOf = (d) => {
+		const wanted = reference(d?.plan);
+		const found = wanted ? (plans ?? []).filter((plan) => reference(plan?.reference) === wanted) : [];
+		return found.length === 1 ? found[0] : null;
+	};
+	const fits = (d) => has(d.title) && d.x >= 0 && d.y >= 0 && d.width >= 1 && d.height >= 1 && d.x + d.width <= 100 && d.y + d.height <= 100;
+	const windows = (plan) => (details ?? []).filter((d) => planOf(d) === plan && fits(d));
+	/** In Edit only: the titled details that reach no drawing, so the owner can see which reference to correct. */
+	const strays = $derived(so_editing ? (details ?? []).filter((d) => has(d.title) && !has(planOf(d)?.image)) : []);
 	let chosen = $state({});
 	const tabId = (detail) => `${uid}-tab-${itemKey(detail.id)}`;
 	const panelId = (detail) => `${uid}-panel-${itemKey(detail.id)}`;
 	const planName = (plan, index) => has(plan.label) ? plan.label : `${has(planLabel) ? planLabel : 'Plan'} ${index + 1}`;
-	const download = (src) => ({ href: src, download: src.split(/[?#]/)[0].split('/').pop() });
+	/**
+	 * The name each plan's picture is saved under, by plan ID: its home and plan (quay-two-one-floor.webp), in the
+	 * picture's own format. Letters of every script are kept, a plan name that already starts with the home's does not
+	 * repeat it, and plans that would share a name are numbered.
+	 */
+	const slug = (words) => String(words ?? '').normalize('NFC').toLowerCase().replace(/['’]/g, '').match(/[\p{L}\p{M}\p{N}]+/gu)?.join('-') ?? '';
+	const fileNames = (home, rows) => {
+		const house = slug(home);
+		const files = rows.map(({ id, name, number, src }) => {
+			const plan = slug(name) || `plan-${number}`;
+			const base = !house || plan === house || plan.startsWith(`${house}-`) ? plan : `${house}-${plan}`;
+			return { id, base, ext: src.split(/[?#]/)[0].split('/').pop().match(/\.[a-z0-9]+$/i)?.[0] ?? '' };
+		});
+		const reserved = new Set(files.map(({ base, ext }) => base + ext));
+		const given = new Set();
+		return new Map(files.map(({ id, base, ext }) => {
+			let file = base + ext;
+			for (let n = 2; given.has(file); n++) if (!reserved.has(`${base}-${n}${ext}`)) file = `${base}-${n}${ext}`;
+			given.add(file);
+			return [id, file];
+		}));
+	};
+	const saveAs = $derived(fileNames(heading, drawings.map((plan) => {
+		const index = plans.indexOf(plan);
+		return { id: plan.id, name: planName(plan, index), number: index + 1, src: String(plan.image.src ?? '') };
+	})));
+
+	// The primary button's link, carrying what it asks about and its own words to the page it opens, whose contact form
+	// can start with them (?waypost-about=…&waypost-ask=…). Only to a page of this site: never a file or another site.
+	function carrying(link, about, words) {
+		const href = typeof link?.href === 'string' ? link.href : '';
+		if (typeof about !== 'string' || !about.trim() || !href.startsWith('/') || href.startsWith('//') || link.download) return link;
+		const carried = new URLSearchParams({ 'waypost-about': about.trim() });
+		if (typeof words === 'string' && words.trim()) carried.set('waypost-ask', words.trim());
+		// After the link's own query as it is written, less any answers it already carried, and before its place on the page.
+		const at = href.includes('#') ? href.indexOf('#') : href.length;
+		const [path, query = ''] = href.slice(0, at).split(/\?(.*)/s);
+		const kept = query.split('&').filter((pair) => pair && !/^waypost-(?:about|ask)(?:=|$)/.test(pair));
+		return { ...link, href: path + '?' + [...kept, String(carried)].join('&') + href.slice(at) };
+	}
+	const carried = $derived(carrying(actionLink, actionAbout, actionLabel));
 </script>
 
 {#snippet planLink(plan, name)}
-	<SoLink link={download(plan.image.src)} appearance="link" class={['unit__download', so_o?.download]}>
+	<SoLink link={{ href: plan.image.src, download: saveAs.get(plan.id) }} appearance="link" class={['unit__download', so_o?.download]}>
 		<span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span>
 		<span class={drawings.length === 1 ? 'so-visually-hidden' : undefined}> ({name})</span>
 	</SoLink>
@@ -134,17 +186,22 @@
 			{#each plans ?? [] as plan, i (plan.id)}
 				{#if has(plan.image)}
 					{@const ratio = plan.image.width / plan.image.height}
-					{@const views = ratio > 0 && Number.isFinite(ratio) ? windows(i) : []}
+					{@const views = ratio > 0 && Number.isFinite(ratio) ? windows(plan) : []}
 					{@const tabs = !sheet && views.length > 1}
 					{@const open = activeItem(views, chosen[plan.id], 0)}
 					{@const name = planName(plan, i)}
 					{@const eager = so_eager && plan === drawings[0]}
 					<!-- Both sizes use the same original. A thumbnail chosen for the window would lose the fine dimensions. -->
 					{@const original = { ...plan.image, srcset: undefined, sources: [], fallbackAlt: name }}
+					<!-- The viewer names the drawing for its plan, as the label above it does: a replaced picture's old description never travels with it. -->
+					{@const viewed = { ...original, alt: has(plan.area) ? `${name}, ${plan.area}` : name, decorative: false }}
 					<div class={['unit__paper', 'so-surface', views.length && !sheet && 'unit__paper--detail']} style:--unit-ratio={ratio > 0 && Number.isFinite(ratio) ? ratio : 1}>
 						<div class="unit__whole">
-							<SoAction mode={openPlans ? 'image' : 'none'} image={original} group={[uid, 'plans']}>
-								<div class="unit__name" data-so-text={so_text?.('plans.label', plan.id)}>{name}</div>
+							<SoAction mode={openPlans ? 'image' : 'none'} image={viewed} group={[uid, 'plans']}>
+								<div class="unit__name">
+									<span data-so-text={so_text?.('plans.label', plan.id)}>{name}</span>
+									{#if has(plan.area)}<bdi class={['unit__plan-area', so_o?.planArea, so_oi?.[plan.id]?.planArea]} data-so-text={so_text?.('plans.area', plan.id)}>{plan.area}</bdi>{/if}
+								</div>
 								<div class="unit__drawing" dir="ltr">
 									<SoImage image={original} {eager} fallbackAlt={name} class="unit__plan" />
 									{#each views as d (d.id)}
@@ -197,6 +254,12 @@
 				{/if}
 			{/each}
 
+			{#if strays.length}
+				<p class="unit__stray">
+					Not shown on any drawing: {strays.map((d) => d.title).join(', ')}. Give each detail the reference of exactly one plan with a picture.
+				</p>
+			{/if}
+
 			{#if offer || key}
 				<div class={['unit__decision', so_o?.decision]}>
 					{#if key}
@@ -220,7 +283,7 @@
 						<div class="unit__ask">
 							<div class="unit__actions">
 								{#if primary}
-									<SoLink link={actionLink} appearance="primary" class={['unit__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+									<SoLink link={carried} appearance="primary" class={['unit__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
 								{/if}
 								{#if secondary}
 									<SoLink link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['unit__action', so_o?.secondaryAction]} data-so-text={so_text?.('secondaryLabel')}>{secondaryLabel}</SoLink>
@@ -256,9 +319,13 @@
 					{#if copy}
 						<div class={['unit__copy', so_o?.copy]}>
 							{#if has(body)}<SoRichText value={body} class={['unit__body', so_o?.body]} data-so-text={so_text?.('body')} />{/if}
-							{#each plans ?? [] as plan (plan.id)}
+							<!-- With several drawings, each description names its plan, so it still reads as that plan's once they are moved. -->
+							{#each plans ?? [] as plan, i (plan.id)}
 								{#if has(plan.image) && has(plan.caption)}
-									<p class={['unit__description', so_o?.description, so_oi?.[plan.id]?.description]} data-so-text={so_text?.('plans.caption', plan.id)}>{plan.caption}</p>
+									<p class={['unit__description', so_o?.description, so_oi?.[plan.id]?.description]}>
+										{#if drawings.length > 1}<span class="unit__described">{planName(plan, i)}</span>{/if}
+										<span data-so-text={so_text?.('plans.caption', plan.id)}>{plan.caption}</span>
+									</p>
 								{/if}
 							{/each}
 							{#if factList.length}
@@ -405,6 +472,24 @@
 		min-block-size: 3.5rem;
 		padding-inline: var(--so-space-md) var(--so-space-2xl);
 		font-weight: var(--so-text-button-weight);
+	}
+	.unit__plan-area {
+		margin-inline-start: var(--so-space-sm);
+		font-weight: var(--so-text-small-weight);
+		color: color-mix(in srgb, var(--unit-ink) 72%, white);
+		font-variant-numeric: tabular-nums;
+	}
+	.unit__described {
+		display: block;
+		font-weight: var(--so-text-button-weight);
+	}
+	.unit__stray {
+		margin-block: var(--so-space-md);
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px dashed var(--so-color-border);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 	.unit__drawing {
 		position: relative;

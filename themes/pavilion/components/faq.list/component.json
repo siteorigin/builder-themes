@@ -96,7 +96,6 @@
 						}
 					],
 					"codeForm": "blocks",
-					"required": true,
 					"sampleDefault": true
 				}
 			},

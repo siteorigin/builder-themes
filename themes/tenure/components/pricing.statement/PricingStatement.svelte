@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * The practice sets each amount and the total, including the currency and any qualifications.
-	 * The account keeps that order. The explanation of a charge stays on the same line of the ledger
-	 * and a second rule marks the final sum.
+	 * The practice sets each amount and the total, including the currency and a word or two of qualification
+	 * ("From £1,800"). A longer condition is the charge's explanation, which stays on the same line of the
+	 * ledger, under the charge and its amount on a phone. The account keeps that order, and a second rule
+	 * marks the final sum.
 	 */
 	import { onMount, tick } from 'svelte';
 	import { has } from '../runtime/util.js';

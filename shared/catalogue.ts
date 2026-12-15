@@ -6,11 +6,20 @@
  *
  * The rules it keeps, which Studio's verifier holds every app to as well:
  *
- * - The index lists each theme's current release alone: a new release replaces the ones before it. Studio lets an
- *   index stop naming a release; it refuses one that names a version again with another digest, which every app that
- *   saw it remembers. A daily sweep (`sweepPlan`) then deletes from the bucket every archive and cover the index has
- *   stopped naming, 14 days after the release that replaced it, so the catalogue holds each theme's current release
- *   and nothing else, and someone still looking at the old one has two weeks before its pictures go.
+ * - The index lists each theme's current release alone: a new release replaces the one before it as the one Studio
+ *   offers. The one it replaces stays in the index, archived (`archivedRelease`, #280), so a project made with it can
+ *   still download that exact release on a computer that has never had it (Studio's releaseForPin), while every
+ *   picker shows the current one alone. An archived release keeps its archive, manifest digest, publish date and
+ *   compatibility, and offers nothing, so none of its pictures reach any app's first download. A withdrawn release is
+ *   never kept archived: once a newer release has replaced it, it leaves the index in the next run that adds a release,
+ *   of any theme; its revocation stays.
+ * - A daily sweep (`sweepPlan`) deletes from the bucket every archive, cover and capture the index has stopped naming,
+ *   14 days after the release that stopped it: a replaced release's pictures (someone still looking at it has two
+ *   weeks before they go) and a withdrawn release's archive. An archived release's archive is named, so it stays.
+ * - Recovery: a replaced release that is not withdrawn stays archived for at least 730 days after the release that
+ *   replaced it (the supported recovery period), for any Studio it runs in. Nothing ages it out yet: an archived
+ *   release costs about 700 bytes of the signed index and its archive's 6 to 30 MB in the bucket, and Studio holds a
+ *   theme to 500 releases and the index to 16 MiB, which a publish would reach long before the period mattered.
  * - So a theme version is published once, and versions only rise: a release with the theme and version of the listed
  *   one and another manifest digest is refused, a release that is the listed one (the same digest) is left as it is,
  *   and a release older than the listed one is refused, since its version may be one an earlier index named.
@@ -307,8 +316,17 @@ export interface NextIndex {
   enriched: { theme: string; version: string; files: StagedRelease['files'] }[];
   /** Releases it already listed, as theme@version, unchanged. */
   unchanged: string[];
-  /** Releases the published index listed that a newer one replaced, as theme@version. */
+  /**
+   * Releases the published index listed that a newer one replaced, as theme@version: each stays in it, archived, for
+   * the projects made with it (archivedRelease), unless it is also in `withdrawn`.
+   */
   replaced: string[];
+  /**
+   * Releases that leave the index for good because SiteOrigin withdrew them, as theme@version: a replaced release
+   * revoked by the run that replaces it, or an archived release revoked since (taken out only by a run that adds a
+   * release, so the sweep's grace counts from it; lastNamingChange). The sweep then deletes their archives.
+   */
+  withdrawn: string[];
   /** Featured designs left out, as theme/kit: no listed release offers the kit. */
   unfeatured: string[];
   /**
@@ -393,13 +411,24 @@ function themeTags(release: CatalogueRelease): string[] {
   return [...new Set(release.offers.siteKits.flatMap((k) => k.tags))].slice(0, 40);
 }
 
+/**
+ * A replaced release as the index keeps it for the projects made with it (#280): archived, so Studio installs it only
+ * for a project that pins it (studio catalogueRelease, releaseForPin) and never offers it to a new one, with its
+ * archive, manifest digest, publish date and compatibility exactly as published. It offers nothing: no picker shows an
+ * archived release, so its kits and pictures would only weigh on every app's first download (siteorigin/studio#5877),
+ * and once the index stops naming its covers and captures the sweep deletes them, while its archive stays.
+ */
+export function archivedRelease(release: CatalogueRelease): CatalogueRelease {
+  return { ...release, status: 'archived', offers: { siteKits: [], styleVariations: [], fonts: [], covers: [] } };
+}
 
 /**
  * The index after `published` (null for the first): every release it lists, the staged releases it does not yet list,
  * and the revocations it makes and `revocations` adds, at the next sequence, issued at `now`, with every theme and kit
  * dated, `details`' ratings and launch dates, and its featured order. A staged release it lists at the same digest adds its content counts and
  * full-length captures to that listing (so a release published before they existed is re-indexed with them), and
- * leaves the rest as published. Throws for a staged release whose theme and version the index lists with another
+ * leaves the rest as published. A theme's new release replaces the one listed, which stays archived (archivedRelease);
+ * a staged release the index has archived is left as it is. Throws for a staged release whose theme and version the index lists with another
  * digest, and for a revocation of a release it does not list.
  */
 export function nextIndex(
@@ -423,6 +452,11 @@ export function nextIndex(
         throw new Error(
           `${s.theme.id} ${s.release.version} is already published as manifest ${listed.digest}, and this release is ${s.release.digest}: a version is published once, so give the theme a new version.`
         );
+      // An archived release is kept for recovery alone, as it was archived: it never gains pictures or counts again.
+      if (listed.status === 'archived') {
+        unchanged.push(`${s.theme.id}@${s.release.version}`);
+        continue;
+      }
       // Only what the listing lacks is added, never replaced: a capture it names stays named (so the sweep, which counts
       // from the release's publishedAt, never deletes a picture the index stopped naming moments ago), and its archive
       // and covers are the ones first published.
@@ -488,15 +522,36 @@ export function nextIndex(
     const clash = dateTheme(theme, entry, newest, kept);
     if (clash) clashes.push(clash);
   }
-  // A theme's new release replaces every one before it.
+  // A theme's new release replaces every one before it as the one listed. Each it replaces stays, archived, for the
+  // projects made with it (archivedRelease).
   for (const theme of themes.filter((t) => added.some((s) => s.theme.id === t.id))) {
     const newest = added.find((s) => s.theme.id === theme.id)!.release;
-    for (const r of theme.releases) if (r !== newest) replaced.push(`${theme.id}@${r.version}`);
-    theme.releases = [newest];
+    const before = theme.releases.filter((r) => r !== newest);
+    for (const r of before) if (r.status === 'listed') replaced.push(`${theme.id}@${r.version}`);
+    theme.releases = [newest, ...before.map((r) => (r.status === 'listed' ? archivedRelease(r) : r))];
   }
+  // What the staged releases would have added to a listing this run archives is never published: an archived
+  // release offers no pictures.
+  const stillListed = (e: NextIndex['enriched'][number]) =>
+    themes.some((t) => t.id === e.theme && t.releases.some((r) => r.version === e.version && r.status === 'listed'));
+  for (const e of enriched.filter((x) => !stillListed(x))) {
+    enriched.splice(enriched.indexOf(e), 1);
+    unchanged.push(`${e.theme}@${e.version}`);
+  }
+  // A withdrawn release is never kept archived: it leaves the index, and the sweep deletes its archive. Only a run that
+  // adds a release takes anything out, so the index stops naming a file only when its newest publishedAt moves, and the
+  // sweep's grace (lastNamingChange) counts from the very moment; until then Studio refuses it by its revocation.
+  const withdrawn: string[] = [];
+  if (added.length)
+    for (const theme of themes)
+      theme.releases = theme.releases.filter((r) => {
+        const gone = r.status === 'archived' && revoked.some((x) => x.digest === r.digest);
+        if (gone) withdrawn.push(`${theme.id}@${r.version}`);
+        return !gone;
+      });
   // A kit no listed release offers any more loses its date, as the index requires.
   for (const theme of themes) {
-    const offered = new Set(theme.releases.flatMap((r) => r.offers.siteKits.map((k) => k.id)));
+    const offered = new Set(theme.releases.filter((r) => r.status === 'listed').flatMap((r) => r.offers.siteKits.map((k) => k.id)));
     theme.kitDebuts = theme.kitDebuts?.filter((d) => offered.has(d.kit));
   }
   // The featured order: as given, less any design no listed release offers; otherwise as published.
@@ -522,6 +577,7 @@ export function nextIndex(
     enriched,
     unchanged,
     replaced,
+    withdrawn,
     unfeatured,
     clashes
   };
@@ -531,16 +587,17 @@ export function nextIndex(
 export const SWEEPABLE_KEY = /^(releases\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z.+-]+\/[0-9a-f]{64}\.sopack|(covers|renders)\/[0-9a-f]{64}\.webp)$/;
 
 /**
- * How long a replaced release's archive and covers stay after the release that replaced it, and how old any object
- * must be before the sweep deletes it. A running Studio installs from the index it last accepted for up to four hours
- * (CATALOGUE_CHECK_INTERVAL_MS), and someone may have the old release's covers open for longer: two weeks covers both,
- * and keeps a replaced release fetchable for a while if the new one has to be withdrawn.
+ * How long a file the index stops naming stays after the release that stopped it (a replaced release's covers and
+ * captures, a withdrawn release's archive), and how old any object must be before the sweep deletes it. A running
+ * Studio installs from the index it last accepted for up to four hours (CATALOGUE_CHECK_INTERVAL_MS), and someone may
+ * have the old release's covers open for longer: two weeks covers both.
  */
 export const SWEEP_GRACE_MS = 14 * 24 * 60 * 60 * 1000;
 
 /**
- * When the index last changed what it names: its newest release's `publishedAt` (a publish always adds a release, and
- * a renewal changes nothing it names), or when it was issued if it lists none. A file it no longer names stopped being
+ * When the index last changed what it names: its newest release's `publishedAt` (only a run that adds a release
+ * takes anything out of it, a replaced release's pictures or a withdrawn release, and a renewal changes nothing it
+ * names), or when it was issued if it lists none. A file it no longer names stopped being
  * named then or earlier, so the sweep counts its grace from here, never from when the index file was last written,
  * which the weekly renewal moves.
  */

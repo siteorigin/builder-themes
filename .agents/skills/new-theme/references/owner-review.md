@@ -65,7 +65,9 @@ was said:
 | A value, or which value a role uses | **A2**, the foundations and the usage map | a heading and its standfirst, the measure of prose, the smallest size of a role, the gap between sections |
 | How one section or page is composed with approved values | **B**, the theme | the footer's spacing, the gap under the nav, an archive list's width, an aside stranded from its text |
 
-A finding that changes something an earlier gate approved reopens that gate: the change and its reason go in front of
+The round's Findings table names that gate in its Gate column (`A1`, `A2`, `B`, or `none` for a correction within rules
+already approved), and `run-state` routes the round by it. A finding that changes something an earlier gate approved
+reopens that gate: the change and its reason go in front of
 the author at the next gate, beside what they approved ([author decisions](../SKILL.md#author-decisions)). A note given
 at Gate B about a value is still an A2 question, and the usage map is corrected, not the one page.
 
@@ -116,27 +118,85 @@ goes to step 5. A question nothing decides yet goes to step 4.
 
 ## Step 4: reference synthesis
 
-A value nothing settles yet is settled by measuring how comparable, well-made sites do it, never by opinion. For each
-open question:
+A value nothing settles yet is settled by measuring how comparable, well-made sites do it, never by opinion. The sites
+are chosen for the theme's brief before any question is asked of them, and the author approves them at A1: a pool of
+pages of the same type but another character answers a different question (a run that measured any front page found 11
+of 18 looked nothing like the theme, and its "start-aligned on 17 of 18" came out the other way on a pool chosen for the
+brief).
 
-1. Gather at least five live pages of the same kind as the one in question: an editorial front page against front
-   pages, article prose against article prose, a subscription masthead against mastheads. Use whatever reference
-   collections and searches the run has.
-2. Measure each with the same tool and widths (`node scripts/measure.mjs <url> --width 1280`, then 390), after its
-   fonts load. Note the copy length and the face, since both move a measure.
+### The pool, built from the brief
+
+1. **Name the traits.** From BRIEF.md, write the three to six traits a reference has to share for its numbers to bear on
+   this theme: what the product is, how type leads, the face's kind, the surface, the colour model. "The product is
+   writing; type-led; serif text; a publication's shell; paper surfaces; one colour."
+2. **Name candidate sites and probe each live.** Publications, studios, shops the brief's audience would know, found by
+   name and by the brief's own references, then opened at 1280 and 390. Section and landing libraries (One Page Love,
+   Landingfolio, Mobbin) can't select for a brief (on Broadsheet they hit 0 of 39, 0 of 2 and 1 of 22) and never
+   supply the pool.
+3. **Score each against every trait**: 0 misses, 1 partly, 2 fits, with one line of reason from what the probe showed.
+   Keep 15 to 30 sites whose scores fit the brief as `values` sites. A near miss with a useful layout (the right
+   structure in the wrong face or colour) can stay as a `structure` site: it informs composition and never a value.
+4. **Write it to `.tmp/new-theme/<id>/pool.json`**, which `run-state` checks before the brief may go to A1:
+
+   ```json
+   {
+     "traits": [{ "id": "type-led", "text": "type leads; pictures are secondary" }],
+     "sites": [
+       {
+         "name": "…", "url": "https://…", "probed": "2026-12-08",
+         "scores": { "type-led": 2 }, "why": "headline-led front, serif text, no hero picture",
+         "use": "values"
+       }
+     ]
+   }
+   ```
+
+5. **The author approves it at A1**, as part of the gate packet. The approved pool is pinned: a later change to it goes
+   back through A1, and every gate after it refuses a synthesis that measures a site outside it.
+
+### Each question, within the pool
+
+1. Find the page or section in the pool that carries the role in question (an article's prose, a masthead, a
+   subscription form) on at least five `values` sites.
+2. Measure each with the same tool at 1280 and at 390 (`node scripts/measure.mjs <url> --width 1280`, then 390), after
+   its fonts load. Note the copy length and the face, since both move a measure.
 3. Synthesize a range and read the outliers before trusting it.
-4. Record the synthesis beside the decision as the range, the number and kind of pages, and the widths: "synthesized
-   from 6 editorial front pages at 1280: standfirst 560 to 680 px, 55 to 70 characters". The pages themselves, their
-   URLs and where they were found stay in the run's working notes in `.tmp/`, never in a commit, a pull request or
-   the repo.
+4. Record it twice. Beside the decision in REVIEW.md: the range, the number and kind of pool pages, and the widths
+   ("synthesized from 6 pool front pages at 1280 and 390: standfirst 560 to 680 px, 55 to 70 characters"). In
+   `.tmp/new-theme/<id>/synthesis.json`, the pages themselves, which `run-state` checks against the approved pool:
 
-The range is evidence for a decision, not the decision. Filter the pool by the brief's character before reading a
-range (an unhurried review against unhurried magazines and reviews; a dense news front against news fronts), and place
-the theme where its brief sits in that range, never at a median by default. The theme's value sits inside it unless the
-brief's character needs it outside, and then the decision says why. When the range includes the value the author has
-called wrong, the range cannot settle it: draw two or three candidates on the real pages, look at them yourself first,
-and let the author pick (DESIGN.md House taste, "No change without a look"). A measurement never overrules the author's
-direction ("too tight") toward its opposite.
+   ```json
+   {
+     "questions": [
+       {
+         "id": "5.2", "round": 5, "role": "body size", "decision": "D8", "range": "17 to 21 px at 1280",
+         "pages": [{ "url": "https://…/essay", "widths": [1280, 390] }],
+         "candidates": [
+           { "value": "20 px, 18 on a phone", "settled": true, "slices": { "1280": ".tmp/…/d8-20--1280.png", "390": ".tmp/…/d8-20--390.png" } },
+           { "value": "18 px", "settled": false, "slices": { "1280": ".tmp/…/d8-18--1280.png", "390": ".tmp/…/d8-18--390.png" } }
+         ]
+       }
+     ]
+   }
+   ```
+
+   The pages, their URLs and where they were found stay in `.tmp/`, never in a commit, a pull request or the repo.
+
+A section library may still show how a pattern is usually built when the pool has no example: for structure, as a last
+resort, never for a value, and named as such.
+
+### Settling the value
+
+The range is evidence for a decision, not the decision. Place the theme where its brief sits in the range, never at a
+median by default. The theme's value sits inside it unless the brief's character needs it outside, and then the
+decision says why. A measurement never overrules the author's direction ("too tight") toward its opposite.
+
+When the range includes the value the author has called wrong, the range can't settle it alone. Draw two or three
+candidates on the real pages at 1280 and 390, look at them yourself first (DESIGN.md House taste, "No change without a
+look"), then **settle one by the brief** and write it, with the reason, in the usage map. The others go in the gate
+packet beside it as page slices at the same widths (`candidates` above, exactly one `settled`). The author answers the
+gate as always: Approve, or Change with notes that may name another candidate. The run never puts the choice to the
+author as a question: a gate offers only Approve, Change or Stop here, and a value left open fails the packet.
 
 ## Step 5: write the decision where it governs
 
@@ -152,8 +212,15 @@ Record the rendered recheck separately from any independent score.
 
 ## Step 7: back to the gate
 
-Show the author the round's findings table (observation, measurement and source, question, decision, change, before
-and after) beside the live previews. Their next notes open the next round.
+Re-score the applied result with the design loop and record the score against the commit it reviewed
+(`npm run run-state -- score`): once the theme renders, a round never reaches a gate unscored. A round before the
+scaffold changes only the brief, and goes to A1 without a score. Then go to the earliest gate the round's findings
+reopened (the Findings table's Gate column), or whose approval the round's changes moved: the brief outside Progress
+or the pool for A1, the resolved foundations or a usage-map rule for A2 (SKILL.md, "An approval covers what it
+showed"). `next` from the rescore picks it. Build its packet (`npm run run-state -- packet <id>`): what changed
+since that gate's approval first, the live previews at this revision, the score, the round's findings table
+(observation, measurement and source, question, decision, change, before and after), the candidates beside each
+settled value, and the process audit. Ask the packet's one question. The author's next notes open the next round.
 
 Every note ends in a decision. The author's observation is the evidence that something is wrong; the trace says why,
 and the synthesis sets the value. A synthesis compares like with like: the gaps inside one page with each other, a

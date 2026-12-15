@@ -220,7 +220,7 @@ const serviceSide = (b: ContentBuilder, o: { facts?: Record<string, string>; sui
   const facts = put(
     b,
     'block.facts',
-    { heading: 'At a glance', headingLevel: 'h2', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value' } } },
+    { heading: 'At a glance', headingLevel: 'h2', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value', link: 'link' } } },
     { variant: o.facts ?? {}, name: 'At a glance' },
     { when: { $entry: 'field.facts' } }
   );

@@ -18,7 +18,8 @@ the *other* page or state most likely to regress. List the people and tasks sepa
 
 - The **visitor** must understand enough to choose and follow a route, including when arriving deep.
 - The **site owner** must understand and change the thing they see. A beautiful opening that takes a
-  designer to maintain is a weak template.
+  designer to maintain is a weak template. Where pictures tell one story, ask what happens with the
+  owner's own unrelated photos ([worked example](../../../../docs/IMAGES.md#when-the-pictures-tell-one-story)).
 - The **host site** supplies typography, spacing, grid and base hooks even when the component arrives
   from a different theme. Changing a host can change the weakest case.
 

@@ -10,7 +10,7 @@ tools. Commands run from the repository root after setup and installing Playwrig
 | --- | --- | --- |
 | One component | Default, every non-default option individually, authored fixtures, consequential combinations, native and foreign hosts | Insert from blank, move, drag, reset, long copy, no link or picture, one and many items, other scripts and RTL |
 | Family | Every ID from `components/order.json` for the prefix, all the above, plus native peers from other themes | Compare the most similar two at the same width. Explain the different jobs or combine them |
-| Page or kit | Shell on, every declared route, shipping look, most different look and unvaried base when applicable | Direct arrival, first screen, below the fold, footer, generated pages, no pictures, open and failure states |
+| Page or kit | Shell on, every declared route, shipping look, most different look and unvaried base when applicable | Direct arrival, first screen, below the fold, footer, generated pages, no pictures, open and failure states. For [pictures that depend on each other](../../../../docs/IMAGES.md#when-the-pictures-tell-one-story), ordinary photos with a portrait and no pictures with a longer heading |
 | Theme | Real kit journeys, showcase, each kit in every look for the final pass, foreign components hosted on this theme | Mixed page, collection routes, Insert, author edits, fresh project and website export |
 
 List **source**, **host**, **look**, **state** and **width** separately. For a full component review

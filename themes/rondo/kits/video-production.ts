@@ -110,8 +110,9 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             { variant: { frame: 'full' }, overrides: { content: { base: { 'var:headingShare': 8 } } } }
           ),
           // The programme: the newest films cut edge to edge, each beside how long it runs. The rows are the collection's own.
+          // A phone has no room for a summary beside its still, so there each still runs wide over its words.
           programme(
-            b.place('media.sequence', { eyebrow: '', heading: 'Four films, from a spot to a short', lead: '' }),
+            b.place('media.sequence', { eyebrow: '', heading: 'Four films, from a spot to a short', lead: '' }, { variant: { mobile: 'wide' } }),
             b
           ),
           b.place('tabs.showcase', {

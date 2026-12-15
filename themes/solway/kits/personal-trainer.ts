@@ -74,15 +74,15 @@ const PROGRAMME_LIST = [
     },
     body: [
       'Foundations is where most people start. It is eight weeks, with two 45-minute sessions a week, to learn the movements that everything else is built on and to settle into a routine you can keep.',
-      '### What it covers',
+      '## What it covers',
       'Squatting, hinging, pushing, pulling and carrying, each at a comfortable load, plus the mobility work that makes them feel easier. Nothing gets heavier until it feels steady.',
-      '### How it is structured',
+      '## How it is structured',
       '- **Weeks 1 and 2:** a movement check, then technique at light loads.',
       '- **Weeks 3 to 6:** small, written increases, and your first routines to do on your own.',
       '- **Weeks 7 and 8:** we look back over the notes together and decide what comes next.',
-      '### Practical arrangements',
+      '## Practical arrangements',
       'Coached by Nia Hargreaves, one to one. Sessions are in the private studio, or by video if you prefer. Wear what you normally move in and bring water. If you have an injury or a health condition, tell me first and I will say whether it makes sense to check with your GP or physiotherapist.',
-      '### Your next step',
+      '## Your next step',
       'Request a consultation and we will arrange a short call to see whether Foundations suits you.'
     ].join('\n\n')
   },
@@ -113,15 +113,15 @@ const PROGRAMME_LIST = [
     },
     body: [
       'Strength Block is twelve weeks of steady, progressive lifting for people who already know their way around a barbell or a kettlebell and would like a plan with a clear shape.',
-      '### What it covers',
+      '## What it covers',
       'A handful of main lifts, practised often, with a few accessory exercises to support them. Loads change according to the notes we keep, not a fixed table.',
-      '### How it is structured',
+      '## How it is structured',
       '- **Weeks 1 to 4:** settle in and set working loads.',
       '- **Weeks 5 to 10:** gradual, written increases, with an easier week built in when you need it.',
       '- **Weeks 11 and 12:** consolidate, then review what the next block should be.',
-      '### Practical arrangements',
+      '## Practical arrangements',
       'Coached by Nia Hargreaves, one to one, in the private studio. Sessions are 60 minutes, two or three a week. Bring trainers and water.',
-      '### Your next step',
+      '## Your next step',
       'Request a consultation and tell me what you have been doing, so we can plan the first weeks around it.'
     ].join('\n\n')
   },
@@ -152,15 +152,15 @@ const PROGRAMME_LIST = [
     },
     body: [
       'Steady Outdoors takes training out of the studio for six weeks. One 60-minute session a week in the park, plus two short routines to do on your own, with very little kit.',
-      '### What it covers',
+      '## What it covers',
       'Loaded carries, step-ups, rows on a bar or a tree, bodyweight squats and lunges, and a good deal of walking and talking in between.',
-      '### How it is structured',
+      '## How it is structured',
       '- **Weeks 1 and 2:** find your pace and learn the basic movements.',
       '- **Weeks 3 to 5:** a little more distance, a little more load.',
       '- **Week 6:** a longer walk and a look back over what we did.',
-      '### Practical arrangements',
+      '## Practical arrangements',
       'Coached by Nia Hargreaves, one to one or with a friend or partner. We train in all but the worst weather and move to the studio or a video call if we have to. Wear layers and shoes you can walk in.',
-      '### Your next step',
+      '## Your next step',
       'Ask for a call and tell me which park is easiest for you to reach.'
     ].join('\n\n')
   },
@@ -191,15 +191,15 @@ const PROGRAMME_LIST = [
     },
     body: [
       'Online Check-in is for people who would like a coach and a plan but cannot, or would rather not, come to the studio. You train when it suits you, and we speak once a week.',
-      '### What it covers',
+      '## What it covers',
       'A written plan for the equipment you have, with short video notes on anything unfamiliar, and a plan that changes as your weeks do.',
-      '### How it is structured',
+      '## How it is structured',
       '- **Each week:** a 20-minute video check-in, and a plan for the week ahead.',
       '- **Between check-ins:** message me if something hurts or does not make sense.',
       '- **Every month:** a review, and a decision about whether to carry on, change format or stop.',
-      '### Practical arrangements',
+      '## Practical arrangements',
       'Coached by Nia Hargreaves. You need a phone, tablet or laptop with a camera, and space to move. There is no long contract: pause or stop at any monthly review.',
-      '### Your next step',
+      '## Your next step',
       'Request a consultation and tell me what you have at home, so I can plan the first fortnight around it.'
     ].join('\n\n')
   }
@@ -276,20 +276,21 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             },
             { variant: { tone: 'muted', layout: 'profile' } }
           ),
+          // Where coaching happens, kept to hairline rows of facts so it reads apart from the programme panels that follow:
+          // which plan fits. Coaching's formats carry the pictures, who each place suits and the longer descriptions.
           b.place(
             'features.grid',
             {
-              eyebrow: 'Ways to train',
-              heading: 'Choose where and how you train',
-              lead: 'The coaching is the same wherever it happens: a plan written for you, and someone paying attention to how you move.',
+              eyebrow: 'Where we train',
+              heading: 'Where would suit you?',
+              lead: 'The coaching is the same in each place, and you can mix them across a month.',
               items: [
                 {
                   image: sampleImage('trainer-space'),
                   icon: 'dumbbell',
                   title: 'In the studio',
-                  description:
-                    'One-to-one sessions in a small private studio with a barbell rack, kettlebells and a quiet floor. Just you and your coach.',
-                  suits: 'Anyone who likes equipment, company and a little structure',
+                  description: 'A small private studio with a barbell rack and kettlebells. Just you and your coach.',
+                  suits: '',
                   duration: '45 or 60 minutes',
                   format: 'In person, one to one',
                   fee: `${RATE.short} or ${RATE.hour}`,
@@ -300,9 +301,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   image: sampleImage('trainer-outdoor'),
                   icon: 'leaf',
                   title: 'Outdoors',
-                  description:
-                    'Walking, carrying, pulling and bodyweight work in a local park, one to one or with a friend. Simple kit, fresh air and a plan B for the rain.',
-                  suits: 'People who would rather not be indoors, or who like to keep things simple',
+                  description: 'A local park, one to one or with a friend, with a plan B for the rain.',
+                  suits: '',
                   duration: '60 minutes',
                   format: 'In person, one to one or in a pair',
                   fee: OUTDOOR_FEE,
@@ -313,25 +313,24 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   image: sampleImage('trainer-online'),
                   icon: 'video',
                   title: 'Online',
-                  description:
-                    'A written plan you follow at home or in a gym near you, with a live video session or a weekly check-in to keep it on track.',
-                  suits: 'Busy weeks, travel, or living too far to come to the studio',
+                  description: 'A written plan for home or your own gym, with a live session or a weekly check-in.',
+                  suits: '',
                   duration: '45 minutes live or 20 minutes a week',
                   format: 'Video call and a shared plan',
-                  fee: `${RATE.video} live or ${RATE.plan} a month`,
+                  fee: `${RATE.video} a live session or ${RATE.plan} a month`,
                   linkLabel: 'About online coaching',
                   link: { ...pageLink('coaching'), anchor: 'formats' }
                 }
               ]
             },
-            { variant: { tone: 'default' } }
+            { variant: { tone: 'default', layout: 'list' } }
           ),
           connect(
             b,
             b.place('features.grid', {
               eyebrow: 'Programmes',
-              heading: 'How a week might look',
-              lead: 'Start with the time you have. Each programme has a rhythm of its own, with a chance to review it together.',
+              heading: 'Which programme fits?',
+              lead: 'Compare who each one suits and how often you train. Open one for the full plan and how to start.',
               showPictures: false,
               items: PROGRAMME_LIST.map(({ entryId, title, excerpt, featuredImage, values }) => ({
                 image: { assetId: featuredImage, alt: '' },

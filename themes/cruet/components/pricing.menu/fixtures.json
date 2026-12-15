@@ -2423,5 +2423,299 @@
 				}
 			}
 		}
+	},
+	"owner-revised-folio": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Dinner",
+			"lead": "Tuesday to Sunday, from 5 pm.",
+			"showNav": false,
+			"items": [
+				{
+					"id": "j0",
+					"category": "Small plates",
+					"name": "Warm olives with orange peel",
+					"price": "$6",
+					"description": "Green and black olives, thyme and a little chilli.",
+					"tags": "Shareable"
+				},
+				{
+					"id": "j1",
+					"category": "Small plates",
+					"name": "Whipped ricotta on grilled bread",
+					"price": "$11",
+					"description": "Local honey, black pepper and lemon zest.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "j2",
+					"category": "Small plates",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "j3",
+					"category": "Sides",
+					"name": "Charred greens with garlic",
+					"price": "$7",
+					"description": "Lemon and a little chilli oil.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "j4",
+					"category": "Sides",
+					"name": "Crisp potatoes with rosemary",
+					"price": "$7",
+					"description": "Roasted twice, with sea salt.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "j5",
+					"category": "Sides",
+					"name": "Tomatoes with fennel seed",
+					"price": "$8",
+					"description": "Sliced thick, with olive oil and torn basil.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "j6",
+					"category": "Mains",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked fennel and tomato ragù, parmesan and torn basil.",
+					"tags": ""
+				},
+				{
+					"id": "j7",
+					"category": "Mains",
+					"name": "Pan-roasted hake",
+					"price": "$31",
+					"description": "Crisp skin, braised greens and lemon.",
+					"tags": ""
+				},
+				{
+					"id": "j8",
+					"category": "To share",
+					"name": "Slow-roasted pork shoulder for two to share",
+					"price": "$32",
+					"description": "Fennel pollen, pickled quince and burnt-honey jus, with the cooking juices in a jug.",
+					"tags": "Shareable"
+				},
+				{
+					"id": "j9",
+					"category": "Mains",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers. Ask your server for today’s price.",
+					"tags": ""
+				},
+				{
+					"id": "j10",
+					"category": "Sweets",
+					"name": "Plum and almond tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": "Seasonal, Contains nuts"
+				},
+				{
+					"id": "j11",
+					"category": "Sweets",
+					"name": "Olive oil cake",
+					"price": "$9",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "j12",
+					"category": "Sweets",
+					"name": "Dark chocolate pot",
+					"price": "$9",
+					"description": "Flaky salt and olive oil.",
+					"tags": "Gluten free"
+				}
+			],
+			"note": "The kitchen takes last orders 30 minutes before we close. Please tell your server about any allergies before you order."
+		},
+		"variants": {
+			"layout": "folio"
+		}
+	},
+	"owner-revised-default": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Dinner",
+			"lead": "Tuesday to Sunday, from 5 pm.",
+			"showNav": true,
+			"items": [
+				{
+					"id": "j0",
+					"category": "Small plates",
+					"name": "Warm olives with orange peel",
+					"price": "$6",
+					"description": "Green and black olives, thyme and a little chilli.",
+					"tags": "Shareable"
+				},
+				{
+					"id": "j1",
+					"category": "Small plates",
+					"name": "Whipped ricotta on grilled bread",
+					"price": "$11",
+					"description": "Local honey, black pepper and lemon zest.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "j2",
+					"category": "Small plates",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "j3",
+					"category": "Sides",
+					"name": "Charred greens with garlic",
+					"price": "$7",
+					"description": "Lemon and a little chilli oil.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "j4",
+					"category": "Sides",
+					"name": "Crisp potatoes with rosemary",
+					"price": "$7",
+					"description": "Roasted twice, with sea salt.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "j5",
+					"category": "Sides",
+					"name": "Tomatoes with fennel seed",
+					"price": "$8",
+					"description": "Sliced thick, with olive oil and torn basil.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "j6",
+					"category": "Mains",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked fennel and tomato ragù, parmesan and torn basil.",
+					"tags": ""
+				},
+				{
+					"id": "j7",
+					"category": "Mains",
+					"name": "Pan-roasted hake",
+					"price": "$31",
+					"description": "Crisp skin, braised greens and lemon.",
+					"tags": ""
+				},
+				{
+					"id": "j8",
+					"category": "To share",
+					"name": "Slow-roasted pork shoulder for two to share",
+					"price": "$32",
+					"description": "Fennel pollen, pickled quince and burnt-honey jus, with the cooking juices in a jug.",
+					"tags": "Shareable"
+				},
+				{
+					"id": "j9",
+					"category": "Mains",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers. Ask your server for today’s price.",
+					"tags": ""
+				},
+				{
+					"id": "j10",
+					"category": "Sweets",
+					"name": "Plum and almond tart",
+					"price": "$10",
+					"description": "Softly whipped cream.",
+					"tags": "Seasonal, Contains nuts"
+				},
+				{
+					"id": "j11",
+					"category": "Sweets",
+					"name": "Olive oil cake",
+					"price": "$9",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "j12",
+					"category": "Sweets",
+					"name": "Dark chocolate pot",
+					"price": "$9",
+					"description": "Flaky salt and olive oil.",
+					"tags": "Gluten free"
+				}
+			],
+			"note": "The kitchen takes last orders 30 minutes before we close. Please tell your server about any allergies before you order."
+		},
+		"variants": {}
+	},
+	"owner-revised-lunch": {
+		"props": {
+			"eyebrow": "Saturday and Sunday",
+			"heading": "Lunch",
+			"lead": "From 12 noon to 3 pm.",
+			"showNav": false,
+			"items": [
+				{
+					"id": "l0",
+					"category": "Weekend lunch",
+					"name": "Soup of the day with bread",
+					"price": "$9",
+					"description": "Ask what is on; always with the day’s bread.",
+					"tags": ""
+				},
+				{
+					"id": "l1",
+					"category": "Weekend lunch",
+					"name": "Grilled flatbread with greens",
+					"price": "$14",
+					"description": "Whipped feta, herbs and chilli oil.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "l2",
+					"category": "Weekend lunch",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				},
+				{
+					"id": "l3",
+					"category": "Weekend lunch",
+					"name": "Pappardelle, small",
+					"price": "$16",
+					"description": "The dinner pasta in a lunch-sized bowl.",
+					"tags": ""
+				},
+				{
+					"id": "l4",
+					"category": "Weekend lunch",
+					"name": "Catch of the day, grilled",
+					"price": "Market price",
+					"description": "Whatever came in this morning, with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "l5",
+					"category": "Weekend lunch",
+					"name": "Olive oil cake",
+					"price": "$9",
+					"description": "Candied citrus and a spoon of crème fraîche.",
+					"tags": ""
+				}
+			],
+			"note": "Please tell your server about any allergy before you order."
+		},
+		"variants": {}
 	}
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Delete from the catalogue's R2 bucket the archives, covers and renders the published index no longer names (the releases a
-# newer one replaced), 14 days after the release that replaced them was published (shared/catalogue.ts SWEEP_GRACE_MS),
-# so no app or person still looking at the old release finds its files gone. The Catalogue workflow runs it daily.
+# Delete from the catalogue's R2 bucket the archives, covers and renders the published index no longer names (a replaced
+# release's pictures, whose archive the index keeps archived, and a withdrawn release's archive), 14 days after the
+# release that stopped naming them was published (shared/catalogue.ts SWEEP_GRACE_MS), so no app or person still
+# looking at the old release finds its files gone. The Catalogue workflow runs it daily.
 #
 #   scripts/catalogue-sweep.sh            delete what is due, and list what is waiting
 #   scripts/catalogue-sweep.sh --dry-run  list both, delete nothing

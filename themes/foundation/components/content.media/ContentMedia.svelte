@@ -13,7 +13,7 @@
 		headingLevel = 'h2',
 		body = [],
 		points,
-		image = { src: null, alt: 'Two people reviewing plans at a table' },
+		image = { src: null, alt: '' },
 		actionLabel = '',
 		actionLink = null,
 		linkLabel = '',

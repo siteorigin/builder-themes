@@ -16,7 +16,10 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { FIELD_NAME_SOURCE } from '@shared/form-contract';
 import { FOUNDATION_PACK } from '@themes/index';
 import { loadedRelease } from './helpers/release';
-import { formProblems, kitProblems, layoutProblems, patternProblems, sampleDefaultProblems, variationProblems } from './helpers/theme-checks';
+import { createStarterState } from '@catalogue/starters';
+import { generateProject } from '@generator/index';
+import { kitHealthProblems, kitStartErrors, kitStarts, NEW_SITE_NAME, newSiteHealth, releaseKitHealthProblems, withOnly } from '../shared/kit-health';
+import { descriptionProblems, formProblems, kitProblems, layoutProblems, patternProblems, sampleDefaultProblems, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -28,7 +31,7 @@ const BROKEN = 'broken-fixture';
  * one of a component's (which Studio's check reads only in its bundled sections, so the themes' naming finds it).
  */
 const nowhere = (b: ContentBuilder) => [
-  b.el('nowhere', 'div', {}, [b.link('nowhere-button', { type: 'none', target: '' }, 'Go nowhere', 'primary')]),
+  b.el('nowhere', 'div', { styles: { 'base:focus': { zIndex: 1 } } }, [b.link('nowhere-button', { type: 'none', target: '' }, 'Go nowhere', 'primary')]),
   b.place('hero.split', { primaryLabel: 'Start nowhere', primaryLink: { type: 'none', target: '' } })
 ];
 
@@ -41,8 +44,28 @@ function broken(def: ComponentDefinition): ComponentDefinition {
     Object.assign(properties.actionLabel, { default: '', sampleDefault: true });
     return { ...def, properties };
   }
+  // A description with no picture, in a manifest's default and in the code's.
+  if (def.componentId === 'content.media') {
+    const properties = structuredClone(def.properties);
+    Object.assign(properties.image, { default: { assetId: null, alt: 'A manifest description' } });
+    return { ...def, properties, source: def.source!.replace("image = { src: null, alt: '' }", "image = { src: null, alt: 'A code description' }") };
+  }
+  // The same in a list's item, written with no asset ID at all.
+  if (def.componentId === 'tabs.showcase') {
+    const properties = structuredClone(def.properties);
+    const [first] = (properties.tabs as { default: Array<Record<string, unknown>> }).default;
+    first.image = { alt: 'A list description' };
+    return { ...def, properties };
+  }
   return def;
 }
+
+/** A one-page kit for the Project health check, its header and footer Foundation's with nothing else in them. */
+const healthKit = (id: string, description: string, home: (b: ContentBuilder) => ReturnType<ContentBuilder['place']>[]) =>
+  siteKit(
+    { id, name: id, description, pages: [kitPage({ key: 'home', title: 'Home', route: '/' }, home)] },
+    { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [b.place('shell.footer', { siteName: '{siteName}' })] }
+  );
 
 /** Foundation's components and tokens, under another ID, with content of its own that is broken in every kind. */
 function brokenTheme(): AuthoredPack {
@@ -59,13 +82,25 @@ function brokenTheme(): AuthoredPack {
       // Readable alone: it fails only beside the unreadable one.
       styleVariation({ id: 'warm', name: 'Warm', description: 'Another accent.', tokens: { 'color.accent': '#e5a060' } }),
       // Text the colour of the page, in a font the theme does not ship.
-      styleVariation({ id: 'unreadable', name: 'Unreadable', description: 'Text on its own colour.', tokens: { 'color.text': '#f8f3ea', 'font.body': "'Unshipped Sans', sans-serif" } })
+      styleVariation({ id: 'unreadable', name: 'Unreadable', description: 'Text on its own colour.', tokens: { 'color.text': '#f8f3ea', 'font.body': "'Unshipped Sans', sans-serif" } }),
+      // Foundation's own accent and background: the default look under another name.
+      styleVariation({ id: 'restated', name: 'Restated', description: 'The theme’s own look again.', tokens: { 'color.accent': '#d3a25a', 'color.background': '#f8f3ea' } }),
+      // No tokens at all: the default look too.
+      styleVariation({ id: 'empty', name: 'Empty', description: 'Nothing of its own.', tokens: {} })
     ],
     siteKits: [
       siteKit(
         { id: 'stranded', name: 'Stranded', description: 'A home page with a button to nowhere.', pages: [kitPage({ key: 'home', title: 'Home', route: '/' }, nowhere)] },
         { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [b.place('shell.footer', { siteName: '{siteName}' })] }
-      )
+      ),
+      // A site that generates, with a binding Studio's Project health refuses: a page has no properties to show.
+      // and a link to a section no page has, which only the whole of Project health (its section links) reports.
+      healthKit('bad-binding', 'A heading bound to a property no page has.', (b) => [
+        b.place('intro.page', { heading: { $prop: 'missingHeading' } }),
+        b.el('onward', 'div', {}, [b.link('to-nowhere', { type: 'anchor', target: 'no-such-section' }, 'Read on', 'primary')])
+      ]),
+      // A clean site whose one finding is the owner's setup: a contact form that sends nowhere until they say where.
+      healthKit('setup-only', 'A contact form with no destination yet.', (b) => [b.place('contact.form', { headingLevel: 'h1', provider: 'endpoint', endpoint: '' })])
     ]
   });
   return pack.define(components.map((d) => pack.adopt(broken(d))));
@@ -93,11 +128,11 @@ function expectFaults(problems: string[], ...faults: string[]): void {
 
 describe('a broken theme', () => {
   it('fails the layout check', () => {
-    expectFaults(layoutProblems(BROKEN, loaded.pageLayouts!), `${BROKEN}: the stranded layout: /layout-under-test/: `, `${BROKEN}: the stranded layout on a site without its pages: `, '"Go nowhere" goes nowhere', `${BROKEN}.hero.split.primaryLabel "Start nowhere" has no link`);
+    expectFaults(layoutProblems(BROKEN, loaded.pageLayouts!), `${BROKEN}: the stranded layout: /layout-under-test/: `, `${BROKEN}: the stranded layout on a site without its pages: `, '"Go nowhere" goes nowhere', `${BROKEN}.hero.split.primaryLabel "Start nowhere" has no link`, 'STYLE_STATE_PROPERTY');
   });
 
   it('fails the pattern check', () => {
-    expectFaults(patternProblems(BROKEN, loaded.patterns!), `${BROKEN}: the stranded pattern: /: `, '"Go nowhere" goes nowhere', 'primaryLabel "Start nowhere" has no link');
+    expectFaults(patternProblems(BROKEN, loaded.patterns!), `${BROKEN}: the stranded pattern: /: `, '"Go nowhere" goes nowhere', 'primaryLabel "Start nowhere" has no link', 'STYLE_STATE_PROPERTY');
   });
 
   it('fails the variation check, alone and over another', () => {
@@ -105,19 +140,85 @@ describe('a broken theme', () => {
       variationProblems(loaded, loaded.styleVariations!),
       `${BROKEN}: the unreadable variation: `,
       'sets font.body to a font the theme does not ship',
-      `${BROKEN}: the unreadable variation over warm: Text on the page (#f8f3ea on #f8f3ea) reads 1.00, needs 4.5`
+      `${BROKEN}: the unreadable variation over warm: Text on the page (#f8f3ea on #f8f3ea) reads 1.00, needs 4.5`,
+      `${BROKEN}: the restated variation: looks exactly like the theme’s own`,
+      `${BROKEN}: the empty variation: looks exactly like the theme’s own`
     );
     expect(variationProblems(loaded, loaded.styleVariations!).filter((p) => p.includes('warm variation'))).toEqual([]);
   });
 
   it('fails the kit check, with and without sample pictures', () => {
-    const problems = kitProblems(BROKEN, loaded.siteKits!);
+    const problems = kitProblems(loaded);
     for (const run of ['with', 'without'])
       expectFaults(
         problems.filter((p) => p.startsWith(`${BROKEN}: the stranded kit ${run} sample pictures: `)),
         '"Go nowhere" goes nowhere',
-        'primaryLabel "Start nowhere" has no link'
+        'primaryLabel "Start nowhere" has no link',
+        'STYLE_STATE_PROPERTY'
       );
+  });
+
+  it.each([true, false])('fails a kit whose new site generates but starts with an error in Project health, sample pictures %s', (samples) => {
+    const run = `${BROKEN}: the bad-binding kit ${samples ? 'with' : 'without'} sample pictures: `;
+    const s = createStarterState('bad-binding', NEW_SITE_NAME, samples, BROKEN);
+    expect(generateProject(s).has('src/routes/+page.svelte')).toBe(true);
+    const problems = kitProblems(loaded).filter((p) => p.startsWith(run));
+    const binding = expect.stringMatching(new RegExp(`^${run}reports BINDING_SCOPE \\(page /, ${BROKEN}\\.intro\\.page #[\\w-]+\\): Home: `));
+    const section = expect.stringMatching(new RegExp(`^${run}reports LINK_SECTION_MISSING \\(page /, #[\\w-]+\\): .*#no-such-section`));
+    expect(problems.filter((p) => p.includes(' reports '))).toEqual([section, binding]);
+    expect(kitHealthProblems(loaded, [{ id: 'bad-binding' }]).filter((p) => p.startsWith(run))).toEqual([section, binding]);
+  });
+
+  it.each([true, false])('passes a kit whose new site has only its owner’s setup to do, sample pictures %s', (samples) => {
+    const s = createStarterState('setup-only', NEW_SITE_NAME, samples, BROKEN);
+    const { errors, warnings } = newSiteHealth(s);
+    expect(errors).toEqual([]);
+    expect(warnings.map((d) => d.code)).toContain('FORM_UNCONNECTED');
+    expect(kitProblems(loaded).filter((p) => p.includes('the setup-only kit'))).toEqual([]);
+    expect(kitHealthProblems(loaded, [{ id: 'setup-only' }])).toEqual([]);
+  });
+
+  it('checks the kits of a release on disk as a release build does, and puts the registered themes back', async () => {
+    const problems = await releaseKitHealthProblems(join(root, BROKEN), root);
+    for (const run of ['with', 'without']) {
+      expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the bad-binding kit ${run} `)), `${run} sample pictures: reports BINDING_SCOPE (page /, ${BROKEN}.intro.page #`, `${run} sample pictures: reports LINK_SECTION_MISSING (page /, #`);
+      expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the stranded kit ${run} `)), `${run} sample pictures: reports STYLE_STATE_PROPERTY (page /`);
+    }
+    expect(problems.filter((p) => p.includes('setup-only'))).toEqual([]);
+    expect(listThemes()).toEqual([loaded]);
+    expect(listThemes()[0]).toBe(loaded);
+  });
+
+  it('reports a kit the release does not offer, rather than checking another', () => {
+    expectFaults(kitHealthProblems(loaded, [{ id: 'missing-kit' }]), `${BROKEN}: the missing-kit kit with sample pictures: threw `, `${BROKEN}: the missing-kit kit without sample pictures: threw `);
+    // Studio's blank site is made from no kit, and is not taken for one.
+    expectFaults(kitHealthProblems(loaded, [{ id: 'blank' }]), `${BROKEN}: the blank kit with sample pictures: records the starter kit as `, `${BROKEN}: the blank kit without sample pictures: records the starter kit as `);
+  });
+
+  it('checks a kit on the release it was given, not another registered under its ID', () => {
+    registerPacks([{ ...loaded }]);
+    try {
+      expect(kitStarts(loaded, [{ id: 'setup-only' }]).map((k) => k.wrong)).toEqual([true, false].map(() => `made a site on another release of ${BROKEN} than the one checked`));
+    } finally {
+      registerPacks([loaded]);
+    }
+  });
+
+  it('checks a kit with its release registered alone, and puts the registered themes back', () => {
+    const other = { ...loaded, id: 'another-theme' };
+    registerPacks([other, loaded]);
+    try {
+      const seen: string[][] = [];
+      withOnly(loaded, () => seen.push(listThemes().map((t) => t.id)));
+      expect(seen).toEqual([[BROKEN]]);
+      expect(kitHealthProblems(loaded, [{ id: 'setup-only' }])).toEqual([]);
+      expect(listThemes()).toEqual([other, loaded]);
+      // Beside the others, as the themes are registered.
+      expectFaults(kitStartErrors(loaded, [{ id: 'bad-binding' }]), 'reports BINDING_SCOPE', 'reports LINK_SECTION_MISSING');
+      expect(listThemes()).toEqual([other, loaded]);
+    } finally {
+      registerPacks([loaded]);
+    }
   });
 
   it('fails the form check', () => {
@@ -128,6 +229,10 @@ describe('a broken theme', () => {
 
   it('fails the sample-default check', () => {
     expectFaults(sampleDefaultProblems(theme), `${BROKEN}: content.steps: actionLabel marks an empty default`);
+  });
+
+  it('fails the image-description check', () => {
+    expectFaults(descriptionProblems(theme), 'its manifest.properties.image.default describes no picture: "A manifest description"', 'its code describes no picture: "A code description"', 'its manifest.properties.tabs.default[0].image describes no picture: "A list description"');
   });
 
   it('is reported, not checked on another theme, when it is not registered', () => {

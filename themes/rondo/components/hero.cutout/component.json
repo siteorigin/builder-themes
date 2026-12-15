@@ -121,7 +121,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": "One printed picture shown in several places"
+				"alt": ""
 			},
 			"group": "Media",
 			"description": "A transparent cut-out lets the page show through. For a poster or a picture with lettering, try Show whole picture."
@@ -401,7 +401,7 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand"
+					"label": "Solid field"
 				}
 			}
 		},

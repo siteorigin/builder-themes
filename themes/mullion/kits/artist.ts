@@ -8,7 +8,12 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, choices, facts, paragraph, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, facts, paragraph, statusValue, entry, entryLink } from './common';
+
+/** The works whose pictures open pages, which their captions lead to. */
+const GREENHOUSE = 'en_mulliongreenhouse';
+const LONG_SHORE = 'en_mullionlongshore';
+const NIGHT_GARDEN = 'en_mullionnightgarden';
 
 const DESCRIPTION = '{siteName} is an illustrator and printmaker making layered gouache and linocut work about shorelines, gardens and weather.';
 
@@ -144,7 +149,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           secondaryLink: NO_LINK,
           image: sampleImage('ac-garden-3', 'An illustration of a moonlit greenhouse full of plants in ink blue and sage'),
           captionTitle: 'The Greenhouse at Night',
-          captionLink: NO_LINK,
+          captionLink: entryLink(GREENHOUSE),
           caption: 'Gouache and linocut on paper\n40 × 40 cm, 2025'
         }, {
           // One print in a narrow mat, alone in the middle of a painted wall, with its label beside it.
@@ -177,12 +182,13 @@ export const ARTIST_KIT: SiteKit = siteKit(
           linkLabel: 'About the studio',
           link: pageLink('about')
         }, {
-          // The hand comes up out of the next section's edge, on the wall's own colour; on a phone, out of a panel's.
+          // The hand comes up out of the next section's edge, on the wall's own colour. On a phone it follows the words and
+          // rises from the same edge, narrower, so the wrist still stands on the next band rather than in a panel of its own.
           variant: { layout: 'media-end' },
           overrides: {
-            root: { base: { paddingBlockEnd: '0px' }, phone: { paddingBlockEnd: tok('space.2xl') } },
+            root: { base: { paddingBlockEnd: '0px' } },
             container: { base: { 'var:pictureShare': 5 } },
-            frame: { phone: { background: tok('color.surface-alt'), paddingBlock: `${tok('space.xl')} 0px`, paddingInline: tok('space.3xl') } },
+            frame: { phone: { order: 1, paddingInline: tok('space.3xl') } },
             media: { base: { aspectRatio: '7/10' } }
           }
         }),
@@ -323,7 +329,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           image: sampleImage('ac-held-up', 'An inky hand holding a long print up against the beach it shows, the printed hills and surf running on into the real ones'),
           frameTitle: '',
           captionTitle: 'Long Shore',
-          captionLink: NO_LINK,
+          captionLink: entryLink(LONG_SHORE),
           caption: 'Held up to it'
         }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.xl') } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '5/4' } }, media: { phone: { objectPosition: '36% 50%' } } } }),
         b.place('hero.split', {
@@ -361,7 +367,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           image: sampleImage('ac-kept-place', 'A framed print of a moonlit garden on an ochre wall, and beside it an empty outline of the same size in masking tape'),
           frameTitle: '',
           captionTitle: 'Night Garden I',
-          captionLink: NO_LINK,
+          captionLink: entryLink(NIGHT_GARDEN),
           caption: 'And a place kept beside it'
         }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '3/2' } }, media: { phone: { objectPosition: '50% 50%' } } } }),
         // The words straight on the wall's own ochre, so the print keeps the page.
@@ -448,7 +454,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             },
             body: 'A tall, narrow piece, made to hang in a hall or beside a door. Ask about it, or about a commission in the same vein.'
           },
-          {
+          entry(LONG_SHORE, {
             title: 'Long Shore',
             terms: { categories: ['tide-lines'] },
             publishedAt: '2026-05-20',
@@ -468,8 +474,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
               ]
             },
             body: 'The widest piece in the series, made to run along a wall above a sofa or a table.'
-          },
-          {
+          }),
+          entry(NIGHT_GARDEN, {
             title: 'Night Garden I',
             terms: { categories: ['night-garden'] },
             publishedAt: '2026-06-05',
@@ -489,7 +495,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               ]
             },
             body: 'One of the Night Garden pieces: the same plants as the day garden, seen once the colour has gone.'
-          },
+          }),
           {
             title: 'Lantern Moths',
             terms: { categories: ['night-garden'] },
@@ -510,7 +516,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             },
             body: 'A square piece with the lantern at the centre and every other shape arranged around its light.'
           },
-          {
+          entry(GREENHOUSE, {
             title: 'The Greenhouse at Night',
             terms: { categories: ['night-garden'] },
             publishedAt: '2025-11-02',
@@ -530,7 +536,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               ]
             },
             body: 'The most detailed of the series. The plants inside were carved on a separate block so the glass could be painted over them.'
-          },
+          }),
           {
             title: 'Small Cloud, Field',
             terms: { categories: ['small-weather'] },

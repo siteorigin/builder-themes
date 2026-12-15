@@ -35,6 +35,25 @@ export const pictureList = (label: string) => ({
   max: 24
 });
 
+/**
+ * Floorplans: a list of pictures whose rows also carry the area each drawing shows and the reference enlarged details
+ * name it by. Every kit's plans have both, so either layout that shows plans reads any kit's. A detail finds its drawing by that reference, never by its place in the list,
+ * so moving or removing a plan leaves every other plan's details where they were.
+ */
+export const planList = (label: string) => {
+  const list = pictureList(label);
+  return {
+    ...list,
+    itemLabel: 'Plan',
+    fields: {
+      ...list.fields,
+      caption: text('Name', { description: 'The plan’s name, such as Ground floor.' }),
+      area: text('Floor area', { maxLength: 44, description: 'The area this drawing shows, with its units, such as 82 m². Leave empty when the plan has no area of its own.' }),
+      reference: text('Reference', { maxLength: 24, description: 'A short name for this drawing that its enlarged details give, such as A or Ground. Keep it when you move the plan or change its picture; give a new drawing a reference of its own. Only a page with enlarged details uses it.' })
+    }
+  };
+};
+
 /** The fields every listing collection has, then the kit's own. */
 export function listingFields(extra: Fields = {}): NonNullable<Fields> {
   return {
@@ -117,13 +136,25 @@ export const CARD_FIELDS = {
 /** The card fields of a collection whose entries have a plan for the card, for a list that leads with plans. */
 export const PLAN_CARD_FIELDS = { ...CARD_FIELDS, plan: 'field.plan' };
 
-/** Connect a placed listing's `items` to a collection, in the collection's own order. */
-export function listFrom(b: ContentBuilder, nodeId: string, collection: string, opts: { limit?: number; prop?: string; fields?: Record<string, string> } = {}): string {
+/** A clause every entry a connected list shows must pass, and a sort key, as Studio's collection query takes them. */
+type Clause = { field: string; op: 'eq' | 'ne' | 'in' | 'contains' | 'gt' | 'gte' | 'lt' | 'lte' | 'exists'; value?: string | number | boolean | Array<string | number | boolean> };
+type Sort = { field: string; direction?: 'asc' | 'desc' };
+
+/** Connect a placed listing's `items` to a collection, in the collection's own order unless `sort` gives another. */
+export function listFrom(
+  b: ContentBuilder,
+  nodeId: string,
+  collection: string,
+  opts: { limit?: number; prop?: string; fields?: Record<string, string>; where?: Clause[]; sort?: Sort[] } = {}
+): string {
   const node = b.nodes[nodeId] as unknown as { listSources?: Record<string, unknown> };
-  node.listSources = {
-    ...(node.listSources ?? {}),
-    [opts.prop ?? 'items']: { query: { collectionId: collection, ...(opts.limit ? { limit: opts.limit } : {}) }, fields: opts.fields ?? CARD_FIELDS }
+  const query = {
+    collectionId: collection,
+    ...(opts.where?.length ? { where: opts.where } : {}),
+    ...(opts.sort?.length ? { sort: opts.sort } : {}),
+    ...(opts.limit ? { limit: opts.limit } : {})
   };
+  node.listSources = { ...(node.listSources ?? {}), [opts.prop ?? 'items']: { query, fields: opts.fields ?? CARD_FIELDS } };
   return nodeId;
 }
 

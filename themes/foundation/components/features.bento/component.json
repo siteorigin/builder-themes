@@ -98,7 +98,7 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A designer laying fabric and tile samples out on a table"
+						"alt": ""
 					}
 				},
 				"linkLabel": {
@@ -122,7 +122,7 @@
 				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
 				"image": {
 					"assetId": null,
-					"alt": "A designer laying fabric and tile samples out on a table"
+					"alt": ""
 				},
 				"linkLabel": "",
 				"link": {
@@ -777,7 +777,7 @@
 					"description": "Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.",
 					"image": {
 						"assetId": null,
-						"alt": "Tables among the plants in the glasshouse café"
+						"alt": ""
 					}
 				},
 				"items": [

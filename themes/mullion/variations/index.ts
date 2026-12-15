@@ -23,14 +23,6 @@ const headings = (change: Partial<TextStyleValue>): Record<string, TextStyleValu
 });
 
 const VARIATIONS: StyleVariation[] = [
-  // RESET below restores just the settings a look can change, leaving the owner's other choices alone.
-  styleVariation({
-    id: 'original',
-    name: 'Warm grey',
-    description: 'Mullion’s original light gallery, with charcoal-green ink on warm grey paper, Plus Jakarta Sans and photographs hung without a mount.',
-    tags: ['original', 'warm grey', 'neutral', 'photography'],
-    tokens: {}
-  }),
   styleVariation({
     id: 'paper',
     name: 'Paper',

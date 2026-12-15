@@ -33,7 +33,7 @@ The sheet shows each value on its own. A theme can pass it and still fail on the
 is how values meet: a 12 px label over an 84 px heading, a wide headline over a narrow standfirst, two section
 paddings stacked into one gap. The usage map decides those relations before any component is designed, as the first
 Decisions in `themes/<id>/REVIEW.md` (`review-template.md`), each written as role, value and what the reader gains
-(`owner-review.md`, "How a decision is written"), with an ID and a check:
+(`owner-review.md`, "How a decision is written"), with an ID, Kind `usage map` and a check:
 
 | Relation | The map says | Default |
 |---|---|---|
@@ -44,8 +44,12 @@ Decisions in `themes/<id>/REVIEW.md` (`review-template.md`), each written as rol
 | **Lines and edges** | where a hairline is drawn and which edges the header, sections and footer share | House taste (§2), Alignment (§4) |
 | **Composition** | a page read top to bottom: which openings are centred and which keep the start edge, the run of grounds, and the step between a section's heading and the headings inside it | reference synthesis of front pages of the theme's kind |
 
-Where DESIGN.md gives no range, or the brief needs a value outside it, settle it by reference synthesis
-(`owner-review.md`, step 4) and record the synthesized range beside the decision.
+Where DESIGN.md gives no range, or the brief needs a value outside it, settle it by reference synthesis on the pool
+approved at A1 (`owner-review.md`, step 4) and record the synthesized range beside the decision. Every row is settled
+before A2: the gate packet fails on a row that leaves a value for the author to choose. Approving A2 records the
+foundations as the pack resolves them (tokens, contrast pairs, base CSS, fonts and their files, default motion). Any
+later change to one of them or to a usage-map row reopens A2, wherever it was written (SKILL.md, "An approval covers
+what it showed").
 
 ## The page slice
 

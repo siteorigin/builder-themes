@@ -351,33 +351,43 @@
 						},
 						{
 							"kind": "element",
-							"id": "pay",
+							"id": "md-pay",
 							"tag": "div",
 							"when": {
-								"$prop": "payLabel"
+								"$prop": "showPay"
 							},
 							"children": [
 								{
-									"kind": "text",
-									"id": "payLabel",
-									"tag": "p",
-									"text": {
-										"$prop": "payLabel"
-									},
+									"kind": "element",
+									"id": "pay",
+									"tag": "div",
 									"when": {
 										"$prop": "payLabel"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "payText",
-									"tag": "p",
-									"text": {
-										"$prop": "payText"
 									},
-									"when": {
-										"$prop": "payText"
-									}
+									"children": [
+										{
+											"kind": "text",
+											"id": "payLabel",
+											"tag": "p",
+											"text": {
+												"$prop": "payLabel"
+											},
+											"when": {
+												"$prop": "payLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "payText",
+											"tag": "p",
+											"text": {
+												"$prop": "payText"
+											},
+											"when": {
+												"$prop": "payText"
+											}
+										}
+									]
 								}
 							]
 						},

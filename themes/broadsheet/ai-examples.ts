@@ -373,6 +373,14 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'No. 412, Thursday 10 December 2026', heading: 'Also this week', headingLevel: 'h2', titleLevel: 'h1', lead: 'The bridge on Mill Lane closes for two nights, and the planning committee meets again on the 17th.', showCategory: false }
   },
   {
+    id: 'blog-featured-cover',
+    componentId: 'blog.featured',
+    keywords: ['cover', 'issue', 'current issue', 'magazine', 'quarterly', 'lead essay', 'cover story', 'front page', 'masthead'],
+    description: "A magazine's current issue as its cover across the first screen (layout cover): the issue line and the issue's title as plain text in the strap across the top (headingLevel p), the newest lead story as the page's title (titleLevel h1) with its byline, and a drawing along the foot. With no lead published the issue's title becomes the page's title. It fills itself from a collection's published entries: never send items. Choose the lead with collection, category and tag",
+    variants: { layout: 'cover' },
+    props: { eyebrow: 'Issue 9, Autumn 2026', heading: 'Night shifts', headingLevel: 'p', titleLevel: 'h1', lead: '', showCategory: false }
+  },
+  {
     id: 'blog-posts-headlines',
     componentId: 'blog.posts',
     keywords: ['blog', 'posts', 'recent', 'headlines', 'news', 'archive', 'list', 'text', 'announcements', 'notices'],

@@ -460,5 +460,163 @@
 		"variants": {
 			"tone": "stage"
 		}
+	},
+	"home-replaced-screen": {
+		"variants": {
+			"tone": "stage",
+			"frame": "plain"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlockEnd": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"figure": {
+				"base": {
+					"width": "100vw",
+					"customCss": "margin-inline: calc(50% - 50vw)"
+				}
+			},
+			"frame": {
+				"base": {
+					"radius": "0",
+					"border": "none",
+					"shadow": "none"
+				}
+			},
+			"media": {
+				"base": {
+					"aspectRatio": "auto"
+				},
+				"tablet": {
+					"aspectRatio": "8/5",
+					"objectPosition": "50% 0%"
+				},
+				"phone": {
+					"aspectRatio": "auto"
+				}
+			},
+			"caption": {
+				"base": {
+					"customCss": "margin-block-start: var(--so-space-sm); margin-inline: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2)) var(--so-container-gutter)"
+				}
+			}
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Plan the work. See where it stands.",
+			"lead": "Tasks, owners and deadlines together on one board.",
+			"primaryLabel": "Start free",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/signup"
+			},
+			"secondaryLabel": "See pricing",
+			"secondaryPlace": "note",
+			"secondaryNote": "Free for up to five members.",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/pricing"
+			},
+			"frameTitle": "",
+			"image": {
+				"assetId": "@media:taskline-review",
+				"alt": "A review request for the homepage hero design, with its preview, a note and Approve and Request changes buttons."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-review-phone",
+				"alt": "The same review request, cropped for phones."
+			},
+			"caption": "Sample project: Website relaunch. Lena Ortiz has sent the homepage hero design for review, with a note asking whether the screenshot can sit higher on mobile. Names and dates are illustrative."
+		}
+	},
+	"home-replaced-no-phone": {
+		"variants": {
+			"tone": "stage",
+			"frame": "plain"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlockEnd": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"figure": {
+				"base": {
+					"width": "100vw",
+					"customCss": "margin-inline: calc(50% - 50vw)"
+				}
+			},
+			"frame": {
+				"base": {
+					"radius": "0",
+					"border": "none",
+					"shadow": "none"
+				}
+			},
+			"media": {
+				"base": {
+					"aspectRatio": "auto"
+				},
+				"tablet": {
+					"aspectRatio": "8/5",
+					"objectPosition": "50% 0%"
+				},
+				"phone": {
+					"aspectRatio": "auto"
+				}
+			},
+			"caption": {
+				"base": {
+					"customCss": "margin-block-start: var(--so-space-sm); margin-inline: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2)) var(--so-container-gutter)"
+				}
+			}
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Plan the work. See where it stands.",
+			"lead": "Tasks, owners and deadlines together on one board.",
+			"primaryLabel": "Start free",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/signup"
+			},
+			"secondaryLabel": "See pricing",
+			"secondaryPlace": "note",
+			"secondaryNote": "Free for up to five members.",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/pricing"
+			},
+			"frameTitle": "",
+			"image": {
+				"assetId": "@media:taskline-review",
+				"alt": "A review request for the homepage hero design, with its preview, a note and Approve and Request changes buttons."
+			},
+			"imagePhone": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "Sample project: Website relaunch. Lena Ortiz has sent the homepage hero design for review, with a note asking whether the screenshot can sit higher on mobile. Names and dates are illustrative."
+		}
 	}
 }

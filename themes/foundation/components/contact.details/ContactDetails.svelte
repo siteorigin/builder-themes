@@ -29,6 +29,11 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	// Set in a line, a detail is a link among the words round it, in the theme's own link style.
+	const valueAppearance = $derived(variant_layout === 'inline' ? 'link' : 'plain');
+	// Set in a line on the default tone, the block paints no ground of its own, so it names no tone: the link and focus
+	// colours of the ground round it (a dark section's, say) reach its links.
+	const ownGround = $derived(variant_layout !== 'inline' || variant_tone !== 'default');
 
 	// A value that is one email address, in the parts a narrow card may break it between: its name with the "@", then
 	// each part of its domain from its dot on. Null for any other value.
@@ -46,8 +51,10 @@
 <section
 	class={[
 		'contact', 'so-section',
-		`contact--tone-${variant_tone}`,
+		ownGround && `contact--tone-${variant_tone}`,
 		`contact--layout-${variant_layout}`,
+		// No room of its own above or below, so no section after it joins its band.
+		variant_layout === 'inline' && 'contact--spacing-none',
 		`contact--icons-${iconPlacement}`,
 		showRules && 'contact--ruled',
 		so_editing && 'contact--editing',
@@ -82,7 +89,7 @@
 						{#if iconPlacement !== 'hidden' && has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
 						<div class="contact__text">
 							{#if has(item.label)}<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>{/if}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}>{@render value(item.value)}</SoLink>
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance={valueAppearance} class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}>{@render value(item.value)}</SoLink>
 						</div>
 					</li>
 				{/if}
@@ -242,7 +249,7 @@
 	}
 	/* The link covers the whole row, including its icon and label. Its words sit
 	   above the extra hit area so an address can still be selected and copied. */
-	:where(.contact__text) :global(.contact__value) {
+	:where(.contact:not(.contact--layout-inline) .contact__text) :global(.contact__value) {
 		--so-btn-fg: currentColor;
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
@@ -298,18 +305,18 @@
 		}
 	}
 	@container details (42rem <= width < 56rem) {
-		:where(.contact:not(.contact--layout-stacked)) .contact__list {
+		:where(.contact:not(.contact--layout-stacked, .contact--layout-lettering, .contact--layout-inline)) .contact__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.contact__method:where(:last-child:nth-child(odd)) {
+		:where(.contact:not(.contact--layout-lettering, .contact--layout-inline)) .contact__method:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
 	}
 	@container details (width >= 56rem) {
-		:where(.contact:not(.contact--layout-stacked)) .contact__list:where(:only-child) {
+		:where(.contact:not(.contact--layout-stacked, .contact--layout-lettering, .contact--layout-inline)) .contact__list:where(:only-child) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:where(.contact:not(.contact--layout-columns) .contact__list:only-child) .contact__method:where(:last-child:nth-child(odd)) {
+		:where(.contact:not(.contact--layout-columns, .contact--layout-lettering, .contact--layout-inline) .contact__list:only-child) .contact__method:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
 	}
@@ -322,5 +329,58 @@
 		:where(.contact--layout-columns) .contact__list:where(:has(> :nth-child(5)):not(:has(> :nth-child(7)))) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+	}
+
+	/* Large lettering: the details alone, large enough to read from across a room, as a shop letters them by its
+	   door. Two to a line where there is room, on one baseline, the first column the wider; one under another on a
+	   narrow screen. A long email address shrinks its column and breaks between its parts. */
+	:where(.contact--layout-lettering) .contact__list {
+		gap: var(--so-space-xs) var(--so-space-2xl);
+		align-items: baseline;
+	}
+	:where(.contact--layout-lettering) .contact__method {
+		padding-block: 0;
+	}
+	:where(.contact--layout-lettering .contact__text) :global(.contact__value) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	@container details (width >= 56rem) {
+		:where(.contact--layout-lettering) .contact__list {
+			grid-template-columns: minmax(37%, 1fr) minmax(0, auto);
+			row-gap: var(--so-space-md);
+		}
+	}
+
+	/* In a line: the details as words among others (a sentence, a row of links), on the ground round them. The block
+	   keeps no room of its own and sizes to its words, so it can sit beside them in a row. */
+	.contact:where(.contact--layout-inline) {
+		padding: 0;
+	}
+	.contact:where(.contact--layout-inline:not([class*='--tone-'])) {
+		background: none;
+		color: inherit;
+	}
+	:where(.contact--layout-inline) .contact__inner {
+		container-type: normal;
+		max-width: none;
+	}
+	:where(.contact--layout-inline) .contact__list:where(:has(.contact__method)) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs) var(--so-space-xl);
+	}
+	:where(.contact--layout-inline) .contact__method {
+		align-items: center;
+		padding-block: 0;
+	}
+	/* A link that wraps keeps its 44px target inside its own row, never reaching into the next. */
+	:where(.contact--layout-inline .contact__text) :global(a.contact__value) {
+		margin-block: 0;
 	}
 </style>

@@ -17,7 +17,7 @@
 		showFeatured = true,
 		featuredTitle = 'One designer, start to finish',
 		featuredDescription = 'The person who runs your first workshop draws the identity, builds the site and is on the call when it goes live.',
-		featuredImage = { src: null, alt: 'A designer pinning logo sketches and colour swatches to a studio wall' },
+		featuredImage = { src: null, alt: '' },
 		featuredLabel = '',
 		featuredLink = null,
 		colourCards = true,
@@ -385,6 +385,17 @@
 	}
 	.bento__inner {
 		container: mosaic / inline-size;
+	}
+	/* One column: under its words, each picture is a shallower band at the foot of its field, so the fields read one
+	   after another and the first is still in mind at the last. The featured picture takes the frame it has from the next
+	   width up; a card's is a band its owner can reshape. A field that is only a picture keeps its full frame. */
+	@container mosaic (width < 36rem) {
+		:where(.bento__featured:not(:has(.bento__body[hidden]))) :global(.bento__featured-image) {
+			aspect-ratio: 16 / 9;
+		}
+		:where(.bento__card:not(:has(.bento__body[hidden]))) :global(.bento__card-image) {
+			aspect-ratio: 5 / 2;
+		}
 	}
 	@container mosaic (min-width: 36rem) {
 		.bento__grid {

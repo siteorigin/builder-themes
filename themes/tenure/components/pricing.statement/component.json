@@ -128,14 +128,15 @@
 					"label": "Amount",
 					"default": "",
 					"maxLength": 80,
-					"description": "Include the currency and any sign."
+					"description": "Include the currency and any sign. Keep it to the figure and a word or two, such as From £1,800, and put a longer condition under Explanation or condition."
 				},
 				"detail": {
 					"type": "string",
-					"label": "How it is worked out",
+					"label": "Explanation or condition",
 					"multiline": true,
 					"default": "",
-					"maxLength": 500
+					"maxLength": 500,
+					"description": "How the amount is worked out, or what it depends on, such as Quoted in writing after the first meeting. It reads under the charge and its amount, across the whole line on a phone."
 				},
 				"subtotal": {
 					"type": "boolean",

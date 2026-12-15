@@ -81,18 +81,26 @@ function plateAndText(b: B): string[] {
   ];
 }
 
-/** Every capability in the order a part meets them, each by its own picture and instruction. */
+/**
+ * Every capability in the order a part meets them, each by its own picture and instruction. The capability the page is
+ * for keeps its place in the sequence as the current step, unlinked: Process cards compares each card's slug with the
+ * page's own, which an element loop cannot do.
+ */
 function throughTheShop(b: B): string[] {
-  const stage = b.el('stage', 'div', { name: 'Capability', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', color: 'inherit', textDecorationLine: 'none' }, ...RING_INSIDE } }, [
-    b.image('stage-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' } } }),
-    b.text('stage-instruction', 'p', { $item: 'field.instruction' } as never, { name: 'Instruction', when: { $item: 'field.instruction' } as never, styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.body'), fontWeight: '600' } } }),
-    b.text('stage-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: entryTitle({ textStyle: tok('text.small'), color: tok('color.muted') }) })
-  ]);
+  const cards = b.place('block.process-cards', { current: { $entry: 'slug' } }, { id: 'stages-row', name: 'Capabilities' });
+  Object.assign(b.nodes[cards], {
+    listSources: {
+      items: {
+        query: OTHERS(4, { excludeCurrent: false }).$query,
+        fields: { slug: 'slug', title: 'title', instruction: 'field.instruction', image: 'cardImage', link: 'entryLink' }
+      }
+    }
+  });
   return [
     b.el('stages', 'section', { name: 'Through the shop', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('stages-column', 'div', { name: 'Through the shop', styles: { base: column({ gap: tok('space.lg') }) } }, [
         b.text('stages-heading', 'h2', 'The same part, through one building', { name: 'Heading', styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } }),
-        b.el('stages-row', 'div', { name: 'Capabilities', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--so-space-xl) 4px' }, phone: { customCss: 'grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-lg) 4px' } } }, [each(b, 'stages-each', 'Capabilities', OTHERS(4, { excludeCurrent: false }), stage)])
+        cards
       ])
     ])
   ];

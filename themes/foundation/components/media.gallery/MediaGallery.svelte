@@ -42,6 +42,17 @@
 	);
 	/** The large picture of three stands taller than it is wide, so a wide photo in it is cropped from a wider copy. */
 	const leadSizes = '(min-width: 1024px) 1200px, 110vw';
+	/** Where a picture's link goes, when it has one to go to. */
+	const hrefOf = (item) => (item.action === 'link' ? item.link?.href : '');
+	// Chromium names a link by nothing inside a figure, so a figure that a link wraps is presentational.
+	const wrapped = (item) => !!hrefOf(item) || (item.action === 'image' && !!item.image?.src);
+	const words = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+	/** What a chosen picture says of itself. */
+	const altOf = (item) => (item.image?.src && !item.image.decorative ? words(item.image.alt) : '');
+	/** A caption that only repeats the picture's words is left out of the link's name, so it is said once (the editor, which types into it, keeps it). */
+	const repeats = (item) => wrapped(item) && !!altOf(item) && altOf(item) === words(item.caption);
+	/** With neither words for the picture nor a caption, a page link is named by where it goes. */
+	const unnamed = (item) => !!hrefOf(item) && !altOf(item) && !words(item.caption);
 </script>
 
 {#if hasIntro || shown.length || notes.length}
@@ -62,7 +73,7 @@
 						{#if item.image?.src || so_text}
 							<li class="gallery__item">
 								<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-									<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+									<figure role={wrapped(item) ? 'presentation' : undefined} class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 										<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
 										<div class={['gallery__frame', so_o?.frame]}>
 											<SoImage
@@ -73,7 +84,8 @@
 												data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
 											/>
 										</div>
-										{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+										{#if has(item.caption)}<figcaption aria-hidden={!so_text && repeats(item) ? 'true' : undefined} data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+										{#if unnamed(item)}<span class="so-visually-hidden">{hrefOf(item)}</span>{/if}
 									</figure>
 								</SoAction>
 							</li>
