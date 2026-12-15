@@ -4,8 +4,8 @@
 			"eyebrow": "",
 			"heading": "Send us your file.",
 			"turn": "We'll send back a price.",
-			"lead": "Tell us the size, the paper and how many copies. A real person replies within three working days.",
-			"fact": "3 day quotes",
+			"lead": "Tell us the size, the paper and how many copies.",
+			"fact": "Quotes in three working days",
 			"primaryLabel": "Get a quote",
 			"primaryLink": {
 				"type": "url",

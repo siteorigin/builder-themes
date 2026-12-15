@@ -29,6 +29,7 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -81,15 +82,19 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={['hero__figure', so_o?.figure]}>
-			<div class={['hero__frame', so_o?.frame]}>
-				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.chrome]}>{frameTitle}</p>
-				{/if}
-				<SoImage {image} eager={so_eager} sizes={variant_frame === 'edge' ? '100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['hero__media', so_o?.media]} />
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+		{#if image?.src}
+			<figure class={['hero__figure', so_o?.figure]}>
+				<div class={['hero__frame', so_o?.frame]}>
+					{#if variant_frame === 'window' && has(frameTitle)}
+						<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.chrome]}>{frameTitle}</p>
+					{/if}
+					<SoImage {image} eager={so_eager} sizes={variant_frame === 'edge' ? '100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['hero__media', so_o?.media]} />
+				</div>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{:else if so_editing}
+			<SoImage {image} class={['hero__empty', so_o?.media]} />
+		{/if}
 	</div>
 </section>
 
@@ -104,7 +109,7 @@
 	.hero:where(.hero--tone-muted) { --hero-ground: var(--so-color-surface-alt); }
 	.hero:where(.hero--tone-inverse) { --hero-ground: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 	/* Edge to edge, the picture closes the section: the next one starts on its lower edge. */
-	.hero:where(.hero--frame-edge:not(.hero--layout-below)) { padding-block-end: 0; }
+	.hero:where(.hero--frame-edge:not(.hero--layout-below):has(.hero__figure)) { padding-block-end: 0; }
 
 	.hero__container {
 		display: flex;
@@ -167,6 +172,7 @@
 	:where(.hero--layout-below) .hero__figure { order: -1; }
 
 	/* The picture and its frame. */
+	:global(.hero__empty) { width: min(100%, 12rem); height: 6rem; margin-inline: auto; }
 	.hero__figure { display: flex; flex-direction: column; gap: var(--so-space-sm); min-width: 0; margin: 0; }
 	.hero__frame { min-width: 0; }
 	:where(.hero--frame-window) .hero__frame { border: 1px solid var(--so-color-border); background: var(--so-color-background); }

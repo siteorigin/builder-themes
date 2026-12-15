@@ -51,7 +51,7 @@
 					{/if}
 				</div>
 			{/if}
-			{#if has(lead) || hasActions}
+			{#if has(lead) || hasActions || hasFact}
 				<div class="cta__aside">
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 					{#if hasActions}
@@ -64,10 +64,10 @@
 							{/if}
 						</div>
 					{/if}
+					{#if hasFact}
+						<p data-so-text={so_text?.('fact')} class={['cta__fact', so_o?.fact]}>{fact}</p>
+					{/if}
 				</div>
-			{/if}
-			{#if hasFact}
-				<p data-so-text={so_text?.('fact')} class={['cta__fact', so_o?.fact]}><span>{fact}</span></p>
 			{/if}
 		</div>
 	</div>
@@ -148,7 +148,7 @@
 	.cta__statement { display: inline; }
 	.cta__turn { font-weight: inherit; }
 
-	.cta__aside { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-lg); min-width: 0; }
+	.cta__aside { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-md); min-width: 0; }
 	.cta__lead {
 		margin: 0;
 		max-width: 32em;
@@ -170,15 +170,16 @@
 		:where(.cta--layout-default) .cta__aside:where(:only-child) { grid-column: 1 / -1; }
 
 		/* Actions beside and the compact strip: the words at the start, the buttons alone at the end. */
-		.cta__panel:where(.cta--layout-start *, .cta--layout-compact *) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--so-space-2xl); }
+		.cta__panel:where(.cta--layout-start *, .cta--layout-compact *) { grid-template-columns: minmax(0, 1fr) fit-content(46%); align-items: center; column-gap: var(--so-space-2xl); }
 		:where(.cta--layout-start, .cta--layout-compact) .cta__aside { display: contents; }
 		:where(.cta--layout-start, .cta--layout-compact) .cta__copy { grid-column: 1; }
 		:where(.cta--layout-start, .cta--layout-compact) .cta__lead { grid-column: 1; }
 		:where(.cta--layout-start, .cta--layout-compact) .cta__actions { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; }
+		:where(.cta--layout-start, .cta--layout-compact) .cta__fact { grid-column: 2; justify-self: end; }
 	}
 	:where(.cta--layout-start, .cta--layout-compact) .cta__panel { row-gap: var(--so-space-md); }
 
-	.cta__fact { margin: 0; font: 650 var(--so-text-lead-size)/1.35 var(--so-font-body); }
+	.cta__fact { margin: 0; text-wrap: balance; font: 650 var(--so-text-lead-size)/1.35 var(--so-font-body); }
 	:where(.cta--tone-muted) .cta__panel {
 		--so-surface-ink: var(--so-color-sign-ink, var(--so-color-inverse));
 		--so-surface-ink-text: var(--so-color-accent);

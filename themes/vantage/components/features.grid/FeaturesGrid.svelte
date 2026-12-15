@@ -61,7 +61,7 @@
 		? item.related?.flatMap((block) => block.spans ?? []).filter((span) => span.link?.href && has(span.text)) ?? [] : [];
 	const described = (item) => references(item).length > 0 || has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing));
 	const programme = (item) => directory && (has(item.duration) || has(item.fee) || has(referenceLabel) || !!profile);
-	const promoted = (item) => directory && !programme(item) && !has(item.fact) && !described(item) && has(item.note);
+	const promoted = (item) => directory && routeView !== 'index' && !programme(item) && !has(item.fact) && !described(item) && has(item.note);
 	// Title-only shortcuts share a line. Adding any detail brings back the full cards.
 	const shortcuts = $derived(variant_layout === 'three-columns' && visual === 'none' && !hasIntro &&
 		items?.every((item) => has(item.title) && !has(item.kicker) && !has(item.note) && !has(item.fact) && !has(item.fee) && !has(item.duration) && !described(item)));
@@ -405,6 +405,7 @@
 		gap: 0 var(--so-space-sm);
 		margin-block-start: var(--so-space-xs);
 	}
+	:where(.features--index) .features__note { font-size: clamp(1.2em, 1.55cqw, 1.26em); font-weight: 650; color: inherit; }
 	:where(.features--index) .features__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));

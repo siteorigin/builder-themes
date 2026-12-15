@@ -66,7 +66,10 @@
 							{#if iconPlacement !== 'hidden' && has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
 							<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>
 						</div>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</SoLink>
+						{@const at = String(item.value).indexOf('@')}
+						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', at > 0 && 'contact__email', so_o?.value, so_oi?.[item.id]?.value]}>
+							{#if at > 0}<span>{item.value.slice(0, at)}<wbr />{item.value.slice(at)}</span>{:else}{item.value}{/if}
+						</SoLink>
 					</li>
 				{/each}
 			</ul>
@@ -136,6 +139,10 @@
 		text-wrap: pretty;
 	}
 	:where(.contact--ruled .contact__method:not(:last-child)) > :global(.contact__value) { border-block-end: 1px solid var(--contact-rule); }
+
+	@media (max-width: 767.98px) {
+		:global(.contact__email) { font-size: 1.17647em; text-wrap: wrap; }
+	}
 
 	/* Columns: each way under a rule, its label over its value. */
 	@media (min-width: 768px) {
