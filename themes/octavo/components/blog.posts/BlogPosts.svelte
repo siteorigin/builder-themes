@@ -115,12 +115,21 @@
 	const hungHead = $derived(headed && !pageHead && ['rows', 'ledger', 'text'].includes(variant_layout));
 
 	/**
-	 * A numbered series ("6. The notebook that outlived three apps"): the number a title starts with is set apart from
-	 * its words, so a list reads as an index. A title with no number keeps its words, and its place in the column.
+	 * A numbered series: the number a title starts with is set apart from its words, so a list reads as an index. The
+	 * title is the one place an episode's number is written, as the entry's page, its archive and its feed show it, so
+	 * the list and the page always agree (siteorigin/studio-themes#333). It may be written as the reader says it
+	 * ("Episode 7 The tide table", "Ep. 7 The tide table") or set off with punctuation ("7. The tide table",
+	 * "Episode 7: The tide table", "#7 – The tide table"). A number set off by nothing ("3 rules for a notebook",
+	 * "#1 mistake") or by a hyphen ("10 - 12 minutes") is part of the title, and so is any title with no number: it
+	 * keeps its words, and its place in the column. Its words must start with a letter, a figure, a quote or a bracket,
+	 * so the number never leaves a headline of punctuation alone.
 	 */
-	const NUMBERED = /^\s*(?:(?:episode|ep|no)\.?\s*|#)?(\p{Nd}{1,4})\s*[.:·–—]\s+(?=\S)/iu;
+	const NUMBERED = /^\s*(?:(?:(?:episode|ep|no)\.?\s*|#)?(\p{Nd}{1,4})\s*[.:·–—]|(?:episode|ep)\.?\s*(\p{Nd}{1,4}))\s+(?=\p{Cf}*[\p{L}\p{N}\p{Pi}\p{Ps}"'])/iu;
 	const numbered = $derived(variant_numbers === 'title');
-	const numberOf = (item) => (numbered ? (NUMBERED.exec(item.title)?.[1] ?? '') : '');
+	const numberOf = (item) => {
+		const match = numbered ? NUMBERED.exec(item.title) : null;
+		return match?.[1] ?? match?.[2] ?? '';
+	};
 	// Size the index to the widest number in this run. An unnumbered story lines up with
 	// its neighbours, but a run without numbers gets the entire column back.
 	const digits = $derived((isLead ? rail : entries).reduce((width, item) => Math.max(width, numberOf(item).length), 0));

@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "List the latest entries from a collection, category or tag. Lead story opens with a cover, two supporting stories and a rail. Feature pairs one story with a rail. Use rows, a ledger or headlines for an archive, a grid for book jackets, or a chequerboard for an illustrated issue. Drafts and the current entry stay out. Numbered titles such as “6. The notebook” can carry a separate number and a decorative waveform.",
+	"description": "List the latest entries from a collection, category or tag. Lead story opens with a cover, two supporting stories and a rail. Feature pairs one story with a rail. Use rows, a ledger or headlines for an archive, a grid for book jackets, or a chequerboard for an illustrated issue. Drafts and the current entry stay out. Numbered titles such as “Episode 6 The notebook” or “6. The notebook” can carry a separate number and a decorative waveform.",
 	"category": "content",
 	"tags": [
 		"blog",
