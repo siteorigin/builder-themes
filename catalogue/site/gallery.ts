@@ -93,8 +93,9 @@ const dialog = one('dialog');
 const kit = one('#kit');
 const style = one('#style');
 const stage = one('.stage');
-const picture = one('#picture');
-const status = one('p', stage);
+let picture = one('#picture');
+const status = one('[role=status]', stage);
+const notice = one('#ends');
 const details = one('#details');
 let kits;
 
@@ -104,23 +105,53 @@ document.addEventListener('keydown', event => {
   search.focus();
 });
 
+// How much of its page a picture shows (page.ts renderExtent). A whole page needs no word, nor a render that says
+// neither; the others say the page goes on, below the picture and as its description.
+const extents = {
+  cut: 'Preview ends here. The page continues.',
+  cover: 'This preview shows only the first screen.'
+};
+function setNotice(text) {
+  notice.textContent = text || '';
+  notice.hidden = !text;
+}
+
+// Each choice gets an image of its own, so a load or an error still on its way for the one it replaced is that
+// image's, and changes nothing. Another width of the same picture loading (a resized window) shows it again.
 function showPicture() {
   const chosen = kits[kit.selectedIndex];
   const look = chosen.styles[style.selectedIndex];
   const shot = look[viewport('preview')] || look.desktop || look.phone;
   const phone = shot === look.phone;
-  picture.hidden = true;
+  // The one it replaces stops loading first, so its copy starts with nothing to load.
+  picture.onload = picture.onerror = null;
+  picture.removeAttribute('srcset');
+  picture.removeAttribute('src');
+  const img = picture.cloneNode(false);
+  img.hidden = true;
+  img.classList.toggle('phone', phone);
+  img.classList.remove('cut');
+  img.alt = shot.alt || chosen.name + ' home page in ' + look.name + ' on ' + (phone ? 'mobile' : 'desktop');
+  img.onload = () => {
+    if (img !== picture || !dialog.open) return;
+    status.textContent = '';
+    img.hidden = false;
+    img.classList.toggle('cut', shot.extent === 'cut');
+    setNotice(extents[shot.extent]);
+  };
+  img.onerror = () => {
+    if (img !== picture || !dialog.open) return;
+    img.hidden = true;
+    setNotice('');
+    status.textContent = 'This preview is unavailable.';
+  };
+  picture.replaceWith(img);
+  picture = img;
+  setNotice('');
   status.textContent = 'Loading preview…';
-  picture.classList.toggle('phone', phone);
-  picture.alt = chosen.name + ' home page in ' + look.name + ' on ' + (phone ? 'mobile' : 'desktop');
-  setPicture(picture, shot, phone);
+  setPicture(img, shot, phone);
   stage.scrollTop = 0;
 }
-picture.onload = () => {
-  status.textContent = '';
-  picture.hidden = false;
-};
-picture.onerror = () => { status.textContent = 'This preview is unavailable.'; };
 for (const input of all('input[name=preview]')) input.onchange = showPicture;
 style.onchange = showPicture;
 kit.onchange = () => {
@@ -153,6 +184,7 @@ for (const entry of cards) {
 one('#close').onclick = () => dialog.close();
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 dialog.onclose = () => {
+  setNotice('');
   picture.removeAttribute('src');
   picture.removeAttribute('srcset');
 };
