@@ -227,7 +227,7 @@ function preview(link, entry, chosen) {
     opener = link;
     one('#preview-title').textContent = theme;
     one('#action').replaceChildren(one('.download', card).cloneNode(true));
-    one('#installs').textContent = 'The download installs the ' + theme + ' theme, with ' + one('.caption p', card).textContent + '.';
+    one('#installs').textContent = 'The download installs the whole ' + theme + ' theme: ' + one('.caption p', card).textContent.replace(' · ', ' and ') + '.';
     details.replaceChildren(one('summary', details), one('.info', card).cloneNode(true));
     details.open = matchMedia('(min-width: 900px)').matches;
     one('input[name=preview][value=' + viewport('gallery') + ']').checked = true;
