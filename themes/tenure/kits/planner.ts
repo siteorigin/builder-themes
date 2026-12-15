@@ -5,7 +5,7 @@
  * Route plan
  *   /                          Home                         static page (key `home`): the routes, figures, the
  *                                                           people, services, why independent, insights, then the
- *                                                           first hour, the one invitation, closing on the footer
+ *                                                           first hour as the closing invitation, on the footer
  *   /first-meeting/            Your first meeting           static page: the invitation and a printable list of questions
  *   /approach/                 How we work                  static page: the first meetings, the cycle, questions
  *   /services/                 Services index               collection `services` (structured), archive layout
@@ -201,8 +201,8 @@ export const PLANNER_KIT: SiteKit = siteKit(
           SERVICE_FIELDS,
           'asc'
         );
-        // The page's one invitation, after the articles about a first meeting: what that meeting is, as particulars, with
-        // routes to prepare and to book. Its plaque meets the footer, which carries the telephone, email and address.
+        // The closing invitation, after the articles about a first meeting: what that meeting is, as particulars, with links
+        // to prepare for it and to ask for one. Its plaque meets the footer, which carries the telephone, email and address.
         const firstHour = b.place('cta.banner', {
           eyebrow: 'The first conversation',
           heading: 'What happens in the first hour',
