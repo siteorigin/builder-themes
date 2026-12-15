@@ -231,7 +231,7 @@
 	:where(.posts--tone-inverse) .posts__category { color: color-mix(in srgb, currentColor 78%, transparent); }
 	.posts__title-heading { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; overflow-wrap: break-word; }
 	/* The whole card answers to the title's link, so a visitor need not aim at the words. */
-	:global(.posts__title) { color: inherit; }
+	:global(.posts__title) { display: block; min-height: 44px; color: inherit; }
 	:global(.posts__title)::after { content: ''; position: absolute; z-index: 2; inset: 0; }
 	.posts__meta { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-md); margin: 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:where(.posts--tone-inverse) .posts__meta { color: color-mix(in srgb, currentColor 78%, transparent); }

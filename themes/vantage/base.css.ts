@@ -69,7 +69,8 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
  * An edge-to-edge Call to action band on the same tone as the section before it continues that section's ground, so the
  * band's own top padding is dropped and the two read as one interval apart, as two joined sections do.
  */
-const BAND_AFTER_SAME_TONE = ['muted', 'inverse', 'brand']
+// The muted invitation uses the sign colour, distinct from the paper of a muted section.
+const BAND_AFTER_SAME_TONE = ['inverse']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + section.so-section.cta.cta--frame-band${ends(`--tone-${tone}`)}:not([class*='so-o-']) .cta__panel`)
   .join(',\n');
 

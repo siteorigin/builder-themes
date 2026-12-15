@@ -52,26 +52,26 @@
 	<div class={['hero__container', so_o?.container]}>
 		<div class={['hero__content', so_o?.content]}>
 			<div class="hero__title">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-			{#if has(heading) || has(turn)}
-				<svelte:element this={headingLevel} data-appear={headingEntrance === 'words' ? 'words' : undefined} class={['hero__heading', so_o?.heading]}>
-					{#if has(heading)}<span data-so-text={so_text?.('heading')} class="hero__statement">{heading}</span>{/if}
-					{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['hero__turn', so_o?.turn]}>{turn}</strong>{/if}
-				</svelte:element>
-			{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading) || has(turn)}
+					<svelte:element this={headingLevel} data-appear={headingEntrance === 'words' ? 'words' : undefined} class={['hero__heading', so_o?.heading]}>
+						{#if has(heading)}<span data-so-text={so_text?.('heading')} class="hero__statement">{heading}</span>{/if}
+						{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['hero__turn', so_o?.turn]}>{turn}</strong>{/if}
+					</svelte:element>
+				{/if}
 			</div>
 			<div class="hero__description">
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-			{#if has(primaryLabel) || has(secondaryLabel)}
-				<div class={['hero__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={projectLink(primaryLink)} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12H21M13 4L21 12 13 20"/></svg></SoLink>
-					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', 'hero__action--text', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(primaryLabel) || has(secondaryLabel)}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={projectLink(primaryLink)} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12H21M13 4L21 12 13 20"/></svg></SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', 'hero__action--text', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
 			</div>
 		</div>
 		{#if pictured}
@@ -114,7 +114,8 @@
 		clip-path: polygon(66% 0,100% 0,100% 100%,0 100%,0 66%,33% 66%,33% 33%,66% 33%);
 	}
 	.hero__content { display: grid; align-items: center; gap: clamp(1.125rem, 2.4cqw, 3rem) 5%; min-width: 0; }
-	.hero__title, .hero__description { min-width: 0; }
+	/* Only the two text boxes sit above the photograph. The open part of the grid stays selectable in Studio. */
+	.hero__title, .hero__description { min-width: 0; z-index: 1; }
 	.hero__heading {
 		margin: 0;
 		font: var(--so-text-display-weight) min(6.15cqw, 6.0em)/0.96 var(--so-font-display);
@@ -124,10 +125,9 @@
 		text-wrap: balance;
 		hyphens: manual;
 	}
-	.hero__turn { font-weight: inherit; }
-	.hero__eyebrow, .hero__fact { margin: 0; font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); letter-spacing: calc(var(--so-text-body-tracking) * 3); }
+	.hero__turn { font-weight: inherit; display: block; }
+	.hero__eyebrow { margin: 0; font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); letter-spacing: calc(var(--so-text-body-tracking) * 3); }
 	.hero__eyebrow { margin-block-end: min(2.2cqw, 2rem); }
-	.hero__fact { margin-block-start: var(--so-space-md); }
 	.hero__description { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-md); }
 	.hero__lead { margin: 0; max-width: 42ch; font-size: clamp(var(--so-text-body-size), 1.45cqw, 1.3em); line-height: 1.45; font-weight: var(--so-text-body-weight); letter-spacing: calc(var(--so-text-body-tracking) * 4); text-wrap: pretty; }
 	:where(.hero) :global(.hero__action) {
@@ -181,7 +181,7 @@
 		}
 		:where(.hero--pictured:not(.hero--whole, .hero--long)) .hero__figure {
 			position: absolute;
-			z-index: -1;
+			z-index: 0;
 			inset-block: 0;
 			inset-inline-end: 0;
 			width: 59%;
@@ -209,7 +209,6 @@
 		:where(.hero:not(.hero--whole)) .hero__figure { clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 33%,26% 33%,26% 22%,52% 22%,52% 11%,78% 11%); }
 	}
 
-	.hero__turn { display: block; }
 	.hero__actions { display: flex; align-items: center; gap: 4px clamp(1rem, 1.6cqw, 2rem); flex-wrap: wrap; }
 	:where(.hero--size-compact:not(.hero--long)) .hero__heading { font-variation-settings: 'wdth' 87; font-size: min(6.1cqw, 5.948em); line-height: 0.94; }
 	:where(.hero:not(.hero--pictured, .hero--long).hero--size-regular) .hero__heading { font-size: min(7.1cqw, 7.059em); }
@@ -226,6 +225,11 @@
 		:where(.hero--shallow:not(.hero--whole)) .hero__figure {
 			margin-block-start: 12px;
 			clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 15%,26% 15%,26% 10%,52% 10%,52% 5%,78% 5%);
+		}
+	}
+	@container (min-width: 768px) {
+		:where(.hero--pictured:not(.hero--whole, .hero--long):dir(rtl)) .hero__figure {
+			clip-path: polygon(0 0,58% 0,58% 26%,76% 26%,76% 58%,86% 58%,86% 76%,100% 76%,100% 100%,0 100%);
 		}
 	}
 </style>

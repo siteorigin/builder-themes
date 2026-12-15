@@ -169,7 +169,8 @@
 		clip-path: polygon(66% 0,100% 0,100% 100%,0 100%,0 66%,33% 66%,33% 33%,66% 33%);
 	}
 	.intro__content { --intro-share: 7; display: grid; align-items: center; gap: clamp(1.125rem, 2.4cqw, 3rem) 5%; min-width: 0; }
-	.intro__title, .intro__description { min-width: 0; }
+	/* Only the two text boxes sit above the photograph. The open part of the grid stays selectable in Studio. */
+	.intro__title, .intro__description { min-width: 0; z-index: 1; }
 	.intro__heading {
 		margin: 0;
 		font: var(--so-text-display-weight) min(6.15cqw, 6.0em)/0.96 var(--so-font-display);
@@ -238,7 +239,7 @@
 		}
 		:where(.intro--pictured:not(.intro--whole, .intro--long)) .intro__figure {
 			position: absolute;
-			z-index: -1;
+			z-index: 0;
 			inset-block: 0;
 			inset-inline-end: 0;
 			width: 59%;
@@ -270,8 +271,13 @@
 	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; font-size: var(--so-text-small-size); text-underline-offset: 4px; }
 	.intro__crumb-link::after { content: '/'; margin-inline: var(--so-space-sm); }
 	.intro__rule { margin: 0; border: 0; border-block-start: 2px solid; }
-	:where(.intro--layout-centered) .intro__content { text-align: center; justify-items: center; }
-	:where(.intro--layout-centered) .intro__description { align-items: center; }
-	:where(.intro--layout-reading) .intro__content { max-width: var(--so-container-reading); margin-inline: auto; }
+	:where(.intro--layout-centered:not(.intro--pictured)) .intro__content { text-align: center; justify-items: center; }
+	:where(.intro--layout-centered:not(.intro--pictured)) .intro__description { align-items: center; }
+	:where(.intro--layout-reading:not(.intro--pictured)) .intro__content { max-width: var(--so-container-reading); margin-inline: auto; }
 	:where(.intro--layout-default) .intro__heading { max-width: 19ch; }
+	@container (min-width: 768px) {
+		:where(.intro--pictured:not(.intro--whole, .intro--long):dir(rtl)) .intro__figure {
+			clip-path: polygon(0 0,58% 0,58% 26%,76% 26%,76% 58%,86% 58%,86% 76%,100% 76%,100% 100%,0 100%);
+		}
+	}
 </style>
