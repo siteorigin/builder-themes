@@ -145,11 +145,22 @@ const RAW_HTML = /^“([^”]+)” at line (\d+) is used in a (?:HtmlTag\b|\w+ i
 /** …for a field used inside an expression (a call, a template string, a member): an attribute's value, perhaps. */
 const IN_EXPRESSION = /^“([^”]+)” at line (\d+) is used in a \w+ inside a \w+/;
 
+/** Whether a node is inside a presence test, `has(…)`, which reads whether the words are set and never the words. */
+const inPresenceTest = (parents: Js[]) =>
+  parents.some((p) => p.type === 'CallExpression' && (p.callee as Js)?.type === 'Identifier' && (p.callee as Js).name === 'has');
+
 /**
  * Whether an expression may read a field, by its name: the property's, or the field's of a list's item (`row.title`,
- * or `title` destructured). A name is all it goes by, so it may take another value of that name for the field's.
+ * or `title` destructured). A name is all it goes by, so it may take another value of that name for the field's. With
+ * `words`, a read in a presence test does not count: the expression may then carry the words themselves.
  */
-function readsField(expression: Js | undefined, list: string, field: string | undefined, names: Pick<Markup, 'props' | 'items'>): boolean {
+function readsField(
+  expression: Js | undefined,
+  list: string,
+  field: string | undefined,
+  names: Pick<Markup, 'props' | 'items'>,
+  words = false
+): boolean {
   // A name in a member's or a key's place (`route.heading`, `{ heading: … }`) is that object's, not a variable.
   const named = (n: Js, parents: Js[], name: string) => {
     const up = parents[parents.length - 1];
@@ -176,8 +187,11 @@ function readsField(expression: Js | undefined, list: string, field: string | un
   };
   return (
     !!expression &&
-    nodesIn(expression, (n, parents) =>
-      field === undefined ? named(n, parents, list) : (named(n, parents, field) && !names.items.has(field)) || member(n)
+    nodesIn(
+      expression,
+      (n, parents) =>
+        !(words && inPresenceTest(parents)) &&
+        (field === undefined ? named(n, parents, list) : (named(n, parents, field) && !names.items.has(field)) || member(n))
     ).length > 0
   );
 }
@@ -369,6 +383,8 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
   const helpers = new Set(read.problems.flatMap((p) => (HELPER_READ.exec(p)?.[1] === path ? [HELPER_READ.exec(p)![2]] : [])));
   const markup = markupOf(def.source);
   const reads = (expression?: Js) => !!markup && readsField(expression, list, field, markup);
+  // The words themselves, not whether they are set: a presence test beside them (`href={has(heading) ? …}`) is not them.
+  const carriesWords = (expression?: Js) => !!markup && readsField(expression, list, field, markup, true);
   // A helper's answer: the place's whole expression is a call to one, given nothing that reads the field itself.
   const helped = (place: Place) => {
     const call = place.only?.type === 'CallExpression' ? place.only : undefined;
@@ -406,11 +422,14 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
       const all = snippet ? (markup.snippets.get(snippet[1]) ?? []) : [];
       const line = Number(inside[2]);
       const passed = snippet
-        ? markup.renders.filter((r) => r.snippet === snippet[1] && r.from <= line && line <= r.to).flatMap((r) => r.args.flatMap((arg, i) => (reads(arg) ? [i] : [])))
+        ? markup.renders
+            .filter((r) => r.snippet === snippet[1] && r.from <= line && line <= r.to)
+            .flatMap((r) => r.args.flatMap((arg, i) => (carriesWords(arg) ? [i] : [])))
         : [];
       const params = new Set(passed.flatMap((i) => [...(all[i] ?? [])]));
       const carries = (p: Place) =>
-        p.expressions.some(reads) || (params.size > 0 && p.expressions.some((e) => nodesIn(e, (n) => n.type === 'Identifier' && params.has(String(n.name))).length > 0));
+        p.expressions.some(carriesWords) ||
+        (params.size > 0 && p.expressions.some((e) => nodesIn(e, (n, parents) => !inPresenceTest(parents) && n.type === 'Identifier' && params.has(String(n.name))).length > 0));
       return at([...markup.sinks, ...markup.raw], use).some((p) => !helped(p) && carries(p)) ? 'conflict' : 'review';
     }
     return 'review';

@@ -273,6 +273,17 @@ describe('reading the copy a section declares', () => {
     expect(lines(changed('<h2>{heading}</h2>', "<h2>{heading}</h2>\n<p aria-labelledby={has(heading) ? 'title' : undefined}>Lead</p>"))).toEqual([
       'review: example / example.section / heading: “heading” at line 11 decides the value of aria-labelledby there.'
     ]);
+    // Beside the words on one line, the presence test is not taken for them: the words' own use is reviewed, not refused.
+    expect(
+      lines(changed('<h2>{heading}</h2>', "<h2>{heading}</h2>\n<a href={has(heading) ? '/guide' : '/help'} title={heading.trim()}>Help</a>")).filter((l) =>
+        l.startsWith('conflict:')
+      )
+    ).toEqual([]);
+    expect(
+      lines(changed('<h2>{heading}</h2>', "<h2>{heading}</h2>\n<a href={has(heading) ? heading.trim() : '/help'}>Help</a>")).filter((l) =>
+        l.startsWith('conflict:')
+      )
+    ).toHaveLength(1);
     // Its own use there is the analysis's, not read twice.
     expect(lines(changed('<h2>{heading}</h2>', '<h2 id={heading}>{heading}</h2>')).filter((l) => l.includes('decides'))).toEqual([]);
   });
