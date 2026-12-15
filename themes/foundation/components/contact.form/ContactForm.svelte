@@ -3,7 +3,8 @@
 	 * Contact form that sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin,
 	 * Getform and similar), Web3Forms or Netlify Forms.
 	 *
-	 * Without JavaScript it is an ordinary form post, checked by the browser. With JavaScript it checks the fields
+	 * Without JavaScript it is an ordinary form post, checked by the browser, which takes spaces alone as an answer to a
+	 * required question: the form service has to refuse those. With JavaScript it checks the fields
 	 * itself, shows what is wrong under each one and moves to the first, then sends in the background and reports
 	 * the result in place. A hidden honeypot field catches most spam bots. Until the form is connected to a
 	 * service it says so and cannot be sent: it never pretends to send. The same goes for two fields that share
