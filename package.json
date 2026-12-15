@@ -28,7 +28,8 @@
     "outlines": "tsx --tsconfig tsconfig.json scripts/outlines.ts",
     "copy-check": "tsx --tsconfig tsconfig.json scripts/copy-check.ts",
     "new-theme": "tsx --tsconfig tsconfig.json scripts/new-theme.ts",
-    "new-component": "tsx --tsconfig tsconfig.json scripts/new-component.ts"
+    "new-component": "tsx --tsconfig tsconfig.json scripts/new-component.ts",
+    "run-state": "node scripts/run-state.ts"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "5.3.1",

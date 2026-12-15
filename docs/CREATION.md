@@ -150,8 +150,9 @@ node scripts/measure.mjs http://localhost:4173/ --width 1280
 Write the [usage map](../.agents/skills/new-theme/references/review-template.md) in `REVIEW.md`. Record a
 role, its value or range, what a reader gains and a way to check it. For Pressroom, “the fee shares a row
 with the date so two sessions can be compared, then goes below it before either wraps into the other” can
-be tested on two long dates. “More breathing room” leaves every family to guess. Show the page and the
-sheet together at A2. Record which version the author saw.
+be tested on two long dates. “More breathing room” leaves every family to guess. Mark a decision about one
+component or family as Kind `component`. Every other row is a rule of the map, and A2 approves the rules with the
+foundations. Show the page and the sheet together at A2. Record which version the author saw.
 
 ## Make one journey work first
 
@@ -362,7 +363,12 @@ npm run audit -- --theme pavilion --starter conference --widths 360,768,1280
 | It works in a capture but fails after export | Stubbed runtime, generated route, sample import, processed image or Studio version | Compare the built audit site with a fresh Studio project at the pinned revision |
 
 Bring the actual sites and the strongest before/after pair to B. Record the author's response against the
-version shown. Route a change of intent back to A1 and a change of materials back to A2. Revisit the same role
+version shown. Route a change of intent back to A1 and a change of materials back to A2. A run held by
+[run state](../.agents/skills/new-theme/SKILL.md#run-state) does this on its own as well: any change to the brief outside
+Progress, or to the reference pool, reopens A1. Any change to the foundations the pack resolves (tokens, fonts,
+base CSS, contrast pairs, default motion) or to a usage-map rule reopens A2, and the run goes back through each gate
+in order. When `next` acts on an Approve, it checks the live previews again. The approval covers what that check
+found. No render of them is kept. Revisit the same role
 in every affected kit. [Owner review](../.agents/skills/new-theme/references/owner-review.md) shows how to
 turn the feedback into decisions. Keep exceptions and untested states visible. A score cannot sign off a
 broken contrast pair, a dead control or a missing journey.
