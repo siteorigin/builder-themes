@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Type-only hero (despite its ID, start-aligned): a display line spanning ten of the site grid's twelve columns, then
-	 * the standfirst, buttons and note stepped in to the far columns, on paper, a soft field, ink or a solid brand field.
+	 * the standfirst, buttons and note stepped in to the far columns, on paper, a soft field, ink or the solid field.
 	 * The start-aligned layout steps less: the copy hangs from the start edge under the heading.
 	 */
 	import { has } from '../runtime/util.js';
