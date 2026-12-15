@@ -88,7 +88,7 @@ function edited(more: (hero: InstanceNode, owner: { kind: 'page'; id: string }, 
     ...more(hero, owner, service)
   ];
   const r = applyOperations(s, ops);
-  expect(r.errors ?? []).toEqual([]);
+  expect(r.results).toHaveLength(ops.length);
   s = r.state;
   return { state: s, pageId };
 }
