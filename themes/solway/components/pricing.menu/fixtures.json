@@ -2120,5 +2120,71 @@
 				"target": ""
 			}
 		}
+	},
+	"physio-follow-up-edited": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "What a visit costs",
+			"lead": "You are told the fee before you book, and it is the same whichever physiotherapist you see.",
+			"items": [
+				{
+					"id": "fee-1",
+					"category": "In the clinic",
+					"name": "Initial assessment",
+					"description": "Your first appointment: we talk through what has been happening, look at how you move and agree a plan together.",
+					"duration": "45 min",
+					"qualifier": "",
+					"price": "£65",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fee-2",
+					"category": "In the clinic",
+					"name": "Follow-up and exercise review",
+					"description": "A regular appointment with the same physiotherapist. It runs longer when your exercises change.",
+					"duration": "30–40 min",
+					"qualifier": "from",
+					"price": "£55",
+					"unit": "per appointment",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fee-3",
+					"category": "Online",
+					"name": "Online follow-up",
+					"description": "A video call to review your exercises and plan. First appointments are in the clinic, so we can see how you move.",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "£45",
+					"unit": "",
+					"tags": "Video call",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Fees are per appointment and payable on the day. The fees page has the full list, with cancellation and insurance details.",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
 	}
 }
