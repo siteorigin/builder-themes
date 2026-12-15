@@ -226,7 +226,7 @@
 		flex-direction: column;
 		gap: var(--so-space-sm);
 	}
-	/* The open step is the raised card. Keep a background under any closed row with its own colours, too. */
+	/* The open step is a card, drawn as every other card here: the default border, no shadow, the large space inside. Keep a background under any closed row with its own colours, too. */
 	.tour__step {
 		counter-increment: step;
 		border-radius: var(--so-radius-lg);
@@ -236,9 +236,8 @@
 		color: var(--so-color-text);
 	}
 	.tour__step:where(:has([open])) {
-		outline: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
+		outline: var(--so-border-default);
 		outline-offset: -1px;
-		box-shadow: var(--so-shadow-sm);
 	}
 	.tour__entry {
 		border-radius: inherit;
@@ -252,8 +251,7 @@
 		gap: var(--so-space-md);
 		width: 100%;
 		min-height: 44px;
-		padding-block: var(--so-space-sm);
-		padding-inline: var(--so-space-md);
+		padding: var(--so-space-lg);
 		border-radius: inherit;
 		scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md));
 		font-family: var(--so-text-h3-family);
@@ -265,6 +263,9 @@
 		text-align: start;
 		text-decoration: none;
 		color: inherit;
+	}
+	.tour__trigger:where([open] > *) {
+		padding-block-end: var(--so-space-sm);
 	}
 	.tour__trigger::-webkit-details-marker {
 		display: none;
@@ -311,8 +312,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-		padding-inline: var(--so-space-md);
-		padding-block-end: var(--so-space-md);
+		padding-inline: var(--so-space-lg);
+		padding-block-end: var(--so-space-lg);
 	}
 	:where(.tour__details) :global(.tour__link) {
 		max-width: 100%;
@@ -355,7 +356,7 @@
 	}
 	/* Inside the card, the picture's corners follow the card's, less the inset between them. */
 	:where(.tour__inline) :global(.tour__picture) {
-		border-radius: max(0px, calc(var(--so-radius-lg) - var(--so-space-md)));
+		border-radius: max(0px, calc(var(--so-radius-lg) - var(--so-space-lg)));
 	}
 	/* On a phone the pictures are the steps' own; the stage holds them from tablet up. */
 	.tour__stage {
@@ -399,13 +400,13 @@
 			}
 		}
 	}
-	@container walkthrough (width < 22rem) {
+	@container walkthrough (width < 18rem) {
 		.tour__trigger {
-			padding-inline: var(--so-space-sm);
+			padding-inline: var(--so-space-md);
 			gap: var(--so-space-xs);
 		}
 		.tour__details {
-			padding-inline: var(--so-space-sm);
+			padding-inline: var(--so-space-md);
 		}
 	}
 	@media print {
