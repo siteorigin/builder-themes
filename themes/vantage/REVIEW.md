@@ -29,6 +29,25 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D9 | Use plain figures, open rows, fine rules and complete proof art. After a course moves the dated list is the route between sessions. | Workshop, Packages, Book printing and the February course move. |
 | D10 | Keep the motion decision. No entrance by default. Changes of tone take 140–150 ms and the menu opens in 220 ms. Respect reduced motion. | Motion defaults, base stylesheet and header. |
 
+## After the fifth visual review · 15 December 2026
+
+Design 05 and App 07 judged `a05dd2126`. Keep the sign, calendars, proofs and price directories.
+Use the order of the visitor’s decisions to distinguish the last screen.
+
+- **Morrow.** Frame the hanging bikes closer on wide screens. Keep the mechanic on phones.
+  The address, parking and access lead straight to weekday rows. Keep the address link in the footer.
+- **Kestrel.** Compare a day’s hire with its crew and equipment. Give rates a column when
+  there is room and keep the period with its figure. Edit the mileage once above the packages.
+- **Foldwell.** Leave the plotter with posters. The paper guide asks the reader to compare
+  one print on two stocks in daylight and turn the sheets over to check show-through.
+- **Enquiries.** Group the visitor’s work before their details. A field can start a group.
+  Keep sending status with the available contact. Common asks which languages people use.
+  Put the crew’s lamp and the student’s bowl beside their briefs, after the fields on a phone.
+  With no photo the brief stands alone. The footer can link its short line to one useful task.
+- **Return paths.** Put privacy, email and delivery links on their own lines with a full target.
+  End a class with Compare course dates, including when the exercise is absent. The list owns
+  the ordering after an edit. Keep the owner’s check for a clash.
+
 ## After the fourth visual review · 15 December 2026
 
 The independent 8.0 applies to `2e9b6d23e`. The author delegated Cut to the coordinator.
