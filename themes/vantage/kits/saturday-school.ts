@@ -123,12 +123,14 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           eyebrow: 'Where we meet', heading: 'St Anne’s Hall',
           lead: 'Orchard Road. Step-free access to the hall and garden.',
           directHeading: 'Email the school', direct: direct(EMAIL),
+          detail: sampleImage('saturday-bowl'),
+          fieldStyle: 'underline',
           fields: [
-            field('Your name', 'name', 'text', { required: true }),
-            field('Email', 'email', 'email', { required: true }),
-            field('Course or subject', 'course', 'text', { required: true }),
+            field('Course or subject', 'course', 'text', { groupHeading: 'Which class?', required: true }),
             field('Preferred date', 'date', 'date', { minDate: 'today' }),
-            field('What would you like to ask?', 'message', 'textarea', { hint: 'Tell us about your experience if you’re unsure where to start.' })
+            field('What would you like to ask?', 'message', 'textarea', { hint: 'Tell us about your experience if you’re unsure where to start.' }),
+            field('Your name', 'name', 'text', { groupHeading: 'How can we reach you?', required: true }),
+            field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Send enquiry', successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
@@ -140,6 +142,6 @@ export const SATURDAY_KIT: SiteKit = siteKit(
   },
   {
     header: header('book', ASK, 'contact'),
-    footer: footer({ mark: 'book', tagline: 'Made by hand.', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    footer: footer({ mark: 'book', tagline: 'Meet the tutors', route: 'tutors', linksHeading: 'The school', contactHeading: 'St Anne’s Hall', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );

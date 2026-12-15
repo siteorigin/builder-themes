@@ -3,9 +3,7 @@
 	 * Vantage's contact form: the introduction beside the form (or above it, centred, or after it), then the fields with
 	 * their labels above them, each control a plain box with 4 px corners a fingertip tall (or an underline), short
 	 * answers paired side by side on a wide form, an optional privacy notice and a 48 px primary send button. A form
-	 * that is not yet connected says so plainly in a panel under the button, and its button shows it cannot send.
- * Direct ways to reach the business (an email address, a phone number) sit in the introduction: while the form cannot
- * send they are its answer, set large and bold before the fields; once it can, a quiet line under the introduction.
+	 * that cannot send offers direct contact beside its setup notice and keeps the submit button disabled.
 	 *
 	 * Its behaviour is the contract's, and Studio reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -52,6 +50,7 @@
 		directHeading = '',
 		direct = [],
 		brief = [],
+		detail = null,
 		fieldStyle = 'boxed',
 		pairFields = true,
 		messageRows = 5,
@@ -132,6 +131,7 @@
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
+	const groupLevel = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one. A hidden field takes no
 	// place, so the fields either side of it pair as though it were not there.
@@ -144,7 +144,11 @@
 			run.forEach((i, k) => (out[i] = !(run.length % 2 && k === 0)));
 			run = [];
 		};
-		(fields ?? []).forEach((field, i) => (isHidden(field) ? undefined : isShort(field) ? run.push(i) : close()));
+		(fields ?? []).forEach((field, i) => {
+			if (isHidden(field)) return;
+			if (has(field.groupHeading) || !isShort(field)) close();
+			if (isShort(field)) run.push(i);
+		});
 		close();
 		return out;
 	});
@@ -551,7 +555,10 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if !ready}{@render channels()}{/if}
+				{#if !ready && directLinks.length}
+					{@render channels()}
+					<p class="so-form__status so-form__status--alternative" id={uid + '-setup'}>{notice}</p>
+				{/if}
 				{#if notes.length}
 					<dl class="so-form__notes">
 						{#each notes as note (note.id)}
@@ -571,9 +578,8 @@
 			</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
-			<!-- Why the form cannot send stands before its fields, so no one fills them in first; it never changes while the
-			     page is open, so it needs no live region. -->
-			{#if !ready}<p class={['so-form__status', 'so-form__status--setup']}>{notice}</p>{/if}
+			<!-- Without a direct alternative, keep the setup message above the fields. -->
+			{#if !ready && !directLinks.length}<p class="so-form__status so-form__status--setup" id={uid + '-setup'}>{notice}</p>{/if}
 			<form
 				bind:this={enquiryForm}
 				class={['so-form__form', so_o?.form]}
@@ -585,6 +591,7 @@
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-describedby={!ready ? uid + '-setup' : undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
 				data-keep-draft
@@ -595,6 +602,9 @@
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
 				{#each fields as field, i (field.id)}
+					{#if !isHidden(field) && has(field.groupHeading)}
+						<svelte:element this={groupLevel} class="so-form__group" data-so-text={so_text?.('fields.groupHeading', field.id)}>{field.groupHeading}</svelte:element>
+					{/if}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
 						{@const choices = choicesOf(field)}
 						{@const pictured = field.choiceImage?.src && choices.length >= 2 && choices.length <= 4}
@@ -683,6 +693,11 @@
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 			</div>
 		</div>
+		{#if detail?.src}
+			<figure class="so-form__picture">
+				<SoImage image={detail} sizes="(min-width: 768px) 38vw, 100vw" class="so-form__detail" />
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -773,6 +788,28 @@
 			:where(.so-form__direct) :global(.so-form__direct-link) { font-size: var(--so-text-body-size); }
 		}
 	}
+	/* Close on the work. With room for two columns, keep the photo under the notes. */
+	.so-form__picture { margin: 0; min-width: 0; }
+	:global(.so-form__detail) { display: block; width: 100%; height: auto; }
+	@media (min-width: 768px) {
+		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__inner:where(:has(.so-form__picture)) {
+			grid-template-rows: auto 1fr;
+		}
+		:where(.so-form__inner:has(.so-form__picture)) .so-form__intro { position: static; }
+		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__body:where(:has(~ .so-form__picture)) { grid-row: 1 / span 2; }
+		:where(.so-form--layout-default) .so-form__body:where(:has(~ .so-form__picture)) { grid-column: span calc(12 - var(--form-split)) / -1; }
+		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__picture { grid-column: span var(--form-split); padding-inline-end: min(2cqw, var(--so-space-xl)); }
+		:where(.so-form--layout-form-first) .so-form__picture { order: 2; padding-inline: var(--so-space-xl) 0; }
+	}
+	.so-form__group {
+		margin: 0;
+		font: var(--so-text-h3-weight) var(--so-text-h3-size)/1.1 var(--so-font-display);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 2px solid currentColor;
+	}
+	.so-form__group:where(:not(:first-of-type)) { margin-block-start: var(--so-space-sm); }
 	/* The form: two columns that short answers share, everything else across both. */
 	.so-form__body { container: so-form-body / inline-size; display: flex; flex-direction: column; gap: var(--so-space-md); min-width: 0; }
 	.so-form__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-lg) var(--so-space-lg); min-width: 0; }
@@ -825,6 +862,7 @@
 
 	/* Choices: each answer a whole row to press; checks in small squares, radios round. */
 	.so-form__choices { display: flex; flex-direction: column; gap: var(--so-space-2xs); }
+	:where(.so-form--fields-underline) .so-form__choices:where(:not(:has(img))) { flex-direction: row; flex-wrap: wrap; column-gap: var(--so-space-xl); }
 	.so-form__option { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; }
 	/* The input is a 44 px target; the box it draws sits at the field's start edge. */
 	.so-form__toggle {
@@ -892,6 +930,7 @@
 	.so-form__messages:where(:not(:has(.so-form__status:not(:empty)))) { position: absolute; }
 	.so-form__status { margin: 0; max-width: 40em; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__status:where(:not(:empty)) { padding-block: var(--so-space-sm); padding-inline: var(--so-space-md); border-inline-start: 3px solid var(--so-surface-ink, var(--so-color-brand)); background: var(--form-panel); }
+	.so-form__status:where(.so-form__status--alternative) { background: none; padding: 0; border: 0; color: var(--form-quiet); text-wrap: pretty; }
 	.so-form__status:where(.so-form__status--setup) { background: none; padding: 0 0 var(--so-space-sm); border: 0; border-block-end: 1px solid var(--form-rule); color: var(--form-quiet); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--form-error); color: var(--form-error); font-weight: var(--so-text-button-weight); }
 	.so-form__status:where(.so-form__status--sent) { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }

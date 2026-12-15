@@ -37,13 +37,21 @@ export const header = (mark: string, ctaLabel: string, ctaKey: string, anchor?: 
   b.place('shell.header', { siteName: '{siteName}', mark, showSearch: true, ctaLabel, ctaLink: anchor ? { ...pageLink(ctaKey), anchor } : pageLink(ctaKey), ctaStyle: 'plain' })
 ];
 
-type FooterOptions = { mark: string; tagline: string; contact: Array<{ label: string; link: { type: string; target: string } }>; legal?: Array<{ label: string; link: { type: string; target: string } }> };
-export const footer = ({ mark, tagline, contact, legal = [] }: FooterOptions) => (b: ContentBuilder) => [
+type Contact = { label: string; link: { type: string; target: string } };
+type FooterOptions = {
+  mark: string;
+  tagline: string;
+  route: string;
+  linksHeading: string;
+  contactHeading: string;
+  contact: Contact[];
+  legal?: Contact[];
+};
+export const footer = ({ mark, tagline, route, linksHeading, contactHeading, contact, legal = [] }: FooterOptions) => (b: ContentBuilder) => [
   b.place('shell.footer', {
     siteName: '{siteName}',
-    mark, tagline,
-    linksHeading: 'Pages',
-    contactHeading: 'Get in touch',
+    mark, tagline, taglineLink: pageLink(route),
+    linksHeading, contactHeading,
     contact,
     legal: [...legal, { label: 'Search', link: pageLink('search') }, { label: 'Privacy', link: pageLink('privacy') }],
     copyright: '© {year} {siteName}'

@@ -148,7 +148,7 @@
 	.pricing__lead:where(:only-child) { max-width: 58em; }
 	/* Give day rates a common axis between the names and the included work. */
 	:where(.pricing--rates) .pricing__title { font-size: var(--so-text-h3-size); letter-spacing: var(--so-text-h3-tracking); }
-	:where(.pricing--rates) .pricing__price { font-size: clamp(1.75rem, 2.7vw, 2.5rem); color: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(.pricing--rates) .pricing__price { font-size: calc(var(--so-text-trade-size, var(--so-text-h2-size)) * 0.82); color: var(--so-surface-ink, var(--so-color-brand)); }
 	:where(.pricing--rates) .pricing__price-row { margin-block-start: var(--so-space-xs); }
 	@media (min-width: 1152px) {
 		:where(.pricing--rates) .pricing__plan { --pricing-split: 6; }

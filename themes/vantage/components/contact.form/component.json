@@ -244,6 +244,12 @@
 					"default": "",
 					"description": "The kinds of file the chooser offers, such as .pdf, .docx or image/*. Empty: any file. Files need a form service that takes them, such as Netlify Forms, or a Formspree, Basin, Getform or Web3Forms plan with uploads."
 				},
+				"groupHeading": {
+					"type": "string",
+					"label": "Start a group",
+					"default": "",
+					"description": "A heading above this question, such as Delivery address. Leave it blank to continue the current group."
+				},
 				"hint": {
 					"type": "string",
 					"label": "Hint",
@@ -497,6 +503,13 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"detail": {
+			"type": "image",
+			"label": "Picture with the enquiry",
+			"default": { "assetId": null, "alt": "" },
+			"group": "Media",
+			"description": "A whole photograph under the notes on wide screens and after the form on phones. Leave it empty for a text brief."
 		},
 		"brief": {
 			"type": "list",

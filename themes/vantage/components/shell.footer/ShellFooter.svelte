@@ -11,6 +11,7 @@
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
+		taglineLink = null,
 		tagline = 'Short runs of books, printed, sewn and bound.',
 		linksHeading = 'Explore',
 		links2Heading = '',
@@ -71,7 +72,18 @@
 			<div class={['footer__brand', so_o?.brandStack]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 				<p class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{#if !logo?.src && symbols[mark]}<svg class="symbol" aria-hidden="true" viewBox="0 0 40 40" fill="currentColor"><path d={symbols[mark]} /></svg>{/if}<span data-so-text={so_text?.('siteName')}>{siteName}</span></p>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
+				{#if has(tagline)}
+					<p class={['footer__tagline', so_o?.tagline]}>
+						{#if has(taglineLink)}
+							<SoLink link={taglineLink} appearance="plain" data-so-text={so_text?.('tagline')} class="footer__route">
+								{tagline}
+								<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 20 4M5 4h15v15"/></svg>
+							</SoLink>
+						{:else}
+							<span data-so-text={so_text?.('tagline')}>{tagline}</span>
+						{/if}
+					</p>
+				{/if}
 				{#if has(social)}
 					<ul class="footer__social">
 						{#each social as item (item.id)}
@@ -185,6 +197,12 @@
 	.footer__name { display: flex; align-items: center; gap: 0.4em; margin: 0; font: var(--so-text-wordmark-weight, 830) var(--so-text-wordmark-size, clamp(1.5rem, 2.35vw, 2.5rem))/1.1 var(--so-font-display); letter-spacing: var(--so-text-wordmark-tracking, var(--so-text-display-tracking)); }
 	.symbol { width: 1.32em; flex: none; }
 	.footer__tagline { margin: 0; max-width: 36ch; font-size: var(--so-text-body-size); }
+	:global(.footer__route) { display: inline-flex; align-items: center; gap: var(--so-space-xs); min-height: 44px; color: inherit; font-weight: var(--so-text-button-weight); text-decoration: none; }
+	:global(.footer__route) svg { flex: none; }
+	@media (hover: hover) {
+		:global(.footer__route:where(:hover)) { text-decoration: underline; text-underline-offset: 0.25em; }
+	}
+	.footer__brand:where(:has(:global(.footer__route))) { gap: 0; }
 	.footer__social { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs); margin: var(--so-space-xs) 0 0; margin-inline-start: -10px; padding: 0; list-style: none; }
 	:global(.footer__social-link) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--so-radius-button); color: inherit; }
 	@media (hover: hover) {
@@ -194,6 +212,10 @@
 	.footer__list, .footer__contact, .footer__legal { margin: 0; padding: 0; list-style: none; }
 	:global(.footer__link) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--footer-quiet); text-decoration: none; overflow-wrap: anywhere; }
 	:where(.footer__contact) :global(.footer__link) { color: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(.footer__contact li:first-child) :global(.footer__link:where(:not([href^="mailto:"]))) {
+		font: var(--so-text-h3-weight) var(--so-text-h3-size)/1.15 var(--so-font-display);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
 	:global(.footer__link:where([aria-current='page'])) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
 	@media (hover: hover) {
 		@media (hover: hover) { :global(.footer__link:where(:hover)) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; } }
@@ -220,6 +242,7 @@
 		.footer__copyright { margin-block-start: var(--so-space-md); padding-block-start: var(--so-space-xs); }
 		.footer__heading { margin: 0; }
 		.footer__brand { grid-column: 1 / -1; padding: 0; gap: var(--so-space-xs); }
+		.footer__brand:where(:has(:global(.footer__route))) { gap: 0; margin-block-end: calc(-1 * var(--so-space-sm)); }
 		.footer__column:where(:has(.footer__contact)) { grid-column: 1 / -1; }
 		.footer__legal { margin: 0; }
 	}

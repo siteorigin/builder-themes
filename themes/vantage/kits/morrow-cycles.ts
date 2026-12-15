@@ -146,7 +146,7 @@ export const MORROW_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           brief: [
             { id: 'note-1', label: 'Drop-off', detail: 'Request a day. We’ll confirm by email or offer another day.' },
-            { id: 'note-2', label: 'Pickup', detail: 'For Saturday collection, agree a time with us before you travel.' }
+            { id: 'note-2', label: 'Pickup', detail: 'Agree a time before collecting on Saturday.', linkLabel: 'Shop hours', link: pageLink('contact') }
           ],
           enquiryField: 'work',
           eyebrow: '',
@@ -155,11 +155,11 @@ export const MORROW_KIT: SiteKit = siteKit(
           directHeading: 'Ring or write to the shop',
           direct: direct(EMAIL, PHONE),
           fields: [
-            field('Your name', 'name', 'text', { required: true }),
-            field('Email', 'email', 'email', { required: true }),
-            field('Day', 'date', 'date', { required: true }),
-            field('What would you like done?', 'work', 'text', { required: true, hint: 'Describe the job in your own words or give the service name if you know it.' }),
-            field('Anything we should know?', 'message', 'textarea', { hint: 'A noise, a wobble, a gear that slips, or the parts you have in mind.' })
+            field('What would you like done?', 'work', 'text', { groupHeading: 'Bike and drop-off', required: true, hint: 'Give the service name or tell us what’s wrong.' }),
+            field('Preferred day', 'date', 'date', { required: true }),
+            field('Anything we should know?', 'message', 'textarea', { hint: 'A noise, a wobble, a gear that slips, or the parts you have in mind.' }),
+            field('Your name', 'name', 'text', { groupHeading: 'Who’s bringing it in?', required: true }),
+            field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Ask for the day',
           successMessage: '',
@@ -219,6 +219,6 @@ export const MORROW_KIT: SiteKit = siteKit(
   },
   {
     header: header('motion', 'Arrange a service', 'workshop', 'book'),
-    footer: footer({ mark: 'motion', tagline: 'Ridden on Saturdays.', contact: [{ label: '27 Ferry Road', link: { type: 'page', target: '@page:contact' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
+    footer: footer({ mark: 'motion', tagline: 'Join a shop ride', route: 'rides', linksHeading: 'Bikes and repairs', contactHeading: 'Visit the shop', contact: [{ label: '27 Ferry Road', link: { type: 'page', target: '@page:contact' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
   }
 );

@@ -2,7 +2,8 @@
 	"foldwell": {
 		"props": {
 			"siteName": "Foldwell Press",
-			"tagline": "Bring the file.",
+			"tagline": "Prepare a print file",
+			"taglineLink": { "type": "url", "target": "https://example.com/file-preparation" },
 			"linksHeading": "What we make",
 			"links2Heading": "The workshop",
 			"links": [

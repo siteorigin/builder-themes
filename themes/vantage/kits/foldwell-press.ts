@@ -218,13 +218,13 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           lead: '',
           directHeading: 'Talk to the printer',
           direct: direct(EMAIL, PHONE),
+          fieldStyle: 'underline',
           fields: [
-            field('Your name', 'name', 'text', { required: true }),
-            field('Email', 'email', 'email', { required: true }),
-            // The kind of job in words: a fixed list here would go on naming a service the list has renamed or withdrawn.
-            field('What is it?', 'kind', 'text', { hint: 'Describe the finished piece in your own words. Include a service name if you know it.' }),
+            field('What is it?', 'kind', 'text', { groupHeading: 'The print run', hint: 'Give a service name or describe the piece.' }),
             field('How many copies?', 'copies', 'text'),
-            field('Tell us about it', 'message', 'textarea', { required: true, hint: 'Size, number of pages, the paper you have in mind, and when you need it.' })
+            field('Paper, size and deadline', 'message', 'textarea', { required: true, hint: 'For a book, include the page count and binding.' }),
+            field('Your name', 'name', 'text', { groupHeading: 'Send the estimate to', required: true }),
+            field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Ask for a quote',
           successMessage: '',
@@ -278,7 +278,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
   {
     header: header('sheets', 'Get a quote', 'quote'),
     footer: footer({ mark: 'sheets',
-      tagline: 'Bring the file.',
+      tagline: 'Prepare your PDF', route: 'guides', linksHeading: 'Print and binding', contactHeading: 'The workshop',
       contact: [
         { label: '4 Mill Lane, Riverside', link: { type: 'page', target: '@page:contact' } },
         { label: EMAIL, link: { type: 'email', target: EMAIL } },

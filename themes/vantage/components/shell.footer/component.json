@@ -51,6 +51,12 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"taglineLink": {
+			"type": "link",
+			"label": "Tagline destination",
+			"default": { "type": "none", "target": "" },
+			"description": "Link the short line below the name to a useful page. Leave this empty for a plain tagline."
+		},
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",

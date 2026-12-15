@@ -171,15 +171,16 @@ export const KESTREL_KIT: SiteKit = siteKit(
           lead: '',
           directHeading: 'Call or email the crew',
           direct: direct(EMAIL, PHONE),
+          detail: sampleImage('kestrel-lamp'),
           fields: [
-            field('Date', 'date', 'date', { required: true }),
+            field('Date', 'date', 'date', { groupHeading: 'Date and venue', required: true }),
             field('Where is it?', 'venue', 'text', { required: true }),
             field('How many guests?', 'guests', 'number', { required: true }),
-            field('Your name', 'name', 'text', { required: true }),
+            field('Package or equipment', 'needs', 'text', { groupHeading: 'Equipment and crew', hint: 'Name a package or describe your setup.' }),
+            field('Running order and access', 'message', 'textarea', { hint: 'Seated or standing? Include the room size, access and what’s on stage.' }),
+            field('Your name', 'name', 'text', { groupHeading: 'Your contact details', required: true }),
             field('Email', 'email', 'email', { required: true }),
-            field('Phone', 'phone', 'tel'),
-            field('What would you like?', 'needs', 'text', { hint: 'Describe the setup in your own words. Include an item or package name if you know it.' }),
-            field('Tell us more', 'message', 'textarea', { hint: 'Seated or standing? Include the room size, access and what’s on stage.' })
+            field('Phone', 'phone', 'tel')
           ],
           submitLabel: 'Check the date',
           successMessage: '',
@@ -192,6 +193,6 @@ export const KESTREL_KIT: SiteKit = siteKit(
   },
   {
     header: header('wing', 'Check a date', 'quote'),
-    footer: footer({ mark: 'wing', tagline: 'Ready before your guests arrive.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
+    footer: footer({ mark: 'wing', tagline: 'Compare hire packages', route: 'packages', linksHeading: 'Equipment and hire', contactHeading: 'Call the crew', contact: [PHONE, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );

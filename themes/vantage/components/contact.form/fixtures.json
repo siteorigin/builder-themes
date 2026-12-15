@@ -8,6 +8,7 @@
 			"fields": [
 				{
 					"id": "field-1",
+					"groupHeading": "Your details",
 					"label": "Name",
 					"name": "name",
 					"type": "text",
@@ -24,6 +25,7 @@
 				},
 				{
 					"id": "field-3",
+					"groupHeading": "The print run",
 					"label": "Number of copies",
 					"name": "copies",
 					"type": "number",

@@ -132,20 +132,21 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           brief: [
             { id: 'note-1', label: 'Languages', detail: 'Which languages will people use? Include the region or dialect.' },
-            { id: 'note-2', label: 'Time', detail: 'Give both start and finish in the same time zone.' },
-            { id: 'note-3', label: 'Format', detail: 'For a room, give the address. For video, name the platform.' }
+            { id: 'note-2', label: 'Time', detail: 'Start and finish in one time zone.' },
+            { id: 'note-3', label: 'Format', detail: 'Room address or video platform.' }
           ],
           enquiryField: 'languages',
           eyebrow: '', heading: 'Your meeting', lead: '', directHeading: 'Email your meeting details', direct: direct(EMAIL),
+          fieldStyle: 'underline', messageRows: 3,
           fields: [
-            field('Your name', 'name', 'text', { required: true }),
-            field('Email', 'email', 'email', { required: true }),
-            field('Which two languages?', 'languages', 'text', { required: true, hint: 'Include any dialect or regional preference.' }),
+            field('Language pair', 'languages', 'text', { groupHeading: 'Languages and time', required: true }),
             field('Meeting date', 'date', 'date', { required: true, minDate: 'today' }),
-            field('Start and finish times', 'times', 'text', { required: true, hint: 'Include your time zone.' }),
-            field('How will you meet?', 'format', 'choice', { required: true, options: choices('In person', 'By video') }),
+            field('Start and finish', 'times', 'text', { required: true, hint: 'Include your time zone.' }),
+            field('Meeting format', 'format', 'choice', { groupHeading: 'In the room or online', required: true, options: choices('In person', 'By video') }),
             field('Venue or video platform', 'place', 'text', { required: true }),
-            field('What will you discuss?', 'message', 'textarea', { hint: 'A short outline is enough. Leave out private details.' })
+            field('Meeting topic', 'message', 'textarea', { hint: 'Leave out private details.' }),
+            field('Your name', 'name', 'text', { groupHeading: 'Where to send the quote', required: true }),
+            field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Ask about availability', successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to prepare your quote.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
@@ -157,6 +158,6 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
   },
   {
     header: header('speech', REQUEST, 'contact'),
-    footer: footer({ mark: 'speech', tagline: 'In your own words.', contact: [{ label: REQUEST, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    footer: footer({ mark: 'speech', tagline: 'Get a translation quote', route: 'rates', linksHeading: 'Languages and rates', contactHeading: 'For a meeting', contact: [{ label: REQUEST, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );
