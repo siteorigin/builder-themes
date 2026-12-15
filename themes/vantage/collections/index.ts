@@ -6,7 +6,7 @@
  */
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
-import { collectionLayout } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import { connectList, TIMETABLE_ROW } from '../kits/offers';
 import { archiveLoop, neighbours, TAP_TARGET } from './parts';
 
@@ -169,12 +169,15 @@ export const COURSE_LAYOUT = collectionLayout(
           tablet: { gridTemplate: 'minmax(0, 1fr)' }
         }
       }, [details, b.el('practice', 'div', {
-        name: 'Practice sheet', when: { $entry: 'field.sheet' },
+        name: 'Practice and dates',
         styles: { base: { layout: 'stack', gap: tok('space.md'), borderBlockStart: tok('border.default'), paddingBlock: tok('space.lg') } }
       }, [
-        b.text('sheet-title', 'h2', 'Take-home sheet', { name: 'Heading', styles: { textStyle: tok('text.h3'), customCss: 'margin: 0' } }),
-        b.text('instructions', 'p', { $entry: 'field.sheet' }, { name: 'Practice', styles: { textStyle: tok('text.body'), customCss: 'margin: 0; white-space: pre-line' } }),
-        sheet
+        b.text('sheet-title', 'h2', 'Take-home sheet', { name: 'Heading', when: { $entry: 'field.sheet' }, styles: { textStyle: tok('text.h3'), customCss: 'margin: 0' } }),
+        b.text('instructions', 'p', { $entry: 'field.sheet' }, { name: 'Practice', when: { $entry: 'field.sheet' }, styles: { textStyle: tok('text.body'), customCss: 'margin: 0; white-space: pre-line' } }),
+        b.el('download', 'div', { name: 'Download', when: { $entry: 'field.sheet' } }, [sheet]),
+        b.link('compare-dates', pageLink('courses'), 'Compare course dates', 'text', {
+          name: 'Compare course dates', styles: { base: { alignSelf: 'start', customCss: TAP_TARGET } }
+        })
       ])])
     ]);
     return [b.el('course', 'article', { name: 'Course' }, [intro, content])];

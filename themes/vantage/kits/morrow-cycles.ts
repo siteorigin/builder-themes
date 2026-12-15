@@ -163,7 +163,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           ],
           submitLabel: 'Ask for the day',
           successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to arrange the service. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to arrange the service.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         }, { ...muted, anchor: 'book' })
       ]),
       kitPage({ key: 'rides', title: 'Rides', route: '/rides/', description: 'Saturday rides and workshop evenings from the shop on Ferry Road.' }, (b) => [
@@ -193,16 +193,16 @@ export const MORROW_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'contact', title: 'Visit', route: '/visit/', description: 'Where the shop is and when it is open.' }, (b) => [
-        intro(b, { heading: 'Visit the shop.', turn: '27 Ferry Road, by the bridge.', lead: 'Bike parking at the door. The opening hours are below.' }),
+        intro(b, { eyebrow: 'Visit the shop', heading: '27 Ferry Road,', turn: 'by the bridge.', lead: 'Bike parking at the door. Step-free access to the shop and workshop.' }),
         b.place('contact.visit', {
           eyebrow: '',
           heading: 'Opening hours',
           lead: '',
-          address: '27 Ferry Road\nby the bridge',
+          address: '',
           directionsLabel: '',
           directionsLink: NONE,
-          access: 'Step-free into the shop and the workshop.',
-          hoursHeading: 'The shop',
+          access: '',
+          hoursHeading: '',
           hours: [
             { id: 'h1', day: 'Tuesday to Friday', time: '8 am to 6 pm', note: '' },
             { id: 'h2', day: 'Saturday', time: '8 am to 4 pm', note: 'Ask the workshop about collection.' },

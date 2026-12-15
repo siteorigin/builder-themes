@@ -1,6 +1,7 @@
 {
 	"foldwell-books": {
 		"props": {
+			"priceColumn": true,
 			"eyebrow": "Book printing",
 			"heading": "Three ways to bind a short run",
 			"lead": "Prices for 100 copies of a 120-page A5 book from your PDF. Fewer or more copies, or a different size, and we quote within a day.",

@@ -131,7 +131,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         intro(b, { heading: 'Request an interpreter.', turn: '', lead: 'We’ll reply with availability and a quote for the time you need. Your meeting is only reserved once we confirm it in writing.' }),
         b.place('contact.form', {
           brief: [
-            { id: 'note-1', label: 'Languages', detail: 'Which languages will people speak? Include the region or dialect.' },
+            { id: 'note-1', label: 'Languages', detail: 'Which languages will people use? Include the region or dialect.' },
             { id: 'note-2', label: 'Time', detail: 'Give both start and finish in the same time zone.' },
             { id: 'note-3', label: 'Format', detail: 'For a room, give the address. For video, name the platform.' }
           ],
@@ -148,7 +148,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
             field('What will you discuss?', 'message', 'textarea', { hint: 'A short outline is enough. Leave out private details.' })
           ],
           submitLabel: 'Ask about availability', successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to prepare your quote. ' }, { text: 'How we use your details', link: pageLink('privacy') }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to prepare your quote.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         })
       ]),
       ...visitorPages({ search: 'Search for a language or service by name. For prices, see Rates.', purpose: 'We use your enquiry to match the languages and date with an interpreter or translator and prepare a quote.', email: EMAIL })

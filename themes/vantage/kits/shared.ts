@@ -19,7 +19,7 @@ export const para = (text: string) => ({ type: 'p', spans: [{ text }] });
 /** Question and answer pairs: each answer one plain paragraph. */
 export const faqs = (...pairs: Array<[string, string]>) => pairs.map(([question, answer]) => ({ question, answer: [para(answer)] }));
 /** A list of inclusions as rich text bullets. */
-export const bullets = (...items: string[]) => [{ type: 'check', items: items.map((text) => [{ text }]) }];
+export const bullets = (...items: string[]) => [{ type: 'ul', items: items.map((text) => [{ text }]) }];
 
 export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, variant: { tone?: string; layout?: string } = {}) =>
   b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone: 'muted', layout: 'split', ...variant } });
@@ -64,7 +64,8 @@ export const visitorPages = ({ search, purpose, email, browse }: { search: strin
       body: [
         para(purpose),
         para('Our form and email services deliver your message to us. We use your email address or phone number to reply. We don’t add you to a mailing list when you ask a question.'),
-        { type: 'p', spans: [{ text: 'To ask what we have kept, correct it or have it deleted, write to ' }, { text: email, link: { type: 'email', target: email } }, { text: '.' }] }
+        { type: 'p', spans: [{ text: 'Email us to ask what we have kept, correct it or have it deleted.' }] },
+        { type: 'p', spans: [{ text: email, link: { type: 'email', target: email } }] }
       ]
     }, { variant: { layout: 'reading' } })
   ])

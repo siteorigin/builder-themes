@@ -77,7 +77,7 @@ const HIRE_ITEMS = offerCollection({
  * Where the package prices hold. The packages, their prices and these terms are on the Packages page alone; Home and
  * the hire pages send people there rather than repeat them (app review A1-02).
  */
-const PRICES_APPLY = 'Each price is for one day’s hire with the crew, in its plainest version. Delivery is included up to 30 miles from Harrowfield. Beyond that, ask for a delivery quote. We travel up to 60 miles. Every event is quoted for its date and place.';
+const PRICES_APPLY = 'Delivery from Harrowfield is included up to 30 miles. Ask for a price beyond that, up to 60 miles.';
 
 const PACKAGES = [
             { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: 'a day', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a desk', 'Festoon lights', 'Set up and collected'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
@@ -145,7 +145,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           lead: '',
           items: [
             // How far, and where delivery is free, are the packages' terms: said there, and linked from here.
-            { question: 'How far do you travel?', answer: [{ type: 'p', spans: [{ text: 'Where delivery is included, and how far we go, is set out with the ' }, { text: 'packages', link: pageLink('packages') }, { text: '.' }] }] },
+            { question: 'How far do you travel?', answer: [{ type: 'p', spans: [{ text: 'We measure the journey from Harrowfield.' }] }, { type: 'p', spans: [{ text: 'See packages and delivery limits', link: pageLink('packages') }] }] },
             ...faqs(
             ['What if it rains?', 'Our outdoor stage is covered and our cables are rated for outdoor use. We’ll talk through the plan for wet weather when we visit.'],
             ['Do you need power at the venue?', 'For a hall, a normal socket is enough for sound and lighting. For a field we bring a quiet generator.']
@@ -154,8 +154,8 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'packages', title: 'Packages', route: '/packages/', description: 'Hire packages by occasion, with what each includes and where its price holds.' }, (b) => [
-        intro(b, { heading: 'Packages.', turn: 'Quoted for your date and place.', lead: 'Starting points by occasion. Tell us the room and the guests, and we’ll fit the kit to them.' }),
-        b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, carryTitle: true, plans: PACKAGES })
+        intro(b, { heading: 'Packages.', turn: 'Crew included.', lead: 'Choose a starting point. We’ll quote for your date, venue and guest count.' }),
+        b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, priceColumn: true, carryTitle: true, plans: PACKAGES })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', inMenu: false, description: 'Ask whether a date is free and what it costs.' }, (b) => [
         intro(b, { heading: 'Check a date.', turn: '', lead: 'Start with the date, venue and guest count. Within two working days we’ll confirm availability and give you a price.' }),
@@ -183,7 +183,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           ],
           submitLabel: 'Check the date',
           successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this event. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this event.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         })
       ]),
       ...visitorPages({ search: 'Search for equipment or a page by name. For whole events, see Packages.', browse: { label: 'Browse event packages', page: 'packages' }, purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })

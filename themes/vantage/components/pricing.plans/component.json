@@ -259,6 +259,13 @@
 			"titleField": "name",
 			"sampleDefault": true
 		},
+		"priceColumn": {
+			"type": "boolean",
+			"label": "Emphasise prices",
+			"default": false,
+			"group": "Display",
+			"description": "Give amounts more weight and line them up in their own column on wide screens."
+		},
 		"carryTitle": {
 			"type": "boolean",
 			"default": false,

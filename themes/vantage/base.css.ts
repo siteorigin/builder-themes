@@ -188,6 +188,9 @@ ${SURFACES}
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
+/* A paragraph link has a full line to press, even at the small print size. */
+.so-rich :where(p) > a:where(:only-child:not(article *)) { display: inline-flex; min-height: 44px; align-items: center; max-width: 100%; overflow-wrap: anywhere; }
+.so-rich > :where(p + p:has(> a:only-child)) { margin-block-start: 0; }
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 @media (hover: hover) { .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 .so-rich h2 { font-size: calc(var(--so-text-h3-size) * 1.2); line-height: 1.2; }

@@ -219,7 +219,9 @@
 	:where(.hero:not(.hero--pictured)) .hero__actions { flex-direction: column; align-items: flex-start; }
 	:where(.hero--shallow) :global(.hero__media) { object-position: 9% center; }
 	@container (min-width: 768px) {
-		:where(.hero--right:not(.hero--whole)) :global(.hero__media) { object-position: right center; }
+		:where(.hero--right:not(.hero--whole)) :global(.hero__media) { object-position: right top; }
+		/* Bring the upper part of a room closer, keeping the crop inside the existing steps. */
+		:where(.hero--right.hero--pictured:not(.hero--whole, .hero--long)) :global(.hero__media) { height: 119%; }
 		:where(.hero--shallow.hero--pictured:not(.hero--whole, .hero--long)) .hero__figure {
 			width: 55%;
 			clip-path: polygon(33% 0,100% 0,100% 100%,0 100%,0 80%,14% 80%,14% 56%,20% 56%,20% 28%,33% 28%);
@@ -227,6 +229,8 @@
 	}
 	@container (max-width: 767.98px) {
 		:where(.hero--size-compact:not(.hero--long), .hero:not(.hero--pictured, .hero--long).hero--size-regular) .hero__heading { font-size: min(11.4cqw, 4.706em); }
+		:where(.hero--right:not(.hero--whole)) .hero__figure { height: 52cqw; }
+		:where(.hero--right:not(.hero--whole)) :global(.hero__media) { object-position: left top; }
 		:where(.hero--shallow:not(.hero--whole), .hero--right:not(.hero--whole)) .hero__figure {
 			margin-block-start: 12px;
 			clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 15%,26% 15%,26% 10%,52% 10%,52% 5%,78% 5%);

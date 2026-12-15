@@ -131,7 +131,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
             field('What would you like to ask?', 'message', 'textarea', { hint: 'Tell us about your experience if you’re unsure where to start.' })
           ],
           submitLabel: 'Send enquiry', successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry. ' }, { text: 'How we use your details', link: pageLink('privacy') }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         })
       ]),
       ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check for a place and reply to your enquiry.', email: EMAIL })

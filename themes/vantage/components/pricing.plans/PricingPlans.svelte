@@ -6,6 +6,7 @@
 	let {
 		eyebrow = '',
 		carryTitle = false,
+		priceColumn = false,
 		heading = 'Book printing',
 		headingLevel = 'h2',
 		lead = 'For a plain 120-page paperback, A5, on cream paper. Colour, cloth and special papers are quoted.',
@@ -38,7 +39,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
+	class={['pricing', 'so-section', priceColumn && 'pricing--rates', `pricing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['pricing__inner', so_o?.container]}>
@@ -67,8 +68,10 @@
 							{#if has(plan.price)}
 								<p class="pricing__price-row">
 									{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-									<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}><bdi>{plan.price}</bdi></span>
-									{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+									<span class="pricing__rate">
+										<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}><bdi>{plan.price}</bdi></span>
+										{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+									</span>
 								</p>
 							{/if}
 						</div>
@@ -134,7 +137,29 @@
 	.pricing__badge, .pricing__description, .pricing__price-note { margin: var(--so-space-xs) 0; }
 	.pricing__badge { font-weight: var(--so-text-eyebrow-weight); }
 	.pricing__price-row { margin: var(--so-space-md) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em; }
-	.pricing__price { font-size: var(--so-text-h3-size); font-weight: var(--so-text-eyebrow-weight); font-variant-numeric: tabular-nums; }
+	.pricing__price {
+		font: var(--so-text-h3-weight) var(--so-text-h3-size)/1.1 var(--so-font-display);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.pricing__rate { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em; }
+	.pricing__period { font-weight: var(--so-text-button-weight); }
+	.pricing__intro:where(:has(> .pricing__lead:only-child)) { margin-block-end: var(--so-space-lg); }
+	.pricing__lead:where(:only-child) { max-width: 58em; }
+	/* Give day rates a common axis between the names and the included work. */
+	:where(.pricing--rates) .pricing__title { font-size: var(--so-text-h3-size); letter-spacing: var(--so-text-h3-tracking); }
+	:where(.pricing--rates) .pricing__price { font-size: clamp(1.75rem, 2.7vw, 2.5rem); color: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(.pricing--rates) .pricing__price-row { margin-block-start: var(--so-space-xs); }
+	@media (min-width: 1152px) {
+		:where(.pricing--rates) .pricing__plan { --pricing-split: 6; }
+		:where(.pricing--rates) .pricing__name:where(:has(.pricing__rate)) {
+			display: grid;
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			column-gap: var(--so-grid-gutter);
+			align-content: start;
+		}
+		:where(.pricing--rates) .pricing__price-row { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: start; }
+	}
 	:global(.pricing__action) { min-height: 48px; }
 	@media (max-width: 767.98px) {
 		.pricing__plan { display: flex; flex-direction: column; gap: var(--so-space-sm); }

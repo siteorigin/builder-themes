@@ -212,7 +212,7 @@
 					"label": "Keep the right side"
 				}
 			],
-			"description": "Shallow leaves more space for a subject near the steps. Keep the right side moves the focus right on wide screens and uses a shallow edge on phones."
+			"description": "Shallow leaves more space for a subject near the steps. Keep the right side moves closer to the upper right on wide screens and uses a shallow edge on phones."
 		}
 	},
 	"copyFields": [

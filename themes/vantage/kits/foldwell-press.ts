@@ -228,7 +228,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           ],
           submitLabel: 'Ask for a quote',
           successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this job. ' }, { text: 'How we use your details', link: pageLink('privacy') }, { text: '.' }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this job.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         })
       ]),
       ...visitorPages({
@@ -259,9 +259,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
             slug: 'paper-for-photo-books',
             publishedAt: '2026-11-18',
             draft: false,
-            featuredImage: sampleRef('foldwell-large-format'),
-            excerpt: 'Silk or uncoated, heavy or light: what each does to a photograph, and which to ask for.',
-            body: ['Silk paper holds colour and detail; uncoated paper softens both, which can suit a quiet book of landscapes.', 'For a book that will be handled often, choose 150 gsm or more so the pages don’t show through.'].join('\n\n')
+            excerpt: 'Ask for the same photograph on silk and uncoated paper. Here’s what to look for in the two prints.',
+            body: ['Choose a photograph with a dark foreground and a pale sky. Have both proofs printed at the size they’ll appear in your book.', 'Lay them side by side in daylight. Look for the finest detail in the shadows. Silk holds a crisp edge and deep colour. Uncoated paper softens the contrast, which can suit a misty landscape.', 'Now turn the sheets over. Can you see the dark foreground through the paper? Ask for a heavier stock and compare again before you settle on the weight.'].join('\n\n')
           },
           {
             title: 'Why we sew our hardbacks',
