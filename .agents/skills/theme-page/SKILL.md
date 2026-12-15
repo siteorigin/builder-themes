@@ -47,7 +47,11 @@ See the [Pavilion example](../../../themes/pavilion/kits/conference.ts). Choose 
    where the composition must change. Write the actual headline and longest necessary label. Plan how
    the next section enters, where facts stay together and where the visitor can go back.
 3. Follow [IMAGES](../../../docs/IMAGES.md) for a shot list and a first proof, including the replacement
-   and image-free layout. Match prices, names, dates, captions, visible marks and claims across the site.
+   and image-free layout. Where pictures depend on each other, follow
+   [the worked example](../../../docs/IMAGES.md#when-the-pictures-tell-one-story): render the sample art,
+   ordinary photos with a portrait, and no pictures with a longer heading, through the next action at 360
+   and 1280, and give the owner a simpler composition from existing variants or sections.
+   Match prices, names, dates, captions, visible marks and claims across the site.
    A button promising a booking needs a real booking destination. For an enquiry, say what is requested.
    Never manufacture evidence, scarcity or a working integration.
 4. Use `b.place` with sparse props. Pair labels with real links and use the DSL's page, collection and
