@@ -163,7 +163,8 @@ function billSection(b: ContentBuilder): string {
  * The rents as a map: the city in rings round the terminal, drawn to scale (half a mile, a mile and two miles across the
  * same centre), and the rest of it the ground outside them. The shapes hold no words; the rents lie over them as one
  * list, nearest first, stacked from the terminal up, so a screen reader hears them in the table's order. Each line is as
- * tall as its ring is wide. On a phone the rings keep their size and run off both edges.
+ * tall as its ring is wide. On a phone the rings keep their size and run off both edges. On desktop the title and the
+ * introduction share the map's cell, raised above it, so their words and the button take the pointer where they are drawn.
  */
 function ringsSection(b: ContentBuilder): string {
   const ring = (id: string, name: string, tint: number, size: [string, string, string]) =>
@@ -187,8 +188,8 @@ function ringsSection(b: ContentBuilder): string {
     overrides: { root: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl'), overflow: 'hidden' }, phone: { paddingBlockStart: tok('space.lg') } }, container: { base: { gap: tok('space.md') } } },
     slots: { content: [
       b.el('rings-sheet', 'div', { name: 'Title and map', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr)' }, tablet: { layout: 'stack', gap: tok('space.md') }, phone: { layout: 'stack', gap: tok('space.md') } } }, [
-        b.text('rings-title', 'h1', 'What it costs to live in Harbor City', { name: 'Title', styles: { base: { textStyle: tok('text.h1'), customCss: 'grid-column: 1; grid-row: 1; place-self: start; max-width: 6.8em; font-size: min(3.75rem, 4.4vw); text-wrap: balance' }, tablet: { customCss: 'max-width: none; font-size: var(--so-text-h1-size); text-wrap: balance' }, phone: { customCss: 'max-width: none; font-size: var(--so-text-h1-size); text-wrap: balance' } } }),
-        b.el('rings-who', 'div', { name: 'Introduction', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), customCss: 'grid-column: 1; grid-row: 1; place-self: start end; max-width: 15rem' }, tablet: { customCss: 'max-width: none' }, phone: { customCss: 'max-width: none' } } }, [
+        b.text('rings-title', 'h1', 'What it costs to live in Harbor City', { name: 'Title', styles: { base: { textStyle: tok('text.h1'), customCss: 'grid-column: 1; grid-row: 1; place-self: start; position: relative; z-index: 1; max-width: 6.8em; font-size: min(3.75rem, 4.4vw); text-wrap: balance' }, tablet: { customCss: 'max-width: none; font-size: var(--so-text-h1-size); text-wrap: balance' }, phone: { customCss: 'max-width: none; font-size: var(--so-text-h1-size); text-wrap: balance' } } }),
+        b.el('rings-who', 'div', { name: 'Introduction', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), customCss: 'grid-column: 1; grid-row: 1; place-self: start end; position: relative; z-index: 1; max-width: 15rem' }, tablet: { customCss: 'max-width: none' }, phone: { customCss: 'max-width: none' } } }, [
           b.text('rings-lead', 'p', 'Five of us study housing, transport and work, and publish every table.', { name: 'Text', styles: { textStyle: tok('text.lead'), customCss: 'font-style: italic; text-wrap: pretty' } }),
           b.link('rings-reports', collectionLink('reports'), 'Read the reports', 'primary', { name: 'Button' })
         ]),
