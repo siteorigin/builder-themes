@@ -65,6 +65,10 @@ jobs:
       - name: Stator text link in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: TEXT_LINK_REQUIRE_BROWSER=1 npx vitest run tests/stator-text-link.test.ts
+      # Solway's opening between two faces on a phone (tests/solway-between-phone.test.ts), measured in the same shell.
+      - name: Solway opening on a phone in Chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: BETWEEN_PHONE_REQUIRE_BROWSER=1 npx vitest run tests/solway-between-phone.test.ts
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast

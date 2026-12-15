@@ -204,5 +204,47 @@
 				"alt": "Eleanor Marsh, counsellor, in the consulting room"
 			}
 		}
+	},
+	"therapist-opening": {
+		"props": {
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online. Sessions are 50 minutes, £60 online or £65 in person.",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "Eleanor Marsh, counsellor, in the consulting room"
+			}
+		}
+	},
+	"therapist-opening-no-portrait": {
+		"props": {
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online. Sessions are 50 minutes, £60 online or £65 in person.",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"therapist-opening-long-heading": {
+		"props": {
+			"heading": "You can say as much or as little as you like, and stop when you need to.",
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online. Sessions are 50 minutes, £60 online or £65 in person.",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "Eleanor Marsh, counsellor, in the consulting room"
+			}
+		}
 	}
 }

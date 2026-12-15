@@ -62,23 +62,21 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           // The person a visitor would meet, beside her name.
           image: sampleImage('therapist-practitioner', `${PRACTITIONER}, counsellor, in the consulting room`)
         }),
-        // 2. The practitioner and the way of working, in her own words, beside the room.
+        // 2. Who a visitor will speak to from here on: the first call and every session after it with the same person. The
+        // opening has already introduced her, so this answers what happens next, beside a session seen from the visitor’s chair.
         b.place(
           'content.media',
           {
-            eyebrow: 'Who you will meet',
-            heading: `Hello, I’m ${PRACTITIONER.split(' ')[0]}`,
-            body: [
-              'I work with adults, one to one, and I keep my practice small so that every session has my full attention. Mostly we talk: you say what is on your mind, at your own pace, and I listen and ask the questions that help you hear yourself.',
-              'When you would like something practical to take away, we can look at that together too. You decide how much of either you want.'
-            ],
+            eyebrow: '',
+            heading: 'Who you will meet',
+            body: [`I take the first call myself. It is ${CALL_TIME}, there is no charge, and you can ask whatever would help you decide whether to meet.`],
             points: [
-              { text: 'The same person every week, in the same quiet room' },
-              { text: 'We decide together how often to meet' },
+              { text: 'The same person each time, in Redland or by video' },
+              { text: 'We decide together how often to meet, and look back at it as we go' },
               { text: 'No jargon, and no pressure to say more than you want to' }
             ],
-            image: sampleImage('therapist-listening'),
-            actionLabel: `More about ${PRACTITIONER.split(' ')[0]}`,
+            image: sampleImage('therapist-session'),
+            actionLabel: `About ${PRACTITIONER.split(' ')[0]}`,
             actionLink: pageLink('about'),
             linkLabel: 'How I work',
             link: pageLink('approach')

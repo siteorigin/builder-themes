@@ -9,7 +9,6 @@ const photo = (id: string, file: string, name: string, alt: string): PackMediaSo
 
 export const SOLWAY_PEOPLE_MEDIA: PackMediaSource[] = [
   photo('therapist-practitioner', 'therapist-practitioner.jpg', 'Counsellor in a daylit consulting room', 'Portrait of a counsellor in a daylit consulting room with a plant and bookshelf behind her'),
-  photo('therapist-listening', 'therapist-listening.jpg', 'Counsellor listening', 'A counsellor in a dark green jumper, close to us, her chin resting on her hand as she listens, in soft window light.'),
   photo('physio-1', 'physio-1.jpg', 'Physiotherapist in a treatment room', 'Portrait of a physiotherapist in a bright treatment room'),
   photo('physio-2', 'physio-2.jpg', 'Physiotherapist by a clinic window', 'Portrait of a physiotherapist with her hair tied back, beside a clinic window'),
   photo('physio-3', 'physio-3.jpg', 'Senior physiotherapist in a clinic corridor', 'Portrait of a senior physiotherapist in a cardigan and glasses in a bright clinic corridor'),
