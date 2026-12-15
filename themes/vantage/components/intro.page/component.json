@@ -248,6 +248,13 @@
 			"default": "",
 			"group": "Text",
 			"description": "A separate line below the heading, alongside any practical fact."
+		},
+		"subject": {
+			"type": "string",
+			"label": "Enquiry subject",
+			"default": "",
+			"description": "When passing a title to the form, use this instead of the visible heading. Leave the heading and lead empty for a short repeat action.",
+			"group": "Action"
 		}
 	},
 	"copyFields": [

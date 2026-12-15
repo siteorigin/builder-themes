@@ -111,7 +111,7 @@
 	.faq__intro { display: flex; flex-direction: column; gap: var(--so-space-sm); min-width: 0; margin-block-end: var(--so-space-2xl); }
 	:where(.faq--layout-centered) .faq__intro { align-items: center; text-align: center; }
 	.faq__eyebrow { margin: 0; color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
-	.faq__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.faq__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-trade-size, var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.faq__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 	@media (min-width: 768px) {
 		:where(.faq--layout-default) .faq__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
@@ -137,7 +137,7 @@
 		list-style: none;
 	}
 	.faq__summary::-webkit-details-marker { display: none; }
-	.faq__question { min-width: 0; font-size: var(--so-text-body-size); font-weight: var(--so-text-button-weight); line-height: var(--so-text-body-line-height); text-wrap: pretty; overflow-wrap: anywhere; }
+	.faq__question { min-width: 0; font-size: var(--so-text-lead-size); font-weight: var(--so-text-button-weight); line-height: var(--so-text-body-line-height); text-wrap: pretty; overflow-wrap: anywhere; }
 	:where(.faq--layout-headlines) .faq__question { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); }
 	@media (hover: hover) {
 		.faq__question:where(.faq__summary:hover > *) { color: var(--so-surface-ink, var(--so-color-brand)); }
@@ -149,13 +149,11 @@
 		flex: none;
 		width: 1.75rem;
 		height: 1.75rem;
-		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
-		border-radius: var(--so-radius-sm);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.faq__mark::before, .faq__mark::after { content: ''; position: absolute; inset: 0; margin: auto; background: currentColor; }
-	.faq__mark::before { width: 0.75rem; height: 2px; }
-	.faq__mark::after { width: 2px; height: 0.75rem; }
+	.faq__mark::before { width: 1rem; height: 2px; }
+	.faq__mark::after { width: 2px; height: 1rem; }
 	.faq__mark:where(.faq__item[open] *)::after { scale: 1 0; }
 	.faq__mark:where(.faq--marker-chevron *)::before, .faq__mark:where(.faq--marker-chevron *)::after { width: 2px; height: 0.6rem; }
 	.faq__mark:where(.faq--marker-chevron *)::before { translate: -0.2rem 0; rotate: -45deg; }

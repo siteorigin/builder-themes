@@ -16,6 +16,7 @@
 		heading = 'Page title',
 		turn = '',
 		terms = '',
+		subject = '',
 		headingLevel = 'h1',
 		lead = '',
 		detail = { src: null, alt: '' },
@@ -78,7 +79,7 @@
 </script>
 
 <section
-	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, pictured && 'intro--pictured', whole && 'intro--whole', long && 'intro--long', so_o?.root, className]}
+	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, pictured && 'intro--pictured', whole && 'intro--whole', !pictured && !titled && !has(lead) && !has(eyebrow) && !factLine && !steps.length && acting && 'intro--action', long && 'intro--long', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -125,7 +126,7 @@
 					<div class={['intro__description', so_o?.description]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if acting}
-							<SoLink data-so-text={so_text?.('actionLabel')} link={enquiry(actionLink, heading)} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12H21M13 4L21 12 13 20"/></svg></SoLink>
+							<SoLink data-so-text={so_text?.('actionLabel')} link={enquiry(actionLink, has(subject) ? subject : heading)} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12H21M13 4L21 12 13 20"/></svg></SoLink>
 						{/if}
 						{#if alternative}
 							<SoLink data-so-text={so_text?.('otherLabel')} link={otherLink} appearance="text" class="intro__action intro__action--text">{otherLabel}</SoLink>
@@ -280,6 +281,8 @@
 		:where(.intro:not(.intro--whole)) .intro__figure { clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 33%,26% 33%,26% 22%,52% 22%,52% 11%,78% 11%); }
 	}
 
+	.intro:where(.intro--action)::after { content: none; }
+	:where(.intro--action) .intro__container { padding-block: 0 var(--so-space-xl); }
 	.intro__crumbs { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 var(--so-space-sm); padding: 0; }
 	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; font-size: var(--so-text-small-size); text-underline-offset: 4px; }
 	.intro__crumb { display: flex; align-items: center; }

@@ -106,18 +106,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }),
         // The first choice straight under the opening, as Foldwell's: no heading or introduction of its own, so the first row
         // is in the first screen (app review A1-13). The rows are the page's second level, under the opening's title.
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Hire', headingLevel: 'h2', lead: '', items: HIRE, visual: 'none' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
-        // The packages are decided on their own page: a short decision and the way there, not a second copy of the prices.
-        b.place('cta.banner', {
-          eyebrow: '',
-          heading: 'A whole evening, one price?',
-          turn: 'Start from a package.',
-          lead: 'Start with the occasion and check what the crew brings and how far we travel.',
-          primaryLabel: 'Compare packages',
-          primaryLink: pageLink('packages'),
-          secondaryLabel: '',
-          secondaryLink: NONE
-        }, muted),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Hire', headingLevel: 'h2', lead: '', items: HIRE, visual: 'none', moreLabel: 'Compare packages', moreLink: pageLink('packages') }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'How a hire runs',

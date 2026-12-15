@@ -366,6 +366,20 @@
 			"default": false,
 			"description": "Set the practical fact as a price and the short note as its unit.",
 			"group": "Display"
+		},
+		"moreLabel": {
+			"type": "string",
+			"label": "Full list label",
+			"default": "",
+			"maxLength": 96
+		},
+		"moreLink": {
+			"type": "link",
+			"label": "Full list destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
@@ -378,6 +392,7 @@
 		"items.note",
 		"items.title",
 		"lead",
+		"moreLabel",
 		"items.duration",
 		"items.fee"
 	],

@@ -105,8 +105,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           steps: [
             { id: 's1', icon: 'message-circle', title: 'Describe the job', description: 'What you’re making, how many you need and who it’s for.', timing: '', linkLabel: '', link: NONE },
             { id: 's2', icon: 'clipboard-check', title: 'Get a price', description: 'Paper, size and binding suggested and priced before anything is printed.', timing: '', linkLabel: '', link: { type: 'none', target: '' } },
-            { id: 's3', icon: 'upload', title: 'Send the file, see a proof', description: 'Check your PDF, then send it for a proof.', timing: '', linkLabel: 'Preparing a file', link: pageLink('guides') },
-            { id: 's4', icon: 'package', title: 'Collect or have it sent', description: 'From the workshop on Mill Lane, or packed and posted.', timing: '', linkLabel: '', link: { type: 'none', target: '' } }
+            { id: 's3', icon: 'upload', title: 'Check the proof', description: 'Send the PDF. Open the proof and check the trim and inside edges.', timing: '', linkLabel: 'Preparing a file', link: pageLink('guides') },
+            { id: 's4', icon: 'package', title: 'Collect or post', description: 'From the workshop on Mill Lane, or packed and posted.', timing: '', linkLabel: '', link: { type: 'none', target: '' } }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }

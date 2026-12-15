@@ -74,7 +74,7 @@ export const SERVICE_LAYOUT = collectionLayout(
         b.rich('body', { $entry: 'body' }, { name: 'Description', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } } })
       ])
     ]);
-    return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b)])];
+    return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b, true)])];
   }
 );
 
@@ -110,7 +110,7 @@ export const WORK_LAYOUT = collectionLayout(
     const work = b.el('work', 'div', { name: 'Work and materials', collapseEmpty: true, styles: {
       base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
     } }, [b.el('measure', 'div', { name: 'Work width', collapseEmpty: true, styles: {
-      base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.xl'), rowGap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
+      base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', customCss: 'grid-template-rows: max-content 1fr', columnGap: tok('space.xl'), rowGap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
       tablet: { layout: 'stack', gap: tok('space.lg') }, phone: { layout: 'stack' }
     } }, [
       copy, picture,
@@ -119,10 +119,10 @@ export const WORK_LAYOUT = collectionLayout(
     // Read the same action again after the proof and the complete picture.
     const ask = b.el('enquire', 'div', { name: 'Enquiry after the work', when: { $entry: 'field.next' } }, [
       b.place('intro.page', {
-        heading: { $entry: 'title' }, headingLevel: 'h2', titleSize: 'compact', ...nextStep
-      }, { variant: { tone: 'muted', layout: 'split' } })
+        heading: '', subject: { $entry: 'title' }, headingLevel: 'h2', showRule: false, ...nextStep
+      }, { variant: { tone: 'default', layout: 'default' } })
     ]);
-    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, ask, neighbours(b)])];
+    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, ask, neighbours(b, true)])];
   }
 );
 
@@ -193,7 +193,7 @@ export const TUTOR_LAYOUT = collectionLayout(
     const courses = connectList(b, b.place('features.grid', {
       eyebrow: '', heading: 'Courses with this tutor', lead: '', items: [], visual: 'pictures', relatedSlug: { $entry: 'slug' }
     }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: 'No dates are listed yet.' });
-    return [intro, profile, courses, neighbours(b)];
+    return [intro, profile, courses, neighbours(b, true)];
   }
 );
 

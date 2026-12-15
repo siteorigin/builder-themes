@@ -117,7 +117,7 @@
 	}
 
 	/* The opening. */
-	.steps__side { min-width: 0; margin-block-end: var(--so-space-2xl); }
+	.steps__side { min-width: 0; margin-block-end: var(--so-space-lg); }
 	.steps__intro { max-width: var(--so-container-reading); }
 	.steps__eyebrow { margin: 0 0 var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	:where(.steps--tone-inverse) .steps__eyebrow { color: var(--so-color-accent); }
@@ -126,7 +126,7 @@
 
 	.steps__list { margin: 0; padding: 0; display: grid; gap: var(--so-space-xl) var(--so-grid-gutter); list-style: none; }
 	.steps__step { min-width: 0; padding-block-start: var(--so-space-md); border-block-start: 2px solid currentColor; }
-	.steps__marker { margin-block-end: var(--so-space-lg); font: 780 var(--so-text-h2-size)/1 var(--so-font-display); letter-spacing: var(--so-text-display-tracking); }
+	.steps__marker { margin-block-end: var(--so-space-md); font: 780 var(--so-text-h2-size)/1 var(--so-font-display); letter-spacing: var(--so-text-display-tracking); }
 	:global(.steps__icon) { width: 1em; height: 1em; }
 	:where(.steps--layout-cards) .steps__step { padding: var(--so-space-lg); background: color-mix(in srgb,currentColor 5%,transparent); }
 	@media (min-width: 768px) {

@@ -13,6 +13,8 @@
 		routeView = 'all',
 		referenceLabel = '',
 		showRates = false,
+		moreLabel = '',
+		moreLink = null,
 		relatedSlug = '',
 		visual = 'default',
 		imageShape = 'default',
@@ -176,6 +178,9 @@
 				{/each}
 			</ul>
 		{/if}
+		{#if has(moreLabel) && (has(moreLink) || so_editing)}
+			<SoLink link={moreLink} appearance="text" class="features__more" data-so-text={so_text?.('moreLabel')}>{moreLabel}</SoLink>
+		{/if}
 	</div>
 </section>
 
@@ -194,6 +199,7 @@
 		--features-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 		color: var(--so-color-on-inverse);
 	}
+	:global(.features__more) { margin-block-start: var(--so-space-lg); grid-column: -2 / -1; justify-self: start; }
 	.features__inner {
 		--features-split: 5;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -294,7 +300,7 @@
 	}
 	:where(.features--directory) .features__title { max-width: 100%; }
 	@media (min-width: 1024px) {
-		:where(.features--labelled) .features__inner { display: grid; grid-template-columns: 21% minmax(0, 1fr); gap: 2%; }
+		:where(.features--labelled) .features__inner { display: grid; grid-template-columns: 21% minmax(0, 1fr); column-gap: 2%; }
 		:where(.features--labelled) .features__heading { padding-block-start: 0.3em; }
 	}
 	@media (max-width: 767.98px) {
