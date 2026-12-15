@@ -28,7 +28,9 @@ async function drawn(fixtures: string[]) {
   }
 }
 
-const control = (html: string) => /<button\b[^>]*\bcutaway__next\b[^>]*>([\s\S]*?)<\/button>/.exec(html);
+/** A class attribute that holds this class itself, not only a modifier of it. */
+const classed = (name: string) => `class="(?:[^"]*\\s)?${name}(?:\\s[^"]*)?"`;
+const control = (html: string) => new RegExp(`<button\\b[^>]*${classed('cutaway__next')}[^>]*>([\\s\\S]*?)<\\/button>`).exec(html);
 
 describe('the cutaway’s way through the house', () => {
   it('is drawn before measuring, towards the second room, and only for a walk through the drawing', async () => {
@@ -38,7 +40,7 @@ describe('the cutaway’s way through the house', () => {
     expect(next![0]).toMatch(/\bcutaway__next--early\b/);
     expect(next![0]).not.toMatch(/\bcutaway__next--back\b/);
     expect(next![1]).toMatch(/cutaway__target[^>]*>\s*Kitchen\s*</);
-    const walk = /<div\b[^>]*class="[^"]*\bcutaway__walk\b[^"]*"/.exec(cottage)?.[0];
+    const walk = new RegExp(`<div\\b[^>]*${classed('cutaway__walk')}`).exec(cottage)?.[0];
     expect(walk).toMatch(/\bcutaway__walk--drawn\b/);
     expect(walk, 'the far end is not reached before anything moves').not.toMatch(/\bcutaway__walk--end\b/);
     expect(control(whole), 'the whole picture has nothing to walk through').toBeNull();

@@ -352,11 +352,12 @@
 			font-size: var(--so-text-small-size);
 			line-height: var(--so-text-small-line-height);
 		}
-		/* The drawing and the rooms' words fade at an edge with more house beyond it, so it reads as going on, not cut off. */
+		/* The drawing and the rooms' words fade at an edge with more house beyond it, so it reads as going on, not cut off.
+		   The start edge fades only within a room's own padding: the room the way on brings to that edge stays clear. */
 		.cutaway__walk:where(.cutaway__walk--drawn:not(:focus-visible)) {
 			--cutaway-start: black;
 			--cutaway-end: transparent;
-			mask-image: linear-gradient(to right, var(--cutaway-start), black var(--so-space-2xl), black calc(100% - var(--so-space-2xl)), var(--cutaway-end));
+			mask-image: linear-gradient(to right, var(--cutaway-start), black var(--so-space-xs), black calc(100% - var(--so-space-2xl)), var(--cutaway-end));
 		}
 		.cutaway__walk:where(.cutaway__walk--moved) {
 			--cutaway-start: transparent;
