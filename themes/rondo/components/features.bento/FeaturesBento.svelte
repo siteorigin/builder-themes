@@ -386,11 +386,12 @@
 	.bento__inner {
 		container: mosaic / inline-size;
 	}
-	/* One column: under its words, each picture is a shallow band at the foot of its field, so the fields read one after
-	   another and the first is still in mind at the last. A field that is only a picture keeps its full frame. */
+	/* One column: under its words, each picture is a shallower band at the foot of its field, so the fields read one
+	   after another and the first is still in mind at the last. The featured picture takes the frame it has from the next
+	   width up; a card's is a band its owner can reshape. A field that is only a picture keeps its full frame. */
 	@container mosaic (width < 36rem) {
 		:where(.bento__featured:not(:has(.bento__body[hidden]))) :global(.bento__featured-image) {
-			aspect-ratio: 2 / 1;
+			aspect-ratio: 16 / 9;
 		}
 		:where(.bento__card:not(:has(.bento__body[hidden]))) :global(.bento__card-image) {
 			aspect-ratio: 5 / 2;

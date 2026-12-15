@@ -614,6 +614,7 @@
 		:where(.compare--layout-stack) .compare__facts {
 			gap: 0;
 		}
+		:where(.compare--layout-stack) .compare__fact:where(:not(:first-child)),
 		:where(.compare--layout-stack .compare__fact:not(:first-child)) .compare__value,
 		:where(.compare--layout-stack .compare__fact:not(:first-child)) .compare__label {
 			font-size: var(--so-text-small-size);
