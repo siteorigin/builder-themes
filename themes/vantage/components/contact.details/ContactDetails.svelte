@@ -61,12 +61,12 @@
 		{#if has(items)}
 			<ul class={['contact__list', so_o?.list]}>
 				{#each items as item (item.id)}
+					{@const at = String(item.value).indexOf('@')}
 					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
 						<div class="contact__name">
 							{#if iconPlacement !== 'hidden' && has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
 							<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>
 						</div>
-						{@const at = String(item.value).indexOf('@')}
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', at > 0 && 'contact__email', so_o?.value, so_oi?.[item.id]?.value]}>
 							{#if at > 0}<span>{item.value.slice(0, at)}<wbr />{item.value.slice(at)}</span>{:else}{item.value}{/if}
 						</SoLink>
