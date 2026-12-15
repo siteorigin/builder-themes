@@ -42,4 +42,11 @@ describe('Rondo tone names', () => {
   it('names each one for the colour that paints it', () => {
     expect(painted.filter((p) => p.label !== fieldName)).toEqual([]);
   });
+
+  it('uses the same name for the other colour choices that paint it', () => {
+    const read = (name: string) => JSON.parse(readFileSync(`${folder}/${name}/component.json`, 'utf8'));
+    const tier: { value: string; label: string }[] = read('pricing.tiers').properties.tiers.fields.colour.options;
+    expect(tier.find((o) => o.value === 'field')?.label).toBe(fieldName);
+    expect(read('tabs.showcase').variantAxes.back.options.register.label).toBe(fieldName);
+  });
 });

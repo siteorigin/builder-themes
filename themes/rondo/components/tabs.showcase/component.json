@@ -632,7 +632,7 @@
 			"default": "register",
 			"options": {
 				"register": {
-					"label": "Register mark"
+					"label": "Solid field"
 				},
 				"plain": {
 					"label": "Plain"
