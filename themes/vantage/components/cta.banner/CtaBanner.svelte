@@ -183,6 +183,8 @@
 		--so-surface-ink: var(--so-color-sign-ink, var(--so-color-inverse));
 		--so-surface-ink-text: var(--so-color-accent);
 		--so-surface-ink-hover: var(--so-surface-ink);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
 		color: var(--so-surface-ink);
 	}
 	:where(.cta--tone-muted) :global(.cta__action):where(:focus-visible),
