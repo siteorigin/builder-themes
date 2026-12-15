@@ -22,8 +22,11 @@ import {
   copyReviewFile,
   copyReviewProblems,
   copySourceDigest,
+  entryToRecord,
   findingLine,
   parseCopyReview,
+  PENDING,
+  pendingKey,
   readCopyReview,
   type CopyReview
 } from '../shared/copy-check';
@@ -39,10 +42,11 @@ const properties: Record<string, PropSchema> = {
   items: {
     type: 'list',
     label: 'Items',
+    itemLabel: 'Item',
     default: [],
     fields: {
       title: { type: 'string', label: 'Title', default: '' },
-      link: { type: 'link', label: 'Link', default: { type: 'none' } }
+      link: { type: 'link', label: 'Link', default: { type: 'none', target: '' } }
     }
   }
 };
@@ -84,6 +88,18 @@ describe('reading the copy a section declares', () => {
     expect(lines(section())).toEqual([]);
   });
 
+  it('reads each of them: a picture, rich text and a list’s field used beyond showing them are found', () => {
+    expect(lines(changed('<SoImage {image} />', '<SoImage {image} onclick={() => {}} />'))).toEqual([
+      'review: example / example.section / image: “image” at line 12 is shown by <SoImage> given “onclick”.'
+    ]);
+    expect(lines(changed('<SoRichText value={body} />', '<div>{@html body}</div>'))).toEqual([
+      'conflict: example / example.section / body: “body” at line 11 is used in a HtmlTag inside a Fragment.'
+    ]);
+    expect(lines(changed('<li>{row.title}</li>', '<li title={row.title}>{row.title}</li>'))).toEqual([
+      'review: example / example.section / items.title: “items.title” at line 13 is the title attribute of <li>.'
+    ]);
+  });
+
   it('proves a conflict when the same words newly set an element’s ID or a destination, naming the theme, component, field and use', () => {
     // The same schema and the same words shown: only how the markup uses them has changed.
     expect(lines(changed('<h2>{heading}</h2>', '<h2 id={heading}>{heading}</h2>'))).toEqual([
@@ -102,6 +118,16 @@ describe('reading the copy a section declares', () => {
     expect(lines(changed('<h2>{heading}</h2>', '<h2>{@html heading}</h2>'))).toEqual([
       'conflict: example / example.section / heading: “heading” at line 10 is used in a HtmlTag inside a Fragment.'
     ]);
+    // A window a link opens in, and an ID the runtime's link hands to its own element.
+    expect(lines(changed('<h2>{heading}</h2>', '<h2>{heading}</h2><a href="/x" target={heading}>Open</a>'))).toEqual([
+      'conflict: example / example.section / heading: “heading” at line 10 is the target attribute of <a>.'
+    ]);
+    expect(lines(changed('<h2>{heading}</h2>', '<h2>{heading}</h2><SoLink link={null} id={heading}>Open</SoLink>'))).toEqual([
+      'conflict: example / example.section / heading: “heading” at line 10 is the id attribute of <SoLink>.'
+    ]);
+    expect(lines(changed('<h2>{heading}</h2>', '<svelte:element this="h2" id={heading}>Hi</svelte:element>'))).toEqual([
+      'conflict: example / example.section / heading: “heading” at line 10 is the id attribute of SvelteElement.'
+    ]);
   });
 
   it('leaves to a review what the analysis cannot prove: a helper’s answer, a component’s own attribute, a control’s words', () => {
@@ -116,6 +142,22 @@ describe('reading the copy a section declares', () => {
     expect(lines(helper)).toEqual([
       'review: example / example.section / items.title: “items.title” at line 7 is read by destination().',
       'review: example / example.section / items.title: “items.title” at line 14 is the link attribute of <SoLink>.'
+    ]);
+    // A helper's answer stays a use to review beside the field's own use as an ID on the same line, which is still a
+    // conflict, and markup a helper answers with is the helper's, not the field's.
+    const mixed = section(
+      SECTION.replace(
+        'so_id = undefined } = $props();',
+        "so_id = undefined } = $props();\n\tconst destination = (row) => (has(row.title) ? row.link : undefined);\n\tconst ornament = (row) => (has(row.title) ? '<hr>' : '');"
+      ).replace('<li>{row.title}</li>', '<li id={row.title}>{@html ornament(row)}<SoLink link={destination(row)}>{row.title}</SoLink></li>')
+    );
+    expect(lines(mixed)).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 15 is the id attribute of <li>.',
+      'review: example / example.section / items.title: “items.title” at line 8 is read by ornament().',
+      'review: example / example.section / items.title: “items.title” at line 15 is used in a HtmlTag inside a Fragment.',
+      'review: example / example.section / items.title: “items.title” at line 7 is read by destination().',
+      'review: example / example.section / items.title: “items.title” at line 15 is the link attribute of <SoLink>.',
+      'review: example / example.section / items.title: “items.title” at line 15 is inside <li>, which has an ID.'
     ]);
     // An icon's name is the icon's, not an element's ID.
     expect(lines(changed('<h2>{heading}</h2>', '<h2>{heading}</h2><Icon name={heading} />'))).toEqual([
@@ -139,6 +181,12 @@ describe('reading the copy a section declares', () => {
     expect(digest).toMatch(/^[0-9a-f]{64}$/);
     expect(copySourceDigest(changed('h2 { color: red; }', 'h2 { color: blue; }'))).toBe(digest);
     expect(copySourceDigest(changed('<li>{row.title}</li>', '<li class="x">{row.title}</li>'))).not.toBe(digest);
+    // A rule that selects on an attribute's value reads words a copy field may set (an image's alt text).
+    expect(copySourceDigest(changed('h2 { color: red; }', 'h2 { color: red; } li:has(img[alt="Archived"]) { display: none; }'))).not.toBe(digest);
+    expect(copySourceDigest(changed('h2 { color: red; }', 'h2 { color: red; } li:has(img) { display: none; } /* [alt="x"] */'))).toBe(digest);
+    // The order a manifest lists its properties, or an enum its options, in is not what the analysis reads.
+    const reordered = { ...section(), properties: Object.fromEntries(Object.entries(properties).reverse()) } as ComponentDefinition;
+    expect(copySourceDigest(reordered)).toBe(digest);
     const level = { ...section(), properties: { ...properties, level: { type: 'enum', label: 'Level', default: 'h2', options: [{ value: 'h2', label: 'H2' }] } } };
     const linked = { ...level, properties: { ...level.properties, level: { ...level.properties.level, options: [{ value: 'a', label: 'Link' }] } } } as ComponentDefinition;
     expect(copySourceDigest(level as ComponentDefinition)).not.toBe(copySourceDigest(linked));
@@ -153,36 +201,77 @@ describe('qualifying a theme for release on its copy', () => {
   const flagged = changed('<ul>', '<ul role="list">');
   const source = copySourceDigest(flagged);
   const use = 'example / example.section / items.title: “items.title” at line 13 is inside <ul>, which has role.';
-  const problems = (def: ComponentDefinition, review: CopyReview) => copyReviewProblems(copyReport('example', [def], review));
+  const unread = `${use} Nothing in themes/example/copy-review.json records it as reviewed in the component's source as it is.`;
+  /** The first report's unread fields, as the example's would be: its title, in the source it was found in. */
+  const firstReport = new Set([pendingKey('example', 'example.section', 'items.title', source)]);
+  const problems = (def: ComponentDefinition, review: CopyReview, pending: ReadonlySet<string> = new Set()) =>
+    copyReviewProblems(copyReport('example', [def], review, pending));
   const howTo = 'npm run copy-check -- --theme example prints each finding and the entry to record once it is read.';
+  /** The flagged section with `from` in its source changed to `to`. */
+  const edited = (from: string, to: string) => {
+    expect(flagged.source).toContain(from);
+    return section(flagged.source!.replace(from, to));
+  };
 
   it('qualifies a section whose copy is only copy, with nothing recorded', () => {
     expect(problems(section(), {})).toEqual([]);
   });
 
-  it('refuses a use to review that nothing records, and takes one recorded as read, or pending, in the source as it is', () => {
-    expect(problems(flagged, {})).toEqual([`${use} Nothing in themes/example/copy-review.json records it as reviewed.`, howTo]);
+  it('refuses a use to review that nothing records, and takes one reviewed, or pending, in the source as it is', () => {
+    expect(problems(flagged, {})).toEqual([unread, howTo]);
     expect(problems(flagged, { 'example.section': { source, reviewed: { 'items.title': 'role="list" keeps the list a list.' } } })).toEqual([]);
-    expect(problems(flagged, { 'example.section': { source, pending: ['items.title'] } })).toEqual([]);
-    const report = copyReport('example', [flagged], { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } });
+    expect(problems(flagged, {}, firstReport)).toEqual([]);
+    const report = copyReport('example', [flagged], { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } }, new Set());
     expect(report.reviews).toEqual([expect.objectContaining({ field: 'items.title', standing: 'reviewed', reason: 'A list.' })]);
     expect(report.sources).toEqual({ 'example.section': source });
+    expect(copyReport('example', [flagged], {}, firstReport).reviews).toEqual([expect.objectContaining({ field: 'items.title', standing: 'pending' })]);
   });
 
   it('asks for a review again once the component’s markup changes, but not its styles', () => {
-    const review: CopyReview = { 'example.section': { source, pending: ['items.title'] } };
-    const restyled = section(flagged.source!.replace('h2 { color: red; }', 'h2 { color: blue; }'));
-    expect(problems(restyled, review)).toEqual([]);
-    const remarked = section(flagged.source!.replace('<h2>{heading}</h2>', '<h2 class="title">{heading}</h2>'));
-    expect(problems(remarked, review)).toEqual([
+    const reviewed: CopyReview = { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } };
+    const restyled = edited('h2 { color: red; }', 'h2 { color: blue; }');
+    expect(problems(restyled, reviewed)).toEqual([]);
+    expect(problems(restyled, {}, firstReport)).toEqual([]);
+    const remarked = edited('<h2>{heading}</h2>', '<h2 class="title">{heading}</h2>');
+    expect(problems(remarked, reviewed)).toEqual([
       `${use} The component's source has changed since its copy was recorded in themes/example/copy-review.json: read it again.`,
       howTo
     ]);
+    // A pending field leaves the first report once its component changes: it is read, not carried over.
+    expect(problems(remarked, {}, firstReport)).toEqual([unread, howTo]);
+  });
+
+  it('never lets the first report grow: a field joins it neither by a new declaration nor in a changed source', () => {
+    // The heading in a landmark list too, at first not declared: the report found only the title unread.
+    const source2 = flagged.source!.replace('<h2>{heading}</h2>', '<ul role="list"><li>{heading}</li></ul>');
+    const before = section(source2, ['items.title']);
+    const found = new Set([pendingKey('example', 'example.section', 'items.title', copySourceDigest(before))]);
+    expect(problems(before, {}, found)).toEqual([]);
+    // Declaring the heading changes nothing the review reads of the source, and its use is unread all the same.
+    const declared = section(source2, ['heading', 'items.title']);
+    expect(copySourceDigest(declared)).toBe(copySourceDigest(before));
+    expect(copyReport('example', [declared], {}, found).reviews.map((r) => `${r.field} ${r.standing}`)).toEqual(['heading unrecorded', 'items.title pending']);
+    // A key is one field's, in the source it was found in: no other field, theme, component or source matches it.
+    const key = pendingKey('example', 'example.section', 'items.title', source);
+    expect(key).toMatch(/^[0-9a-f]{16}$/);
+    const others = [
+      pendingKey('example', 'example.section', 'heading', source),
+      pendingKey('other', 'example.section', 'items.title', source),
+      pendingKey('example', 'example.other', 'items.title', source),
+      pendingKey('example', 'example.section', 'items.title', copySourceDigest(section()))
+    ];
+    expect(new Set([key, ...others]).size).toBe(5);
+  });
+
+  it('holds the first report frozen: every key a field’s, and never more than it found', () => {
+    expect(PENDING.size).toBeLessThanOrEqual(2564);
+    for (const key of PENDING) expect(key).toMatch(/^[0-9a-f]{16}$/);
   });
 
   it('refuses a conflict however it is recorded', () => {
-    const id = section(flagged.source!.replace('<h2>{heading}</h2>', '<h2 id={heading}>Hi</h2><p>{heading}</p>'));
-    expect(problems(id, { 'example.section': { source: copySourceDigest(id), reviewed: { heading: 'Read.', 'items.title': 'Read.' } } })).toEqual([
+    const id = edited('<h2>{heading}</h2>', '<h2 id={heading}>Hi</h2><p>{heading}</p>');
+    const digest = copySourceDigest(id);
+    expect(problems(id, { 'example.section': { source: digest, reviewed: { heading: 'Read.', 'items.title': 'Read.' } } }, new Set([pendingKey('example', 'example.section', 'heading', digest)]))).toEqual([
       'example / example.section / heading: “heading” at line 10 is the id attribute of <h2>. A copy field never does this: take it out of copyFields, or change the markup.',
       // A conflict is never a use to review, so a review recorded for it covers nothing.
       'example / example.section / heading: recorded in themes/example/copy-review.json, but nothing in it is left to review: take it out.',
@@ -190,9 +279,9 @@ describe('qualifying a theme for release on its copy', () => {
     ]);
   });
 
-  it('refuses a record that covers nothing left to review, so it cannot cover a later use unread', () => {
-    expect(problems(section(), { 'example.section': { source: copySourceDigest(section()), pending: ['items.title'] } })).toEqual([
-      'example / example.section / items.title: recorded in themes/example/copy-review.json, but nothing in it is left to review: take it out.',
+  it('refuses a review that covers nothing left to review, so it cannot cover a later use unread', () => {
+    expect(problems(flagged, { 'example.section': { source, reviewed: { 'items.title': 'A list.', heading: 'Words.' } } })).toEqual([
+      'example / example.section / heading: recorded in themes/example/copy-review.json, but nothing in it is left to review: take it out.',
       howTo
     ]);
     expect(problems(section(), { 'example.gone': { source, reviewed: { heading: 'Read.' } } })).toEqual([
@@ -201,18 +290,41 @@ describe('qualifying a theme for release on its copy', () => {
     ]);
   });
 
+  it('offers the entry to record with a reason to write for each use read again, never the one given for another source', () => {
+    const remarked = edited('<h2>{heading}</h2>', '<h2 class="title">{heading}</h2>');
+    const withHandler = section(remarked.source!.replace('<li>{row.title}</li>', '<li><button onclick={() => alert(row.title)}>{row.title}</button></li>'));
+    const report = copyReport('example', [withHandler], { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } }, new Set());
+    expect(report.reviews.every((r) => r.standing === 'changed')).toBe(true);
+    expect(entryToRecord(report, 'example.section')).toEqual({
+      entry: { source: copySourceDigest(withHandler), reviewed: { 'items.title': '' } },
+      before: { 'items.title': 'A list.' }
+    });
+    // A review that holds is kept; a pending field needs no entry; a new one is to write.
+    const kept = copyReport('example', [flagged], { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } }, new Set());
+    expect(entryToRecord(kept, 'example.section')).toEqual({ entry: { source, reviewed: { 'items.title': 'A list.' } }, before: {} });
+    expect(entryToRecord(copyReport('example', [flagged], {}, firstReport), 'example.section')).toEqual({ entry: { source, reviewed: {} }, before: {} });
+    expect(entryToRecord(copyReport('example', [flagged], {}, new Set()), 'example.section')).toEqual({ entry: { source, reviewed: { 'items.title': '' } }, before: {} });
+  });
+
   it('reads a theme’s record only as committed, in exactly its shape', () => {
     const where = 'themes/example/copy-review.json';
     expect(() => parseCopyReview([], where)).toThrow(/must be an object of component IDs/);
-    expect(() => parseCopyReview({ a: { source: 'x', pending: ['f'] } }, where)).toThrow(/a has no source/);
+    expect(() => parseCopyReview({ a: { source: 'x', reviewed: { f: 'Read.' } } }, where)).toThrow(/a has no source/);
     expect(() => parseCopyReview({ a: { source, reviewed: { f: ' ' } } }, where)).toThrow(/a records f as reviewed without saying why/);
-    expect(() => parseCopyReview({ a: { source, pending: ['f'], reviewed: { f: 'Read.' } } }, where)).toThrow(/a records f twice/);
-    expect(() => parseCopyReview({ a: { source } }, where)).toThrow(/a records no field/);
-    expect(() => parseCopyReview({ a: { source, pending: ['f'], note: 'x' } }, where)).toThrow(/a has “note”/);
+    expect(() => parseCopyReview({ a: { source, reviewed: {} } }, where)).toThrow(/a records no field as reviewed/);
+    expect(() => parseCopyReview({ a: { source } }, where)).toThrow(/a records no field as reviewed/);
+    // The first report's fields are frozen in shared/copy-pending.json, never added here.
+    expect(() => parseCopyReview({ a: { source, reviewed: { f: 'Read.' }, pending: ['g'] } }, where)).toThrow(/a has “pending”/);
+    expect(parseCopyReview({ a: { source, reviewed: { f: 'Read.' } } }, where)).toEqual({ a: { source, reviewed: { f: 'Read.' } } });
     const dir = mkdtempSync(join(tmpdir(), 'so-copy-review-'));
     dirs.push(dir);
     expect(readCopyReview('example', dir)).toEqual({});
     mkdirSync(join(dir, 'themes/example'), { recursive: true });
+    writeFileSync(join(dir, copyReviewFile('example')), JSON.stringify({ a: { source, reviewed: { f: 'Read.' } } }));
+    expect(readCopyReview('example', dir)).toEqual({ a: { source, reviewed: { f: 'Read.' } } });
+    writeFileSync(join(dir, copyReviewFile('example')), '{');
+    expect(() => readCopyReview('example', dir)).toThrow(/themes\/example\/copy-review\.json is not JSON/);
+    rmSync(join(dir, copyReviewFile('example')));
     writeFileSync(join(dir, 'elsewhere.json'), '{}');
     symlinkSync(join(dir, 'elsewhere.json'), join(dir, copyReviewFile('example')));
     expect(() => readCopyReview('example', dir)).toThrow('themes/example/copy-review.json must be a plain file.');

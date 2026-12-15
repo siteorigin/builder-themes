@@ -237,8 +237,9 @@ Studio lets a live session's Copy Editor change what a signed release's `copyFie
 theme's declared copy is read against its components' Svelte by the pinned Studio's own analysis
 (`shared/copy-check.ts`, `npm run copy-check`). A field that names an element or a destination is never copy. Any
 other use the analysis cannot show to be copy is recorded as read in `themes/<id>/copy-review.json`, bound to the
-component's source, or the markup or declaration changes ([SVELTE](docs/SVELTE.md)). `tests/copy-fields.test.ts` and
-`npm run sopack` refuse what is left over.
+component's source, or the markup or declaration changes ([SVELTE](docs/SVELTE.md)). The first report's unread
+fields still qualify, frozen in `shared/copy-pending.json`, until their component's source changes; nothing joins
+them. `tests/copy-fields.test.ts` and `npm run sopack` refuse what is left over.
 
 ## Publishing a theme
 

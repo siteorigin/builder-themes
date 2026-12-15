@@ -4,25 +4,29 @@
  *
  *   CONFLICT  theme / component / field: use      proven not to be copy: take it out of copyFields, or change the markup
  *   REVIEW    theme / component / field: use      a use nobody has recorded as reviewed in this source
- *   CHANGED   theme / component / field: use      recorded, but read in a source the component no longer has
+ *   CHANGED   theme / component / field: use      reviewed, but in a source the component no longer has
  *   PENDING   theme / component / field: use      the first report's, not yet read (with --all)
  *   REVIEWED  theme / component / field: use      read and found to be copy all the same, and why (with --all)
- *   STALE     an entry of copy-review.json that covers nothing left to review
+ *   STALE     a review in copy-review.json that covers nothing left to review
  *
- * then, for each component with a REVIEW or CHANGED use, the entry to record in themes/<id>/copy-review.json once the
- * use is read: its source, and each field with the reason it is copy all the same. It never writes the file: what a
- * client may change is a decision someone makes in a pull request. Exits 1 when a theme does not qualify for release
- * (tests/copy-fields.test.ts and `npm run sopack` refuse the same), 2 for a usage error.
+ * then, for each component with a REVIEW or CHANGED use, the entry to record in themes/<id>/copy-review.json once its
+ * uses are read: its source, each review still holding in it, and each field to give the reason it is copy all the
+ * same (a field read in an earlier source starts empty again, with what was said then beside it). It never writes the
+ * file: what a client may change is a decision someone makes in a pull request. Exits 1 when a theme does not qualify
+ * for release (tests/copy-fields.test.ts and `npm run sopack` refuse the same), 2 for a usage error.
  *
  *   npm run copy-check                                        every published theme
  *   npm run copy-check -- --theme broadsheet                  one theme (repeat --theme for more; any theme here)
- *   npm run copy-check -- --theme broadsheet --component site.search   one component (repeatable)
+ *   npm run copy-check -- --theme broadsheet --component site.search   its findings for one component (repeatable)
  *   npm run copy-check -- --all                               also every pending and reviewed use
  *   npm run copy-check -- --json                              the reports as JSON
+ *
+ * A run for some components reads only theirs, and their reviews: the theme's other components and reviews are
+ * read by a run for the whole theme, which is what the release runs.
  */
 import { PUBLISHED_THEMES, THEMES } from '../themes/index';
 import { packOf } from '../shared/release';
-import { copyReport, copyReviewFile, copyReviewProblems, findingLine, readCopyReview, type CopyReport } from '../shared/copy-check';
+import { copyReport, copyReviewFile, copyReviewProblems, entryToRecord, findingLine, readCopyReview, type CopyReport } from '../shared/copy-check';
 
 const args = process.argv.slice(2);
 const usage = (message: string): never => {
@@ -77,23 +81,14 @@ if (flags.has('--json')) {
       ...report.stale.map((line) => `STALE     ${line}`)
     ];
     if (lines.length) console.log(lines.join('\n'));
-    // The entry to record for each component with a use nobody has read in its source as it is: a reason kept from
-    // an earlier review, an empty one to write, and pending fields kept only while the source is the one they were found in.
+    // The entry to record for each component with a use nobody has read in its source as it is (entryToRecord).
     const open = [...new Set(report.reviews.filter((r) => r.standing === 'unrecorded' || r.standing === 'changed').map((r) => r.component))];
     if (open.length) {
       console.log(`\nOnce each use is read, record why it is copy all the same in ${copyReviewFile(report.theme)} (or take the field out of copyFields):`);
       for (const component of open) {
-        const uses = report.reviews.filter((r) => r.component === component);
-        const changed = uses.some((r) => r.standing === 'changed');
-        const reviewed: Record<string, string> = {};
-        const pending: string[] = [];
-        for (const field of new Set(uses.map((r) => r.field))) {
-          const use = uses.find((r) => r.field === field)!;
-          if (use.standing === 'pending' && !changed) pending.push(field);
-          else reviewed[field] = use.reason ?? '';
-        }
-        const entry = { source: report.sources[component], reviewed, ...(pending.length ? { pending } : {}) };
+        const { entry, before } = entryToRecord(report, component);
         console.log(`  ${JSON.stringify(component)}: ${JSON.stringify(entry, null, 2).replace(/\n/g, '\n  ')}`);
+        for (const [field, reason] of Object.entries(before)) console.log(`  (${field} was reviewed in an earlier source as: ${JSON.stringify(reason)})`);
       }
     }
     const count = (standing: string) => report.reviews.filter((r) => r.standing === standing).length;

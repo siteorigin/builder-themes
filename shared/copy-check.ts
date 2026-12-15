@@ -11,26 +11,30 @@
  * by a second one here. That analysis is strict on purpose: every use it cannot follow is a problem. Each is either:
  *
  * - a **conflict**, proven by the analysis itself: a declaration no copy editor could hold (copyFieldProblem), a field
- *   that is the whole value of an element's attribute that names an element or a destination (`id`, `for`, `href`,
- *   the `aria-*` references, a form's `action`...) or of `SoLink`'s `link`, or one shown as raw markup (`{@html}`).
- *   No review accepts one: take the field out of `copyFields`, or change the markup.
+ *   that is the whole value of an attribute that names an element or a destination (`id`, `for`, `href`, `target`,
+ *   the `aria-*` references, a form's `action`...) on an element or on the runtime's `SoLink`, which hands them to its
+ *   own, or of `SoLink`'s `link`, or one shown as raw markup (`{@html}`). No review accepts one: take the field out of
+ *   `copyFields`, or change the markup.
  * - a **use to review**: anything else the analysis cannot show to be only words, a picture or rich text (a helper
- *   that reads it, a test outside the markup, words inside a control or an element with an ID...). A field read by a
- *   helper whose answer is such an attribute is one too, since the answer may only depend on whether the field is set.
+ *   that reads it, a test outside the markup, words inside a control or an element with an ID...). The answer of a
+ *   helper that reads the field is one too, wherever it goes, since it may depend only on whether the field is set.
  *
- * `themes/<id>/copy-review.json` records, by component, the uses to review that the release may still ship, bound to
- * the source they were read in (copySourceDigest: the component's script and markup, without its stylesheet, and
- * what the analysis reads of its manifest):
+ * A use to review qualifies for release only when it is recorded as read in the component's source as it is
+ * (copySourceDigest: its script and markup, the attribute values its stylesheet selects on, and what the analysis reads
+ * of its manifest):
  *
- * - `reviewed`: each field someone read in that source and found to be copy all the same, with the reason;
- * - `pending`: the fields the first report found (#284) and nobody has read yet, kept so that the published themes
- *   still offer their clients what they offered before. Nothing joins it: once a component's source changes, each of
- *   its pending fields is reviewed, or fixed, or taken out of `copyFields`.
+ * - **reviewed**, in `themes/<id>/copy-review.json`: by component, the source it was read in and each field found to
+ *   be copy all the same, with why;
+ * - **pending**: one of the fields the first report found (#284) and nobody has read yet, kept so that the published
+ *   themes still offer their clients what they offered before. shared/copy-pending.json holds them, frozen, each as
+ *   the theme, component, field and source it was found in (pendingKey): a field stays pending only while its
+ *   component's source is the one it was found in, and nothing is ever added, so the list only shrinks as components
+ *   are changed and their uses read.
  *
- * The release qualifies only when nothing is left over (copyReviewProblems): no conflict, every use to review covered
- * by an entry whose source is the component's, and no entry for a field with nothing to review (it would otherwise
- * cover a later use unread). `npm run copy-check` prints the findings and the entry to record; tests/copy-fields.test.ts
- * holds every published theme to it, and `npm run sopack` signs nothing it refuses.
+ * The release qualifies only when nothing is left over (copyReviewProblems): no conflict, every use to review reviewed
+ * or pending, and no review recorded for a field with nothing to review (it would otherwise cover a later use unread).
+ * `npm run copy-check` prints the findings and the entry to record; tests/copy-fields.test.ts holds every published
+ * theme to it, and `npm run sopack` signs nothing it refuses.
  */
 import { lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,6 +43,7 @@ import type { ComponentDefinition, PropSchema } from '@shared/types';
 import { copyFieldProblem } from '@shared/copy-fields';
 import { sha256Hex } from '@shared/sha256';
 import { copyUses, type CopyUse } from '../studio/tests/unit/fixtures/svelte-copy-uses';
+import FIRST_REPORT from './copy-pending.json';
 
 /** How a finding stands: proven not to be copy, or a use someone has to read. */
 export type CopySeverity = 'conflict' | 'review';
@@ -59,9 +64,7 @@ export interface CopyReviewEntry {
   /** copySourceDigest of the component the fields were read in. */
   source: string;
   /** Fields read and found to be copy all the same, each with why. */
-  reviewed?: Readonly<Record<string, string>>;
-  /** Fields the first report found and nobody has read yet. */
-  pending?: readonly string[];
+  reviewed: Readonly<Record<string, string>>;
 }
 
 /** A theme's recorded reviews, by component ID. */
@@ -69,6 +72,13 @@ export type CopyReview = Readonly<Record<string, CopyReviewEntry>>;
 
 /** Where a theme's recorded reviews live, relative to the repository root. */
 export const copyReviewFile = (id: string) => `themes/${id}/copy-review.json`;
+
+/** How the first report's unread fields are kept (shared/copy-pending.json): a field, in the source it was found in. */
+export const pendingKey = (theme: string, component: string, field: string, source: string) =>
+  sha256Hex(`${theme}\n${component}\n${field}\n${source}`).slice(0, 16);
+
+/** The first report's unread fields (#284), as pendingKey gives them: frozen, and only ever made shorter. */
+export const PENDING: ReadonlySet<string> = new Set(FIRST_REPORT);
 
 /** The use that shows a field of each type. */
 const SHOWN: Partial<Record<PropSchema['type'], CopyUse>> = { string: 'text', richtext: 'rich', image: 'image' };
@@ -81,6 +91,7 @@ const SINKS = new Set([
   'id',
   'for',
   'href',
+  'target',
   'src',
   'srcset',
   'action',
@@ -105,10 +116,16 @@ const SINKS = new Set([
  * of a `<svelte:element>`, which it names by its node type.
  */
 const ATTRIBUTE = /^“([^”]+)” at line \d+ is the (\S+) attribute of (?:<([^>]+)>|(SvelteElement))\.$/;
-/** …for a field read by a helper of the component's, whose answer is then read as the field would be. */
-const HELPER_READ = /^“([^”]+)” at line \d+ is read by [^\s()]+\(\)\.$/;
+/**
+ * …for a field read by a helper of the component's (named), whose answer the analysis then reads as it would the
+ * field, at the line the helper is called on.
+ */
+const HELPER_READ = /^“([^”]+)” at line \d+ is read by ([\w$]+)\(\)\.$/;
 /** …for a field shown as raw markup. */
 const RAW_HTML = /^“([^”]+)” at line \d+ is used in a HtmlTag\b/;
+/** The line a use is at. */
+const AT_LINE = /^“[^”]+” at line (\d+) /;
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The schema of `path` (a property, or `list.field`) in `properties`, with the property and field it names. */
 function copySchema(properties: ComponentDefinition['properties'], path: string): { schema?: PropSchema; list: string; field?: string } {
@@ -122,17 +139,18 @@ function copySchema(properties: ComponentDefinition['properties'], path: string)
 const ELEMENT = /^[a-z][a-z0-9-]*$/;
 
 /**
- * Whether a problem the analysis found for `path` proves it is not copy (above), `viaHelper` when a helper reads it.
- * Only an element's own attributes are known to name something: a component's attribute of the same name (an icon's
- * `name`) is its own, read where the component is, so it is a use to review.
+ * Whether a problem the analysis found for `path` proves it is not copy (above). `answer` says whether the use may be
+ * a helper's answer rather than the field. Only an element's own attributes, and those the runtime's link hands to its
+ * element, are known to name something: another component's attribute of the same name (an icon's `name`) is its own,
+ * read where that component is, so it is a use to review.
  */
-function provesConflict(problem: string, path: string, viaHelper: boolean): boolean {
+function provesConflict(problem: string, path: string, answer: (problem: string) => boolean): boolean {
   const raw = RAW_HTML.exec(problem);
-  if (raw) return raw[1] === path;
+  if (raw) return raw[1] === path && !answer(problem);
   const attribute = ATTRIBUTE.exec(problem);
-  if (!attribute || attribute[1] !== path || viaHelper) return false;
+  if (!attribute || attribute[1] !== path || answer(problem)) return false;
   const [, , name, tag, dynamic] = attribute;
-  return (SINKS.has(name.toLowerCase()) && (!!dynamic || ELEMENT.test(tag))) || (name === 'link' && tag === 'SoLink');
+  return (SINKS.has(name.toLowerCase()) && (!!dynamic || ELEMENT.test(tag) || tag === 'SoLink')) || (name === 'link' && tag === 'SoLink');
 }
 
 /**
@@ -155,8 +173,22 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
   } catch (error) {
     return conflict(`${def.componentId}'s Svelte cannot be read: ${(error as Error).message.split('\n')[0]}`);
   }
-  const viaHelper = field !== undefined && read.problems.some((p) => HELPER_READ.exec(p)?.[1] === path);
-  const out = read.problems.map((use) => ({ severity: provesConflict(use, path, viaHelper) ? ('conflict' as const) : ('review' as const), use }));
+  // The helpers that read a list's field: the analysis reads each one's answer where it is called, in the words it
+  // would use for the field itself. So an attribute, or raw markup, whose own expression on that line calls one may be
+  // the answer; any other use, a helper's call elsewhere on the line included, is the field's own.
+  const helpers = read.problems.flatMap((p) => {
+    const m = HELPER_READ.exec(p);
+    return m && m[1] === path ? [escapeRegExp(m[2])] : [];
+  });
+  const lines = def.source.split('\n');
+  const answer = (problem: string) => {
+    if (!helpers.length) return false;
+    const attribute = ATTRIBUTE.exec(problem);
+    const head = attribute ? `(?<![\\w:-])${escapeRegExp(attribute[2])}\\s*=\\s*["']?\\{` : RAW_HTML.test(problem) ? '\\{@html\\s' : undefined;
+    const line = lines[Number(AT_LINE.exec(problem)?.[1]) - 1];
+    return !!head && !!line && helpers.some((helper) => new RegExp(`${head}[^{}]*?(?<![\\w$.])${helper}\\s*\\(`).test(line));
+  };
+  const out = read.problems.map((use) => ({ severity: provesConflict(use, path, answer) ? ('conflict' as const) : ('review' as const), use }));
   // Read whole, as Studio's own test reads it: shown as what it is, and as nothing else.
   if (!out.length && !read.uses.includes(shown)) out.push({ severity: 'review', use: `“${path}” is never shown as ${shown === 'text' ? 'words' : shown === 'rich' ? 'rich text' : 'a picture'}.` });
   const other = read.uses.find((u) => u !== shown && u !== 'presence');
@@ -171,30 +203,46 @@ export function copyFindings(theme: string, components: readonly ComponentDefini
   );
 }
 
+/** Each of `record`'s members as `inputs` gives it, by name in a fixed order, so reordering them changes nothing. */
+const byName = (record: Record<string, PropSchema>) =>
+  Object.fromEntries(
+    Object.keys(record)
+      .sort()
+      .map((k) => [k, schemaInputs(record[k])])
+  );
+
 /** What the analysis reads of a property's schema: its type, an enum's options, rich text's form, a list's feed and fields. */
 function schemaInputs(schema: PropSchema): unknown {
-  if (schema.type === 'enum') return { type: schema.type, options: schema.options.map((o) => o.value) };
+  if (schema.type === 'enum') return { type: schema.type, options: schema.options.map((o) => o.value).sort() };
   if (schema.type === 'richtext') return { type: schema.type, codeForm: schema.codeForm ?? null };
-  if (schema.type === 'list')
-    return { type: schema.type, feed: schema.feed ?? null, fields: Object.fromEntries(Object.entries(schema.fields).map(([k, f]) => [k, schemaInputs(f)])) };
+  if (schema.type === 'list') return { type: schema.type, feed: schema.feed ?? null, fields: byName(schema.fields) };
   return { type: schema.type };
 }
 
+/** A selector on an attribute's value (`[alt="Archived"]`): all a stylesheet can read of words a copy field sets. */
+const VALUE_SELECTOR = /\[[^\]]*=[^\]]*\]/g;
+
 /**
- * The source a review of a component's copy reads: its Svelte without its top-level stylesheet, so restyling it never
- * asks for a review again, and what the analysis reads of its manifest (schemaInputs), as SHA-256 hex.
+ * The source a review of a component's copy reads, as SHA-256 hex: its Svelte without its top-level stylesheet, so
+ * restyling it never asks for a review again, but with the attribute values that stylesheet selects on (a copy field
+ * may set one, an image's alt text, and a rule could then hide or show something by it), and what the analysis reads
+ * of its manifest (schemaInputs).
  */
 export function copySourceDigest(def: Pick<ComponentDefinition, 'source' | 'properties'>): string {
   const source = def.source ?? '';
   let code = source;
+  let selects: string[] = [];
   try {
     const css = (parse(source, { modern: true }) as { css?: { start: number; end: number } | null }).css;
-    if (css) code = source.slice(0, css.start) + source.slice(css.end);
+    if (css) {
+      code = source.slice(0, css.start) + source.slice(css.end);
+      const rules = source.slice(css.start, css.end).replace(/\/\*[\s\S]*?\*\//g, '');
+      selects = [...new Set(rules.match(VALUE_SELECTOR) ?? [])].sort();
+    }
   } catch {
     // Source that does not parse is read whole; the analysis names it as a conflict anyway.
   }
-  const properties = Object.fromEntries(Object.entries(def.properties).map(([k, s]) => [k, schemaInputs(s)]));
-  return sha256Hex(JSON.stringify({ code, properties }));
+  return sha256Hex(JSON.stringify({ code, selects, properties: byName(def.properties) }));
 }
 
 const SHA256 = /^[0-9a-f]{64}$/;
@@ -202,28 +250,19 @@ const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v =
 
 /** A theme's recorded reviews as committed, refused when they are not exactly that shape. */
 export function parseCopyReview(value: unknown, where: string): CopyReview {
-  if (!isRecord(value)) throw new Error(`${where} must be an object of component IDs, each with its source and the fields reviewed or pending.`);
+  if (!isRecord(value)) throw new Error(`${where} must be an object of component IDs, each with its source and the fields reviewed.`);
   for (const [id, entry] of Object.entries(value)) {
     const bad = (why: string): never => {
       throw new Error(`${where}: ${id} ${why}`);
     };
     if (!isRecord(entry)) bad('is not an object.');
     const e = entry as Record<string, unknown>;
-    const extra = Object.keys(e).filter((k) => !['source', 'reviewed', 'pending'].includes(k));
-    if (extra.length) bad(`has ${extra.map((k) => `“${k}”`).join(', ')}: an entry holds only its source, reviewed and pending.`);
+    const extra = Object.keys(e).filter((k) => k !== 'source' && k !== 'reviewed');
+    if (extra.length) bad(`has ${extra.map((k) => `“${k}”`).join(', ')}: an entry holds only its source and the fields reviewed.`);
     if (typeof e.source !== 'string' || !SHA256.test(e.source)) bad('has no source: the SHA-256 digest npm run copy-check prints for it.');
-    if (e.reviewed !== undefined) {
-      if (!isRecord(e.reviewed)) bad('has reviewed fields that are not an object of fields and reasons.');
-      for (const [field, why] of Object.entries(e.reviewed as Record<string, unknown>))
-        if (typeof why !== 'string' || !why.trim()) bad(`records ${field} as reviewed without saying why it is copy all the same.`);
-    }
-    if (e.pending !== undefined && (!Array.isArray(e.pending) || !e.pending.every((f) => typeof f === 'string')))
-      bad('has pending fields that are not a list of fields.');
-    const pending = (e.pending as string[] | undefined) ?? [];
-    const reviewed = Object.keys((e.reviewed as Record<string, unknown> | undefined) ?? {});
-    if (!pending.length && !reviewed.length) bad('records no field.');
-    const twice = pending.filter((f, i) => pending.indexOf(f) !== i || reviewed.includes(f));
-    if (twice.length) bad(`records ${[...new Set(twice)].join(', ')} twice.`);
+    if (!isRecord(e.reviewed) || !Object.keys(e.reviewed).length) bad('records no field as reviewed.');
+    for (const [field, why] of Object.entries(e.reviewed as Record<string, unknown>))
+      if (typeof why !== 'string' || !why.trim()) bad(`records ${field} as reviewed without saying why it is copy all the same.`);
   }
   return value as CopyReview;
 }
@@ -260,8 +299,13 @@ export interface CopyReport {
   sources: Record<string, string>;
 }
 
-/** Read `components` (one theme's) against its recorded reviews. */
-export function copyReport(theme: string, components: readonly ComponentDefinition[], review: CopyReview): CopyReport {
+/** Read `components` (one theme's) against its recorded reviews, and the first report's unread fields (`pending`). */
+export function copyReport(
+  theme: string,
+  components: readonly ComponentDefinition[],
+  review: CopyReview,
+  pending: ReadonlySet<string> = PENDING
+): CopyReport {
   const findings = copyFindings(theme, components);
   const conflicts = findings.filter((f) => f.severity === 'conflict');
   const sources: Record<string, string> = {};
@@ -271,9 +315,15 @@ export function copyReport(theme: string, components: readonly ComponentDefiniti
     const def = components.find((c) => c.componentId === f.component)!;
     const source = (sources[f.component] ??= copySourceDigest(def));
     const entry = Object.hasOwn(review, f.component) ? review[f.component] : undefined;
-    const reason = entry?.reviewed && Object.hasOwn(entry.reviewed, f.field) ? entry.reviewed[f.field] : undefined;
-    const recorded = reason !== undefined || !!entry?.pending?.includes(f.field);
-    const standing: ReviewStanding = !recorded ? 'unrecorded' : entry!.source !== source ? 'changed' : reason !== undefined ? 'reviewed' : 'pending';
+    const reason = entry && Object.hasOwn(entry.reviewed, f.field) ? entry.reviewed[f.field] : undefined;
+    const standing: ReviewStanding =
+      reason !== undefined && entry!.source === source
+        ? 'reviewed'
+        : pending.has(pendingKey(theme, f.component, f.field, source))
+          ? 'pending'
+          : reason !== undefined
+            ? 'changed'
+            : 'unrecorded';
     reviews.push({ ...f, standing, ...(reason !== undefined ? { reason } : {}) });
   }
   const stale: string[] = [];
@@ -283,11 +333,30 @@ export function copyReport(theme: string, components: readonly ComponentDefiniti
       stale.push(`${theme} / ${component}: recorded in ${copyReviewFile(theme)}, but the theme has no such component.`);
       continue;
     }
-    for (const field of [...Object.keys(entry.reviewed ?? {}), ...(entry.pending ?? [])])
+    for (const field of Object.keys(entry.reviewed))
       if (!toReview.has(`${component}\n${field}`))
         stale.push(`${theme} / ${component} / ${field}: recorded in ${copyReviewFile(theme)}, but nothing in it is left to review: take it out.`);
   }
   return { theme, conflicts, reviews, stale, sources };
+}
+
+/**
+ * The entry to record in copy-review.json for `component` once its uses are read: its source as it is, each review
+ * that still holds in it, kept, and each field with a use nobody has read in it, with an empty reason to write. What
+ * an earlier review of a field said is given apart (`before`), for it is to be read again, not copied. A pending field
+ * needs no entry while it is pending.
+ */
+export function entryToRecord(report: CopyReport, component: string): { entry: CopyReviewEntry; before: Record<string, string> } {
+  const uses = report.reviews.filter((r) => r.component === component);
+  const reviewed: Record<string, string> = {};
+  const before: Record<string, string> = {};
+  for (const field of new Set(uses.map((r) => r.field))) {
+    const use = uses.find((r) => r.field === field)!;
+    if (use.standing === 'pending') continue;
+    reviewed[field] = use.standing === 'reviewed' ? use.reason! : '';
+    if (use.standing === 'changed') before[field] = use.reason!;
+  }
+  return { entry: { source: report.sources[component], reviewed }, before };
 }
 
 /** One line for a finding: `theme / component / field: use`. */
@@ -306,7 +375,7 @@ export function copyReviewProblems(report: CopyReport): string[] {
         `${findingLine(r)} ${
           r.standing === 'changed'
             ? `The component's source has changed since its copy was recorded in ${copyReviewFile(r.theme)}: read it again.`
-            : `Nothing in ${copyReviewFile(r.theme)} records it as reviewed.`
+            : `Nothing in ${copyReviewFile(r.theme)} records it as reviewed in the component's source as it is.`
         }`
     ),
     ...report.stale

@@ -143,10 +143,15 @@ describe('a signed release', () => {
     await expect(checkedManifests(passes, baseline(changed), copy)).rejects.toThrow(/^pass 1: .*hero\.split changed its shipped since it was reviewed/);
     const { 'logos.strip': _, ...older } = reviewed;
     await expect(checkedManifests(passes, baseline(older), copy)).rejects.toThrow(/logos\.strip is attested as ticker, and the baseline holds no review of it/);
-    // So does copy a component declares that the release's own Svelte uses in a way nobody has recorded as read.
-    const { 'hero.split': __, ...unread } = copy;
-    await expect(checkedManifests(passes, attestations, unread)).rejects.toThrow(
-      /^pass 1: its copy fields are not what its components show as copy:\n {4}foundation \/ hero\.split \/ heading: .*Nothing in themes\/foundation\/copy-review\.json records it as reviewed\./
+    // So does a pass whose own manifest declares as copy what its Svelte does not show as copy: each pass's signed
+    // bytes are what is read, not the checkout's.
+    const declared = temp('so-sopack-copy-');
+    const parsed = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as { components: Array<{ componentId: string; copyFields?: string[] }> };
+    parsed.components.find((c) => c.componentId === 'faq.list')!.copyFields!.push('startOpen');
+    const bytes = Buffer.from(JSON.stringify(parsed));
+    writeFileSync(join(declared, PACK_MANIFEST), bytes);
+    await expect(checkedManifests([...passes, { dir: declared, digest: createHash('sha256').update(bytes).digest('hex') }], attestations, copy)).rejects.toThrow(
+      /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ faq\.list \/ startOpen: .* A copy field never does this/
     );
     // So does a second pass that differs from the first, however its digest was recorded.
     await expect(checkedManifests([...passes, { dir, digest: '0'.repeat(64) }], attestations, copy)).rejects.toThrow(/pass 2's release changed after it was built/);
