@@ -1,6 +1,7 @@
 <script>
-	/** A picture at its natural ratio, with a numbered key. All notes print together and remain available without scripts. */
-	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
+	/** A picture at its natural ratio, numbered, with the numbers' titles listed beside it: a number on the picture or its
+	    title opens that note. All notes print together and remain available without scripts. */
+	import { activeItem, has, itemKey } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -32,9 +33,10 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const points = $derived((notes ?? []).filter((item) => has(item.title)));
 	const interactive = $derived(has(image) && points.length > 1);
-	const tabId = (item) => `${uid}-point-${itemKey(item.id)}`;
 	const panelId = (item) => `${uid}-note-${itemKey(item.id)}`;
 	let chosen = $state(null);
+	// The note under the pointer, so its number on the picture and in the list answer together.
+	let pointed = $state(null);
 	const open = $derived(activeItem(points, chosen, Math.max(0, startNote - 1)));
 
 	// Test the actual touch targets, including where a number pulls in from an edge.
@@ -77,22 +79,21 @@
 								{/if}
 							</div>
 							{#if interactive}
-								<div class="guide__numbers so-tablist" role="tablist" aria-label={has(controlsLabel) ? controlsLabel : points[0].title}>
+								<div class="guide__numbers so-tablist" role="group" aria-label={has(controlsLabel) ? controlsLabel : points[0].title}>
 									{#each points as item, i (item.id)}
 										<button
 											type="button"
-											role="tab"
 											class="guide__pin"
-											id={tabId(item)}
-											aria-selected={open === item.id}
-											aria-controls={panelId(item)}
 											aria-label={`${i + 1}. ${item.title}`}
-											tabindex={open === item.id ? 0 : -1}
+											aria-expanded={open === item.id}
+											aria-controls={panelId(item)}
+											data-pointed={pointed === item.id || undefined}
 											style:--pin-x={item.x + '%'}
 											style:--pin-y={item.y + '%'}
 											onclick={() => (chosen = item.id)}
-											onkeydown={tabKey}
-										>{i + 1}</button>
+											onmouseenter={() => (pointed = item.id)}
+											onmouseleave={() => (pointed = null)}
+										><span class="guide__number">{i + 1}</span></button>
 									{/each}
 								</div>
 							{/if}
@@ -103,20 +104,35 @@
 				{#if points.length}
 					<div class={['guide__notebook', so_o?.notebook]}>
 						{#each points as item, i (item.id)}
-							<!-- svelte-ignore a11y_no_noninteractive_tabindex (Only a tabpanel is a focus stop, and only when it has a tab.) -->
-							<div
-								class={['guide__note', interactive && open !== item.id && 'so-state-off', so_o?.note, so_oi?.[item.id]?.note]}
-								id={panelId(item)}
-								role={interactive ? 'tabpanel' : undefined}
-								aria-labelledby={interactive ? tabId(item) : undefined}
-								tabindex={interactive ? 0 : undefined}
-							>
-								<span class="guide__number" aria-hidden="true" dir="ltr">{i + 1} / {points.length}</span>
-								<svelte:element this={itemHeading} class={['guide__title', so_o?.title, so_oi?.[item.id]?.title]} data-so-text={so_text?.('notes.title', item.id)}>{item.title}</svelte:element>
-								{#if has(item.description)}<p class={['guide__description', so_o?.description, so_oi?.[item.id]?.description]} data-so-text={so_text?.('notes.description', item.id)}>{item.description}</p>{/if}
-								{#if has(item.actionLabel) && (has(item.actionLink) || so_editing)}
-									<SoLink link={item.actionLink} appearance="text" class={['guide__action', so_o?.action, so_oi?.[item.id]?.action]} data-so-text={so_text?.('notes.actionLabel', item.id)}>{item.actionLabel}</SoLink>
-								{/if}
+							<div class={['guide__note', interactive && open === item.id && 'guide__note--open', so_o?.note, so_oi?.[item.id]?.note]}>
+								<svelte:element this={itemHeading} class={['guide__title', so_o?.title, so_oi?.[item.id]?.title]}>
+									{#if interactive}
+										<button
+											type="button"
+											class="guide__choice"
+											aria-expanded={open === item.id}
+											aria-controls={panelId(item)}
+											data-pointed={pointed === item.id || undefined}
+											onclick={() => (chosen = item.id)}
+											onmouseenter={() => (pointed = item.id)}
+											onmouseleave={() => (pointed = null)}
+										>
+											<span class="guide__number" aria-hidden="true">{i + 1}</span>
+											<span data-so-text={so_text?.('notes.title', item.id)}>{item.title}</span>
+										</button>
+									{:else}
+										<span class="guide__choice">
+											<span class="guide__number" aria-hidden="true">{i + 1}</span>
+											<span data-so-text={so_text?.('notes.title', item.id)}>{item.title}</span>
+										</span>
+									{/if}
+								</svelte:element>
+								<div class={['guide__words', interactive && open !== item.id && 'so-state-off']} id={panelId(item)}>
+									{#if has(item.description)}<p class={['guide__description', so_o?.description, so_oi?.[item.id]?.description]} data-so-text={so_text?.('notes.description', item.id)}>{item.description}</p>{/if}
+									{#if has(item.actionLabel) && (has(item.actionLink) || so_editing)}
+										<SoLink link={item.actionLink} appearance="text" class={['guide__action', so_o?.action, so_oi?.[item.id]?.action]} data-so-text={so_text?.('notes.actionLabel', item.id)}>{item.actionLabel}</SoLink>
+									{/if}
+								</div>
 							</div>
 						{/each}
 					</div>
@@ -223,6 +239,7 @@
 	.guide__stage {
 		position: relative;
 		isolation: isolate;
+		container: guide-stage / inline-size;
 	}
 	.guide__frame {
 		position: relative;
@@ -246,26 +263,50 @@
 		margin: 0;
 		pointer-events: none;
 	}
+	/* The button is a touch target; the number inside it is what shows. */
 	.guide__pin {
 		display: grid;
 		place-content: center;
 		flex: none;
 		width: 44px;
 		height: 44px;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-small-size);
-		white-space: nowrap;
-		font-weight: var(--so-text-h3-weight);
-		font-variant-numeric: tabular-nums;
-		line-height: 1;
-		border-radius: var(--so-radius-pill);
 		padding: 0;
+		border: 0;
+		border-radius: var(--so-radius-pill);
+		background: none;
 		cursor: pointer;
 		pointer-events: auto;
+	}
+	/* One number, drawn the same on the picture and beside its title. */
+	.guide__number {
+		display: grid;
+		place-content: center;
+		flex: none;
+		width: 32px;
+		height: 32px;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-h3-weight);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0;
+		line-height: 1;
+		white-space: nowrap;
+		border: 1px solid currentColor;
+		border-radius: var(--so-radius-pill);
 		background: var(--so-color-background);
-		border: 1px solid var(--so-color-text);
 		color: var(--so-color-text);
-		box-shadow: 0 0 0 1px var(--so-color-background);
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	/* On the picture a ring of the ground keeps it clear of light and dark alike. */
+	:where(.guide__pin) .guide__number {
+		box-shadow: 0 0 0 2px var(--so-color-background);
+	}
+	@container guide-stage (min-width: 30rem) {
+		:where(.guide__pin) .guide__number {
+			width: 40px;
+			height: 40px;
+			font-size: var(--so-text-body-size);
+		}
 	}
 	/* The marker belongs to the image. Only the row of buttons follows the
 	   reading direction. Keep each ring inside the photograph. */
@@ -276,22 +317,21 @@
 		top: clamp(28px, var(--pin-y), 100% - 28px);
 		translate: -50% -50%;
 	}
-	.guide__pin:where([aria-selected='true']) {
+	@media (hover: hover) {
+		:where([data-pointed]) .guide__number {
+			border-color: var(--so-color-brand);
+			background: color-mix(in srgb, var(--so-color-brand) 22%, var(--so-color-background));
+		}
+	}
+	:where(.guide__pin, .guide__choice):where([aria-expanded='true']) .guide__number {
+		border-color: var(--so-color-brand);
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
-		border-color: var(--so-color-on-brand);
-		box-shadow: 0 0 0 2px var(--so-color-brand), 0 0 0 3px var(--so-color-on-brand);
 	}
 	.guide__pin:where(:focus-visible) {
 		outline: 3px solid var(--so-color-text);
 		outline-offset: 2px;
 		box-shadow: 0 0 0 6px var(--so-color-background);
-	}
-	@media (hover: hover) {
-		.guide__pin:where(:hover) {
-			text-decoration: underline;
-			text-underline-offset: 0.18em;
-		}
 	}
 	.guide__point {
 		position: absolute;
@@ -328,31 +368,19 @@
 		width: 100%;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-lg);
 	}
 	.guide__notebook:where(:only-child) {
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+		column-gap: var(--so-space-lg);
 	}
+	/* The words line up under the title, past the number. */
 	.guide__note {
+		--guide-inset: calc(32px + var(--so-space-sm));
 		display: flex;
 		flex-direction: column;
-		align-items: start;
-		gap: var(--so-space-sm);
-		padding-block: var(--so-space-lg);
+		padding-block: var(--so-space-sm);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 		break-inside: avoid;
-	}
-	/* Notes shown one at a time have none after them: the section's own room ends the list. */
-	.guide__note:where([role='tabpanel'], :last-child) {
-		padding-block-end: 0;
-	}
-	.guide__number {
-		font-variant-numeric: tabular-nums;
-		font-weight: var(--so-text-eyebrow-weight);
-		color: var(--so-color-brand);
-	}
-	:where(.guide--tone-inverse) .guide__number {
-		color: var(--so-color-accent);
 	}
 	.guide__title {
 		font-family: var(--so-text-h3-family);
@@ -361,6 +389,44 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
+	}
+	.guide__choice {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-align: start;
+		text-transform: inherit;
+	}
+	.guide__choice:where(button) {
+		cursor: pointer;
+	}
+	.guide__choice:where(button:focus-visible) {
+		outline: 3px solid currentColor;
+		outline-offset: 2px;
+	}
+	.guide__words {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+		padding-inline-start: var(--guide-inset);
+		padding-block-end: var(--so-space-sm);
+	}
+	/* The section's own room ends the list. */
+	.guide__note:where(:last-child),
+	:where(.guide__note:last-child) .guide__words {
+		padding-block-end: 0;
+	}
+	.guide__words:where(:empty) {
+		display: none;
 	}
 	.guide__description {
 		max-width: 54ch;
@@ -371,9 +437,8 @@
 		max-width: 100%;
 	}
 	@media (forced-colors: active) {
-		.guide__pin:where([aria-selected='true']) {
+		:where(.guide__pin, .guide__choice):where([aria-expanded='true']) .guide__number {
 			border: 3px solid Highlight;
-			text-decoration: underline;
 		}
 		.guide__point {
 			border-color: Highlight;

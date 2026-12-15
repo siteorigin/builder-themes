@@ -66,7 +66,7 @@ export const floorPlan = (b: ContentBuilder) => [b.place('layout.split', {}, {
   slots: {
     primary: [
       b.text('house-type', 'p', 'Whole house design', { name: 'Service', styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } } }),
-      b.text('house-title', 'h1', 'Start with the doors', { name: 'Title', styles: { base: { textStyle: tok('text.display'), maxWidth: '10em' } } }),
+      b.text('house-title', 'h1', 'Start with the doors', { name: 'Title', styles: { base: { textStyle: tok('text.h1'), maxWidth: '10em' } } }),
       b.text('house-text', 'p', 'Stand in the hall with two bags of groceries. Where do you put them down to take off your shoes? That’s how we find a place for a bench.', {
         name: 'Introduction', styles: { base: { textStyle: tok('text.lead'), maxWidth: '27em' } }
       }),

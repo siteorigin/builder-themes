@@ -208,7 +208,7 @@
 	@media screen {
 		:where(:global(.so-js)) .checklist__tools {
 			display: flex;
-			align-items: center;
+			align-items: baseline;
 			flex-wrap: wrap;
 			gap: var(--so-space-xs) var(--so-space-lg);
 			padding-block-start: var(--so-space-md);
@@ -242,6 +242,8 @@
 	.checklist__reset {
 		min-height: 44px;
 		max-width: 100%;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}

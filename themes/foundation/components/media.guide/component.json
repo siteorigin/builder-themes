@@ -2,7 +2,7 @@
 	"componentId": "media.guide",
 	"contractVersion": 1,
 	"name": "Picture notes",
-	"description": "Mark details in a photograph, plan or illustration. Each number opens a note with an optional link. The picture keeps its original proportions so the numbers stay in place.",
+	"description": "Mark details in a photograph, plan or illustration. Their titles are listed beside it, and a number on the picture or its title opens the note. The picture keeps its original proportions so the numbers stay in place.",
 	"category": "media",
 	"tags": [
 		"interactive",
@@ -516,32 +516,39 @@
 															"itemHeading": true
 														},
 														{
-															"kind": "text",
-															"id": "description",
-															"tag": "p",
-															"text": {
-																"$item": "description"
-															}
-														},
-														{
-															"kind": "link",
-															"id": "action",
-															"label": {
-																"$item": "actionLabel"
-															},
-															"link": {
-																"$item": "actionLink"
-															},
-															"appearance": "text",
-															"when": {
-																"$item": "actionLink"
-															}
+															"kind": "element",
+															"id": "md-words",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "description",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "action",
+																	"label": {
+																		"$item": "actionLabel"
+																	},
+																	"link": {
+																		"$item": "actionLink"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "actionLink"
+																	}
+																}
+															],
+															"shownWhenChosen": true
 														}
 													],
 													"when": {
 														"$item": "title"
-													},
-													"shownWhenChosen": true
+													}
 												}
 											]
 										}

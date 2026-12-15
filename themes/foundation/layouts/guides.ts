@@ -106,7 +106,7 @@ export const visitList = (b: ContentBuilder) => b.place('layout.split', {}, {
     ]
   },
   overrides: {
-    container: { base: { 'var:primaryShare': 7, align: 'stretch' } },
+    container: { base: { 'var:primaryShare': 6, align: 'stretch', columnGap: tok('space.2xl') }, tablet: { columnGap: tok('space.xl') } },
     secondary: { base: { gap: tok('space.xl') } }
   }
 });

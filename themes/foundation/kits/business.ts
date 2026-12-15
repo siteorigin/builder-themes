@@ -28,6 +28,9 @@ const PLAIN_PICTURE = { width: 'fill', minHeight: '0px', aspectRatio: '5/4', obj
 /** A strip of the card turned over along the top, its other side the brand's, cut off at a slant at its far end. */
 const FOLD = 'background-image: linear-gradient(to bottom right, var(--so-color-inverse) 50%, transparent 50%), linear-gradient(var(--so-color-inverse), var(--so-color-inverse)); background-repeat: no-repeat; background-size: 1.75rem 1.75rem, calc(100% - 1.75rem) 1.75rem; background-position: 100% 0, 0 0';
 
+/** D4: the pages under Home open one step below it. */
+const OPENING_HEADING = { base: { textStyle: tok('text.h1') } } as const;
+
 /** The line under a page's opening heading, as far below it as on Home. */
 const OPENING_LEAD = { base: { paddingBlockStart: tok('space.xs') } } as const;
 
@@ -149,7 +152,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           // D1 Rhythm: an opening on the header's own ground starts by an opening's room, as Home's words do.
           root: { base: { paddingBlockStart: tok('space.hero') } },
           lead: OPENING_LEAD,
-          heading: { base: { textStyle: tok('text.display') } },
+          heading: OPENING_HEADING,
           frame: { base: { radius: '0px' } }
         } }),
         visitList(b),
@@ -175,7 +178,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           shape: 'landscape'
         }, { variant: { layout: 'split', tone: 'inverse' }, overrides: {
           lead: OPENING_LEAD,
-          heading: { base: { textStyle: tok('text.display') } },
+          heading: OPENING_HEADING,
           frame: { base: { radius: '0px' } }
         } }),
         roomTimetable(b),
@@ -222,6 +225,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           caption: ''
         }, { variant: { frame: 'edge' }, overrides: {
           root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg') } },
+          heading: OPENING_HEADING,
           container: { base: { rowGap: tok('space.lg') } }
         } }),
         // Who is who, said as the picture shows them, and what came of it: a strip of wall cut short and pieced out with tape.
