@@ -336,13 +336,9 @@
 		letter-spacing: var(--so-text-small-tracking);
 		overflow-wrap: anywhere;
 	}
-	/* The current page's link is set in the footer's full ink and the label face's heavier weight, not underlined:
-	 * the section row's underline is the only one outside prose (REVIEW.md D9). Under the pointer and pressed a link
-	 * turns red alone (the base stylesheet's plain-link rules, with --so-surface-link-hover above). */
-	:where(.footer__inner) :global(.footer__link:where([aria-current='page'])) {
-		color: inherit;
-		font-weight: var(--so-text-eyebrow-weight);
-	}
+	/* The current page's link looks like any other: the masthead marks the page, and aria-current still names it. Under
+	 * the pointer and pressed a link turns red alone (the base stylesheet's plain-link rules, with
+	 * --so-surface-link-hover above). */
 
 	/* Keep a wide wordmark whole. A long title can start a fresh line below the mark. */
 	.footer__mark {
