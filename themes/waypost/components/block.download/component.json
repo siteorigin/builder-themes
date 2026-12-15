@@ -69,8 +69,8 @@
 				"format": {
 					"type": "string",
 					"label": "Format",
-					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP.",
+					"default": "",
+					"description": "The file’s format, such as PDF, DOCX or ZIP. Leave empty to show none.",
 					"maxLength": 24
 				},
 				"size": {

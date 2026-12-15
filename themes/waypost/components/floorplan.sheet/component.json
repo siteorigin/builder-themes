@@ -584,12 +584,14 @@
 				"items": [
 					{
 						"label": "Quay One",
-						"caption": "One bedroom, 54 m²",
+						"area": "54 m²",
+						"caption": "One bedroom and a balcony.",
 						"downloadLabel": "Download the plan (PDF)"
 					},
 					{
 						"label": "Quay Two",
-						"caption": "Two bedrooms, 71 m²",
+						"area": "76 m²",
+						"caption": "Two bedrooms and a balcony.",
 						"downloadLabel": "Download the plan (PDF)"
 					}
 				]

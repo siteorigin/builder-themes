@@ -35,6 +35,25 @@ export const pictureList = (label: string) => ({
   max: 24
 });
 
+/**
+ * Floorplans: a list of pictures whose rows also carry the area each drawing shows and the reference enlarged details
+ * name it by. Every kit's plans have both, so either layout that shows plans reads any kit's. A detail finds its drawing by that reference, never by its place in the list,
+ * so moving or removing a plan leaves every other plan's details where they were.
+ */
+export const planList = (label: string) => {
+  const list = pictureList(label);
+  return {
+    ...list,
+    itemLabel: 'Plan',
+    fields: {
+      ...list.fields,
+      caption: text('Name', { description: 'The plan’s name, such as Ground floor.' }),
+      area: text('Floor area', { maxLength: 44, description: 'The area this drawing shows, with its units, such as 82 m². Leave empty when the plan has no area of its own.' }),
+      reference: text('Reference', { maxLength: 24, description: 'A short name for this drawing that its enlarged details give, such as A or Ground. Keep it when you move the plan or change its picture; give a new drawing a reference of its own. Only a page with enlarged details uses it.' })
+    }
+  };
+};
+
 /** The fields every listing collection has, then the kit's own. */
 export function listingFields(extra: Fields = {}): NonNullable<Fields> {
   return {

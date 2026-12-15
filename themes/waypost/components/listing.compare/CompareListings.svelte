@@ -180,7 +180,8 @@
 								{/if}
 								{#if has(image)}
 									<figure class={['register__figure', pictures === 'plans' && 'register__figure--plan', so_o?.figure, so_oi?.[item.id]?.figure]}>
-										<SoAction mode={shown && openPictures ? 'image' : 'none'} image={{ ...image, fallbackAlt: item.title }} group={[uid, 'listings']}>
+										<!-- A plan opens under its listing's name, never a replaced picture's old description. -->
+										<SoAction mode={shown && openPictures ? 'image' : 'none'} image={pictures === 'plans' && has(item.title) ? { ...image, alt: item.title, decorative: false } : { ...image, fallbackAlt: item.title }} group={[uid, 'listings']}>
 											<div class={['register__frame', pictures === 'plans' && 'register__frame--plan']}>
 												<SoImage image={image} fallbackAlt={item.title} sizes="auto, 100vw" class={['register__image', so_o?.image, so_oi?.[item.id]?.image]} />
 											</div>

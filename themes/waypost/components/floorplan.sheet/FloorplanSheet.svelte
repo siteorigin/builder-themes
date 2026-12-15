@@ -57,6 +57,8 @@
 	const tabId = (plan) => `${uid}-tab-${itemKey(plan.id)}`;
 	const panelId = (plan) => `${uid}-panel-${itemKey(plan.id)}`;
 	const label = (plan, i) => (has(plan.label) ? plan.label : `Plan ${i + 1}`);
+	/** An opened drawing is named for its plan and area, as its title block is, whatever its picture was described as before. */
+	const viewed = (plan, i) => ({ ...plan.image, alt: has(plan.area) ? `${label(plan, i)}, ${plan.area}` : label(plan, i), decorative: false });
 
 	/**
 	 * The name each plan's picture is saved under, by plan ID: its home and plan (quay-two-one-floor.webp), in the
@@ -159,7 +161,7 @@
 							>
 								<figure class={['floorplan__figure', so_o?.figure, so_oi?.[plan.id]?.figure]}>
 									{#if has(plan.image)}
-										<SoAction mode={openPlans ? 'image' : 'none'} image={{ ...plan.image, fallbackAlt: label(plan, i) }} group={[uid, 'plans']}>
+										<SoAction mode={openPlans ? 'image' : 'none'} image={viewed(plan, i)} group={[uid, 'plans']}>
 											<div class={['floorplan__plate', so_o?.plate, so_oi?.[plan.id]?.plate]}>
 												<SoImage
 													image={plan.image}

@@ -64,6 +64,8 @@
 	const panelId = (home) => `${uid}-panel-${itemKey(home.id)}`;
 	const name = (home, i) => has(home.name) ? home.name : `Home ${i + 1}`;
 	const printed = (home, i) => has(home.size) ? `${name(home, i)} · ${home.size}` : name(home, i);
+	/** The opened drawing is named for its home and size, as its tab is, whatever the picture was described as before. */
+	const viewed = (home, i) => ({ ...home.plan, alt: has(home.size) ? `${name(home, i)}, ${home.size}` : name(home, i), decorative: false });
 	/** Four names share a row; more, or a long one, take rows of fewer. */
 	const across = $derived(drawn.some((home) => String(home.name ?? '').length > 16) ? 2 : drawn.length > 4 ? 3 : drawn.length);
 	// Edit keeps an unfinished button selectable. A visitor gets no empty action row.
@@ -124,7 +126,7 @@
 									tabindex={drawn.length > 1 && !openFullSize && !linked ? 0 : undefined}
 									data-tab-label={drawn.length > 1 ? printed(home, i) : undefined}
 								>
-									<SoAction mode={openFullSize ? 'image' : 'none'} image={home.plan} group={[uid, 'plans']}>
+									<SoAction mode={openFullSize ? 'image' : 'none'} image={viewed(home, i)} group={[uid, 'plans']}>
 										<div class="plans__drawing" style:--plans-width={`${proportion(home) * 100}%`}>
 											<SoImage
 												image={home.plan}

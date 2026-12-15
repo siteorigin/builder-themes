@@ -1,0 +1,382 @@
+/**
+ * Waypost's plans after the owner edits #299 names: a drawing changed, its area given, plans moved and removed, the
+ * sheet switched between tabs, comparison and stack, and its heading column narrowed on desktop. Through all of it each
+ * drawing keeps its own name, area, enlarged details, full-size view and download, on Waypost's site and on another
+ * theme's.
+ *
+ * Every edit goes through Studio's operations and the project is reloaded from its saved JSON before it is drawn. Each
+ * check reads one drawing's own markup (its paper, panel or row), so a name, file or detail that moved to another
+ * drawing fails it.
+ */
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { listThemes, registerPacks } from '@catalogue/index';
+import { renderSitePages } from '@builder-scripts/packs/previews';
+import { generateProject } from '@generator/index';
+import { applyOperations } from '@pipeline/apply';
+import { validateState } from '@pipeline/validate';
+import type { EditOperation } from '@shared/ops';
+import type { ProjectState } from '@shared/types';
+import { THEMES } from '@themes/index';
+import { packOf } from '../shared/release';
+import { componentProject, renderCases, starterProject, type Case } from '../scripts/capture-project';
+
+const root = process.cwd();
+const previous = listThemes();
+const pack = (id: string) => packOf(THEMES.find((t) => t.id === id)!, root).pack;
+const waypost = pack('waypost');
+
+beforeAll(() => registerPacks([waypost, pack('broadsheet')]));
+afterAll(() => registerPacks(previous));
+
+type Row = Record<string, unknown> & { id: string };
+type Picture = { assetId: string; alt?: string };
+
+/** The project as Studio saves it and opens it again. */
+const reopened = (state: ProjectState): ProjectState => JSON.parse(JSON.stringify(state));
+const errors = (state: ProjectState) => validateState(state).filter((d) => d.severity === 'error').map((d) => `${d.code} ${d.message}`);
+
+function edit(state: ProjectState, ops: EditOperation[]): ProjectState {
+  // A refused operation throws, so a batch that applies here was accepted whole.
+  return reopened(applyOperations(state, ops).state);
+}
+
+/** Each case's whole page, drawn once. */
+async function drawn(state: ProjectState, cases: Case[]): Promise<string[]> {
+  const rendered = await renderCases({ state, cases });
+  try {
+    return cases.map((_, i) => rendered.html(i));
+  } finally {
+    rendered.dispose();
+  }
+}
+
+/** Where a published page shows a picture: the asset's file, from the site's root. */
+const urlOf = (state: ProjectState, image: unknown) => `/${state.assets.assets[(image as Picture).assetId].file.replace(/^static\//, '')}`;
+const rowsOf = (state: ProjectState, pageId: string, nodeId: string, prop: string) =>
+  (state.pages[pageId].nodes[nodeId] as unknown as { props: Record<string, Row[]> }).props[prop];
+
+// What the page shows, without its stylesheets (whose selectors name the same classes).
+const body = (html: string) => html.replace(/<style\b[\s\S]*?<\/style>/g, '').replace(/<script\b[\s\S]*?<\/script>/g, '');
+const decode = (s: string) =>
+  s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&');
+const attr = (tag: string, name: string) => {
+  const m = new RegExp(`\\s${name}="([^"]*)"`).exec(tag);
+  return m ? decode(m[1]) : undefined;
+};
+const has = (cls: string) => `\\sclass="(?:[^"]*\\s)?${cls}(?:\\s[^"]*)?"`;
+/** Every opening tag of `name` in `html` that carries the class `cls`. */
+const tags = (html: string, name: string, cls?: string) =>
+  [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'g'))].map(([t]) => t).filter((t) => !cls || new RegExp(has(cls)).test(t));
+/** The text inside each element with the class `cls` (whose content holds no element of the same tag). */
+const texts = (html: string, cls: string) =>
+  [...html.matchAll(new RegExp(`<([a-z0-9]+)\\b[^>]*${has(cls)}[^>]*>([\\s\\S]*?)</\\1>`, 'g'))].map((m) => decode(m[2].replace(/<[^>]*>/g, '')).trim());
+const textOf = (html: string, cls: string) => texts(html, cls)[0];
+/** The markup from each element with the class `cls` to the next, or to the first of `ends`. */
+function pieces(html: string, cls: string, ends: string[] = []): string[] {
+  return html
+    .split(new RegExp(`(?=<[a-z]+\\b[^>]*${has(cls)})`))
+    .slice(1)
+    .map((piece) => ends.reduce((p, end) => p.split(new RegExp(`(?=<[a-z]+\\b[^>]*${has(end)})`))[0], piece));
+}
+/** The image link that opens a drawing full size: the file it opens and what the viewer calls it. */
+const opener = (html: string) => {
+  const links = tags(html, 'a', 'so-action--image');
+  expect(links).toHaveLength(1);
+  return { opens: attr(links[0], 'href'), named: attr(links[0], 'data-alt') };
+};
+
+/** Each drawing of a home's own page, read from its own paper. */
+function papers(html: string) {
+  return pieces(body(html), 'unit__paper', ['unit__decision', 'unit__account', 'unit__stray']).map((paper) => {
+    const [drawing] = tags(paper, 'img', 'unit__plan');
+    const [download] = tags(paper, 'a', 'unit__download');
+    return {
+      name: textOf(paper, 'unit__name')?.replace(textOf(paper, 'unit__plan-area') ?? '\u0000', '').trim(),
+      area: textOf(paper, 'unit__plan-area'),
+      drawing: attr(drawing, 'src'),
+      alt: attr(drawing, 'alt'),
+      ...opener(paper),
+      download: download && { href: attr(download, 'href'), file: attr(download, 'download') },
+      details: pieces(paper, 'unit__detail').map((detail) => ({
+        title: textOf(detail, 'unit__subject'),
+        crop: /--unit-x:\s*([\d.]+);\s*--unit-y:\s*([\d.]+);\s*--unit-w:\s*([\d.]+);\s*--unit-h:\s*([\d.]+)/.exec(attr(tags(detail, 'div', 'unit__detail')[0], 'style') ?? '')?.slice(1).map(Number),
+        enlarges: tags(detail, 'img', 'unit__enlargement').map((t) => attr(t, 'src'))
+      }))
+    };
+  });
+}
+
+/** Each plan of a floorplan sheet, read from its own panel. */
+function panels(html: string) {
+  return pieces(body(html), 'floorplan__panel', ['floorplan__note']).map((panel) => {
+    const [drawing] = tags(panel, 'img', 'floorplan__image');
+    const [link] = tags(panel, 'a', 'floorplan__download');
+    const [root] = tags(panel, 'div', 'floorplan__panel');
+    return {
+      id: attr(root, 'id'),
+      labelledBy: attr(root, 'aria-labelledby'),
+      name: textOf(panel, 'floorplan__name'),
+      area: textOf(panel, 'floorplan__area'),
+      drawing: attr(drawing, 'src'),
+      alt: attr(drawing, 'alt'),
+      ...opener(panel),
+      href: link && attr(link, 'href'),
+      file: link && attr(link, 'download')
+    };
+  });
+}
+/** Each tab of a tabbed sheet: its words, its own ID and the panel it opens. */
+const tabsOf = (html: string) =>
+  pieces(body(html), 'floorplan__tab', ['floorplan__panel']).map((tab) => {
+    const [button] = tags(tab, '[a-z]+', 'floorplan__tab');
+    return { label: textOf(tab, 'floorplan__tab-label'), id: attr(button, 'id'), controls: attr(button, 'aria-controls'), selected: attr(button, 'aria-selected') };
+  });
+const layoutOf = (html: string) => /<section\b[^>]*\sclass="floorplan\b[^"]*\sfloorplan--layout-([a-z]+)/.exec(body(html))?.[1];
+
+describe('a home’s enlarged details', () => {
+  const page = () => {
+    const { state, cases } = componentProject(root, waypost, 'waypost', 'listing.unit', { only: ['moved-plans'] });
+    const pageId = cases[0].pageId;
+    const nodeId = state.pages[pageId].rootIds[0];
+    // Placing a component gives its rows IDs of their own: find each plan by its reference.
+    const rows = rowsOf(state, pageId, nodeId, 'plans');
+    const row = (reference: string) => rows.find((p) => p.reference === reference)!;
+    const url = (reference: string) => urlOf(state, row(reference).image);
+    return { state, cases, owner: { kind: 'page' as const, id: pageId }, nodeId, quay: row('Q').id, terrace: row('T').id, url };
+  };
+  const QUAY = { title: 'Two doors off the main bedroom', crop: [59, 30, 37.5, 26.5] };
+  const TERRACE = { title: 'Kitchen and garden terrace', crop: [0.5, 59, 29.5, 40.5] };
+
+  it('stay on the drawing whose reference they give, wherever its plan moves', async () => {
+    const { state, cases, owner, nodeId, quay, url } = page();
+    const moved = edit(state, [{ type: 'instance.listMove', owner, nodeId, prop: 'plans', itemId: quay, index: 0 }]);
+    const [before] = await drawn(state, cases);
+    const [after] = await drawn(moved, cases);
+    const terrace = { name: 'Terrace Three, both floors', area: '104 m²', drawing: url('T'), opens: url('T'), named: 'Terrace Three, both floors, 104 m²' };
+    const quayTwo = { name: 'Quay Two, one floor', area: '76 m²', drawing: url('Q'), opens: url('Q'), named: 'Quay Two, one floor, 76 m²' };
+    expect(url('T')).not.toBe(url('Q'));
+    expect(papers(before)).toMatchObject([
+      { ...terrace, details: [{ ...TERRACE, enlarges: [url('T')] }], download: { href: url('T'), file: 'quay-two-terrace-three-both-floors.webp' } },
+      { ...quayTwo, details: [{ ...QUAY, enlarges: [url('Q')] }], download: { href: url('Q'), file: 'quay-two-one-floor.webp' } }
+    ]);
+    expect(papers(after)).toMatchObject([
+      { ...quayTwo, details: [{ ...QUAY, enlarges: [url('Q')] }], download: { href: url('Q'), file: 'quay-two-one-floor.webp' } },
+      { ...terrace, details: [{ ...TERRACE, enlarges: [url('T')] }], download: { href: url('T'), file: 'quay-two-terrace-three-both-floors.webp' } }
+    ]);
+  });
+
+  it('go with their drawing when another plan is removed, and show nowhere when their reference is lost or shared', async () => {
+    const { state, cases, owner, nodeId, quay, terrace, url } = page();
+    const set = (itemId: string, value: string): EditOperation => ({ type: 'instance.setProp', owner, nodeId, prop: 'plans', itemId, field: 'reference', value });
+    const removed = edit(state, [{ type: 'instance.listRemove', owner, nodeId, prop: 'plans', itemId: terrace }]);
+    const shared = edit(state, [set(terrace, 'Q')]);
+    const lost = edit(state, [set(quay, 'Quay')]);
+    // Spaces around a reference don't count; a capital does.
+    const spaced = edit(state, [set(quay, ' Q ')]);
+    const lower = edit(state, [set(quay, 'q')]);
+    const [one, both, gone, same, other] = await Promise.all([removed, shared, lost, spaced, lower].map(async (s) => (await drawn(s, cases))[0]));
+    expect(papers(one)).toMatchObject([{ name: 'Quay Two, one floor', drawing: url('Q'), details: [{ ...QUAY, enlarges: [url('Q')] }] }]);
+    // Both plans now give Q: the Quay Two detail can't tell which it enlarges, and no plan gives the terrace's T.
+    expect(papers(both).map((p) => p.details)).toEqual([[], []]);
+    expect(papers(gone).map((p) => p.details.map((d) => d.title))).toEqual([[TERRACE.title], []]);
+    expect(papers(same).map((p) => p.details.map((d) => d.title))).toEqual([[TERRACE.title], [QUAY.title]]);
+    expect(papers(other).map((p) => p.details.map((d) => d.title))).toEqual([[TERRACE.title], []]);
+    for (const html of [both, gone]) expect(body(html)).not.toContain(QUAY.title);
+  });
+
+  it('tell the owner in Edit, and only in Edit, which details reach no drawing', async () => {
+    const { state, owner, nodeId, quay, terrace } = page();
+    const set = (itemId: string): EditOperation => ({ type: 'instance.setProp', owner, nodeId, prop: 'plans', itemId, field: 'reference', value: '' });
+    /** The page as published, then as the editor's preview draws it, where the placement passes `so_editing` true. */
+    const views = async (s: ProjectState) => {
+      const files = generateProject(s);
+      const own = [...files].filter(([, code]) => code.includes("'unit',") && /^\t\tso_editing,$/m.test(code));
+      expect(own).toHaveLength(1);
+      const [visitor] = await renderSitePages(files, s, [owner.id]);
+      files.set(own[0][0], own[0][1].replace(/^\t\tso_editing,$/m, '\t\tso_editing = true,'));
+      const [owned] = await renderSitePages(files, s, [owner.id]);
+      return { visitor: tags(body(visitor), 'p', 'unit__stray').length, note: textOf(body(owned), 'unit__stray') };
+    };
+    expect(await views(state)).toEqual({ visitor: 0, note: undefined });
+    expect(await views(edit(state, [set(quay)]))).toEqual({ visitor: 0, note: `Not shown on any drawing: ${QUAY.title}. Give each detail the reference of exactly one plan with a picture.` });
+    expect(await views(edit(state, [set(terrace)]))).toMatchObject({ visitor: 0, note: expect.stringMatching(new RegExp(`^Not shown on any drawing: ${TERRACE.title}\\.`)) });
+  });
+});
+
+describe('Stonewater’s home pages', () => {
+  it('keep each plan’s details, area and download with it as the owner adds, moves and removes plans', async () => {
+    const { state } = starterProject('waypost', 'stonewater');
+    const homes = Object.values(state.collections).find((c) => c.settings.name === 'Homes')!;
+    const entry = (title: string) => Object.values(homes.entries).find((e) => e.title === title)!;
+    const terrace = entry('Terrace Three');
+    const values = terrace.values as { plans: Row[]; planDetails: Row[] };
+    const [first] = values.plans;
+    const otherDrawing = (entry('Quay Two').values as { plans: Row[] }).plans[0].image;
+    const upper = { id: 'p2', image: otherDrawing, caption: 'First floor', area: '48 m²', reference: 'F', description: 'Three bedrooms off the landing.' };
+    const landing = { id: 'd2', plan: 'F', x: 10, y: 12, width: 30, height: 25, title: 'The landing', text: '' };
+    const update = (v: Record<string, unknown>): EditOperation => ({ type: 'entry.update', collectionId: homes.settings.id, entryId: terrace.id, values: v });
+
+    const added = edit(state, [update({ plans: [first, upper], planDetails: [...values.planDetails, landing] })]);
+    const moved = edit(added, [update({ plans: [upper, first] })]);
+    const removed = edit(moved, [update({ plans: [upper] })]);
+    for (const s of [added, moved, removed]) expect(errors(s)).toEqual([]);
+
+    const cases: Case[] = [{ name: 'terrace-three', pageId: state.site.homePageId, entry: { collectionId: homes.settings.id, entryId: terrace.id } }];
+    const [a, m, r] = await Promise.all([added, moved, removed].map(async (s) => (await drawn(s, cases))[0]));
+    const [ground, top] = [urlOf(state, first.image), urlOf(state, otherDrawing)];
+    expect(ground).not.toBe(top);
+    const kitchen = {
+      name: 'Terrace Three, both floors', drawing: ground, opens: ground, named: 'Terrace Three, both floors',
+      details: [{ title: 'Kitchen and garden terrace', crop: [0.5, 59, 29.5, 40.5], enlarges: [ground] }],
+      download: { href: ground, file: 'terrace-three-both-floors.webp' }
+    };
+    const upstairs = {
+      name: 'First floor', area: '48 m²', drawing: top, opens: top, named: 'First floor, 48 m²',
+      details: [{ title: 'The landing', crop: [10, 12, 30, 25], enlarges: [top] }],
+      download: { href: top, file: 'terrace-three-first-floor.webp' }
+    };
+    expect(papers(a)).toMatchObject([kitchen, upstairs]);
+    expect(papers(m)).toMatchObject([upstairs, kitchen]);
+    // With two drawings, each plan's description is named for its plan, in the plans' order.
+    const described = (html: string) =>
+      [...body(html).matchAll(/<span class="unit__described[^"]*">([^<]*)<\/span>(?:\s|<!--[^>]*-->)*<span\b[^>]*>([^<]*)<\/span>/g)].map((m) => [decode(m[1]), decode(m[2])]);
+    const kitchenWords: [string, string] = ['Terrace Three, both floors', String(first.description)];
+    const upstairsWords: [string, string] = ['First floor', 'Three bedrooms off the landing.'];
+    expect(described(a)).toEqual([kitchenWords, upstairsWords]);
+    expect(described(m)).toEqual([upstairsWords, kitchenWords]);
+    // With one drawing left, its download moves to the plan's key beside the decision line, and still saves that drawing.
+    const { download, ...alone } = upstairs;
+    expect(papers(r)).toMatchObject([alone]);
+    expect(papers(r)[0].download).toBeUndefined();
+    const decision = pieces(body(r), 'unit__decision')[0];
+    expect(tags(decision, 'a', 'unit__download').map((t) => ({ href: attr(t, 'href'), file: attr(t, 'download') }))).toEqual([download]);
+  });
+});
+
+describe('Harbour & Hill’s property pages', () => {
+  it('show the area the owner gives a plan beside that plan, its download with it, after the plans are reordered', async () => {
+    const { state } = starterProject('waypost', 'harbour-hill');
+    const properties = Object.values(state.collections).find((c) => Object.values(c.entries).some((e) => e.title === 'Hillside Villa'))!;
+    const villa = Object.values(properties.entries).find((e) => e.title === 'Hillside Villa')!;
+    const [ground, upper] = (villa.values as { plans: Row[] }).plans;
+    const changed = edit(state, [
+      { type: 'entry.update', collectionId: properties.settings.id, entryId: villa.id, values: { plans: [{ ...upper, area: '84 m²' }, ground] } }
+    ]);
+    expect(errors(changed)).toEqual([]);
+    const cases: Case[] = [{ name: 'villa', pageId: state.site.homePageId, entry: { collectionId: properties.settings.id, entryId: villa.id } }];
+    const [before, after] = await Promise.all([state, changed].map(async (s) => panels((await drawn(s, cases))[0])));
+    const [g, f] = [urlOf(state, ground.image), urlOf(state, upper.image)];
+    expect(g).not.toBe(f);
+    expect(before).toMatchObject([
+      { name: 'Ground floor', area: undefined, drawing: g, opens: g, named: 'Ground floor', href: g, file: 'hillside-villa-ground-floor.webp' },
+      { name: 'First floor', area: undefined, drawing: f, opens: f, named: 'First floor', href: f, file: 'hillside-villa-first-floor.webp' }
+    ]);
+    expect(after).toMatchObject([
+      { name: 'First floor', area: '84 m²', drawing: f, opens: f, named: 'First floor, 84 m²', href: f, file: 'hillside-villa-first-floor.webp' },
+      { name: 'Ground floor', area: undefined, drawing: g, opens: g, named: 'Ground floor', href: g, file: 'hillside-villa-ground-floor.webp' }
+    ]);
+  });
+});
+
+describe('a floorplan sheet edited by its owner', () => {
+  for (const site of ['waypost', 'broadsheet'] as const) {
+    it(`keeps every plan with its title, area, full-size view and file on ${site === 'waypost' ? 'Waypost' : 'Broadsheet'}’s site`, async () => {
+      const { state, cases } = componentProject(root, waypost, site, 'floorplan.sheet', { only: ['two-plans'] });
+      expect(state.site.themeId).toBe(site);
+      const owner = { kind: 'page' as const, id: cases[0].pageId };
+      const nodeId = state.pages[owner.id].rootIds[0];
+      const set = (prop: string, value: unknown, item?: { itemId: string; field: string }): EditOperation => ({ type: 'instance.setProp', owner, nodeId, prop, value, ...item });
+      const layout = (variant: string): EditOperation => ({ type: 'instance.setVariant', owner, nodeId, axis: 'layout', variant });
+      const rows = rowsOf(state, owner.id, nodeId, 'items');
+      const row = (label: string) => rows.find((p) => p.label === label)!;
+      const [one, two] = [urlOf(state, row('Quay One').image), urlOf(state, row('Quay Two').image)];
+      expect(one).not.toBe(two);
+
+      // The owner renames the section, narrows the heading column on desktop and moves the second plan first, then
+      // gives the first plan's picture the other plan's description by mistake.
+      const base = edit(state, [
+        set('heading', 'Two homes, side by side'),
+        { type: 'node.setStyle', owner, nodeId, partId: 'introLayout', scope: 'desktop', property: 'var:headingShare', value: 5 },
+        { type: 'instance.listMove', owner, nodeId, prop: 'items', itemId: row('Quay Two').id, index: 0 }
+      ]);
+      const misnamed = edit(base, [set('items', { ...(row('Quay One').image as Picture), alt: 'Floorplan of Quay Two' }, { itemId: row('Quay One').id, field: 'image' })]);
+      const compare = edit(misnamed, [layout('compare')]);
+      const stack = edit(compare, [layout('stack')]);
+      const tabs = edit(stack, [layout('tabs')]);
+      const fewer = edit(compare, [{ type: 'instance.listRemove', owner, nodeId, prop: 'items', itemId: row('Quay One').id }]);
+      expect((fewer.pages[owner.id].nodes[nodeId] as unknown as { overrides?: unknown }).overrides).toEqual({ introLayout: { desktop: { 'var:headingShare': 5 } } });
+      const looks = { compare, stack, tabs };
+      const pages = Object.fromEntries(await Promise.all(Object.entries({ ...looks, fewer }).map(async ([k, s]) => [k, (await drawn(s, cases))[0]] as const)));
+
+      const quayTwo = { name: 'Quay Two', area: '76 m²', drawing: two, opens: two, named: 'Quay Two, 76 m²', alt: 'Floorplan of Quay Two', href: 'https://example.com/plans/quay-two.pdf' };
+      // The picture keeps the description it was given; the full-size view is named for its plan.
+      const quayOne = { name: 'Quay One', area: '54 m²', drawing: one, opens: one, named: 'Quay One, 54 m²', alt: 'Floorplan of Quay Two', href: 'https://example.com/plans/quay-one.pdf' };
+      // The desktop share is the owner's, on this placement's own introduction, at desktop widths alone.
+      const split = new RegExp(`@media \\(min-width: 1024px\\) \\{\\s*(?:\\.so-o-${nodeId}-introLayout)+ \\{\\s*--floorplan-split: 5 !important;\\s*\\}\\s*\\}`);
+      for (const [look, html] of Object.entries(pages)) {
+        expect(layoutOf(html), look).toBe(look === 'fewer' ? 'compare' : look);
+        expect(textOf(body(html), 'floorplan__heading')).toBe('Two homes, side by side');
+        expect(html).toMatch(split);
+        expect(html.match(/--floorplan-split: 5\b/g)).toHaveLength(1);
+        // The site draws with its own type: Broadsheet's Newsreader, not Waypost's Playfair Display.
+        expect(html.includes('Newsreader')).toBe(site === 'broadsheet');
+      }
+      for (const look of Object.keys(looks)) expect(panels(pages[look]), look).toMatchObject([quayTwo, quayOne]);
+      // Each tab opens the panel of its own plan, the first open until the visitor chooses another.
+      const tabbed = tabsOf(pages.tabs);
+      expect(tabbed.map((t) => [t.label, t.selected])).toEqual([['Quay Two', 'true'], ['Quay One', 'false']]);
+      for (const [i, panel] of panels(pages.tabs).entries()) expect([tabbed[i].controls, tabbed[i].label]).toEqual([panel.id, panel.name]);
+      for (const [i, panel] of panels(pages.tabs).entries()) expect(panel.labelledBy).toBe(tabbed[i].id);
+      expect(panels(pages.fewer)).toMatchObject([quayTwo]);
+      expect(body(pages.fewer)).not.toContain('quay-one.pdf');
+    });
+  }
+});
+
+describe('the plans that open full size', () => {
+  it('are named for their home on the opening, whatever their pictures are described as', async () => {
+    const { state, cases } = componentProject(root, waypost, 'waypost', 'hero.plans', { only: ['development'] });
+    const owner = { kind: 'page' as const, id: cases[0].pageId };
+    const nodeId = state.pages[owner.id].rootIds[0];
+    const homes = rowsOf(state, owner.id, nodeId, 'homes').filter((h) => (h.plan as Picture | undefined)?.assetId);
+    const described = (alt: (i: number) => string) =>
+      edit(state, homes.map((h, i) => ({ type: 'instance.setProp', owner, nodeId, prop: 'homes', itemId: h.id, field: 'plan', value: { ...(h.plan as Picture), alt: alt(i) } }) as EditOperation));
+    const expected = homes.map((h) => ({ opens: urlOf(state, h.plan), named: h.size ? `${h.name}, ${h.size}` : h.name }));
+    for (const s of [described(() => ''), described((i) => `Plan of ${String(homes[(i + 1) % homes.length].name)}`)]) {
+      const [html] = await drawn(s, cases);
+      const shown = pieces(body(html), 'plans__home', ['plans__text', 'plans__place']).map(opener);
+      expect(shown).toEqual(expected);
+    }
+  });
+
+  it('are named for their listing in a comparison of plans', async () => {
+    const { state, cases } = componentProject(root, waypost, 'waypost', 'listing.compare', { only: ['plans'] });
+    const owner = { kind: 'page' as const, id: cases[0].pageId };
+    const nodeId = state.pages[owner.id].rootIds[0];
+    const items = rowsOf(state, owner.id, nodeId, 'items').filter((h) => (h.plan as Picture | undefined)?.assetId);
+    expect(items.length).toBeGreaterThan(1);
+    const stale = edit(state, items.map((h, i) => ({ type: 'instance.setProp', owner, nodeId, prop: 'items', itemId: h.id, field: 'plan', value: { ...(h.plan as Picture), alt: `Plan of ${String(items[(i + 1) % items.length].title)}` } }) as EditOperation));
+    const [html] = await drawn(stale, cases);
+    const opened = tags(body(html), 'a', 'so-action--image').map((t) => ({ opens: attr(t, 'href'), named: attr(t, 'data-alt') }));
+    expect(opened).toEqual(items.map((h) => ({ opens: urlOf(state, h.plan), named: h.title })));
+  });
+});
+
+describe('a new download row', () => {
+  it('claims no format until the owner names one', async () => {
+    const { state, cases } = componentProject(root, waypost, 'waypost', 'block.download');
+    const owner = { kind: 'page' as const, id: cases[0].pageId };
+    const nodeId = state.pages[owner.id].rootIds[0];
+    const added = edit(state, [{ type: 'instance.listInsert', owner, nodeId, prop: 'files', item: { title: 'Site plan' } }]);
+    const row = rowsOf(added, owner.id, nodeId, 'files').find((f) => f.title === 'Site plan')!;
+    expect(row.format).toBe('');
+    const named = edit(added, [{ type: 'instance.setProp', owner, nodeId, prop: 'files', itemId: row.id, field: 'format', value: 'ZIP' }]);
+    /** The format each file row shows, by the file's name. */
+    const formats = async (s: ProjectState) => {
+      const [html] = await drawn(s, [cases[0]]);
+      return Object.fromEntries(pieces(body(html), 'download__item').map((r) => [textOf(r, 'download__title'), textOf(r, 'download__tile') ?? null]));
+    };
+    expect(await formats(added)).toMatchObject({ 'Site plan': null });
+    expect(await formats(named)).toMatchObject({ 'Site plan': 'ZIP' });
+  });
+});
