@@ -125,7 +125,7 @@ already has, and say when to choose it:
   steps in words, then delete the paired layer. Three unrelated photos become three examples, each with
   its own caption.
 
-Write the help where Studio shows it. At the pinned Studio
+Write the help where Studio shows it. Read from the source of the pinned Studio
 ([`d6683c386`](https://github.com/siteorigin/studio/commit/d6683c3866f420a073e36719e361e7354dc57ea5)):
 
 | Where the help is written | What the owner sees |
