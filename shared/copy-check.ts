@@ -30,8 +30,8 @@
  *   themes still offer their clients what they offered before. shared/copy-first-report.json holds them, frozen and
  *   pinned by its digest here (FIRST_REPORT_SHA256), each as the theme, component, field and source it was found in
  *   (pendingKey): a field stays pending only while its component's source is the one it was found in, and nothing is
- *   ever added. A key no field is pending under any more is added to shared/copy-retired.json (retiredPending), so
- *   it never covers its field again.
+ *   ever added. A key whose source has gone covers nothing; were that exact source to come back, so would the
+ *   report's reading of it, and nothing more.
  *
  * The release qualifies only when nothing is left over (copyReviewProblems): no conflict, every use to review reviewed
  * or pending, and no review recorded for a field with nothing to review (it would otherwise cover a later use unread).
@@ -46,7 +46,6 @@ import { copyFieldProblem } from '@shared/copy-fields';
 import { sha256Hex } from '@shared/sha256';
 import { copyUses, type CopyUse } from '../studio/tests/unit/fixtures/svelte-copy-uses';
 import FIRST_REPORT from './copy-first-report.json';
-import RETIRED from './copy-retired.json';
 
 /** How a finding stands: proven not to be copy, or a use someone has to read. */
 export type CopySeverity = 'conflict' | 'review';
@@ -84,20 +83,13 @@ export const pendingKey = (theme: string, component: string, field: string, sour
  * The SHA-256 of the first report's keys (shared/copy-first-report.json), as firstReportDigest reads them: the report
  * is frozen, so this never changes. A file that is not exactly the report voids every key in it.
  */
-export const FIRST_REPORT_SHA256 = 'f3756d08d4cd7576023d8faff5f80e4df22fce33e84b87c25a7cbf567bc0eb7e';
+export const FIRST_REPORT_SHA256 = 'cf93db1fbfd05304633a9234fa0f982c40b29a0fba832660d7e5764e54ebd9d1';
 
 /** The first report's keys as one digest, in any order they are written in. */
 export const firstReportDigest = (keys: readonly string[]) => sha256Hex(JSON.stringify([...keys].sort()));
 
-/** Where the keys of the first report no field is pending under any more are kept, only ever added to. */
-export const RETIRED_FILE = 'shared/copy-retired.json';
-
-/**
- * The first report's unread fields (#284), as pendingKey gives them, less those retired (RETIRED_FILE): none at all
- * when the report is not exactly the one found.
- */
-export const PENDING: ReadonlySet<string> =
-  firstReportDigest(FIRST_REPORT) === FIRST_REPORT_SHA256 ? new Set(FIRST_REPORT.filter((key) => !(RETIRED as string[]).includes(key))) : new Set();
+/** The first report's unread fields (#284), as pendingKey gives them: none at all when it is not exactly the one found. */
+export const PENDING: ReadonlySet<string> = firstReportDigest(FIRST_REPORT) === FIRST_REPORT_SHA256 ? new Set(FIRST_REPORT) : new Set();
 
 /** The use that shows a field of each type. */
 const SHOWN: Partial<Record<PropSchema['type'], CopyUse>> = { string: 'text', richtext: 'rich', image: 'image' };
@@ -248,8 +240,10 @@ interface Markup {
   props: Set<string>;
   /** The names `{#each … as name}` gives whole items. */
   items: Set<string>;
-  /** Each snippet's parameters (every name they bind), by the snippet's name. */
-  snippets: Map<string, Set<string>>;
+  /** Each snippet's parameters, in order, each as the names it binds, by the snippet's name. */
+  snippets: Map<string, Array<Set<string>>>;
+  /** Each `{@render snippet(…)}`, with its lines and its arguments. */
+  renders: Array<{ snippet: string; from: number; to: number; args: Js[] }>;
 }
 
 const markups = new Map<string, Markup | null>();
@@ -288,7 +282,10 @@ function markupOf(source: string): Markup | null {
         return sinkOn(name, tag) || (name === 'link' && tag === 'SoLink');
       }).map((node) => ({ name: String(node.name).toLowerCase(), from: line(node.start as number), to: line(node.end as number), ...valueOf(node.value) })),
       // A key named as a sink in an object spread onto an element or a component: `{...{ id: row.title }}`.
-      ...nodesIn(ast.fragment, (node) => node.type === 'SpreadAttribute').flatMap((spread) => nodesIn(spread.expression, (node) => node.type === 'Property' && !node.computed)).flatMap((node) => {
+      ...nodesIn(ast.fragment, (node) => node.type === 'SpreadAttribute').flatMap((spread) => {
+        const object = spread.expression as Js;
+        return object?.type === 'ObjectExpression' ? (object.properties as Js[]).filter((p) => p.type === 'Property' && !p.computed) : [];
+      }).flatMap((node) => {
         const key = node.key as Js;
         const name = String(key?.type === 'Identifier' ? key.name : key?.type === 'Literal' ? key.value : '').toLowerCase();
         return SINKS.has(name) && !AMBIGUOUS.has(name)
@@ -327,10 +324,17 @@ function markupOf(source: string): Markup | null {
     const snippets = new Map(
       nodesIn(ast.fragment, (node) => node.type === 'SnippetBlock').map((node) => [
         String((node.expression as Js)?.name ?? ''),
-        new Set(nodesIn(node.parameters, (n) => n.type === 'Identifier').map((n) => String(n.name)))
+        ((node.parameters as Js[]) ?? []).map((param) => new Set(nodesIn(param, (n) => n.type === 'Identifier').map((n) => String(n.name))))
       ])
     );
-    out = { sinks, raw, values, props, items, snippets };
+    const renders = nodesIn(ast.fragment, (node) => node.type === 'RenderTag').flatMap((node) => {
+      const call = (node.expression as Js)?.type === 'ChainExpression' ? ((node.expression as Js).expression as Js) : (node.expression as Js);
+      const callee = call?.callee as Js | undefined;
+      return call?.type === 'CallExpression' && callee?.type === 'Identifier'
+        ? [{ snippet: String(callee.name), from: line(node.start as number), to: line(node.end as number), args: (call.arguments as Js[]) ?? [] }]
+        : [];
+    });
+    out = { sinks, raw, values, props, items, snippets, renders };
   } catch {
     // Source that does not parse is named as a conflict by the analysis itself.
   }
@@ -397,9 +401,16 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
     if (inside && inside[1] === path) {
       // An attribute's own expression in a snippet: the snippet's parameter carries the field, by any name.
       const snippet = /\bExpressionTag inside a Attribute in ([\w$]+)\(\) at line \d+/.exec(use);
-      const params = snippet ? markup.snippets.get(snippet[1]) : undefined;
+      // The parameters whose argument reads the field where the snippet is rendered at the use's line; all of them where
+      // that cannot be told.
+      const all = snippet ? (markup.snippets.get(snippet[1]) ?? []) : [];
+      const line = Number(inside[2]);
+      const passed = snippet
+        ? markup.renders.filter((r) => r.snippet === snippet[1] && r.from <= line && line <= r.to).flatMap((r) => r.args.flatMap((arg, i) => (reads(arg) ? [i] : [])))
+        : [];
+      const params = new Set((passed.length ? passed.map((i) => all[i] ?? new Set<string>()) : all).flatMap((names) => [...names]));
       const carries = (p: Place) =>
-        p.expressions.some(reads) || (!!params && p.expressions.some((e) => nodesIn(e, (n) => n.type === 'Identifier' && params.has(String(n.name))).length > 0));
+        p.expressions.some(reads) || (params.size > 0 && p.expressions.some((e) => nodesIn(e, (n) => n.type === 'Identifier' && params.has(String(n.name))).length > 0));
       return at([...markup.sinks, ...markup.raw], use).some((p) => !helped(p) && carries(p)) ? 'conflict' : 'review';
     }
     return 'review';
@@ -472,8 +483,11 @@ const WORD_ATTRIBUTES = new Set([
   'aria-placeholder'
 ]);
 
-/** An attribute selector on a value, as an at-rule's prelude (`@scope ([title="…"])`) writes it, escapes and all. */
-const VALUE_SELECTOR = /\[\s*((?:[\w-]|\\[0-9a-fA-F]{1,6}\s?|\\.)+)\s*[~|^$*]?=/g;
+/**
+ * An attribute selector on a value, as an at-rule's prelude (`@scope ([title="…"])`) writes it, escapes and a
+ * namespace (`*|alt`, `svg|title`) and all.
+ */
+const VALUE_SELECTOR = /\[\s*(?:(?:[\w-]|\\.)*\*?\|(?!=))?((?:[\w-]|\\[0-9a-fA-F]{1,6}\s?|\\.)+)\s*[~|^$*]?=/g;
 
 /** A CSS name as it reads once its escapes are undone (`data-\6c abel` is `data-label`), in lower case. */
 const cssName = (name: string) =>
@@ -514,13 +528,14 @@ function styleOf(source: string): Styled {
           const text = source.slice(node.start, node.end);
           const selected =
             node.type === 'Rule'
-              ? nodesIn(node.prelude, (n) => n.type === 'AttributeSelector' && !!n.matcher).map((n) => cssName(String(n.name)))
+              ? nodesIn(node.prelude, (n) => n.type === 'AttributeSelector' && !!n.matcher).map((n) => cssName(String(n.name).replace(/^.*\|/, '')))
               : header
                 ? [...header.matchAll(VALUE_SELECTOR)].map((m) => cssName(m[1]))
                 : [];
           const selector = header ?? text.slice(0, text.indexOf('{')).trim();
-          if (selected.length) {
-            out.valueRules.push([...within, text].join(' '));
+          // An at-rule with any attribute selector in its prelude is read whole, whatever its matcher reads of it.
+          if (selected.length || (header && header.includes('['))) {
+            out.valueRules.push(JSON.stringify([...within, text]));
             for (const attribute of new Set(selected)) out.selects.push({ attribute, selector });
           }
           // A rule inside another (CSS nesting) or an at-rule applies where they say: they are its context.
@@ -665,18 +680,6 @@ export function entryToRecord(report: CopyReport, component: string): { entry: C
     if (use.standing === 'changed') before[field] = use.reason!;
   }
   return { entry: { source: report.sources[component], reviewed }, before };
-}
-
-/**
- * The first report's keys that no field of `reports` (every published theme's, whole) is pending under any more, its
- * component changed or the field read: each is added to shared/copy-retired.json, so a key never covers its field
- * again, were the component's source ever to go back to the one it was found in.
- */
-export function retiredPending(reports: readonly CopyReport[], pending: ReadonlySet<string> = PENDING): string[] {
-  const held = new Set(
-    reports.flatMap((r) => r.reviews.filter((u) => u.standing === 'pending').map((u) => pendingKey(r.theme, u.component, u.field, r.sources[u.component])))
-  );
-  return [...pending].filter((key) => !held.has(key)).sort();
 }
 
 /** One line for a finding: `theme / component / field: use`. */

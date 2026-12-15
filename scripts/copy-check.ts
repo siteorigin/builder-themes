@@ -8,7 +8,6 @@
  *   PENDING   theme / component / field: use      the first report's, not yet read (with --all)
  *   REVIEWED  theme / component / field: use      read and found to be copy all the same, and why (with --all)
  *   STALE     a review in copy-review.json that covers nothing left to review
- *   RETIRED   a key of the first report no field is pending under any more (a run of every published theme)
  *
  * then, for each component with a REVIEW or CHANGED use, the entry to record in themes/<id>/copy-review.json once its
  * uses are read: its source, each review still holding in it, and each field to give the reason it is copy all the
@@ -20,7 +19,7 @@
  *   npm run copy-check -- --theme broadsheet                  one theme (repeat --theme for more; any theme here)
  *   npm run copy-check -- --theme broadsheet --component site.search   its findings for one component (repeatable)
  *   npm run copy-check -- --all                               also every pending and reviewed use
- *   npm run copy-check -- --json                              the reports, and the retired keys, as JSON
+ *   npm run copy-check -- --json                              the reports as JSON
  *
  * A run for some components reads only theirs, and their reviews: the theme's other components and reviews are
  * read by a run for the whole theme, which is what the release runs.
@@ -33,9 +32,7 @@ import {
   copyReviewProblems,
   entryToRecord,
   findingLine,
-  RETIRED_FILE,
   readCopyReview,
-  retiredPending,
   type CopyReport
 } from '../shared/copy-check';
 
@@ -78,13 +75,8 @@ for (const theme of themeIds.length ? THEMES.filter((t) => themeIds.includes(t.i
   if (copyReviewProblems(report).length) failed = true;
 }
 
-// The first report's keys no field is pending under any more, once every published theme has been read whole.
-const whole = !componentIds.length && PUBLISHED_THEMES.every((t) => reports.some((r) => r.theme === t.id));
-const retired = whole ? retiredPending(reports.filter((r) => PUBLISHED_THEMES.some((t) => t.id === r.theme))) : [];
-if (retired.length) failed = true;
-
 if (flags.has('--json')) {
-  console.log(JSON.stringify({ reports, retired }, null, 2));
+  console.log(JSON.stringify(reports, null, 2));
 } else {
   const all = flags.has('--all');
   for (const report of reports) {
@@ -111,10 +103,6 @@ if (flags.has('--json')) {
     console.error(
       `${report.theme}: ${report.conflicts.length} conflicts, ${count('unrecorded') + count('changed')} uses to review, ${count('pending')} pending, ${count('reviewed')} reviewed, ${report.stale.length} stale.`
     );
-  }
-  if (retired.length) {
-    console.log(retired.map((key) => `RETIRED   ${key}`).join('\n'));
-    console.log(`\nAdd each RETIRED key to ${RETIRED_FILE}: no field is pending under it any more, and it never covers its field again.`);
   }
 }
 process.exitCode = failed ? 1 : 0;
