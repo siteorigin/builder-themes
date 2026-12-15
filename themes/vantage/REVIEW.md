@@ -1,29 +1,38 @@
-# Vantage: review
-
-The theme's design decisions and the author's notes, gate by gate, with what the run made of them
-(`.agents/skills/new-theme/references/owner-review.md`). The Decisions section is pasted into every design review's
-brief for this theme.
+# Vantage review
 
 ## Decisions
 
-An index: each decision lives in the code it governs (a token, a comment beside the component or stylesheet) and in
-its check. D1 to D10 are the usage map, written for Gate A2 from the brief, DESIGN.md §3 and an independent review of
-the foundations sheet (Codex, gpt-6.3-astra, 7/10, no restyle; its gate finding on control edges fixed). The author
-asked for the first version to be built unattended; A1, A2 and B have not been before the author, and the author has since
-settled the two businesses in R36. Broader gate decisions remain open. Ranges without a pool are DESIGN.md's defaults, which the brief does not ask to leave.
+**15 December 2026 · Cut.** The author rejected the visual result at `8843502b8` and delegated direction
+to the coordinator. The coordinator chose C in the three-way review. The author’s choice of businesses
+in R36 stands. The visual decision covers the five looks, all kits and the library. The author has yet
+to review the result.
 
-| ID | Decision: role, value, what the reader gains | From | Synthesis | Where it lives | Check |
-|---|---|---|---|---|---|
-| D1 | **Rhythm, three tiers.** Items within a section `space.lg` to `space.xl` apart; a section's heading `space.2xl` above its first item; section to section `space.section` (60 to 104 px); the one major break is the horizon's edge, where the detail circle takes the place of a gap. A band of mist or charcoal has `space.section` inside both edges, so it reads as one even block | Brief, DESIGN §3.3 | DESIGN defaults | `tokens.ts` space tokens; every section | `node scripts/measure.mjs` on every kit Home at 360 and 1280: each gap made by one token |
-| D2 | **Measure, by role.** Prose and forms on `container.reading` 640 px (about 80 characters of DM Sans at 17 px; 45 on a phone); a lead or standfirst up to 60 characters; a directory row's explanation 40 to 65 characters in its white column; a name in the mist column 14 to 30 characters | Brief (68 to 76 target); Astra review | DESIGN §3.1 prose 65 to 90, lead 45 to 75 | `tokens.ts` `container.reading`; `FeaturesGrid.svelte`; `IntroPage.svelte` | measure.mjs at 1280 and 360; review |
-| D3 | **Pairing, the two-weight headline.** A display or page heading is light (Libre Franklin 350 to 400) and its turn bold (`text.turn`, 750), on two lines where it is two sentences, so the eye reads the turn as the point. The standfirst under it is at least half the heading's measure | Brief; original Vantage slide | — | `tokens.ts` `text.*`, `text.turn`; `base.css.ts` heading turn; heroes and `intro.page` | review on every Home and inner opening at 360 and 1280 |
-| D4 | **Type by role.** Body 17 px (DM Sans 400) at every width; small print 15 px for captions, dates and notes; labels (`text.eyebrow`) 14 px semibold, sentence case, never tracked capitals; buttons 16 px semibold; prices, times and dates compared in columns in `font.figures` (Inter) with tabular figures | Brief; Astra review (tabular figures) | DESIGN §3.1 | `tokens.ts` | computed styles on the showcase at 1280 and 360 |
-| D5 | **The detail circle.** A true circle centred on the edge between two grounds, half on each, with a 6 px ring of page colour (`space.detail-ring`). Large (`space.detail`, 132 to 300 px) once in an opening; small (`space.detail-sm`, 72 to 88 px) in a list. With no picture it is an ink disc (`color.disc`) with a short fact, or the action's arrow; with neither it is left out and its space closes. Never on prose, tables, forms or plain buttons | Brief | — | `tokens.ts` `space.detail*`, `color.disc`; `HeroSplit`, `FeaturesGrid`, `IntroPage`, `PricingPlans`, `BlogPosts`, `TeamGrid` | review: every circle sits on a real boundary at 360, 768 and 1280; no empty frame |
-| D6 | **Grounds and edges.** White page, mist (`color.surface-alt`) for bands and a directory's name column (one continuous ground the list's height, never boxed cells), charcoal for the navigation band, footer and at most one dark section a page. Hairlines only under the header's identity row on a phone, between table rows and between directory rows on white. No resting shadows | Brief; Astra overlap check (Pavilion) | House taste | `tokens.ts`; components | review on every kit Home |
-| D7 | **The header.** Identity row 76 px on desktop (name flush with the first menu link below, practical line, one action at the far edge) over a 52 px charcoal band; the current page is a white tab joining the page; only the band is pinned. On a phone one 64 px charcoal bar with the name and Menu | Brief; original Vantage; overlap check (Broadsheet) | — | `ShellHeader.svelte` | capture every kit with `--shell` at 360, 768 and 1280; open the drawer |
-| D8 | **Actions.** One primary action a section, filled action blue, 4 px corners, 48 px tall; a secondary outlined at 1.5 px; a text action with an arrow. On charcoal the primary is light blue with charcoal text. Focus 2 px at 2 px offset in action blue, light blue on charcoal | Brief; Astra review | DESIGN §3.8 | `base.css.ts`; `tokens.ts` | focus captures in `.tmp/foundations/vantage/` |
-| D9 | **Shapes.** Photographs square-cornered; controls, filters and carousel steps 4 px; checks in 3 px squares. Circles only for the detail and fact discs, so the circle keeps its meaning | Astra review | — | `base.css.ts`; `tokens.ts` radii | review |
-| D10 | **Motion.** No entrance animation; 140 to 150 ms tone changes; 220 ms menu opening; reduced motion removes all | Brief | DESIGN §3.6 | `content.ts` `defaults.motion`; `base.css.ts`; `ShellHeader.svelte` | review with reduced motion on |
+The earlier score rewarded functioning sites while the masthead, advertising and lists still looked
+unrelated. Cut makes the name, headline and work legible together, even on a phone. Orbit needed two
+matching pictures. Folio pushed the trades further down. A crop can cut through a person. Check the focal
+point at both widths and switch to a whole photograph when necessary.
+
+`d5cded5e3` sets the sign and journeys, `f6f074975` carries the decision through the component families
+and `48bdd2690` pairs secondary actions with the closing ground. The current map supersedes earlier
+visual prescriptions. D10 and the functional decisions still apply.
+
+| ID | Decision and purpose | Where to check |
+| --- | --- | --- |
+| D1 | One field from navigation to the first trade. Use a short gap before the list and larger gaps for changes of task. | Shell, opening and first directory at 1280 and 390. |
+| D2 | Give short headings a side column, names the start of the row and explanations the remaining paper. Centre standalone reading columns at 640 px. | Services, Guides and the article on preparing a file. |
+| D3 | Archivo Variable sets the name, headline and trade at related weights. Use width 94 for a short opening and 87 for Compact. | Foldwell and Kestrel, then a much longer title. |
+| D4 | Inter carries the explanation, navigation and action. Use 17 px for reading and tabular figures for comparisons. | Price and duration side by side, including a phone. |
+| D5 | Crop one photograph in short steps. Turn the cut across the top on a phone. Protect a portrait, artwork or a very wide image by showing it whole. | Split hero and Page introduction, focal position, whole image, no picture. |
+| D6 | Keep one colour pair per look. Repeat the stepped edge only at the small directory mark and footer. Leave forms, tables and ordinary pictures square. | Five Homes, the text-only opening and the dark list. |
+| D7 | The company leads one row. Search and a text action support it. Let the menu collapse when the name and links need the room. | Keyboard order, current page, Escape, sticky anchors, longer business names. |
+| D8 | One filled invitation. A linked trade and arrow share one destination. Keep a visible focus outline and 44 px hit areas. | Pointer offsets, keyboard and phone touch on both grounds. |
+| D9 | Use plain figures, open rows, fine rules and complete proof art. After a course moves the dated list is the route between sessions. | Workshop, Packages, Book printing and the February course move. |
+| D10 | Keep the motion decision. No entrance by default. Changes of tone take 140–150 ms and the menu opens in 220 ms. Respect reduced motion. | Motion defaults, base stylesheet and header. |
+
+## Earlier decisions
+
+The record below gives the reasons for earlier edits. Use the current map and [brief](BRIEF.md) for
+today’s typography, imagery, controls and composition.
 
 ## Delegated refinements, repair-01 (2026-12-14)
 
