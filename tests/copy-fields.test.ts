@@ -149,6 +149,14 @@ describe('reading the copy a section declares', () => {
       'review: example / example.section / image: “image” may set the alt its stylesheet selects on: :global(img[alt="Archived"]).'
     ]);
     expect(performance.now() - started).toBeLessThan(1000);
+    // Escaped brackets open nothing, so thousands are read in one pass; an escape ends at a CRLF as at any space.
+    const brackets = '\\['.repeat(20000);
+    const opened = performance.now();
+    lines(changed('h2 { color: red; }', `@scope ([data-${brackets}]) { h2 { color: red; } }`));
+    expect(performance.now() - opened).toBeLessThan(1000);
+    expect(lines(changed('h2 { color: red; }', '@scope ([a\\6c\r\nt="Archived"]) { :global(:scope) { display: none; } }'))).toEqual([
+      'review: example / example.section / image: “image” may set the alt its stylesheet selects on: @scope ([a\\6c\r\nt="Archived"]).'
+    ]);
     // An escape no character has reads as the replacement character, and the rules after it are read all the same.
     const escaped = changed('h2 { color: red; }', '@scope ([data-\\ffffff="x"]) { h2 { color: red; } } :global(img[alt="Archived"]) { display: none; }');
     expect(lines(escaped)).toEqual([
@@ -298,6 +306,25 @@ describe('reading the copy a section declares', () => {
         .replace('<h2>{heading}</h2>{/if}', "<h2>{heading}</h2>{/if}\n<a href={shown(heading) ? '/guide' : '/help'} title={heading.trim()}>Help</a>")
     );
     expect(lines(aliased).filter((l) => l.startsWith('conflict:'))).toEqual([]);
+    // As the analysis finds it: the instance script's import, whatever the module script imports.
+    const twice = section(
+      aliased
+        .source!.replace('<script>', "<script module>\n\timport { has as present } from '../runtime/util.js';\n</script>\n<script>")
+        .replace("href={shown(heading) ? '/guide' : '/help'}", "href={shown(heading) && '/guide'}")
+    );
+    expect(lines(twice).filter((l) => l.startsWith('conflict:'))).toEqual([]);
+    // A conditional's test only decides the value, by whatever predicate: the words in it are not the destination.
+    for (const test of ['isSet(heading)', 'heading'])
+      expect(
+        lines(
+          section(
+            SECTION.replace('so_id = undefined } = $props();', 'so_id = undefined } = $props();\n\tconst isSet = (value) => !!value;').replace(
+              '<h2>{heading}</h2>{/if}',
+              `<h2>{heading}</h2>{/if}\n<a href={${test} ? '/guide' : '/help'}>Help</a>`
+            )
+          )
+        ).filter((l) => l.startsWith('conflict:'))
+      ).toEqual([]);
     // Its own use there is the analysis's, not read twice.
     expect(lines(changed('<h2>{heading}</h2>', '<h2 id={heading}>{heading}</h2>')).filter((l) => l.includes('decides'))).toEqual([]);
   });
