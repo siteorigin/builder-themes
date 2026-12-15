@@ -1,9 +1,9 @@
 /**
  * Barrow's style variations: the same shop fitted out for another trade. Each sets its own ground and campaign panel,
  * its display weight, its corners and how closely products stand, through tokens alone; the kits pair each with an
- * opening of its own. Every pair in contrast.ts reads in each of them. Neutral is the theme's own look, restated so a
- * site can come back to it after choosing another: applying a variation sets its tokens over the site's current values,
- * so each is completed below with Barrow's own value for every token any of them sets.
+ * opening of its own. Every pair in contrast.ts reads in each of them. The theme's own look is Studio's default choice,
+ * never restated as a variation: applying a variation sets its tokens over the site's current values, so each is
+ * completed below with Barrow's own value for every token any of them sets.
  */
 import type { StyleVariation } from '@catalogue/content';
 import { styleVariation } from '@catalogue/content-dsl';
@@ -19,13 +19,6 @@ const text = (id: string, change: Record<string, string | number>) => ({
 });
 
 const VARIATIONS: StyleVariation[] = [
-  styleVariation({
-    id: 'neutral',
-    name: 'Neutral',
-    description: 'Light: a white shop floor, pale sage campaign panels, charcoal dark sections and a deep mineral green for actions, in Manrope with strong headings and square pictures. For clothing, gifts and general goods.',
-    tags: ['neutral', 'white', 'charcoal', 'green', 'clean'],
-    tokens: {}
-  }),
   styleVariation({
     id: 'warm-goods',
     name: 'Warm goods',

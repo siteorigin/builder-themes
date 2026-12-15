@@ -165,7 +165,8 @@ function unreadable(pack: ThemePack, overrides: Record<string, string>): string[
 
 /**
  * Each of the theme's style variations applies as its tokens, every contrast pair still reading, with only fonts the
- * theme ships; and any variation applied over another reads as the second alone.
+ * theme ships, and looks other than the theme's own (Studio offers that as the default already); and any variation
+ * applied over another reads as the second alone.
  */
 export function variationProblems(pack: ThemePack, variations: readonly StyleVariation[]): string[] {
   const blank = () => siteWithPages(pack.id, []);
@@ -173,6 +174,8 @@ export function variationProblems(pack: ThemePack, variations: readonly StyleVar
     checked(pack.id, `the ${v.id} variation`, () => {
       const r = applyOperations(blank(), [{ type: 'theme.applyVariation', variationId: v.id }]);
       const out = isDeepStrictEqual(r.state.tokens.overrides, v.tokens) ? [] : ['is not what the site’s tokens become'];
+      // A variation that sets every token to the theme's own value is the default look under another name.
+      if (Object.entries(v.tokens).every(([id, value]) => isDeepStrictEqual(pack.tokens.find((t) => t.id === id)?.value, value))) out.push('looks exactly like the theme’s own');
       out.push(...unreadable(pack, v.tokens as Record<string, string>));
       // A font it sets is one the theme ships, so the published site has its files.
       for (const [id, value] of Object.entries(v.tokens)) if (id.startsWith('font.') && !pack.fonts.some((f) => f.stack === value)) out.push(`sets ${id} to a font the theme does not ship`);

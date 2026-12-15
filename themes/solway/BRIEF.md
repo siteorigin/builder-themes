@@ -53,7 +53,7 @@ The structural moves, by family (each a way of arranging familiar structures, no
   display face or weight: Source Serif 4, light Lora, heavy Source Sans. Eyebrows are sentence case in the label colour.
 - **Colour:** the opening ground (`color.opening`, with its own text, supporting text and label colours) is the theme's
   large area of colour: the first screen, inner-page bands, step markers and closing panels. The rest of the page
-  rests on a light ground and its soft tint. In Sage Practice: sage `#d1e0c9`, ivory, deep green. Every pair is in
+  rests on a light ground and its soft tint. In Solway default: sage `#d1e0c9`, ivory, deep green. Every pair is in
   `contrast.ts`.
 - **Shape:** 14 to 20px panels and pictures, 10px buttons, never pills. The visit card is the one raised object: paper,
   a fine edge and a soft layered shadow (`color.card`, `border.card`, `shadow.card`, `space.card-inset`).
@@ -129,11 +129,11 @@ Overlap check (trend brief section 6), applied in review captures: first screen 
 
 ## Looks
 
-Seven style variations, each a complete site of its own. Six are each the look of one kit; Charcoal Room is a spare.
+Seven looks, each a complete site of its own: the theme's own (Solway default) and six style variations. Six are each the look of one kit; Charcoal Room is a spare.
 
 | Look | Opening | Headings | Edges |
 | --- | --- | --- | --- |
-| Sage Practice | pale sage | Lora 500 | 20px, soft card |
+| Solway default (the theme's own) | pale sage | Lora 500 | 20px, soft card |
 | Morning Light | full marigold | firm Source Serif 4 | 14px, cream card |
 | Clear Clinic | clear aqua under a white header | Source Serif 4 | 8px, finely edged card |
 | First Light | lilac | large light Lora | 28px, floating card |
@@ -149,7 +149,7 @@ kit ids below.
 
 | CSV | Kit id | Business | Look and opening | Static pages | Collections (route) |
 | --- | --- | --- | --- | --- | --- |
-| 33 | `solway-therapist` | Willow Counselling | Sage Practice; `hero.between`, "Say as much or as little as you like." | Home `/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
+| 33 | `solway-therapist` | Willow Counselling | Solway default; `hero.between`, "Say as much or as little as you like." | Home `/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
 | 34 | `solway-physiotherapist` | Move Well Practice | Morning Light; `hero.movement`, "Show me how you get up.", links by the action | Home `/`, First appointment `/first-appointment/`, Fees `/fees/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners) |
 | 35 | `solway-dental` | Parkside Dental | Clear Clinic; `hero.hand`, "Raise a hand, and we stop." | Home `/`, New patients `/new-patients/`, Location and booking `/location/` | Treatments `/treatments/` (6), Team `/team/` (3) |
 | 36 | `solway-yoga-pilates` | Open Form Studio | First Light; `hero.sentence` lying down, on dark plum, "Resting counts as joining in.", links in the middle | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3); data-only Sessions (8, feeds both timetables) and Passes (3) |
@@ -188,7 +188,7 @@ Original, fictional, AI-generated pictures declared CC0-1.0, registered in `medi
   contract changes are in each `component.json`; `features.grid` and `content.steps` gained `showIcons` (default off)
   because Studio refuses an empty icon in placed list items.
 - Media: 65 original fictional CC0 pictures (portraits 4:5, places 3:2, salon gallery 1:1, two cut-outs), checked one by one.
-- Content: 18 page layouts, 13 patterns, 7 variations, 20 collection layouts, assistant guidance and 22 executable examples.
+- Content: 18 page layouts, 13 patterns, 6 variations (and the theme's own look), 20 collection layouts, assistant guidance and 22 executable examples.
 - Kits: all six built with explicit route plans (table above), shared figures held once per kit so pages agree.
 - Trends package classified above.
 - Still open: the physiotherapist's booking form comes last on a long page, and Rehabilitation shows the reception, not a person.

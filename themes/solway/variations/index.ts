@@ -3,7 +3,7 @@
  * styles. Each sets the opening ground and what sits on it, the headings' face or weight, the corners, and the visit
  * card's paper, inset, edge and lift, as well as the page's colours.
  *
- * - Sage Practice is the theme's own look (its tokens in tokens.ts), listed so a project on another look can go back.
+ * - The theme's own look, pale sage (its tokens in tokens.ts), is Studio's Solway default, never restated as one of these.
  * - Clear Clinic: white and clear aqua, Source Serif headings, 8px corners, a finely edged card, for clinical practices.
  * - Warm Studio: a burnt sienna opening over warm sand, light Lora, 24px corners, for studios and salons.
  * - Morning Light: a full marigold opening, firm Source Serif, pine actions, for physiotherapy and movement.
@@ -34,13 +34,6 @@ const shadows = (ink: string) => ({
 const text = (id: string, change: Partial<TextStyleValue>): TextStyleValue => ({ ...(SOLWAY_TOKENS.find((t) => t.id === id)!.value as TextStyleValue), ...change });
 
 const VARIATIONS: StyleVariation[] = [
-  styleVariation({
-    id: 'sage-practice',
-    name: 'Sage Practice',
-    description: 'Light: the theme as designed. Pages open on a clear sage ground with a white visit card, then settle on warm ivory, with deep green actions and Lora headings over Source Sans.',
-    tags: ['default', 'sage', 'green', 'calm', 'counselling', 'therapy'],
-    tokens: {}
-  }),
   styleVariation({
     id: 'clear-clinic',
     name: 'Clear Clinic',

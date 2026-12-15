@@ -59,7 +59,6 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
     tags: ['restaurant', 'bistro', 'dinner', 'lunch', 'menu', 'reservations', 'private dining', 'wine list', 'kitchen journal'],
     sampleSiteName: 'Juniper Table',
     siteDescription: '{siteName} is a neighbourhood restaurant. See the menus, find us and ask for a table.',
-    variation: 'terracotta-kitchen',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: seasonal plates, a long table by the window and a table for you.' }, (b) => [
         // 1. The menu laid open: the dish, large, and beside it the page it is on, with its price as large as a heading;
