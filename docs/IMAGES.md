@@ -92,10 +92,11 @@ first action in a 900 px tall window. The sheets run through the sequence and th
 - **Owner fallback.** One photo in the Split hero's **Picture layout → Inset portrait**, a heading and
   lead that no longer mention card, the **The corner** layer deleted as a whole (deleting one picture
   leaves the grid's reading order wrong), and the **Showcase hero** kept for one finished room, with words
-  about that room. It keeps the `#work` anchor; if it goes, move the anchor to what replaces it. Reset
-  both placements' Style at every size: the kit set the Split hero's **Image**, **Container**,
-  **Heading** and **Supporting text** for the model, and took the **Section** top padding off the
-  Showcase hero because it followed the pair.
+  about that room. It keeps the `#work` anchor; if it goes, move the anchor to what replaces it. In each
+  placement's Style → Part menu, reset every part the kit changed, at every size. For the Split hero
+  that is **Image**, **Container**, **Heading** and **Supporting text**, set for the model. For the
+  Showcase hero it is **Whole showcase hero** (its top padding, taken off because it followed the pair),
+  **Heading** and **Picture crop**, which is square on a phone for the kitchen.
   **Start a project** sits at 797 px on the phone, inside the first 900 px screen, and 672 px on the
   desktop. **Request a call** follows in every state.
 
@@ -104,8 +105,9 @@ first action in a 900 px tall window. The sheets run through the sequence and th
 ![The same four states at 360 px](images/replace-pictures-northline-phone.webp)
 
 - **Ordinary photos.** **Discuss your needs** stays at 321 px on the phone and 227 px on the desktop.
-  The white heading and lead lose their contrast over the bright parts of an office photo, “Now only the
-  exceptions wait” and its link over a clock, and the **Owner** plate floats over an empty desk.
+  The white heading and lead lose their contrast over the bright parts of an office photo, and “Now only
+  the exceptions wait” over a clock, with its link too on the desktop; on a phone the link sits below
+  the picture on solid ground. The **Owner** plate floats over an empty desk.
 - **No pictures, longer heading.** Bramwell hides an empty plain picture, so the queue's wall collapses
   and takes the plate with it. The heading falls back to the section's solid ground. The five-line phone
   heading moves **Discuss your needs** to 402 px, and 374 px on the desktop. This state clears every
@@ -139,7 +141,7 @@ Write the help where Studio shows it. Read from the source of the pinned Studio
 
 | Where the help is written | What the owner sees |
 | --- | --- |
-| `description` of a text, choice, link or switch property | An info button beside the field's label ([`scalar-field.tsx`](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/renderer/src/panels/prop-editors/scalar-field.tsx#L170-L171)). Foundation's **Picture layout** already says “Choose Original proportions for a picture that must stay whole.” A choice's options show their labels alone, so the advice goes in the field's own description |
+| `description` of a text, single-choice, link or switch property | An info button beside the field's label ([`scalar-field.tsx`](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/renderer/src/panels/prop-editors/scalar-field.tsx#L170-L171)). Foundation's **Picture layout** already says “Choose Original proportions for a picture that must stay whole.” Its options show their labels alone, so the advice goes in the field's own description. A multiple-choice field shows its description under the choices |
 | `description` of an image property, or of a collection's image field | Not on the image card, in the Inspector or the entry editor: the card gets the label alone. Only developer mode's **View source → Properties** shows a component's, and **Collection settings** a field's (as **Hint (optional)**). Write it anyway, and put the same advice in a visible choice and the handover. See [Studio gaps](studio-gaps.md#boundaries-that-still-matter) |
 | A plain `b.image` element | No help text. Its `name` labels the layer in Layers and the Inspector, so name what it is for: “Before”, “After”, “The wall above” |
 | The handover | The route, the layer names and what to do with unrelated photos |
