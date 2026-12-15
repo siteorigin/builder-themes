@@ -93,7 +93,7 @@ themes/
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
 scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
-catalogue/featured.json   the designs Studio leads with, in order
+catalogue/featured.json   the designs Studio leads with, in order (FEATURED.md: why)
 catalogue/editorial.json  each published theme's rating (editorial priority) and launch date, for the signed index
 catalogue/site/           the Cloudflare Worker that serves the gallery and the readable catalogue
 catalogue/revoked.json    withdrawn releases
