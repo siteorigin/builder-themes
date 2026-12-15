@@ -99,6 +99,8 @@ describe('Stator’s text link beside a picture', () => {
     for (const touch of [false, true]) {
       const found = await measure(fixtures(), [360, 390, 1280], { touch });
       expect(found).toHaveLength(9);
+      // The paired and right-to-left cases keep their primary action beside the link.
+      expect(found.filter((l) => !l.alone)).toHaveLength(6);
       expect(found.filter((l) => l.lines !== 1 || (l.indent !== null && Math.round(l.indent) !== -1) || (touch && l.height < 44)), `touch ${touch}`).toEqual([]);
     }
   });
