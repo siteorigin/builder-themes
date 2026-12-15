@@ -42,7 +42,7 @@ export const CONTRIBUTED_ARTICLE_LAYOUT = collectionLayout(
   {
     id: 'contributed-article',
     name: 'Article with contributors',
-    description: 'A spread: the picture fills one side of the page and the headline, deck and date stand on cover ink beside it. Then the byline, the text ending on an end mark, a last picture from edge to edge when there is one (a picture field named Later: the opening picture again, after what the story tells), the tags and the topic as links to their archives (the byline names who wrote it, linked to their archive while they have one), previous and next, and more stories that repeat neither.',
+    description: 'A spread: the picture fills one side of the page and the headline, deck and date stand on cover ink beside it. Then the byline, the text ending on an end mark, a last picture from edge to edge when there is one (a picture field named Later: the opening picture again, after what the story tells), the tags (labelled Tagged) and the topic, each a link to its archive while it has one (the byline alone names who wrote it, linked to their archive while they have one), previous and next, and more stories that repeat neither.',
     tags: ['article', 'magazine', 'publication', 'contributors', 'story'],
     target: 'entry',
     kind: 'editorial'
