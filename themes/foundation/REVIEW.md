@@ -249,3 +249,15 @@ The dot in a browser tab's title comes from the app, between the page and the si
 | 11.8 | The plan is close under the button on a phone | Whole house, 360: 24 px | `space.xl` between the stacked columns | Rhythm | B | D1 | `space.2xl` | 24 → 40 px |
 
 Already right, and left alone: the opening heading (58 px), section headings (48), the line under each (20.6) and 105 px on each side of every other section; 64 at 360. The questions start on the same edge as One room's (472 px).
+
+## Round 12: Gate B, 2026-12-15, `73564cc4`
+
+### Notes
+
+- "Tell us where you live" is creepy.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 12.1 | The closing heading asks for the visitor's address | Whole house | Kit copy, and the line under it starts with the neighborhood | Copy | B | None | Both ask about the house | "Tell us where you live" → "Tell us about the house" |

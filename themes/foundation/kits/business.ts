@@ -215,7 +215,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
             { question: 'Can we stay in the house?', answer: 'Sometimes. We plan around the rooms you need each day and mark any dates you’ll need to be away before you commit to the work.' }
           ]
         }),
-        closing(b, 'Tell us where you live', 'A neighborhood, the rooms you have in mind and when you hope to move back in are enough for a first call.', 'Talk to the team')
+        closing(b, 'Tell us about the house', 'The rooms you have in mind and when you hope to move back in are enough for a first call.', 'Talk to the team')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Meet the team behind {siteName}.' }, (b) => [
         // The three of them at work, as wide as the window, under the day it was: the page opens on people, not on a room.
