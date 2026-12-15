@@ -89,7 +89,7 @@
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 					<div
 						id={uid}
-						class={['cutaway__walk', aligned && 'cutaway__walk--drawn', back && 'cutaway__walk--end']}
+						class={['cutaway__walk', aligned && 'cutaway__walk--drawn', along > 8 && 'cutaway__walk--moved', back && 'cutaway__walk--end']}
 						bind:this={walk}
 						bind:clientWidth={across}
 						onscroll={() => (along = Math.max(0, walk?.scrollLeft ?? 0))}
@@ -352,9 +352,17 @@
 			font-size: var(--so-text-small-size);
 			line-height: var(--so-text-small-line-height);
 		}
-		/* The drawing and the next room's words fade at the frame's edge, so the house reads as going on, not cut off. */
-		.cutaway__walk:where(.cutaway__walk--drawn:not(.cutaway__walk--end, :focus-visible)) {
-			mask-image: linear-gradient(to right, black calc(100% - var(--so-space-2xl)), transparent);
+		/* The drawing and the rooms' words fade at an edge with more house beyond it, so it reads as going on, not cut off. */
+		.cutaway__walk:where(.cutaway__walk--drawn:not(:focus-visible)) {
+			--cutaway-start: black;
+			--cutaway-end: transparent;
+			mask-image: linear-gradient(to right, var(--cutaway-start), black var(--so-space-2xl), black calc(100% - var(--so-space-2xl)), var(--cutaway-end));
+		}
+		.cutaway__walk:where(.cutaway__walk--moved) {
+			--cutaway-start: transparent;
+		}
+		.cutaway__walk:where(.cutaway__walk--end) {
+			--cutaway-end: black;
 		}
 		:where(.cutaway__actions) > :global(*) {
 			flex: 1 1 auto;
