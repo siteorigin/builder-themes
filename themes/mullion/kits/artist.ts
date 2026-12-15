@@ -182,12 +182,13 @@ export const ARTIST_KIT: SiteKit = siteKit(
           linkLabel: 'About the studio',
           link: pageLink('about')
         }, {
-          // The hand comes up out of the next section's edge, on the wall's own colour; on a phone, out of a panel's.
+          // The hand comes up out of the next section's edge, on the wall's own colour. On a phone it follows the words and
+          // rises from the same edge, narrower, so the wrist still stands on the next band rather than in a panel of its own.
           variant: { layout: 'media-end' },
           overrides: {
-            root: { base: { paddingBlockEnd: '0px' }, phone: { paddingBlockEnd: tok('space.2xl') } },
+            root: { base: { paddingBlockEnd: '0px' } },
             container: { base: { 'var:pictureShare': 5 } },
-            frame: { phone: { background: tok('color.surface-alt'), paddingBlock: `${tok('space.xl')} 0px`, paddingInline: tok('space.3xl') } },
+            frame: { phone: { order: 1, paddingInline: tok('space.3xl') } },
             media: { base: { aspectRatio: '7/10' } }
           }
         }),

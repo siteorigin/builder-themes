@@ -6,6 +6,8 @@
  */
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { InstanceNode } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue, entry, entryLink } from './common';
 
@@ -20,6 +22,22 @@ const CONCEPT = statusValue('Concept study');
 
 const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Practice', pageLink('practice')], ['Services', pageLink('services')], ['Process', pageLink('process')], ['First visit', pageLink('visit'), 'sub'], ['Reading a plan', pageLink('plan'), 'sub'], ['Journal', collectionLink('journal')], ['Contact', pageLink('contact')]];
 const SHELL = shellFor({ nav: NAV, action: 'Discuss your project', actionLink: pageLink('contact'), tagline: 'Architecture for houses and village buildings. Projects shown are concept studies.', prompt: 'Thinking about a house or an extension? Tell us about the site.', email: 'studio@fieldline.example', plainHeader: true });
+
+/**
+ * The three drawings share one height side by side, so they stand on one ground line under one sky. Stacked on a phone
+ * the sky between them is only empty: each frame is cut down to its drawing's own height, from the ground up, at the
+ * same width, so the lines keep their size and each drawing stays over its words. A replacement picture is cut the
+ * same way, from its foot. The placement keeps the line stacked up to tablet for the same reason.
+ */
+function drawnToTheirHeight(b: ContentBuilder, id: string): string {
+  const frame = (aspectRatio: string) => ({ phone: { aspectRatio } });
+  const foot = { phone: { objectPosition: '50% 100%' } };
+  (b.nodes[id] as InstanceNode).itemOverrides = {
+    imageFrame: { list: 'items', items: { 'order-2': frame('3/1'), 'order-3': frame('4/1') } },
+    cardImage: { list: 'items', items: { 'order-2': foot, 'order-3': foot } }
+  };
+  return id;
+}
 
 export const ARCHITECT_KIT: SiteKit = siteKit(
   {
@@ -69,7 +87,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           link: collectionLink('projects')
         }, { variant: { layout: 'sequence' } }),
         // The order the practice works in, drawn along one ground line: the field, the model, and only then the plan.
-        b.place('features.grid', {
+        drawnToTheirHeight(b, b.place('features.grid', {
           eyebrow: '',
           heading: 'Site first, model second, plan last',
           lead: '',
@@ -78,7 +96,11 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 'order-2', icon: 'box', image: sampleImage('ar-second-model', 'Two people bend down to look through a small model of a house on a trestle table'), title: 'Model', description: 'Then a model, small enough to pick up and rough enough to cut.', linkLabel: '', link: NO_LINK },
             { id: 'order-3', icon: 'ruler', image: sampleImage('ar-third-plan', 'A person walks away unrolling a long strip of paper, a floor plan drawn on the end they have left standing'), title: 'Plan', description: 'Only then do we draw rooms. Every study here began that way.', linkLabel: 'The four stages of a project', link: pageLink('process') }
           ]
-        }, { variant: { layout: 'line', tone: 'muted' }, overrides: { imageFrame: { base: { aspectRatio: '50/27' } } } }),
+        }, {
+          variant: { layout: 'line', tone: 'muted' },
+          // Stacked for every phone width, so the cut-down frames never stand side by side off one ground line.
+          overrides: { grid: { phone: { gridTemplate: 'minmax(0, 1fr)' } }, imageFrame: { base: { aspectRatio: '50/27' } } }
+        })),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'From the journal',
