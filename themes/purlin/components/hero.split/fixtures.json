@@ -5540,5 +5540,303 @@
 				}
 			}
 		}
+	},
+	"pipes-edited": {
+		"description": "Harbour’s services after an owner’s edit: one renamed, the order changed, one removed, a call-out exception in a note and one with no page of its own",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			},
+			"services": [
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced. Call-out charge applies after 17:00 and at weekends",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Leaking taps and burst pipes",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"pipes-no-picture": {
+		"description": "The pipe with no photograph: the run ends at the services",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services/"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"services": [
+				{
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"pipes-one": {
+		"description": "One service left: the run comes down to it alone",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			},
+			"services": [
+				{
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"id": "item-1"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"pipes-tall-last": {
+		"description": "The last service carries a longer note: the pipe turns into it at its middle, with no run left under the turn",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			},
+			"services": [
+				{
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Bathrooms",
+					"note": "Pipework and fitting. A call-out charge applies to visits after 17:00 and at weekends, and is quoted before we come.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"pipes-rtl": {
+		"description": "The pipe in a right-to-left language: the run turns down the other edge",
+		"lang": "ar",
+		"props": {
+			"eyebrow": "خدمات محلية",
+			"heading": "تصليح السيارات في الميناء",
+			"lead": "أخبرنا بما لاحظته في سيارتك لنتفق على موعد للفحص.",
+			"primaryLabel": "اطلب موعداً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "الفرامل",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "الصيانة",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "الإطارات",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "s4",
+					"label": "فحص الأعطال",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "s5",
+					"label": "التعليق",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				},
+				{
+					"id": "s6",
+					"label": "البطارية",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/6"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:westside-under",
+				"alt": "A car from below, with four wheels, the gearbox and exhaust visible"
+			}
+		},
+		"variants": {
+			"layout": "pipes"
+		}
 	}
 }
