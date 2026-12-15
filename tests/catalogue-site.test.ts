@@ -87,11 +87,12 @@ const extents = (): CatalogueRelease => {
 
 const signed = (i: CatalogueIndex) => ({ keyId: 'k', signature: 's', payload: Buffer.from(JSON.stringify(i)).toString('base64') });
 
-type Kit = { id: string; name: string; types?: string[]; tags?: string[]; pictures?: 'both' | 'desktop' | 'night' | 'none' };
+type Kit = { id: string; name: string; types?: string[]; tags?: string[]; pictures?: 'both' | 'desktop' | 'phone' | 'night' | 'none' };
 
 /**
- * A release of the kits given, default first unless named: each with its own Home cover on the screens its `pictures`
- * name and a full-page desktop render, or only a render in Night (`night`), or no picture at all (`none`).
+ * A release of the kits given, the first the default unless another is named: each with its own Home cover on both
+ * screens and a full-page desktop render (`both`), or a desktop cover and render alone (`desktop`), a phone cover alone
+ * (`phone`), only a render in Night (`night`), or no picture at all (`none`).
  */
 const kitsRelease = (themeId: string, kits: Kit[], defaultKit = kits[0].id): CatalogueRelease => {
   const picture = (kit: string, viewport: 'desktop' | 'phone', folder = 'covers', variation?: string) => ({
@@ -109,7 +110,7 @@ const kitsRelease = (themeId: string, kits: Kit[], defaultKit = kits[0].id): Cat
       styleVariations: [{ id: 'night', name: 'Night', swatches: [] }],
       covers: kits.flatMap((k) => [
         ...(has(k, 'both', 'desktop') ? [picture(k.id, 'desktop')] : []),
-        ...(has(k, 'both') ? [picture(k.id, 'phone')] : [])
+        ...(has(k, 'both', 'phone') ? [picture(k.id, 'phone')] : [])
       ]),
       renders: kits.flatMap((k) => [
         ...(has(k, 'both', 'desktop') ? [picture(k.id, 'desktop', 'renders')] : []),
@@ -538,11 +539,12 @@ describe('the catalogue home page', () => {
     const workshop = kitsRelease('workshop', [
       { id: 'harbour', name: 'Harbour Plumbing', tags: ['plumber', 'workshop'], pictures: 'desktop' },
       { id: 'westside', name: 'Westside Workshop', tags: ['mechanic'] },
+      { id: 'grain', name: 'Form & Grain', tags: ['joinery'], pictures: 'phone' },
       { id: 'estates', name: 'Wills & Estates', tags: ['legal'], pictures: 'night' },
       { id: 'learning', name: 'Clear Path Learning', types: ['community'], tags: ['tutor'], pictures: 'none' }
-    ]);
+    ], 'westside');
     const data = index([
-      theme({ id: 'workshop', name: 'Workshop', rating: 8, tags: ['plumber', 'workshop', 'mechanic', 'legal', 'tutor'], releases: [workshop] }),
+      theme({ id: 'workshop', name: 'Workshop', rating: 8, tags: ['plumber', 'workshop', 'mechanic', 'joinery', 'legal', 'tutor'], releases: [workshop] }),
       theme({ rating: 9, tags: ['newsletter', 'interiors'], releases: [release('1.0.0', 'a')] })
     ]);
     const browser = await chromium.launch();
@@ -551,60 +553,77 @@ describe('the catalogue home page', () => {
       const heading = () => page.locator('.tools h2').textContent();
       const kits = () => page.locator('.kit:visible h2').allTextContents();
       const focused = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label'));
+      const renders = () => pictures.filter((p) => p.startsWith('/renders/'));
       expect(await heading()).toBe('All themes (2)');
       expect(await page.locator('.kit').count()).toBe(0);
 
       // The switch is a pair of radios: the arrow key moves to the kits, which keep the themes' order and their own.
       await page.getByRole('radio', { name: 'Themes' }).focus();
       await page.keyboard.press('ArrowRight');
-      expect(await heading()).toBe('All site kits (6)');
-      expect(await kits()).toEqual(['Business', 'Journal', 'Harbour Plumbing', 'Westside Workshop', 'Wills & Estates', 'Clear Path Learning']);
-      expect(await page.locator('.kit p').allTextContents()).toEqual([...Array(2).fill('Foundation theme'), ...Array(4).fill('Workshop theme')]);
+      expect(await heading()).toBe('All site kits (7)');
+      expect(await kits()).toEqual(['Business', 'Journal', 'Westside Workshop', 'Harbour Plumbing', 'Form & Grain', 'Wills & Estates', 'Clear Path Learning']);
+      expect(await page.locator('.kit p').allTextContents()).toEqual([...Array(2).fill('Foundation theme'), ...Array(5).fill('Workshop theme')]);
       expect(await page.locator('.theme:visible').count()).toBe(0);
+      expect(await page.locator('.kit img').evaluateAll((imgs) => imgs.map((img) => img.getAttribute('loading')))).toEqual(Array(5).fill('lazy'));
+      // On a phone the switch takes a row of its own above the heading, one card to a row, nothing wider than the screen.
+      const [views, tools, title] = await Promise.all(['.views', '.tools', '.tools h2'].map((s) => page.locator(s).boundingBox()));
+      expect(views!.width).toBe(tools!.width);
+      expect(views!.y + views!.height).toBeLessThanOrEqual(title!.y);
+      expect(await page.locator('.kits').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+      // A kit with only a phone cover shows it on Desktop too.
+      expect(await page.locator('.kit').nth(4).locator('img').evaluate((img) => [img.getAttribute('src'), img.className]))
+        .toEqual(['https://themes.siteorigin.com/covers/workshop-grain-phone.webp', 'phone']);
       // A kit with no picture keeps its name and its theme's download, and has nothing to preview.
-      const learning = page.locator('.kit').nth(5);
+      const learning = page.locator('.kit').nth(6);
       expect(await learning.locator('div.cover').textContent()).toBe('Clear Path Learning');
       expect(await learning.getByRole('link', { name: /^Preview/ }).count()).toBe(0);
       expect(await learning.getByRole('link', { name: 'Download Workshop 1.0.0, 2.0 MB' }).getAttribute('href')).toBe('https://themes.siteorigin.com/releases/workshop/1.0.0/workshop.sopack');
       // One with pictures only in another style shows its name and previews that style.
-      expect(await page.locator('.kit').nth(4).locator('a.cover b').textContent()).toBe('Wills & Estates');
-      expect(pictures.filter((p) => p.startsWith('/renders/'))).toEqual([]);
+      expect(await page.locator('.kit').nth(5).locator('a.cover b').textContent()).toBe('Wills & Estates');
 
-      // Two kits of one theme match one search; the theme view shows the theme once, with its first match.
-      await page.getByRole('searchbox').fill('workshop');
-      expect(await heading()).toBe('Results (2)');
-      expect(await kits()).toEqual(['Harbour Plumbing', 'Westside Workshop']);
+      // A theme-view search swaps in its first matching kit, not the default.
       await page.getByRole('radio', { name: 'Themes' }).click();
+      await page.getByRole('searchbox').fill('plumber');
       expect(await heading()).toBe('Results (1)');
-      expect(await page.locator('.theme:visible .cover img').getAttribute('src')).toContain('/covers/workshop-harbour-desktop.webp');
+      expect(await page.locator('.theme:visible .cover img').getAttribute('src')).toBe('https://themes.siteorigin.com/covers/workshop-harbour-desktop.webp');
+      // Two kits of one theme match one search: the theme view shows the theme once, the kit view both.
+      await page.getByRole('searchbox').fill('workshop');
+      expect(await heading()).toBe('Results (1)');
       await page.getByRole('radio', { name: 'Site kits' }).click();
-      expect(await kits()).toEqual(['Harbour Plumbing', 'Westside Workshop']);
+      expect(await heading()).toBe('Results (2)');
+      expect(await kits()).toEqual(['Westside Workshop', 'Harbour Plumbing']);
       // The screen chosen applies to each kit that has a phone cover.
       await page.locator('.tools').getByLabel('Mobile').check();
       expect(await page.locator('.kit:visible .cover img').evaluateAll((imgs) => imgs.map((img) => [img.getAttribute('src'), img.className])))
-        .toEqual([['https://themes.siteorigin.com/covers/workshop-harbour-desktop.webp', ''], ['https://themes.siteorigin.com/covers/workshop-westside-phone.webp', 'phone']]);
+        .toEqual([['https://themes.siteorigin.com/covers/workshop-westside-phone.webp', 'phone'], ['https://themes.siteorigin.com/covers/workshop-harbour-desktop.webp', '']]);
+      // Nothing so far has fetched a render.
+      expect(renders()).toEqual([]);
 
-      // The site type applies to each kit.
-      await page.getByRole('searchbox').fill('');
-      await page.getByRole('button', { name: 'Filters' }).click();
-      await page.getByLabel('Community').check();
-      expect(await kits()).toEqual(['Clear Path Learning']);
-      await page.getByLabel('Community').uncheck();
-      await page.getByRole('button', { name: 'Filters' }).click();
+      // The second match opens itself, its render loading only now; focus returns to it even when it never had focus.
+      const harbour = 'Preview Harbour Plumbing, a site kit in Workshop';
+      await page.getByRole('searchbox').focus();
+      await page.getByRole('link', { name: harbour }).dispatchEvent('click');
+      const dialog = page.getByRole('dialog');
+      expect(await dialog.isVisible()).toBe(true);
+      expect(await page.locator('#kit').inputValue()).toBe('Harbour Plumbing');
+      expect(await page.locator('#picture').getAttribute('src')).toBe('https://themes.siteorigin.com/renders/workshop-harbour-desktop.webp');
+      await expect.poll(renders).toEqual(['/renders/workshop-harbour-desktop.webp']);
+      await page.keyboard.press('Escape');
+      await expect.poll(focused).toBe(harbour);
 
-      // A kit opens from the keyboard in its own style, says which theme the download installs, and gives focus back.
+      // From the keyboard a kit opens in its own style, says which theme the download installs, and takes focus back.
       await page.getByRole('searchbox').fill('mechanic');
       const westside = 'Preview Westside Workshop, a site kit in Workshop';
       await page.getByRole('link', { name: westside }).focus();
       await page.keyboard.press('Enter');
-      const dialog = page.getByRole('dialog');
-      expect(await dialog.isVisible()).toBe(true);
       expect(await page.locator('#kit').inputValue()).toBe('Westside Workshop');
       expect(await page.locator('#style').inputValue()).toBe('Default');
       expect(await page.locator('#picture').getAttribute('src')).toBe('https://themes.siteorigin.com/covers/workshop-westside-phone.webp');
-      expect(await page.locator('#installs').textContent()).toBe('The download installs the whole Workshop theme: 4 site kits and 1 variation.');
-      expect(await dialog.getByRole('link', { name: /^Download Workshop/ }).getAttribute('href')).toContain('/releases/workshop/');
+      expect(await page.locator('#installs').textContent()).toBe('The download installs the whole Workshop theme: 5 site kits and 1 variation.');
+      const download = dialog.getByRole('link', { name: /^Download/ });
+      expect(await download.evaluate((a) => [a.getAttribute('href'), a.getAttribute('download')]))
+        .toEqual(['https://themes.siteorigin.com/releases/workshop/1.0.0/workshop.sopack', 'workshop-1.0.0.sopack']);
       await page.keyboard.press('Escape');
       expect(await dialog.isVisible()).toBe(false);
       expect(await focused()).toBe(westside);
@@ -618,10 +637,27 @@ describe('the catalogue home page', () => {
       await page.getByRole('button', { name: 'Close preview' }).click();
       expect(await focused()).toBe('Preview Wills & Estates, a site kit in Workshop');
 
-      await page.getByRole('searchbox').fill('nothing like this');
+      // Another theme's kit names that theme's download.
+      await page.getByRole('searchbox').fill('newsletter');
+      await page.getByRole('link', { name: 'Preview Journal, a site kit in Foundation' }).click();
+      expect(await page.locator('#installs').textContent()).toBe('The download installs the whole Foundation theme: 2 site kits and 1 variation.');
+      expect(await download.evaluate((a) => [a.getAttribute('href'), a.getAttribute('download')]))
+        .toEqual(['https://themes.siteorigin.com/releases/foundation/1.0.0/a.sopack', 'foundation-1.0.0.sopack']);
+      await page.keyboard.press('Escape');
+
+      // The site type and the search apply to the same kit: a Business kit's word with Community finds nothing.
+      await page.getByRole('searchbox').fill('');
+      await page.getByRole('button', { name: 'Filters' }).click();
+      await page.getByLabel('Community').check();
+      expect(await kits()).toEqual(['Clear Path Learning']);
+      await page.getByRole('searchbox').fill('mechanic');
+      expect(await heading()).toBe('Results (0)');
+      expect(await page.locator('.kit:visible').count()).toBe(0);
       expect(await page.getByRole('heading', { name: 'No matching site kits' }).isVisible()).toBe(true);
       await page.getByRole('button', { name: 'Show all site kits' }).click();
-      expect(await heading()).toBe('All site kits (6)');
+      expect(await heading()).toBe('All site kits (7)');
+      expect(await page.getByLabel('Community').isChecked()).toBe(false);
+      expect(await page.getByRole('heading', { name: 'No matching site kits' }).isVisible()).toBe(false);
       expect(errors).toEqual([]);
     } finally {
       await browser.close();
@@ -643,12 +679,17 @@ describe('the catalogue home page', () => {
       expect(await page.locator('.tools h2').textContent()).toBe('All site kits (150)');
       expect(await page.locator('.kit h2').allTextContents()).toEqual(order.flatMap((t) => [2, 0, 1, 3, 4, 5].map((k) => `Kit ${t}.${k}`)));
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
-      // The first kit's cover loads; the last waits until it is near, and no render loads before a preview opens.
-      await expect.poll(() => pictures.includes('/covers/t24-k2-desktop.webp')).toBe(true);
+      expect(await page.locator('.kits').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(3);
+      // A kit cover the theme view never showed loads at the top; the last waits until it is near, and no render loads
+      // before a preview opens.
+      await expect.poll(() => pictures.includes('/covers/t24-k0-desktop.webp')).toBe(true);
       expect(pictures).not.toContain('/covers/t0-k5-desktop.webp');
       await page.locator('.kit').last().scrollIntoViewIfNeeded();
       await expect.poll(() => pictures.includes('/covers/t0-k5-desktop.webp')).toBe(true);
       expect(pictures.filter((p) => p.startsWith('/renders/'))).toEqual([]);
+      await page.getByRole('link', { name: 'Preview Kit 0.5, a site kit in Theme 0' }).click();
+      await expect.poll(() => pictures.filter((p) => p.startsWith('/renders/'))).toEqual(['/renders/t0-k5-desktop.webp']);
+      await page.keyboard.press('Escape');
       await page.getByRole('searchbox').fill('kit 13.4');
       expect(await page.locator('.kit:visible h2').allTextContents()).toEqual(['Kit 13.4']);
       expect(errors).toEqual([]);
@@ -698,6 +739,14 @@ describe('the catalogue home page', () => {
           near(await measure('.cover img', 'desktopSizes'), `${count}-theme card`);
           near(await measure('.cover img', 'phoneSizes', true), `${count}-theme phone card`);
           await page.getByRole('radio', { name: 'Site kits' }).check();
+          if (width === 1280) {
+            // Each grid's columns follow its own count: one theme of three kits stands two to a row, its kits three.
+            const columns = (selector: string) => page.locator(selector).evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+            await page.getByRole('radio', { name: 'Themes' }).check();
+            expect(await columns('.themes'), `${count} themes`).toBe(count === 3 ? 3 : 2);
+            await page.getByRole('radio', { name: 'Site kits' }).check();
+            expect(await columns('.kits'), `${count} kits`).toBe(count === 1 ? 2 : 3);
+          }
           near(await measure('.kit .cover img', 'desktopSizes'), `${count}-theme kit card`);
           near(await measure('.kit .cover img', 'phoneSizes', true), `${count}-theme phone kit card`);
           await page.getByRole('radio', { name: 'Themes' }).check();
