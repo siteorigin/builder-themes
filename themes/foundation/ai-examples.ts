@@ -34,7 +34,7 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
       secondaryLabel: 'How booking works',
       secondaryLink: '/booking/',
       image: NO_IMAGE,
-      frameTitle: 'Timetable · This week',
+      frameTitle: 'This week’s timetable',
       caption: 'The timetable as members see it.'
     }
   },

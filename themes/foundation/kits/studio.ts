@@ -416,7 +416,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           heading: 'Which Thursday suits you?',
           lead: 'Pick a session and tell us which month you have in mind. We’ll email you the date and let you know if there’s a seat.',
           fields: [
-            { name: 'session', type: 'select', label: 'Evening', required: true, options: EVENINGS.map(({ date, host }) => `${date} · ${host}`) },
+            { name: 'session', type: 'select', label: 'Evening', required: true, options: EVENINGS.map(({ date, host }) => `${date} with ${host}`) },
             { name: 'month', type: 'text', label: 'Preferred month', required: true, placeholder: 'April, or next available' },
             { name: 'name', type: 'text', label: 'Your name', required: true },
             { name: 'email', type: 'email', label: 'Your email', required: true },

@@ -29,6 +29,7 @@ Measures in characters are estimated at 0.5 em a character.
 | D8 | **An invitation's action.** The button follows the words it answers, under the lead on the same start edge, at every width, so the eye goes heading, lead, button | Round 1, 1.8 | 6 of 8 calls to action on service sites put the button under the copy; none set it at the band's far edge | `components/cta.banner/CtaBanner.svelte` (start layout); `components/hero.split/HeroSplit.svelte` (panorama) | `measure.mjs` gaps: lead to button `space.xl` |
 | D9 | **The footer.** Reference matter under the page, stepped down from the page's rhythm by one factor, two thirds, each step a token. Space: a section's 105 px at 1280, the footer's top `space.3xl` (72), the links to the hairline `space.2xl` (48), one link to the next `space.xl` (32), then `space.lg` (24) above and below the copyright line. Below 1024 px the first two start one step lower (48 and 32), and a link's row is a 44 px touch target. Type: the name at the header's size (30 px), the tagline `text.body` (17), as the price list sets its text under its names, links, headings and copyright `text.small` (14). No link is marked as the current page; the header does that. The Business fold takes its own height above all of it | Rounds 2 and 3 | The author's notes on two drawn versions; the theme's own scale. Live footers only as a check: link pitch 23 to 48 px on 13 interiors and design sites | `components/shell.footer/ShellFooter.svelte`; only Business's fold sets the footer's top padding in a kit | Computed sizes and gaps on every kit and the showcase at 1920, 1280, 768 and 360 |
 | D10 | **Numbers on a picture.** The numbers are never the only way in: every title is listed beside the picture with the same number, and either one opens the note. A number is one circle, the same size, text and outline on the picture and beside its title: 36 px in a wide section and 32 in a narrow one, inside a 44 px target, with no ring on the picture alone. Place it where the picture is not the brand color. The line and handle between two pictures follow the same rule: one fill, one thin outline, no ring. The open one is filled with the brand color; the one under the pointer takes a light tint of it, in both places, and no underline | Round 7 | Known as image hotspots. Published guidance pairs the markers with a numbered or expanding list and keeps them few; a live section with three steps keeps every title listed beside its picture and opens one | `components/media.guide/MediaGuide.svelte` | Choose by number, by title and by keyboard; print and no scripts show every note |
+| D11 | **Facts side by side.** Two facts on one line are joined by words or a comma: "One room, from $1,900", "First Thursday with Hannah". Where the second is a link, space and the link's own arrow set it apart | Round 10 | The author: a dot between facts reads as machine-written, and was on both service pages, a form and the header's notice | Kit copy, component defaults and fixtures; `components/shell.header/ShellHeader.svelte` | Every page of the four previews: no dot in the text |
 
 ## Round 1: Gate B, 2026-12-15, `61945dd2`
 
@@ -211,3 +212,19 @@ The note text stays at `text.body` (17) under `text.h3` titles (23), the pair th
 | 9.5 | Questions open by an arrow on one page and a plus on the next | First visit; One room, Whole house and Contact | `marker` | Consistency | B | D6 | The arrow on all four, as approved on First visit | 2 → 1 markers |
 
 Already right, and left alone: the opening heading (58 px), section headings (48), the line under each (20.6) and 105 px on each side of every section; 64 at 360.
+
+## Round 10: Gate B, 2026-12-15, `f1f228fa`
+
+### Notes
+
+- One room is fine. The dot between "One room" and "From $1,900" is used too heavily and reads as machine-written.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 10.1 | Facts joined by a middle dot | First visit and One room's eyebrows, Studio's evening choices, the sample window title, the header's notice | Kit copy, defaults, fixtures and the assistant's examples; a dot drawn by the header | Copy | B | D11 | Words or a comma; space before the notice's link | 6 → 0 in the previews' text |
+
+The dot in a browser tab's title comes from the app, between the page and the site name, and is not the theme's.
+
+`static-html.json` is brought up to date for the nine sections changed since round 1. Their scripts are unchanged; each has the same size and text with JavaScript on and off, on every page of the four previews at 1280 and 360 px.

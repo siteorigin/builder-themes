@@ -18,7 +18,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		frameTitle = 'Living room · Materials',
+		frameTitle = 'Living room materials',
 		caption = 'Oak, linen and stone laid out beside the floor plan to see how the colours work together.',
 		imageCrop = 'adaptive',
 		captionPosition = 'auto',
