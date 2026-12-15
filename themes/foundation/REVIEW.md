@@ -27,7 +27,7 @@ Measures in characters are estimated at 0.5 em a character.
 | D6 | **Composition.** Each kit opens on its own idea (Business the card model under a one-line headline; Studio one corner at two hours under one line of title; Journal the open notebook), then runs on the section's own ground with dark bands for invitations; openings keep the start edge except the centred hero | Seeded from the brief | The brief | The kits (`kits/*.ts`) | Review only |
 | D7 | **The header.** The bar is 76 px, the middle of one-row headers on comparable service and studio sites; the site name sits centered in it; its button is as tall as a menu link's box, and the menu marks a page one way, the short rule under the current page and under a link the pointer is on | Round 1, 1.1 to 1.3 | Synthesized from 5 one-row headers on interior, kitchen and studio sites at 1280: 70 to 100 px (median 76); header buttons 42 to 44 px | `components/shell.header/ShellHeader.svelte` | Review only |
 | D8 | **An invitation's action.** The button follows the words it answers, under the lead on the same start edge, at every width, so the eye goes heading, lead, button | Round 1, 1.8 | 6 of 8 calls to action on service sites put the button under the copy; none set it at the band's far edge | `components/cta.banner/CtaBanner.svelte` (start layout); `components/hero.split/HeroSplit.svelte` (panorama) | `measure.mjs` gaps: lead to button `space.xl` |
-| D9 | **The footer.** Reference matter under the page. It opens at `space.section`; the name is a sign-off at `text.h3`, smaller than the header's (23 px against 30); the tagline, links, headings and copyright are all `text.small`, the headings in full ink and the rest quieter; links are 44 px apart at every width; three quarters of the top room from the last link to the hairline, then `space.xl` above and below the copyright line. The Business fold takes its own height above all of it | Round 2, 2.1 to 2.4 | Broadsheet's D3 (its rounds 5 and 6: 12 footers and 16 unhurried sites at 1280, and the author's picks from drawn footers), on Foundation's tokens | `components/shell.footer/ShellFooter.svelte`; no kit sets the footer's padding or the name's size | Computed sizes and gaps on every kit and the showcase at 1920, 1280, 768 and 360 |
+| D9 | **The footer.** Reference matter under the page, stepped down from the page's rhythm by one factor, two thirds, each step a token. Space: a section's 105 px at 1280, the footer's top `space.3xl` (72), the links to the hairline `space.2xl` (48), one link to the next `space.xl` (32), then `space.lg` (24) above and below the copyright line. Below 1024 px the first two start one step lower (48 and 32), and a link's row is a 44 px touch target. Type: the name at the header's size (30 px), the tagline `text.lead` (20.6), links, headings and copyright `text.small` (14). No link is marked as the current page; the header does that. The Business fold takes its own height above all of it | Rounds 2 and 3 | The author's notes on two drawn versions; the theme's own scale. Live footers only as a check: link pitch 23 to 48 px on 13 interiors and design sites | `components/shell.footer/ShellFooter.svelte`; only Business's fold sets the footer's top padding in a kit | Computed sizes and gaps on every kit and the showcase at 1920, 1280, 768 and 360 |
 
 ## Round 1: Gate B, 2026-12-15, `61945dd2`
 
@@ -84,3 +84,24 @@ The author looked at the footer of the Business kit's home again.
 | 2.4 | The copyright's strip | Home, 1280: 48 to the hairline, 33 over the copyright, 48 under | Round 1's 1.6 | Rhythm | A2 | D9 | 0.75 of the top room, then `space.xl` twice; the line runs to 44em before it wraps | 48, 33, 48 → 79, 33, 32 |
 
 Studio keeps its tagline at `text.h1`: there it is the page's closing line rather than a description under the name. The author has not yet seen it.
+
+## Round 3: Gate B, 2026-12-15, `3aa320ec`
+
+The author looked at round 2's footer.
+
+### Notes
+
+- Remove the current-page mark from the footer's menu, here and in Broadsheet.
+- The footer is close, but its spacing is overdone.
+- The name and the line under it are now too small.
+- Broadsheet's footer does not look to have been copied exactly.
+- If 44 px between links is too much, derive the new value from the theme's vertical rhythm, as a ratio of what it already uses, rather than from other sites.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 3.1 | Current page marked in the footer | Every kit: 2 px underline; Broadsheet: heavier weight and full ink | Both themes' `ShellFooter.svelte` | Lines and edges | A2 | D9 | Both rules removed; `aria-current` stays | Marked → unmarked |
+| 3.2 | Spacing overdone | Home, 1280: top 105 under the fold; links 44 apart, a touch target and not a step of the scale; footer 585 px tall | Round 2's copy of Broadsheet's D3 | Rhythm | A2 | D9 | Two-thirds steps: 72, 48, 32, then 24 | 585 → 447 px tall |
+| 3.3 | Name and tagline too small | Home, 1280: 23 and 14 px | Round 2: `text.h3`, `text.small` | Type | A2 | D9 | The header's name size; `text.lead` | 23 → 30 px; 14 → 20.6 px |
+| 3.4 | Not an exact copy | Broadsheet: tagline and headings 16 px, four even columns; round 2: both 14 px, the brand in a wide first column | Foundation has no 16 px step | Type | None | D9 | Superseded by 3.2 and 3.3 | None |

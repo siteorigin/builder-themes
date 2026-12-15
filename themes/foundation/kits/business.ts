@@ -367,9 +367,8 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         tagline: 'The first thing we make you is easy to change.',
         copyright: '© {year} {siteName}. Interior design for homes and small workplaces in Millbrook.'
       }, { variant: { tone: 'light' }, overrides: {
-        // The fold takes its own height above the footer's room (REVIEW.md D9), so the footer opens as far under it as
-        // any section opens.
-        root: { base: { background: 'color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface-alt))', customCss: `${FOLD}; padding-block-start: calc(1.75rem + var(--so-space-section));` } }
+        // The fold takes its own height above the footer's own room (REVIEW.md D9).
+        root: { base: { background: 'color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface-alt))', customCss: `${FOLD}; padding-block-start: calc(1.75rem + var(--so-space-3xl));` }, tablet: { customCss: 'padding-block-start: calc(1.75rem + var(--so-space-2xl))' }, phone: { customCss: 'padding-block-start: calc(1.75rem + var(--so-space-2xl))' } }
       } })
     ]
   }

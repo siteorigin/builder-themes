@@ -157,11 +157,13 @@
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		/* REVIEW.md D9: the footer is reference matter. It opens as every section does, and ends on the small print's own
-		   strip under the hairline, with space.xl above and below the copyright line. */
-		padding-block: var(--so-space-section) var(--so-space-xl);
-		/* From one link to the next, which is also the link's touch target, at every width. */
-		--footer-row: 44px;
+		/* REVIEW.md D9: the footer steps down from the page's rhythm by one factor, two thirds. A section's room, then the
+		   footer's own over its first line, then the links to the hairline, then one link to the next; the small print's
+		   strip takes the step after, above and below its line. */
+		--footer-room: var(--so-space-3xl);
+		--footer-close: var(--so-space-2xl);
+		--footer-row: var(--so-space-xl);
+		padding-block: var(--footer-room) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -217,14 +219,19 @@
 		gap: var(--so-space-xs);
 		max-width: 28em;
 	}
-	/* A sign-off, smaller than the header's name (REVIEW.md D9). */
+	/* The name signs off at the size the header sets it (REVIEW.md D9). */
 	.footer__name {
 		font-family: var(--so-font-display);
-		font-size: var(--so-text-h3-size);
+		/* design-lint-allow literal-font-size: the header's own scale for the name, which no text style carries yet */
+		font-size: clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
+	}
+	/* Beside a logo, or in one row with the links, the name is a label. */
+	:where(.footer__lockup, .footer--layout-minimal) .footer__name {
+		font-size: var(--so-text-h3-size);
 	}
 	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller.
 	   In a brand column too narrow for both, the name moves under the logo rather than squeezing beside it. */
@@ -256,12 +263,12 @@
 
 	.footer__tagline {
 		max-width: 24em;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
 		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 
@@ -354,13 +361,6 @@
 		color: color-mix(in srgb, currentColor 84%, transparent);
 	}
 
-	:where(.footer__top, .footer__bottom) :global(.footer__link:where([aria-current='page'])) {
-		color: inherit;
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.25em;
-	}
-
 	/* The sign-up, the Signup form in the Newsletter sign-up slot: a card of its own across the footer, between the links
 	   and the small print, spaced by itself so the footer is as it was without one. A light card on the dark footer
 	   draws its focus rings and links in its own ink, not the footer's light ink, which would vanish on it. */
@@ -384,11 +384,8 @@
 		align-items: start;
 		justify-content: space-between;
 		gap: var(--so-space-xs) var(--so-space-xl);
-		/* Three quarters of the footer's top room from the last link's letters to the hairline: the row's own room under
-		   the letters counts toward it. */
-		margin-block-start: calc(var(--so-space-section) * 0.75 - (var(--footer-row) - 1em) / 2);
-		font-size: var(--so-text-small-size);
-		padding-block-start: var(--so-space-xl);
+		margin-block-start: var(--footer-close);
+		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
 	:where(.footer--layout-minimal) .footer__bottom {
@@ -433,6 +430,20 @@
 	}
 	.footer__legal:where(:only-child) {
 		justify-content: start;
+	}
+
+	/* Where fingers use it a link's row is a full touch target instead. */
+	@media (max-width: 1023.98px), (pointer: coarse) {
+		.footer {
+			--footer-row: 44px;
+		}
+	}
+	/* A section's room is smaller here, so the footer's steps start one lower. */
+	@media (max-width: 1023.98px) {
+		.footer {
+			--footer-room: var(--so-space-2xl);
+			--footer-close: var(--so-space-xl);
+		}
 	}
 
 	/* At desktop width on a touch screen, each link keeps a full touch target, in the desktop layout. */
