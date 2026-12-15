@@ -17,11 +17,12 @@
  *   `copyFields`, or change the markup.
  * - a **use to review**: anything else the analysis cannot show to be only words, a picture or rich text (a helper
  *   that reads it, a test outside the markup, words inside a control or an element with an ID...). The answer of a
- *   helper that reads the field is one too, wherever it goes, since it may depend only on whether the field is set.
+ *   helper that reads the field is one too, wherever it goes, since it may depend only on whether the field is set,
+ *   and so is a stylesheet rule that selects on words the field may set (`img[alt="Archived"]`).
  *
  * A use to review qualifies for release only when it is recorded as read in the component's source as it is
- * (copySourceDigest: its script and markup, the attribute values its stylesheet selects on, and what the analysis reads
- * of its manifest):
+ * (copySourceDigest: its script and markup, each rule of its stylesheet that selects on words an attribute carries, and
+ * what the analysis reads of its manifest):
  *
  * - **reviewed**, in `themes/<id>/copy-review.json`: by component, the source it was read in and each field found to
  *   be copy all the same, with why;
@@ -29,7 +30,7 @@
  *   themes still offer their clients what they offered before. shared/copy-pending.json holds them, frozen, each as
  *   the theme, component, field and source it was found in (pendingKey): a field stays pending only while its
  *   component's source is the one it was found in, and nothing is ever added, so the list only shrinks as components
- *   are changed and their uses read.
+ *   are changed and their uses read; a key no field is pending under any more is taken out (retiredPending).
  *
  * The release qualifies only when nothing is left over (copyReviewProblems): no conflict, every use to review reviewed
  * or pending, and no review recorded for a field with nothing to review (it would otherwise cover a later use unread).
@@ -174,21 +175,34 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
     return conflict(`${def.componentId}'s Svelte cannot be read: ${(error as Error).message.split('\n')[0]}`);
   }
   // The helpers that read a list's field: the analysis reads each one's answer where it is called, in the words it
-  // would use for the field itself. So an attribute, or raw markup, whose own expression on that line calls one may be
-  // the answer; any other use, a helper's call elsewhere on the line included, is the field's own.
+  // would use for the field itself, and names only the line. So a use is taken for a helper's answer only when every
+  // value of that attribute on its line (or every raw markup tag) is an expression calling one; a line with any other
+  // value of it, or the attribute's shorthand, may hold the field's own use, which stays a conflict.
   const helpers = read.problems.flatMap((p) => {
     const m = HELPER_READ.exec(p);
     return m && m[1] === path ? [escapeRegExp(m[2])] : [];
   });
   const lines = def.source.split('\n');
+  const calls = (rest: string) => helpers.some((helper) => new RegExp(`^[^{}]*?(?<![\\w$.])${helper}\\s*\\(`).test(rest));
   const answer = (problem: string) => {
-    if (!helpers.length) return false;
+    const line = helpers.length ? lines[Number(AT_LINE.exec(problem)?.[1]) - 1] : undefined;
+    if (!line) return false;
     const attribute = ATTRIBUTE.exec(problem);
-    const head = attribute ? `(?<![\\w:-])${escapeRegExp(attribute[2])}\\s*=\\s*["']?\\{` : RAW_HTML.test(problem) ? '\\{@html\\s' : undefined;
-    const line = lines[Number(AT_LINE.exec(problem)?.[1]) - 1];
-    return !!head && !!line && helpers.some((helper) => new RegExp(`${head}[^{}]*?(?<![\\w$.])${helper}\\s*\\(`).test(line));
+    if (attribute) {
+      const name = escapeRegExp(attribute[2]);
+      if (new RegExp(`\\{\\s*${name}\\s*\\}`).test(line)) return false;
+      const values = line.split(new RegExp(`(?<![\\w:-])${name}\\s*=\\s*`)).slice(1);
+      return values.length > 0 && values.every((value) => /^["']?\{/.test(value) && calls(value.replace(/^["']?\{/, '')));
+    }
+    if (!RAW_HTML.test(problem)) return false;
+    const tags = line.split(/\{@html\s/).slice(1);
+    return tags.length > 0 && tags.every(calls);
   };
   const out = read.problems.map((use) => ({ severity: provesConflict(use, path, answer) ? ('conflict' as const) : ('review' as const), use }));
+  // A rule that selects on words this field may set: a picture's alt text, or words a field puts in an attribute.
+  for (const { attribute, rule } of styleOf(def.source).wordRules)
+    if ((attribute === 'alt') === (shown === 'image') && shown !== 'rich')
+      out.push({ severity: 'review', use: `“${path}” may set the ${attribute} its stylesheet selects on: ${rule.split('{')[0].trim()}.` });
   // Read whole, as Studio's own test reads it: shown as what it is, and as nothing else.
   if (!out.length && !read.uses.includes(shown)) out.push({ severity: 'review', use: `“${path}” is never shown as ${shown === 'text' ? 'words' : shown === 'rich' ? 'rich text' : 'a picture'}.` });
   const other = read.uses.find((u) => u !== shown && u !== 'presence');
@@ -219,30 +233,77 @@ function schemaInputs(schema: PropSchema): unknown {
   return { type: schema.type };
 }
 
-/** A selector on an attribute's value (`[alt="Archived"]`): all a stylesheet can read of words a copy field sets. */
-const VALUE_SELECTOR = /\[[^\]]*=[^\]]*\]/g;
-
 /**
- * The source a review of a component's copy reads, as SHA-256 hex: its Svelte without its top-level stylesheet, so
- * restyling it never asks for a review again, but with the attribute values that stylesheet selects on (a copy field
- * may set one, an image's alt text, and a rule could then hide or show something by it), and what the analysis reads
- * of its manifest (schemaInputs).
+ * Attributes whose value is words a copy field may set: an image's alt text, which the runtime's picture writes, and
+ * the words an element's attribute may carry once its use is reviewed. A stylesheet never reads text otherwise.
  */
-export function copySourceDigest(def: Pick<ComponentDefinition, 'source' | 'properties'>): string {
-  const source = def.source ?? '';
-  let code = source;
-  let selects: string[] = [];
+const WORD_ATTRIBUTES = new Set([
+  'alt',
+  'title',
+  'placeholder',
+  'label',
+  'value',
+  'abbr',
+  'summary',
+  'content',
+  'aria-label',
+  'aria-description',
+  'aria-roledescription',
+  'aria-valuetext',
+  'aria-placeholder'
+]);
+
+/** A component's Svelte apart from its top-level stylesheet, and each rule there that selects on an attribute's words. */
+interface Styled {
+  code: string;
+  /** Each such rule as written, with the attribute it reads (lower case). */
+  wordRules: Array<{ attribute: string; rule: string }>;
+}
+
+const styled = new Map<string, Styled>();
+
+/** What `source`'s stylesheet does that a copy field could reach: `[alt="Archived"]` hiding a part by its picture's words. */
+function styleOf(source: string): Styled {
+  const known = styled.get(source);
+  if (known) return known;
+  const out: Styled = { code: source, wordRules: [] };
   try {
-    const css = (parse(source, { modern: true }) as { css?: { start: number; end: number } | null }).css;
+    type Node = { type?: string; start: number; end: number; prelude?: unknown; block?: { children?: Node[] }; children?: Node[] };
+    const css = (parse(source, { modern: true }) as { css?: Node | null }).css;
     if (css) {
-      code = source.slice(0, css.start) + source.slice(css.end);
-      const rules = source.slice(css.start, css.end).replace(/\/\*[\s\S]*?\*\//g, '');
-      selects = [...new Set(rules.match(VALUE_SELECTOR) ?? [])].sort();
+      out.code = source.slice(0, css.start) + source.slice(css.end);
+      const read = (value: unknown): string[] => {
+        if (!value || typeof value !== 'object') return [];
+        const node = value as { type?: string; name?: string; matcher?: string | null };
+        const own = node.type === 'AttributeSelector' && node.matcher && WORD_ATTRIBUTES.has(String(node.name).toLowerCase()) ? [String(node.name).toLowerCase()] : [];
+        return [...own, ...Object.entries(value).flatMap(([k, v]) => (k === 'parent' || k === 'metadata' ? [] : Array.isArray(v) ? v.flatMap(read) : read(v)))];
+      };
+      const walk = (nodes: Node[] | undefined) => {
+        for (const node of nodes ?? []) {
+          if (node.type === 'Rule')
+            for (const attribute of new Set(read(node.prelude))) out.wordRules.push({ attribute, rule: source.slice(node.start, node.end) });
+          walk(node.block?.children);
+        }
+      };
+      walk(css.children);
     }
   } catch {
     // Source that does not parse is read whole; the analysis names it as a conflict anyway.
   }
-  return sha256Hex(JSON.stringify({ code, selects, properties: byName(def.properties) }));
+  styled.set(source, out);
+  return out;
+}
+
+/**
+ * The source a review of a component's copy reads, as SHA-256 hex: its Svelte without its top-level stylesheet, so
+ * restyling it never asks for a review again, but with each rule that selects on an attribute's words, whole (a copy
+ * field may set them, and such a rule hides or shows by them), and what the analysis reads of its manifest
+ * (schemaInputs).
+ */
+export function copySourceDigest(def: Pick<ComponentDefinition, 'source' | 'properties'>): string {
+  const { code, wordRules } = styleOf(def.source ?? '');
+  const rules = [...new Set(wordRules.map((r) => r.rule))].sort();
+  return sha256Hex(JSON.stringify({ code, rules, properties: byName(def.properties) }));
 }
 
 const SHA256 = /^[0-9a-f]{64}$/;
@@ -357,6 +418,21 @@ export function entryToRecord(report: CopyReport, component: string): { entry: C
     if (use.standing === 'changed') before[field] = use.reason!;
   }
   return { entry: { source: report.sources[component], reviewed }, before };
+}
+
+/** Where the first report's unread fields are frozen, relative to the repository root. */
+export const PENDING_FILE = 'shared/copy-pending.json';
+
+/**
+ * The first report's keys that no field of `reports` (every published theme's, whole) is pending under any more, its
+ * component changed or the field read: each is taken out of shared/copy-pending.json, so the list only shrinks and a
+ * key never covers its field again, were the component's source ever to go back to the one it was found in.
+ */
+export function retiredPending(reports: readonly CopyReport[], pending: ReadonlySet<string> = PENDING): string[] {
+  const held = new Set(
+    reports.flatMap((r) => r.reviews.filter((u) => u.standing === 'pending').map((u) => pendingKey(r.theme, u.component, u.field, r.sources[u.component])))
+  );
+  return [...pending].filter((key) => !held.has(key)).sort();
 }
 
 /** One line for a finding: `theme / component / field: use`. */

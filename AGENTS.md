@@ -239,7 +239,7 @@ theme's declared copy is read against its components' Svelte by the pinned Studi
 other use the analysis cannot show to be copy is recorded as read in `themes/<id>/copy-review.json`, bound to the
 component's source, or the markup or declaration changes ([SVELTE](docs/SVELTE.md)). The first report's unread
 fields still qualify, frozen in `shared/copy-pending.json`, until their component's source changes; nothing joins
-them. `tests/copy-fields.test.ts` and `npm run sopack` refuse what is left over.
+them, and a key left unused is taken out. `tests/copy-fields.test.ts` and `npm run sopack` refuse what is left over.
 
 ## Publishing a theme
 

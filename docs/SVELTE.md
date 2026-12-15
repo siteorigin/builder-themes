@@ -52,11 +52,13 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   use the analysis cannot show to be copy (a helper that reads it, words in a control or an element with an ID, a list
   it filters or groups) needs someone to read it and record in `themes/<theme>/copy-review.json`, under the
   component's `source` digest, why it is copy all the same (`reviewed`), or to change the markup or narrow the
-  declaration. The digest covers the script, the markup, the attribute values the stylesheet selects on and what the
-  analysis reads of the manifest, not the rest of the styles, so changing a component asks for its uses to be read
-  again. The fields the first report found unread are pending (`shared/copy-pending.json`, frozen): each stays pending
-  only while its component's source is the one it was found in, and nothing joins the list, so a newly declared field,
-  or any field of a changed component, is read before release. `--component` reports that component alone and hides
+  declaration. The digest covers the script, the markup, each stylesheet rule that selects on words an attribute
+  carries (an image's `alt`, a `title`; such a rule is itself a use to review) and what the analysis reads of the
+  manifest, not the rest of the styles, so changing a component asks for its uses to be read again. The fields the
+  first report found unread are pending (`shared/copy-pending.json`, frozen): each stays pending only while its
+  component's source is the one it was found in, and nothing joins the list, so a newly declared field, or any field
+  of a changed component, is read before release. A key no field is pending under any more is taken out of the list in
+  the same change (`npm run copy-check` prints it as `RETIRED`). `--component` reports that component alone and hides
   pending uses; add `--all` to read them, and run the whole theme before a pull request. `tests/copy-fields.test.ts`
   and `npm run sopack` refuse a theme with anything left over.
 - `outline`: what the section shows, as the site's Markdown copies read it (`studio/docs/themes.md`, "What a

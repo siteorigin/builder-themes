@@ -143,14 +143,28 @@ describe('a signed release', () => {
     await expect(checkedManifests(passes, baseline(changed), copy)).rejects.toThrow(/^pass 1: .*hero\.split changed its shipped since it was reviewed/);
     const { 'logos.strip': _, ...older } = reviewed;
     await expect(checkedManifests(passes, baseline(older), copy)).rejects.toThrow(/logos\.strip is attested as ticker, and the baseline holds no review of it/);
-    // So does a pass whose own manifest declares as copy what its Svelte does not show as copy: each pass's signed
-    // bytes are what is read, not the checkout's.
-    const declared = temp('so-sopack-copy-');
-    const parsed = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as { components: Array<{ componentId: string; copyFields?: string[] }> };
-    parsed.components.find((c) => c.componentId === 'faq.list')!.copyFields!.push('startOpen');
-    const bytes = Buffer.from(JSON.stringify(parsed));
-    writeFileSync(join(declared, PACK_MANIFEST), bytes);
-    await expect(checkedManifests([...passes, { dir: declared, digest: createHash('sha256').update(bytes).digest('hex') }], attestations, copy)).rejects.toThrow(
+    // So does a pass whose own manifest uses declared copy as something else: each pass's signed bytes are what is
+    // read, its declarations and its Svelte, not the checkout's.
+    type Manifest = { components: Array<{ componentId: string; source?: string; copyFields?: string[] }> };
+    const pass = (edit: (manifest: Manifest) => void) => {
+      const own = temp('so-sopack-copy-');
+      const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as Manifest;
+      edit(manifest);
+      const bytes = Buffer.from(JSON.stringify(manifest));
+      writeFileSync(join(own, PACK_MANIFEST), bytes);
+      return [...passes, { dir: own, digest: createHash('sha256').update(bytes).digest('hex') }];
+    };
+    const named = pass((m) => {
+      const video = m.components.find((c) => c.componentId === 'block.video')!;
+      const shown = '<figcaption data-so-text=';
+      expect(video.source).toContain(shown);
+      video.source = video.source!.replace(shown, '<figcaption id={caption} data-so-text=');
+    });
+    await expect(checkedManifests(named, attestations, copy)).rejects.toThrow(
+      /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: “caption” at line \d+ is the id attribute of <figcaption>\. A copy field never does this/
+    );
+    const declared = pass((m) => m.components.find((c) => c.componentId === 'faq.list')!.copyFields!.push('startOpen'));
+    await expect(checkedManifests(declared, attestations, copy)).rejects.toThrow(
       /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ faq\.list \/ startOpen: .* A copy field never does this/
     );
     // So does a second pass that differs from the first, however its digest was recorded.

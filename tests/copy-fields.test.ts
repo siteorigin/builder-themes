@@ -28,6 +28,8 @@ import {
   PENDING,
   pendingKey,
   readCopyReview,
+  retiredPending,
+  type CopyReport,
   type CopyReview
 } from '../shared/copy-check';
 
@@ -98,6 +100,21 @@ describe('reading the copy a section declares', () => {
     expect(lines(changed('<li>{row.title}</li>', '<li title={row.title}>{row.title}</li>'))).toEqual([
       'review: example / example.section / items.title: “items.title” at line 13 is the title attribute of <li>.'
     ]);
+    expect(lines(changed('<li>{row.title}</li>', '<li>{@html row.title}</li>'))).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 13 is used in a HtmlTag inside a Fragment.'
+    ]);
+  });
+
+  it('reads a stylesheet that selects on words a field may set: a picture’s alt text, or words in an attribute', () => {
+    expect(lines(changed('h2 { color: red; }', 'h2 { color: red; }\n\t:global(img[alt="Archived"]) { display: none; }'))).toEqual([
+      'review: example / example.section / image: “image” may set the alt its stylesheet selects on: :global(img[alt="Archived"]).'
+    ]);
+    expect(lines(changed('h2 { color: red; }', 'h2 { color: red; }\n\tli:has([title^="Old"]) { display: none; }'))).toEqual([
+      'review: example / example.section / heading: “heading” may set the title its stylesheet selects on: li:has([title^="Old"]).',
+      'review: example / example.section / items.title: “items.title” may set the title its stylesheet selects on: li:has([title^="Old"]).'
+    ]);
+    // A selector on a state the code sets, on whether an attribute is set, or in a comment, reads no words.
+    expect(lines(changed('h2 { color: red; }', 'h2 { color: red; } [aria-expanded="true"] { color: blue; } img[alt] { display: block; } /* [alt="x"] */'))).toEqual([]);
   });
 
   it('proves a conflict when the same words newly set an element’s ID or a destination, naming the theme, component, field and use', () => {
@@ -124,6 +141,9 @@ describe('reading the copy a section declares', () => {
     ]);
     expect(lines(changed('<h2>{heading}</h2>', '<h2>{heading}</h2><SoLink link={null} id={heading}>Open</SoLink>'))).toEqual([
       'conflict: example / example.section / heading: “heading” at line 10 is the id attribute of <SoLink>.'
+    ]);
+    expect(lines(changed('<h2>{heading}</h2>', '<h2>{heading}</h2><img alt="" srcset={heading} />'))).toEqual([
+      'conflict: example / example.section / heading: “heading” at line 10 is the srcset attribute of <img>.'
     ]);
     expect(lines(changed('<h2>{heading}</h2>', '<svelte:element this="h2" id={heading}>Hi</svelte:element>'))).toEqual([
       'conflict: example / example.section / heading: “heading” at line 10 is the id attribute of SvelteElement.'
@@ -159,6 +179,21 @@ describe('reading the copy a section declares', () => {
       'review: example / example.section / items.title: “items.title” at line 15 is the link attribute of <SoLink>.',
       'review: example / example.section / items.title: “items.title” at line 15 is inside <li>, which has an ID.'
     ]);
+    // A line with the field's own value of the same attribute, or its own raw markup, beside a helper's: the analysis
+    // names only the line, so neither can be told apart, and both stay conflicts.
+    const sameLine = section(
+      mixed.source!.replace(
+        '<li id={row.title}>{@html ornament(row)}<SoLink link={destination(row)}>{row.title}</SoLink></li>',
+        '<li><a href={row.title}>A</a><a href={destination(row)}>{row.title}</a>{@html row.title}{@html ornament(row)}</li>'
+      )
+    );
+    expect(sameLine.source).not.toBe(mixed.source);
+    expect(lines(sameLine).filter((l) => / is the href attribute | HtmlTag /.test(l))).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 15 is the href attribute of <a>.',
+      'conflict: example / example.section / items.title: “items.title” at line 15 is the href attribute of <a>.',
+      'conflict: example / example.section / items.title: “items.title” at line 15 is used in a HtmlTag inside a Fragment.',
+      'conflict: example / example.section / items.title: “items.title” at line 15 is used in a HtmlTag inside a Fragment.'
+    ]);
     // An icon's name is the icon's, not an element's ID.
     expect(lines(changed('<h2>{heading}</h2>', '<h2>{heading}</h2><Icon name={heading} />'))).toEqual([
       'review: example / example.section / heading: “heading” at line 10 is the name attribute of <Icon>.'
@@ -181,12 +216,24 @@ describe('reading the copy a section declares', () => {
     expect(digest).toMatch(/^[0-9a-f]{64}$/);
     expect(copySourceDigest(changed('h2 { color: red; }', 'h2 { color: blue; }'))).toBe(digest);
     expect(copySourceDigest(changed('<li>{row.title}</li>', '<li class="x">{row.title}</li>'))).not.toBe(digest);
-    // A rule that selects on an attribute's value reads words a copy field may set (an image's alt text).
-    expect(copySourceDigest(changed('h2 { color: red; }', 'h2 { color: red; } li:has(img[alt="Archived"]) { display: none; }'))).not.toBe(digest);
-    expect(copySourceDigest(changed('h2 { color: red; }', 'h2 { color: red; } li:has(img) { display: none; } /* [alt="x"] */'))).toBe(digest);
+    expect(copySourceDigest(changed("so_id = undefined } = $props();", "so_id = undefined } = $props();\n\tconst unused = 1;"))).not.toBe(digest);
+    // A rule that selects on words a copy field may set (an image's alt text) is read whole: what it does, as well as
+    // what it selects. Any other rule is styling.
+    const archived = (body: string) => changed('h2 { color: red; }', `h2 { color: red; } li:has(img[alt="Archived"]) { ${body} }`);
+    expect(copySourceDigest(archived('color: red;'))).not.toBe(digest);
+    expect(copySourceDigest(archived('display: none;'))).not.toBe(copySourceDigest(archived('color: red;')));
+    const state = (body: string) => changed('h2 { color: red; }', `h2 { color: red; } li[aria-current="page"] { ${body} } /* [alt="x"] */`);
+    expect(copySourceDigest(state('color: red;'))).toBe(digest);
+    expect(copySourceDigest(state('display: none;'))).toBe(digest);
     // The order a manifest lists its properties, or an enum its options, in is not what the analysis reads.
     const reordered = { ...section(), properties: Object.fromEntries(Object.entries(properties).reverse()) } as ComponentDefinition;
     expect(copySourceDigest(reordered)).toBe(digest);
+    const options = [
+      { value: 'h2', label: 'H2' },
+      { value: 'h3', label: 'H3' }
+    ];
+    const withLevel = (o: typeof options) => ({ ...section(), properties: { ...properties, level: { type: 'enum', label: 'Level', default: 'h2', options: o } } }) as ComponentDefinition;
+    expect(copySourceDigest(withLevel([...options].reverse()))).toBe(copySourceDigest(withLevel(options)));
     const level = { ...section(), properties: { ...properties, level: { type: 'enum', label: 'Level', default: 'h2', options: [{ value: 'h2', label: 'H2' }] } } };
     const linked = { ...level, properties: { ...level.properties, level: { ...level.properties.level, options: [{ value: 'a', label: 'Link' }] } } } as ComponentDefinition;
     expect(copySourceDigest(level as ComponentDefinition)).not.toBe(copySourceDigest(linked));
@@ -288,6 +335,38 @@ describe('qualifying a theme for release on its copy', () => {
       'example / example.gone: recorded in themes/example/copy-review.json, but the theme has no such component.',
       howTo
     ]);
+    // Nor a review of a field the component no longer declares as copy.
+    const undeclared = section(flagged.source, ['heading', 'body', 'image']);
+    expect(problems(undeclared, { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } })).toEqual([
+      'example / example.section / items.title: recorded in themes/example/copy-review.json, but nothing in it is left to review: take it out.',
+      howTo
+    ]);
+  });
+
+  it('takes a review in the source as it is over the first report, and lets neither waive raw markup', () => {
+    const both = copyReport('example', [flagged], { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } }, firstReport);
+    expect(both.reviews).toEqual([expect.objectContaining({ field: 'items.title', standing: 'reviewed', reason: 'A list.' })]);
+    // The example's key is not the first report's: read against the real one, the same use is unread.
+    expect(copyReport('example', [flagged], {}).reviews).toEqual([expect.objectContaining({ field: 'items.title', standing: 'unrecorded' })]);
+    const raw = edited('<li>{row.title}</li>', '<li>{@html row.title}</li>');
+    const rawSource = copySourceDigest(raw);
+    expect(
+      problems(raw, { 'example.section': { source: rawSource, reviewed: { 'items.title': 'Read.' } } }, new Set([pendingKey('example', 'example.section', 'items.title', rawSource)]))
+    ).toEqual([
+      'example / example.section / items.title: “items.title” at line 13 is used in a HtmlTag inside a Fragment. A copy field never does this: take it out of copyFields, or change the markup.',
+      'example / example.section / items.title: recorded in themes/example/copy-review.json, but nothing in it is left to review: take it out.',
+      howTo
+    ]);
+  });
+
+  it('retires a first-report key once no field is pending under it, so it never covers its field again', () => {
+    const report = copyReport('example', [flagged], {}, firstReport);
+    expect(retiredPending([report], firstReport)).toEqual([]);
+    const remarked = edited('<h2>{heading}</h2>', '<h2 class="title">{heading}</h2>');
+    expect(retiredPending([copyReport('example', [remarked], {}, firstReport)], firstReport)).toEqual([...firstReport]);
+    // Read and reviewed, its key goes too.
+    const reviewed = copyReport('example', [flagged], { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } }, firstReport);
+    expect(retiredPending([reviewed], firstReport)).toEqual([...firstReport]);
   });
 
   it('offers the entry to record with a reason to write for each use read again, never the one given for another source', () => {
@@ -297,6 +376,13 @@ describe('qualifying a theme for release on its copy', () => {
     expect(report.reviews.every((r) => r.standing === 'changed')).toBe(true);
     expect(entryToRecord(report, 'example.section')).toEqual({
       entry: { source: copySourceDigest(withHandler), reviewed: { 'items.title': '' } },
+      before: { 'items.title': 'A list.' }
+    });
+    // Each field read again is in it, not only the first.
+    const two = section(withHandler.source!.replace('<h2 class="title">{heading}</h2>', '<ul role="list"><li>{heading}</li></ul>'));
+    const twoReport = copyReport('example', [two], { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } }, new Set());
+    expect(entryToRecord(twoReport, 'example.section')).toEqual({
+      entry: { source: copySourceDigest(two), reviewed: { heading: '', 'items.title': '' } },
       before: { 'items.title': 'A list.' }
     });
     // A review that holds is kept; a pending field needs no entry; a new one is to write.
@@ -315,6 +401,7 @@ describe('qualifying a theme for release on its copy', () => {
     expect(() => parseCopyReview({ a: { source } }, where)).toThrow(/a records no field as reviewed/);
     // The first report's fields are frozen in shared/copy-pending.json, never added here.
     expect(() => parseCopyReview({ a: { source, reviewed: { f: 'Read.' }, pending: ['g'] } }, where)).toThrow(/a has “pending”/);
+    expect(() => parseCopyReview({ a: { source, reviewed: { f: 'Read.' }, note: 'x' } }, where)).toThrow(/a has “note”/);
     expect(parseCopyReview({ a: { source, reviewed: { f: 'Read.' } } }, where)).toEqual({ a: { source, reviewed: { f: 'Read.' } } });
     const dir = mkdtempSync(join(tmpdir(), 'so-copy-review-'));
     dirs.push(dir);
@@ -347,8 +434,18 @@ describe('qualifying a theme for release on its copy', () => {
 });
 
 describe('every published theme', () => {
-  it.each(PUBLISHED_THEMES.map((t) => [t.id, t] as const))('%s declares as copy only what its components show as copy, or what is recorded as read', (id, theme) => {
-    const { pack } = packOf(theme, root);
-    expect(copyReviewProblems(copyReport(id, pack.components, readCopyReview(id, root)))).toEqual([]);
+  const reports = new Map<string, CopyReport>();
+  const reportOf = (theme: (typeof PUBLISHED_THEMES)[number]) => {
+    if (!reports.has(theme.id)) reports.set(theme.id, copyReport(theme.id, packOf(theme, root).pack.components, readCopyReview(theme.id, root)));
+    return reports.get(theme.id)!;
+  };
+
+  it.each(PUBLISHED_THEMES.map((t) => [t.id, t] as const))('%s declares as copy only what its components show as copy, or what is recorded as read', (_, theme) => {
+    expect(copyReviewProblems(reportOf(theme))).toEqual([]);
+  });
+
+  it('keeps in shared/copy-pending.json only the fields still pending', () => {
+    const retired = retiredPending(PUBLISHED_THEMES.map(reportOf));
+    expect(retired, 'Take these keys out of shared/copy-pending.json (npm run copy-check prints them as RETIRED).').toEqual([]);
   });
 });
