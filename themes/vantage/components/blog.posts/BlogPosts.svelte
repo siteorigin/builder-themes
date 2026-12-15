@@ -1,19 +1,5 @@
 <script>
-	/**
-	 * Posts, in Vantage's language: the newest entries of a collection, each dated by a small ink disc on the lower edge
-	 * of its square-cornered picture (the day over the month and year, in tabular figures), its headline and excerpt
-	 * under it. Featured first opens with the newest story on the start side and sets the others beside it as a dated
-	 * list: each date in a narrow column of mist, the headline on the page's ground over a hairline. The Dated index and
-	 * Text only layouts are that list across the section, the index with a small circular picture on the edge between
-	 * the date and the headline. Grid, Masonry, Standard and the picture-beside layouts set the entries as plain cards.
-	 *
-	 * An entry with no picture keeps its date in words (a card with no picture is a plain card under a 2 px rule), so the
-	 * disc is never drawn on nothing. Studio fills `items` from the collection, category, tag and count chosen; the
-	 * component only draws them, with an optional message when there are none. The Read more cue follows the title's
-	 * link too, but is left out of the Tab order and hidden from screen readers, which hear the title's link once.
-	 */
 	import { has, isDate } from '../runtime/util.js';
-	import { visitorLanguage } from '../runtime/visitor-text.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -63,28 +49,6 @@
 		4: '(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw'
 	};
 
-	const language = visitorLanguage();
-	/* The day, month and year each formatted on their own, in the visitor's language and the same calendar as the date
-	   written out, so a month keeps its own suffix (such as 月) and the day its own numerals. */
-	const formatter = (options) => {
-		try {
-			return new Intl.DateTimeFormat([language(), 'en'], { ...options, timeZone: 'UTC' });
-		} catch {
-			return new Intl.DateTimeFormat('en', { ...options, timeZone: 'UTC' });
-		}
-	};
-	const dayFormat = $derived(formatter({ day: 'numeric' }));
-	const monthFormat = $derived(formatter({ month: 'short' }));
-	const yearFormat = $derived(formatter({ year: 'numeric' }));
-	/** An entry's date in three parts for the disc and the date column, or null when it has no calendar date to show. */
-	const partsOf = (item) => {
-		if (!showDate || !isDate(item.date)) return null;
-		const instant = new Date(item.date.slice(0, 10) + 'T00:00:00Z');
-		const day = dayFormat.formatToParts(instant).find((part) => part.type === 'day')?.value;
-		const year = yearFormat.formatToParts(instant).find((part) => part.type === 'year')?.value;
-		return day ? { day, month: monthFormat.format(instant), year: year ?? '' } : null;
-	};
-
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each entry's title is a heading one level below the section's (Heading 6 at most), or at its level with none. */
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
@@ -98,12 +62,10 @@
 	const across = $derived(['2', '3', '4'].includes(String(columns)) ? String(columns) : '3');
 	const shape = $derived(imageShape !== 'auto' ? imageShape : (SHAPES[variant_layout] ?? '3/2'));
 	const pictured = (item) => variant_layout !== 'text' && (variant_layout !== 'index' || thumbnails) && has(item.image);
-	/** A row's small circle: a picture, in the Dated index alone. */
 	const thumbed = (item) => variant_layout === 'index' && thumbnails && has(item.image);
 	const written = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
-	/** The dated list keeps a date column when any of its entries shows a date, and room for a circle when any has one. */
-	const rowsOf = (list) => ({ dated: list.some((item) => written(item) || partsOf(item)), marked: list.some((item) => thumbed(item)) });
+	const rowsOf = (list) => ({ dated: list.some((item) => written(item)), marked: list.some((item) => thumbed(item)) });
 	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.beside : variant_layout === 'standard' ? SIZES.column : SIZES[across]);
 </script>
 
@@ -111,14 +73,14 @@
 	{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
 {/snippet}
 
-{#snippet words(item, parts, dateInWords)}
+{#snippet words(item)}
 	{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 	<svelte:element this={itemHeading} class="posts__title-heading">
 		<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
 	</svelte:element>
-	{#if (dateInWords && written(item)) || authored(item)}
+	{#if (written(item)) || authored(item)}
 		<p class={['posts__meta', so_o?.cardMeta]}>
-			{#if dateInWords && written(item)}<span class={['posts__when', parts && 'so-visually-hidden']}>{@render when(item)}</span>{/if}
+			{#if written(item)}<span class="posts__when">{@render when(item)}</span>{/if}
 			{#if authored(item)}<span class="posts__byline">{item.byline}</span>{/if}
 		</p>
 	{/if}
@@ -130,22 +92,15 @@
 
 {#snippet card(item, first)}
 	{@const picture = pictured(item)}
-	{@const parts = picture ? partsOf(item) : null}
-	<article class={['posts__card', !picture && 'posts__card--bare', parts && 'posts__card--disc', first && 'posts__card--lead', so_o?.card]}>
+	<article class={['posts__card', !picture && 'posts__card--bare', first && 'posts__card--lead', so_o?.card]}>
 		{#if picture}
 			<div class="posts__figure">
 				<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
-				{#if parts}
-					<p class="posts__disc" aria-hidden="true">
-						<span class="posts__disc-day">{parts.day}</span>
-						<span class="posts__disc-month">{parts.month}</span>
-						{#if parts.year}<span class="posts__disc-year">{parts.year}</span>{/if}
-					</p>
-				{/if}
+
 			</div>
 		{/if}
 		<div class={['posts__body', so_o?.cardBody]}>
-			{@render words(item, parts, true)}
+			{@render words(item)}
 		</div>
 	</article>
 {/snippet}
@@ -154,20 +109,10 @@
 	{@const kind = rowsOf(list)}
 	<ul class={['posts__rows', kind.dated && 'posts__rows--dated', kind.marked && 'posts__rows--marked', so_o?.list]}>
 		{#each list as item (item.id)}
-			{@const parts = partsOf(item)}
 			<li class="posts__item">
 				<article class={['posts__row', so_o?.card]}>
-					{#if kind.dated || kind.marked}
+					{#if kind.marked}
 						<div class="posts__date">
-							{#if parts}
-								<p class="posts__date-words">
-									<span class="posts__date-day" aria-hidden="true">{parts.day}</span>
-									<span class="posts__date-month" aria-hidden="true">{parts.month} {parts.year}</span>
-									{#if written(item)}<span class="so-visually-hidden">{@render when(item)}</span>{/if}
-								</p>
-							{:else if written(item)}
-								<p class="posts__date-words posts__date-words--plain">{@render when(item)}</p>
-							{/if}
 							{#if thumbed(item)}
 								<div class="posts__thumb">
 									<SoImage image={item.image} sizes={SIZES.thumb} class={['posts__thumb-image', so_o?.cardImage]} />
@@ -176,7 +121,7 @@
 						</div>
 					{/if}
 					<div class={['posts__body', so_o?.cardBody]}>
-						{@render words(item, parts, false)}
+						{@render words(item)}
 					</div>
 				</article>
 			</li>
@@ -240,22 +185,17 @@
 {/if}
 
 <style>
-	/* Each tone paints its ground; the disc's ring and the date column follow it. */
 	.posts {
 		--posts-ground: var(--so-color-background);
-		--posts-column: var(--so-color-surface-alt);
 		--posts-rule: var(--so-color-border);
-		--posts-disc: var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem));
-		--posts-ring: var(--so-space-detail-ring, 6px);
 		--posts-ratio: 3 / 2;
 		background-color: var(--posts-ground);
 		color: var(--so-color-text);
 		padding-block: var(--so-space-section);
 	}
-	.posts:where(.posts--tone-muted) { --posts-ground: var(--so-color-surface-alt); --posts-column: var(--so-color-background); }
+	.posts:where(.posts--tone-muted) { --posts-ground: var(--so-color-surface-alt);  }
 	.posts:where(.posts--tone-inverse) {
 		--posts-ground: var(--so-color-inverse);
-		--posts-column: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		--posts-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 		color: var(--so-color-on-inverse);
 	}
@@ -299,38 +239,9 @@
 	.posts__text { margin: 0; max-width: 36em; text-wrap: pretty; }
 	:global(.posts__more) { margin-block-start: var(--so-space-2xs); }
 
-	/* The picture, square-cornered, and the date's disc on its lower edge, ringed in the ground's colour. */
 	.posts__figure { position: relative; }
 	:global(.posts__image) { display: block; width: 100%; aspect-ratio: var(--posts-ratio); object-fit: cover; border-radius: var(--so-radius-picture, 0); }
 	:where(.posts--shape-original) :global(.posts__image) { aspect-ratio: auto; height: auto; }
-	.posts__disc {
-		position: absolute;
-		z-index: 1;
-		inset-block-end: calc(var(--posts-disc) / -2);
-		inset-inline-start: var(--so-space-lg);
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		width: var(--posts-disc);
-		aspect-ratio: 1;
-		margin: 0;
-		border-radius: 50%;
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
-		box-shadow: 0 0 0 var(--posts-ring) var(--posts-ground);
-		font-family: var(--so-font-figures, var(--so-font-body));
-		font-variant-numeric: tabular-nums;
-		line-height: 1.05;
-		text-align: center;
-	}
-	:where(.posts--tone-inverse) .posts__disc { background: var(--so-color-accent); color: var(--so-color-inverse); }
-	.posts__disc-day { font-size: calc(var(--posts-disc) * 0.32); font-weight: var(--so-text-turn-weight, 750); letter-spacing: var(--so-text-h3-tracking); }
-	.posts__disc-month { font-size: calc(var(--posts-disc) * 0.15); font-weight: var(--so-text-eyebrow-weight); }
-	.posts__disc-year { font-size: calc(var(--posts-disc) * 0.13); opacity: 0.78; }
-	/* The words keep clear of the disc's lower half. */
-	:where(.posts__card--disc) > .posts__body { padding-block-start: calc(var(--posts-disc) / 2 + var(--so-space-xs)); }
-	/* A card with no picture: a plain card under a rule. */
 	.posts__card:where(.posts__card--bare) { padding-block-start: var(--so-space-md); border-block-start: 2px solid currentColor; }
 
 	/* Grid: the cards in two, three or four columns. */
@@ -358,25 +269,20 @@
 	:where(.posts--layout-standard) .posts__list { display: grid; gap: var(--so-space-3xl); max-width: calc(var(--so-container-reading) + 14rem); }
 	:where(.posts--layout-standard) .posts__title-heading { font-family: var(--so-text-h2-family); font-size: calc(var(--so-text-h2-size) * 0.8); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
 
-	/* Beside: the picture and the words side by side, the disc on the picture's edge towards the words. */
 	:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__list { display: grid; gap: var(--so-space-3xl); }
 	@media (min-width: 768px) {
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card { flex-direction: row; align-items: center; gap: 0; }
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__figure { flex: 0 0 calc(100% * var(--posts-card-split) / 10); min-width: 0; }
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body { flex: 1 1 0; padding-inline-start: var(--so-space-2xl); }
-		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__disc { inset-block: var(--so-space-lg) auto; inset-inline: auto calc(var(--posts-disc) / -2); }
-		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) :where(.posts__card--disc) > .posts__body { padding-block-start: 0; padding-inline-start: calc(var(--posts-disc) / 2 + var(--so-space-xl)); }
 		/* The picture at the end: every card in Image right, every second one in Alternating. */
 		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) .posts__card { flex-direction: row-reverse; }
 		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) .posts__body { padding-inline: 0 var(--so-space-2xl); }
-		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) .posts__disc { inset-inline: calc(var(--posts-disc) / -2) auto; }
-		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) :where(.posts__card--disc) > .posts__body { padding-inline: 0 calc(var(--posts-disc) / 2 + var(--so-space-xl)); }
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card:where(.posts__card--bare) { padding-block-start: var(--so-space-lg); }
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) :where(.posts__card--bare) > .posts__body { padding-inline: 0; }
 	}
 
 	/* Featured first: the newest story on the start side, the dated list beside it. */
-	.posts__spread { --posts-split: 8; display: grid; gap: var(--so-space-2xl) var(--so-grid-gutter); }
+	.posts__spread { --posts-split: 6; display: grid; gap: var(--so-space-2xl) 4%; }
 	.posts__lead-story, .posts__index-side { min-width: 0; }
 	:where(.posts__card--lead) .posts__title-heading { font-family: var(--so-text-h2-family); font-size: calc(var(--so-text-h2-size) * 0.8); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
 	:where(.posts__card--lead) .posts__text { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); }
@@ -391,53 +297,21 @@
 	/* Featured with only one entry: the story alone, at the lead's width. */
 	:where(.posts--layout-featured) .posts__list { display: grid; max-width: calc(var(--so-container-reading) + 14rem); }
 
-	/* The dated list: the date in a narrow column of mist, the headline on the ground beside it over a hairline. */
-	.posts__rows { --posts-date-width: clamp(5rem, 4.4rem + 2.4vw, 6.75rem); --posts-mark-room: 0px; }
-	.posts__rows:where(.posts__rows--marked) { --posts-mark-room: calc(var(--posts-disc) / 2 + var(--so-space-sm)); }
-	.posts__row { --posts-card-split: 4; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-	:where(.posts__rows--dated, .posts__rows--marked) .posts__row { grid-template-columns: calc(var(--posts-date-width) + var(--posts-mark-room)) minmax(0, 1fr); }
-	.posts__date {
-		position: relative;
-		display: flex;
-		align-items: flex-start;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-md) calc(var(--posts-mark-room) + var(--so-space-sm));
-		background: var(--posts-column);
+	.posts__meta { order: -1; font-weight: var(--so-text-button-weight); }
+	.posts__row { --posts-card-split: 4; display: flex; gap: var(--so-space-lg); position: relative; border-block-start: 2px solid; padding-block: var(--so-space-lg); }
+	.posts__date:where(:empty) { display: none; }
+	.posts__thumb { width: clamp(4rem, 12vw, 11rem); }
+	:global(.posts__thumb-image) { display: block; width: 100%; aspect-ratio: 1.2; object-fit: cover; }
+	:where(.posts--layout-featured, .posts--layout-index) .posts__title-heading {
+		font: var(--so-text-h2-weight) calc(var(--so-text-h3-size) * 1.25)/1.05 var(--so-font-display);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: pretty;
 	}
-	.posts__date-words { display: flex; flex-direction: column; margin: 0; font-family: var(--so-font-figures, var(--so-font-body)); font-variant-numeric: tabular-nums; line-height: 1.15; }
-	.posts__date-day { font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
-	.posts__date-month { margin-block-start: var(--so-space-2xs); color: var(--so-color-muted); font-size: var(--so-text-small-size); }
-	:where(.posts--tone-inverse) .posts__date-month { color: color-mix(in srgb, currentColor 78%, transparent); }
-	.posts__date-words:where(.posts__date-words--plain) { font-size: var(--so-text-small-size); font-weight: var(--so-text-eyebrow-weight); }
-	.posts__thumb {
-		position: absolute;
-		z-index: 1;
-		inset-block-start: 50%;
-		inset-inline-end: calc(var(--posts-disc) / -2);
-		width: var(--posts-disc);
-		aspect-ratio: 1;
-		overflow: hidden;
-		border-radius: 50%;
-		translate: 0 -50%;
-		box-shadow: 0 0 0 var(--posts-ring) var(--posts-ground);
+	:where(.posts--layout-featured) :global(.posts__image) { aspect-ratio: 2.25; object-position: center 64%; }
+	:global(.posts__title)::before { content: '↗' / ''; float: inline-end; margin-inline-start: 0.5em; font: 450 0.8em var(--so-font-body); }
+	@media (hover: hover) {
+		:global(.posts__title):where(:hover) { text-decoration: underline; text-decoration-thickness: 1px; }
 	}
-	:global(.posts__thumb-image) { display: block; width: 100%; height: 100%; object-fit: cover; }
-	:where(.posts__row) > .posts__body { padding-block: var(--so-space-lg); padding-inline: var(--so-space-lg) 0; border-block-end: 1px solid var(--posts-rule); }
-	:where(.posts__rows--marked .posts__row) > .posts__body { padding-inline-start: calc(var(--posts-disc) / 2 + var(--so-space-lg)); }
-	:where(.posts__rows:not(.posts__rows--dated, .posts__rows--marked) .posts__row) > .posts__body { padding-inline-start: 0; }
-	:where(.posts__rows:not(.posts__rows--dated, .posts__rows--marked)) > .posts__item:where(:first-child) { border-block-start: 1px solid var(--posts-rule); }
-	/* Beside a story the list is compact: the headline a step smaller, the excerpt left to the story's page. */
-	:where(.posts__index-side) .posts__title-heading { font-family: var(--so-text-body-family); font-size: var(--so-text-body-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-body-line-height); letter-spacing: var(--so-text-body-tracking); }
-	:where(.posts__index-side) .posts__date { padding-block: var(--so-space-md); }
-	:where(.posts__index-side .posts__row) > .posts__body { padding-block: var(--so-space-md); }
-	:where(.posts__index-side) .posts__date-day { font-size: calc(var(--so-text-h3-size) * 0.9); }
-	@media (max-width: 767.98px) {
-		.posts__rows { --posts-date-width: 4.5rem; --posts-disc: 3.5rem; }
-		.posts__rows:where(.posts__rows--marked) { --posts-mark-room: calc(var(--posts-disc) / 2 + var(--so-space-xs)); }
-		.posts__date { padding-inline: var(--so-space-sm) calc(var(--posts-mark-room) + var(--so-space-xs)); }
-		:where(.posts__rows--dated:not(.posts__rows--marked) .posts__row) > .posts__body { padding-inline-start: var(--so-space-md); }
-	}
-
 	.posts__notice { margin: 0; max-width: 36em; color: var(--so-color-muted); }
 	:where(.posts--tone-inverse) .posts__notice { color: color-mix(in srgb, currentColor 78%, transparent); }
 </style>

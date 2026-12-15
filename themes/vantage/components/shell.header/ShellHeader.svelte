@@ -1,11 +1,5 @@
 <script>
 	/**
-	 * Vantage's header: an identity row (the name, flush with the first menu link under it, a practical line saying
-	 * what the business does, where and when, and one action at the far edge) over a charcoal band of the site's links,
-	 * where the current page is a white tab joined to the page. Only the band stays at the top as the page scrolls. On
-	 * a phone and a tablet the header is one charcoal bar with the name, search and Menu, and the links fold into a
-	 * charcoal panel under it.
-	 *
 	 * It keeps the behaviour Studio and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
 	 * it. With no styles of its own the header shows its navigation at every width, so the disclosure is hidden: a theme
@@ -28,13 +22,14 @@
 
 	let {
 		siteName = 'Site name',
+		mark = 'none',
 		logo = { src: null, alt: '' },
 		showSiteName = true,
 		logoSize = 'medium',
 		links = [],
 		ctaLabel = '',
 		ctaLink = null,
-		ctaStyle = 'primary',
+		ctaStyle = 'plain',
 		showSearch = false,
 		notice = '',
 		noticeLabel = '',
@@ -218,15 +213,12 @@
 	 * Publishes how far down the window the header reaches while it stays at the top (0 when it scrolls away, is
 	 * hidden or stays at the bottom) as --so-header-offset on the page root, which the theme's scroll margins add to.
 	 * It reads the position the theme's styles (or a placement's own) give the header: a sticky header stays in view
-	 * at its top inset, a fixed one where it is. First it measures what scrolls away above the part that stays (the
-	 * notice, and on a wide screen the identity row above the band) as --so-header-notice on the header, so a sticky
+	 * at its top inset, a fixed one where it is. First it measures what scrolls away above the part that stays (the notice) as --so-header-notice on the header, so a sticky
 	 * header can be pinned that far above the window's top edge.
 	 */
 	function publishOffset(el) {
 		const notice = el.querySelector('.so-header__notice');
-		const band = el.querySelector('.so-header__list');
-		const folded = !!menu && shown(menu);
-		const edge = band && !folded && shown(band) ? band.getBoundingClientRect().top : notice ? notice.getBoundingClientRect().bottom : NaN;
+		const edge = notice ? notice.getBoundingClientRect().bottom : NaN;
 		const noticeHeight = Number.isFinite(edge) && edge > el.getBoundingClientRect().top ? edge - el.getBoundingClientRect().top + 'px' : '';
 		if (el.style.getPropertyValue('--so-header-notice') !== noticeHeight) {
 			if (noticeHeight) el.style.setProperty('--so-header-notice', noticeHeight);
@@ -356,6 +348,14 @@
 		live = true;
 		return () => stopReveal?.();
 	});
+
+	const symbols = {
+		sheets: 'M2 10L20 1 38 10 20 19Z M2 14L20 23 38 14V21L20 30 2 21Z M2 25L20 34 30 29V34L20 39 2 30Z',
+		speech: 'M0 4h29v15H10L2 26v-7H0ZM12 22h19v-9h9v20h-4v6l-8-6H12Z',
+		wing: 'M1 3L37 3 23 17H15L29 31H18L2 15H18L22 11H9Z M2 21L19 38H2Z',
+		motion: 'M0 31L12 8H21L9 31Z M12 31L24 8H33L21 31Z M24 31L36 8H40L40 18L33 31Z',
+		book: 'M1 5Q12 4 18 12V36Q12 29 1 29Z M22 12Q28 4 39 5V29Q28 29 22 36Z'
+	};
 </script>
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
@@ -377,6 +377,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
+			{#if !logo?.src && symbols[mark]}<svg class="symbol" aria-hidden="true" viewBox="0 0 40 40" fill="currentColor"><path d={symbols[mark]} /></svg>{/if}
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
@@ -384,7 +385,7 @@
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
 				<svg class="so-header__search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" /><path d="m13 13 4.5 4.5" /></svg>
-				<span class="so-header__search-label" lang={textLang('searchLink')}>{text().searchLink}</span>
+				<span class="so-visually-hidden" lang={textLang('searchLink')}>{text().searchLink}</span>
 			</a>
 		{/if}
 		{#if hasMenu}
@@ -433,10 +434,10 @@
 					<SoLink
 						data-so-text={so_text?.('ctaLabel')}
 						link={destination}
-						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+						appearance={ctaStyle}
 						data-siteorigin-event={ctaLink.event}
 						onclick={chose}
-						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
+						class={['so-header__cta', so_o?.action]}>{ctaLabel}{#if ctaStyle === 'plain'}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20L20 4M5 4H20V19"/></svg>{/if}</SoLink
 					>
 				{/if}
 			</nav>
@@ -461,23 +462,22 @@
 {/snippet}
 
 <style>
-	/*
-	 * Two rows on a wide screen: the identity row on the header's ground and the charcoal band of links, which alone
-	 * stays pinned. The band is the list itself, painted out to both edges of the window, so it grows if the links
-	 * wrap. Below 1024 px the header is one charcoal bar and the links fold into a panel under it.
-	 */
 	.so-header {
-		--so-header-band: var(--so-color-menubar, var(--so-color-inverse));
-		--so-header-on-band: var(--so-color-on-menubar, var(--so-color-on-inverse));
-		--so-header-gap: 18px;
+		--so-header-band: var(--so-color-inverse);
+		--so-header-on-band: var(--so-color-on-inverse);
+		--so-header-gap: clamp(1rem, 2.2vw, 2.5rem);
 		position: relative;
 		z-index: 50;
-		overflow-x: clip;
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+
+		background: var(--so-color-accent);
+		color: var(--so-color-sign-ink, var(--so-color-inverse));
+		--so-focus: currentColor;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-button-weight);
 		font-family: var(--so-font-body);
 	}
-	.so-header:where(.so-header--surface-subtle) { background: var(--so-color-surface-alt); }
+	.so-header:where(.so-header--surface-surface) { background: var(--so-color-surface); color: var(--so-color-text); }
+	.so-header:where(.so-header--surface-subtle) { color: var(--so-color-text); background: var(--so-color-surface-alt); }
 	.so-header:where(.so-header--surface-inverse) {
 		--so-surface-ink: var(--so-color-accent);
 		--so-surface-ink-text: var(--so-color-inverse);
@@ -502,150 +502,74 @@
 		text-align: center;
 		text-wrap: balance;
 	}
-	:global(.so-header__notice-link) { margin-inline-start: 0.6em; color: var(--so-color-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+	:global(.so-header__notice-link) { margin-inline-start: 0.6em; color: var(--so-color-brand); font-weight: var(--so-text-button-weight); text-decoration: underline; text-underline-offset: 0.2em; }
 
 	.so-header__inner {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		grid-template-rows: auto auto;
-		column-gap: var(--so-space-lg);
-		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
-	}
-	/* The name, and beside it a logo: the name's face, set firm, as a company's name is. */
-	.so-header__brand {
-		grid-area: 1 / 1;
 		display: flex;
 		align-items: center;
-		gap: var(--so-space-sm);
-		min-height: 76px;
+		gap: var(--so-header-gap);
+		min-height: 88px;
+		max-width: var(--so-container-content);
+		margin-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+		border-block-end: 2px solid;
+	}
+	.so-header__brand {
+		margin-inline-end: auto;
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
 		min-width: 0;
+		min-height: 44px;
 		color: inherit;
 		text-decoration: none;
+		font: var(--so-text-wordmark-weight, 830) var(--so-text-wordmark-size, clamp(1.5rem, 2.35vw, 2.5rem))/1.1 var(--so-font-display);
+		letter-spacing: var(--so-text-wordmark-tracking, var(--so-text-display-tracking));
 	}
-	.so-header__name {
-		font-family: var(--so-font-display);
-		font-size: var(--so-text-h3-size);
-		font-weight: 680;
-		line-height: 1.1;
-		letter-spacing: var(--so-text-h3-tracking);
-		overflow-wrap: anywhere;
-	}
+	.symbol { width: 1.32em; flex: none; }
+	.so-header__name { min-width: 0; text-wrap: balance; }
 	:global(.so-header__logo) { display: block; width: auto; height: 40px; max-width: 12rem; object-fit: contain; }
 	:where(.so-header__brand--small) :global(.so-header__logo) { height: 28px; }
 	:where(.so-header__brand--large) :global(.so-header__logo) { height: 56px; }
 	/* The practical line: what, where and when, in the quieter ink at the end of the row, before the action. */
-	.so-header__strapline {
-		grid-area: 1 / 2;
-		align-self: center;
-		justify-self: end;
-		max-width: 38rem;
-		margin: 0;
-		color: var(--so-color-muted);
-		font-size: var(--so-text-small-size);
-		line-height: 1.4;
-		text-align: end;
-		text-wrap: balance;
-	}
-	:where(.so-header--surface-inverse) .so-header__strapline { color: color-mix(in srgb, currentColor 78%, transparent); }
-
-	/* The navigation shares the header's grid: its links fill the band's row and its action the identity row's end. */
-	.so-header__nav {
-		grid-area: 1 / 1 / 3 / 4;
-		display: grid;
-		grid-template-columns: subgrid;
-		grid-template-rows: subgrid;
-		pointer-events: none;
-	}
-	.so-header__nav > :global(*) { pointer-events: auto; }
-	:global(.so-header__cta) { grid-area: 1 / 3; align-self: center; min-height: 44px; padding-block: 0.55em; }
-
-	/* The band: the list painted out to both edges of the window. */
+	.so-header__strapline { max-width: 24ch; font-weight: var(--so-text-body-weight); }
+	.so-header__nav { display: contents; }
 	.so-header__list {
-		grid-area: 2 / 1 / 3 / 3;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: stretch;
-		min-height: 52px;
-		margin: 0;
-		margin-inline-start: calc(-1 * var(--so-header-gap));
-		padding: 0;
-		list-style: none;
-		color: var(--so-header-on-band);
-	}
-	/*
-	 * From 1024 px the band reaches both edges of the window, painted by the list's border image; below that the list
-	 * lives in the drawer and is never painted, so nothing has to reset it (a reset to "none" is minified to an empty
-	 * declaration that a generated site refuses to build).
-	 */
-	@media (min-width: 1024px) {
-		.so-header__list { border-image: conic-gradient(var(--so-header-band) 0 0) fill 0 // 0 100vmax; }
-		/*
-		 * The focus ring is the base stylesheet's, in the ground's ink: the light accent on the charcoal band, as below
-		 * 1024 px, and the focus colour again on the white tab and in the white submenus. (The rules further down that
-		 * set the ring's colour and offset directly tie with the base rule, which comes later, so these do the work.)
-		 */
-		/* Only the band's own parts: the action sits in the same navigation but stands on the identity row. */
-		.so-header__list, .so-header__search {
-			--so-surface-ink: var(--so-color-accent);
-			--so-surface-ink-text: var(--so-color-inverse);
-			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
-			--so-surface-ink-secondary: currentColor;
-			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		}
-		/* Inside the tab, so the ring always meets the tab's own ground and never the band beside it. */
-		:where(.so-header__list > .so-header__item) > :global(.so-header__link) { --so-focus-offset: -4px; }
-		:where(.so-header__list > .so-header__item--current) > :global(.so-header__link),
-		.so-header__sub {
-			--so-surface-ink: initial;
-			--so-surface-ink-text: initial;
-			--so-surface-ink-hover: initial;
-			--so-surface-ink-secondary: initial;
-			--so-surface-ink-secondary-edge: initial;
-		}
-	}
-	.so-header__item { position: relative; display: flex; align-items: stretch; }
-	:global(.so-header__link) {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
+		gap: 0 var(--so-header-gap);
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.so-header__item { position: relative; display: flex; max-width: 100%; }
+	:global(.so-header__link), :global(.so-header__cta), .so-header__search {
+		display: flex;
+		align-items: center;
+		min-width: 44px;
 		min-height: 44px;
-		padding-inline: var(--so-header-gap);
+		gap: 0.6em;
 		color: inherit;
-		font-size: var(--so-text-small-size);
-		font-weight: 600;
-		line-height: 1.2;
 		text-decoration: none;
-		white-space: nowrap;
+		text-underline-offset: 0.35em;
 	}
-	:where(.so-header__list > .so-header__item) > :global(.so-header__link) { margin-block-start: 8px; border-radius: var(--so-radius-sm) var(--so-radius-sm) 0 0; }
-	/*
-	 * The current page: a tab of the page's own ground, joined to the page under it, edged on three sides in the band's
-	 * own ink. In a dark look the page's ground sits close to the band, so the edge, not the ground, marks the tab.
-	 */
-	:where(.so-header__list > .so-header__item--current) > :global(.so-header__link) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		box-shadow: inset 0 2px 0 var(--so-header-on-band), inset 2px 0 0 var(--so-header-on-band), inset -2px 0 0 var(--so-header-on-band);
-	}
-	:where(.so-header__list) :global(.so-header__link):where(:focus-visible) { outline-color: var(--so-color-accent); outline-offset: -4px; }
-	/* On the white tab and in the white submenus the accent is too light to see: there the ring is the focus colour. */
-	@media (min-width: 1024px) {
-		:where(.so-header__list > .so-header__item--current) > :global(.so-header__link):where(:focus-visible),
-		:where(.so-header__sub) :global(.so-header__link):where(:focus-visible) { outline-color: var(--so-color-focus); }
+	:global(.so-header__cta) { order: 2; font-weight: var(--so-text-eyebrow-weight); }
+	.so-header__search { order: 1; justify-content: center; }
+	:global(.so-header__link--parent), :where(.so-header__item--current) > :global(.so-header__link),
+	.so-header__search:where([aria-current]) {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
 	}
 	@media (hover: hover) {
-		:where(.so-header__list > .so-header__item:not(.so-header__item--current)) > :global(.so-header__link):where(:hover) { background: color-mix(in srgb, var(--so-header-on-band) 12%, transparent); }
+		:global(.so-header__link):where(:hover), :global(.so-header__cta):where(:hover) { text-decoration: underline; text-decoration-thickness: 2px; }
 	}
-
-	/* A submenu: a white panel hanging from the band, opened by the small button beside its link. */
+	:where(.so-header) :global(:focus-visible) { outline: 3px solid currentColor; outline-offset: 2px; }
 	.so-header__sub-toggle {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 28px;
-		margin: 8px 0 0;
-		margin-inline-start: calc(-1 * var(--so-header-gap) + 2px);
+		width: 44px;
 		padding: 0;
 		border: 0;
 		background: none;
@@ -655,8 +579,8 @@
 	}
 	.so-header__sub-toggle::before { content: ''; width: 7px; height: 7px; margin-block-start: -4px; border: solid currentColor; border-width: 0; border-block-end-width: 2px; border-inline-end-width: 2px; rotate: 45deg; }
 	.so-header__sub-toggle:where([aria-expanded='true'])::before { margin-block-start: 4px; rotate: 225deg; }
-	.so-header__sub-toggle:where(:focus-visible) { outline-color: var(--so-color-accent); outline-offset: -4px; }
-	:where(.so-header__item--current) > .so-header__sub-toggle { color: var(--so-header-on-band); }
+	.so-header__sub-toggle:where(:focus-visible) { outline-color: currentColor; outline-offset: -4px; }
+	:where(.so-header__item--current) > .so-header__sub-toggle { color: inherit; }
 	.so-header__sub {
 		position: absolute;
 		inset-block-start: 100%;
@@ -681,40 +605,15 @@
 	}
 
 	/* Search: at the band's far end, in the band's light blue. */
-	.so-header__search {
-		position: relative;
-		z-index: 1;
-		grid-area: 2 / 3;
-		justify-self: end;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45em;
-		min-height: 44px;
-		align-self: center;
-		padding-inline: var(--so-space-xs);
-		margin-inline-end: calc(-1 * var(--so-space-xs));
-		color: var(--so-color-accent);
-		font-size: var(--so-text-small-size);
-		font-weight: 600;
-		text-decoration: none;
-	}
-	.so-header__search-icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-	.so-header__search:where([aria-current='page']) { text-decoration: underline; text-underline-offset: 0.25em; }
-	.so-header__search:where(:focus-visible) { outline-color: var(--so-color-accent); }
-	/* Controls Studio adds (a Light/Dark switch, a Cart button) stand at the identity row's end. */
-	:where(.so-header__inner) > :global(:not(.so-header__brand, .so-header__strapline, .so-header__search, .so-header__menu, .so-header__nav)) { grid-row: 1; align-self: center; }
-
+	.so-header__search-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 	.so-header__menu { display: none; }
 	.so-header__toggle {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.6em;
 		min-height: 44px;
-		padding-inline: var(--so-space-sm);
-		border: 1px solid color-mix(in srgb, currentColor 56%, transparent);
-		border-radius: var(--so-radius-button);
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		white-space: nowrap;
 		list-style: none;
 		cursor: pointer;
@@ -724,27 +623,15 @@
 	.so-header__toggle::after { content: ''; width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
 	:where(.so-header__menu[open]) .so-header__toggle { background: var(--so-header-on-band); color: var(--so-header-band); }
 	:where(.so-header__menu[open]) .so-header__toggle::after { height: 16px; box-shadow: none; rotate: 45deg; background: linear-gradient(currentColor 0 0) center / 2px 100% no-repeat, linear-gradient(currentColor 0 0) center / 100% 2px no-repeat; }
-	.so-header__toggle:where(:focus-visible) { outline-color: var(--so-color-accent); }
+	.so-header__toggle:where(:focus-visible) { outline-color: currentColor; }
 
 	/* Below 1024 px: one charcoal bar, 64 px tall, and a panel of links under it. */
 	@media (max-width: 1023.98px) {
-		.so-header {
-			--so-surface-ink: var(--so-color-accent);
-			--so-surface-ink-text: var(--so-color-inverse);
-			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
-			--so-surface-ink-secondary: currentColor;
-			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-			background: var(--so-header-band);
-			color: var(--so-header-on-band);
-		}
-		.so-header__inner { display: flex; align-items: center; gap: var(--so-space-sm); min-height: 64px; }
-		.so-header__brand { min-width: 0; min-height: 64px; margin-inline-end: auto; }
-		/* The controls keep their size; a long name wraps beside them instead. */
-		.so-header__menu, .so-header__search { flex-shrink: 0; }
-		.so-header__name { font-size: calc(var(--so-text-h3-size) * 0.9); }
+		.so-header__inner { gap: 6px; min-height: 68px; }
+		.so-header__brand { font-size: clamp(1.12em, 4.85cqw, 1.55em); }
 		.so-header__strapline { display: none; }
-		.so-header__menu { display: block; }
-		.so-header__search { margin: 0; padding-inline: var(--so-space-xs); }
+		.so-header__menu { display: block; order: 2; }
+		.so-header__menu, .so-header__search { flex: none; }
 		.so-header__nav {
 			position: absolute;
 			inset-block-start: 100%;
@@ -753,7 +640,7 @@
 			display: none;
 			flex-direction: column;
 			gap: var(--so-space-lg);
-			height: max(14rem, calc(100dvh - 100%));
+			max-height: max(14rem, calc(100dvh - 100%));
 			overflow-y: auto;
 			padding: var(--so-space-xs) var(--so-container-gutter) calc(var(--so-space-xl) + var(--so-header-notice, 0px));
 			border-block-start: 1px solid color-mix(in srgb, var(--so-header-on-band) 18%, transparent);
@@ -762,7 +649,7 @@
 			pointer-events: auto;
 		}
 		:where(.so-header__menu[open]) ~ .so-header__nav { display: flex; }
-		.so-header__list { flex-direction: column; flex-wrap: nowrap; margin: 0; }
+		.so-header__list { flex-direction: column; flex-wrap: nowrap; align-items: stretch; margin: 0; }
 		.so-header__item { flex-wrap: wrap; border-block-end: 1px solid color-mix(in srgb, var(--so-header-on-band) 14%, transparent); }
 		:global(.so-header__link) { flex: 1; min-height: 52px; padding-inline: 0; font-size: var(--so-text-body-size); white-space: normal; }
 		:where(.so-header__list > .so-header__item) > :global(.so-header__link) { margin: 0; border-radius: 0; }
@@ -773,10 +660,9 @@
 		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { color: var(--so-color-accent); box-shadow: none; }
 		:global(.so-header__cta) { align-self: stretch; min-height: 52px; }
 	}
-	@media (max-width: 599.98px) {
-		.so-header__search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-		.so-header__search { min-width: 44px; justify-content: center; }
-		:global(.so-header__logo) { height: 32px; }
+	@media (max-width: 375px) {
+		.so-header__inner { gap: 2px; }
+		.so-header__brand { font-size: var(--so-text-button-size); }
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		:global(.so-header__link), .so-header__search { transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1); }
@@ -785,9 +671,4 @@
 		:where(.so-header__list > .so-header__item--current) > :global(.so-header__link) { outline: 2px solid CanvasText; outline-offset: -2px; }
 	}
 	/* The visitor is in this section, but the link itself leads elsewhere. */
-	:global(.so-header__link--parent) {
-		text-decoration: underline;
-		text-underline-offset: 0.35em;
-		text-decoration-thickness: 0.1em;
-	}
 </style>

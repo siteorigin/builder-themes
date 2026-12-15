@@ -41,28 +41,22 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   // A field's edge is its text at 55% (the contact form's and the shop search's), its only boundary at rest: 3:1.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `field-edge-${bg.slice(6)}`, use: `Edges of fields on ${label}`, fg: 'color.text', bg, opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
-  // The directory: a name on the mist column, a link or price beside it on white (the grounds above cover them).
-  // The detail disc carries a fact or an arrow in its own ink.
-  { id: 'disc-text', use: 'Facts in a detail disc', fg: 'color.on-disc', bg: 'color.disc', state: 'rest', group: 'disc' },
+  { id: 'sign', use: 'Navigation, titles and actions on the sign', fg: 'color.sign-ink', bg: 'color.accent', state: 'rest', group: 'sign' },
+  { id: 'sign-focus', use: 'Keyboard focus on the sign', fg: 'color.sign-ink', bg: 'color.accent', state: 'rest', group: 'focus', min: 3 },
   // Filter pills and carousel steps: their resting edge is their text at 56%, 3:1 on every ground they stand on.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `control-edge-${bg.slice(6)}`, use: `Edges of filters and carousel steps on ${label}`, fg: 'color.text', bg, opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 })),
   { id: 'dark-control-edge', use: 'Edges of carousel steps in dark sections', fg: 'color.accent', bg: 'color.inverse', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'dark-filter-edge', use: 'Edges of filters in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
-  { id: 'brand-control-edge', use: 'Edges of filters and carousel steps on action blue', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
-  // The navigation band: its links, the light-blue current page and focus ring on it, and the footer, which is charcoal.
-  { id: 'band-text', use: 'Menu links on the navigation band', fg: 'color.on-menubar', bg: 'color.menubar', state: 'rest', group: 'band' },
-  { id: 'band-quiet', use: 'Quiet menu text on the navigation band', fg: 'color.on-menubar', bg: 'color.menubar', opacity: 0.78, state: 'rest', group: 'band' },
-  { id: 'band-accent', use: 'The current page and marks on the navigation band', fg: 'color.accent', bg: 'color.menubar', state: 'rest', group: 'band', fixable: false },
-  { id: 'band-focus', use: 'Keyboard focus outline on the navigation band', fg: 'color.accent', bg: 'color.menubar', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'brand-control-edge', use: 'Edges of filters and carousel steps on the action colour', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'dark-field-edge-ground', use: 'Edges of fields and checkboxes in dark sections, against the section', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
-  // A dark form's fields are the page's own fill boxed in light ink, or underlines drawn on the charcoal itself, whose
+  // A dark form's fields are the page's own fill boxed in light ink, or underlines drawn on the deep ink itself, whose
   // hints are the light ink at 80% and whose errors are the error colour for dark grounds (below).
   { id: 'dark-placeholder', use: 'Hints in underlined fields in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.8, state: 'rest', group: 'dark-text' },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
-  // Search's matched words: the text over the accent at 16% (components/site.search), on the page, on mist and on charcoal.
+  // Search's matched words: the text over the accent at 16% (components/site.search), on the page, on alternate paper and on deep ink.
   { id: 'search-mark', use: 'Matched words in search results', fg: 'color.text', bg: { mix: ['color.accent', 16, 'color.background'] }, state: 'rest', group: 'text' },
-  { id: 'search-mark-muted', use: 'Matched words in search results on mist', fg: 'color.text', bg: { mix: ['color.accent', 16, 'color.surface-alt'] }, state: 'rest', group: 'text' },
+  { id: 'search-mark-muted', use: 'Matched words in search results on alternate paper', fg: 'color.text', bg: { mix: ['color.accent', 16, 'color.surface-alt'] }, state: 'rest', group: 'text' },
   { id: 'dark-search-mark', use: 'Matched words in search results in dark sections', fg: 'color.on-inverse', bg: { mix: ['color.accent', 16, 'color.inverse'] }, state: 'rest', group: 'dark-text' },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
   // Leads, captions and notes in dark sections are their text at 78% (components' --tone-inverse rules).
@@ -72,7 +66,7 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-secondary-edge', use: 'Secondary button edges in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.52, state: 'rest', group: 'secondary-button-edge', fixable: false, min: 3 },
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.accent', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.accent', 84, 'color.on-inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
-  { id: 'dark-accent', use: 'Light-blue links and labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
+  { id: 'dark-accent', use: 'Accent links and labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },

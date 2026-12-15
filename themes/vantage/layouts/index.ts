@@ -9,13 +9,13 @@ import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
-/** A page's own title on mist, the opening every inner page of the theme has. */
+/** A page's own title on the sign, the opening every inner page of the theme has. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone: 'muted' } });
 const muted = { variant: { tone: 'muted' } };
 const contactLink = { primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' } };
 
 export const VANTAGE_LAYOUTS: PageLayout[] = [
-  pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on mist, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
+  pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on the sign, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
   pageLayout({ id: 'services', name: 'What we do', description: 'An introduction, the directory of what you offer with a fact on each row’s edge, how a job goes, and a closing band.', category: 'services', tags: ['services', 'what we do', 'offer', 'directory'] }, (b) => [
     intro(b, { lead: 'What we do, who it is for, and what it costs to start.' }),
     b.place('features.grid', { heading: '', lead: '' }),

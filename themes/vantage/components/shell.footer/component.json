@@ -236,6 +236,38 @@
 			"max": 12,
 			"titleField": "label",
 			"description": "Your profiles, as one-colour marks under the tagline."
+		},
+		"mark": {
+			"type": "enum",
+			"default": "none",
+			"label": "Symbol without logo",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "sheets",
+					"label": "Sheets"
+				},
+				{
+					"value": "speech",
+					"label": "Speech"
+				},
+				{
+					"value": "wing",
+					"label": "Wing"
+				},
+				{
+					"value": "motion",
+					"label": "Motion"
+				},
+				{
+					"value": "book",
+					"label": "Book"
+				}
+			],
+			"description": "Choose a small symbol beside the name. Uploading a logo replaces it."
 		}
 	},
 	"copyFields": [

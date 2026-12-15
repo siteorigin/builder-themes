@@ -1,20 +1,5 @@
 <script>
-	/**
-	 * Vantage's footer: the company's directory on charcoal. The name in light display type with its tagline turned
-	 * bold under it (a sign-off, the way the page's headings turn), then up to four columns of page links and one of
-	 * contact details, each under a small heading, then the copyright and the policy links in a strip under one
-	 * hairline. One row puts every link on a single line beside the name. A link to the page being shown is marked.
-	 *
-	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
-	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
-	 *
-	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
-	 *
-	 * Its Dark tone (the default) sits on the page's ground until the theme paints it: the base stylesheet gives the
-	 * default tone the light ground's link and button colours, so a footer that paints it dark also sets the dark
-	 * ground's (the --so-surface-ink properties), as Foundation's does.
-	 */
-	import { page } from '$app/state';
+		import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -22,6 +7,7 @@
 
 	let {
 		siteName = 'Site name',
+		mark = 'none',
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
@@ -70,11 +56,13 @@
 	});
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
-	/*
-	 * The sign-off's full stop is the footer's, not the name's: the name stays exactly the site's name, so a rename
-	 * reaches it. A name that ends in its own stop ("Crumb & Co.") gets no second one.
-	 */
-	const stopped = $derived(named && has(tagline) && !/[.!?…]$/.test(String(siteName).trim()));
+	const symbols = {
+		sheets: 'M2 10L20 1 38 10 20 19Z M2 14L20 23 38 14V21L20 30 2 21Z M2 25L20 34 30 29V34L20 39 2 30Z',
+		speech: 'M0 4h29v15H10L2 26v-7H0ZM12 22h19v-9h9v20h-4v6l-8-6H12Z',
+		wing: 'M1 3L37 3 23 17H15L29 31H18L2 15H18L22 11H9Z M2 21L19 38H2Z',
+		motion: 'M0 31L12 8H21L9 31Z M12 31L24 8H33L21 31Z M24 31L36 8H40L40 18L33 31Z',
+		book: 'M1 5Q12 4 18 12V36Q12 29 1 29Z M22 12Q28 4 39 5V29Q28 29 22 36Z'
+	};
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
@@ -82,7 +70,7 @@
 		<div class={['footer__columns', so_o?.columns]}>
 			<div class={['footer__brand', so_o?.brandStack]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-				<p class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}><span data-so-text={so_text?.('siteName')}>{siteName}</span>{#if stopped}<span aria-hidden="true">.</span>{/if}</p>
+				<p class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{#if !logo?.src && symbols[mark]}<svg class="symbol" aria-hidden="true" viewBox="0 0 40 40" fill="currentColor"><path d={symbols[mark]} /></svg>{/if}<span data-so-text={so_text?.('siteName')}>{siteName}</span></p>
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">
@@ -137,8 +125,20 @@
 </footer>
 
 <style>
-	/* Dark (the default) is charcoal with the dark ground's link and button colours; Light is mist. */
+
+	.footer::before {
+		content: '';
+		position: absolute;
+		inset-block-end: calc(100% - 1px);
+		inset-inline-end: 0;
+		width: 27%;
+		height: 6vw;
+		background: inherit;
+		clip-path: polygon(66% 0,100% 0,100% 100%,0 100%,0 66%,33% 66%,33% 33%,66% 33%);
+	}
 	.footer {
+		position: relative;
+		margin-block-start: 6vw;
 		--so-surface-ink: var(--so-color-accent);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
@@ -147,7 +147,7 @@
 		--footer-quiet: color-mix(in srgb, currentColor 78%, transparent);
 		--footer-rule: color-mix(in srgb, currentColor 18%, transparent);
 		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		color: var(--so-color-accent);
 		font-size: var(--so-text-small-size);
 		line-height: 1.5;
 	}
@@ -182,34 +182,22 @@
 		:where(.footer__columns) > :not(.footer__brand) { flex: 1 1 14rem; min-width: 0; }
 	}
 	:global(.footer__logo) { display: block; width: auto; max-width: 160px; height: 44px; object-fit: contain; }
-	.footer__name {
-		margin: 0;
-		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-h3-size) * 1.3);
-		font-weight: var(--so-text-h2-weight);
-		line-height: 1.1;
-		letter-spacing: var(--so-text-h2-tracking);
-	}
-	/* The tagline is the sign-off's turn: the same size, bold, straight under the name. */
-	.footer__tagline {
-		margin: calc(-1 * var(--so-space-sm)) 0 0;
-		max-width: 16em;
-		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-h3-size) * 1.3);
-		font-weight: var(--so-text-turn-weight, 750);
-		line-height: 1.1;
-		letter-spacing: var(--so-text-h2-tracking);
-		text-wrap: balance;
-	}
+	.footer__name { display: flex; align-items: center; gap: 0.4em; margin: 0; font: var(--so-text-wordmark-weight, 830) var(--so-text-wordmark-size, clamp(1.5rem, 2.35vw, 2.5rem))/1.1 var(--so-font-display); letter-spacing: var(--so-text-wordmark-tracking, var(--so-text-display-tracking)); }
+	.symbol { width: 1.32em; flex: none; }
+	.footer__tagline { margin: 0; max-width: 36ch; font-size: var(--so-text-body-size); }
 	.footer__social { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs); margin: var(--so-space-xs) 0 0; margin-inline-start: -10px; padding: 0; list-style: none; }
 	:global(.footer__social-link) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--so-radius-button); color: inherit; }
-	@media (hover: hover) { :global(.footer__social-link):where(:hover) { background: color-mix(in srgb, currentColor 12%, transparent); } }
-	.footer__heading { margin: 0 0 var(--so-space-2xs); font-family: var(--so-font-body); font-size: var(--so-text-small-size); font-weight: 650; line-height: 1.35; }
+	@media (hover: hover) {
+		@media (hover: hover) { :global(.footer__social-link):where(:hover) { background: color-mix(in srgb, currentColor 12%, transparent); } }
+	}
+	.footer__heading { margin: 0 0 var(--so-space-2xs); font-family: var(--so-font-body); font-size: var(--so-text-small-size); font-weight: var(--so-text-eyebrow-weight); line-height: 1.35; }
 	.footer__list, .footer__contact, .footer__legal { margin: 0; padding: 0; list-style: none; }
 	:global(.footer__link) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--footer-quiet); text-decoration: none; overflow-wrap: anywhere; }
 	:where(.footer__contact) :global(.footer__link) { color: var(--so-surface-ink, var(--so-color-brand)); }
 	:global(.footer__link):where([aria-current='page']) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
-	@media (hover: hover) { :global(.footer__link):where(:hover) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; } }
+	@media (hover: hover) {
+		@media (hover: hover) { :global(.footer__link):where(:hover) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; } }
+	}
 	/* The small print: one strip under one hairline, the copyright at the start and the policies at the end. */
 	.footer__copyright { display: flex; align-items: center; min-height: 44px; margin: var(--so-space-2xl) 0 0; padding-block-start: var(--so-space-sm); border-block-start: 1px solid var(--footer-rule); color: var(--footer-quiet); }
 	.footer__legal { display: flex; flex-wrap: wrap; column-gap: var(--so-space-lg); }

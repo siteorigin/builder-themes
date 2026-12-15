@@ -1,11 +1,7 @@
-/**
- * Foldwell Press, printers and bookbinders: Vantage's own look. A row of finished books on the bench, the sewn spine
- * brought close on its edge, and the four things the workshop makes as a directory. A visitor's first job is a quote;
- * the second is to check how to prepare a file, which the guides answer.
- */
+/** The bench opens the site. The sewing frame introduces Services. A proof and the finished book share one picture on Book printing. */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct, pairedPicture } from './shared';
+import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
 import { connectList, offerCollection, SERVICE_ROW } from './offers';
 
 const EMAIL = 'hello@foldwell.example';
@@ -54,7 +50,7 @@ const TRADES = [
 
 /** The rows a disconnected directory shows: each trade, its name leading to its page. */
 const MAKES = TRADES.map((t, i) => ({
-  id: `make-${i + 1}`, icon: 'book-open', title: t.title, note: t.note, fact: t.fact, image: i === 0 ? sampleImage('foldwell-spine') : { assetId: null, alt: '' },
+  id: `make-${i + 1}`, icon: 'book-open', title: t.title, note: t.note, fact: t.fact, image: { assetId: null, alt: '' },
   description: t.excerpt, linkLabel: '', link: { type: 'entry', target: t.id }
 }));
 
@@ -72,8 +68,7 @@ const SERVICES = offerCollection({
     draft: false,
     excerpt: t.excerpt,
     featuredImage: sampleRef(t.image),
-    // Only the kettle stitches are a close view; the other rows show their fact, or no circle (REVIEW.md R6).
-    values: { note: t.note, fact: t.fact, ...(t.slug === 'book-printing' ? { closeUp: sampleRef('foldwell-spine') } : {}), price: t.price, secondPrice: t.secondPrice ?? '', thirdPrice: t.thirdPrice ?? '', basis: t.basis ?? '', carry: true, next: pageLink('quote'), nextLabel: t.nextLabel },
+    values: { note: t.note, fact: t.fact, price: t.price, secondPrice: t.secondPrice ?? '', thirdPrice: t.thirdPrice ?? '', basis: t.basis ?? '', carry: true, next: pageLink('quote'), nextLabel: t.nextLabel },
     body: t.body
   }))
 });
@@ -89,9 +84,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
     siteDescription: 'A print workshop on Mill Lane. Talk to us about paper, finish and quantities.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Talk to the workshop on Mill Lane about your next project.' }, (b) => [
-        // The bench with the finished books, and the sewn spine brought close on its edge.
         b.place('hero.split', {
-          eyebrow: '',
+          eyebrow: 'Printers and bookbinders, 4 Mill Lane.',
           heading: 'Your idea.',
           turn: 'On paper.',
           lead: 'Bring a file or a rough sketch to our workshop on Mill Lane. We’ll help you choose the paper and finish.',
@@ -99,16 +93,9 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           primaryLink: pageLink('quote'),
           secondaryLabel: '',
           secondaryLink: NONE,
-          ...pairedPicture('foldwell-horizon'),
-          detail: sampleImage('foldwell-spine'),
-          // Shown only when the pictures are taken away: the workshop's promise, which no price or run size depends on.
-          detailFact: 'A5',
-          pictureFormat: 'horizon'
+          image: sampleImage('foldwell-horizon'), titleSize: 'large'
         }),
-        // What the workshop makes, straight under the promise: four rows, each with its one fact on the edge, and no
-        // introduction of their own, so the first choice comes up in the first screen (REVIEW R6-10). The rows are the
-        // page's second level, under the opening's title.
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: MAKES, linkStyle: 'text', visual: 'pictures' }), 'services', SERVICE_ROW, { empty: EMPTY }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Services', headingLevel: 'h2', lead: '', items: MAKES, linkStyle: 'text', visual: 'none' }), 'services', SERVICE_ROW, { empty: EMPTY }),
         // How a job goes, from the file to the parcel.
         b.place('content.steps', {
           eyebrow: '',
@@ -139,8 +126,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         b.place('blog.posts', { eyebrow: '', heading: 'From the workshop', lead: '', collection: 'guides', count: 4, showExcerpt: true, showDate: true, showAuthor: false, showCategories: false }, { variant: { layout: 'featured' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Explore materials and finishes or ask for an individual quote.' }, (b) => [
-        intro(b, { heading: 'What we make,', turn: 'priced before it’s printed.', lead: 'A small edition or a single piece? Tell us about the materials and quantity and we’ll price the job before work begins.', actionLabel: 'Get a quote', actionLink: pageLink('quote') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES, visual: 'pictures' }), 'services', SERVICE_ROW, { empty: EMPTY }),
+        intro(b, { eyebrow: 'Services', detail: sampleImage('foldwell-sewing'), heading: 'What we make,', turn: 'priced before it’s printed.', lead: 'A small edition or a single piece? Tell us about the materials and quantity and we’ll price the job before work begins.', actionLabel: 'Get a quote', actionLink: pageLink('quote') }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES, visual: 'none' }), 'services', SERVICE_ROW, { empty: EMPTY }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you send a file',
@@ -285,8 +272,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: header('Printers and bookbinders, 4 Mill Lane.', 'Get a quote', 'quote'),
-    footer: footer({
+    header: header('sheets', 'Get a quote', 'quote'),
+    footer: footer({ mark: 'sheets',
       tagline: 'Bring the file.',
       contact: [
         { label: '4 Mill Lane, Riverside', link: { type: 'page', target: '@page:contact' } },

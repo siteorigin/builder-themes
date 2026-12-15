@@ -1,12 +1,4 @@
 <script>
-	/**
-	 * Vantage's statement band: one large sentence in two parts, a light statement and its bold turn on a line of its own,
-	 * at the start of a mist (or charcoal) band, and a quieter sentence with the action at its end. A short fact can sit
-	 * in an action-blue disc crossing the band's lower edge under the start of the headline; with none, the band closes up.
-	 * Edge to edge runs the band across the window; Inset panel keeps it within the content's width. Actions beside keeps
-	 * the sentence under the headline and the buttons alone at the end; Actions below stacks everything; Compact strip is
-	 * the same row at a smaller size.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -54,8 +46,7 @@
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
 					{#if titled}
 						<svelte:element this={headingLevel} class={['cta__heading', so_o?.heading]}>
-							{#if has(heading)}<span data-so-text={so_text?.('heading')} class="cta__statement">{heading}</span>{/if}
-							{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['cta__turn', so_o?.turn]}>{turn}</strong>{/if}
+							{#if has(heading)}<span data-so-text={so_text?.('heading')} class="cta__statement">{heading}</span>{/if}{' '}{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['cta__turn', so_o?.turn]}>{turn}</strong>{/if}
 						</svelte:element>
 					{/if}
 				</div>
@@ -66,7 +57,7 @@
 					{#if hasActions}
 						<div class={['cta__actions', so_o?.actions]}>
 							{#if primary}
-								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12H21M13 4L21 12 13 20"/></svg></SoLink>
 							{/if}
 							{#if secondary}
 								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryStyle} class={['cta__link', `cta__link--${secondaryStyle}`, so_o?.link]}>{secondaryLabel}</SoLink>
@@ -83,15 +74,10 @@
 </section>
 
 <style>
-	/*
-	 * The section stays on the page's ground (the theme joins it to a plain section before it); its tone colours the
-	 * band. The fact disc's ring is the page's colour, so the disc reads as cut from the page under the band.
-	 */
+
 	.cta {
-		--cta-ground: var(--so-color-surface-alt);
-		--cta-pad: var(--so-space-section);
-		--cta-disc: max(var(--so-space-detail-sm, clamp(4.5rem, 3.7rem + 3.4vw, 5.5rem)), calc(var(--so-space-detail, clamp(8.25rem, 4.15rem + 18.25vw, 18.75rem)) * 0.42));
-		--cta-ring: var(--so-space-detail-ring, 6px);
+		--cta-ground: var(--so-color-accent);
+		--cta-pad: clamp(3.25rem, 6vw, 7rem);
 		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -127,8 +113,6 @@
 	.cta__panel:where(.cta--tone-inverse *) { color: var(--so-color-on-inverse); }
 	/* On the page's own ground the band's edges are hairlines. */
 	.cta__panel:where(.cta--tone-default *) { border-block: 1px solid var(--so-color-border); }
-	/* The band keeps its last words clear of the disc's upper half. */
-	.cta__panel:where(.cta--fact *) { padding-block-end: max(var(--cta-pad), calc(var(--cta-disc) / 2 + var(--cta-ring) + var(--so-space-lg))); }
 	@media (max-width: 767.98px) {
 		.cta__panel:where(.cta--frame-panel *) { --cta-edge: var(--so-space-lg); }
 	}
@@ -146,11 +130,11 @@
 	.cta__heading {
 		margin: 0;
 		max-width: 15em;
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		font-weight: var(--so-text-h1-weight);
-		line-height: var(--so-text-h1-line-height);
-		letter-spacing: var(--so-text-h1-tracking);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
 		overflow-wrap: break-word;
 	}
@@ -161,8 +145,8 @@
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
-	.cta__statement { display: block; }
-	.cta__turn { display: block; font-weight: var(--so-text-turn-weight, 750); }
+	.cta__statement { display: inline; }
+	.cta__turn { font-weight: inherit; }
 
 	.cta__aside { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-lg); min-width: 0; }
 	.cta__lead {
@@ -180,7 +164,7 @@
 
 	@media (min-width: 768px) {
 		/* Statement beside: the headline at the start, the sentence and the action at the end, their last lines level. */
-		.cta__panel:where(.cta--layout-default *) { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+		.cta__panel:where(.cta--layout-default *) { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
 		:where(.cta--layout-default) .cta__copy { grid-column: 1 / span 7; }
 		:where(.cta--layout-default) .cta__aside { grid-column: 8 / -1; }
 		:where(.cta--layout-default) .cta__aside:where(:only-child) { grid-column: 1 / -1; }
@@ -194,31 +178,14 @@
 	}
 	:where(.cta--layout-start, .cta--layout-compact) .cta__panel { row-gap: var(--so-space-md); }
 
-	/* The fact: a disc in the action's colour on the band's lower edge, under the start of the headline. */
-	.cta__fact {
-		position: absolute;
-		z-index: 1;
-		inset-block-end: calc(var(--cta-disc) / -2);
-		inset-inline-start: var(--cta-edge);
-		display: grid;
-		place-items: center;
-		width: var(--cta-disc);
-		aspect-ratio: 1;
-		margin: 0;
-		padding: calc(var(--cta-disc) * 0.12);
-		overflow: hidden;
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--cta-ring) var(--so-color-background);
-		background: var(--so-color-brand);
-		color: var(--so-color-on-brand);
-		font-family: var(--so-font-display);
-		font-size: max(var(--so-text-body-size), calc(var(--cta-disc) * 0.2));
-		font-weight: var(--so-text-turn-weight, 750);
-		line-height: 1.05;
-		letter-spacing: var(--so-text-h3-tracking);
-		text-align: center;
-		text-wrap: balance;
-		overflow-wrap: anywhere;
+	.cta__fact { margin: 0; font: 650 var(--so-text-lead-size)/1.35 var(--so-font-body); }
+	:where(.cta--tone-muted) .cta__panel {
+		--so-surface-ink: var(--so-color-sign-ink, var(--so-color-inverse));
+		--so-surface-ink-text: var(--so-color-accent);
+		--so-surface-ink-hover: var(--so-surface-ink);
+		color: var(--so-surface-ink);
 	}
-	:where(.cta--tone-inverse) .cta__fact { background: var(--so-color-accent); color: var(--so-color-inverse); }
+	:where(.cta--tone-muted) :global(.cta__action):where(:focus-visible),
+	:where(.cta--tone-muted) :global(.cta__link):where(:focus-visible) { outline: 3px solid var(--so-surface-ink); outline-offset: 3px; }
+	:global(.cta__action) { min-height: 52px; gap: 1.8em; }
 </style>

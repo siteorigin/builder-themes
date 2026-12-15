@@ -23,7 +23,7 @@ const SURFACES = `:where(
   --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;
 }
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
-/* On charcoal the links, focus ring and primary button take the light blue, as the old Vantage footer's links did. */
+/* Use the accent on the inverse ground. */
 :where(${ends('--tone-inverse')}) {
   --so-surface-ink: var(--so-color-accent);
   --so-surface-ink-text: var(--so-color-inverse);
@@ -42,14 +42,12 @@ const SURFACES = `:where(
   --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
 }`;
 
-
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground. Nor is a Hero with image, whose surround ends on a line of its own,
- * nor an opening of words or a page introduction whose circle hangs below its edge into the next section's room.
+ * never taken for a neighbour on the same ground. Signs own their lower edge.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure), .hero--grounded, .hero--format-words.hero--detailed, .intro--detailed)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, .hero, .intro)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -72,25 +70,7 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
  * band's own top padding is dropped and the two read as one interval apart, as two joined sections do.
  */
 const BAND_AFTER_SAME_TONE = ['muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}:not(.hero--format-beside, .hero--format-beside-start)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + section.so-section.cta.cta--frame-band${ends(`--tone-${tone}`)}:not([class*='so-o-']) .cta__panel`)
-  .join(',\n');
-
-/**
- * The same join after an opening whose picture stands beside the words and runs to its lower edge (from 768 px, where it
- * stands beside them): there the next section keeps its own room, or its heading would sit on the picture's edge.
- */
-/**
- * An opening followed on its own ground by a directory with no introduction of its own (its list the section's first
- * child, since one `:has()` cannot hold another): the directory carries on from the opening, so the room under the
- * opening's actions is one smaller step and the first choice comes up under the promise. Not after an opening whose
- * picture stands beside its words, which keeps its own room.
- */
-const LIST_AFTER_OPENING = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `.so-section.hero${ends(`--tone-${tone}`)}:where(:not([class*='so-o-'], .hero--format-beside, .hero--format-beside-start):has(+ .features${ends(`--tone-${tone}`)}:not([class*='so-o-'], ${EXPLICIT_SPACING}) > .features__inner > .features__grid:first-child)) > .hero__container`)
-  .join(',\n');
-
-const AFTER_BESIDE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}:is(.hero--format-beside, .hero--format-beside-start)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + section.so-section.cta.cta--frame-band${ends(`--tone-${tone}`)}:not([class*='so-o-']) .cta__panel`)
   .join(',\n');
 
 /**
@@ -366,7 +346,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 @media (hover: hover) { :is(a, button).so-btn--secondary:hover:where(:not(:disabled, [aria-disabled='true'])) { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
-.so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
+.so-btn--text { min-height: 44px; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge. The arrow is an inline block that counts no width of its own (contain: inline-size),
    its glyph indented past its gap into room kept at the end for it (the gap and up to 1em of glyph). As a box of its
@@ -444,7 +424,7 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
 :where(.so-container:has(> .so-collection-empty:only-child)) { padding-block: var(--so-space-xl); }
 :where(.so-section[hidden] + .so-container:has(> .so-collection-empty:only-child)) { padding-block-start: var(--so-space-section); }
 :where(.so-container > .so-collection-empty:only-child) { margin: 0; max-width: var(--so-container-reading); font-size: var(--so-text-body-size); overflow-wrap: anywhere; }
-/* After a band of mist or charcoal the line stays on the band: its ground runs on to the page's edges under it. */
+/* After a contrasting section the line stays on the band: its ground runs on to the page's edges under it. */
 :where(.so-section${ends('--tone-muted')}:not([hidden]) + .so-container:has(> .so-collection-empty:only-child)) {
   padding-block-end: var(--so-space-section);
   border-image: conic-gradient(var(--so-color-surface-alt) 0 0) fill 0 // 0 100vw;
@@ -545,21 +525,11 @@ ${ALL_PANELS()}
   }
 }
 
-/* A missing address is the horizon with nothing on it: a band of mist ending on a line across the page, and the
-   detail circle sitting on that line, empty, where a picture of the place would be. */
 .so-not-found.so-not-found.so-not-found {
-  --disc: clamp(6rem, 3.5rem + 10vw, 11rem); --sky: clamp(4rem, 2.5rem + 6vw, 8rem);
-  padding-block-start: var(--sky);
-  background: linear-gradient(var(--so-color-surface-alt), var(--so-color-surface-alt)) 0 0 / 100% calc(var(--sky) + var(--disc) / 2) no-repeat;
-}
-.so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
-.so-not-found .so-not-found__inner::before {
-  content: ''; flex: none; box-sizing: border-box; inline-size: var(--disc); block-size: var(--disc);
-  margin-block-end: var(--so-space-xl); border-radius: 50%;
-  border: 2px dashed color-mix(in srgb, var(--so-color-text) 40%, transparent);
+  padding-block: var(--so-space-section);
   background: var(--so-color-background);
-  box-shadow: 0 0 0 var(--so-space-detail-ring, 6px) var(--so-color-background);
 }
+.so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter)); margin-inline: auto; }
 .so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 34em; text-wrap: pretty; }
 
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
@@ -568,17 +538,13 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
-${LIST_AFTER_OPENING} { padding-block-end: var(--so-space-xl); }
+:where(.hero, .intro) + section.so-section:is(.features, .menu, .pricing):not([class*='so-o-']) { padding-block-start: clamp(2.5rem, 4.2vw, 5rem); }
 ${BAND_AFTER_SAME_TONE} { padding-block-start: 0; }
-@media (min-width: 768px) {
-${AFTER_BESIDE} { padding-block-start: var(--so-space-section); }
-}
+/* A final sign meets the stepped footer without a third colour between them. */
+main > .cta--frame-band.cta--tone-muted:last-child { padding-block-end: 6vw; background: var(--so-color-accent); }
+main:has(> .cta--frame-band.cta--tone-muted:last-child) + .footer { margin-block-start: 0; }
 `;
 
-/**
- * Vantage's own rules: a heading's turn (the words it makes bold) takes the Turn weight, so a light heading can end
- * on a bold phrase, as the old theme's slide did, in every heading on the site.
- */
 const VANTAGE_RULES = `:is(h1, h2, h3) :is(strong, b) { font-weight: var(--so-text-turn-weight, 750); }`;
 
 /** Vantage base stylesheet: reset, document defaults, shared primitive styles and the heading turn. */

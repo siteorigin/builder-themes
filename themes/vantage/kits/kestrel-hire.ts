@@ -1,12 +1,7 @@
-/**
- * Kestrel Event Hire, staging, sound and lighting for halls and fields, in After Hours. The opening is the warehouse
- * stage under its truss of lamps, one lamp brought close on its edge; what they hire is a directory, the packages are rows with their
- * price on the edge, and the way a hire runs is four numbered steps. The visitor's first job is a quote for a date;
- * the second is to see what a package includes.
- */
+/** The stage sets the scene. On Hire the mixing desk brings the work closer. */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct, pairedPicture } from './shared';
+import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
 import { connectList, offerCollection, SERVICE_ROW } from './offers';
 
 const EMAIL = 'bookings@kestrelhire.example';
@@ -65,7 +60,7 @@ const HIRE_ITEMS = offerCollection({
     draft: false,
     excerpt: t.excerpt,
     ...(t.image ? { featuredImage: sampleRef(t.image) } : {}),
-    values: { note: t.note, fact: t.fact, ...(t.image ? { closeUp: sampleRef(t.image) } : {}), price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
+    values: { note: t.note, fact: t.fact, price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
     body: t.body
   }))
 });
@@ -95,7 +90,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Plan an event in a hall or field with a local crew.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: '',
+          eyebrow: 'Event hire and crew, Harrowfield.',
           heading: 'Your hall or field.',
           turn: 'Ready for guests.',
           lead: 'Event hire around Harrowfield. Our crew delivers, sets up and stays for the event.',
@@ -103,15 +98,11 @@ export const KESTREL_KIT: SiteKit = siteKit(
           primaryLink: pageLink('quote'),
           secondaryLabel: 'See the packages',
           secondaryLink: pageLink('packages'),
-          ...pairedPicture('kestrel-horizon'),
-          detail: sampleImage('kestrel-lamp'),
-          // Shown only when the pictures are taken away: what every hire includes.
-          detailFact: 'Crew included',
-          pictureFormat: 'horizon'
+          image: sampleImage('kestrel-horizon'), titleSize: 'compact', framing: 'shallow'
         }),
         // The first choice straight under the opening, as Foldwell's: no heading or introduction of its own, so the first row
         // is in the first screen (app review A1-13). The rows are the page's second level, under the opening's title.
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Hire', headingLevel: 'h2', lead: '', items: HIRE, visual: 'none' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         // The packages are decided on their own page: a short decision and the way there, not a second copy of the prices.
         b.place('cta.banner', {
           eyebrow: '',
@@ -149,8 +140,8 @@ export const KESTREL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Plan your venue, audience and setup with our crew.' }, (b) => [
-        intro(b, { heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'How many guests, seated or standing? Give us the room size and we’ll suggest a setup and check the date.', actionLabel: 'Check a date', actionLink: pageLink('quote'), otherLabel: 'Compare packages and delivery', otherLink: pageLink('packages') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE, visual: 'pictures' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
+        intro(b, { eyebrow: 'Hire', detail: sampleImage('kestrel-faders'), heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'How many guests, seated or standing? Give us the room size and we’ll suggest a setup and check the date.', actionLabel: 'Check a date', actionLink: pageLink('quote'), otherLabel: 'Compare packages and delivery', otherLink: pageLink('packages') }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE, visual: 'none' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you book',
@@ -198,7 +189,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
     collections: [HIRE_ITEMS]
   },
   {
-    header: header('Event hire and crew, Harrowfield.', 'Check a date', 'quote'),
-    footer: footer({ tagline: 'Ready before your guests arrive.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
+    header: header('wing', 'Check a date', 'quote'),
+    footer: footer({ mark: 'wing', tagline: 'Ready before your guests arrive.', contact: [{ label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
   }
 );

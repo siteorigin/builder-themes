@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "A price list: each item's name at the start and its price at the end in tabular figures, a hairline between rows, its description and badges under the name. Categories sit on a column of mist beside their items, over them in two columns, or above a centred list.",
+	"description": "A ruled price list grouped by category, with descriptions and prices aligned for comparison.",
 	"category": "conversion",
 	"tags": [
 		"menu",

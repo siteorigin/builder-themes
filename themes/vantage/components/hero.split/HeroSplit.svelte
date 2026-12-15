@@ -1,15 +1,4 @@
 <script>
-	/**
-	 * Vantage's opening: a wide photograph of the place or the work, and one detail of it brought close in a circle
-	 * that sits on the picture's edge, half on the picture and half on the page. Under it (or beside it) the headline
-	 * in two parts: a light statement and its bold turn, on lines of their own, then a sentence and the actions.
-	 *
-	 * Horizon puts the picture across the window above the words and the circle on its lower edge. Beside puts it at the
-	 * end of the row, out to the window's edge, and the circle on the edge between the words and the picture; Beside,
-	 * picture first, swaps them. With no detail picture the circle is an ink disc holding a short fact; with neither, it
-	 * is left out and its space closes. With no picture at all the headline stands on a field of mist in the picture's
- * place, and the fact disc crosses the field's lower edge beside the sentence under it.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -27,13 +16,10 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		detailSource = null,
-		detail = { src: null, alt: '' },
-		detailFact = '',
 		pictureFit = 'auto',
-		circle: circleChoice = 'auto',
-		pictureFormat = 'horizon',
-		variant_tone = 'default',
+		framing = 'standard',
+		titleSize = 'large',
+		variant_tone = 'muted',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -45,17 +31,10 @@
 	} = $props();
 
 	const pictured = $derived(!!image?.src);
-	// A portrait or panorama loses its subject in the horizon strip. Keep it whole and use the fact
-	// until the owner chooses a matching close-up. A deliberate pair works with either crop.
 	const upright = $derived(Number(image?.width) > 0 && Number(image?.height) > Number(image?.width));
 	const wide = $derived(Number(image?.height) > 0 && Number(image?.width) > 2 * Number(image?.height));
 	const whole = $derived(pictured && (pictureFit === 'contain' || (pictureFit === 'auto' && (upright || wide))));
-	// A new landscape can have the very same dimensions. Compare the resolved files, never the aspect ratio.
-	const paired = $derived(pictured && image.src === detailSource?.src);
-	const detailPictured = $derived(pictured && !!detail?.src && (circleChoice === 'detail' || (circleChoice === 'auto' && paired && !whole)));
-	const fact = $derived(circleChoice !== 'none' && !detailPictured && has(detailFact));
-	const format = $derived(pictured ? (pictureFormat === 'horizon' && upright ? 'beside' : pictureFormat) : 'words');
-	const beside = $derived(format === 'beside' || format === 'beside-start');
+	const long = $derived((heading?.length ?? 0) + (turn?.length ?? 0) > 48);
 
 	function projectLink(link) {
 		if (!carryTitle || !has(heading) || !link?.href?.startsWith('/') || link.href.startsWith('//')) return link;
@@ -64,30 +43,15 @@
 	}
 </script>
 
-{#snippet circle()}
-	{#if detailPictured}
-		<div class={['hero__detail', so_o?.detail]}>
-			<SoImage image={detail} eager={so_eager} sizes="300px" frame={so_px?.detail} class="hero__detail-media" />
-		</div>
-	{:else if fact}
-		<p data-so-text={so_text?.('detailFact')} class={['hero__detail', 'hero__detail--fact', so_o?.detail]}><span>{detailFact}</span></p>
-	{/if}
-{/snippet}
-
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--format-${format}`, whole && 'hero--whole', (detailPictured || fact) && 'hero--detailed', so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--size-${titleSize}`, pictured && 'hero--pictured', whole && 'hero--whole', long && 'hero--long', framing === 'shallow' && 'hero--shallow', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if pictured}
-			<figure class={['hero__figure', so_o?.figure]}>
-				<SoImage {image} eager={so_eager} sizes={beside ? '(min-width: 768px) 60vw, 100vw' : '100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
-				{@render circle()}
-			</figure>
-		{/if}
 		<div class={['hero__content', so_o?.content]}>
+			<div class="hero__title">
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading) || has(turn)}
 				<svelte:element this={headingLevel} data-appear={headingEntrance === 'words' ? 'words' : undefined} class={['hero__heading', so_o?.heading]}>
@@ -95,222 +59,173 @@
 					{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['hero__turn', so_o?.turn]}>{turn}</strong>{/if}
 				</svelte:element>
 			{/if}
+			</div>
+			<div class="hero__description">
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if has(primaryLabel) || has(secondaryLabel)}
 				<div class={['hero__actions', so_o?.actions]}>
 					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={projectLink(primaryLink)} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={projectLink(primaryLink)} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12H21M13 4L21 12 13 20"/></svg></SoLink>
 					{/if}
 					{#if has(secondaryLabel)}
 						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', 'hero__action--text', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}
-			{#if !pictured}{@render circle()}{/if}
+			</div>
 		</div>
+		{#if pictured}
+			<figure class={['hero__figure', so_o?.figure]}>
+				<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 59vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			</figure>
+		{/if}
 	</div>
 </section>
 
 <style>
-	/* Each tone paints its ground; the circle's ring is drawn in the same colour, so it reads as cut from the page. */
 	.hero {
-		--hero-ground: var(--so-color-background);
-		--hero-detail: var(--so-space-detail, clamp(8.25rem, 4.15rem + 18.25vw, 18.75rem));
-		--hero-ring: var(--so-space-detail-ring, 6px);
-		/* The distance from the copy to the window's edge, measured on the section (a size container) at any depth. */
-		--hero-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
-		container-type: inline-size;
+		--paper: var(--so-color-accent);
+		--ink: var(--so-color-sign-ink, var(--so-color-inverse));
 		position: relative;
-		background-color: var(--hero-ground);
-		color: var(--so-color-text);
+		container-type: inline-size;
+		background: var(--paper);
+		color: var(--ink);
 	}
-	.hero:where(.hero--tone-muted) { --hero-ground: var(--so-color-surface-alt); }
-	.hero:where(.hero--tone-inverse) { --hero-ground: var(--so-color-inverse); color: var(--so-color-on-inverse); }
-
+	.hero:where(.hero--tone-default) { --paper: var(--so-color-background); --ink: var(--so-color-text); }
+	.hero:where(.hero--tone-inverse) { --paper: var(--so-color-inverse); --ink: var(--so-color-on-inverse); }
 	.hero__container {
 		--hero-split: 6;
-		position: relative;
-		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
-		padding-block-end: var(--so-space-section);
-	}
-	.hero__figure { position: relative; margin: 0; }
-	:global(.hero__media) { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--so-radius-picture, 0); }
-
-	/* The circle: a true circle, ringed in the ground's colour. */
-	.hero__detail {
-		position: absolute;
-		z-index: 1;
-		width: var(--hero-detail);
-		aspect-ratio: 1;
-		margin: 0;
-		overflow: hidden;
-		border-radius: 50%;
-		box-shadow: 0 0 0 var(--hero-ring) var(--hero-ground);
-	}
-	:global(.hero__detail-media) { display: block; width: 100%; height: 100%; object-fit: cover; }
-	.hero__detail:where(.hero__detail--fact) {
 		display: grid;
-		place-items: center;
-		padding: calc(var(--hero-detail) * 0.14);
-		background: var(--so-color-disc, var(--so-color-inverse));
-		color: var(--so-color-on-disc, var(--so-color-on-inverse));
-		font-family: var(--so-font-display);
-		font-size: calc(var(--hero-detail) * 0.12);
-		font-weight: var(--so-text-turn-weight, 750);
-		line-height: 1.05;
-		letter-spacing: var(--so-text-h3-tracking);
-		text-align: center;
-		text-wrap: balance;
-		overflow-wrap: anywhere;
+		position: relative;
+		isolation: isolate;
+		align-items: center;
+		margin-inline: auto;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		padding: min(4.6cqw, 5rem) var(--so-container-gutter) min(8cqw, 8rem);
 	}
-	:where(.hero--tone-inverse) .hero__detail--fact { background: var(--so-color-accent); color: var(--so-color-inverse); }
-
-	/*
-	 * Beside: the words at the start and the picture out to the window's end, the circle on the edge between them, from
-	 * 1024 px; narrower, the picture stacks over the words, as the horizon does, rather than squeeze them into a column.
-	 */
-	:where(.hero--format-beside, .hero--format-beside-start) .hero__container { padding-block-end: 0; }
-	:where(.hero--format-beside, .hero--format-beside-start) .hero__figure { margin-inline: calc(-1 * var(--hero-edge)); height: clamp(14rem, min(30vw + 7rem, 44svh), 20rem); }
-	:where(.hero--format-beside, .hero--format-beside-start) .hero__detail { inset-block-end: calc(var(--hero-detail) / -2); inset-inline-end: var(--hero-edge); }
-	:where(.hero--format-beside, .hero--format-beside-start) .hero__content { padding-block: var(--so-space-2xl) var(--so-space-section); }
-	:where(.hero--format-beside.hero--detailed, .hero--format-beside-start.hero--detailed) .hero__content { padding-block-start: calc(var(--hero-detail) / 2 + var(--so-space-lg)); }
-	@media (min-width: 1024px) {
-		:where(.hero--format-beside, .hero--format-beside-start) .hero__container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: center; }
-		:where(.hero--format-beside, .hero--format-beside-start) .hero__content { grid-row: 1; grid-column: 1 / span var(--hero-split); padding-block: var(--so-space-section); }
-		:where(.hero--format-beside, .hero--format-beside-start) .hero__figure { grid-row: 1; grid-column: calc(var(--hero-split) + 1) / -1; align-self: stretch; height: auto; min-height: clamp(26rem, 42vw, 40rem); margin-inline: 0 calc(-1 * var(--hero-edge)); }
-		:where(.hero--format-beside, .hero--format-beside-start) .hero__detail { inset-block: auto 18%; inset-inline: calc(var(--hero-detail) / -2) auto; }
-		:where(.hero--format-beside.hero--detailed) .hero__content { padding-block-start: var(--so-space-section); padding-inline-end: calc(var(--hero-detail) / 2); }
-		:where(.hero--format-beside-start) .hero__content { grid-column: calc(13 - var(--hero-split)) / -1; }
-		:where(.hero--format-beside-start) .hero__figure { grid-column: 1 / calc(13 - var(--hero-split)); margin-inline: calc(-1 * var(--hero-edge)) 0; }
-		:where(.hero--format-beside-start) .hero__detail { inset-inline: auto calc(var(--hero-detail) / -2); }
-		:where(.hero--format-beside-start.hero--detailed) .hero__content { padding-block-start: var(--so-space-section); padding-inline-start: calc(var(--hero-detail) / 2); }
+	:where(.hero:not(.hero--pictured), .hero--whole)::after {
+		content: '';
+		position: absolute;
+		inset-block-end: -1px;
+		inset-inline-end: 0;
+		background: var(--so-color-background);
+		width: 29%;
+		height: min(6vw, 6rem);
+		clip-path: polygon(66% 0,100% 0,100% 100%,0 100%,0 66%,33% 66%,33% 33%,66% 33%);
 	}
-
-	/* The copy: one column, each part spaced by its own margin; Row gap adds to them all. */
-	.hero__content { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
-	.hero__eyebrow {
-		margin: 0 0 var(--so-space-sm);
-		color: var(--so-color-brand);
-		font-size: var(--so-text-eyebrow-size);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform);
-	}
-	:where(.hero--tone-inverse) .hero__eyebrow { color: var(--so-color-accent); }
+	.hero__content { display: grid; align-items: center; gap: clamp(1.125rem, 2.4cqw, 3rem) 5%; min-width: 0; }
+	.hero__title, .hero__description { min-width: 0; }
 	.hero__heading {
 		margin: 0;
-		max-width: 13em;
-		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-display-size);
-		font-weight: var(--so-text-display-weight);
-		line-height: var(--so-text-display-line-height);
+		font: var(--so-text-display-weight) min(6.15cqw, 6.0em)/0.96 var(--so-font-display);
 		letter-spacing: var(--so-text-display-tracking);
+		word-spacing: 0.025em;
+		font-variation-settings: 'wdth' 94;
 		text-wrap: balance;
+		hyphens: manual;
 	}
-	.hero__statement, .hero__turn { display: block; }
-	/* Beside the picture the headline has half the row: a step smaller there, so a word never breaks; stacked, full size. */
-	@media (min-width: 1024px) {
-		:where(.hero--format-beside, .hero--format-beside-start) .hero__heading { font-size: calc(var(--so-text-display-size) * 0.82); overflow-wrap: normal; }
+	.hero__turn { font-weight: inherit; }
+	.hero__eyebrow, .hero__fact { margin: 0; font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); letter-spacing: calc(var(--so-text-body-tracking) * 3); }
+	.hero__eyebrow { margin-block-end: min(2.2cqw, 2rem); }
+	.hero__fact { margin-block-start: var(--so-space-md); }
+	.hero__description { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-md); }
+	.hero__lead { margin: 0; max-width: 42ch; font-size: clamp(var(--so-text-body-size), 1.45cqw, 1.3em); line-height: 1.45; font-weight: var(--so-text-body-weight); letter-spacing: calc(var(--so-text-body-tracking) * 4); text-wrap: pretty; }
+	:where(.hero) :global(.hero__action) {
+		--so-btn-bg: var(--ink);
+		--so-btn-fg: var(--paper);
+		--so-btn-bg-hover: var(--ink);
+		display: inline-flex;
+		gap: clamp(1rem, 2.8cqw, 2.5rem);
+		align-items: center;
+		max-width: 100%;
+		min-height: 52px;
+		padding: 0.75em 1.25em;
+		color: var(--so-btn-fg);
+		background: var(--so-btn-bg);
 	}
-	.hero__turn { font-weight: var(--so-text-turn-weight, 750); }
-	.hero__lead {
-		max-width: 36em;
-		margin: var(--so-space-md) 0 0;
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-lead-weight);
-		line-height: var(--so-text-lead-line-height);
-		text-wrap: pretty;
+	@media (hover: hover) {
+		:where(.hero) :global(.hero__action):where(:hover) { text-decoration: underline; text-underline-offset: 0.22em; }
 	}
-	.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-xl); margin-block-start: var(--so-space-lg); }
-	:global(.hero__action--text)::after { content: ' \2192'; }
+	:where(.hero) :global(.hero__action):where(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+	:where(.hero) :global(.hero__action--text) {
+		--so-btn-arrow-room: 0px;
+		--so-btn-fg: var(--ink);
+		--so-btn-bg: transparent;
+		min-height: 44px;
+		padding: 0;
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+	:global(.hero__action--text)::after { content: none; }
+	.hero__figure { min-width: 0; margin: 0; }
+	:global(.hero__media) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+	:where(.hero--whole) :global(.hero__media) { height: auto; max-height: min(46rem, 65svh); object-fit: contain; object-position: center; }
+	:where(.hero--whole) .hero__container { gap: var(--so-grid-gutter); padding-block: min(4cqw, 4rem) min(7cqw, 7rem); }
+	:where(.hero--size-large) .hero__heading { font-size: min(9.75cqw, 9.355em); line-height: 0.9; }
+	:where(.hero--long) .hero__heading { font-size: min(4.6cqw, 4.706em); line-height: 1; }
 
-	/*
-	 * Horizon: the picture across the window as a strip, short enough that the scene, its detail, both lines of the
-	 * headline and the action share the first screen at every width (about 236 px tall on a phone, growing with the
-	 * window to 320 px, never more than 36% of the screen's height, so a three-line headline still leaves the action on
-	 * a 1024 by 800 screen). One formula from phone to desktop, so nothing jumps at a breakpoint. The circle crosses its foot at the end of the grid; the words start just under the edge.
-	 */
-	:where(.hero--format-horizon) .hero__figure {
-		margin-inline: calc(-1 * var(--hero-edge));
-		height: clamp(14rem, min(30vw + 7rem, 36svh), 20rem);
+	@container (min-width: 768px) {
+		:where(.hero:not(.hero--pictured)) .hero__content:where(:has(.hero__description:not(:empty))) {
+			grid-template-columns: minmax(0, calc(95% * 7.6 / 12)) minmax(0, 1fr);
+		}
+		:where(.hero--whole) .hero__container {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.hero--whole) .hero__content { grid-column: span var(--hero-split, 6); }
+		:where(.hero--whole) .hero__figure { grid-column: span calc(12 - var(--hero-split, 6)); }
+		/* The photograph alone is clipped. The title keeps a solid ground as it grows. */
+		:where(.hero--pictured:not(.hero--whole, .hero--long)) .hero__container {
+			min-height: min(42cqw, 43rem);
+			padding-block-end: min(5cqw, 5rem);
+		}
+		:where(.hero--pictured:not(.hero--whole, .hero--long)) .hero__figure {
+			position: absolute;
+			z-index: -1;
+			inset-block: 0;
+			inset-inline-end: 0;
+			width: 59%;
+			clip-path: polygon(42% 0,100% 0,100% 100%,0 100%,0 76%,14% 76%,14% 58%,24% 58%,24% 26%,42% 26%);
+		}
+		:where(.hero--pictured:not(.hero--whole, .hero--long)) .hero__title { max-width: 54%; background: var(--paper); }
+		:where(.hero--pictured:not(.hero--whole, .hero--long)) .hero__description { max-width: 37.4%; }
+		:where(.hero--long.hero--pictured:not(.hero--whole)) .hero__content { grid-template-columns: 56% minmax(0, 1fr); }
+		:where(.hero--long.hero--pictured:not(.hero--whole)) .hero__container { padding-block-end: 0; gap: var(--so-space-lg); }
+		:where(.hero--long.hero--pictured:not(.hero--whole)) .hero__figure { height: 32cqw; clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 21%,26% 21%,26% 14%,52% 14%,52% 7%,78% 7%); }
 	}
-	:where(.hero--format-horizon) .hero__detail { inset-block-end: calc(var(--hero-detail) / -2); inset-inline-end: var(--hero-edge); }
-	:where(.hero--format-horizon) .hero__content { padding-block-start: var(--so-space-lg); }
-	/* Only what sits beside the circle's lower half keeps clear of it; the sentence and actions under it take the row. */
-	:where(.hero--format-horizon.hero--detailed) .hero__eyebrow,
-	:where(.hero--format-horizon.hero--detailed) .hero__heading { max-width: min(13em, 100% - var(--hero-detail) - var(--so-space-xl)); }
-	@media (max-width: 599.98px) {
-		/* A phone: the circle is wider than the room beside it, so the words start under it. */
-		:where(.hero--format-horizon.hero--detailed) .hero__content { padding-block-start: calc(var(--hero-detail) / 2 + var(--so-space-md)); }
-		:where(.hero--format-horizon.hero--detailed) .hero__eyebrow,
-		:where(.hero--format-horizon.hero--detailed) .hero__heading { max-width: 13em; }
+	@container (max-width: 767.98px) {
+		.hero__container { padding-block: var(--so-space-xl) var(--so-space-2xl); }
+		:where(.hero--pictured:not(.hero--whole)) .hero__container { padding-block-end: 0; }
+		.hero__heading { font-size: min(11.6cqw, 4.235em); }
+		:where(.hero--size-large) .hero__heading { font-size: min(17.8cqw, 6.024em); }
+		:where(.hero--size-compact, .hero--long) .hero__heading { font-size: min(10cqw, 3.765em); line-height: 1; }
+		.hero__eyebrow { margin-block-end: 20px; font-size: var(--so-text-eyebrow-size); }
+		.hero__lead { font-size: var(--so-text-button-size); max-width: 38ch; }
+		:where(.hero) :global(.hero__action) { min-height: 48px; font-size: var(--so-text-small-size); }
+		:where(.hero:not(.hero--whole)) .hero__figure { height: 65cqw; margin-inline: calc(-1 * var(--so-container-gutter)); }
+		:where(.hero--whole) .hero__figure { width: 76%; margin-inline: auto; }
 	}
-
-	/*
-	 * No picture: the opening keeps the horizon's silhouette. A field of mist (the tone's ground when the section is
-	 * inverse) takes the picture's place behind the eyebrow and headline, painted to both edges of the window; the
-	 * sentence and actions sit under its edge on the page, and the fact disc crosses that edge at the end of the grid,
-	 * half on the field and half beside the sentence, as the circle crosses a picture's foot. With no fact the field
-	 * simply ends.
-	 */
-	.hero:where(.hero--format-words) {
-		--hero-detail: clamp(7rem, 3.2rem + 17.5vw, 16.25rem);
-		--hero-field: var(--so-color-surface-alt);
-	}
-	.hero:where(.hero--format-words.hero--tone-muted) { --hero-ground: var(--so-color-background); }
-	.hero:where(.hero--format-words.hero--tone-inverse) { --hero-field: var(--so-color-inverse); }
-	:where(.hero--format-words) .hero__container { padding-block-start: var(--so-space-section); }
-	:where(.hero--format-words) .hero__content { position: relative; z-index: 0; }
-	:where(.hero--format-words) .hero__content::before {
-		content: '';
-		grid-row: 1 / 3;
-		grid-column: 1;
-		z-index: -1;
-		border-image: conic-gradient(var(--hero-field) 0 0) fill 0 // var(--so-space-section) 100vmax 0;
-	}
-	/* Every part in the one column, so the disc and the field sharing it never push the words into a second. */
-	:where(.hero--format-words) .hero__eyebrow { grid-area: 1 / 1; }
-	:where(.hero--format-words) .hero__heading { grid-area: 2 / 1; margin-block-end: var(--so-space-2xl); }
-	:where(.hero--format-words) .hero__lead { grid-area: 3 / 1; margin-block-start: var(--so-space-lg); }
-	:where(.hero--format-words) .hero__actions { grid-area: 4 / 1; }
-	:where(.hero--format-words) .hero__detail {
-		position: relative;
-		grid-row: 3;
-		grid-column: 1;
-		justify-self: end;
-		align-self: start;
-		margin-block-start: calc(var(--hero-detail) / -2);
-	}
-	:where(.hero--format-words.hero--detailed) .hero__lead { max-width: min(36em, 100% - var(--hero-detail) - var(--so-space-xl)); }
-	/* The disc's upper half rises into the field beside the headline's last lines: they keep clear of it. */
-	:where(.hero--format-words.hero--detailed) .hero__heading { max-width: min(13em, 100% - var(--hero-detail) - var(--so-space-xl)); }
-	:where(.hero--format-words) .hero__detail--fact { padding: calc(var(--hero-detail) * 0.1); font-size: max(calc(var(--hero-detail) * 0.13), var(--so-text-body-size)); }
-	@media (max-width: 599.98px) {
-		/* A phone: the disc on the edge alone, the sentence under it. */
-		:where(.hero--format-words.hero--detailed) .hero__lead { grid-area: 4 / 1; max-width: none; }
-		:where(.hero--format-words.hero--detailed) .hero__actions { grid-area: 5 / 1; }
-		/* A phone: the headline takes the row, and the field runs on under it far enough for the disc's upper half. */
-		:where(.hero--format-words.hero--detailed) .hero__heading { max-width: 13em; margin-block-end: max(var(--so-space-2xl), calc(var(--hero-detail) / 2 + var(--so-space-md))); }
-		:where(.hero--format-words) .hero__detail { margin-block-end: calc(var(--so-space-md) - var(--so-space-lg)); }
+	@container (max-width: 767.98px) {
+		:where(.hero:not(.hero--whole)) .hero__figure { clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 33%,26% 33%,26% 22%,52% 22%,52% 11%,78% 11%); }
 	}
 
-	/* The words. */
-
-	/* Reserve the half-disc outside the live area of a sign or artwork. */
-	:where(.hero--whole) .hero__figure { box-sizing: border-box; background: var(--hero-ground); }
-	:where(.hero--whole) :global(.hero__media) { object-fit: contain; }
-	:where(.hero--whole.hero--format-horizon) .hero__figure { height: auto; }
-	:where(.hero--whole.hero--format-horizon) :global(.hero__media) { height: auto; max-height: 55svh; }
-	:where(.hero--whole.hero--detailed) .hero__figure { padding-block-end: calc(var(--hero-detail) / 2 + var(--hero-ring)); }
-	@media (max-width: 1023.98px) {
-		:where(.hero--whole.hero--format-beside, .hero--whole.hero--format-beside-start) .hero__figure { box-sizing: content-box; height: clamp(14rem, 44svh, 25rem); }
+	.hero__turn { display: block; }
+	.hero__actions { display: flex; align-items: center; gap: 4px clamp(1rem, 1.6cqw, 2rem); flex-wrap: wrap; }
+	:where(.hero--size-compact:not(.hero--long)) .hero__heading { font-variation-settings: 'wdth' 87; font-size: min(6.1cqw, 5.948em); line-height: 0.94; }
+	:where(.hero:not(.hero--pictured, .hero--long).hero--size-regular) .hero__heading { font-size: min(7.1cqw, 7.059em); }
+	:where(.hero:not(.hero--pictured)) .hero__actions { flex-direction: column; align-items: flex-start; }
+	:where(.hero--shallow) :global(.hero__media) { object-position: 18% center; }
+	@container (min-width: 768px) {
+		:where(.hero--shallow.hero--pictured:not(.hero--whole, .hero--long)) .hero__figure {
+			width: 55%;
+			clip-path: polygon(33% 0,100% 0,100% 100%,0 100%,0 80%,14% 80%,14% 56%,20% 56%,20% 28%,33% 28%);
+		}
 	}
-	@media (min-width: 1024px) {
-		:where(.hero--whole.hero--format-beside, .hero--whole.hero--format-beside-start) .hero__figure { margin-inline: 0; height: clamp(26rem, 52vw, 44rem); padding-block-end: 0; }
-		:where(.hero--whole.hero--detailed.hero--format-beside) .hero__figure { padding-inline-start: calc(var(--hero-detail) / 2 + var(--hero-ring)); }
-		:where(.hero--whole.hero--detailed.hero--format-beside-start) .hero__figure { padding-inline-end: calc(var(--hero-detail) / 2 + var(--hero-ring)); }
+	@container (max-width: 767.98px) {
+		:where(.hero--size-compact:not(.hero--long), .hero:not(.hero--pictured, .hero--long).hero--size-regular) .hero__heading { font-size: min(11.4cqw, 4.706em); }
+		:where(.hero--shallow:not(.hero--whole)) .hero__figure {
+			margin-block-start: 12px;
+			clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 15%,26% 15%,26% 10%,52% 10%,52% 5%,78% 5%);
+		}
 	}
 </style>

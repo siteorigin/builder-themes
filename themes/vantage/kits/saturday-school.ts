@@ -2,7 +2,7 @@
 import { formatDateFieldValue } from '@shared/dates';
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, pairedPicture } from './shared';
+import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages } from './shared';
 import { connectList, offerCollection, TIMETABLE_ROW } from './offers';
 
 const EMAIL = 'hello@saturdayschool.example';
@@ -92,16 +92,16 @@ export const SATURDAY_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Choose a practical short course and see what you’ll make.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: '', heading: 'Learn something', turn: 'on Saturday.',
-          lead: 'Short courses for adults at St Anne’s Hall.',
+          eyebrow: 'Short courses for adults', heading: 'Learn something', turn: 'on Saturday.',
+          lead: 'Try clay, paint or growing food at St Anne’s Hall.',
           primaryLabel: 'Find a course', primaryLink: pageLink('courses'), secondaryLabel: '', secondaryLink: NONE,
-          ...pairedPicture('saturday-pinch'), detail: sampleImage('saturday-thumbprint'), detailFact: 'Adults', pictureFormat: 'horizon'
+          image: sampleImage('saturday-pinch'), titleSize: 'compact'
         }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { sortBy: 'field.when', empty: EMPTY }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Courses', headingLevel: 'h2', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { sortBy: 'field.when', empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Meet the people who teach here and see how they run a session.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
-        intro(b, { heading: 'Courses for adults.', turn: 'What will you make?', lead: 'Tell us what you’d like to make. We can help you choose a level and check which materials and take-home exercises are included.', actionLabel: ASK, actionLink: pageLink('contact') }),
+        intro(b, { eyebrow: 'Courses', detail: sampleImage('saturday-thumbprint'), heading: 'Courses for adults.', turn: 'What will you make?', lead: 'Tell us what you’d like to make. We can help you choose a level and check which materials and take-home exercises are included.', actionLabel: ASK, actionLink: pageLink('contact') }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures', referenceLabel: 'Tutor' }, { variant: { layout: 'ledger' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: EMPTY }),
         b.place('faq.list', { eyebrow: '', heading: 'Before you come', lead: '', items: faqs(
           ['How do I pay?', 'We send payment details when we offer you a place. Check the course for the fee and what to bring.'],
@@ -141,7 +141,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
     collections: [PEOPLE, COURSES]
   },
   {
-    header: header('Practical short courses for adults', ASK, 'contact'),
-    footer: footer({ tagline: 'Made by hand.', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    header: header('book', ASK, 'contact'),
+    footer: footer({ mark: 'book', tagline: 'Made by hand.', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );

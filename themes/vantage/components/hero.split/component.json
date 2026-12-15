@@ -2,20 +2,18 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "Vantage's opening: a wide photograph with one detail brought close in a circle on its edge, then a two-part headline (a light statement and its bold turn), a sentence and the actions. Horizon puts the picture across the window above the words; Beside puts it at the end of the row.",
+	"description": "One headline, one picture and the next step on a company sign. The cut turns across the picture on small screens.",
 	"category": "hero",
 	"tags": [
 		"banner",
-		"circle",
-		"detail",
 		"hero",
-		"horizon",
 		"image",
 		"intro",
 		"media",
 		"opening",
 		"photo",
-		"split"
+		"split",
+		"sign"
 	],
 	"icon": "panel-right",
 	"properties": {
@@ -33,7 +31,7 @@
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 120,
-			"description": "The statement, set light. Keep it short: the turn under it makes the point."
+			"description": "Set one clear promise. Choose Compact for longer lines."
 		},
 		"turn": {
 			"type": "string",
@@ -42,7 +40,7 @@
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 80,
-			"description": "The headline's second part, set bold on a line of its own: what the statement comes to."
+			"description": "Optional second phrase to finish the thought."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -144,7 +142,7 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "Check the whole subject at Desktop and Phone. When replacing the picture, choose what belongs in its circle below."
+			"description": "Set the focal position on Image and check both screens. Choose Show whole picture to protect people or lettering."
 		},
 		"pictureFit": {
 			"type": "enum",
@@ -167,86 +165,50 @@
 			],
 			"description": "Automatic keeps portraits and panoramas whole. Use Show whole picture for artwork or lettering at the edges."
 		},
-		"circle": {
-			"type": "enum",
-			"label": "Circle",
-			"default": "auto",
-			"group": "Media",
-			"options": [
-				{
-					"value": "auto",
-					"label": "Automatic"
-				},
-				{
-					"value": "detail",
-					"label": "Use detail"
-				},
-				{
-					"value": "fact",
-					"label": "Use fact"
-				},
-				{
-					"value": "none",
-					"label": "No circle"
-				}
-			],
-			"description": "Automatic uses the detail only with its original cropped picture. After changing the picture, check the fact or choose Use detail to keep a matching close-up."
-		},
-		"detail": {
-			"type": "image",
-			"label": "Detail (close-up of the picture)",
-			"default": {
-				"assetId": null,
-				"alt": ""
-			},
-			"group": "Media",
-			"description": "A close view of this subject. Choose Use detail to pair it with a whole picture, or Use fact to keep the photo in reserve."
-		},
-		"detailFact": {
-			"type": "string",
-			"label": "Fact in the circle",
-			"default": "",
-			"group": "Media",
-			"maxLength": 24,
-			"description": "Keep it short, such as “A5”. Clear it to leave the edge bare when there is no matching detail."
-		},
-		"pictureFormat": {
-			"type": "enum",
-			"label": "Picture layout",
-			"default": "horizon",
-			"group": "Media",
-			"options": [
-				{
-					"value": "horizon",
-					"label": "Horizon, across the top"
-				},
-				{
-					"value": "beside",
-					"label": "Beside the words"
-				},
-				{
-					"value": "beside-start",
-					"label": "Beside, picture first"
-				}
-			],
-			"description": "Horizon runs the picture across the window above the words. Beside puts it at the end of the row on wide screens, out to the window's edge."
-		},
-		"detailSource": {
-			"type": "image",
-			"label": "Original picture for Automatic",
-			"default": {
-				"assetId": null,
-				"alt": ""
-			},
-			"group": "Media",
-			"description": "Reference for the close-up. Automatic compares this file to the main picture. Clear to use the fact, or select the new matching picture here."
-		},
 		"carryTitle": {
 			"type": "boolean",
 			"default": false,
 			"label": "Pass title to enquiry",
 			"description": "For a local form with an enquiry field. Visitors can edit the suggested subject.",
 			"group": "Text"
+		},
+		"titleSize": {
+			"type": "enum",
+			"label": "Title size",
+			"default": "large",
+			"options": [
+				{
+					"value": "compact",
+					"label": "Compact"
+				},
+				{
+					"value": "regular",
+					"label": "Page title"
+				},
+				{
+					"value": "large",
+					"label": "Large"
+				}
+			],
+			"description": "Controls the size on the page. The heading level sets its place in the document.",
+			"group": "Display"
+		},
+		"framing": {
+			"type": "enum",
+			"label": "Stepped crop",
+			"default": "standard",
+			"group": "Media",
+			"options": [
+				{
+					"value": "standard",
+					"label": "Standard"
+				},
+				{
+					"value": "shallow",
+					"label": "Shallow"
+				}
+			],
+			"description": "Use a shallower edge when the subject is near the left edge."
 		}
 	},
 	"copyFields": [
@@ -256,9 +218,7 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
-		"image",
-		"detail",
-		"detailFact"
+		"image"
 	],
 	"parts": {
 		"root": {
@@ -284,7 +244,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many columns the words take when the picture and words sit side by side. The panorama uses the full width.",
+					"description": "Columns for the words when showing a whole picture.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -423,19 +383,12 @@
 				"fontWeight",
 				"color"
 			]
-		},
-		"detail": {
-			"nodeId": "detail",
-			"label": "Detail circle",
-			"styleControls": [
-				"hidden"
-			]
 		}
 	},
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Words and picture (Beside)",
+			"label": "Words and whole picture",
 			"part": "container",
 			"variable": "copyShare",
 			"between": [
@@ -450,13 +403,13 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "muted",
 			"options": {
 				"default": {
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Company colour"
 				},
 				"inverse": {
 					"label": "Dark"

@@ -99,9 +99,9 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           lead: 'An interpreter for a meeting or a translation of a document?',
           primaryLabel: 'Languages and services', primaryLink: pageLink('languages'),
           secondaryLabel: WRITTEN, secondaryLink: pageLink('rates'),
-          image: NO_IMAGE, detail: NO_IMAGE, detailFact: 'A → B'
+          image: NO_IMAGE, titleSize: 'regular'
         }, muted),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'starts', visual: 'pictures' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'A → B', headingLevel: 'h2', lead: '', items: rows, routeView: 'starts', visual: 'none' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
         b.place('cta.banner', {
           eyebrow: '', heading: 'Planning a meeting?', turn: 'Check the date first.',
           lead: 'Tell us who needs to understand whom, where you’ll meet and when.',
@@ -110,13 +110,13 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'languages', title: 'Languages and services', route: '/languages/', description: 'Which languages we work between, in which direction and for what kind of work.' }, (b) => [
         intro(b, { heading: 'Languages and services.', turn: 'Which way?', showRule: false }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'index', visual: 'pictures' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'index', visual: 'none' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'Which languages?', turn: 'Tell us what you need.', lead: '', primaryLabel: REQUEST, primaryLink: pageLink('contact'), secondaryLabel: WRITTEN, secondaryLink: pageLink('rates') }, muted)
       ]),
       kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [
         intro(b, { heading: 'Rates.', turn: 'By time or by word.', lead: 'For a written quote, email the two languages, the word count and the deadline. Leave any private documents out of your first message.', actionLabel: 'Email for a translation quote', actionLink: { type: 'email', target: EMAIL } }),
         b.place('features.grid', {
-          eyebrow: '', heading: '', lead: '', visual: 'pictures',
+          eyebrow: '', heading: '', lead: '', visual: 'none',
           items: [
             { id: 'meeting', icon: 'clock', image: NO_IMAGE, title: 'Meetings', note: 'Per hour', fact: '$85', description: 'We quote for the time reserved. For an in-person meeting, we list any travel costs separately.', linkLabel: REQUEST, link: pageLink('contact') },
             { id: 'document', icon: 'book', image: NO_IMAGE, title: 'Documents', note: 'Per original word', fact: '$0.18', description: 'We count the words in your original. We agree any extra work on diagrams or page layout before we begin.', linkLabel: '', link: NONE }
@@ -151,7 +151,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
     collections: [SERVICES]
   },
   {
-    header: header('12 Chapel Street', REQUEST, 'contact'),
-    footer: footer({ tagline: 'In your own words.', contact: [{ label: REQUEST, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    header: header('speech', REQUEST, 'contact'),
+    footer: footer({ mark: 'speech', tagline: 'In your own words.', contact: [{ label: REQUEST, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );

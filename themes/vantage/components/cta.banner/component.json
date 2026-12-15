@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "The statement band: a two-part sentence (a light statement and its bold turn) at the start of a mist or charcoal band, a quieter sentence and the action at its end, and an optional fact in a disc crossing the band's lower edge.",
+	"description": "Close with a statement, a practical fact and a clear next step.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -30,7 +30,7 @@
 			"group": "Text",
 			"sampleDefault": true,
 			"maxLength": 120,
-			"description": "The first part of the sentence, set light."
+			"description": "The first part of the sentence, set in display type."
 		},
 		"turn": {
 			"type": "string",
@@ -86,11 +86,11 @@
 		},
 		"fact": {
 			"type": "string",
-			"label": "Fact in the disc",
+			"label": "Practical fact",
 			"default": "",
 			"group": "Text",
 			"maxLength": 16,
-			"description": "A short, true fact shown in a disc on the band's lower edge, such as \"3 day quotes\" or \"From £25\". Leave it empty for none."
+			"description": "A short fact such as a size, a level or a turnaround."
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -273,7 +273,7 @@
 		},
 		"fact": {
 			"nodeId": "fact",
-			"label": "Fact disc",
+			"label": "Practical fact",
 			"styleControls": [
 				"background",
 				"color",

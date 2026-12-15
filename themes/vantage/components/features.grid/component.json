@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A directory of what you offer: each entry's name on a column of mist, its description and link beside it, and a small circle on the edge between them holding a close picture, a short fact or an icon. Or the same entries as cards in two, three or four columns, a ruled list, or beside a pinned heading.",
+	"description": "A directory of services with names, practical facts, short descriptions and links. Choose columns for larger pictures.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -103,10 +103,10 @@
 				},
 				"fact": {
 					"type": "string",
-					"label": "Fact in the circle",
+					"label": "Practical fact",
 					"default": "",
 					"maxLength": 60,
-					"description": "A short fact about this row. A code of up to about six characters (A6, 1 copy, B1) stands in the circle when there is no picture; anything longer, such as a day and time, is a line under the name instead."
+					"description": "A short fact such as a size, a level or a turnaround."
 				},
 				"description": {
 					"type": "string",

@@ -12,7 +12,7 @@ const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 const muted = { variant: { tone: 'muted' } };
 
-/** A row of the directory: a name, a line under it, a short code in the circle and a sentence beside it. */
+/** A row of the directory: a name, a line under it, a short code and a sentence beside it. */
 const row = (id: string, title: string, note: string, fact: string, description: string) => ({ id, icon: 'book-open', image: NO_IMAGE, title, note, fact, description, linkLabel: '', link: NONE });
 
 export const VANTAGE_PATTERNS: Pattern[] = [
@@ -34,7 +34,7 @@ export const VANTAGE_PATTERNS: Pattern[] = [
     b.place('hero.split', {
       eyebrow: 'Frame study', heading: '{pageTitle}', turn: '',
       lead: 'The narrow frame leaves room for the print on a small wall. Mark out the outside edges with paper tape to check the size before you hang it.',
-      image: NO_IMAGE, detail: NO_IMAGE, detailFact: '', pictureFormat: 'beside-start', pictureFit: 'contain', circle: 'none',
+      image: NO_IMAGE, pictureFit: 'contain', titleSize: 'compact',
       primaryLabel: 'Commission a frame', primaryLink: pageLink('commission'), carryTitle: true,
       secondaryLabel: 'Compare frames', secondaryLink: pageLink('home')
     })
@@ -54,7 +54,7 @@ export const VANTAGE_PATTERNS: Pattern[] = [
       submitLabel: 'Request a quote'
     })
   ]),
-  pattern({ id: 'course-comparison', name: 'Course comparison', description: 'Courses as directory rows, each with its level in the circle and its evening under the name, then a band inviting the unsure to try a class first.', category: 'content', tags: ['courses', 'classes', 'levels', 'school', 'timetable', 'compare'] }, (b) => [
+  pattern({ id: 'course-comparison', name: 'Course comparison', description: 'Courses as directory rows, each with its level and its evening under the name, then a band inviting the unsure to try a class first.', category: 'content', tags: ['courses', 'classes', 'levels', 'school', 'timetable', 'compare'] }, (b) => [
     b.place('features.grid', {
       eyebrow: '',
       heading: 'Choose by level',
@@ -95,7 +95,7 @@ export const VANTAGE_PATTERNS: Pattern[] = [
     }),
     b.place('cta.banner', { heading: 'Got a date and a place?', turn: 'We’ll tell you what it needs.', lead: 'Tell us the room and the number of guests.', fact: '', primaryLabel: 'Check a date', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: NONE }, muted)
   ]),
-  pattern({ id: 'fee-policy', name: 'Fee policy', description: 'What every fee covers and how fees combine, as directory rows with a short figure in the circle, so each course or service keeps its own price on its own page.', category: 'content', tags: ['fees', 'pricing', 'discount', 'policy', 'school', 'membership'] }, (b) => [
+  pattern({ id: 'fee-policy', name: 'Fee policy', description: 'What every fee covers and how fees combine, as directory rows with a short figure, so each course or service keeps its own price on its own page.', category: 'content', tags: ['fees', 'pricing', 'discount', 'policy', 'school', 'membership'] }, (b) => [
     b.place('features.grid', {
       eyebrow: '',
       heading: 'What a fee covers',

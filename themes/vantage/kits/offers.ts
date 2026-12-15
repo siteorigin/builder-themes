@@ -3,7 +3,7 @@
  * page read the same entry, so one edit reaches both (BRIEF: Journeys and content). Two kinds, each read by its entry
  * layout in collections/index.ts:
  *
- * - services (a trade, a repair, an item for hire): a short note, a deciding fact, a close view, a price, and the next step;
+ * - services (a trade, a repair, an item for hire): a short note, a deciding fact, a photograph, a price, and the next step;
  * - courses (a class or a course): level, when, where, how long, the fee, who teaches it, and the next step.
  *
  * Entries have pages of their own under the directory page's address and no index of their own: the directory page
@@ -15,11 +15,6 @@ import type { LinkValue, ListConnection } from '@shared/types';
 
 const NO_LINK: LinkValue = { type: 'none', target: '' };
 const text = (label: string, description: string) => ({ type: 'string', label, default: '', description });
-/**
- * The directory's circle keeps to Vantage's rule (REVIEW.md R6): a close view, else the deciding fact, else nothing.
- * An entry's own picture fills its page's circle; a close view of it, where there is one, fills the row's.
- */
-const closeUp = { type: 'image', label: 'Close view', default: { assetId: null, alt: '' }, description: 'A detail shown in the directory row’s circle, such as hands at work or a part of the thing. Leave it empty and the row shows the fact, or no circle.' };
 const next = {
   carry: { type: 'boolean', label: 'Pass the title to the form', default: true, description: 'Pre-fill the enquiry with this name. Turn off for links to other pages.' },
   next: { type: 'link', label: 'Next step', default: NO_LINK, description: 'Where its page sends a visitor who wants it: a quote, a date or a place. Leave it empty and the page has no button.' },
@@ -28,8 +23,7 @@ const next = {
 
 const BASIC_FIELDS = {
   note: text('Short note', 'A few words under its name in the directory and over it on its page, such as “Up to 200 guests”. The row’s explanation beside the name is the entry’s Excerpt (Cards and lists → Excerpt); while it has none, this note takes that place.'),
-  fact: text('Fact in the circle', 'A deciding fact of a few characters, shown in the circle while it has no picture, such as “A6”. Leave it empty for no circle.'),
-  closeUp,
+  fact: text('Practical fact', 'A useful size, format or turnaround shown alongside the offer.'),
   price: text('Price', 'What it costs, or how it is priced, in bold under its name on its page, such as “From $65 a copy”.'),
   ...next
 };
@@ -90,7 +84,6 @@ export function offerCollection(o: {
   } as KitCollection;
 }
 
-
 /**
  * Connect a placed list to a collection's published entries, in collection order unless a field sets the sequence. The section keeps its
  * authored rows for previews and for the day it is disconnected. `empty` is what the list says with no entry
@@ -106,7 +99,7 @@ export function connectList(b: ContentBuilder, id: string, collectionId: string,
 }
 
 /** A directory row read from a service entry: its name is the link to its page. */
-export const SERVICE_ROW = { title: 'title', note: 'field.note', fact: 'field.fact', image: 'field.closeUp', description: 'excerpt', link: 'entryLink' };
+export const SERVICE_ROW = { title: 'title', note: 'field.note', fact: 'field.fact', description: 'excerpt', link: 'entryLink' };
 
 /**
  * A price menu's item read from a service entry: its note is the menu's group, its name the link to its page, and its
@@ -114,5 +107,5 @@ export const SERVICE_ROW = { title: 'title', note: 'field.note', fact: 'field.fa
  */
 export const MENU_ROW = { category: 'field.note', name: 'title', price: 'field.price', description: 'excerpt', tags: 'field.fact', actionLink: 'entryLink' };
 
-/** The date and prerequisites stay visible together, even when the circle holds a close view. */
+/** The date and prerequisites stay visible together. */
 export const TIMETABLE_ROW = { title: 'title', fact: 'field.when', note: 'field.level', duration: 'field.duration', fee: 'field.fee', image: 'featuredImage', description: 'excerpt', link: 'entryLink' };

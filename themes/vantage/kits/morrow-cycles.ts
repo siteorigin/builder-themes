@@ -1,13 +1,7 @@
-/**
- * Morrow Cycle Co., a bike shop with a workshop and Saturday rides, in Spoke. Three routes from one Home: bikes to buy,
- * a service to book and a ride to join. The opening is the shop with a wheel on the repair stand, and that wheel being
- * trued brought close on its edge; the
- * workshop's prices are a plain list; the rides are dated rows. A visitor's first job is to book a service; the
- * second is to find Saturday's ride.
- */
+/** Three routes from the shop to bikes, repairs and rides. The workshop shows the wheel adjustment and lists the jobs. */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct, pairedPicture } from './shared';
+import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
 import { connectList, MENU_ROW, offerCollection, SERVICE_FIELDS } from './offers';
 
 const EMAIL = 'shop@morrowcycles.example';
@@ -101,19 +95,15 @@ export const MORROW_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Bikes, a workshop and Saturday rides on Ferry Road.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: '',
-          heading: 'Bikes, built and mended.',
-          turn: 'Ridden on Saturdays.',
-          lead: '',
+          eyebrow: 'Bikes, repairs and rides. 27 Ferry Road.',
+          heading: 'Built to ride.',
+          turn: 'Fixed to last.',
+          lead: 'Bring your bike in for a repair, try a new one or join us for a Saturday ride.',
           primaryLabel: 'Arrange a service',
           primaryLink: BOOK,
           secondaryLabel: '',
           secondaryLink: NONE,
-          ...pairedPicture('morrow-horizon'),
-          detail: sampleImage('morrow-truing'),
-          // Shown only when the pictures are taken away: the workshop’s trade.
-          detailFact: 'Cycle repairs',
-          pictureFormat: 'horizon'
+          image: sampleImage('morrow-horizon'), titleSize: 'compact'
         }),
         b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'none' }, { variant: { layout: 'three-columns' } }),
         // The workshop's first four jobs, each with its price and time, read from the jobs themselves. The ride calendar is
@@ -132,7 +122,6 @@ export const MORROW_KIT: SiteKit = siteKit(
             { id: 'b2', icon: 'bike', image: NO_IMAGE, title: 'Touring bikes', note: 'From $1,100', fact: '', description: 'Steel frames with low gears and room for luggage, for a week away.', linkLabel: '', link: NONE },
             { id: 'b3', icon: 'bike', image: NO_IMAGE, title: 'Gravel bikes', note: 'From $1,400', fact: '', description: 'Wide tyres and drop bars, for lanes, tracks and the canal path.', linkLabel: '', link: NONE }
           ],
-          // A row's circle is a picture or a deciding fact; the prices are in the names' notes, so no row needs one.
           visual: 'pictures'
         }),
         b.place('content.media', {
@@ -150,7 +139,7 @@ export const MORROW_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'workshop', title: 'Workshop', route: '/workshop/', description: 'Ask the workshop about a repair, the labour charge and when to collect your bike.' }, (b) => [
-        intro(b, { heading: 'The workshop.', turn: 'When do you need it back?', lead: 'Tell us what needs attention. We’ll agree a drop-off day and the cost of any parts before we start.', actionLabel: 'Arrange a service', actionLink: BOOK }),
+        intro(b, { eyebrow: 'Workshop', detail: sampleImage('morrow-truing'), heading: 'The workshop.', turn: 'When do you need it back?', lead: 'Tell us what needs attention. We’ll agree a drop-off day and the cost of any parts before we start.', actionLabel: 'Arrange a service', actionLink: BOOK }),
         connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop jobs', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW, { empty: EMPTY }),
         // A request, never a booking (BRIEF): the day is the shop's to confirm, by email.
         b.place('contact.form', {
@@ -224,7 +213,7 @@ export const MORROW_KIT: SiteKit = siteKit(
     collections: [SERVICES]
   },
   {
-    header: header('Bikes, repairs and rides. 27 Ferry Road.', 'Arrange a service', 'workshop', 'book'),
-    footer: footer({ tagline: 'Ridden on Saturdays.', contact: [{ label: '27 Ferry Road', link: { type: 'page', target: '@page:contact' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
+    header: header('motion', 'Arrange a service', 'workshop', 'book'),
+    footer: footer({ mark: 'motion', tagline: 'Ridden on Saturdays.', contact: [{ label: '27 Ferry Road', link: { type: 'page', target: '@page:contact' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
   }
 );

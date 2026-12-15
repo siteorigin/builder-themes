@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site's header: the name and a practical line, with one action at the far edge, over a charcoal band of links where the current page is a white tab. On a phone, one charcoal bar with Menu.",
+	"description": "One line for identity, navigation, search and an invitation. The current page is underlined. On smaller screens Menu opens the links.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -40,7 +40,7 @@
 			"type": "string",
 			"label": "Practical line",
 			"default": "",
-			"description": "One line beside the name on a wide screen: what you do, where and when you open. Hidden on a phone.",
+			"description": "Optional short line for a wide header.",
 			"placeholder": "Printers and bookbinders, 4 Mill Lane. Open weekdays 8 to 5."
 		},
 		"logoSize": {
@@ -112,7 +112,7 @@
 		"ctaStyle": {
 			"type": "enum",
 			"label": "Action style",
-			"default": "primary",
+			"default": "plain",
 			"options": [
 				{
 					"value": "primary",
@@ -121,6 +121,10 @@
 				{
 					"value": "secondary",
 					"label": "Outlined button"
+				},
+				{
+					"value": "plain",
+					"label": "Text and arrow"
 				}
 			],
 			"group": "Action"
@@ -170,7 +174,7 @@
 			"options": [
 				{
 					"value": "background",
-					"label": "Page background"
+					"label": "Sign colour"
 				},
 				{
 					"value": "surface",
@@ -190,6 +194,38 @@
 			"type": "boolean",
 			"label": "Stick to top while scrolling",
 			"default": true
+		},
+		"mark": {
+			"type": "enum",
+			"default": "none",
+			"label": "Symbol without logo",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "sheets",
+					"label": "Sheets"
+				},
+				{
+					"value": "speech",
+					"label": "Speech"
+				},
+				{
+					"value": "wing",
+					"label": "Wing"
+				},
+				{
+					"value": "motion",
+					"label": "Motion"
+				},
+				{
+					"value": "book",
+					"label": "Book"
+				}
+			],
+			"description": "Choose a small symbol beside the name. Uploading a logo replaces it."
 		}
 	},
 	"parts": {

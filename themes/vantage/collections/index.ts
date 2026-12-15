@@ -10,14 +10,10 @@ import { collectionLayout } from '@catalogue/content-dsl';
 import { connectList, TIMETABLE_ROW } from '../kits/offers';
 import { archiveLoop, neighbours, TAP_TARGET } from './parts';
 
-/**
- * The reading column every entry's text sits in, on the page's ground under the opening: at the start of the content
- * width, so its first line stands under the title's, never centred away from it.
- */
 const column = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], children: string[]) =>
   b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('measure', 'div', { name: 'Content width', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-      b.el('column', 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), gap: tok('space.md') } } }, children)
+      b.el('column', 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', gap: tok('space.md') } } }, children)
     ])
   ]);
 
@@ -25,13 +21,12 @@ export const ARTICLE_LAYOUT = collectionLayout(
   {
     id: 'article',
     name: 'News or article',
-    description: 'The page’s opening on mist with the trail back to the index, the title and the excerpt, and the entry’s picture brought close in a circle on its edge; the date and the text in one reading column under the title; links to the previous and next entries.',
+    description: 'The title, excerpt and photograph above a reading column, with a trail back to the index and links between entries.',
     tags: ['blog', 'post', 'news', 'article', 'guide', 'updates'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => {
-    // The picture is the opening's detail, on the band's edge, so the text starts on the first screen.
     const intro = b.place('intro.page', { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true }, { variant: { tone: 'muted', layout: 'default' } });
     const content = column(b, [
       b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } } }),
@@ -56,17 +51,11 @@ const fact = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], id: stri
  */
 const nextStep = { carryTitle: { $entry: 'field.carry' }, actionLabel: { $entry: 'field.nextLabel' }, actionLink: { $entry: 'field.next' } };
 
-/**
- * A service, or an item for hire: the page a directory row leads to. Its name and, in the bold turn, its price; the
- * short note over the name; its picture brought close in the circle on the band's edge (or its fact in the disc, with
- * no picture); its excerpt and its next step beside the name; then its description. The trail leads back to the directory page it belongs to.
- * Reads the Vantage service fields: note, fact, price, next and nextLabel.
- */
 export const SERVICE_LAYOUT = collectionLayout(
   {
     id: 'service',
     name: 'Service or hire item',
-    description: 'An inner page for one thing you offer: its name with its price in bold under it, its summary and the next step beside them, its picture close in a circle on the opening’s edge or its fact in a disc, then its description. The trail leads back to the directory.',
+    description: 'One offer with a price, summary, optional photograph and a next step. The trail leads back to the directory.',
     tags: ['service', 'hire', 'equipment', 'product', 'offer', 'directory'],
     target: 'entry',
     kind: 'structured'
@@ -131,7 +120,7 @@ export const COURSE_LAYOUT = collectionLayout(
   {
     id: 'course',
     name: 'Course or class',
-    description: 'An inner page for one course: its prerequisites over its name, its summary and the way to ask for a place beside them, and its picture in a disc on the opening’s edge; then its place, length, fee and linked tutor, its description and a take-home sheet.',
+    description: 'One course with a date, level and enquiry, then the fee, tutor, description and practice sheet. Return to Courses for dates.',
     tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
     target: 'entry',
     kind: 'structured'
@@ -172,7 +161,7 @@ export const COURSE_LAYOUT = collectionLayout(
         sheet
       ])])
     ]);
-    return [b.el('course', 'article', { name: 'Course' }, [intro, content, neighbours(b)])];
+    return [b.el('course', 'article', { name: 'Course' }, [intro, content])];
   }
 );
 
@@ -197,18 +186,11 @@ export const TUTOR_LAYOUT = collectionLayout(
   }
 );
 
-/**
- * The directory index, the old circle blog made a list: each entry a row with its date on a continuous column of mist,
- * its picture in a small circle on the column's edge, half on the mist and half on white, and its title and excerpt
- * beside it; the title is the link. On a phone the date is a strip of mist over the row and the circle starts the
- * row. With no picture the circle is left out and the words close up to the column. Custom CSS here names only site
- * tokens, as Studio requires.
- */
 export const DIRECTORY_LAYOUT = collectionLayout(
   {
     id: 'directory',
     name: 'Directory',
-    description: 'Each entry a row: its date on a column of mist, its picture in a small circle on the column’s edge, its title and excerpt beside it. For guides and news read by title.',
+    description: 'A ruled list of dates, small pictures, linked titles and excerpts.',
     tags: ['archive', 'index', 'list', 'directory', 'guides', 'news', 'blog'],
     target: 'archive',
     kind: 'editorial'
@@ -221,7 +203,7 @@ export const DIRECTORY_LAYOUT = collectionLayout(
         phone: { gridTemplate: 'minmax(0, 1fr)' }
       }
     }, [
-      b.el('date-column', 'div', { name: 'Date column', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingBlock: tok('space.xs'), paddingInline: tok('space.md') } } }, [
+      b.el('date-column', 'div', { name: 'Date column', styles: { base: { paddingBlock: tok('space.lg') }, phone: { paddingBlock: tok('space.xs') } } }, [
         b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small'), customCss: 'margin: 0; font-weight: 600; font-variant-numeric: tabular-nums' } })
       ]),
       b.el('words', 'div', {
@@ -235,8 +217,8 @@ export const DIRECTORY_LAYOUT = collectionLayout(
           name: 'Picture',
           when: { $item: 'featuredImage' },
           styles: {
-            base: { aspectRatio: '1/1', objectFit: 'cover', customCss: 'flex: none; width: var(--so-space-detail-sm); height: auto; border-radius: 50%; margin-inline-start: calc(var(--so-space-detail-sm) / -2); box-shadow: 0 0 0 6px var(--so-color-background)' },
-            phone: { customCss: 'width: calc(var(--so-space-detail-sm) * 0.8); margin-inline-start: 0; box-shadow: none' }
+            base: { aspectRatio: '1/1', objectFit: 'cover', customCss: 'flex: none; width: 8rem; height: auto' },
+            phone: { customCss: 'width: 4rem' }
           }
         }),
         b.el('text', 'div', { name: 'Title and excerpt', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'min-width: 0; flex: 1; padding-inline-start: var(--so-space-md)' }, phone: { customCss: 'padding-inline-start: 0' } } }, [

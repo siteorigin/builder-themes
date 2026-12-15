@@ -1,7 +1,6 @@
 /**
  * Vantage's sample pictures: original, fictional, AI-generated photographs in the public domain (see NOTICE.md), shown
- * by its site kits, layouts and patterns through `sampleImage('<id>')`. Each kit has a wide horizon for its opening and
- * a close detail for the circle on its edge, then a few pictures of its work. Every kit also works without them.
+ * by its site kits, layouts and patterns through `sampleImage('<id>')`.
  */
 import { fileURLToPath } from 'node:url';
 import type { PackMediaSource } from '@catalogue/pack';

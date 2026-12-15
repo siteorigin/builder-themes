@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "An inner page's opening: its title on a mist band, set light with an optional bold turn, a sentence, and a detail circle (a close picture or a short fact) crossing the band's lower edge. An optional breadcrumb leads back up to Home.",
+	"description": "Introduce a page with a title, a useful fact, a route back and an optional photograph of the work.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -12,8 +12,7 @@
 		"inner page",
 		"breadcrumb",
 		"breadcrumbs",
-		"circle",
-		"detail"
+		"sign"
 	],
 	"icon": "heading-1",
 	"properties": {
@@ -31,7 +30,7 @@
 			"sampleDefault": true,
 			"maxLength": 180,
 			"group": "Text",
-			"description": "The page's title, set light. A page's own title goes here; the turn under it is optional."
+			"description": "Set one clear promise. Choose Compact for longer lines."
 		},
 		"turn": {
 			"type": "string",
@@ -39,7 +38,7 @@
 			"default": "",
 			"group": "Text",
 			"maxLength": 80,
-			"description": "An optional second part of the title, set bold on a line of its own: what the page comes to."
+			"description": "Optional second phrase to finish the thought."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -85,21 +84,21 @@
 		},
 		"detail": {
 			"type": "image",
-			"label": "Detail",
+			"label": "Opening photograph",
 			"default": {
 				"assetId": null,
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A close picture from this page's subject, shown in a circle on the band's lower edge. Leave it empty to show the fact instead, or neither."
+			"description": "Set the focal position on Image and check both screens. Choose Show whole picture to protect people or lettering."
 		},
 		"detailFact": {
 			"type": "string",
-			"label": "Fact in the circle",
+			"label": "Practical fact",
 			"default": "",
 			"group": "Media",
 			"maxLength": 60,
-			"description": "A short, true fact about the page. A code of up to about six characters (A5, 45 min, B1) stands in an ink circle on the band’s edge when there is no detail picture; anything longer, such as a day and time, is a line under the title instead."
+			"description": "A short fact under the title, such as a size or turnaround."
 		},
 		"actionLabel": {
 			"type": "string",
@@ -133,7 +132,7 @@
 				},
 				{
 					"value": "large",
-					"label": "Display"
+					"label": "Large"
 				}
 			],
 			"conditionalDefaults": [
@@ -176,15 +175,6 @@
 			"type": "boolean",
 			"label": "Rule below the introduction",
 			"default": false,
-			"conditionalDefaults": [
-				{
-					"when": {
-						"axis": "layout",
-						"equals": "split"
-					},
-					"value": true
-				}
-			],
 			"group": "Display"
 		},
 		"ruleColor": {
@@ -230,6 +220,27 @@
 				"target": ""
 			},
 			"label": "Second link"
+		},
+		"pictureFit": {
+			"type": "enum",
+			"label": "Picture crop",
+			"default": "auto",
+			"group": "Media",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "contain",
+					"label": "Show whole picture"
+				},
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				}
+			],
+			"description": "Automatic keeps portraits and panoramas whole. Use Show whole picture for artwork or lettering at the edges."
 		}
 	},
 	"copyFields": [
@@ -353,8 +364,10 @@
 		},
 		"detail": {
 			"nodeId": "detail",
-			"label": "Detail circle",
+			"label": "Image",
 			"styleControls": [
+				"objectFit",
+				"objectPosition",
 				"hidden"
 			]
 		},
@@ -383,7 +396,7 @@
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Company colour"
 				},
 				"inverse": {
 					"label": "Dark"

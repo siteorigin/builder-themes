@@ -7,12 +7,6 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 
 export { pageLink, collectionLink, sampleImage };
 
-// The same asset initially owns the main picture and the close-up’s reference.
-export function pairedPicture(id: string) {
-  const image = sampleImage(id);
-  return { image, detailSource: image };
-}
-
 export const muted = { variant: { tone: 'muted' } };
 export const dark = { variant: { tone: 'inverse' } };
 
@@ -27,11 +21,6 @@ export const faqs = (...pairs: Array<[string, string]>) => pairs.map(([question,
 /** A list of inclusions as rich text bullets. */
 export const bullets = (...items: string[]) => [{ type: 'check', items: items.map((text) => [{ text }]) }];
 
-/** An inner page's opening: its title in light type with its bold turn, on mist, with a sentence under it. */
-/**
- * An inner page's opening: its title set light with a bold turn that answers the visitor's first question (a price
- * basis, a deadline, an address), and a sentence beside it, on a compact mist band.
- */
 export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, variant: { tone?: string; layout?: string } = {}) =>
   b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone: 'muted', layout: 'split', ...variant } });
 
@@ -44,24 +33,15 @@ export const direct = (email: string, phone?: { label: string; link: { type: str
   { id: 'direct-email', label: email, link: { type: 'email', target: email } }
 ];
 
-/**
- * The header every kit uses: the name, a practical line, search, and one action. The practical line is a place, never
- * hours or prices, which the page that keeps them says once (app review A1-01 to A1-04).
- */
-export const header = (strapline: string, ctaLabel: string, ctaKey: string, anchor?: string) => (b: ContentBuilder) => [
-  b.place('shell.header', { siteName: '{siteName}', strapline, showSearch: true, ctaLabel, ctaLink: anchor ? { ...pageLink(ctaKey), anchor } : pageLink(ctaKey), ctaStyle: 'primary' })
+export const header = (mark: string, ctaLabel: string, ctaKey: string, anchor?: string) => (b: ContentBuilder) => [
+  b.place('shell.header', { siteName: '{siteName}', mark, showSearch: true, ctaLabel, ctaLink: anchor ? { ...pageLink(ctaKey), anchor } : pageLink(ctaKey), ctaStyle: 'plain' })
 ];
 
-type FooterOptions = { tagline: string; contact: Array<{ label: string; link: { type: string; target: string } }>; legal?: Array<{ label: string; link: { type: string; target: string } }> };
-/**
- * The footer every kit uses: the name signing off with its tagline turned bold, the menu, the ways to get in touch. The
- * name is the site's name exactly, so a rename reaches it (Studio follows a label that is the name, not one with a full
- * stop after it); the footer itself sets the full stop after it.
- */
-export const footer = ({ tagline, contact, legal = [] }: FooterOptions) => (b: ContentBuilder) => [
+type FooterOptions = { mark: string; tagline: string; contact: Array<{ label: string; link: { type: string; target: string } }>; legal?: Array<{ label: string; link: { type: string; target: string } }> };
+export const footer = ({ mark, tagline, contact, legal = [] }: FooterOptions) => (b: ContentBuilder) => [
   b.place('shell.footer', {
     siteName: '{siteName}',
-    tagline,
+    mark, tagline,
     linksHeading: 'Pages',
     contactHeading: 'Get in touch',
     contact,
