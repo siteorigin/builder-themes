@@ -21,8 +21,8 @@
  *   and so is a stylesheet rule that selects on words the field may set (`img[alt="Archived"]`).
  *
  * A use to review qualifies for release only when it is recorded as read in the component's source as it is
- * (copySourceDigest: its script and markup, each rule of its stylesheet that selects on words an attribute carries, and
- * what the analysis reads of its manifest):
+ * (copySourceDigest: its script and markup, each rule of its stylesheet that selects on an attribute's value, and what
+ * the analysis reads of its manifest):
  *
  * - **reviewed**, in `themes/<id>/copy-review.json`: by component, the source it was read in and each field found to
  *   be copy all the same, with why;
@@ -85,16 +85,24 @@ export const PENDING: ReadonlySet<string> = new Set(FIRST_REPORT);
 const SHOWN: Partial<Record<PropSchema['type'], CopyUse>> = { string: 'text', richtext: 'rich', image: 'image' };
 
 /**
- * Attributes whose value names an element or a destination: words that are all of one select a target or set an ID,
- * which no copy editor may change.
+ * Attributes whose value names an element or a destination, or is a document, a stylesheet or markup of its own:
+ * words that are all of one, or part of one, select a target, set an ID or make the page, which no copy editor may do.
  */
 const SINKS = new Set([
   'id',
   'for',
   'href',
+  'xlink:href',
   'target',
+  'formtarget',
   'src',
   'srcset',
+  'srcdoc',
+  'poster',
+  'ping',
+  'cite',
+  'data',
+  'style',
   'action',
   'formaction',
   'name',
@@ -116,17 +124,32 @@ const SINKS = new Set([
  * The analysis's words for a field that is a whole attribute's value (svelte-copy-uses.ts, `reference`): of `<tag>`, or
  * of a `<svelte:element>`, which it names by its node type.
  */
-const ATTRIBUTE = /^“([^”]+)” at line \d+ is the (\S+) attribute of (?:<([^>]+)>|(SvelteElement))\.$/;
+const ATTRIBUTE = /^“([^”]+)” at line (\d+) is the (\S+) attribute of (?:<([^>]+)>|(SvelteElement))\.$/;
 /**
  * …for a field read by a helper of the component's (named), whose answer the analysis then reads as it would the
  * field, at the line the helper is called on.
  */
 const HELPER_READ = /^“([^”]+)” at line \d+ is read by ([\w$]+)\(\)\.$/;
-/** …for a field shown as raw markup. */
-const RAW_HTML = /^“([^”]+)” at line \d+ is used in a HtmlTag\b/;
-/** The line a use is at. */
-const AT_LINE = /^“[^”]+” at line (\d+) /;
-const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** …for a field shown as raw markup, whole or inside an expression there. */
+const RAW_HTML = /^“([^”]+)” at line (\d+) is used in a (?:HtmlTag\b|\w+ inside a HtmlTag\b)/;
+/** …for a field used inside an expression (a call, a template string, a member): an attribute's value, perhaps. */
+const IN_EXPRESSION = /^“([^”]+)” at line (\d+) is used in a \w+ inside a \w+/;
+
+/**
+ * Whether an expression may read a field, by its name: the property's, or the field's of a list's item (`row.title`,
+ * or `title` destructured). A name is all it goes by, so it may take another value of that name for the field's.
+ */
+function readsField(expression: Js | undefined, list: string, field?: string): boolean {
+  return (
+    !!expression &&
+    nodesIn(expression, (n) =>
+      field === undefined
+        ? n.type === 'Identifier' && n.name === list
+        : (n.type === 'Identifier' && n.name === field) ||
+          (n.type === 'MemberExpression' && !n.computed && (n.property as Js)?.type === 'Identifier' && (n.property as Js).name === field)
+    ).length > 0
+  );
+}
 
 /** The schema of `path` (a property, or `list.field`) in `properties`, with the property and field it names. */
 function copySchema(properties: ComponentDefinition['properties'], path: string): { schema?: PropSchema; list: string; field?: string } {
@@ -138,20 +161,90 @@ function copySchema(properties: ComponentDefinition['properties'], path: string)
 
 /** An HTML element's own name, as the analysis names the element an attribute is on: not a component's. */
 const ELEMENT = /^[a-z][a-z0-9-]*$/;
+/** Whether an attribute on `tag` names what SINKS say: an element's own, or one the runtime's link hands to its element. */
+const holdsSinks = (tag: string) => ELEMENT.test(tag) || tag === 'svelte:element' || tag === 'SvelteElement' || tag === 'SoLink';
 
-/**
- * Whether a problem the analysis found for `path` proves it is not copy (above). `answer` says whether the use may be
- * a helper's answer rather than the field. Only an element's own attributes, and those the runtime's link hands to its
- * element, are known to name something: another component's attribute of the same name (an icon's `name`) is its own,
- * read where that component is, so it is a use to review.
- */
-function provesConflict(problem: string, path: string, answer: (problem: string) => boolean): boolean {
-  const raw = RAW_HTML.exec(problem);
-  if (raw) return raw[1] === path && !answer(problem);
-  const attribute = ATTRIBUTE.exec(problem);
-  if (!attribute || attribute[1] !== path || answer(problem)) return false;
-  const [, , name, tag, dynamic] = attribute;
-  return (SINKS.has(name.toLowerCase()) && (!!dynamic || ELEMENT.test(tag) || tag === 'SoLink')) || (name === 'link' && tag === 'SoLink');
+type Js = { type?: string; [key: string]: unknown };
+/** Each node under `value` (an ESTree or Svelte tree) that `pick` keeps, skipping the links back up it. */
+function nodesIn(value: unknown, pick: (node: Js, parents: Js[]) => boolean, parents: Js[] = [], out: Js[] = []): Js[] {
+  if (!value || typeof value !== 'object') return out;
+  if (Array.isArray(value)) {
+    for (const v of value) nodesIn(v, pick, parents, out);
+    return out;
+  }
+  const node = value as Js;
+  if (typeof node.type === 'string' && pick(node, parents)) out.push(node);
+  const down = typeof node.type === 'string' ? [...parents, node] : parents;
+  for (const [key, v] of Object.entries(node)) if (key !== 'parent' && key !== 'metadata' && key !== 'loc') nodesIn(v, pick, down, out);
+  return out;
+}
+
+/** What the markup does that a field's words could reach as more than words: its sink attributes and raw markup. */
+interface Markup {
+  /** Each attribute SINKS names (and SoLink's `link`) on an element that holds them, with its lines and its expression. */
+  sinks: Array<{ name: string; from: number; to: number; expression?: Js }>;
+  /** Each `{@html}`, with its lines and its expression. */
+  raw: Array<{ from: number; to: number; expression?: Js }>;
+  /** Each attribute's expressions, by its name (lower case): as written on an element, or as a key of a spread object. */
+  values: Array<{ name: string; expression: Js }>;
+}
+
+const markups = new Map<string, Markup | null>();
+
+/** The sink attributes and raw markup in `source`'s template, as Svelte's compiler reads it, or null if it cannot. */
+function markupOf(source: string): Markup | null {
+  if (markups.has(source)) return markups.get(source)!;
+  let out: Markup | null = null;
+  try {
+    const ast = parse(source, { modern: true }) as unknown as { fragment: unknown };
+    const starts = [0];
+    for (let i = 0; i < source.length; i++) if (source[i] === '\n') starts.push(i + 1);
+    const line = (offset: number) => {
+      let lo = 0;
+      let hi = starts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (starts[mid] <= offset) lo = mid;
+        else hi = mid - 1;
+      }
+      return lo + 1;
+    };
+    // An attribute's expression when its value is one expression and nothing else (`href={…}`, `href="{…}"`, `{href}`).
+    const only = (value: unknown): Js | undefined => {
+      const parts = Array.isArray(value) ? value : [value];
+      return parts.length === 1 && (parts[0] as Js)?.type === 'ExpressionTag' ? ((parts[0] as Js).expression as Js) : undefined;
+    };
+    const elementOf = (parents: Js[]) =>
+      [...parents].reverse().find((p) => ['RegularElement', 'Component', 'SvelteElement'].includes(String(p.type)) || String(p.type).startsWith('Svelte'));
+    const sinks = nodesIn(ast.fragment, (node, parents) => {
+      if (node.type !== 'Attribute') return false;
+      const tag = String(elementOf(parents)?.name ?? '');
+      const name = String(node.name).toLowerCase();
+      return holdsSinks(tag) && (SINKS.has(name) || (name === 'link' && tag === 'SoLink'));
+    }).map((node) => ({ name: String(node.name).toLowerCase(), from: line(node.start as number), to: line(node.end as number), expression: only(node.value) }));
+    const raw = nodesIn(ast.fragment, (node) => node.type === 'HtmlTag').map((node) => ({
+      from: line(node.start as number),
+      to: line(node.end as number),
+      expression: node.expression as Js
+    }));
+    const values = [
+      ...nodesIn(ast.fragment, (node) => node.type === 'Attribute').flatMap((node) =>
+        (Array.isArray(node.value) ? node.value : [node.value])
+          .filter((part) => (part as Js)?.type === 'ExpressionTag')
+          .map((part) => ({ name: String(node.name).toLowerCase(), expression: (part as Js).expression as Js }))
+      ),
+      ...nodesIn(ast, (node) => node.type === 'Property').flatMap((node) => {
+        const key = node.key as Js;
+        const name = key?.type === 'Identifier' ? key.name : key?.type === 'Literal' ? key.value : undefined;
+        return typeof name === 'string' ? [{ name: name.toLowerCase(), expression: node.value as Js }] : [];
+      })
+    ];
+    out = { sinks, raw, values };
+  } catch {
+    // Source that does not parse is named as a conflict by the analysis itself.
+  }
+  markups.set(source, out);
+  return out;
 }
 
 /**
@@ -174,35 +267,55 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
   } catch (error) {
     return conflict(`${def.componentId}'s Svelte cannot be read: ${(error as Error).message.split('\n')[0]}`);
   }
-  // The helpers that read a list's field: the analysis reads each one's answer where it is called, in the words it
-  // would use for the field itself, and names only the line. So a use is taken for a helper's answer only when every
-  // value of that attribute on its line (or every raw markup tag) is an expression calling one; a line with any other
-  // value of it, or the attribute's shorthand, may hold the field's own use, which stays a conflict.
-  const helpers = read.problems.flatMap((p) => {
-    const m = HELPER_READ.exec(p);
-    return m && m[1] === path ? [escapeRegExp(m[2])] : [];
-  });
-  const lines = def.source.split('\n');
-  const calls = (rest: string) => helpers.some((helper) => new RegExp(`^[^{}]*?(?<![\\w$.])${helper}\\s*\\(`).test(rest));
-  const answer = (problem: string) => {
-    const line = helpers.length ? lines[Number(AT_LINE.exec(problem)?.[1]) - 1] : undefined;
-    if (!line) return false;
-    const attribute = ATTRIBUTE.exec(problem);
-    if (attribute) {
-      const name = escapeRegExp(attribute[2]);
-      if (new RegExp(`\\{\\s*${name}\\s*\\}`).test(line)) return false;
-      const values = line.split(new RegExp(`(?<![\\w:-])${name}\\s*=\\s*`)).slice(1);
-      return values.length > 0 && values.every((value) => /^["']?\{/.test(value) && calls(value.replace(/^["']?\{/, '')));
-    }
-    if (!RAW_HTML.test(problem)) return false;
-    const tags = line.split(/\{@html\s/).slice(1);
-    return tags.length > 0 && tags.every(calls);
+  // The analysis names a use's line, not its place in it. So a use is placed by the markup at that line, read by
+  // Svelte's compiler: the sink attributes and raw markup there. A use there is a helper's answer only when every one of
+  // them is a call to a helper the analysis says reads the field, its whole expression; any other may be the field's
+  // own, and is taken for it.
+  const helpers = new Set(read.problems.flatMap((p) => (HELPER_READ.exec(p)?.[1] === path ? [HELPER_READ.exec(p)![2]] : [])));
+  const markup = markupOf(def.source);
+  const helped = (expression?: Js) => {
+    const callee = expression?.type === 'CallExpression' ? (expression.callee as Js) : undefined;
+    return callee?.type === 'Identifier' && helpers.has(String(callee.name));
   };
-  const out = read.problems.map((use) => ({ severity: provesConflict(use, path, answer) ? ('conflict' as const) : ('review' as const), use }));
-  // A rule that selects on words this field may set: a picture's alt text, or words a field puts in an attribute.
-  for (const { attribute, rule } of styleOf(def.source).wordRules)
-    if ((attribute === 'alt') === (shown === 'image') && shown !== 'rich')
-      out.push({ severity: 'review', use: `“${path}” may set the ${attribute} its stylesheet selects on: ${rule.split('{')[0].trim()}.` });
+  const reads = (expression?: Js) => readsField(expression, list, field);
+  const at = <T extends { from: number; to: number }>(items: readonly T[], line: number) => items.filter((i) => i.from <= line && line <= i.to);
+  const severity = (use: string): CopySeverity => {
+    const raw = RAW_HTML.exec(use);
+    if (raw && raw[1] === path) {
+      const there = markup ? at(markup.raw, Number(raw[2])) : [];
+      return there.length && there.every((r) => helped(r.expression)) ? 'review' : 'conflict';
+    }
+    const attribute = ATTRIBUTE.exec(use);
+    if (attribute && attribute[1] === path) {
+      const [, , line, name, tag, dynamic] = attribute;
+      const sink = SINKS.has(name.toLowerCase()) ? holdsSinks(dynamic ?? tag) : name === 'link' && tag === 'SoLink';
+      if (!sink) return 'review';
+      const there = markup ? at(markup.sinks, Number(line)).filter((s) => s.name === name.toLowerCase()) : [];
+      return there.length && there.every((s) => helped(s.expression)) ? 'review' : 'conflict';
+    }
+    // Inside an expression (`id={slug(heading)}`, `href={`/x/${row.title}`}`): a conflict where a sink attribute at its
+    // line reads the field and is not a helper's answer.
+    const inside = IN_EXPRESSION.exec(use);
+    if (inside && inside[1] === path && markup)
+      return at(markup.sinks, Number(inside[2])).some((s) => !helped(s.expression) && reads(s.expression)) ? 'conflict' : 'review';
+    return 'review';
+  };
+  const out = read.problems.map((use) => ({ severity: severity(use), use }));
+  // A rule that selects on words this field may set: a picture's alt text, the words an attribute such as a title
+  // carries, or any attribute the markup sets from an expression that reads the field (`data-tab-label={tab.label}`).
+  const selectors = new Map<string, string[]>();
+  for (const { attribute, selector } of styleOf(def.source).wordRules) {
+    const sets =
+      attribute === 'alt'
+        ? shown === 'image'
+        : (WORD_ATTRIBUTES.has(attribute) && shown === 'text') || !!markup?.values.some((v) => v.name === attribute && reads(v.expression));
+    if (sets) selectors.set(attribute, [...(selectors.get(attribute) ?? []), selector]);
+  }
+  for (const [attribute, [first, ...more]] of selectors)
+    out.push({
+      severity: 'review',
+      use: `“${path}” may set the ${attribute} its stylesheet selects on: ${first}${more.length ? ` (and ${more.length} more)` : ''}.`
+    });
   // Read whole, as Studio's own test reads it: shown as what it is, and as nothing else.
   if (!out.length && !read.uses.includes(shown)) out.push({ severity: 'review', use: `“${path}” is never shown as ${shown === 'text' ? 'words' : shown === 'rich' ? 'rich text' : 'a picture'}.` });
   const other = read.uses.find((u) => u !== shown && u !== 'presence');
@@ -235,7 +348,8 @@ function schemaInputs(schema: PropSchema): unknown {
 
 /**
  * Attributes whose value is words a copy field may set: an image's alt text, which the runtime's picture writes, and
- * the words an element's attribute may carry once its use is reviewed. A stylesheet never reads text otherwise.
+ * the words an element's attribute may carry once its use is reviewed, a `data-*` one among them. A stylesheet never
+ * reads text otherwise.
  */
 const WORD_ATTRIBUTES = new Set([
   'alt',
@@ -252,12 +366,18 @@ const WORD_ATTRIBUTES = new Set([
   'aria-valuetext',
   'aria-placeholder'
 ]);
+const carriesWords = (attribute: string) => WORD_ATTRIBUTES.has(attribute) || attribute.startsWith('data-');
 
-/** A component's Svelte apart from its top-level stylesheet, and each rule there that selects on an attribute's words. */
+/** An attribute selector on a value, as an at-rule's prelude (`@scope ([title="…"])`) writes it. */
+const VALUE_SELECTOR = /\[\s*([\w:-]+)\s*[~|^$*]?=/g;
+
+/** A component's Svelte apart from its top-level stylesheet, and each rule there that selects on an attribute's value. */
 interface Styled {
   code: string;
-  /** Each such rule as written, with the attribute it reads (lower case). */
-  wordRules: Array<{ attribute: string; rule: string }>;
+  /** Each such rule as written, whole: what it does, as well as what it selects. */
+  valueRules: string[];
+  /** Each of them that selects on words (WORD_ATTRIBUTES, `data-*`): the attribute (lower case) and its selector. */
+  wordRules: Array<{ attribute: string; selector: string }>;
 }
 
 const styled = new Map<string, Styled>();
@@ -266,22 +386,26 @@ const styled = new Map<string, Styled>();
 function styleOf(source: string): Styled {
   const known = styled.get(source);
   if (known) return known;
-  const out: Styled = { code: source, wordRules: [] };
+  const out: Styled = { code: source, valueRules: [], wordRules: [] };
   try {
     type Node = { type?: string; start: number; end: number; prelude?: unknown; block?: { children?: Node[] }; children?: Node[] };
     const css = (parse(source, { modern: true }) as { css?: Node | null }).css;
     if (css) {
       out.code = source.slice(0, css.start) + source.slice(css.end);
-      const read = (value: unknown): string[] => {
-        if (!value || typeof value !== 'object') return [];
-        const node = value as { type?: string; name?: string; matcher?: string | null };
-        const own = node.type === 'AttributeSelector' && node.matcher && WORD_ATTRIBUTES.has(String(node.name).toLowerCase()) ? [String(node.name).toLowerCase()] : [];
-        return [...own, ...Object.entries(value).flatMap(([k, v]) => (k === 'parent' || k === 'metadata' ? [] : Array.isArray(v) ? v.flatMap(read) : read(v)))];
-      };
       const walk = (nodes: Node[] | undefined) => {
         for (const node of nodes ?? []) {
-          if (node.type === 'Rule')
-            for (const attribute of new Set(read(node.prelude))) out.wordRules.push({ attribute, rule: source.slice(node.start, node.end) });
+          const selected =
+            node.type === 'Rule'
+              ? nodesIn(node.prelude, (n) => n.type === 'AttributeSelector' && !!n.matcher).map((n) => String(n.name).toLowerCase())
+              : node.type === 'Atrule' && typeof node.prelude === 'string'
+                ? [...node.prelude.matchAll(VALUE_SELECTOR)].map((m) => m[1].toLowerCase())
+                : [];
+          if (selected.length) {
+            const rule = source.slice(node.start, node.end);
+            out.valueRules.push(rule);
+            const selector = (node.type === 'Rule' ? rule.slice(0, rule.indexOf('{')) : `@${String((node as { name?: string }).name)} ${node.prelude}`).trim();
+            for (const attribute of new Set(selected)) if (carriesWords(attribute)) out.wordRules.push({ attribute, selector });
+          }
           walk(node.block?.children);
         }
       };
@@ -296,14 +420,13 @@ function styleOf(source: string): Styled {
 
 /**
  * The source a review of a component's copy reads, as SHA-256 hex: its Svelte without its top-level stylesheet, so
- * restyling it never asks for a review again, but with each rule that selects on an attribute's words, whole (a copy
- * field may set them, and such a rule hides or shows by them), and what the analysis reads of its manifest
+ * restyling it never asks for a review again, but with each rule that selects on an attribute's value, whole (a copy
+ * field may set the value, and such a rule hides or shows by it), and what the analysis reads of its manifest
  * (schemaInputs).
  */
 export function copySourceDigest(def: Pick<ComponentDefinition, 'source' | 'properties'>): string {
-  const { code, wordRules } = styleOf(def.source ?? '');
-  const rules = [...new Set(wordRules.map((r) => r.rule))].sort();
-  return sha256Hex(JSON.stringify({ code, rules, properties: byName(def.properties) }));
+  const { code, valueRules } = styleOf(def.source ?? '');
+  return sha256Hex(JSON.stringify({ code, rules: [...new Set(valueRules)].sort(), properties: byName(def.properties) }));
 }
 
 const SHA256 = /^[0-9a-f]{64}$/;

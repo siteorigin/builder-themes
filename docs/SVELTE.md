@@ -47,14 +47,15 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   held to it before release (`shared/copy-check.ts`, #284): `npm run copy-check -- --theme <theme> [--component <id>]`
   reads each declared field with the pinned Studio's own analysis (`copyUses`, the one Studio's
   `tests/unit/shipped-copy.test.ts` holds the releases committed to it to, where copy left out fails too). A field
-  that is the whole value of an element's (or `SoLink`'s) `id`, `href`, `target`, `for`, `aria-*` reference or form
-  `action`, `SoLink`'s `link`, or `{@html}` is a conflict: take it out of `copyFields` or change the markup. Any other
+  that is the value of an element's (or `SoLink`'s) `id`, `href`, `target`, `for`, `src`, `srcdoc`, `style`, `aria-*`
+  reference or form `action`, whole or inside its expression (`id={slug(heading)}`), `SoLink`'s `link`, or inside
+  `{@html}`, is a conflict: take it out of `copyFields` or change the markup. Any other
   use the analysis cannot show to be copy (a helper that reads it, words in a control or an element with an ID, a list
   it filters or groups) needs someone to read it and record in `themes/<theme>/copy-review.json`, under the
   component's `source` digest, why it is copy all the same (`reviewed`), or to change the markup or narrow the
-  declaration. The digest covers the script, the markup, each stylesheet rule that selects on words an attribute
-  carries (an image's `alt`, a `title`; such a rule is itself a use to review) and what the analysis reads of the
-  manifest, not the rest of the styles, so changing a component asks for its uses to be read again. The fields the
+  declaration. The digest covers the script, the markup, each stylesheet rule that selects on an attribute's
+  value, whole (one on words a field may set, an image's `alt`, a `title` or a `data-*` attribute the markup sets from
+  the field, is itself a use to review) and what the analysis reads of the manifest, not the rest of the styles, so changing a component asks for its uses to be read again. The fields the
   first report found unread are pending (`shared/copy-pending.json`, frozen): each stays pending only while its
   component's source is the one it was found in, and nothing joins the list, so a newly declared field, or any field
   of a changed component, is read before release. A key no field is pending under any more is taken out of the list in

@@ -163,6 +163,8 @@ describe('a signed release', () => {
     await expect(checkedManifests(named, attestations, copy)).rejects.toThrow(
       /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: “caption” at line \d+ is the id attribute of <figcaption>\. A copy field never does this/
     );
+    // A single pass is read the same way.
+    await expect(checkedManifests(named.slice(1), attestations, copy)).rejects.toThrow(/^pass 1: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: /);
     const declared = pass((m) => m.components.find((c) => c.componentId === 'faq.list')!.copyFields!.push('startOpen'));
     await expect(checkedManifests(declared, attestations, copy)).rejects.toThrow(
       /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ faq\.list \/ startOpen: .* A copy field never does this/

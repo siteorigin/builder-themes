@@ -115,6 +115,28 @@ describe('reading the copy a section declares', () => {
     ]);
     // A selector on a state the code sets, on whether an attribute is set, or in a comment, reads no words.
     expect(lines(changed('h2 { color: red; }', 'h2 { color: red; } [aria-expanded="true"] { color: blue; } img[alt] { display: block; } /* [alt="x"] */'))).toEqual([]);
+    // Any attribute the markup sets from the field, a `data-*` one, written on the element or in a spread object.
+    const labelled = changed('<li>{row.title}</li>', '<li data-label={row.title}>{row.title}</li>');
+    expect(lines(section(labelled.source!.replace('h2 { color: red; }', 'h2 { color: red; }\n\tli[data-label="Old"], li[data-label="Gone"] { display: none; }\n\tli[data-label^="x"] { color: red; }')))).toEqual([
+      'review: example / example.section / items.title: “items.title” at line 13 is the data-label attribute of <li>.',
+      'review: example / example.section / items.title: “items.title” may set the data-label its stylesheet selects on: li[data-label="Old"], li[data-label="Gone"] (and 1 more).'
+    ]);
+    const spread = changed('<li>{row.title}</li>', "<li {...{ 'data-label': row.title }}>{row.title}</li>");
+    expect(lines(section(spread.source!.replace('h2 { color: red; }', 'h2 { color: red; } li[data-label="Old"] { display: none; }')))).toContainEqual(
+      'review: example / example.section / items.title: “items.title” may set the data-label its stylesheet selects on: li[data-label="Old"].'
+    );
+    // …but not one the code sets from something else.
+    const shaped = changed('<li>{row.title}</li>', "<li data-shape={row.id ? 'wide' : 'square'}>{row.title}</li>");
+    expect(lines(section(shaped.source!.replace('h2 { color: red; }', 'h2 { color: red; } li[data-shape="wide"] { display: none; }')))).toEqual([]);
+    // A rule inside an at-rule is read too.
+    expect(lines(changed('h2 { color: red; }', 'h2 { color: red; } @media (min-width: 40em) { :global(img[alt="Old"]) { display: none; } }'))).toEqual([
+      'review: example / example.section / image: “image” may set the alt its stylesheet selects on: :global(img[alt="Old"]).'
+    ]);
+    // An at-rule that selects on words, as `@scope` does.
+    expect(lines(changed('h2 { color: red; }', '@scope ([title="Old"]) { h2 { display: none; } }'))).toEqual([
+      'review: example / example.section / heading: “heading” may set the title its stylesheet selects on: @scope ([title="Old"]).',
+      'review: example / example.section / items.title: “items.title” may set the title its stylesheet selects on: @scope ([title="Old"]).'
+    ]);
   });
 
   it('proves a conflict when the same words newly set an element’s ID or a destination, naming the theme, component, field and use', () => {
@@ -144,6 +166,27 @@ describe('reading the copy a section declares', () => {
     ]);
     expect(lines(changed('<h2>{heading}</h2>', '<h2>{heading}</h2><img alt="" srcset={heading} />'))).toEqual([
       'conflict: example / example.section / heading: “heading” at line 10 is the srcset attribute of <img>.'
+    ]);
+    expect(lines(changed('<li>{row.title}</li>', '<li><picture><source srcset={row.title} /></picture>{row.title}</li>'))).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 13 is the srcset attribute of <source>.'
+    ]);
+    // A document, a stylesheet or markup of its own, made of the words or with them inside.
+    expect(lines(changed('<li>{row.title}</li>', '<li><iframe title="Preview" srcdoc={row.title}></iframe>{row.title}</li>'))).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 13 is the srcdoc attribute of <iframe>.'
+    ]);
+    expect(lines(changed('<li>{row.title}</li>', '<li style={row.title}>{row.title}</li>'))).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 13 is the style attribute of <li>.'
+    ]);
+    expect(lines(changed('<li>{row.title}</li>', '<li>{@html String(row.title)}</li>'))).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 13 is used in a CallExpression inside a HtmlTag.'
+    ]);
+    // A destination or an ID made from the words: a path, or an anchor from a heading.
+    expect(lines(changed('<li>{row.title}</li>', '<li><a href={`/topics/${row.title}`}>More</a> {row.title}</li>'))).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 13 is used in a TemplateLiteral inside a ExpressionTag.'
+    ]);
+    expect(lines(changed('<h2>{heading}</h2>', '<h2 id={heading.toLowerCase()}>{heading}</h2>'))).toEqual([
+      'conflict: example / example.section / heading: “heading” at line 10 is used in a MemberExpression inside a CallExpression.',
+      'review: example / example.section / heading: “heading” at line 10 is inside <h2>, which has an ID.'
     ]);
     expect(lines(changed('<h2>{heading}</h2>', '<svelte:element this="h2" id={heading}>Hi</svelte:element>'))).toEqual([
       'conflict: example / example.section / heading: “heading” at line 10 is the id attribute of SvelteElement.'
@@ -188,6 +231,21 @@ describe('reading the copy a section declares', () => {
       )
     );
     expect(sameLine.source).not.toBe(mixed.source);
+    // Nor can a use that starts on one line and is named on the next, beside a helper's there, or one a comment
+    // dresses as a helper's.
+    const nextLine = section(
+      mixed.source!.replace(
+        '<li id={row.title}>{@html ornament(row)}<SoLink link={destination(row)}>{row.title}</SoLink></li>',
+        '<li>{@html\n\t\t\trow.title}{@html ornament(row)}<a href="{row.title}">A</a><a href={destination(row)}>{row.title}</a>{@html /* ornament(row) */ row.title}</li>'
+      )
+    );
+    expect(lines(nextLine).filter((l) => l.startsWith('conflict:'))).toEqual([
+      'conflict: example / example.section / items.title: “items.title” at line 16 is used in a HtmlTag inside a Fragment.',
+      'conflict: example / example.section / items.title: “items.title” at line 16 is used in a HtmlTag inside a Fragment.',
+      'conflict: example / example.section / items.title: “items.title” at line 16 is the href attribute of <a>.',
+      'conflict: example / example.section / items.title: “items.title” at line 16 is the href attribute of <a>.',
+      'conflict: example / example.section / items.title: “items.title” at line 16 is used in a HtmlTag inside a Fragment.'
+    ]);
     expect(lines(sameLine).filter((l) => / is the href attribute | HtmlTag /.test(l))).toEqual([
       'conflict: example / example.section / items.title: “items.title” at line 15 is the href attribute of <a>.',
       'conflict: example / example.section / items.title: “items.title” at line 15 is the href attribute of <a>.',
@@ -222,9 +280,10 @@ describe('reading the copy a section declares', () => {
     const archived = (body: string) => changed('h2 { color: red; }', `h2 { color: red; } li:has(img[alt="Archived"]) { ${body} }`);
     expect(copySourceDigest(archived('color: red;'))).not.toBe(digest);
     expect(copySourceDigest(archived('display: none;'))).not.toBe(copySourceDigest(archived('color: red;')));
-    const state = (body: string) => changed('h2 { color: red; }', `h2 { color: red; } li[aria-current="page"] { ${body} } /* [alt="x"] */`);
-    expect(copySourceDigest(state('color: red;'))).toBe(digest);
-    expect(copySourceDigest(state('display: none;'))).toBe(digest);
+    // So is any rule on an attribute's value, which a field may set through an expression; a comment is not one.
+    const state = (body: string) => changed('h2 { color: red; }', `h2 { color: red; } li[aria-current="page"] { ${body} }`);
+    expect(copySourceDigest(state('display: none;'))).not.toBe(copySourceDigest(state('color: red;')));
+    expect(copySourceDigest(changed('h2 { color: red; }', 'h2 { color: red; } /* li[data-x="y"] { display: none; } */'))).toBe(digest);
     // The order a manifest lists its properties, or an enum its options, in is not what the analysis reads.
     const reordered = { ...section(), properties: Object.fromEntries(Object.entries(properties).reverse()) } as ComponentDefinition;
     expect(copySourceDigest(reordered)).toBe(digest);
@@ -335,6 +394,12 @@ describe('qualifying a theme for release on its copy', () => {
       'example / example.gone: recorded in themes/example/copy-review.json, but the theme has no such component.',
       howTo
     ]);
+    // Nor one recorded in an earlier source, which would otherwise come back with it.
+    expect(problems(flagged, { 'example.section': { source: copySourceDigest(section()), reviewed: { 'items.title': 'A list.', heading: 'Words.' } } })).toEqual([
+      `${use} The component's source has changed since its copy was recorded in themes/example/copy-review.json: read it again.`,
+      'example / example.section / heading: recorded in themes/example/copy-review.json, but nothing in it is left to review: take it out.',
+      howTo
+    ]);
     // Nor a review of a field the component no longer declares as copy.
     const undeclared = section(flagged.source, ['heading', 'body', 'image']);
     expect(problems(undeclared, { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } })).toEqual([
@@ -385,6 +450,11 @@ describe('qualifying a theme for release on its copy', () => {
       entry: { source: copySourceDigest(two), reviewed: { heading: '', 'items.title': '' } },
       before: { 'items.title': 'A list.' }
     });
+    // A review that holds is kept beside a field not yet read, which starts empty, never with its neighbour's reason.
+    const mixedEntry = section(flagged.source!.replace('<h2>{heading}</h2>', '<ul role="list"><li>{heading}</li></ul>'));
+    const mixedSource = copySourceDigest(mixedEntry);
+    const mixedReport = copyReport('example', [mixedEntry], { 'example.section': { source: mixedSource, reviewed: { 'items.title': 'A list.' } } }, new Set());
+    expect(entryToRecord(mixedReport, 'example.section')).toEqual({ entry: { source: mixedSource, reviewed: { heading: '', 'items.title': 'A list.' } }, before: {} });
     // A review that holds is kept; a pending field needs no entry; a new one is to write.
     const kept = copyReport('example', [flagged], { 'example.section': { source, reviewed: { 'items.title': 'A list.' } } }, new Set());
     expect(entryToRecord(kept, 'example.section')).toEqual({ entry: { source, reviewed: { 'items.title': 'A list.' } }, before: {} });
@@ -397,6 +467,7 @@ describe('qualifying a theme for release on its copy', () => {
     expect(() => parseCopyReview([], where)).toThrow(/must be an object of component IDs/);
     expect(() => parseCopyReview({ a: { source: 'x', reviewed: { f: 'Read.' } } }, where)).toThrow(/a has no source/);
     expect(() => parseCopyReview({ a: { source, reviewed: { f: ' ' } } }, where)).toThrow(/a records f as reviewed without saying why/);
+    expect(() => parseCopyReview({ a: { source, reviewed: { f: 'Read.', g: '' } } }, where)).toThrow(/a records g as reviewed without saying why/);
     expect(() => parseCopyReview({ a: { source, reviewed: {} } }, where)).toThrow(/a records no field as reviewed/);
     expect(() => parseCopyReview({ a: { source } }, where)).toThrow(/a records no field as reviewed/);
     // The first report's fields are frozen in shared/copy-pending.json, never added here.
