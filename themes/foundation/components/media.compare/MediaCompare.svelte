@@ -21,7 +21,7 @@
 		secondCaption = 'Turn the table and the chairs slide clear of the doorway.',
 		shape = 'landscape',
 		startPosition = 50,
-		dividerColor = 'var(--so-color-background)',
+		dividerColor = 'var(--so-color-accent)',
 		sliderLabel = 'Show more of the first picture',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -313,7 +313,7 @@
 		cursor: ew-resize;
 		touch-action: pan-y pinch-zoom;
 	}
-	/* The line and its handle are one control: the same fill and the same thin outline. */
+	/* The line and its handle are one control, with the same thin outline. */
 	.compare__seam {
 		position: absolute;
 		inset-block: 0;

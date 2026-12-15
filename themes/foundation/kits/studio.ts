@@ -257,6 +257,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           secondLabel: '8pm',
           secondCaption: 'The globe brings it down to the table.',
           sliderLabel: 'Show more of the morning light',
+          dividerColor: tok('color.background'),
           startPosition: 46
         }, {
           variant: { layout: 'split', tone: 'inverse' },

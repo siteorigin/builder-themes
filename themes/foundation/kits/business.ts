@@ -174,6 +174,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           secondLabel: 'Under the window',
           secondCaption: 'Now you can get to the sink while everyone is sitting down.',
           sliderLabel: 'Show more of the first layout',
+          dividerColor: tok('color.background'),
           startPosition: 46,
           shape: 'landscape'
         }, { variant: { layout: 'split', tone: 'inverse' }, overrides: {

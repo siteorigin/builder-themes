@@ -166,6 +166,7 @@ function atHome(b: ContentBuilder) {
       secondLabel: 'In the room',
       secondCaption: 'We tried two whites side by side. The order is the same on each wall.',
       shape: 'landscape',
+      dividerColor: tok('color.background'),
       startPosition: 52,
       sliderLabel: 'Show more of the drawing'
     }, { variant: { layout: 'split' }, overrides: {
