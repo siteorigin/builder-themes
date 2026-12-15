@@ -86,15 +86,12 @@
 		color: var(--so-color-text);
 	}
 	/* The faces always look at each other, so in a right-to-left page they keep their sides. */
-	/* On a phone they are drawn small and close, so the sentence and the way to ask come up into the first screen. Each
-	   face's ground runs on to the page's edge, so neither is seen to end. */
 	.between__faces {
 		display: flex;
-		justify-content: center;
-		column-gap: 26cqi;
+		justify-content: space-between;
 		direction: ltr;
-		height: 46cqi;
-		padding-block-start: var(--so-space-md);
+		height: 72cqi;
+		padding-block-start: var(--so-space-lg);
 	}
 	.between__face {
 		display: block;
@@ -162,6 +159,14 @@
 		line-height: var(--so-text-small-line-height);
 	}
 	@container (max-width: 767.98px) {
+		/* On a phone they are drawn small and close, so the sentence and the way to ask reach a short screen. Each face's
+		   ground runs on to the page's edge, so neither is seen to end. */
+		.between__faces {
+			justify-content: center;
+			column-gap: 25cqi;
+			height: 44cqi;
+			padding-block-start: var(--so-space-md);
+		}
 		.between__words {
 			--so-surface-ink: var(--between-on-figure);
 			--so-surface-ink-text: var(--between-figure);
@@ -233,10 +238,10 @@
 	/* On a phone the portrait row sits closer to the sentence and the button, so all three fit a short screen. */
 	@container (max-width: 767.98px) {
 		.between__words:where(.between--pictured *) {
-			grid-template-columns: minmax(0, min(6.5rem, 32%)) minmax(0, 1fr);
+			grid-template-columns: minmax(0, min(6rem, 32%)) minmax(0, 1fr);
 		}
 		.between__heading:where(.between--pictured *) {
-			margin-block-end: var(--so-space-md);
+			margin-block-end: var(--so-space-sm);
 		}
 		.between__actions:where(.between--pictured *) {
 			margin-block-start: var(--so-space-md);
