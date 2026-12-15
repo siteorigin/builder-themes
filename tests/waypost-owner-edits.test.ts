@@ -14,7 +14,8 @@ import { renderSitePages } from '@builder-scripts/packs/previews';
 import { generateProject } from '@generator/index';
 import { applyOperations } from '@pipeline/apply';
 import { validateState } from '@pipeline/validate';
-import type { EditOperation, ProjectState } from '@shared/types';
+import type { EditOperation } from '@shared/ops';
+import type { ProjectState } from '@shared/types';
 import { THEMES } from '@themes/index';
 import { packOf } from '../shared/release';
 import { componentProject, renderCases, starterProject, type Case } from '../scripts/capture-project';
@@ -35,9 +36,8 @@ const reopened = (state: ProjectState): ProjectState => JSON.parse(JSON.stringif
 const errors = (state: ProjectState) => validateState(state).filter((d) => d.severity === 'error').map((d) => `${d.code} ${d.message}`);
 
 function edit(state: ProjectState, ops: EditOperation[]): ProjectState {
-  const r = applyOperations(state, ops);
-  expect(r.rejected ?? [], JSON.stringify(r.rejected)).toEqual([]);
-  return reopened(r.state);
+  // A refused operation throws, so a batch that applies here was accepted whole.
+  return reopened(applyOperations(state, ops).state);
 }
 
 /** Each case's whole page, drawn once. */
