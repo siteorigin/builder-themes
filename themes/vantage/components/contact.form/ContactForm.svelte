@@ -766,9 +766,12 @@
 	}
 	.so-form__note:where(.so-form__note--long) { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); }
 	:global(.so-form__more) { display: flex; width: fit-content; align-items: center; min-height: 44px; }
-	@container brief (width < 20rem) {
-		.so-form__note { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); }
-		:where(.so-form__direct) :global(.so-form__direct-link) { font-size: var(--so-text-body-size); }
+	/* A phone has the full line. Where the form can split, measure the notes’ own column. */
+	@media (min-width: 768px) {
+		@container brief (width < 21rem) {
+			.so-form__note { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); }
+			:where(.so-form__direct) :global(.so-form__direct-link) { font-size: var(--so-text-body-size); }
+		}
 	}
 	/* The form: two columns that short answers share, everything else across both. */
 	.so-form__body { container: so-form-body / inline-size; display: flex; flex-direction: column; gap: var(--so-space-md); min-width: 0; }
