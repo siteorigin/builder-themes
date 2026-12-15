@@ -134,13 +134,15 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         }, {
           variant: { tone: 'stage', frame: 'plain' },
           // The board is as wide as the page: the colour stays behind the words, and a tablet looks at the board's middle.
+          // From desktop up the picture keeps its own proportions, so a screenshot of another shape put in its place is
+          // shown whole; phones show the phone picture, whole. The caption keeps the container's start edge and its measure.
           overrides: {
             root: { base: { paddingBlockEnd: tok('space.sm') } },
             container: { base: { rowGap: tok('space.lg') } },
             figure: { base: { width: '100vw', customCss: 'margin-inline: calc(50% - 50vw)' } },
             frame: { base: { radius: '0', border: 'none', shadow: 'none' } },
-            media: { base: { aspectRatio: '8/3' }, tablet: { aspectRatio: '8/5', objectPosition: '50% 0%' }, phone: { aspectRatio: 'auto' } },
-            caption: { base: { customCss: 'margin-block-start: var(--so-space-sm); padding-inline: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2)); max-width: none' } }
+            media: { base: { aspectRatio: 'auto' }, tablet: { aspectRatio: '8/5', objectPosition: '50% 0%' }, phone: { aspectRatio: 'auto' } },
+            caption: { base: { customCss: 'margin-block-start: var(--so-space-sm); margin-inline: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2)) var(--so-container-gutter)' } }
           }
         }),
         b.place('features.alternating', {

@@ -154,7 +154,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "On a phone this replaces the larger picture. With no other picture, this one shows at every width."
+					"description": "On a phone this replaces the larger picture: replace it or clear it whenever that picture changes, or phones keep showing the old screen. With no other picture, this one shows at every width."
 				}
 			},
 			"default": [

@@ -161,7 +161,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product. It is cropped from its top-left corner; on a phone a taller part of it shows, around its Image focus.",
+			"description": "A screenshot of the product, about 16:10. Where the frame is another shape the picture is cropped from its top-left corner, or around its Image focus; set the Picture’s Aspect ratio to Auto to show it whole. While a Picture for phones is set, phones show that instead, so replace or clear it whenever this picture changes.",
 			"group": "Picture"
 		},
 		"imagePhone": {
@@ -171,7 +171,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A narrow version to show on phones. If it is the only picture, it also appears on larger screens.",
+			"description": "The same screen cropped for phones (under 768 px wide), shown whole. Replace it or clear it whenever Picture changes, or phones keep showing the old screen. If it is the only picture, it also appears on larger screens.",
 			"group": "Picture"
 		},
 		"frameTitle": {
