@@ -8,7 +8,8 @@
 	 *
 	 * An ordinary photograph has no sky to stand in and no homes to point at. So when no home has a place on the picture
 	 * (or `homesStand` is `row`), the picture is shown as it is, under the words, with every home and its price in a row
-	 * beneath it; with no picture the row follows the words.
+	 * beneath it; with no picture the row follows the words. A home shows its status (Under offer) in place of its price
+	 * while it asks to, so a list connected to a collection keeps each home's price and status on its entry alone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -37,6 +38,8 @@
 		class: className = ''
 	} = $props();
 
+	/** What a home's plate says beside its name: its status while it asks to show it, else its price. */
+	const label = (home) => String((home?.showStatus ? home.status : home?.price) ?? '');
 	const named = $derived((Array.isArray(homes) ? homes : []).filter((home) => has(home?.name)));
 	const pictured = $derived(has(image));
 	/** A home stands on the picture once both its distances are set. */
@@ -57,7 +60,7 @@
 	const spaced = $derived(aspect <= 2.5 && standing.every((home, i) => {
 		const x = percent(home.across);
 		const y = percent(home.down);
-		return x >= 9 && x <= 91 && y >= 22 && home.name.length <= 20 && (home.price?.length ?? 0) <= 14
+		return x >= 9 && x <= 91 && y >= 22 && home.name.length <= 20 && label(home).length <= 14
 			&& standing.slice(0, i).every((other) =>
 				Math.abs(x - percent(other.across)) >= 13 || Math.abs(y - percent(other.down)) >= 20
 			);
@@ -78,7 +81,9 @@
 {#snippet plate(home)}
 	<SoLink link={home.link} card="div" class="town__listing">
 		<span class="town__name" dir="auto" data-so-text={so_text?.('homes.name', home.id)}>{home.name}</span>
-		{#if has(home.price)}<span class={['town__price', so_o?.price]} dir="auto" data-so-text={so_text?.('homes.price', home.id)}>{home.price}</span>{/if}
+		{#if home.showStatus}
+			{#if has(home.status)}<span class={['town__price', so_o?.price]} dir="auto" data-so-text={so_text?.('homes.status', home.id)}>{home.status}</span>{/if}
+		{:else if has(home.price)}<span class={['town__price', so_o?.price]} dir="auto" data-so-text={so_text?.('homes.price', home.id)}>{home.price}</span>{/if}
 	</SoLink>
 {/snippet}
 

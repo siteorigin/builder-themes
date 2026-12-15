@@ -192,7 +192,7 @@
 							{@const labelled = !plan && has(item.image) && has(imageLabel)}
 							{@const below = labelled && caption}
 							{@const noted = statusByTitle || labelled || (item.status ?? '').length > 24}
-							{@const description = [kind && `${ref}-status`, has(item.price) && `${ref}-price`].filter(Boolean).join(' ')}
+							{@const description = [kind && `${ref}-status`, has(item.price) && `${ref}-price`, has(item.price) && has(item.priceNote) && `${ref}-price-note`].filter(Boolean).join(' ')}
 							{#if opening && i === 0}
 								<li class={['listing__opening', kind === 'closed' && 'listing__opening--closed', so_o?.item, so_oi?.[item.id]?.item]}>
 									<SoLink link={item.link} card="div" class="listing__spread" aria-describedby={linked && description ? description : undefined} aria-labelledby={linked ? (showCue ? `${ref}-title ${ref}-cue` : `${ref}-title`) : undefined}>
@@ -220,7 +220,7 @@
 												{/if}
 												{#if has(item.price)}
 													<p data-so-text={so_text?.('items.price', item.id)} id={`${ref}-price`} class={['listing__price', so_o?.price, so_oi?.[item.id]?.price]}>{item.price}</p>
-													{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} class={['listing__price-note', so_o?.priceNote, so_oi?.[item.id]?.priceNote]}>{item.priceNote}</p>{/if}
+													{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} id={`${ref}-price-note`} class={['listing__price-note', so_o?.priceNote, so_oi?.[item.id]?.priceNote]}>{item.priceNote}</p>{/if}
 												{/if}
 												{#if kind}<p data-so-text={so_text?.('items.status', item.id)} id={`${ref}-status`} class={['listing__standing', `listing__standing--${kind}`, so_o?.status, so_oi?.[item.id]?.status]}>{item.status}</p>{/if}
 												{#if showCue}<span id={`${ref}-cue`} class={['listing__cue', so_o?.cue, so_oi?.[item.id]?.cue]}><span class="listing__cue-text">{cueWords[0]}<span class="listing__cue-end">{cueWords[1]}<SoIcon name="arrow-right" class="listing__cue-icon" /></span></span></span>{/if}
@@ -286,7 +286,7 @@
 										{#if has(item.price)}
 											<div class="listing__cost">
 												<p data-so-text={so_text?.('items.price', item.id)} id={`${ref}-price`} class={['listing__price', so_o?.price, so_oi?.[item.id]?.price]}>{item.price}</p>
-												{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} class={['listing__price-note', so_o?.priceNote, so_oi?.[item.id]?.priceNote]}>{item.priceNote}</p>{/if}
+												{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} id={`${ref}-price-note`} class={['listing__price-note', so_o?.priceNote, so_oi?.[item.id]?.priceNote]}>{item.priceNote}</p>{/if}
 											</div>
 										{/if}
 										{#if showCue}

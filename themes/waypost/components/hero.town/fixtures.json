@@ -985,6 +985,108 @@
 			]
 		}
 	},
+	"status-in-place-of-price": {
+		"props": {
+			"heading": "Homes by the harbour and hill",
+			"lead": "A few at a time, on streets we know.",
+			"primaryLabel": "See all six",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Ask for a valuation",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:hh-town",
+				"alt": "A harbour town climbing a hill"
+			},
+			"homes": [
+				{
+					"id": "r1",
+					"name": "Quay Cottage",
+					"price": "£395,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 40.4,
+					"down": 61,
+					"away": false,
+					"status": "Available",
+					"showStatus": false
+				},
+				{
+					"id": "r2",
+					"name": "Harbour Apartment",
+					"price": "£340,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 62,
+					"down": 57,
+					"away": false,
+					"status": "Under offer",
+					"showStatus": true
+				},
+				{
+					"id": "r3",
+					"name": "Hillside Villa",
+					"price": "£925,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 74,
+					"down": 37,
+					"away": false
+				},
+				{
+					"id": "r4",
+					"name": "Orchard House",
+					"price": "£780,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 87,
+					"down": 24.5,
+					"away": false
+				},
+				{
+					"id": "r5",
+					"name": "Mill House",
+					"price": "£1,150,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 50,
+					"down": 50,
+					"away": true
+				},
+				{
+					"id": "r6",
+					"name": "Chapel Row",
+					"price": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 50,
+					"down": 50,
+					"away": true,
+					"status": "",
+					"showStatus": true
+				}
+			],
+			"awayLabel": "Over the hill, in the village",
+			"note": "Guide prices are illustrative."
+		}
+	},
 	"crowded-roofs": {
 		"props": {
 			"image": {

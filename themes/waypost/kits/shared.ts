@@ -136,13 +136,25 @@ export const CARD_FIELDS = {
 /** The card fields of a collection whose entries have a plan for the card, for a list that leads with plans. */
 export const PLAN_CARD_FIELDS = { ...CARD_FIELDS, plan: 'field.plan' };
 
-/** Connect a placed listing's `items` to a collection, in the collection's own order. */
-export function listFrom(b: ContentBuilder, nodeId: string, collection: string, opts: { limit?: number; prop?: string; fields?: Record<string, string> } = {}): string {
+/** A clause every entry a connected list shows must pass, and a sort key, as Studio's collection query takes them. */
+type Clause = { field: string; op: 'eq' | 'ne' | 'in' | 'contains' | 'gt' | 'gte' | 'lt' | 'lte' | 'exists'; value?: string | number | boolean | Array<string | number | boolean> };
+type Sort = { field: string; direction?: 'asc' | 'desc' };
+
+/** Connect a placed listing's `items` to a collection, in the collection's own order unless `sort` gives another. */
+export function listFrom(
+  b: ContentBuilder,
+  nodeId: string,
+  collection: string,
+  opts: { limit?: number; prop?: string; fields?: Record<string, string>; where?: Clause[]; sort?: Sort[] } = {}
+): string {
   const node = b.nodes[nodeId] as unknown as { listSources?: Record<string, unknown> };
-  node.listSources = {
-    ...(node.listSources ?? {}),
-    [opts.prop ?? 'items']: { query: { collectionId: collection, ...(opts.limit ? { limit: opts.limit } : {}) }, fields: opts.fields ?? CARD_FIELDS }
+  const query = {
+    collectionId: collection,
+    ...(opts.where?.length ? { where: opts.where } : {}),
+    ...(opts.sort?.length ? { sort: opts.sort } : {}),
+    ...(opts.limit ? { limit: opts.limit } : {})
   };
+  node.listSources = { ...(node.listSources ?? {}), [opts.prop ?? 'items']: { query, fields: opts.fields ?? CARD_FIELDS } };
   return nodeId;
 }
 
