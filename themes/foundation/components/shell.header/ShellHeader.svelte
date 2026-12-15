@@ -476,9 +476,10 @@
 
 	// Up and Down Arrow, Home and End move through an open submenu's links. Escape closes an open submenu first, back
 	// to its toggle, and then the phone menu, back to its button. Focus goes back only from inside the header (or from
-	// nowhere), never from the page.
+	// nowhere), never from the page. A key already handled, such as the Down Arrow a submenu's button opens with, is left
+	// alone: the button moves to the first link before the key reaches the window.
 	function onKeydown(event) {
-		if (searchKey(event)) return;
+		if (event.defaultPrevented || searchKey(event)) return;
 		const active = header?.ownerDocument.activeElement;
 		if (openSub !== null && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
 			const links = subLinks(openSub);
