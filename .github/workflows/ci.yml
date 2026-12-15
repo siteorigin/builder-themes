@@ -53,13 +53,14 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
       # The browser tests skip above, where Chromium is not installed. Owner edits to another theme's component on every
-      # published theme (tests/owner-edits.test.ts) must run: with Playwright's pinned headless shell, and failing
-      # rather than skipping when it does not start.
-      - name: Owner edits in Chromium
+      # published theme (tests/owner-edits.test.ts) and Foundation's header submenu on a page served as plain HTML
+      # (tests/foundation-plain-submenu.test.ts) must run: with Playwright's pinned headless shell, and failing rather
+      # than skipping when it does not start.
+      - name: Browser tests in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           npx playwright install --only-shell chromium
-          OWNER_EDITS_REQUIRE_BROWSER=1 npx vitest run tests/owner-edits.test.ts
+          OWNER_EDITS_REQUIRE_BROWSER=1 PLAIN_SUBMENU_REQUIRE_BROWSERS=chromium npx vitest run tests/owner-edits.test.ts tests/foundation-plain-submenu.test.ts
       # Layout only a browser can measure (tests/stator-text-link.test.ts), in the headless shell installed above.
       - name: Stator text link in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

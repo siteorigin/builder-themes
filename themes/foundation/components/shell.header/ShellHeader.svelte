@@ -706,8 +706,11 @@
 					{#if children.length}
 						<li class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
 							{@render menuLink(item)}
+							<!-- tabindex: until the script starts (or where it never runs), focus is what opens the submenu, and Safari
+							     gives a button focus on a press only with one. Once it runs, Safari's own Tab stops hold again. -->
 							<button
 								type="button"
+								tabindex={live ? undefined : 0}
 								class="so-header__sub-toggle"
 								aria-expanded={live ? openSub === item.id : undefined}
 								aria-controls={subId(item.id)}
@@ -722,7 +725,7 @@
 							</button>
 							<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
 								{#each children as child (child.id)}
-									<li>{@render menuLink(child)}</li>
+									<li>{@render menuLink(child, true)}</li>
 								{/each}
 							</ul>
 						</li>
@@ -748,8 +751,10 @@
 </header>
 
 <!-- A link with nowhere to go yet shows its words as a placeholder (an <a> without href): it neither jumps to the top
-     of the page nor closes the menu, and a submenu under it still opens from its button. -->
-{#snippet menuLink(item)}
+     of the page nor closes the menu, and a submenu under it still opens from its button. Until the script starts (or
+     where it never runs), a link in a submenu takes focus on a press in every browser (Safari gives a link focus only
+     with a tabindex), so the submenu its focus holds open stays under the finger until the link is followed. -->
+{#snippet menuLink(item, inSub = false)}
 	<a
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}
 		href={href(item.link)}
@@ -758,6 +763,7 @@
 		rel={relOf(item.link)}
 		data-siteorigin-event={item.link?.event}
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
+		tabindex={inSub && !live && href(item.link) ? 0 : undefined}
 		lang={item.lang}
 		hreflang={item.lang}
 		dir={item.dir}
@@ -1260,14 +1266,24 @@
 	.so-header__sub:where([hidden]) {
 		display: none;
 	}
-	/* Before the script, a submenu shows under the pointer (bridging the gap above it) or focus. */
+	/* Before the script (or on a page served as plain HTML, where it never runs), a submenu shows while focus is in its
+	   group: a press on its button, which takes focus there in every browser (see its tabindex), or a key. A press on one
+	   of its links keeps focus inside, so the panel holds until the browser follows the link, and Studio's script lets go
+	   of a link to a section of the same page, which closes it (#343). */
 	:where(.so-header--plain) .so-header__sub {
 		display: none;
 	}
-	/* design-lint-allow hover-guard selector-weight: without scripts, hover is how a finger opens a submenu too, and the
-	   group's class outweighs the submenu's own display at every size */
-	:where(.so-header--plain) .so-header__group:where(:hover, :focus-within) > .so-header__sub {
+	/* design-lint-allow selector-weight: the group's class outweighs the submenu's own display at every size */
+	:where(.so-header--plain) .so-header__group:where(:focus-within) > .so-header__sub {
 		display: flex;
+	}
+	/* Under a mouse it also shows under the pointer (bridging the gap above it). A finger's tap never opens it by hover,
+	   which would stay stuck on the tapped link and hold the panel over the section it led to. */
+	@media (hover: hover) {
+		/* design-lint-allow selector-weight: the group's class outweighs the submenu's own display at every size */
+		:where(.so-header--plain) .so-header__group:where(:hover) > .so-header__sub {
+			display: flex;
+		}
 	}
 	/* Any pointer that can hover crosses the gap: a mouse on a touch-first tablet included. */
 	@media (min-width: 768px) and (any-hover: hover) {
@@ -1335,13 +1351,14 @@
 	}
 
 	/* Where a long menu may not fit, the row keeps to one line until the script has measured it, rather than wrapping
-	   for a moment. Where no script runs it wraps, so every link stays in reach. */
-	@media (min-width: 768px) and (max-width: 1199.98px) and (scripting: enabled) {
-		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__nav {
+	   for a moment. Where no script runs (scripts off, or a page served as plain HTML: the page never takes so-js) it
+	   wraps, so every link stays in reach and a submenu hangs below it unclipped. */
+	@media (min-width: 768px) and (max-width: 1199.98px) {
+		:where(:global(.so-js) .so-header--unmeasured:not(.so-header--measure)) .so-header__nav {
 			min-width: 0;
 			overflow: clip;
 		}
-		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__list {
+		:where(:global(.so-js) .so-header--unmeasured:not(.so-header--measure)) .so-header__list {
 			flex-wrap: nowrap;
 			white-space: nowrap;
 		}
@@ -1349,48 +1366,48 @@
 
 	/* On a small tablet a row known to be too long starts as the menu button it is about to become. Opened before the
 	   script has measured it, the links show in the row below, so they are in reach whatever the script does. */
-	@media (min-width: 768px) and (max-width: 899.98px) and (scripting: enabled) {
-		:where(.so-header--tight:not(.so-header--measure)) .so-header__menu {
+	@media (min-width: 768px) and (max-width: 899.98px) {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure)) .so-header__menu {
 			display: block;
 		}
-		:where(.so-header--tight:not(.so-header--measure)) .so-header__nav {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure)) .so-header__nav {
 			display: none;
 		}
-		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
 			display: flex;
 			flex-basis: 100%;
 		}
-		:where(.so-header--tight:not(.so-header--measure)) .so-header__inner {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure)) .so-header__inner {
 			flex-wrap: wrap;
 		}
 		/* The row wraps for the opened links alone: a long name gives way inside its own room, beside the button. */
-		:where(.so-header--tight:not(.so-header--measure)) .so-header__brand {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure)) .so-header__brand {
 			flex: 1 1 0;
 		}
-		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
+		:where(:global(.so-js) .so-header--tight:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
 			flex-wrap: wrap;
 		}
 	}
 
 	/* A longer row still (a long name beside a long action) does the same up to the width that would hold it. */
-	@media (min-width: 900px) and (max-width: 1199.98px) and (scripting: enabled) {
-		:where(.so-header--long:not(.so-header--measure)) .so-header__menu {
+	@media (min-width: 900px) and (max-width: 1199.98px) {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure)) .so-header__menu {
 			display: block;
 		}
-		:where(.so-header--long:not(.so-header--measure)) .so-header__nav {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure)) .so-header__nav {
 			display: none;
 		}
-		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
 			display: flex;
 			flex-basis: 100%;
 		}
-		:where(.so-header--long:not(.so-header--measure)) .so-header__inner {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure)) .so-header__inner {
 			flex-wrap: wrap;
 		}
-		:where(.so-header--long:not(.so-header--measure)) .so-header__brand {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure)) .so-header__brand {
 			flex: 1 1 0;
 		}
-		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
+		:where(:global(.so-js) .so-header--long:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
 			flex-wrap: wrap;
 		}
 	}
