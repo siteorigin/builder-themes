@@ -118,12 +118,13 @@
 	 * A numbered series: the number a title starts with is set apart from its words, so a list reads as an index. The
 	 * title is the one place an episode's number is written, as the entry's page, its archive and its feed show it, so
 	 * the list and the page always agree (siteorigin/studio-themes#333). It may be written as the reader says it
-	 * ("Episode 7 The tide table", "Ep. 7 The tide table", "#7 The tide table") or set off with punctuation
-	 * ("7. The tide table", "Episode 7: The tide table", "7 – The tide table"). A bare number with no word or mark
-	 * before it and none after ("3 rules for a notebook") is part of the title, and so is any title with no number: it
-	 * keeps its words, and its place in the column.
+	 * ("Episode 7 The tide table", "Ep. 7 The tide table") or set off with punctuation ("7. The tide table",
+	 * "Episode 7: The tide table", "#7 – The tide table"). A number set off by nothing ("3 rules for a notebook",
+	 * "#1 mistake") or by a hyphen ("10 - 12 minutes") is part of the title, and so is any title with no number: it
+	 * keeps its words, and its place in the column. Its words must start with a letter, a figure, a quote or a bracket,
+	 * so the number never leaves a headline of punctuation alone.
 	 */
-	const NUMBERED = /^\s*(?:(?:(?:episode|ep|no)\.?\s*|#)?(\p{Nd}{1,4})\s*[.:·–—-]\s+(?=\S)|(?:(?:episode|ep)\.?\s*|#)(\p{Nd}{1,4})\s+(?=[^\s.:·–—-]))/iu;
+	const NUMBERED = /^\s*(?:(?:(?:episode|ep|no)\.?\s*|#)?(\p{Nd}{1,4})\s*[.:·–—]|(?:episode|ep)\.?\s*(\p{Nd}{1,4}))\s+(?=\p{Cf}*[\p{L}\p{N}\p{Pi}\p{Ps}"'])/iu;
 	const numbered = $derived(variant_numbers === 'title');
 	const numberOf = (item) => {
 		const match = numbered ? NUMBERED.exec(item.title) : null;

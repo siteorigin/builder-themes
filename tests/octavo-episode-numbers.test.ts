@@ -50,7 +50,8 @@ async function homeEpisodes(s: ProjectState): Promise<Array<{ number: string; he
   if (!list) throw new Error('Home has no list of episodes');
   return [...list.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(([card]) => ({
     number: text(/<p class="posts__number[^"]*"[^>]*>([\s\S]*?)<\/p>/.exec(card)?.[1] ?? ''),
-    headline: text(/<a\b[^>]*class="[^"]*posts__title[\s\S]*?<\/a>/.exec(card)?.[0] ?? '').replace(/^\d+\.\s*/, '')
+    // A grid's or supporting story's number also stands inline before its words; Home's lead and rows set it apart.
+    headline: text((/<a\b[^>]*class="[^"]*posts__title[\s\S]*?<\/a>/.exec(card)?.[0] ?? '').replace(/<bdi class="posts__index[\s\S]*?<\/bdi>/, ''))
   }));
 }
 
@@ -64,12 +65,15 @@ describe("Octavo's episode numbers", () => {
   it.each([
     ['Episode 7 The tide table at dawn', '7', 'The tide table at dawn'],
     ['Ep. 7 The tide table at dawn', '7', 'The tide table at dawn'],
-    ['#7 The tide table at dawn', '7', 'The tide table at dawn'],
     ['7. The tide table at dawn', '7', 'The tide table at dawn'],
     ['Episode 7: The tide table at dawn', '7', 'The tide table at dawn'],
-    ['7 - The tide table at dawn', '7', 'The tide table at dawn'],
+    ['#7 – The tide table at dawn', '7', 'The tide table at dawn'],
     ['The tide table at dawn', '', 'The tide table at dawn'],
-    ['3 rules for a tide table', '', '3 rules for a tide table']
+    // A number the title's words begin with, or one a hyphen or a mark alone follows, is part of the title.
+    ['3 rules for a tide table', '', '3 rules for a tide table'],
+    ['10 - 12 minutes of tide tables', '', '10 - 12 minutes of tide tables'],
+    ['#1 mistake with tide tables', '', '#1 mistake with tide tables'],
+    ['Episode 7 / The tide table at dawn', '', 'Episode 7 / The tide table at dawn']
   ])('leads Home with “%s” numbered %j, its headline “%s”', async (title, number, headline) => {
     const { state } = withEpisode(site(), title);
     const [lead, ...earlier] = await homeEpisodes(state);
@@ -86,7 +90,8 @@ describe("Octavo's episode numbers", () => {
     expect((await homeEpisodes(renamed))[0]).toEqual({ number: '8', headline: 'The tide table at dawn' });
     const episodes = renamed.collections.episodes;
     const page = generateProject(renamed).get(`src/routes${entryRoute(episodes, episodes.entries[created.entryId])}+page.svelte`);
-    expect(page).toContain('Episode 8 The tide table at dawn');
-    expect(page).toContain('40 minutes');
+    // The page's own heading and its Length fact, not only its metadata.
+    expect(page).toMatch(/<h1\b[^>]*>\{"Episode 8 The tide table at dawn"\}<\/h1>/);
+    expect(page).toMatch(/>\{"Length"\}<\/p>\s*<p\b[^>]*>\{"40 minutes"\}<\/p>/);
   });
 });
