@@ -1529,21 +1529,29 @@
 		}
 		/*
 		 * A label stands under the small picture rather than over it. A label that sits on the picture's corner from a
-		 * tablet up is moved there by laying the picture itself out at the square crop, so the entry's markup is the same
-		 * at every width.
+		 * tablet up gets there by laying the picture itself out at the frame's ratio (the square, or the one the Picture
+		 * frame is given), so the entry's markup is the same at every width; the frame keeps that ratio and grows to hold
+		 * the label. A <picture> lays out no box of its own, so the ratio is passed through it.
 		 */
 		.listing__media:where(.listing__item--beside *):where(:has(> .listing__image-label)) {
 			display: flex;
 			flex-direction: column;
 			gap: var(--so-space-xs);
-			aspect-ratio: auto;
 			background: none;
+		}
+		.listing__media:where(.listing__item--beside .listing__media--labelled) {
+			aspect-ratio: auto;
+		}
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(picture),
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(.listing__image),
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(picture > .listing__image) {
+			aspect-ratio: inherit;
 		}
 		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(.listing__image),
 		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(picture > .listing__image) {
 			position: static;
+			flex: none;
 			height: auto;
-			aspect-ratio: 1;
 			background: color-mix(in srgb, currentColor 7%, transparent);
 		}
 		.listing__image-label:where(.listing__item--beside *) {

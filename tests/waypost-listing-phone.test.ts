@@ -156,16 +156,19 @@ describe('a Waypost listing set closer on a phone', () => {
 describe('the Home pages set closer on a phone', () => {
   /** A kit's Home listing: its placement's props. */
   const homeListing = (kit: string) =>
-    Object.values((WAYPOST_PACK.siteKits?.find((k) => k.id === kit)?.pages.find((p) => p.key === 'home')?.tree as { nodes?: Record<string, { componentId?: string; props?: Record<string, unknown> }> })?.nodes ?? {}).find(
+    Object.values((WAYPOST_PACK.siteKits?.find((k) => k.id === kit)?.pages.find((p) => p.key === 'home')?.tree as { nodes?: Record<string, { componentId?: string; props?: Record<string, unknown>; variants?: Record<string, string> }> })?.nodes ?? {}).find(
       (n) => n.componentId === 'listing.cards'
-    )?.props;
+    );
 
   it.each([
     ['alder-house', { factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }],
     ['stonewater', { factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', imageLabel: 'Illustrative rendering' }]
   ])('%s: the Home list puts each picture beside its name and keeps its facts and disclosures', (kit, kept) => {
-    const props = homeListing(kit);
+    const node = homeListing(kit);
+    const props = node?.props;
     expect(props).toMatchObject({ phonePicture: 'beside', ...kept });
+    // The colour column keeps its own arrangement on a phone, so the setting needs a grid or rows.
+    expect(node?.variants?.layout ?? 'grid').not.toBe('column');
     expect(props?.showSummary ?? true).toBe(true);
   });
 });
