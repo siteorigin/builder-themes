@@ -458,7 +458,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Solid field"
 				},
 				"muted": {
 					"label": "Soft panel"

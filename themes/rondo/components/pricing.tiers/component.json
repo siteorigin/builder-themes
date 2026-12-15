@@ -132,7 +132,7 @@
 					"options": [
 						{
 							"value": "field",
-							"label": "Field"
+							"label": "Solid field"
 						},
 						{
 							"value": "accent",
