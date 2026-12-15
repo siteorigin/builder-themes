@@ -228,3 +228,24 @@ Already right, and left alone: the opening heading (58 px), section headings (48
 The dot in a browser tab's title comes from the app, between the page and the site name, and is not the theme's.
 
 `static-html.json` is brought up to date for the nine sections changed since round 1. Their scripts are unchanged; each has the same size and text with JavaScript on and off, on every page of the four previews at 1280 and 360 px.
+
+## Round 11: Gate B, 2026-12-15, `2e4401dd`
+
+### Notes
+
+- Whole house is next: the same spacing and type checks, before the author looks at it.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 11.1 | More room over the opening than First visit gives its words | Whole house, 1280: 105 px under a header on the same ground | `layout.split` at `space.section`, in `patterns/floor-plan.ts` | Rhythm | B | D1 | `space.hero` | 105 → 66 px; 64 → 32 at 360 |
+| 11.2 | The opening's words sit at one even distance | Whole house, 1280: eyebrow to heading 24 px, 8 on every other heading; lead to button 24, 32 under the closing lead | One `space.lg` gap for all four | Rhythm | B | D1, D8 | The distances the other sections use | 24 → 8 px; 24 → 32 |
+| 11.3 | The opening's lead is darker than First visit's | Whole house: the page's ink, not the muted color | No color set | Type | B | D4 | `color.muted` | Ink → muted |
+| 11.4 | The arrow of an open step points at a corner | Every site with this section: turned 225 degrees | The base stylesheet turns an icon in an open summary 45 degrees, for a plus | States | B | None | The arrow opts out; the base rule weighs one class, so it can. `tests/open-arrow.test.ts` | 225 → 180 degrees |
+| 11.5 | The steps are numbered, but nothing refers to the numbers | Whole house: 01 to 03 beside titles that already run through the day; they also push the titles 1 to 2 px out of line | `numbered` in the kit | Composition | B | D10 | No numbers; numbers stay for places on a picture | 3 → 0 |
+| 11.6 | One picture on the page with round corners | Whole house: 10 px; 0 on Home, First visit and One room | `radius.picture` | Lines and edges | B | D5 | Square, as a setting in the kit | 10 → 0 px |
+| 11.7 | The floor plan has hairlines between furniture and walls, and its mat runs through the front door | Whole house, every width | Edges that only met, on a turned plan; the mat started before the door | Composition | B | D6 | Pieces run into the wall; the mat lies inside the doorway | None left at 1280 and 360, at twice the pixels |
+| 11.8 | The plan is close under the button on a phone | Whole house, 360: 24 px | `space.xl` between the stacked columns | Rhythm | B | D1 | `space.2xl` | 24 → 40 px |
+
+Already right, and left alone: the opening heading (58 px), section headings (48), the line under each (20.6) and 105 px on each side of every other section; 64 at 360. The questions start on the same edge as One room's (472 px).

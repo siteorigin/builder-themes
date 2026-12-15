@@ -427,7 +427,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary .so-icon { transition: transform 200ms cubic-bezier(0.2, 0, 0, 1); }
-details[open] > summary .so-icon { transform: rotate(45deg); }
+/* A plus turns into a cross. No heavier than one class, so a component whose icon is an arrow can say otherwise. */
+:where(details[open] > summary) .so-icon { transform: rotate(45deg); }
 
 .so-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 

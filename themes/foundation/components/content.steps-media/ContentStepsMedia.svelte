@@ -293,6 +293,8 @@
 	:where(.tour__mark) :global(.tour__chevron) {
 		width: 1em;
 		height: 1em;
+		/* Not the base stylesheet's 45 degrees for an open summary, which makes a plus a cross: this is an arrow. */
+		transform: none;
 		transition: rotate 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	:where(.tour__entry[open] .tour__mark) :global(.tour__chevron) {

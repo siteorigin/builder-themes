@@ -195,13 +195,13 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           eyebrow: 'A walk through the house',
           heading: 'One choice leads to another',
           lead: 'We trace a day in the life of your home, room by room.',
-          numbered: true,
+          numbered: false,
           steps: [
             { title: 'Breakfast at the counter', image: sampleImage('kitchen'), description: 'The first person up needs a light over the counter. From the hall we check how far it shines.' },
             { title: 'A chair in the hall', image: sampleImage('reading'), description: 'Moving the books out of the bedroom makes a quiet spot by the window. We try an armchair there, clear of the kitchen door.' },
             { title: 'The last room to wake up', image: sampleImage('bedroom'), description: 'Hang the bedroom door the other way. Even with the door ajar, the kitchen light can’t reach the pillow.' }
           ]
-        }, { variant: { layout: 'media-first', tone: 'muted' } }),
+        }, { variant: { layout: 'media-first', tone: 'muted' }, overrides: { picture: { base: { radius: '0px' } }, inlinePicture: { base: { radius: '0px' } } } }),
         b.place('faq.list', {
           eyebrow: 'Scope and fees',
           heading: 'From survey to keys',
