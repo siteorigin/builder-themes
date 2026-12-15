@@ -47,7 +47,7 @@
 	{#if paper.length}
 		<div class="table-block__paper">
 			{#each paper as sheet, index (index)}
-				<SoTable table={sheet} caption={(caption ? caption + ' · ' : '') + (index + 1) + ' / ' + paper.length} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.columnHead} cellClass={so_o?.cell} />
+				<SoTable table={sheet} caption={caption ? `${caption} (${index + 1}/${paper.length})` : `${index + 1}/${paper.length}`} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.columnHead} cellClass={so_o?.cell} />
 			{/each}
 		</div>
 	{/if}

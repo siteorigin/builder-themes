@@ -574,7 +574,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -584,7 +584,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -594,7 +594,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -913,7 +913,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -923,7 +923,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -933,7 +933,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -943,7 +943,7 @@
 				{
 					"id": "r4",
 					"label": "Marsh Birds",
-					"text": "Wildlife walk · 3 hours · gentle",
+					"text": "Gentle wildlife walk over 3 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -953,7 +953,7 @@
 				{
 					"id": "r5",
 					"label": "Valley Cycle",
-					"text": "Cycle · 5 hours · easy",
+					"text": "Easy cycle ride over 5 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -1060,7 +1060,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -1070,7 +1070,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -1080,7 +1080,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -1090,7 +1090,7 @@
 				{
 					"id": "r4",
 					"label": "Marsh Birds",
-					"text": "Wildlife walk · 3 hours · gentle",
+					"text": "Gentle wildlife walk over 3 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -1100,7 +1100,7 @@
 				{
 					"id": "r5",
 					"label": "Valley Cycle",
-					"text": "Cycle · 5 hours · easy",
+					"text": "Easy cycle ride over 5 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -1110,7 +1110,7 @@
 				{
 					"id": "r6",
 					"label": "Island Crossing",
-					"text": "Boat and walk · 6 hours · moderate",
+					"text": "Moderate boat and walk over 6 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -1120,7 +1120,7 @@
 				{
 					"id": "r7",
 					"label": "Night Sky Walk",
-					"text": "Evening walk · 2 hours · gentle",
+					"text": "Gentle evening walk over 2 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -1174,7 +1174,7 @@
 				{
 					"id": "r1",
 					"label": "Quay Cottage",
-					"text": "Harbour · 2 bedrooms",
+					"text": "2 bedrooms by the harbour",
 					"image": {
 						"assetId": "@media:hh-p1-1",
 						"alt": "Quay Cottage from the quay"
@@ -1188,7 +1188,7 @@
 				{
 					"id": "r2",
 					"label": "Hillside Villa with the long garden",
-					"text": "Hill · 4 bedrooms",
+					"text": "4 bedrooms on the hill",
 					"image": {
 						"assetId": "@media:hh-p2-1",
 						"alt": "Hillside Villa from the drive"
@@ -1202,7 +1202,7 @@
 				{
 					"id": "r3",
 					"label": "Mill House",
-					"text": "Village · 5 bedrooms",
+					"text": "5 bedrooms in the village",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1256,7 +1256,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1266,7 +1266,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1276,7 +1276,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1334,7 +1334,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1344,7 +1344,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1354,7 +1354,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1642,7 +1642,7 @@
 						{
 							"id": "r1",
 							"label": "Headland Walk",
-							"text": "Coast walk · 6 hours · moderate",
+							"text": "Moderate coast walk over 6 hours",
 							"linkLabel": "",
 							"link": {
 								"type": "none",
@@ -1652,7 +1652,7 @@
 						{
 							"id": "r2",
 							"label": "Estuary Paddle",
-							"text": "Sea kayak · 4 hours · easy",
+							"text": "Easy sea kayak over 4 hours",
 							"linkLabel": "",
 							"link": {
 								"type": "none",
@@ -1662,7 +1662,7 @@
 						{
 							"id": "r3",
 							"label": "Ridge Day",
-							"text": "Hill walk · 7 hours · brisk",
+							"text": "Brisk hill walk over 7 hours",
 							"linkLabel": "",
 							"link": {
 								"type": "none",
@@ -1773,7 +1773,7 @@
 						{
 							"id": "r1",
 							"label": "Quay Cottage",
-							"text": "Harbour · 2 bedrooms",
+							"text": "2 bedrooms by the harbour",
 							"image": {
 								"assetId": "@media:hh-p1-1",
 								"alt": "Quay Cottage from the quay"
@@ -1787,7 +1787,7 @@
 						{
 							"id": "r2",
 							"label": "Hillside Villa with the long garden",
-							"text": "Hill · 4 bedrooms",
+							"text": "4 bedrooms on the hill",
 							"image": {
 								"assetId": "@media:hh-p2-1",
 								"alt": "Hillside Villa from the drive"
@@ -1801,7 +1801,7 @@
 						{
 							"id": "r3",
 							"label": "Mill House",
-							"text": "Village · 5 bedrooms",
+							"text": "5 bedrooms in the village",
 							"image": {
 								"assetId": null,
 								"alt": ""
@@ -1920,7 +1920,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1930,7 +1930,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1940,7 +1940,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1979,7 +1979,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1989,7 +1989,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -1999,7 +1999,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2039,7 +2039,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2049,7 +2049,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2059,7 +2059,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2105,7 +2105,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2115,7 +2115,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2125,7 +2125,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2171,7 +2171,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2181,7 +2181,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2191,7 +2191,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2233,7 +2233,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2243,7 +2243,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2257,7 +2257,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "url",
@@ -2271,7 +2271,7 @@
 				{
 					"id": "r4",
 					"label": "Marsh Birds",
-					"text": "Wildlife walk · 3 hours · gentle",
+					"text": "Gentle wildlife walk over 3 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2281,7 +2281,7 @@
 				{
 					"id": "r5",
 					"label": "Valley Cycle",
-					"text": "Cycle · 5 hours · easy",
+					"text": "Easy cycle ride over 5 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2320,7 +2320,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2330,7 +2330,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2340,7 +2340,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -2432,7 +2432,7 @@
 				{
 					"id": "r1",
 					"label": "Headland Walk",
-					"text": "Coast walk · 6 hours · moderate",
+					"text": "Moderate coast walk over 6 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2442,7 +2442,7 @@
 				{
 					"id": "r2",
 					"label": "Estuary Paddle",
-					"text": "Sea kayak · 4 hours · easy",
+					"text": "Easy sea kayak over 4 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2452,7 +2452,7 @@
 				{
 					"id": "r3",
 					"label": "Ridge Day",
-					"text": "Hill walk · 7 hours · brisk",
+					"text": "Brisk hill walk over 7 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2462,7 +2462,7 @@
 				{
 					"id": "r4",
 					"label": "Marsh Birds",
-					"text": "Wildlife walk · 3 hours · gentle",
+					"text": "Gentle wildlife walk over 3 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2472,7 +2472,7 @@
 				{
 					"id": "r5",
 					"label": "Valley Cycle",
-					"text": "Cycle · 5 hours · easy",
+					"text": "Easy cycle ride over 5 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2482,7 +2482,7 @@
 				{
 					"id": "r6",
 					"label": "Island Crossing",
-					"text": "Boat and walk · 6 hours · moderate",
+					"text": "Moderate boat and walk over 6 hours",
 					"linkLabel": "See the day",
 					"link": {
 						"type": "url",
@@ -2600,7 +2600,7 @@
 				{
 					"id": "r1",
 					"label": "Quay Cottage",
-					"text": "Harbour · 2 bedrooms",
+					"text": "2 bedrooms by the harbour",
 					"image": {
 						"assetId": "@media:hh-p1-1",
 						"alt": "Quay Cottage from the quay"
@@ -2750,7 +2750,7 @@
 				{
 					"id": "r1",
 					"label": "Quay Cottage",
-					"text": "Harbour · 2 bedrooms",
+					"text": "2 bedrooms by the harbour",
 					"image": {
 						"assetId": "@media:hh-p1-1",
 						"alt": "Quay Cottage from the quay"
@@ -2764,7 +2764,7 @@
 				{
 					"id": "r2",
 					"label": "Hillside Villa with the long garden",
-					"text": "Hill · 4 bedrooms",
+					"text": "4 bedrooms on the hill",
 					"image": {
 						"assetId": "@media:hh-p2-1",
 						"alt": "Hillside Villa from the drive"
@@ -2778,7 +2778,7 @@
 				{
 					"id": "r3",
 					"label": "Mill House",
-					"text": "Village · 5 bedrooms",
+					"text": "5 bedrooms in the village",
 					"image": {
 						"assetId": null,
 						"alt": ""

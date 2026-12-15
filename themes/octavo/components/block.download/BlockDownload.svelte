@@ -172,8 +172,8 @@
 	.download__meta {
 		font-variant-numeric: tabular-nums;
 	}
-	:where(.download__meta) > bdi + :is(bdi, span)::before {
-		content: ' · ';
+	:where(.download__meta) > bdi:where(:not(:last-child))::after {
+		content: ',';
 	}
 	.download__description {
 		max-inline-size: 44em;

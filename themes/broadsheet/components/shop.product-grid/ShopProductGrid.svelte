@@ -121,7 +121,7 @@
 		{/if}
 		<div class={['product-grid__main', controlled && 'product-grid__main--controlled', so_o?.main]}>
 			{#if shelved}
-				<nav class={['product-grid__shelves', so_o?.shelves]} aria-label={has(heading) ? `${heading} · ${text().storeCollections}` : text().storeCollections}>
+				<nav class={['product-grid__shelves', so_o?.shelves]} aria-label={has(heading) ? `${heading}, ${text().storeCollections}` : text().storeCollections}>
 					<ul class={['product-grid__shelf-list', so_o?.shelfList]}>
 						{#each shelves.value.slice(0, shelfCount) as item (item.id)}
 							{@const current = source !== 'manual' && grid.title && item.title === grid.title}

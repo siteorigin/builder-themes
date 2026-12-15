@@ -18,7 +18,7 @@ export const STATOR_PATTERNS: Pattern[] = [
     b.place('stats.row', {}, muted)
   ]),
   pattern({ id: 'install-and-requirements', name: 'Install command and requirements', description: 'A hero with a copyable install command, then the requirements it needs.', category: 'hero', tags: ['hero', 'install', 'command', 'requirements', 'developer'] }, (b) => [
-    b.place('hero.install', { note: 'Example commands, for macOS, Linux and Windows.', frameTitle: 'Sample output · ~/website', output: INSTALL_OUTPUT, primaryLink: pageLink('docs'), secondaryLink: pageLink('features') }),
+    b.place('hero.install', { note: 'Example commands, for macOS, Linux and Windows.', frameTitle: 'Sample output from ~/website', output: INSTALL_OUTPUT, primaryLink: pageLink('docs'), secondaryLink: pageLink('features') }),
     b.place('layout.section', {}, { variant: { tone: 'default', spacing: 'compact' }, slots: { content: [b.place('block.facts', { heading: 'What it needs', items: [
       { label: 'Systems', value: 'macOS, Linux and Windows', link: NO_LINK },
       { label: 'Installs with', value: 'npm, Homebrew or curl', link: NO_LINK },

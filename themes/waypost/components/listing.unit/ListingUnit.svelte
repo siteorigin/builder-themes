@@ -174,9 +174,9 @@
 					{/if}
 					{#if has(kind) || has(area)}
 						<p class={['unit__summary', so_o?.summary]}>
-							{#if has(kind)}<span data-so-text={so_text?.('kind')}>{kind}</span>{/if}
+							{#if has(kind)}<span data-so-text={so_text?.('kind')}>{kind}</span>{#if has(area)},{/if}{/if}
 							{#if has(area)}
-								<span class="unit__area">{#if has(kind)}<span aria-hidden="true">·&nbsp;</span>{/if}<bdi data-so-text={so_text?.('area')}>{area}</bdi></span>
+								<span class="unit__area"><bdi data-so-text={so_text?.('area')}>{area}</bdi></span>
 							{/if}
 						</p>
 					{/if}

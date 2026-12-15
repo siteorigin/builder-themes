@@ -258,7 +258,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('street-dish'),
             excerpt: 'A charred chicken flatbread with crisp rosemary potatoes, pickle and a wedge of lime.',
-            values: { service: 'Tuesday · Harbour Street', price: '$15', unit: 'Per tray' },
+            values: { service: 'Tuesday on Harbour Street', price: '$15', unit: 'Per tray' },
             body: [
               'Look for the hatch by the east gate from 11:30 am. The potatoes take a second turn on the flat-top while we wrap the chicken in warm bread.',
               'Ask for the tray with halloumi instead of chicken for the same price. For the full list of sides and drinks, see [the menu](/menu/).'
@@ -271,7 +271,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('truck-market'),
             excerpt: 'Pick two flatbreads from the board and split a tray of charred corn, slaw and pickles.',
-            values: { service: 'Friday · Mill Lane', price: '$29', unit: 'For two' },
+            values: { service: 'Friday on Mill Lane', price: '$29', unit: 'For two' },
             body: [
               'We pull into the yard behind the taproom at five. Choose any two wraps. We serve the sides in the middle with a stack of napkins.',
               'The yard has tables outside. In rough weather, check [the week’s stops](/find-us/) before you head out.'
@@ -284,7 +284,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('truck-grill'),
             excerpt: 'A warm flatbread folded round charred peppers, potatoes, a fried egg and green sauce.',
-            values: { service: 'Saturday · Old Market', price: '$10', unit: 'Per wrap' },
+            values: { service: 'Saturday at Old Market', price: '$10', unit: 'Per wrap' },
             body: [
               'Breakfast runs from 11 am to noon, beside the flower stalls at the north end. We cook the eggs as you order and keep the chilli oil on the side.',
               'The [regular menu](/menu/) runs alongside breakfast and carries on through lunch. Last orders are at 2:30 pm.'

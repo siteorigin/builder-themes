@@ -16,7 +16,7 @@
 
 	let {
 		title = 'Episode 3. Reading the monthly accounts',
-		artist = 'Northline Advisory · 14 minutes',
+		artist = '14 minutes with Northline Advisory',
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',

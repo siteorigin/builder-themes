@@ -1408,9 +1408,6 @@
 	:where(.schedule--layout-poster) .schedule__details {
 		display: inline;
 	}
-	:where(.schedule--layout-poster .schedule__title) + .schedule__details::before {
-		content: ' · ';
-	}
 	/* A day off says so at the day's own size: the one word is the whole row. */
 	:where(.schedule--layout-poster .schedule__item:only-child:not(:has(> .schedule__time, > .schedule__where))) .schedule__title {
 		font-family: var(--so-text-h1-family);

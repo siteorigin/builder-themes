@@ -38,7 +38,7 @@
 		"artist": {
 			"type": "string",
 			"label": "Artist or subtitle",
-			"default": "Northline Advisory · 14 minutes",
+			"default": "14 minutes with Northline Advisory",
 			"maxLength": 200,
 			"description": "Who made it, or a line about it, such as the show’s or the album’s name.",
 			"sampleDefault": true

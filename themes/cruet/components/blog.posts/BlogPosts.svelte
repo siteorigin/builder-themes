@@ -366,6 +366,7 @@
 		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
+		column-gap: var(--so-space-md);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-variant-numeric: tabular-nums;
@@ -373,10 +374,6 @@
 	}
 	:where(.posts--tone-inverse) .posts__meta {
 		color: color-mix(in srgb, currentColor 78%, transparent);
-	}
-	.posts__meta > :where(* + *)::before {
-		content: '\00b7' / '';
-		margin-inline: var(--so-space-xs);
 	}
 	/* Only give a date rail to a story with a date or a byline. */
 	@container (min-width: 42rem) {
@@ -393,9 +390,6 @@
 		}
 		:where(.posts--layout-text .posts__body:has(.posts__meta)) > :where(:not(.posts__meta)) {
 			grid-column: 2;
-		}
-		:where(.posts--layout-text) .posts__meta > :where(* + *)::before {
-			content: none;
 		}
 	}
 

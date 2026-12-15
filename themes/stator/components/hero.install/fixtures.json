@@ -193,7 +193,7 @@
 		"props": {
 			"heading": "Review the work still waiting",
 			"frameTitle": "Sample output",
-			"output": "$ example-cli review\n2 tasks ready · 1 pending\n\ntask              owner   status\nUpdate navigation Lee     ready\nProof new copy    Sam     ready\nConfirm totals    Jo      pending"
+			"output": "$ example-cli review\n2 tasks ready, 1 pending\n\ntask              owner   status\nUpdate navigation Lee     ready\nProof new copy    Sam     ready\nConfirm totals    Jo      pending"
 		}
 	},
 	"prompt": {
@@ -469,8 +469,8 @@
 			"eyebrow": "Branchkit",
 			"heading": "See which branches have merged",
 			"lead": "Preview the branches you can remove and check the ones that need another look.",
-			"output": "$ branchkit status\n2 safe to tidy · 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
-			"frameTitle": "Sample output · ~/my-app",
+			"output": "$ branchkit status\n2 safe to tidy, 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
+			"frameTitle": "Sample output from ~/my-app",
 			"primaryLabel": "Get started",
 			"primaryLink": {
 				"type": "url",
@@ -510,8 +510,8 @@
 			"eyebrow": "Branchkit",
 			"heading": "See which branches have merged",
 			"lead": "Preview the branches you can remove and check the ones that need another look.",
-			"output": "$ branchkit status\n2 safe to tidy · 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
-			"frameTitle": "Sample output · ~/my-app",
+			"output": "$ branchkit status\n2 safe to tidy, 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
+			"frameTitle": "Sample output from ~/my-app",
 			"primaryLabel": "Get started",
 			"primaryLink": {
 				"type": "url",
@@ -552,7 +552,7 @@
 			"eyebrow": "Branchkit",
 			"heading": "See which branches have merged",
 			"lead": "Preview the branches you can remove and check the ones that need another look.",
-			"output": "$ branchkit status\n2 safe to tidy · 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
+			"output": "$ branchkit status\n2 safe to tidy, 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
 			"frameTitle": "A session from the documentation with a title that wraps across multiple lines in a narrow column. Review the command and the branch list.",
 			"primaryLabel": "Get started",
 			"primaryLink": {
@@ -592,7 +592,7 @@
 			"tone": "inverse"
 		},
 		"props": {
-			"output": "$ project check\nEvery check on the launch plan has passed · see the review\n\nReview the plan in your workspace.\nOpen the next task to continue.",
+			"output": "$ project check\nEvery check on the launch plan has passed, as the review shows\n\nReview the plan in your workspace.\nOpen the next task to continue.",
 			"frameTitle": "This week’s launch checks",
 			"note": "",
 			"commands": []

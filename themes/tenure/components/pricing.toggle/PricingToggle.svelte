@@ -79,7 +79,7 @@
 			<div
 				class={['billing__switch', 'so-choice-group', so_o?.switch]}
 				role="group"
-				aria-label={has(switchLabel) ? switchLabel : [monthlyLabel, annualLabel].join(' · ')}
+				aria-label={has(switchLabel) ? switchLabel : [monthlyLabel, annualLabel].join(', ')}
 			>
 				<SoLink
 					data-so-text={so_text?.('monthlyLabel')}
@@ -430,7 +430,7 @@
 			content: none;
 		}
 		:where(.billing--compact) .billing__features :global(:where(ul > li):where(:not(:last-child))::after) {
-			content: ' · ';
+			content: '. ';
 			position: static;
 			border: 0;
 			transform: none;

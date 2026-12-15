@@ -91,7 +91,7 @@
 							{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
 							{#if has(plan.actionLabel) && has(plan.actionLink)}
 								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink}
-									aria-label={has(plan.name) && !plan.actionLabel.includes(plan.name) ? [plan.actionLabel, plan.name].join(' · ') : undefined}
+									aria-label={has(plan.name) && !plan.actionLabel.includes(plan.name) ? [plan.actionLabel, plan.name].join(', ') : undefined}
 									appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
 							{/if}
 						</li>

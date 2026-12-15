@@ -143,7 +143,7 @@
 								{#if needle}
 									{#if has(matches)}
 										{#if has(matchLabel)}<strong>{matchLabel}</strong>{/if}
-										<span>{#each matches as area, i (area.id)}{#if i}{' · '}{/if}<bdi>{area.name}</bdi>{/each}</span>
+										<span>{#each matches as area, i (area.id)}{#if i}{', '}{/if}<bdi>{area.name}</bdi>{/each}</span>
 									{:else if has(noMatchLabel)}
 										{noMatchLabel}
 									{:else}

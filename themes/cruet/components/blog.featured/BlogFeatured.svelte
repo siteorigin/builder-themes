@@ -283,6 +283,7 @@
 		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
+		column-gap: var(--so-space-sm);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-variant-numeric: tabular-nums;
@@ -290,10 +291,6 @@
 	}
 	:where(.featured-post--tone-inverse) .featured-post__meta {
 		color: color-mix(in srgb, currentColor 78%, transparent);
-	}
-	.featured-post__meta > :where(* + *)::before {
-		content: '\00b7' / '';
-		margin-inline: var(--so-space-xs);
 	}
 	.featured-post__text {
 		margin: 0;

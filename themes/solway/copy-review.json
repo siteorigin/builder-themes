@@ -1,0 +1,73 @@
+{
+	"contact.form": {
+		"source": "cb8ea1342fd55a63d445c7077087af178d74090cbc4de956ea127891fc24d502",
+		"reviewed": {
+			"heading": "The ID is made from the section’s own, and whether there is a heading decides if the part is named by it. The words are only the heading’s.",
+			"note": "The words are only shown, inside the form.",
+			"offlineMessage": "Whether the form is connected decides if it shows. The words are only shown."
+		}
+	},
+	"content.schedule": {
+		"source": "8d22b51ae8f682d20c8f5a08f9b6a5882d34af1e6d9bf70d67e0ef3710d59b2d",
+		"reviewed": {
+			"allLabel": "The words are only the choice that shows every session. Its value is empty.",
+			"emptyLabel": "The same words are shown in each day with no sessions.",
+			"emptyMessage": "Whether there are sessions decides which of the two shows. The words are only shown.",
+			"heading": "Whether there is a heading sets the level of the headings under it. The words are only the heading’s.",
+			"items.day": "The sessions are grouped by day and class, and a visitor’s filter compares those same words. They are otherwise only shown.",
+			"items.details": "The sessions are grouped by day and class, and a visitor’s filter compares those same words. They are otherwise only shown.",
+			"items.format": "The sessions are grouped by day and class, and a visitor’s filter compares those same words. They are otherwise only shown.",
+			"items.level": "The sessions are grouped by day and class, and a visitor’s filter compares those same words. They are otherwise only shown.",
+			"items.linkLabel": "The sessions are grouped by day and class, and a visitor’s filter compares those same words. They are otherwise only shown.",
+			"items.place": "The sessions are grouped by day and class, and a visitor’s filter compares those same words. They are otherwise only shown.",
+			"items.time": "The sessions are grouped by day and class, and a visitor’s filter compares those same words. They are otherwise only shown.",
+			"items.title": "The sessions are grouped by day and class, and a visitor’s filter compares those same words. They are otherwise only shown.",
+			"lead": "Whether there are sessions decides which of the two shows. The words are only shown."
+		}
+	},
+	"features.locks": {
+		"source": "992986b9695c273bae46c03214e696f34cfed7fd4c58475e3f2054380a677cd1",
+		"reviewed": {
+			"heading": "Whether there is a heading sets the level of the headings under it. The words are only the heading’s.",
+			"kinds.description": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"kinds.duration": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"kinds.format": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"kinds.linkLabel": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"kinds.question": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"kinds.suits": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"kinds.title": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"suitsLabel": "The same label is shown in each row."
+		}
+	},
+	"pricing.compare": {
+		"source": "c4dbd29b2a198e1f17bd0b730705c0018f0e2d71ad6a106f8b3c13524268757b",
+		"reviewed": {
+			"heading": "Besides being shown, the words name the table for screen readers.",
+			"scrollHint": "The ID is the section’s own, and whether there is a hint decides if the table points to it. The words are only shown."
+		}
+	},
+	"pricing.plans": {
+		"source": "752b0e16e825dbb6b74b5ed8578f40144d93ea5dcdc375c0cba8d8f2b2f1eb92",
+		"reviewed": {
+			"heading": "Whether there is a heading sets the level of the headings under it. The words are only the heading’s.",
+			"plans.actionLabel": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.description": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.features": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.name": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.period": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.price": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.priceNote": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.pricePrefix": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown."
+		}
+	},
+	"pricing.toggle": {
+		"source": "e27729a7a303ee689151d10de48404c7ea8831b06b31ef8c9d5f0a08a13a14d6",
+		"reviewed": {
+			"heading": "Whether there is a heading sets the level of the headings under it. The words are only the heading’s.",
+			"plans.actionLabel": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.description": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.features": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"plans.name": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown."
+		}
+	}
+}

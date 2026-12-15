@@ -21,7 +21,7 @@
 			"options": [
 				{
 					"value": "landscape",
-					"label": "Landscape · 4:3"
+					"label": "Landscape (4:3)"
 				},
 				{
 					"value": "square",
@@ -29,7 +29,7 @@
 				},
 				{
 					"value": "portrait",
-					"label": "Portrait · 4:5"
+					"label": "Portrait (4:5)"
 				}
 			],
 			"description": "Use the same frame for every picture.",

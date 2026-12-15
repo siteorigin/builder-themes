@@ -150,7 +150,7 @@
 			],
 			"termsOnly": true,
 			"searchLabel": "Look up a term",
-			"countLabel": "Terms shown · {count} of {total}"
+			"countLabel": "{count} of {total} terms shown"
 		},
 		"variants": {
 			"tone": "muted",
@@ -754,7 +754,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"term": "A · Annual review 1",
+					"term": "A annual review 1",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -765,7 +765,7 @@
 				},
 				{
 					"id": "item-2",
-					"term": "A · Budget notes 2",
+					"term": "A budget notes 2",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -776,7 +776,7 @@
 				},
 				{
 					"id": "item-3",
-					"term": "A · Client document 3",
+					"term": "A client document 3",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -787,7 +787,7 @@
 				},
 				{
 					"id": "item-4",
-					"term": "B · Annual review 4",
+					"term": "B annual review 4",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -798,7 +798,7 @@
 				},
 				{
 					"id": "item-5",
-					"term": "B · Budget notes 5",
+					"term": "B budget notes 5",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -809,7 +809,7 @@
 				},
 				{
 					"id": "item-6",
-					"term": "C · Client document 6",
+					"term": "C client document 6",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -820,7 +820,7 @@
 				},
 				{
 					"id": "item-7",
-					"term": "C · Annual review 7",
+					"term": "C annual review 7",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -831,7 +831,7 @@
 				},
 				{
 					"id": "item-8",
-					"term": "C · Budget notes 8",
+					"term": "C budget notes 8",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -842,7 +842,7 @@
 				},
 				{
 					"id": "item-9",
-					"term": "D · Client document 9",
+					"term": "D client document 9",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -853,7 +853,7 @@
 				},
 				{
 					"id": "item-10",
-					"term": "D · Annual review 10",
+					"term": "D annual review 10",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -864,7 +864,7 @@
 				},
 				{
 					"id": "item-11",
-					"term": "E · Budget notes 11",
+					"term": "E budget notes 11",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -875,7 +875,7 @@
 				},
 				{
 					"id": "item-12",
-					"term": "E · Client document 12",
+					"term": "E client document 12",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -886,7 +886,7 @@
 				},
 				{
 					"id": "item-13",
-					"term": "E · Annual review 13",
+					"term": "E annual review 13",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -897,7 +897,7 @@
 				},
 				{
 					"id": "item-14",
-					"term": "F · Budget notes 14",
+					"term": "F budget notes 14",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -908,7 +908,7 @@
 				},
 				{
 					"id": "item-15",
-					"term": "F · Client document 15",
+					"term": "F client document 15",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -919,7 +919,7 @@
 				},
 				{
 					"id": "item-16",
-					"term": "G · Annual review 16",
+					"term": "G annual review 16",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -930,7 +930,7 @@
 				},
 				{
 					"id": "item-17",
-					"term": "G · Budget notes 17",
+					"term": "G budget notes 17",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -941,7 +941,7 @@
 				},
 				{
 					"id": "item-18",
-					"term": "G · Client document 18",
+					"term": "G client document 18",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -952,7 +952,7 @@
 				},
 				{
 					"id": "item-19",
-					"term": "H · Annual review 19",
+					"term": "H annual review 19",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -963,7 +963,7 @@
 				},
 				{
 					"id": "item-20",
-					"term": "H · Budget notes 20",
+					"term": "H budget notes 20",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -974,7 +974,7 @@
 				},
 				{
 					"id": "item-21",
-					"term": "I · Client document 21",
+					"term": "I client document 21",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -985,7 +985,7 @@
 				},
 				{
 					"id": "item-22",
-					"term": "I · Annual review 22",
+					"term": "I annual review 22",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -996,7 +996,7 @@
 				},
 				{
 					"id": "item-23",
-					"term": "I · Budget notes 23",
+					"term": "I budget notes 23",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1007,7 +1007,7 @@
 				},
 				{
 					"id": "item-24",
-					"term": "J · Client document 24",
+					"term": "J client document 24",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1018,7 +1018,7 @@
 				},
 				{
 					"id": "item-25",
-					"term": "J · Annual review 25",
+					"term": "J annual review 25",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1029,7 +1029,7 @@
 				},
 				{
 					"id": "item-26",
-					"term": "K · Budget notes 26",
+					"term": "K budget notes 26",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1040,7 +1040,7 @@
 				},
 				{
 					"id": "item-27",
-					"term": "K · Client document 27",
+					"term": "K client document 27",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1051,7 +1051,7 @@
 				},
 				{
 					"id": "item-28",
-					"term": "K · Annual review 28",
+					"term": "K annual review 28",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1062,7 +1062,7 @@
 				},
 				{
 					"id": "item-29",
-					"term": "L · Budget notes 29",
+					"term": "L budget notes 29",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1073,7 +1073,7 @@
 				},
 				{
 					"id": "item-30",
-					"term": "L · Client document 30",
+					"term": "L client document 30",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1084,7 +1084,7 @@
 				},
 				{
 					"id": "item-31",
-					"term": "M · Annual review 31",
+					"term": "M annual review 31",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1095,7 +1095,7 @@
 				},
 				{
 					"id": "item-32",
-					"term": "M · Budget notes 32",
+					"term": "M budget notes 32",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1106,7 +1106,7 @@
 				},
 				{
 					"id": "item-33",
-					"term": "N · Client document 33",
+					"term": "N client document 33",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1117,7 +1117,7 @@
 				},
 				{
 					"id": "item-34",
-					"term": "N · Annual review 34",
+					"term": "N annual review 34",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1128,7 +1128,7 @@
 				},
 				{
 					"id": "item-35",
-					"term": "N · Budget notes 35",
+					"term": "N budget notes 35",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1139,7 +1139,7 @@
 				},
 				{
 					"id": "item-36",
-					"term": "O · Client document 36",
+					"term": "O client document 36",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1150,7 +1150,7 @@
 				},
 				{
 					"id": "item-37",
-					"term": "O · Annual review 37",
+					"term": "O annual review 37",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1161,7 +1161,7 @@
 				},
 				{
 					"id": "item-38",
-					"term": "P · Budget notes 38",
+					"term": "P budget notes 38",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1172,7 +1172,7 @@
 				},
 				{
 					"id": "item-39",
-					"term": "P · Client document 39",
+					"term": "P client document 39",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1183,7 +1183,7 @@
 				},
 				{
 					"id": "item-40",
-					"term": "P · Annual review 40",
+					"term": "P annual review 40",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1194,7 +1194,7 @@
 				},
 				{
 					"id": "item-41",
-					"term": "Q · Budget notes 41",
+					"term": "Q budget notes 41",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1205,7 +1205,7 @@
 				},
 				{
 					"id": "item-42",
-					"term": "Q · Client document 42",
+					"term": "Q client document 42",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1216,7 +1216,7 @@
 				},
 				{
 					"id": "item-43",
-					"term": "R · Annual review 43",
+					"term": "R annual review 43",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1227,7 +1227,7 @@
 				},
 				{
 					"id": "item-44",
-					"term": "R · Budget notes 44",
+					"term": "R budget notes 44",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1238,7 +1238,7 @@
 				},
 				{
 					"id": "item-45",
-					"term": "R · Client document 45",
+					"term": "R client document 45",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1249,7 +1249,7 @@
 				},
 				{
 					"id": "item-46",
-					"term": "S · Annual review 46",
+					"term": "S annual review 46",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1260,7 +1260,7 @@
 				},
 				{
 					"id": "item-47",
-					"term": "S · Budget notes 47",
+					"term": "S budget notes 47",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1271,7 +1271,7 @@
 				},
 				{
 					"id": "item-48",
-					"term": "T · Client document 48",
+					"term": "T client document 48",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1282,7 +1282,7 @@
 				},
 				{
 					"id": "item-49",
-					"term": "T · Annual review 49",
+					"term": "T annual review 49",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1293,7 +1293,7 @@
 				},
 				{
 					"id": "item-50",
-					"term": "T · Budget notes 50",
+					"term": "T budget notes 50",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1304,7 +1304,7 @@
 				},
 				{
 					"id": "item-51",
-					"term": "U · Client document 51",
+					"term": "U client document 51",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1315,7 +1315,7 @@
 				},
 				{
 					"id": "item-52",
-					"term": "U · Annual review 52",
+					"term": "U annual review 52",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1326,7 +1326,7 @@
 				},
 				{
 					"id": "item-53",
-					"term": "V · Budget notes 53",
+					"term": "V budget notes 53",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1337,7 +1337,7 @@
 				},
 				{
 					"id": "item-54",
-					"term": "V · Client document 54",
+					"term": "V client document 54",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1348,7 +1348,7 @@
 				},
 				{
 					"id": "item-55",
-					"term": "V · Annual review 55",
+					"term": "V annual review 55",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1359,7 +1359,7 @@
 				},
 				{
 					"id": "item-56",
-					"term": "W · Budget notes 56",
+					"term": "W budget notes 56",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1370,7 +1370,7 @@
 				},
 				{
 					"id": "item-57",
-					"term": "W · Client document 57",
+					"term": "W client document 57",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1381,7 +1381,7 @@
 				},
 				{
 					"id": "item-58",
-					"term": "X · Annual review 58",
+					"term": "X annual review 58",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1392,7 +1392,7 @@
 				},
 				{
 					"id": "item-59",
-					"term": "X · Budget notes 59",
+					"term": "X budget notes 59",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1403,7 +1403,7 @@
 				},
 				{
 					"id": "item-60",
-					"term": "X · Client document 60",
+					"term": "X client document 60",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1414,7 +1414,7 @@
 				},
 				{
 					"id": "item-61",
-					"term": "Y · Annual review 61",
+					"term": "Y annual review 61",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1425,7 +1425,7 @@
 				},
 				{
 					"id": "item-62",
-					"term": "Y · Budget notes 62",
+					"term": "Y budget notes 62",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1436,7 +1436,7 @@
 				},
 				{
 					"id": "item-63",
-					"term": "Z · Client document 63",
+					"term": "Z client document 63",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1447,7 +1447,7 @@
 				},
 				{
 					"id": "item-64",
-					"term": "Z · Annual review 64",
+					"term": "Z annual review 64",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1468,7 +1468,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"term": "A · Annual review 1",
+					"term": "A annual review 1",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1479,7 +1479,7 @@
 				},
 				{
 					"id": "item-2",
-					"term": "A · Budget notes 2",
+					"term": "A budget notes 2",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1490,7 +1490,7 @@
 				},
 				{
 					"id": "item-3",
-					"term": "A · Client document 3",
+					"term": "A client document 3",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1501,7 +1501,7 @@
 				},
 				{
 					"id": "item-4",
-					"term": "B · Annual review 4",
+					"term": "B annual review 4",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1512,7 +1512,7 @@
 				},
 				{
 					"id": "item-5",
-					"term": "B · Budget notes 5",
+					"term": "B budget notes 5",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1523,7 +1523,7 @@
 				},
 				{
 					"id": "item-6",
-					"term": "C · Client document 6",
+					"term": "C client document 6",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1534,7 +1534,7 @@
 				},
 				{
 					"id": "item-7",
-					"term": "C · Annual review 7",
+					"term": "C annual review 7",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1545,7 +1545,7 @@
 				},
 				{
 					"id": "item-8",
-					"term": "C · Budget notes 8",
+					"term": "C budget notes 8",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1556,7 +1556,7 @@
 				},
 				{
 					"id": "item-9",
-					"term": "D · Client document 9",
+					"term": "D client document 9",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1567,7 +1567,7 @@
 				},
 				{
 					"id": "item-10",
-					"term": "D · Annual review 10",
+					"term": "D annual review 10",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1578,7 +1578,7 @@
 				},
 				{
 					"id": "item-11",
-					"term": "E · Budget notes 11",
+					"term": "E budget notes 11",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1589,7 +1589,7 @@
 				},
 				{
 					"id": "item-12",
-					"term": "E · Client document 12",
+					"term": "E client document 12",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1600,7 +1600,7 @@
 				},
 				{
 					"id": "item-13",
-					"term": "E · Annual review 13",
+					"term": "E annual review 13",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1611,7 +1611,7 @@
 				},
 				{
 					"id": "item-14",
-					"term": "F · Budget notes 14",
+					"term": "F budget notes 14",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1622,7 +1622,7 @@
 				},
 				{
 					"id": "item-15",
-					"term": "F · Client document 15",
+					"term": "F client document 15",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1633,7 +1633,7 @@
 				},
 				{
 					"id": "item-16",
-					"term": "G · Annual review 16",
+					"term": "G annual review 16",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1644,7 +1644,7 @@
 				},
 				{
 					"id": "item-17",
-					"term": "G · Budget notes 17",
+					"term": "G budget notes 17",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1655,7 +1655,7 @@
 				},
 				{
 					"id": "item-18",
-					"term": "G · Client document 18",
+					"term": "G client document 18",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1666,7 +1666,7 @@
 				},
 				{
 					"id": "item-19",
-					"term": "H · Annual review 19",
+					"term": "H annual review 19",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1677,7 +1677,7 @@
 				},
 				{
 					"id": "item-20",
-					"term": "H · Budget notes 20",
+					"term": "H budget notes 20",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1688,7 +1688,7 @@
 				},
 				{
 					"id": "item-21",
-					"term": "I · Client document 21",
+					"term": "I client document 21",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1699,7 +1699,7 @@
 				},
 				{
 					"id": "item-22",
-					"term": "I · Annual review 22",
+					"term": "I annual review 22",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1710,7 +1710,7 @@
 				},
 				{
 					"id": "item-23",
-					"term": "I · Budget notes 23",
+					"term": "I budget notes 23",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1721,7 +1721,7 @@
 				},
 				{
 					"id": "item-24",
-					"term": "J · Client document 24",
+					"term": "J client document 24",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1732,7 +1732,7 @@
 				},
 				{
 					"id": "item-25",
-					"term": "J · Annual review 25",
+					"term": "J annual review 25",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1743,7 +1743,7 @@
 				},
 				{
 					"id": "item-26",
-					"term": "K · Budget notes 26",
+					"term": "K budget notes 26",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",
@@ -1754,7 +1754,7 @@
 				},
 				{
 					"id": "item-27",
-					"term": "K · Client document 27",
+					"term": "K client document 27",
 					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
 					"example": "",
 					"linkLabel": "",
@@ -1765,7 +1765,7 @@
 				},
 				{
 					"id": "item-28",
-					"term": "K · Annual review 28",
+					"term": "K annual review 28",
 					"meaning": "Putting the parts of your plan you have chosen into effect.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1776,7 +1776,7 @@
 				},
 				{
 					"id": "item-29",
-					"term": "L · Budget notes 29",
+					"term": "L budget notes 29",
 					"meaning": "The work you ask us to do after the first plan.",
 					"example": "",
 					"linkLabel": "",
@@ -1787,7 +1787,7 @@
 				},
 				{
 					"id": "item-30",
-					"term": "L · Client document 30",
+					"term": "L client document 30",
 					"meaning": "The written record we send you after a review.",
 					"example": "",
 					"linkLabel": "",
@@ -1798,7 +1798,7 @@
 				},
 				{
 					"id": "item-31",
-					"term": "M · Annual review 31",
+					"term": "M annual review 31",
 					"meaning": "A meeting to look at what has changed since we last made a plan.",
 					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
 					"linkLabel": "",
@@ -1809,7 +1809,7 @@
 				},
 				{
 					"id": "item-32",
-					"term": "M · Budget notes 32",
+					"term": "M budget notes 32",
 					"meaning": "The money coming in and going out over a period.",
 					"example": "",
 					"linkLabel": "",

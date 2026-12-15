@@ -137,7 +137,7 @@
 		"props": {
 			"eyebrow": "Friday and Saturday",
 			"heading": "The supper menu",
-			"price": "Three courses · £28",
+			"price": "Three courses for £28",
 			"lead": "Smoked trout, roast chicken with lemon, then the first apricot tart of summer.",
 			"headingEntrance": "words",
 			"primaryLabel": "Ask for a table",
@@ -184,7 +184,7 @@
 		"props": {
 			"eyebrow": "أيام الأحد",
 			"heading": "غداء على الطاولة الطويلة",
-			"price": "ثلاثة أطباق · ٢٨ جنيهاً",
+			"price": "ثلاثة أطباق بسعر ٢٨ جنيهاً",
 			"lead": "من الظهر إلى الثالثة",
 			"note": "أخبرنا عن أي حساسية عند الطلب",
 			"primaryLabel": "احجز طاولة",

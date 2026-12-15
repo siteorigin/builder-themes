@@ -1,0 +1,35 @@
+{
+	"docs.reference": {
+		"source": "4d8d5ab8b08ece686a964db2f4da83f47590a1162b79af08e00d8d4c0583e7ce",
+		"reviewed": {
+			"items.linkLabel": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"items.notes": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"items.summary": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown."
+		}
+	},
+	"hero.install": {
+		"source": "8d20edd93520c60ce1c383e3edfe0e1694c23cf248275b794a76a6d6ace11d19",
+		"reviewed": {
+			"frameTitle": "Besides being shown, the words name the sample’s window for screen readers.",
+			"heading": "Besides being shown, the words name the tabs for screen readers.",
+			"output": "The words are split into lines, columns and a result to lay them out as a terminal prints them. They are only shown.",
+			"secondaryLabel": "The words are only the link’s."
+		}
+	},
+	"pricing.compare": {
+		"source": "2c2eb83a2234fa284ac75663d6422f792615eedd66c0447b2bad55a4997a5f3f",
+		"reviewed": {
+			"features.group": "Rows that follow one another with the same group share a heading, which is the words.",
+			"heading": "Besides being shown, the words name the table for screen readers."
+		}
+	},
+	"pricing.toggle": {
+		"source": "fd25634fe2a1d9c21ab17ba77252aa95417d0852ebd5a86322a877f21d6f0179",
+		"reviewed": {
+			"plans.actionLabel": "Plans with nothing to show are left out. A change of team size reads each plan’s name out with its price. The words are otherwise only shown.",
+			"plans.description": "Plans with nothing to show are left out. A change of team size reads each plan’s name out with its price. The words are otherwise only shown.",
+			"plans.features": "Plans with nothing to show are left out. A change of team size reads each plan’s name out with its price. The words are otherwise only shown.",
+			"plans.name": "Plans with nothing to show are left out. A change of team size reads each plan’s name out with its price. The words are otherwise only shown."
+		}
+	}
+}

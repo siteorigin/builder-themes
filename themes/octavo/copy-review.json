@@ -1,0 +1,35 @@
+{
+	"content.schedule": {
+		"source": "b8bb32a80a9d30d0ea30390d2ccc7439b8afd55181056d9b9bcab71a492637d8",
+		"reviewed": {
+			"emptyText": "Whether there is a message decides the layout of an empty schedule. The words are only shown.",
+			"heading": "Whether there is a heading sets the level of the headings under it. The words are only the heading’s.",
+			"items.details": "The sessions are grouped by their date. The words themselves are only shown.",
+			"items.linkLabel": "The sessions are grouped by their date. The words themselves are only shown.",
+			"items.place": "The sessions are grouped by their date. The words themselves are only shown.",
+			"items.time": "The sessions are grouped by their date. The words themselves are only shown.",
+			"items.title": "The sessions are grouped by their date. The words themselves are only shown.",
+			"pastLabel": "The session’s own status picks which of the three labels shows. The words are only shown.",
+			"soldOutLabel": "The session’s own status picks which of the three labels shows. The words are only shown.",
+			"upcomingLabel": "The session’s own status picks which of the three labels shows. The words are only shown."
+		}
+	},
+	"media.compare": {
+		"source": "33ac93eed11ff0ab89295d4744143c225bae4d56629fc29be0cb4d24a5bc2403",
+		"reviewed": {
+			"first": "The picture’s description stands in for a missing label when the slider’s position is read out. The caption’s fixed ID describes the picture.",
+			"firstCaption": "The ID is made from the section’s own, and whether there is a caption decides if the picture points to it. The words are only the caption.",
+			"firstLabel": "The length sets how the buttons are laid out. Besides being the button’s words, the label is read out with the slider’s position.",
+			"heading": "Besides being shown, the words name the slider when it has no label for screen readers.",
+			"second": "The picture’s description stands in for a missing label when the slider’s position is read out. The caption’s fixed ID describes the picture.",
+			"secondCaption": "The ID is made from the section’s own, and whether there is a caption decides if the picture points to it. The words are only the caption.",
+			"secondLabel": "The length sets how the buttons are laid out. Besides being the button’s words, the label is read out with the slider’s position."
+		}
+	},
+	"shop.search": {
+		"source": "067215115737f06952c9382c17271107441f15131a0fb18cf303c9571543c80d",
+		"reviewed": {
+			"heading": "The ID is made from the section’s own, and whether there is a heading decides if the part is named by it. The words are only the heading’s."
+		}
+	}
+}

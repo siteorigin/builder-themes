@@ -89,7 +89,7 @@
 			"type": "string",
 			"label": "Issue or series",
 			"default": "",
-			"description": "A short reference, such as “No. 8 · Streets”.",
+			"description": "A short reference, such as “Issue 8 on streets”.",
 			"maxLength": 120
 		},
 		"note": {

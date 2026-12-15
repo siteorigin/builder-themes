@@ -134,7 +134,7 @@
 								type="range" min="0" max="100" step="1"
 								value={position}
 								aria-label={sliderLabel?.trim() || heading?.trim() || before + ' / ' + after}
-								aria-valuetext={before + ' ' + position + '% · ' + after + ' ' + (100 - position) + '%'}
+								aria-valuetext={before + ' ' + position + '%, ' + after + ' ' + (100 - position) + '%'}
 								onkeydown={moveRule}
 								oninput={(event) => adjusted = event.currentTarget.valueAsNumber}
 							/>

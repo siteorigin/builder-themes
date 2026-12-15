@@ -163,7 +163,7 @@
 					<p class={['shop-search__count', !showCount && 'so-visually-hidden', so_o?.count]} role="status">
 						{#if search.query.length >= 2 && found.status === 'ready' && total}
 							{fill(matches === 1 ? text().browseOne : text().browseMany, { count: matches })}
-							{#if total < matches}<span aria-hidden="true"> · </span><bdi>1–{total}</bdi>{/if}
+							{#if total < matches}{' '}(<bdi>1–{total}</bdi>){/if}
 						{/if}
 					</p>
 					{#if search.typed}

@@ -193,7 +193,7 @@
 	},
 	"on-muted": {
 		"props": {
-			"note": "House journal · 14 September",
+			"note": "House journal, 14 September",
 			"body": [
 				{
 					"type": "p",
@@ -288,7 +288,7 @@
 	},
 	"on-inverse": {
 		"props": {
-			"note": "House journal · 14 September",
+			"note": "House journal, 14 September",
 			"body": [
 				{
 					"type": "p",
@@ -383,7 +383,7 @@
 	},
 	"reading": {
 		"props": {
-			"note": "House journal · 14 September",
+			"note": "House journal, 14 September",
 			"body": [
 				{
 					"type": "p",
@@ -479,7 +479,7 @@
 	},
 	"stacked": {
 		"props": {
-			"note": "House journal · 14 September",
+			"note": "House journal, 14 September",
 			"body": [
 				{
 					"type": "p",
@@ -574,7 +574,7 @@
 	},
 	"sticky": {
 		"props": {
-			"note": "House journal · 14 September",
+			"note": "House journal, 14 September",
 			"body": [
 				{
 					"type": "p",

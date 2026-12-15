@@ -102,7 +102,7 @@ const standing = (b: ContentBuilder, handle: string): string[] => {
       heading: 'How big is it?',
       only: handle,
       lead: `${here.title}, ${here.size}. All ten pieces are shown at the same scale.`,
-      linkLabel: `Next along the floor · ${next.title}`,
+      linkLabel: `Next along is the ${next.title.toLowerCase()}`,
       link: productRoute(next.handle)
     })
   ];

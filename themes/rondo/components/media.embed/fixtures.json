@@ -33,7 +33,7 @@
     "props": {
       "heading": "",
       "url": "https://example.com/programme",
-      "title": "Opening night · A reading from the programme and an introduction to this season’s artists and their work in print, film and sound",
+      "title": "Opening night with a reading from the programme and an introduction to this season’s artists and their work in print, film and sound",
       "size": "fixed",
       "height": 100,
       "clickToLoad": true

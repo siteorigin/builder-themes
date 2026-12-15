@@ -15,7 +15,7 @@
 				"assetId": "@media:private-room",
 				"alt": "A long wooden table laid for ten in a small private dining room"
 			},
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		}
 	},
@@ -35,7 +35,7 @@
 				"assetId": "@media:private-room",
 				"alt": "A long wooden table laid for ten in a small private dining room"
 			},
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
@@ -113,7 +113,7 @@
 				"assetId": "@media:private-room",
 				"alt": "A long wooden table laid for ten in a small private dining room"
 			},
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
@@ -158,7 +158,7 @@
 				"assetId": "@media:private-room",
 				"alt": "A long wooden table laid for ten in a small private dining room"
 			},
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
@@ -294,7 +294,7 @@
 				"assetId": "@media:private-room",
 				"alt": "A long wooden table laid for ten in a small private dining room"
 			},
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		},
 		"overrides": {
@@ -392,7 +392,7 @@
 			],
 			"actionPosition": "copy",
 			"highlightFacts": true,
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
@@ -419,7 +419,7 @@
 				{"id": "a", "label": "", "text": "Tuesday to Saturday, noon to 2.30 and 5.30 to 10", "link": {"type": "url", "target": "https://example.com/hours"}}
 			],
 			"phoneCrop": "square",
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		}
 	},
@@ -444,7 +444,7 @@
 				{"id": "b", "label": "", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
 				{"id": "c", "label": "Call", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
 			],
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
@@ -471,7 +471,7 @@
 				{"id": "a", "label": "Kitchen hours", "text": "", "link": {"type": "url", "target": "https://example.com/hours"}},
 				{"id": "b", "label": "", "text": "", "link": {"type": "none", "target": ""}}
 			],
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		}
 	},
@@ -514,7 +514,7 @@
 				{"id": "c", "label": "Email the kitchen regarding a private booking", "text": "thereservationsdeskandkitchenteam@example.org", "link": {"type": "email", "target": "thereservationsdeskandkitchenteam@example.org"}}
 			],
 			"highlightFacts": true,
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		}
 	},
@@ -576,7 +576,7 @@
 				"assetId": "@media:private-room",
 				"alt": "A long wooden table laid for ten in a small private dining room"
 			},
-			"frameTitle": "The private room · Friday at seven"
+			"frameTitle": "The private room on Friday at seven"
 		},
 		"variants": {
 			"layout": "split"
@@ -607,7 +607,7 @@
 				"alt": "A long wooden table laid for ten in a small private dining room"
 			},
 			"phoneCrop": "square",
-			"frameTitle": "The private room · Friday at seven",
+			"frameTitle": "The private room on Friday at seven",
 			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {

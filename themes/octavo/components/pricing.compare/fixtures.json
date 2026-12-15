@@ -657,7 +657,7 @@
 			"features": [
 				{
 					"id": "row-1",
-					"feature": "1 · Every article online",
+					"feature": "1. Every article online",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -670,7 +670,7 @@
 				},
 				{
 					"id": "row-2",
-					"feature": "2 · The full archive",
+					"feature": "2. The full archive",
 					"detail": "Back to the first issue",
 					"one": "included",
 					"oneNote": "",
@@ -683,7 +683,7 @@
 				},
 				{
 					"id": "row-3",
-					"feature": "3 · The Friday letter",
+					"feature": "3. The Friday letter",
 					"detail": "If you ask for it",
 					"one": "included",
 					"oneNote": "",
@@ -696,7 +696,7 @@
 				},
 				{
 					"id": "row-4",
-					"feature": "4 · Printed issues by post",
+					"feature": "4. Printed issues by post",
 					"detail": "Posted to you",
 					"one": "excluded",
 					"oneNote": "",
@@ -709,7 +709,7 @@
 				},
 				{
 					"id": "row-5",
-					"feature": "5 · Copies to give away",
+					"feature": "5. Copies to give away",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -722,7 +722,7 @@
 				},
 				{
 					"id": "row-6",
-					"feature": "6 · Every article online",
+					"feature": "6. Every article online",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -735,7 +735,7 @@
 				},
 				{
 					"id": "row-7",
-					"feature": "7 · The full archive",
+					"feature": "7. The full archive",
 					"detail": "Back to the first issue",
 					"one": "included",
 					"oneNote": "",
@@ -748,7 +748,7 @@
 				},
 				{
 					"id": "row-8",
-					"feature": "8 · The Friday letter",
+					"feature": "8. The Friday letter",
 					"detail": "If you ask for it",
 					"one": "included",
 					"oneNote": "",
@@ -761,7 +761,7 @@
 				},
 				{
 					"id": "row-9",
-					"feature": "9 · Printed issues by post",
+					"feature": "9. Printed issues by post",
 					"detail": "Posted to you",
 					"one": "excluded",
 					"oneNote": "",
@@ -774,7 +774,7 @@
 				},
 				{
 					"id": "row-10",
-					"feature": "10 · Copies to give away",
+					"feature": "10. Copies to give away",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -787,7 +787,7 @@
 				},
 				{
 					"id": "row-11",
-					"feature": "11 · Every article online",
+					"feature": "11. Every article online",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -800,7 +800,7 @@
 				},
 				{
 					"id": "row-12",
-					"feature": "12 · The full archive",
+					"feature": "12. The full archive",
 					"detail": "Back to the first issue",
 					"one": "included",
 					"oneNote": "",
@@ -813,7 +813,7 @@
 				},
 				{
 					"id": "row-13",
-					"feature": "13 · The Friday letter",
+					"feature": "13. The Friday letter",
 					"detail": "If you ask for it",
 					"one": "included",
 					"oneNote": "",
@@ -826,7 +826,7 @@
 				},
 				{
 					"id": "row-14",
-					"feature": "14 · Printed issues by post",
+					"feature": "14. Printed issues by post",
 					"detail": "Posted to you",
 					"one": "excluded",
 					"oneNote": "",
@@ -839,7 +839,7 @@
 				},
 				{
 					"id": "row-15",
-					"feature": "15 · Copies to give away",
+					"feature": "15. Copies to give away",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -852,7 +852,7 @@
 				},
 				{
 					"id": "row-16",
-					"feature": "16 · Every article online",
+					"feature": "16. Every article online",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -865,7 +865,7 @@
 				},
 				{
 					"id": "row-17",
-					"feature": "17 · The full archive",
+					"feature": "17. The full archive",
 					"detail": "Back to the first issue",
 					"one": "included",
 					"oneNote": "",
@@ -878,7 +878,7 @@
 				},
 				{
 					"id": "row-18",
-					"feature": "18 · The Friday letter",
+					"feature": "18. The Friday letter",
 					"detail": "If you ask for it",
 					"one": "included",
 					"oneNote": "",
@@ -891,7 +891,7 @@
 				},
 				{
 					"id": "row-19",
-					"feature": "19 · Printed issues by post",
+					"feature": "19. Printed issues by post",
 					"detail": "Posted to you",
 					"one": "excluded",
 					"oneNote": "",
@@ -904,7 +904,7 @@
 				},
 				{
 					"id": "row-20",
-					"feature": "20 · Copies to give away",
+					"feature": "20. Copies to give away",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -917,7 +917,7 @@
 				},
 				{
 					"id": "row-21",
-					"feature": "21 · Every article online",
+					"feature": "21. Every article online",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -930,7 +930,7 @@
 				},
 				{
 					"id": "row-22",
-					"feature": "22 · The full archive",
+					"feature": "22. The full archive",
 					"detail": "Back to the first issue",
 					"one": "included",
 					"oneNote": "",
@@ -943,7 +943,7 @@
 				},
 				{
 					"id": "row-23",
-					"feature": "23 · The Friday letter",
+					"feature": "23. The Friday letter",
 					"detail": "If you ask for it",
 					"one": "included",
 					"oneNote": "",
@@ -956,7 +956,7 @@
 				},
 				{
 					"id": "row-24",
-					"feature": "24 · Printed issues by post",
+					"feature": "24. Printed issues by post",
 					"detail": "Posted to you",
 					"one": "excluded",
 					"oneNote": "",
@@ -969,7 +969,7 @@
 				},
 				{
 					"id": "row-25",
-					"feature": "25 · Copies to give away",
+					"feature": "25. Copies to give away",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -982,7 +982,7 @@
 				},
 				{
 					"id": "row-26",
-					"feature": "26 · Every article online",
+					"feature": "26. Every article online",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -995,7 +995,7 @@
 				},
 				{
 					"id": "row-27",
-					"feature": "27 · The full archive",
+					"feature": "27. The full archive",
 					"detail": "Back to the first issue",
 					"one": "included",
 					"oneNote": "",
@@ -1008,7 +1008,7 @@
 				},
 				{
 					"id": "row-28",
-					"feature": "28 · The Friday letter",
+					"feature": "28. The Friday letter",
 					"detail": "If you ask for it",
 					"one": "included",
 					"oneNote": "",
@@ -1021,7 +1021,7 @@
 				},
 				{
 					"id": "row-29",
-					"feature": "29 · Printed issues by post",
+					"feature": "29. Printed issues by post",
 					"detail": "Posted to you",
 					"one": "excluded",
 					"oneNote": "",
@@ -1034,7 +1034,7 @@
 				},
 				{
 					"id": "row-30",
-					"feature": "30 · Copies to give away",
+					"feature": "30. Copies to give away",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",

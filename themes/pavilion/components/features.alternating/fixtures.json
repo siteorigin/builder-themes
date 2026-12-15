@@ -5,7 +5,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"eyebrow": "Wednesdays · 12:00–14:00",
+					"eyebrow": "Wednesdays 12:00–14:00",
 					"side": "end",
 					"title": "A place at the Wednesday table",
 					"text": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
@@ -21,7 +21,7 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Thursdays · 18:00–20:30",
+					"eyebrow": "Thursdays 18:00–20:30",
 					"side": "start",
 					"title": "Repair workshop",
 					"text": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
@@ -37,7 +37,7 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Saturdays · 10:00–13:00",
+					"eyebrow": "Saturdays 10:00–13:00",
 					"side": "end",
 					"title": "Garden group",
 					"text": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
@@ -61,7 +61,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"eyebrow": "Wednesdays · 12:00–14:00",
+					"eyebrow": "Wednesdays 12:00–14:00",
 					"side": "end",
 					"title": "Wednesday lunch and a place in the kitchen for anyone who wants to cook with us",
 					"text": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook. Don’t worry if you have to get back to work by one. Let us know and we’ll set aside a portion for you.",
@@ -77,7 +77,7 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Thursdays · 18:00–20:30",
+					"eyebrow": "Thursdays 18:00–20:30",
 					"side": "start",
 					"title": "Repair workshop",
 					"text": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
@@ -93,7 +93,7 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Saturdays · 10:00–13:00",
+					"eyebrow": "Saturdays 10:00–13:00",
 					"side": "end",
 					"title": "Garden group",
 					"text": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
@@ -163,7 +163,7 @@
 			"items": [
 				{
 					"id": "item-2",
-					"eyebrow": "Thursdays · 18:00–20:30",
+					"eyebrow": "Thursdays 18:00–20:30",
 					"side": "start",
 					"title": "Repair workshop",
 					"text": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
@@ -649,7 +649,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"eyebrow": "Wednesdays · 12:00–14:00",
+					"eyebrow": "Wednesdays 12:00–14:00",
 					"side": "end",
 					"title": "A place at the Wednesday table",
 					"text": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
@@ -665,7 +665,7 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Thursdays · 18:00–20:30",
+					"eyebrow": "Thursdays 18:00–20:30",
 					"side": "start",
 					"title": "Repair workshop",
 					"text": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
@@ -681,7 +681,7 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Saturdays · 10:00–13:00",
+					"eyebrow": "Saturdays 10:00–13:00",
 					"side": "end",
 					"title": "Garden group",
 					"text": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
@@ -754,7 +754,7 @@
 			"items": [
 				{
 					"id": "item-2",
-					"eyebrow": "Thursdays · 18:00–20:30",
+					"eyebrow": "Thursdays 18:00–20:30",
 					"side": "start",
 					"title": "Repair workshop",
 					"text": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
@@ -786,7 +786,7 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Saturdays · 10:00–13:00",
+					"eyebrow": "Saturdays 10:00–13:00",
 					"side": "end",
 					"title": "",
 					"text": "Tend the raised beds, from the first seedlings to the last of the winter kale.",

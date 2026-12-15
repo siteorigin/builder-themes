@@ -113,13 +113,13 @@
 			return { name: worded(name), gap: line.slice(name.length, starts[1]), cells, last: worded(line.slice(last)), head: headings && i === 0 };
 		});
 	});
-	/** The verdict's two halves, cut at its first middle dot. */
+	/** The verdict's two halves, cut at its first comma. */
 	const halves = $derived.by(() => {
 		const line = lines[verdict] ?? [];
-		const at = line.findIndex((part) => part.text.includes(' · '));
+		const at = line.findIndex((part) => part.text.includes(', '));
 		if (at < 0) return [line];
-		const [before, ...after] = line[at].text.split(' · ');
-		return [[...line.slice(0, at), { text: before }], [{ text: after.join(' · ') }, ...line.slice(at + 1)]];
+		const [before, ...after] = line[at].text.split(', ');
+		return [[...line.slice(0, at), { text: before }], [{ text: after.join(', ') }, ...line.slice(at + 1)]];
 	});
 
 	/** How many characters the verdict has: it is as large as its line allows. */
@@ -326,7 +326,7 @@
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
 						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
-							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{#if verdict}<span class="install__asked">{@render rows(lines.slice(0, verdict))}{'\n'}</span>{/if}<span class="install__verdict" style:--verdict-length={verdictLength}>{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}<span class="install__break">{'\n\n'}</span></span><span class="install__evidence">{#if table}{#each table as row, i}{@render outputRow(row, i === table.length - 1)}{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
+							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{#if verdict}<span class="install__asked">{@render rows(lines.slice(0, verdict))}{'\n'}</span>{/if}<span class="install__verdict" style:--verdict-length={verdictLength}>{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__comma">{', '}</span>{@render parts(halves[1])}</span>{/if}<span class="install__break">{'\n\n'}</span></span><span class="install__evidence">{#if table}{#each table as row, i}{@render outputRow(row, i === table.length - 1)}{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
 						</div>
 					{:else}
 						<SoImage {image} eager={so_eager} sizes={variant_layout === 'stage' || variant_layout === 'centered' ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} class={['install__media', so_o?.media]} />
@@ -923,7 +923,7 @@
 		overflow-wrap: anywhere;
 	}
 	.install__break,
-	.install__dot {
+	.install__comma {
 		display: none;
 	}
 	.install__aside {

@@ -155,7 +155,7 @@
 				<pre class={['reference__line', so_o?.line]} dir="ltr">{#if showPrompt}<span class="reference__prompt" aria-hidden="true">$</span>{/if}{#if alt}<code {id} data-so-text={so_text?.('items.alternate', item.id)}>{item.alternate}</code>{:else}<code {id} data-so-text={so_text?.('items.command', item.id)}>{item.command}</code>{/if}</pre>
 				{#if showCopy && canCopy}
 					<button type="button" class={['reference__copy', so_o?.copy]}
-						aria-label={[button, item.name, label].filter(has).join(' · ')}
+						aria-label={[button, item.name, label].filter(has).join(', ')}
 						onclick={() => copy(id, command)}>{button}</button>
 				{/if}
 			</div>
@@ -163,7 +163,7 @@
 		{#if showOutput && has(result)}
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex (Columnar output can be scrolled by keyboard.) -->
 			<div class="reference__scroll" dir="ltr" role={!wrapOutput ? 'region' : undefined}
-				aria-label={!wrapOutput ? [outputName, item.name, label].filter(has).join(' · ') : undefined}
+				aria-label={!wrapOutput ? [outputName, item.name, label].filter(has).join(', ') : undefined}
 				tabindex={!wrapOutput ? 0 : undefined}>
 				{#if alt}
 					<pre data-so-text={so_text?.('items.alternateOutput', item.id)} class={['reference__output', so_o?.output]}>{item.alternateOutput}</pre>

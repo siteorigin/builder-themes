@@ -414,7 +414,7 @@
           "quote": "Illustrative quote: we had three agencies pitch the same brief, and this was the only one that started by asking what we would stop doing. That question was worth the fee on its own.",
           "name": "Sample client A",
           "role": "Founder, a bakery (sample)",
-          "source": "Sample interview · May",
+          "source": "Sample interview, May",
           "portrait": { "assetId": "@media:fs-person-1", "alt": "" },
           "featured": true,
           "sourceLink": { "type": "url", "target": "https://example.com/interview/0" }
@@ -423,7 +423,7 @@
           "quote": "Illustrative quote: the fee we agreed at the first call was the fee on the final invoice.",
           "name": "Sample client B",
           "role": "Owner, a cycle workshop (sample)",
-          "source": "Sample interview · May",
+          "source": "Sample interview, May",
           "portrait": { "assetId": "@media:fs-person-2", "alt": "" },
           "sourceLink": { "type": "url", "target": "https://example.com/interview/1" }
         },
@@ -431,7 +431,7 @@
           "quote": "Illustrative quote: eight weeks from kickoff to launch, which is what we were told at the start.",
           "name": "Sample client C",
           "role": "Director, a health co-op (sample)",
-          "source": "Sample interview · May",
+          "source": "Sample interview, May",
           "portrait": { "assetId": "@media:gm-person-1", "alt": "" },
           "sourceLink": { "type": "url", "target": "https://example.com/interview/2" }
         },
@@ -439,14 +439,14 @@
           "quote": "Illustrative quote: they asked how we actually answer the phone before drawing a single page of the site.",
           "name": "Sample client D",
           "role": "Manager, a garden centre (sample)",
-          "source": "Sample interview · May",
+          "source": "Sample interview, May",
           "sourceLink": { "type": "url", "target": "https://example.com/interview/3" }
         },
         {
           "quote": "Illustrative quote: calm, organised and honest about what our budget could and could not do.",
           "name": "Sample client E",
           "role": "Trustee, a community press (sample)",
-          "source": "Sample interview · May",
+          "source": "Sample interview, May",
           "sourceLink": { "type": "url", "target": "https://example.com/interview/4" }
         }
       ],

@@ -9,7 +9,7 @@
 				"alt": "A wooden tray of seed envelopes beside seedlings in pots"
 			},
 			"title": "What to bring on Saturday",
-			"artist": "Mara Ellison · Open Hands Initiative",
+			"artist": "Mara Ellison of Open Hands Initiative",
 			"transcript": [
 				{
 					"type": "p",
@@ -85,7 +85,7 @@
 			"heading": "Guess the sound",
 			"lead": "Try to identify the sound, then open the description to find out.",
 			"title": "A dinosaur in the room",
-			"artist": "Listening game · Little Oaks",
+			"artist": "Listening game at Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -119,7 +119,7 @@
 			"heading": "Guess the sound",
 			"lead": "Try to identify the sound, then open the description to find out.",
 			"title": "A dinosaur in the room",
-			"artist": "Listening game · Little Oaks",
+			"artist": "Listening game at Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -182,7 +182,7 @@
 	"no-download": {
 		"props": {
 			"title": "A dinosaur in the room",
-			"artist": "Listening game · Little Oaks",
+			"artist": "Listening game at Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -230,7 +230,7 @@
 	"centered": {
 		"props": {
 			"title": "What to bring on Saturday",
-			"artist": "Mara Ellison · Open Hands Initiative",
+			"artist": "Mara Ellison of Open Hands Initiative",
 			"transcript": [
 				{
 					"type": "p",
@@ -265,7 +265,7 @@
 				"alt": "A wooden tray of seed envelopes beside seedlings in pots"
 			},
 			"title": "What to bring on Saturday",
-			"artist": "Mara Ellison · Open Hands Initiative",
+			"artist": "Mara Ellison of Open Hands Initiative",
 			"transcript": [
 				{
 					"type": "p",

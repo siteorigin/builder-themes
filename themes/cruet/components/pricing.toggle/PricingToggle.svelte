@@ -104,7 +104,7 @@
 										<bdi data-so-text={so_text?.('plans.monthlyPrice', plan.id)} class={['billing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.monthlyPrice}</bdi>
 										<span data-so-text={so_text?.('plans.monthlyNote', plan.id)} class={['billing__price-note', so_o?.priceNote, so_oi?.[plan.id]?.priceNote]}>{has(plan.monthlyNote) ? plan.monthlyNote : first}</span>
 									{:else}
-										<span class="billing__price-note">{first} · {missingPrice}</span>
+										<span class="billing__price-note">{first}: {missingPrice}</span>
 									{/if}
 								</p>
 							{/if}
@@ -114,7 +114,7 @@
 										<bdi data-so-text={so_text?.('plans.annualPrice', plan.id)} class={['billing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.annualPrice}</bdi>
 										<span data-so-text={so_text?.('plans.annualNote', plan.id)} class={['billing__price-note', so_o?.priceNote, so_oi?.[plan.id]?.priceNote]}>{has(plan.annualNote) ? plan.annualNote : second}</span>
 									{:else}
-										<span class="billing__price-note">{second} · {missingPrice}</span>
+										<span class="billing__price-note">{second}: {missingPrice}</span>
 									{/if}
 								</p>
 							{/if}

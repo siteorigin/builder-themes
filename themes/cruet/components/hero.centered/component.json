@@ -93,7 +93,7 @@
 			"type": "string",
 			"label": "Price or serving",
 			"default": "",
-			"description": "A line under the heading, such as “Three courses · £28” or “For two to share”.",
+			"description": "A line under the heading, such as “Three courses for £28” or “For two to share”.",
 			"group": "Text",
 			"maxLength": 96
 		},

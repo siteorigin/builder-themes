@@ -53,7 +53,7 @@
 	const references = $derived.by(() => {
 		const names = (frames ?? []).map((frame, i) => frame.reference?.trim() || number(i));
 		const repeat = new Set(names).size < names.length;
-		return new Map((frames ?? []).map((frame, i) => [frame.id, repeat ? `${number(i)} · ${names[i]}` : names[i]]));
+		return new Map((frames ?? []).map((frame, i) => [frame.id, repeat ? `${number(i)}, ${names[i]}` : names[i]]));
 	});
 
 	let marked = $state([]);
@@ -128,7 +128,7 @@
 									<SoAction mode={openImage ? 'image' : 'none'} image={frame.image} group={[uid, 'proofs']}>
 										<figure class="proofs__figure">
 											<SoImage image={frame.image} eager={frame === first} {sizes} class={['proofs__image', so_o?.image, so_oi?.[frame.id]?.image]} />
-											<figcaption class="so-visually-hidden">{reference}{#if has(caption)} · {caption}{/if}</figcaption>
+											<figcaption class="so-visually-hidden">{reference}{#if has(caption)}, {caption}{/if}</figcaption>
 										</figure>
 									</SoAction>
 								</div>

@@ -63,7 +63,7 @@
 	const tabId = (home) => `${uid}-tab-${itemKey(home.id)}`;
 	const panelId = (home) => `${uid}-panel-${itemKey(home.id)}`;
 	const name = (home, i) => has(home.name) ? home.name : `Home ${i + 1}`;
-	const printed = (home, i) => has(home.size) ? `${name(home, i)} · ${home.size}` : name(home, i);
+	const printed = (home, i) => has(home.size) ? `${name(home, i)}, ${home.size}` : name(home, i);
 	/** The opened drawing is named for its home and size, as its tab is, whatever the picture was described as before. */
 	const viewed = (home, i) => ({ ...home.plan, alt: has(home.size) ? `${name(home, i)}, ${home.size}` : name(home, i), decorative: false });
 	/** Four names share a row; more, or a long one, take rows of fewer. */

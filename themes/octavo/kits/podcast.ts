@@ -40,8 +40,8 @@ const notes = (number: number, episode: string, guest: string, name: string) => 
   speaker: '',
   words: [{ type: 'p', spans: [
     { text: 'Episode ' + number + ' notes', link: entryLink(episode) },
-    { text: ' · ' },
-    { text: 'Meet ' + name, link: entryLink(guest) }
+    { text: ' with ' },
+    { text: name, link: entryLink(guest) }
   ] }]
 });
 

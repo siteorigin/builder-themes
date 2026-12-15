@@ -258,11 +258,11 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           routesLabel: '',
           // In the map's order: each route is numbered by its place here, and the map carries the same numbers.
           routes: [
-            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 11\u00a0km · 6 hours', linkLabel: '', link: entryLink(ID.headlandWalk) },
-            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 6\u00a0km · 4 hours', linkLabel: '', link: entryLink(ID.estuaryPaddle) },
-            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 15\u00a0km · 7 hours', linkLabel: '', link: entryLink(ID.ridgeDay) },
-            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3\u00a0km · 3 hours', linkLabel: '', link: entryLink(ID.marshBirds) },
-            { id: 'r5', label: 'Valley Cycle', text: 'Cycle ride · 25\u00a0km · 5 hours', linkLabel: '', link: entryLink(ID.valleyCycle) }
+            { id: 'r1', label: 'Headland Walk', text: '11\u00a0km coast walk over 6 hours', linkLabel: '', link: entryLink(ID.headlandWalk) },
+            { id: 'r2', label: 'Estuary Paddle', text: '6\u00a0km by sea kayak over 4 hours', linkLabel: '', link: entryLink(ID.estuaryPaddle) },
+            { id: 'r3', label: 'Ridge Day', text: '15\u00a0km hill walk over 7 hours', linkLabel: '', link: entryLink(ID.ridgeDay) },
+            { id: 'r4', label: 'Marsh Birds', text: '3\u00a0km wildlife walk over 3 hours', linkLabel: '', link: entryLink(ID.marshBirds) },
+            { id: 'r5', label: 'Valley Cycle', text: '25\u00a0km cycle ride over 5 hours', linkLabel: '', link: entryLink(ID.valleyCycle) }
           ]
         // The days out are places before they are products: one map of the coast, and the list is its key.
         }, { variant: { layout: 'map' } }),

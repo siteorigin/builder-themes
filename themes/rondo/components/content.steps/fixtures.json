@@ -503,7 +503,7 @@
         {
           "id": "visit",
           "title": "Come by with the first proofs",
-          "timing": "Friday · 10:00–11:00",
+          "timing": "Friday 10:00–11:00",
           "description": "Bring a print at the final size. We’ll compare it with two paper stocks in daylight.",
           "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" }
         }
@@ -599,7 +599,7 @@
       "heading": "",
       "lead": "",
       "steps": [
-        { "id": "one", "title": "البداية", "timing": "اليوم الأول · 10:00–11:00", "description": "نلتقي ونستعرض نماذج من العمل." },
+        { "id": "one", "title": "البداية", "timing": "اليوم الأول 10:00–11:00", "description": "نلتقي ونستعرض نماذج من العمل." },
         { "id": "two", "title": "اختيار الورق", "timing": "اليوم الثاني", "description": "نختار اللون ونراجع عينة الطباعة." }
       ]
     },

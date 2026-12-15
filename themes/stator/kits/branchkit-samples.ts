@@ -52,7 +52,7 @@ export const STATUS = {
   command: 'branchkit status',
   header: row('branch', 'ahead', 'behind', 'state'),
   rows: BRANCHES.map((b) => ({ branch: b, line: row(b.name, String(b.ahead), String(b.behind), stateOf(b)) })),
-  summary: `${MERGED.length} safe to tidy · ${PROTECTED.length} protected`
+  summary: `${MERGED.length} safe to tidy, ${PROTECTED.length} protected`
 };
 
 /** `branchkit status` as the terminal prints it: the verdict first, then the table it is drawn from. */
@@ -60,7 +60,7 @@ export const statusText = (prompt = true): string[] => [...(prompt ? [`$ ${STATU
 
 /** `branchkit status --stale 30 --exit-code`: the branches with no commit for more than 30 days, then the code it exits
  * with. The oldest branch is the one the table prints last. */
-export const staleText = (): string[] => ['1 stale · over 30 days', '', `${'branch'.padEnd(NAME)}last commit`, `${BRANCHES[BRANCHES.length - 1].name.padEnd(NAME)}41 days ago`, '', 'exit code 1'];
+export const staleText = (): string[] => ['1 stale for over 30 days', '', `${'branch'.padEnd(NAME)}last commit`, `${BRANCHES[BRANCHES.length - 1].name.padEnd(NAME)}41 days ago`, '', 'exit code 1'];
 
 /** `branchkit tidy --dry-run`: what it would delete, what it keeps and why, and that nothing changed. */
 export const DRY_RUN = {

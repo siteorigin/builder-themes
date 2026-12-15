@@ -403,9 +403,9 @@
 		},
 		"props": {
 			"items": [
-				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "Guest book · June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
+				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "Guest book, June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
 				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "", "portrait": {"assetId": null, "alt": ""}, "sourceLink": {"type": "none", "target": ""}},
-				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book · June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}},
+				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book, June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}},
 				{"id": "note-7", "quote": "Add a note about the takeaway or the counter here.", "name": "Adi Meyer", "role": "", "featured": false, "source": "Guest book", "sourceLink": {"type": "url", "target": "https://example.com/reviews/7"}}
 			]
 		}
@@ -521,11 +521,11 @@
 	"large-pictures": {
 		"props": {
 			"items": [
-				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "Guest book · June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
-				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book · June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/1"}},
-				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book · June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}},
-				{"id": "item-4", "quote": "Add a note about the menu or the way you were looked after here.", "name": "Guest name", "role": "Dinner", "source": "Guest book · June", "portrait": {"assetId": "@media:linen-table", "alt": "Hands passing roasted vegetables across a linen-covered lunch table"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/3"}},
-				{"id": "item-5", "quote": "Add a note about the room, the coffee or the first visit here.", "name": "Guest name", "role": "First visit", "source": "Guest book · June", "portrait": {"assetId": "@media:feast-table", "alt": "Guests reaching for platters on a dark green tablecloth"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/4"}}
+				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "Guest book, June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
+				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book, June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/1"}},
+				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book, June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}},
+				{"id": "item-4", "quote": "Add a note about the menu or the way you were looked after here.", "name": "Guest name", "role": "Dinner", "source": "Guest book, June", "portrait": {"assetId": "@media:linen-table", "alt": "Hands passing roasted vegetables across a linen-covered lunch table"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/3"}},
+				{"id": "item-5", "quote": "Add a note about the room, the coffee or the first visit here.", "name": "Guest name", "role": "First visit", "source": "Guest book, June", "portrait": {"assetId": "@media:feast-table", "alt": "Guests reaching for platters on a dark green tablecloth"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/4"}}
 			]
 		},
 		"overrides": {
@@ -546,18 +546,18 @@
 			"heading": "",
 			"lead": "",
 			"items": [
-				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "Guest book · June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
-				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book · June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/1"}},
-				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book · June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}},
-				{"id": "item-4", "quote": "Add a note about the menu or the way you were looked after here.", "name": "Guest name", "role": "Dinner", "source": "Guest book · June", "portrait": {"assetId": "@media:linen-table", "alt": "Hands passing roasted vegetables across a linen-covered lunch table"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/3"}},
-				{"id": "item-5", "quote": "Add a note about the room, the coffee or the first visit here.", "name": "Guest name", "role": "First visit", "source": "Guest book · June", "portrait": {"assetId": "@media:feast-table", "alt": "Guests reaching for platters on a dark green tablecloth"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/4"}}
+				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "Guest book, June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
+				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book, June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/1"}},
+				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book, June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}},
+				{"id": "item-4", "quote": "Add a note about the menu or the way you were looked after here.", "name": "Guest name", "role": "Dinner", "source": "Guest book, June", "portrait": {"assetId": "@media:linen-table", "alt": "Hands passing roasted vegetables across a linen-covered lunch table"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/3"}},
+				{"id": "item-5", "quote": "Add a note about the room, the coffee or the first visit here.", "name": "Guest name", "role": "First visit", "source": "Guest book, June", "portrait": {"assetId": "@media:feast-table", "alt": "Guests reaching for platters on a dark green tablecloth"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/4"}}
 			]
 		}
 	},
 	"incomplete": {
 		"props": {
 			"items": [
-				{"id": "item-1", "quote": "  ", "name": "Guest name", "role": "Regular guest", "source": "Guest book · June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
+				{"id": "item-1", "quote": "  ", "name": "Guest name", "role": "Regular guest", "source": "Guest book, June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
 				{"id": "note-3", "quote": "Add a note about the menu or the way you were looked after here.", "name": "Alessandro Di Martino", "role": "Dinner", "featured": false, "source": "Guest book", "sourceLink": {"type": "url", "target": "https://example.com/reviews/3"}}
 			]
 		}
@@ -611,8 +611,8 @@
 	"two-notes": {
 		"props": {
 			"items": [
-				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book · June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/1"}},
-				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book · June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}}
+				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book, June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/1"}},
+				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book, June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}}
 			]
 		}
 	},
@@ -632,9 +632,9 @@
 	"last-featured": {
 		"props": {
 			"items": [
-				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "Guest book · June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
-				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book · June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/1"}},
-				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book · June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}}
+				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "Guest book, June", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
+				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book, June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/1"}},
+				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "Guest book, June", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}}
 			]
 		}
 	},
@@ -645,7 +645,7 @@
 		"props": {
 			"items": [
 				{"id": "item-1", "quote": "Add a note from a regular here, in their own words.", "name": "Guest name", "role": "Regular guest", "source": "", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "featured": true, "sourceLink": {"type": "url", "target": "https://example.com/reviews/0"}},
-				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book · June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "none", "target": ""}},
+				{"id": "item-2", "quote": "Add a note about a birthday, a private dinner or a catered event here.", "name": "Guest name", "role": "Private dining", "source": "Guest book, June", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "featured": false, "sourceLink": {"type": "none", "target": ""}},
 				{"id": "item-3", "quote": "Add a note about the takeaway or the counter here.", "name": "Guest name", "role": "Takeaway", "source": "A note in the guest book from the opening night of the summer supper series", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "featured": false, "sourceLink": {"type": "url", "target": "https://example.com/reviews/2"}}
 			]
 		}

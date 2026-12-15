@@ -173,7 +173,7 @@
 			"lead": "",
 			"primaryLabel": "",
 			"secondaryLabel": "",
-			"frameTitle": "Plate 04 · Marsh Road",
+			"frameTitle": "Plate 04 of Marsh Road",
 			"caption": "The bench was added in pencil.",
 			"image": {
 				"assetId": "@media:shelter-plan",
@@ -190,7 +190,7 @@
 				"assetId": "@media:book-salt-ledger",
 				"alt": "The lettered cover of The Salt Ledger by Mara Linden"
 			},
-			"frameTitle": "Cover study · final lettering",
+			"frameTitle": "Cover study with final lettering",
 			"caption": ""
 		},
 		"variants": {
@@ -224,7 +224,7 @@
 	},
 	"long-bar": {
 		"props": {
-			"frameTitle": "Winter issue · field notes from Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch and the shelter just outside the station",
+			"frameTitle": "Winter issue with field notes from Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch and the shelter just outside the station",
 			"image": {
 				"assetId": "@media:bus-shelter",
 				"alt": "An illuminated bus shelter, a lone passenger and a bicycle reflected in the rain"

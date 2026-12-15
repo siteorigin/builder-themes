@@ -911,24 +911,15 @@
 		display: none;
 	}
 
-	/* Caption: one quiet line under the picture, a middle dot between the facts; the actions stay with the words. */
+	/* Caption: one quiet line under the picture, the facts set apart by space; the actions stay with the words. */
 	.hero__facts:where(.hero--facts-caption .hero__facts) {
 		flex-flow: row wrap;
-		gap: var(--so-space-xs) 0;
-		overflow-x: clip;
+		gap: var(--so-space-xs) var(--so-space-lg);
 	}
 	.hero__fact:where(.hero--facts-caption .hero__fact) {
 		font-size: var(--so-text-small-size);
 		font-weight: inherit;
 		gap: 0;
-		margin-inline: calc(-1 * var(--so-space-lg)) var(--so-space-lg);
-	}
-	/* The dot stands before each fact, outside the line's start, where it is clipped: no line opens or ends on one. */
-	.hero__fact:where(.hero--facts-caption .hero__fact)::before {
-		content: '\00b7';
-		flex: none;
-		inline-size: var(--so-space-lg);
-		text-align: center;
 	}
 
 	@media (max-width: 1023.98px) {

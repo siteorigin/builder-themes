@@ -161,11 +161,11 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('pricing.drinks', {
           eyebrow: '', heading: 'Wines', lead: 'A glass is 125 ml, a carafe 375 ml. Bottles are 750 ml.',
           items: [
-            { group: 'White', name: 'Picpoul de Pinet', detail: 'Languedoc · Lemon, green apple and a salty finish. Try it with the hake.', first: '$9', second: '$24', third: '$44' },
-            { name: 'Chenin blanc', detail: 'Swartland · Quince and pear, a little honey on the nose.', first: '$10', second: '$27', third: '$48' },
-            { group: 'Rosé', name: 'Garnacha rosado', detail: 'Navarra · Pale pink, dry and bright with redcurrants.', first: '$9', second: '$24', third: '$44' },
-            { group: 'Red', name: 'Dolcetto', detail: 'Piedmont · Black cherry and almond. Our pick with pappardelle.', first: '$11', second: '$30', third: '$54' },
-            { name: 'Côtes du Rhône', detail: 'Southern Rhône · Pepper, plum and dried thyme.', first: '', second: '', third: '$52' }
+            { group: 'White', name: 'Picpoul de Pinet', detail: 'Lemon, green apple and a salty Languedoc finish. Try it with the hake.', first: '$9', second: '$24', third: '$44' },
+            { name: 'Chenin blanc', detail: 'Swartland quince and pear, a little honey on the nose.', first: '$10', second: '$27', third: '$48' },
+            { group: 'Rosé', name: 'Garnacha rosado', detail: 'Pale pink from Navarra, dry and bright with redcurrants.', first: '$9', second: '$24', third: '$44' },
+            { group: 'Red', name: 'Dolcetto', detail: 'Piedmont black cherry and almond. Our pick with pappardelle.', first: '$11', second: '$30', third: '$54' },
+            { name: 'Côtes du Rhône', detail: 'Pepper, plum and dried thyme from the southern Rhône.', first: '', second: '', third: '$52' }
           ],
           note: 'The open bottles change on Tuesdays. Ask us what we’re pouring.'
         }, { variant: { tone: 'muted', layout: 'rail' }, anchor: 'wine' }),

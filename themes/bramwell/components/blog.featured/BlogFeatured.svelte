@@ -287,17 +287,13 @@
 	.featured-post__meta {
 		display: flex;
 		flex-wrap: wrap;
-		column-gap: var(--so-space-xs);
+		column-gap: var(--so-space-md);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--featured-quiet);
-	}
-	.featured-post__meta > :where(* + *)::before {
-		content: '·';
-		margin-inline-end: var(--so-space-xs);
 	}
 	.featured-post__text {
 		max-width: 30em;

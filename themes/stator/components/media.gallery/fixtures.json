@@ -1515,7 +1515,7 @@
 						"assetId": "@media:taskline-hero",
 						"alt": "A Taskline board with four columns of tasks"
 					},
-					"caption": "View 1 · The board view",
+					"caption": "View 1 shows the board view",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1528,7 +1528,7 @@
 						"assetId": "@media:taskline-timeline",
 						"alt": "Tasks laid out as bars on a timeline"
 					},
-					"caption": "View 2 · The timeline view",
+					"caption": "View 2 shows the timeline view",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1541,7 +1541,7 @@
 						"assetId": "@media:taskline-task",
 						"alt": "A task open with its notes and due date"
 					},
-					"caption": "View 3 · A task, opened",
+					"caption": "View 3 shows a task, opened",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1554,7 +1554,7 @@
 						"assetId": "@media:taskline-review",
 						"alt": "The review queue with work waiting"
 					},
-					"caption": "View 4 · The review queue",
+					"caption": "View 4 shows the review queue",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1567,7 +1567,7 @@
 						"assetId": "@media:taskline-weekly",
 						"alt": "A weekly summary of finished and blocked tasks"
 					},
-					"caption": "View 5 · The weekly summary",
+					"caption": "View 5 shows the weekly summary",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1580,7 +1580,7 @@
 						"assetId": "@media:taskline-hero",
 						"alt": "A Taskline board filtered to one person"
 					},
-					"caption": "View 6 · A board filtered to one person",
+					"caption": "View 6 shows a board filtered to one person",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1593,7 +1593,7 @@
 						"assetId": "@media:taskline-hero",
 						"alt": "A Taskline board with four columns of tasks"
 					},
-					"caption": "View 7 · The board view",
+					"caption": "View 7 shows the board view",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1606,7 +1606,7 @@
 						"assetId": "@media:taskline-timeline",
 						"alt": "Tasks laid out as bars on a timeline"
 					},
-					"caption": "View 8 · The timeline view",
+					"caption": "View 8 shows the timeline view",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1619,7 +1619,7 @@
 						"assetId": "@media:taskline-task",
 						"alt": "A task open with its notes and due date"
 					},
-					"caption": "View 9 · A task, opened",
+					"caption": "View 9 shows a task, opened",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1632,7 +1632,7 @@
 						"assetId": "@media:taskline-review",
 						"alt": "The review queue with work waiting"
 					},
-					"caption": "View 10 · The review queue",
+					"caption": "View 10 shows the review queue",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1645,7 +1645,7 @@
 						"assetId": "@media:taskline-weekly",
 						"alt": "A weekly summary of finished and blocked tasks"
 					},
-					"caption": "View 11 · The weekly summary",
+					"caption": "View 11 shows the weekly summary",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1658,7 +1658,7 @@
 						"assetId": "@media:taskline-hero",
 						"alt": "A Taskline board filtered to one person"
 					},
-					"caption": "View 12 · A board filtered to one person",
+					"caption": "View 12 shows a board filtered to one person",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1671,7 +1671,7 @@
 						"assetId": "@media:taskline-hero",
 						"alt": "A Taskline board with four columns of tasks"
 					},
-					"caption": "View 13 · The board view",
+					"caption": "View 13 shows the board view",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1684,7 +1684,7 @@
 						"assetId": "@media:taskline-timeline",
 						"alt": "Tasks laid out as bars on a timeline"
 					},
-					"caption": "View 14 · The timeline view",
+					"caption": "View 14 shows the timeline view",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1697,7 +1697,7 @@
 						"assetId": "@media:taskline-task",
 						"alt": "A task open with its notes and due date"
 					},
-					"caption": "View 15 · A task, opened",
+					"caption": "View 15 shows a task, opened",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1710,7 +1710,7 @@
 						"assetId": "@media:taskline-review",
 						"alt": "The review queue with work waiting"
 					},
-					"caption": "View 16 · The review queue",
+					"caption": "View 16 shows the review queue",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1723,7 +1723,7 @@
 						"assetId": "@media:taskline-weekly",
 						"alt": "A weekly summary of finished and blocked tasks"
 					},
-					"caption": "View 17 · The weekly summary",
+					"caption": "View 17 shows the weekly summary",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1736,7 +1736,7 @@
 						"assetId": "@media:taskline-hero",
 						"alt": "A Taskline board filtered to one person"
 					},
-					"caption": "View 18 · A board filtered to one person",
+					"caption": "View 18 shows a board filtered to one person",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1749,7 +1749,7 @@
 						"assetId": "@media:taskline-hero",
 						"alt": "A Taskline board with four columns of tasks"
 					},
-					"caption": "View 19 · The board view",
+					"caption": "View 19 shows the board view",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1762,7 +1762,7 @@
 						"assetId": "@media:taskline-timeline",
 						"alt": "Tasks laid out as bars on a timeline"
 					},
-					"caption": "View 20 · The timeline view",
+					"caption": "View 20 shows the timeline view",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1775,7 +1775,7 @@
 						"assetId": "@media:taskline-task",
 						"alt": "A task open with its notes and due date"
 					},
-					"caption": "View 21 · A task, opened",
+					"caption": "View 21 shows a task, opened",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1788,7 +1788,7 @@
 						"assetId": "@media:taskline-review",
 						"alt": "The review queue with work waiting"
 					},
-					"caption": "View 22 · The review queue",
+					"caption": "View 22 shows the review queue",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1801,7 +1801,7 @@
 						"assetId": "@media:taskline-weekly",
 						"alt": "A weekly summary of finished and blocked tasks"
 					},
-					"caption": "View 23 · The weekly summary",
+					"caption": "View 23 shows the weekly summary",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -1814,7 +1814,7 @@
 						"assetId": "@media:taskline-hero",
 						"alt": "A Taskline board filtered to one person"
 					},
-					"caption": "View 24 · A board filtered to one person",
+					"caption": "View 24 shows a board filtered to one person",
 					"action": "image",
 					"link": {
 						"type": "none",

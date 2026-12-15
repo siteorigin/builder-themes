@@ -92,9 +92,9 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           image: sampleImage('letters', 'Three letters tied up with red string, a folding ruler and a torch'),
           showCredits: false,
           items: [
-            { id: 'tools', department: 'No. 4 · Everyday tools', title: 'A short list of tools I would buy again', summary: 'The six things I packed last on moving day. One of them went to a new home.', link: entryLink(FRIDAYS.tools) },
-            { id: 'renewals', department: 'No. 3 · Household money', title: 'The two questions on my calendar', summary: 'A receipt reminded me about the swimming pool just as the office closed.', link: entryLink(FRIDAYS.renewals) },
-            { id: 'labels', department: 'No. 2 · Everyday tools', title: 'Labelling things for a future you who has forgotten', summary: 'There was a tub in the freezer marked “For Tuesday”. Which Tuesday?', link: entryLink(FRIDAYS.labels) }
+            { id: 'tools', department: 'No. 4 on everyday tools', title: 'A short list of tools I would buy again', summary: 'The six things I packed last on moving day. One of them went to a new home.', link: entryLink(FRIDAYS.tools) },
+            { id: 'renewals', department: 'No. 3 on household money', title: 'The two questions on my calendar', summary: 'A receipt reminded me about the swimming pool just as the office closed.', link: entryLink(FRIDAYS.renewals) },
+            { id: 'labels', department: 'No. 2 on everyday tools', title: 'Labelling things for a future you who has forgotten', summary: 'There was a tub in the freezer marked “For Tuesday”. Which Tuesday?', link: entryLink(FRIDAYS.labels) }
           ]
         }, { variant: { layout: 'spread', marker: 'numbers', ink: 'first' } }),
         b.place('nav.topics', { label: 'Keep reading', links: editionTopics, allLabel: 'Full archive', allLink: collectionLink('editions') }),

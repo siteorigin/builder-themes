@@ -1,0 +1,20 @@
+{
+	"contact.areas": {
+		"source": "2c747ca4080a38d05782ee9f2c64c936af6680126b37bd3310404050d369bb88",
+		"reviewed": {
+			"areas.name": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"areas.note": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"baseLabel": "Whether there is a label decides if the base is marked. The words are only shown.",
+			"edgeHeading": "The words are only the heading’s.",
+			"facts.label": "Rows with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"facts.value": "An email address may break after its @ sign. The link has its own field, so the words are only shown."
+		}
+	},
+	"pricing.compare": {
+		"source": "fb25a45fa45677652f6432f6e4d2fe25701487c94dcd21d8908c1acaa45749ed",
+		"reviewed": {
+			"eyebrow": "Besides being shown, the words name the table for screen readers.",
+			"heading": "Besides being shown, the words name the table for screen readers."
+		}
+	}
+}

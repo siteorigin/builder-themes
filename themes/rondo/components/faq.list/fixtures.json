@@ -746,15 +746,15 @@
       "structuredData": false,
       "items": [
         {
-          "question": "09:00 · Type",
+          "question": "Type at 09:00",
           "answer": [ { "type": "p", "spans": [ { "text": "Choose a short phrase, find the letters in the case and set them in a composing stick." } ] } ]
         },
         {
-          "question": "10:00 · Colour",
+          "question": "Colour at 10:00",
           "answer": [ { "type": "p", "spans": [ { "text": "Mix two inks. Roll a thin layer onto the type and print a proof." } ] } ]
         },
         {
-          "question": "11:00 · The edition",
+          "question": "The edition at 11:00",
           "answer": [ { "type": "p", "spans": [ { "text": "Print, sign and number ten copies. Leave the sheets on the drying rack until tomorrow." } ] } ]
         }
       ]
@@ -794,17 +794,17 @@
       "singleOpen": true,
       "items": [
         {
-          "question": "Paper · Who do you work with?",
+          "question": "For paper, who do you work with?",
           "answer": [ { "type": "p", "spans": [ { "text": "Small businesses, independents and community groups who want to look like themselves." } ] } ],
           "id": "q00"
         },
         {
-          "question": "Paper · Do you work remotely?",
+          "question": "For paper, do you work remotely?",
           "answer": [ { "type": "p", "spans": [ { "text": "Yes. Most calls are video and most files travel by link; we meet in person for workshops." } ] } ],
           "id": "q01"
         },
         {
-          "question": "Paper · What do I need to bring?",
+          "question": "For paper, what do I need to bring?",
           "answer": [
             {
               "type": "p",
@@ -814,12 +814,12 @@
           "id": "q02"
         },
         {
-          "question": "Paper · How many rounds of changes are there?",
+          "question": "For paper, how many rounds of changes are there?",
           "answer": [ { "type": "p", "spans": [ { "text": "Two per stage. A round is one list of feedback from you, consolidated." } ] } ],
           "id": "q03"
         },
         {
-          "question": "Paper · Who owns the work?",
+          "question": "For paper, who owns the work?",
           "answer": [
             {
               "type": "p",
@@ -829,12 +829,12 @@
           "id": "q04"
         },
         {
-          "question": "Paper · Can you only do the website?",
+          "question": "For paper, can you only do the website?",
           "answer": [ { "type": "p", "spans": [ { "text": "Yes. We take the site on its own or as part of a wider project." } ] } ],
           "id": "q05"
         },
         {
-          "question": "Paper · Do you write the copy?",
+          "question": "For paper, do you write the copy?",
           "answer": [
             {
               "type": "p",
@@ -844,32 +844,32 @@
           "id": "q06"
         },
         {
-          "question": "Paper · What does handover include?",
+          "question": "For paper, what does handover include?",
           "answer": [ { "type": "p", "spans": [ { "text": "Source files, a short brand guide, and a one-hour session on editing the site yourself." } ] } ],
           "id": "q07"
         },
         {
-          "question": "Paper · Do you offer support after launch?",
+          "question": "For paper, do you offer support after launch?",
           "answer": [ { "type": "p", "spans": [ { "text": "A month of fixes is included. After that you can book hours as needed." } ] } ],
           "id": "q08"
         },
         {
-          "question": "Paper · What if we need to pause?",
+          "question": "For paper, what if we need to pause?",
           "answer": [ { "type": "p", "spans": [ { "text": "Tell us. We can stop at the end of any stage and restart when you are ready." } ] } ],
           "id": "q09"
         },
         {
-          "question": "Printing · Who do you work with?",
+          "question": "For printing, who do you work with?",
           "answer": [ { "type": "p", "spans": [ { "text": "Small businesses, independents and community groups who want to look like themselves." } ] } ],
           "id": "q10"
         },
         {
-          "question": "Printing · Do you work remotely?",
+          "question": "For printing, do you work remotely?",
           "answer": [ { "type": "p", "spans": [ { "text": "Yes. Most calls are video and most files travel by link; we meet in person for workshops." } ] } ],
           "id": "q11"
         },
         {
-          "question": "Printing · What do I need to bring?",
+          "question": "For printing, what do I need to bring?",
           "answer": [
             {
               "type": "p",
@@ -879,12 +879,12 @@
           "id": "q12"
         },
         {
-          "question": "Printing · How many rounds of changes are there?",
+          "question": "For printing, how many rounds of changes are there?",
           "answer": [ { "type": "p", "spans": [ { "text": "Two per stage. A round is one list of feedback from you, consolidated." } ] } ],
           "id": "q13"
         },
         {
-          "question": "Printing · Who owns the work?",
+          "question": "For printing, who owns the work?",
           "answer": [
             {
               "type": "p",
@@ -894,12 +894,12 @@
           "id": "q14"
         },
         {
-          "question": "Printing · Can you only do the website?",
+          "question": "For printing, can you only do the website?",
           "answer": [ { "type": "p", "spans": [ { "text": "Yes. We take the site on its own or as part of a wider project." } ] } ],
           "id": "q15"
         },
         {
-          "question": "Printing · Do you write the copy?",
+          "question": "For printing, do you write the copy?",
           "answer": [
             {
               "type": "p",
@@ -909,32 +909,32 @@
           "id": "q16"
         },
         {
-          "question": "Printing · What does handover include?",
+          "question": "For printing, what does handover include?",
           "answer": [ { "type": "p", "spans": [ { "text": "Source files, a short brand guide, and a one-hour session on editing the site yourself." } ] } ],
           "id": "q17"
         },
         {
-          "question": "Printing · Do you offer support after launch?",
+          "question": "For printing, do you offer support after launch?",
           "answer": [ { "type": "p", "spans": [ { "text": "A month of fixes is included. After that you can book hours as needed." } ] } ],
           "id": "q18"
         },
         {
-          "question": "Printing · What if we need to pause?",
+          "question": "For printing, what if we need to pause?",
           "answer": [ { "type": "p", "spans": [ { "text": "Tell us. We can stop at the end of any stage and restart when you are ready." } ] } ],
           "id": "q19"
         },
         {
-          "question": "Delivery · Who do you work with?",
+          "question": "For delivery, who do you work with?",
           "answer": [ { "type": "p", "spans": [ { "text": "Small businesses, independents and community groups who want to look like themselves." } ] } ],
           "id": "q20"
         },
         {
-          "question": "Delivery · Do you work remotely?",
+          "question": "For delivery, do you work remotely?",
           "answer": [ { "type": "p", "spans": [ { "text": "Yes. Most calls are video and most files travel by link; we meet in person for workshops." } ] } ],
           "id": "q21"
         },
         {
-          "question": "Delivery · What do I need to bring?",
+          "question": "For delivery, what do I need to bring?",
           "answer": [
             {
               "type": "p",
@@ -944,12 +944,12 @@
           "id": "q22"
         },
         {
-          "question": "Delivery · How many rounds of changes are there?",
+          "question": "For delivery, how many rounds of changes are there?",
           "answer": [ { "type": "p", "spans": [ { "text": "Two per stage. A round is one list of feedback from you, consolidated." } ] } ],
           "id": "q23"
         },
         {
-          "question": "Delivery · Who owns the work?",
+          "question": "For delivery, who owns the work?",
           "answer": [
             {
               "type": "p",
@@ -959,12 +959,12 @@
           "id": "q24"
         },
         {
-          "question": "Delivery · Can you only do the website?",
+          "question": "For delivery, can you only do the website?",
           "answer": [ { "type": "p", "spans": [ { "text": "Yes. We take the site on its own or as part of a wider project." } ] } ],
           "id": "q25"
         },
         {
-          "question": "Delivery · Do you write the copy?",
+          "question": "For delivery, do you write the copy?",
           "answer": [
             {
               "type": "p",
@@ -974,17 +974,17 @@
           "id": "q26"
         },
         {
-          "question": "Delivery · What does handover include?",
+          "question": "For delivery, what does handover include?",
           "answer": [ { "type": "p", "spans": [ { "text": "Source files, a short brand guide, and a one-hour session on editing the site yourself." } ] } ],
           "id": "q27"
         },
         {
-          "question": "Delivery · Do you offer support after launch?",
+          "question": "For delivery, do you offer support after launch?",
           "answer": [ { "type": "p", "spans": [ { "text": "A month of fixes is included. After that you can book hours as needed." } ] } ],
           "id": "q28"
         },
         {
-          "question": "Delivery · What if we need to pause?",
+          "question": "For delivery, what if we need to pause?",
           "answer": [ { "type": "p", "spans": [ { "text": "Tell us. We can stop at the end of any stage and restart when you are ready." } ] } ],
           "id": "q29"
         }

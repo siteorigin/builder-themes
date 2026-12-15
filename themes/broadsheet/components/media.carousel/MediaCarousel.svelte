@@ -117,7 +117,7 @@
 											<bdi>{where}</bdi>
 										{/if}
 										{#if has(item.credit)}
-											{#if has(item.caption) || where}{' · '}{/if}<span data-so-text={so_text?.('slides.credit', item.id)} class={['carousel__credit', so_o?.credit, so_oi?.[item.id]?.credit]}>{item.credit}</span>
+											{#if has(item.caption) || where}{'\u2002'}{/if}<span data-so-text={so_text?.('slides.credit', item.id)} class={['carousel__credit', so_o?.credit, so_oi?.[item.id]?.credit]}>{item.credit}</span>
 										{/if}
 									</figcaption>
 								{/if}

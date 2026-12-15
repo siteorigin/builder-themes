@@ -313,7 +313,7 @@
 			"features": [
 				{
 					"id": "thing-0",
-					"feature": "Edges and paths · 1",
+					"feature": "Edges and paths 1",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -326,7 +326,7 @@
 				},
 				{
 					"id": "thing-1",
-					"feature": "Mowing · 2",
+					"feature": "Mowing 2",
 					"detail": "When the ground is dry enough.",
 					"one": "included",
 					"oneNote": "",
@@ -339,7 +339,7 @@
 				},
 				{
 					"id": "thing-2",
-					"feature": "Weeding the beds · 3",
+					"feature": "Weeding the beds 3",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -352,7 +352,7 @@
 				},
 				{
 					"id": "thing-3",
-					"feature": "Trimming hedges · 4",
+					"feature": "Trimming hedges 4",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -365,7 +365,7 @@
 				},
 				{
 					"id": "thing-4",
-					"feature": "Preparing new beds · 5",
+					"feature": "Preparing new beds 5",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -378,7 +378,7 @@
 				},
 				{
 					"id": "thing-5",
-					"feature": "Green waste · 6",
+					"feature": "Green waste 6",
 					"detail": "We can use your compost bin or take clippings away.",
 					"one": "text",
 					"oneNote": "One bag",
@@ -391,7 +391,7 @@
 				},
 				{
 					"id": "thing-6",
-					"feature": "Edges and paths · 7",
+					"feature": "Edges and paths 7",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -404,7 +404,7 @@
 				},
 				{
 					"id": "thing-7",
-					"feature": "Mowing · 8",
+					"feature": "Mowing 8",
 					"detail": "When the ground is dry enough.",
 					"one": "included",
 					"oneNote": "",
@@ -417,7 +417,7 @@
 				},
 				{
 					"id": "thing-8",
-					"feature": "Weeding the beds · 9",
+					"feature": "Weeding the beds 9",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -430,7 +430,7 @@
 				},
 				{
 					"id": "thing-9",
-					"feature": "Trimming hedges · 10",
+					"feature": "Trimming hedges 10",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -443,7 +443,7 @@
 				},
 				{
 					"id": "thing-10",
-					"feature": "Preparing new beds · 11",
+					"feature": "Preparing new beds 11",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -456,7 +456,7 @@
 				},
 				{
 					"id": "thing-11",
-					"feature": "Green waste · 12",
+					"feature": "Green waste 12",
 					"detail": "We can use your compost bin or take clippings away.",
 					"one": "text",
 					"oneNote": "One bag",
@@ -469,7 +469,7 @@
 				},
 				{
 					"id": "thing-12",
-					"feature": "Edges and paths · 13",
+					"feature": "Edges and paths 13",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -482,7 +482,7 @@
 				},
 				{
 					"id": "thing-13",
-					"feature": "Mowing · 14",
+					"feature": "Mowing 14",
 					"detail": "When the ground is dry enough.",
 					"one": "included",
 					"oneNote": "",
@@ -495,7 +495,7 @@
 				},
 				{
 					"id": "thing-14",
-					"feature": "Weeding the beds · 15",
+					"feature": "Weeding the beds 15",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -508,7 +508,7 @@
 				},
 				{
 					"id": "thing-15",
-					"feature": "Trimming hedges · 16",
+					"feature": "Trimming hedges 16",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -521,7 +521,7 @@
 				},
 				{
 					"id": "thing-16",
-					"feature": "Preparing new beds · 17",
+					"feature": "Preparing new beds 17",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -534,7 +534,7 @@
 				},
 				{
 					"id": "thing-17",
-					"feature": "Green waste · 18",
+					"feature": "Green waste 18",
 					"detail": "We can use your compost bin or take clippings away.",
 					"one": "text",
 					"oneNote": "One bag",
@@ -547,7 +547,7 @@
 				},
 				{
 					"id": "thing-18",
-					"feature": "Edges and paths · 19",
+					"feature": "Edges and paths 19",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -560,7 +560,7 @@
 				},
 				{
 					"id": "thing-19",
-					"feature": "Mowing · 20",
+					"feature": "Mowing 20",
 					"detail": "When the ground is dry enough.",
 					"one": "included",
 					"oneNote": "",
@@ -573,7 +573,7 @@
 				},
 				{
 					"id": "thing-20",
-					"feature": "Weeding the beds · 21",
+					"feature": "Weeding the beds 21",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -586,7 +586,7 @@
 				},
 				{
 					"id": "thing-21",
-					"feature": "Trimming hedges · 22",
+					"feature": "Trimming hedges 22",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -599,7 +599,7 @@
 				},
 				{
 					"id": "thing-22",
-					"feature": "Preparing new beds · 23",
+					"feature": "Preparing new beds 23",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -612,7 +612,7 @@
 				},
 				{
 					"id": "thing-23",
-					"feature": "Green waste · 24",
+					"feature": "Green waste 24",
 					"detail": "We can use your compost bin or take clippings away.",
 					"one": "text",
 					"oneNote": "One bag",
@@ -625,7 +625,7 @@
 				},
 				{
 					"id": "thing-24",
-					"feature": "Edges and paths · 25",
+					"feature": "Edges and paths 25",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -638,7 +638,7 @@
 				},
 				{
 					"id": "thing-25",
-					"feature": "Mowing · 26",
+					"feature": "Mowing 26",
 					"detail": "When the ground is dry enough.",
 					"one": "included",
 					"oneNote": "",
@@ -651,7 +651,7 @@
 				},
 				{
 					"id": "thing-26",
-					"feature": "Weeding the beds · 27",
+					"feature": "Weeding the beds 27",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -664,7 +664,7 @@
 				},
 				{
 					"id": "thing-27",
-					"feature": "Trimming hedges · 28",
+					"feature": "Trimming hedges 28",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -677,7 +677,7 @@
 				},
 				{
 					"id": "thing-28",
-					"feature": "Preparing new beds · 29",
+					"feature": "Preparing new beds 29",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -690,7 +690,7 @@
 				},
 				{
 					"id": "thing-29",
-					"feature": "Green waste · 30",
+					"feature": "Green waste 30",
 					"detail": "We can use your compost bin or take clippings away.",
 					"one": "text",
 					"oneNote": "One bag",
@@ -755,7 +755,7 @@
 			"features": [
 				{
 					"id": "thing-0",
-					"feature": "Edges and paths · 1",
+					"feature": "Edges and paths 1",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -768,7 +768,7 @@
 				},
 				{
 					"id": "thing-1",
-					"feature": "Mowing · 2",
+					"feature": "Mowing 2",
 					"detail": "When the ground is dry enough.",
 					"one": "included",
 					"oneNote": "",
@@ -781,7 +781,7 @@
 				},
 				{
 					"id": "thing-2",
-					"feature": "Weeding the beds · 3",
+					"feature": "Weeding the beds 3",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -794,7 +794,7 @@
 				},
 				{
 					"id": "thing-3",
-					"feature": "Trimming hedges · 4",
+					"feature": "Trimming hedges 4",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -807,7 +807,7 @@
 				},
 				{
 					"id": "thing-4",
-					"feature": "Preparing new beds · 5",
+					"feature": "Preparing new beds 5",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -1117,7 +1117,7 @@
 			"features": [
 				{
 					"id": "thing-0",
-					"feature": "Edges and paths · 1",
+					"feature": "Edges and paths 1",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -1130,7 +1130,7 @@
 				},
 				{
 					"id": "thing-1",
-					"feature": "Mowing · 2",
+					"feature": "Mowing 2",
 					"detail": "When the ground is dry enough.",
 					"one": "included",
 					"oneNote": "",
@@ -1143,7 +1143,7 @@
 				},
 				{
 					"id": "thing-2",
-					"feature": "Weeding the beds · 3",
+					"feature": "Weeding the beds 3",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -1156,7 +1156,7 @@
 				},
 				{
 					"id": "thing-3",
-					"feature": "Trimming hedges · 4",
+					"feature": "Trimming hedges 4",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -1169,7 +1169,7 @@
 				},
 				{
 					"id": "thing-4",
-					"feature": "Preparing new beds · 5",
+					"feature": "Preparing new beds 5",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -1235,7 +1235,7 @@
 			"features": [
 				{
 					"id": "thing-0",
-					"feature": "Edges and paths · 1",
+					"feature": "Edges and paths 1",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -1248,7 +1248,7 @@
 				},
 				{
 					"id": "thing-1",
-					"feature": "Mowing · 2",
+					"feature": "Mowing 2",
 					"detail": "When the ground is dry enough.",
 					"one": "included",
 					"oneNote": "",
@@ -1261,7 +1261,7 @@
 				},
 				{
 					"id": "thing-2",
-					"feature": "Weeding the beds · 3",
+					"feature": "Weeding the beds 3",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -1274,7 +1274,7 @@
 				},
 				{
 					"id": "thing-3",
-					"feature": "Trimming hedges · 4",
+					"feature": "Trimming hedges 4",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -1287,7 +1287,7 @@
 				},
 				{
 					"id": "thing-4",
-					"feature": "Preparing new beds · 5",
+					"feature": "Preparing new beds 5",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",

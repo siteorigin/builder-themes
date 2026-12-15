@@ -57,7 +57,7 @@
 	const words = (key, fallback) => has(memberLabels?.[key]) ? memberLabels[key] : fallback;
 	const people = (n) => n === 1 ? words('member', 'member') : words('members', 'members');
 	const over = (plan) => byMember && plan.memberLimit > 0 && members > plan.memberLimit;
-	const limit = (plan) => `${words('over', 'Limit exceeded')} · ${plan.memberLimit} ${people(plan.memberLimit)}`;
+	const limit = (plan) => `${words('over', 'Limit exceeded')}: ${plan.memberLimit} ${people(plan.memberLimit)}`;
 
 	// Parse only unambiguous prices. Copy such as “Custom” stays intact. Carry a full year's amount in
 	// cents. A rounded monthly equivalent must never be multiplied back to work out the invoice.
@@ -90,7 +90,7 @@
 		const period = billing === 'annual' ? annual : monthly;
 		announced = byMember ? [period, `${members} ${people(members)}`, ...plans.map((plan, i) => {
 			if (!shown(plan)) return '';
-			if (over(plan)) return `${plan.name} · ${limit(plan)}`;
+			if (over(plan)) return `${plan.name}, ${limit(plan)}`;
 			const unit = prices[i][billing];
 			if (!unit) return plan.name;
 			const yearly = has(plan.annualPrice) && (billing === 'annual' || !has(plan.monthlyPrice));
@@ -213,7 +213,7 @@
 						{/if}
 					{/if}
 					{#if plan.memberLimit > 0 && !over(plan)}
-						{unit?.yearCents ? ' · ' : ''}{words('upTo', 'Up to')} {plan.memberLimit} {people(plan.memberLimit)}
+						{unit?.yearCents ? ', ' : ''}{words('upTo', 'Up to')} {plan.memberLimit} {people(plan.memberLimit)}
 					{/if}
 				</span>
 				{#if over(plan)}

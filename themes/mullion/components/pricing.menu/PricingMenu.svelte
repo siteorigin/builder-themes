@@ -314,21 +314,17 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--menu-muted);
 	}
-	/* Badges: plain small words in one line, a middle dot between them. */
+	/* Badges: plain small words in one line, set apart by space. */
 	.menu__badges {
 		display: flex;
 		flex-wrap: wrap;
-		column-gap: var(--so-space-xs);
+		column-gap: var(--so-space-md);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--menu-muted);
-	}
-	.menu__badge:where(:not(:first-child))::before {
-		content: '\00b7';
-		margin-inline-end: var(--so-space-xs);
 	}
 
 	.menu__note {

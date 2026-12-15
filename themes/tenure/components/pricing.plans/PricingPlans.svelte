@@ -403,7 +403,7 @@
 			content: none;
 		}
 		:where(.pricing--compact) .pricing__features :global(:where(ul > li):where(:not(:last-child))::after) {
-			content: ' · ';
+			content: '. ';
 			position: static;
 			border: 0;
 			transform: none;

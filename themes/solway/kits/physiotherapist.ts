@@ -626,9 +626,9 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         b.place('contact.booking', {
           heading: 'Which visit do I need?',
           items: [
-            { title: 'I’m new here', icon: 'door-open', heading: 'Meet at The Mill Yard', text: 'We start in the clinic. There’s room to talk, try a movement and agree what comes next.', note: `${FEE_ROWS[0].duration} · ${FEE_ROWS[0].price}`, actionLabel: 'See the first appointment', actionLink: pageLink('first-appointment') },
-            { title: 'I’m coming back', icon: 'calendar', heading: 'A follow-up in the clinic', text: 'Tell reception who you’ve been seeing. If you’d like a longer appointment, ask when you call.', note: `${FEE_ROWS[1].duration} · ${FEE_ROWS[1].price} or ${FEE_ROWS[2].duration} · ${FEE_ROWS[2].price}`, actionLabel: REQUEST, actionLink: REQUEST_LINK },
-            { title: 'I’d like a video call', icon: 'video', heading: 'A follow-up from home', text: 'Once we’ve met in person, ask your physiotherapist whether your next appointment could be by video.', note: `${ONLINE.duration} · ${ONLINE.price}`, actionLabel: 'About video visits', actionLink: { ...pageLink('faqs'), anchor: 'returning' } }
+            { title: 'I’m new here', icon: 'door-open', heading: 'Meet at The Mill Yard', text: 'We start in the clinic. There’s room to talk, try a movement and agree what comes next.', note: `${FEE_ROWS[0].duration} for ${FEE_ROWS[0].price}`, actionLabel: 'See the first appointment', actionLink: pageLink('first-appointment') },
+            { title: 'I’m coming back', icon: 'calendar', heading: 'A follow-up in the clinic', text: 'Tell reception who you’ve been seeing. If you’d like a longer appointment, ask when you call.', note: `${FEE_ROWS[1].duration} for ${FEE_ROWS[1].price} or ${FEE_ROWS[2].duration} for ${FEE_ROWS[2].price}`, actionLabel: REQUEST, actionLink: REQUEST_LINK },
+            { title: 'I’d like a video call', icon: 'video', heading: 'A follow-up from home', text: 'Once we’ve met in person, ask your physiotherapist whether your next appointment could be by video.', note: `${ONLINE.duration} for ${ONLINE.price}`, actionLabel: 'About video visits', actionLink: { ...pageLink('faqs'), anchor: 'returning' } }
           ]
         })
       ]),

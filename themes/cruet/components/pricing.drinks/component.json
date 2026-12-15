@@ -181,7 +181,7 @@
 					"id": "drink-1",
 					"group": "White",
 					"name": "Picpoul de Pinet",
-					"detail": "Languedoc · Lemon peel and a sea-salt finish",
+					"detail": "Lemon peel and a salty finish from Languedoc",
 					"first": "$9",
 					"second": "$24",
 					"third": "$36"
@@ -190,7 +190,7 @@
 					"id": "drink-2",
 					"group": "",
 					"name": "Chenin Blanc",
-					"detail": "Swartland · Quince, pear and a little spice",
+					"detail": "Spiced quince and pear from Swartland",
 					"first": "$11",
 					"second": "$29",
 					"third": "$44"
@@ -199,7 +199,7 @@
 					"id": "drink-3",
 					"group": "",
 					"name": "Etna Bianco",
-					"detail": "Sicily · Carricante from the eastern slopes",
+					"detail": "Carricante from eastern Sicily",
 					"first": "",
 					"second": "",
 					"third": "$52"
@@ -208,7 +208,7 @@
 					"id": "drink-4",
 					"group": "Red",
 					"name": "Cinsault",
-					"detail": "Stellenbosch · Chilled, with a sour cherry edge",
+					"detail": "Chilled Stellenbosch with a sour cherry edge",
 					"first": "$10",
 					"second": "$27",
 					"third": "$40"
@@ -217,7 +217,7 @@
 					"id": "drink-5",
 					"group": "",
 					"name": "Garnacha",
-					"detail": "Sierra de Gredos · Wild herbs and red fruit",
+					"detail": "Wild herbs and red fruit from Sierra de Gredos",
 					"first": "$12",
 					"second": "$32",
 					"third": "$48"

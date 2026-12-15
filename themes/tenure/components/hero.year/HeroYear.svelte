@@ -71,7 +71,7 @@
 		if (visibleEvent) ranges.push(`${names[eventMonth - 1]}, ${event}`);
 		return ranges;
 	});
-	const description = $derived(entries.join(' · '));
+	const description = $derived(entries.join('; '));
 </script>
 
 <section
@@ -107,9 +107,9 @@
 				{/if}
 			</div>
 			{#if visibleEvent && !onRun}
-				<p class="year__caption" aria-hidden="true"><span>{names[eventMonth - 1]}</span> · <span data-so-text={so_text?.('event')}>{event}</span></p>
+				<p class="year__caption" aria-hidden="true"><span>{names[eventMonth - 1]}</span>, <span data-so-text={so_text?.('event')}>{event}</span></p>
 			{/if}
-			{#if onRun}<p class="year__caption year__caption--small" aria-hidden="true">{names[eventMonth - 1]} · {event}</p>{/if}
+			{#if onRun}<p class="year__caption year__caption--small" aria-hidden="true">{names[eventMonth - 1]}, {event}</p>{/if}
 		{:else if count}
 			<div role="img" aria-label={description} class={['year__months', !drops && 'year__months--level', count <= 7 && 'year__months--few', so_o?.year]} style:--year-count={count}>
 				{#each names as name, i (i)}

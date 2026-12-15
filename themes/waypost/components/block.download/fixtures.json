@@ -134,7 +134,7 @@
 			"files": [
 				{
 					"id": "g0",
-					"title": "Walk 1 · Room guide",
+					"title": "Room guide for walk 1",
 					"format": "PDF",
 					"size": "180 KB",
 					"description": "Sizes, beds and steps for each room.",
@@ -145,7 +145,7 @@
 				},
 				{
 					"id": "g1",
-					"title": "Walk 2 · Arrival directions",
+					"title": "Arrival directions for walk 2",
 					"format": "DOCX",
 					"size": "64 KB",
 					"description": "By road, by train and on foot, with the lane marked.",
@@ -156,7 +156,7 @@
 				},
 				{
 					"id": "g2",
-					"title": "Walk 3 · Access information",
+					"title": "Access information for walk 3",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "Doors, steps and the step-free room.",
@@ -167,7 +167,7 @@
 				},
 				{
 					"id": "g3",
-					"title": "Walk 4 · Room guide",
+					"title": "Room guide for walk 4",
 					"format": "PDF",
 					"size": "180 KB",
 					"description": "Sizes, beds and steps for each room.",
@@ -178,7 +178,7 @@
 				},
 				{
 					"id": "g4",
-					"title": "Walk 5 · Arrival directions",
+					"title": "Arrival directions for walk 5",
 					"format": "DOCX",
 					"size": "64 KB",
 					"description": "By road, by train and on foot, with the lane marked.",
@@ -189,7 +189,7 @@
 				},
 				{
 					"id": "g5",
-					"title": "Walk 6 · Access information",
+					"title": "Access information for walk 6",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "Doors, steps and the step-free room.",
@@ -200,7 +200,7 @@
 				},
 				{
 					"id": "g6",
-					"title": "Walk 7 · Room guide",
+					"title": "Room guide for walk 7",
 					"format": "PDF",
 					"size": "180 KB",
 					"description": "Sizes, beds and steps for each room.",
@@ -211,7 +211,7 @@
 				},
 				{
 					"id": "g7",
-					"title": "Walk 8 · Arrival directions",
+					"title": "Arrival directions for walk 8",
 					"format": "DOCX",
 					"size": "64 KB",
 					"description": "By road, by train and on foot, with the lane marked.",
@@ -222,7 +222,7 @@
 				},
 				{
 					"id": "g8",
-					"title": "Walk 9 · Access information",
+					"title": "Access information for walk 9",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "Doors, steps and the step-free room.",
@@ -233,7 +233,7 @@
 				},
 				{
 					"id": "g9",
-					"title": "Walk 10 · Room guide",
+					"title": "Room guide for walk 10",
 					"format": "PDF",
 					"size": "180 KB",
 					"description": "Sizes, beds and steps for each room.",
@@ -244,7 +244,7 @@
 				},
 				{
 					"id": "g10",
-					"title": "Walk 11 · Arrival directions",
+					"title": "Arrival directions for walk 11",
 					"format": "DOCX",
 					"size": "64 KB",
 					"description": "By road, by train and on foot, with the lane marked.",
@@ -255,7 +255,7 @@
 				},
 				{
 					"id": "g11",
-					"title": "Walk 12 · Access information",
+					"title": "Access information for walk 12",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "Doors, steps and the step-free room.",
