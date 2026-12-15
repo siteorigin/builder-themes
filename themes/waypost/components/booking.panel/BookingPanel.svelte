@@ -17,6 +17,7 @@
 		lead = 'Send your dates and the number of people staying. We will reply with the rooms available and the rate for your stay.',
 		primaryLabel = '',
 		primaryLink = null,
+		primaryAbout = '',
 		secondaryLabel = '',
 		secondaryLink = null,
 		details = [
@@ -70,6 +71,21 @@
 	const tel = $derived(telephone(phone));
 	const address = $derived(String(email ?? '').trim());
 	const mail = $derived(/^[^@\s?#&]+@[^@\s?#&]+$/.test(address) ? { href: `mailto:${address}` } : null);
+
+	// The primary button's link, carrying what it asks about and its own words to the page it opens, whose contact form
+	// can start with them (?waypost-about=…&waypost-ask=…). Only to a page of this site: never a file or another site.
+	function carrying(link, about, words) {
+		const href = typeof link?.href === 'string' ? link.href : '';
+		if (typeof about !== 'string' || !about.trim() || !href.startsWith('/') || href.startsWith('//') || link.download) return link;
+		const carried = new URLSearchParams({ 'waypost-about': about.trim() });
+		if (typeof words === 'string' && words.trim()) carried.set('waypost-ask', words.trim());
+		// After the link's own query as it is written, less any answers it already carried, and before its place on the page.
+		const at = href.includes('#') ? href.indexOf('#') : href.length;
+		const [path, query = ''] = href.slice(0, at).split(/\?(.*)/s);
+		const kept = query.split('&').filter((pair) => pair && !/^waypost-(?:about|ask)(?:=|$)/.test(pair));
+		return { ...link, href: path + '?' + [...kept, String(carried)].join('&') + href.slice(at) };
+	}
+	const carried = $derived(carrying(primaryLink, primaryAbout, primaryLabel));
 </script>
 
 {#snippet direct()}
@@ -106,7 +122,7 @@
 								{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['booking__lead', so_o?.lead]}>{lead}</p>{/if}
 								{#if hasActions}
 									<div class={['booking__actions', stackButtons && 'booking__actions--stacked', so_o?.actions]}>
-										{#if primaryShown}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['booking__primary', so_o?.primary]}>{primaryLabel}</SoLink>{/if}
+										{#if primaryShown}<SoLink data-so-text={so_text?.('primaryLabel')} link={carried} appearance="primary" class={['booking__primary', so_o?.primary]}>{primaryLabel}</SoLink>{/if}
 										{#if secondaryShown}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['booking__secondary', so_o?.secondary]}>{secondaryLabel}</SoLink>{/if}
 									</div>
 								{/if}
