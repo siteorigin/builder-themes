@@ -62,7 +62,7 @@ const misses = () => {
     return [[x, y], [x, r.top + 2], [x, r.bottom - 2], [r.left + 2, y], [r.right - 2, y]] as [number, number][];
   };
   const missed = (el: Element, points: [number, number][]) =>
-    points.flatMap(([x, y]) => {
+    !points.length ? ['no words drawn'] : points.flatMap(([x, y]) => {
       const hit = document.elementFromPoint(x, y);
       return hit && el.contains(hit) ? [] : [`(${Math.round(x)}, ${Math.round(y)}) hits ${name(hit)}`];
     });
@@ -93,10 +93,8 @@ describe('the Institute’s opening map', () => {
     try {
       for (const [width, text] of [[1440, 16], [1280, 16], [1024, 16], [1024, 32], [768, 16], [390, 16]] as const) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
-        const asked: string[] = [];
         await page.route('**/*', (route) => {
           const path = new URL(route.request().url()).pathname;
-          asked.push(path);
           if (path === '/') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(0) });
           if (fonts.has(path)) return route.fulfill({ contentType: 'font/woff2', body: fonts.get(path)! });
           if (path === '/reports/') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><title>Reports</title>' });
@@ -104,12 +102,18 @@ describe('the Institute’s opening map', () => {
         });
         await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
         await page.addStyleTag({ content: `html { font-size: ${text}px; }` });
-        await page.evaluate(() => document.fonts.ready);
+        // The words are measured in the theme's own faces: every face the page asked for loaded, and none failed.
+        const faces = await page.evaluate(async () => {
+          await document.fonts.ready;
+          return [...document.fonts].map((f) => `${f.family} ${f.weight} ${f.style}: ${f.status}`).filter((f) => !f.endsWith(': unloaded'));
+        });
         const where = `at ${width}px, ${text}px text`;
         const got = await page.evaluate(misses);
         const cells = width >= 1024 ? ['1/1', '1/1', '1/1'] : [];
         expect(got, where).toEqual({ cells, href: '/reports/', rents: 4, title: [], introduction: [], button: [], numbers: [] });
-        expect(fonts.size === 0 || asked.some((p) => fonts.has(p)), `${where}: the theme's fonts were not asked for`).toBe(true);
+        expect(fonts.size, 'the release carries no fonts').toBeGreaterThan(0);
+        expect(faces.length, `${where}: no face loaded`).toBeGreaterThan(0);
+        expect(faces.filter((f) => !f.endsWith(': loaded')), `${where}: faces that failed`).toEqual([]);
         // A visitor's click on the middle of the button opens Reports.
         const box = (await page.getByRole('link', { name: 'Read the reports' }).first().boundingBox())!;
         await Promise.all([page.waitForURL(`${ORIGIN}/reports/`, { timeout: 5000 }), page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)]);
