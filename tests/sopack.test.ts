@@ -165,6 +165,15 @@ describe('a signed release', () => {
     );
     // A single pass is read the same way.
     await expect(checkedManifests(named.slice(1), attestations, copy)).rejects.toThrow(/^pass 1: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: /);
+    // …and a use nobody has read, as much as a conflict: the caption shown in a landmark list, in a source the first
+    // report never read.
+    const unread = pass((m) => {
+      const video = m.components.find((c) => c.componentId === 'block.video')!;
+      video.source = video.source!.replace('>{caption}</figcaption>', '><ul role="list"><li>{caption}</li></ul></figcaption>');
+    });
+    await expect(checkedManifests(unread.slice(1), attestations, copy)).rejects.toThrow(
+      /^pass 1: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: .*Nothing in themes\/foundation\/copy-review\.json records it as reviewed/
+    );
     const declared = pass((m) => m.components.find((c) => c.componentId === 'faq.list')!.copyFields!.push('startOpen'));
     await expect(checkedManifests(declared, attestations, copy)).rejects.toThrow(
       /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ faq\.list \/ startOpen: .* A copy field never does this/

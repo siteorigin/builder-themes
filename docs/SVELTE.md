@@ -54,8 +54,8 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   it filters or groups) needs someone to read it and record in `themes/<theme>/copy-review.json`, under the
   component's `source` digest, why it is copy all the same (`reviewed`), or to change the markup or narrow the
   declaration. The digest covers the script, the markup, each stylesheet rule that selects on an attribute's
-  value, whole (one on words a field may set, an image's `alt`, a `title` or a `data-*` attribute the markup sets from
-  the field, is itself a use to review) and what the analysis reads of the manifest, not the rest of the styles, so changing a component asks for its uses to be read again. The fields the
+  value, whole (one on words a field may set, an image's `alt`, a `title`, or any attribute the markup sets from the
+  field, is itself a use to review) and what the analysis reads of the manifest, not the rest of the styles, so changing a component asks for its uses to be read again. The fields the
   first report found unread are pending (`shared/copy-pending.json`, frozen): each stays pending only while its
   component's source is the one it was found in, and nothing joins the list, so a newly declared field, or any field
   of a changed component, is read before release. A key no field is pending under any more is taken out of the list in
