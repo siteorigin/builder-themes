@@ -3,8 +3,10 @@
  * one grid cell, the map drawn last. The title's words, the introduction's words and the Read the reports button must
  * still take the pointer where they are drawn, so a visitor's click opens Reports and the editor's double-click picks
  * the title, and each rent on the map must still take it too, so its numbers stay editable. Checked at the five widths
- * the issue names, on the Home page as the exported site renders it.
+ * the issue names, on the Home page as the exported site renders it in the theme's own fonts, and again at 1024px with
+ * a reader's enlarged text, which widens the introduction toward the rents.
  */
+import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser } from 'playwright';
 import { listThemes, registerPacks } from '@catalogue/index';
@@ -15,10 +17,13 @@ import { renderCases, starterProject } from '../scripts/capture-project';
 const ORIGIN = 'http://institute-rings.local';
 const previous = listThemes();
 
+const released = packOf(THEMES.find((t) => t.id === 'broadsheet')!, process.cwd());
+const fonts = new Map([...released.files].filter(([rel]) => rel.startsWith('fonts/')).map(([rel, abs]) => [`/${rel}`, readFileSync(abs)]));
+
 let browser: Browser | undefined;
 
 beforeAll(async () => {
-  registerPacks([packOf(THEMES.find((t) => t.id === 'broadsheet')!, process.cwd()).pack]);
+  registerPacks([released.pack]);
   const { chromium } = await import('playwright');
   try {
     browser = await chromium.launch();
@@ -66,7 +71,10 @@ const misses = () => {
   const intro = sheet.querySelector('h1 + div')!;
   const button = intro.querySelector('a')!;
   const rents = [...sheet.querySelectorAll('ol > li > span:first-child')];
+  const cell = (el: Element) => { const s = getComputedStyle(el); return `${s.gridRowStart}/${s.gridColumnStart}`; };
   return {
+    // On desktop the three share one cell: a fix that loses the placement would uncover the words by moving them.
+    cells: getComputedStyle(sheet).display === 'grid' ? [title, intro, title.nextElementSibling!.nextElementSibling!].map(cell) : [],
     href: button.getAttribute('href'),
     rents: rents.length,
     title: missed(title, lines(title)),
@@ -83,12 +91,28 @@ describe('the Institute’s opening map', () => {
     const home = project.cases.find((c) => c.route === '/')!;
     const rendered = await renderCases({ state: project.state, cases: [home] });
     try {
-      for (const width of [1440, 1280, 1024, 768, 390]) {
+      for (const [width, text] of [[1440, 16], [1280, 16], [1024, 16], [1024, 32], [768, 16], [390, 16]] as const) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
-        await page.route('**/*', (route) => (new URL(route.request().url()).pathname === '/' ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(0) }) : route.abort()));
+        const asked: string[] = [];
+        await page.route('**/*', (route) => {
+          const path = new URL(route.request().url()).pathname;
+          asked.push(path);
+          if (path === '/') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(0) });
+          if (fonts.has(path)) return route.fulfill({ contentType: 'font/woff2', body: fonts.get(path)! });
+          if (path === '/reports/') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><title>Reports</title>' });
+          return route.abort();
+        });
         await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+        await page.addStyleTag({ content: `html { font-size: ${text}px; }` });
+        await page.evaluate(() => document.fonts.ready);
+        const where = `at ${width}px, ${text}px text`;
         const got = await page.evaluate(misses);
-        expect(got, `at ${width}px`).toEqual({ href: '/reports/', rents: 4, title: [], introduction: [], button: [], numbers: [] });
+        const cells = width >= 1024 ? ['1/1', '1/1', '1/1'] : [];
+        expect(got, where).toEqual({ cells, href: '/reports/', rents: 4, title: [], introduction: [], button: [], numbers: [] });
+        expect(fonts.size === 0 || asked.some((p) => fonts.has(p)), `${where}: the theme's fonts were not asked for`).toBe(true);
+        // A visitor's click on the middle of the button opens Reports.
+        const box = (await page.getByRole('link', { name: 'Read the reports' }).first().boundingBox())!;
+        await Promise.all([page.waitForURL(`${ORIGIN}/reports/`, { timeout: 5000 }), page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)]);
         await page.close();
       }
     } finally {
