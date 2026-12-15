@@ -23,7 +23,7 @@ const next = {
 
 const pictureFit = {
   type: 'enum', label: 'Picture crop', default: 'auto',
-  description: 'Use the whole picture for people near the edges. Check the crop on phone and desktop.',
+  description: 'Choose Show whole picture for a group near either edge. Check the crop on phone and desktop.',
   options: [
     { value: 'auto', label: 'Automatic' },
     { value: 'contain', label: 'Show whole picture' },

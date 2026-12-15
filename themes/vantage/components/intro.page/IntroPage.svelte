@@ -11,6 +11,8 @@
 		eyebrow = '',
 		carryTitle = false,
 		session = '',
+		fee = '',
+		inverseEdge = false,
 		otherLabel = '',
 		otherLink = null,
 		heading = 'Page title',
@@ -50,11 +52,11 @@
 	// The page's next step sits with its description, so the arrival answers and offers the way on in one screen.
 	const alternative = $derived(has(otherLabel) && (has(otherLink) || so_editing));
 	const acting = $derived(has(actionLabel) && (has(actionLink) || so_editing));
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || alternative || has(terms) || has(detailFact));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || alternative || factLine);
 	const pictured = $derived(!!detail?.src);
 	const whole = $derived(pictured && (pictureFit === 'contain' || (pictureFit === 'auto' && detail.width && detail.height && (detail.height > detail.width || detail.width > 2 * detail.height))));
 	const long = $derived((heading?.length ?? 0) + (turn?.length ?? 0) > 48);
-	const factLine = $derived(has(terms) || has(detailFact));
+	const factLine = $derived(has(terms) || has(detailFact) || has(session) || has(fee));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -79,7 +81,7 @@
 </script>
 
 <section
-	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, pictured && 'intro--pictured', whole && 'intro--whole', !pictured && !titled && !has(lead) && !has(eyebrow) && !factLine && !steps.length && acting && 'intro--action', long && 'intro--long', so_o?.root, className]}
+	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, inverseEdge && 'intro--inverse-edge', pictured && 'intro--pictured', whole && 'intro--whole', !pictured && !titled && !has(lead) && !has(eyebrow) && !factLine && !steps.length && acting && 'intro--action', long && 'intro--long', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -114,7 +116,13 @@
 								{#if has(heading)}<span data-so-text={so_text?.('heading')} class="intro__statement">{heading}</span>{/if}{' '}{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['intro__turn', so_o?.turn]}>{turn}</strong>{/if}
 							</svelte:element>
 						{/if}
-						{#if factLine}
+						{#if has(session) || has(fee)}
+							<p class="intro__session">
+								{#if has(session)}<span data-so-text={so_text?.('session')}>{session}</span>{/if}
+								{#if has(fee)}<span data-so-text={so_text?.('fee')} class="intro__fee">{fee}</span>{/if}
+							</p>
+						{/if}
+						{#if has(terms) || has(detailFact)}
 							<p class="intro__fact">
 								{#if has(terms)}<strong data-so-text={so_text?.('terms')} class="intro__terms">{terms}</strong>{/if}
 								{#if has(detailFact)}<span data-so-text={so_text?.('detailFact')}>{detailFact}</span>{/if}
@@ -176,6 +184,9 @@
 		height: min(6vw, 6rem);
 		clip-path: polygon(66% 0,100% 0,100% 100%,0 100%,0 66%,33% 66%,33% 33%,66% 33%);
 	}
+	.intro:where(.intro--inverse-edge)::after { background: var(--so-color-inverse); }
+	.intro__session { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs) var(--so-space-xs); margin: var(--so-space-md) 0 0; font-weight: var(--so-text-h3-weight); font-variant-numeric: tabular-nums; }
+	.intro__fee:where(:not(:first-child))::before { content: '·' / ''; margin-inline-end: var(--so-space-xs); }
 	.intro__content { --intro-share: 7; display: grid; align-items: center; gap: clamp(1.125rem, 2.4cqw, 3rem) 5%; min-width: 0; }
 	/* Only the two text boxes sit above the photograph. The open part of the grid stays selectable in Studio. */
 	.intro__title, .intro__description { min-width: 0; z-index: 1; }
@@ -287,7 +298,7 @@
 	}
 
 	.intro:where(.intro--action)::after { content: none; }
-	:where(.intro--action) .intro__container { padding-block: 0 var(--so-space-xl); }
+	:where(.intro--action) .intro__container { padding: 0; }
 	.intro__crumbs { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 var(--so-space-sm); padding: 0; }
 	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; font-size: var(--so-text-small-size); text-underline-offset: 4px; }
 	.intro__crumb { display: flex; align-items: center; }

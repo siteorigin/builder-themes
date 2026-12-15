@@ -12,7 +12,7 @@ export function neighbours(b: ContentBuilder, wide = false): string {
       name,
       when: { $entry: field },
       styles: {
-        base: { customCss: `${TAP_TARGET}; flex: 1 1 0${field === 'nextEntry' ? '; margin-inline-start: auto; justify-content: end; text-align: end' : ''}` },
+        base: { customCss: `${TAP_TARGET}; align-items: start; text-wrap: balance; flex: 1 1 0${field === 'nextEntry' ? '; margin-inline-start: auto; justify-content: end; text-align: end' : ''}` },
         phone: { customCss: `${TAP_TARGET}; flex-basis: 100%; justify-content: start; text-align: start` }
       }
     });

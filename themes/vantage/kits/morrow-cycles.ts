@@ -112,15 +112,16 @@ export const MORROW_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'What needs doing?', turn: 'Ask the workshop.', lead: 'Describe the problem and tell us when you need the bike back.', primaryLabel: 'Arrange a service', primaryLink: BOOK, secondaryLabel: 'Visit the shop', secondaryLink: pageLink('contact') })
       ]),
       kitPage({ key: 'bikes', title: 'Bikes', route: '/bikes/', description: 'The bikes we sell, and how we fit them.' }, (b) => [
-        intro(b, { heading: 'Bikes we sell,', turn: 'fitted before you ride away.', lead: 'A small range we ride ourselves. Come in to try one; we’ll set it up to fit you.' }),
+        intro(b, { heading: 'Bikes for town,', turn: 'lanes and trails.', lead: 'A small range we ride ourselves. Come in and take one for a spin.' }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
           lead: '',
+          showRates: true,
           items: [
-            { id: 'b1', icon: 'bike', image: NO_IMAGE, title: 'Town bikes', note: 'From $550', fact: '', description: 'Upright, with mudguards, a rack and lights that charge from the wheel.', linkLabel: '', link: NONE },
-            { id: 'b2', icon: 'bike', image: NO_IMAGE, title: 'Touring bikes', note: 'From $1,100', fact: '', description: 'Steel frames with low gears and room for luggage, for a week away.', linkLabel: '', link: NONE },
-            { id: 'b3', icon: 'bike', image: NO_IMAGE, title: 'Gravel bikes', note: 'From $1,400', fact: '', description: 'Wide tyres and drop bars, for lanes, tracks and the canal path.', linkLabel: '', link: NONE }
+            { id: 'b1', icon: 'bike', image: NO_IMAGE, title: 'Town bikes', note: '', fact: 'From $550', description: 'Upright, with mudguards, a rack and lights that charge from the wheel.', linkLabel: '', link: NONE },
+            { id: 'b2', icon: 'bike', image: NO_IMAGE, title: 'Touring bikes', note: '', fact: 'From $1,100', description: 'Steel frames with low gears and room for luggage, for a week away.', linkLabel: '', link: NONE },
+            { id: 'b3', icon: 'bike', image: NO_IMAGE, title: 'Gravel bikes', note: '', fact: 'From $1,400', description: 'Wide tyres and drop bars, for lanes, tracks and the canal path.', linkLabel: '', link: NONE }
           ],
           visual: 'pictures'
         }),
@@ -151,7 +152,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Arrange a service',
           lead: '',
-          directHeading: 'Or ring or write to the shop',
+          directHeading: 'Ring or write to the shop',
           direct: direct(EMAIL, PHONE),
           fields: [
             field('Your name', 'name', 'text', { required: true }),
@@ -167,7 +168,7 @@ export const MORROW_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'rides', title: 'Rides', route: '/rides/', description: 'Saturday rides and workshop evenings from the shop on Ferry Road.' }, (b) => [
         // Every ride time is in the two lists below and nowhere else: the weekly rides, then the dates of their own.
-        intro(b, { heading: 'Rides and evenings.', turn: 'Every week, from the shop.', lead: 'A chatty pace and a café stop. No one is left behind.' }),
+        intro(b, { heading: 'Rides and evenings.', turn: '', inverseEdge: true, lead: 'A chatty pace on the lanes. We wait at the top of every hill.' }),
         b.place('content.schedule', {
           eyebrow: '',
           heading: 'Every week',
@@ -178,7 +179,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: NONE
-        }),
+        }, { variant: { tone: 'inverse' } }),
         b.place('content.events', { eyebrow: '', heading: 'Coming up', lead: 'Dates of their own, and the weeks a ride changes.', showFilters: false, showImages: false, events: EVENTS }, muted),
         b.place('faq.list', {
           eyebrow: '',

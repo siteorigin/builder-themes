@@ -109,6 +109,12 @@ export const WORK_LAYOUT = collectionLayout(
       name: 'Complete work', when: { $entry: 'featuredImage' },
       styles: { base: { width: 'fill', objectFit: 'contain', customCss: 'height: auto; max-height: 80svh; grid-column: 2; grid-row: 1 / span 2' } }
     });
+    // Read the same action again after the proof and the complete picture.
+    const ask = b.el('enquire', 'div', { name: 'Enquiry after the work', when: { $entry: 'field.next' } }, [
+      b.place('intro.page', {
+        heading: '', subject: { $entry: 'title' }, headingLevel: 'h2', showRule: false, ...nextStep
+      }, { variant: { tone: 'default', layout: 'default' } })
+    ]);
     const work = b.el('work', 'div', { name: 'Work and materials', collapseEmpty: true, styles: {
       base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
     } }, [b.el('measure', 'div', { name: 'Work width', collapseEmpty: true, styles: {
@@ -116,15 +122,14 @@ export const WORK_LAYOUT = collectionLayout(
       tablet: { layout: 'stack', gap: tok('space.lg') }, phone: { layout: 'stack' }
     } }, [
       copy, picture,
-      b.rich('body', { $entry: 'body' }, { name: 'Process', when: { $entry: 'body' }, styles: { base: { maxWidth: tok('container.reading') } } })
+      b.el('making', 'div', { name: 'Process and enquiry', collapseEmpty: true, styles: {
+        base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.reading'), customCss: 'min-width: 0' }
+      } }, [
+        b.rich('body', { $entry: 'body' }, { name: 'Process', when: { $entry: 'body' } }),
+        ask
+      ])
     ])]);
-    // Read the same action again after the proof and the complete picture.
-    const ask = b.el('enquire', 'div', { name: 'Enquiry after the work', when: { $entry: 'field.next' } }, [
-      b.place('intro.page', {
-        heading: '', subject: { $entry: 'title' }, headingLevel: 'h2', showRule: false, ...nextStep
-      }, { variant: { tone: 'default', layout: 'default' } })
-    ]);
-    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, ask, neighbours(b, true)])];
+    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, neighbours(b, true)])];
   }
 );
 
@@ -133,16 +138,14 @@ export const COURSE_LAYOUT = collectionLayout(
   {
     id: 'course',
     name: 'Course or class',
-    description: 'One course with a date, level and enquiry, then the fee, tutor, description and practice sheet. Return to Courses for dates.',
+    description: 'One course with a date, fee, level and enquiry, then the tutor, description and practice sheet. Return to Courses for dates.',
     tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, pictureFit: { $entry: 'field.pictureFit' }, eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, fee: { $entry: 'field.fee' }, pictureFit: { $entry: 'field.pictureFit' }, eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
     const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
-      fact(b, 'date', 'When', 'field.when'),
-      fact(b, 'fee', 'Fee', 'field.fee'),
       fact(b, 'place', 'Where', 'field.place'),
       fact(b, 'duration', 'How long', 'field.duration'),
       fact(b, 'tutor', 'Tutor and courses', 'field.tutor', true)

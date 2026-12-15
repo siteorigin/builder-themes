@@ -163,7 +163,7 @@
 					"label": "Fill the frame"
 				}
 			],
-			"description": "Automatic keeps portraits and panoramas whole. Use Show whole picture for artwork or lettering at the edges."
+			"description": "Automatic keeps portraits and panoramas whole. Choose Show whole picture for a group near either edge or to protect lettering."
 		},
 		"carryTitle": {
 			"type": "boolean",

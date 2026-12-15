@@ -178,6 +178,7 @@
 		}
 	},
 	"copyFields": [
+		"items.day",
 		"eyebrow",
 		"heading",
 		"lead",

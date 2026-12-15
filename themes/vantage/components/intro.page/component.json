@@ -201,11 +201,22 @@
 			"label": "Pass title to enquiry",
 			"description": "For a local form with an enquiry field. Visitors can edit the suggested subject."
 		},
+		"inverseEdge": {
+			"type": "boolean",
+			"default": false,
+			"label": "Cut into an inverse section",
+			"description": "Match the edge to the section below when its tone is Inverse."
+		},
+		"fee": {
+			"type": "string",
+			"default": "",
+			"label": "Session fee"
+		},
 		"session": {
 			"type": "string",
 			"default": "",
 			"label": "Session date",
-			"description": "When passing a title, include this date as a reminder on the enquiry form."
+			"description": "Shown below the title and passed with it as a reminder on the enquiry form."
 		},
 		"otherLabel": {
 			"type": "string",
@@ -240,7 +251,7 @@
 					"label": "Fill the frame"
 				}
 			],
-			"description": "Automatic keeps portraits and panoramas whole. Use Show whole picture for artwork or lettering at the edges."
+			"description": "Automatic keeps portraits and panoramas whole. Choose Show whole picture for a group near either edge or to protect lettering."
 		},
 		"terms": {
 			"type": "string",
@@ -258,6 +269,8 @@
 		}
 	},
 	"copyFields": [
+		"session",
+		"fee",
 		"eyebrow",
 		"heading",
 		"turn",
