@@ -54,6 +54,13 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   distinguish first-party release content from development or changed code. Markdown can read more
   themes than search and button checks. Keep labels and destinations together in every kit. Test
   missing targets by looking at the real page even when the automated check passes.
+  The pinned [outline check](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/shared/section-outline.ts#L49)
+  refuses an outline on any component with slots, and an outline has no node for a slot's content. So
+  Foundation's Split hero, which has a Supporting block slot, declares none: until Studio can place a slot in an
+  outline, the Markdown copies leave out its eyebrow, heading, lead and buttons, the heading check reads it as
+  code it cannot see into, and a button with a label and no destination goes unreported. The slot waits for
+  [an outline slot node](https://github.com/siteorigin/studio/issues/6714); once the submodule moves past it, the
+  hero's outline comes back with that node after its buttons.
 - **Source and site responsibilities.** The component ships its own Svelte. Its host supplies core
   classes, fonts and tokens. The editor supplies part styles. A theme-wide CSS selector that reaches
   into one component breaks this division. See [portability](SVELTE.md#portability-the-theme-contract).
