@@ -301,6 +301,8 @@
 	:where(.features--directory) .features__title { max-width: 100%; }
 	@media (min-width: 1024px) {
 		:where(.features--labelled) .features__inner { display: grid; grid-template-columns: 21% minmax(0, 1fr); column-gap: 2%; }
+		/* A lone label has no second column. Eleven fixed gutters would push it into the first date. */
+		:where(.features--labelled) .features__intro-split { display: block; }
 		:where(.features--labelled) .features__heading { padding-block-start: 0.3em; }
 	}
 	@media (max-width: 767.98px) {
