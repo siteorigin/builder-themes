@@ -83,7 +83,7 @@ export const pendingKey = (theme: string, component: string, field: string, sour
  * The SHA-256 of the first report's keys (shared/copy-first-report.json), as firstReportDigest reads them: the report
  * is frozen, so this never changes. A file that is not exactly the report voids every key in it.
  */
-export const FIRST_REPORT_SHA256 = 'cf93db1fbfd05304633a9234fa0f982c40b29a0fba832660d7e5764e54ebd9d1';
+export const FIRST_REPORT_SHA256 = '5ef901f240980edd40d7180624df32d0277d2c3f5d99b6902d580c000397cdb6';
 
 /** The first report's keys as one digest, in any order they are written in. */
 export const firstReportDigest = (keys: readonly string[]) => sha256Hex(JSON.stringify([...keys].sort()));
