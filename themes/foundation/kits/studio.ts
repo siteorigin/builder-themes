@@ -246,7 +246,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
       // The two pictures from Home meet on a movable line. A separate reading lamp puts the test within reach at home.
       kitPage({ key: 'light-study', title: 'Light study', route: '/light-study/', description: 'See the breakfast corner at Ashford by day and at night, then test a reading lamp at home with {siteName}.' }, (b) => [
         b.place('media.compare', {
-          eyebrow: 'Ashford, the breakfast corner',
+          eyebrow: 'The Ashford breakfast corner',
           heading: 'Where the window leaves off',
           headingLevel: 'h1',
           lead: 'At eight in the morning the sun falls across the book. At eight in the evening the lamp picks up on the same page.',

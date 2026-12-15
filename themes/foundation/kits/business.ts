@@ -137,7 +137,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         description: 'How to prepare for a two-hour home consultation with {siteName}, what it costs and what you keep.'
       }, (b) => [
         b.place('media.guide', {
-          eyebrow: 'First visit, $350',
+          eyebrow: 'First visit for $350',
           heading: 'What to put on the table',
           headingLevel: 'h1',
           lead: 'We have two hours in your home. Three things make a useful start.',
@@ -163,7 +163,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         description: 'Two layouts, a model and working drawings for one room. See the three-week design process and fees at {siteName}.'
       }, (b) => [
         b.place('media.compare', {
-          eyebrow: 'One room, from $1,900',
+          eyebrow: 'One room from $1,900',
           heading: 'Six seats and a clear way through',
           headingLevel: 'h1',
           lead: 'We make two plans for your room. Here all it took was a quarter turn of the table.',

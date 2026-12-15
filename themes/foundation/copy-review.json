@@ -1,0 +1,20 @@
+{
+	"shell.footer": {
+		"source": "831763b47331e8a149ba51909d72fdc81e0c3f17d635af0920a0f4376f96e2ee",
+		"reviewed": {
+			"links.label": "Blank labels are left out, and the rest are grouped by their column. Each label is only ever the text of its own link."
+		}
+	},
+	"hero.screenshot": {
+		"source": "10d3c4e32e4d5bda0dcdcc1dc1c20ba2f8c909e78b8f6a013086299ae862605a",
+		"reviewed": {
+			"image": "Only the picture’s width and height are read here, to ask for enough pixels on a phone. Its description goes to the picture alone."
+		}
+	},
+	"contact.form": {
+		"source": "0e2cca7726145a0271716fe1ae06916d0a83e4434d8aac68872c13d786f5b1dd",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides which name the form takes."
+		}
+	}
+}
