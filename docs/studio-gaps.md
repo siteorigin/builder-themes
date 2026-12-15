@@ -25,6 +25,17 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   [inline editor](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/runtime/bridge/inline-text.js)
   collapses all whitespace in a plain-text field when it commits, and in pasted text. Edit such a field in
   the Inspector.
+- **Help for an image field.** A `description` on a text, choice, link or switch property shows as an
+  info button beside its label. On an image property, and on a collection's image field, it shows
+  nowhere: the pinned Studio's
+  [`ScalarField`](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/renderer/src/panels/prop-editors/scalar-field.tsx#L84-L111)
+  works it out but passes neither of its two image cards the `info` that
+  [`ImageEditor`](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/renderer/src/panels/prop-editors/image-editor.tsx#L394-L406)
+  can already show. Foundation's Split hero writes one (“Set the focal point on the detail to keep…”) that
+  no owner sees. The smallest change upstream is to pass `info` to both. A plain picture placed with
+  `b.image` has no help channel at all; its layer name is the only label. Until then, put picture advice in
+  a visible choice's description and in the handover
+  ([IMAGES](IMAGES.md#when-the-pictures-tell-one-story)). No upstream issue is filed yet.
 - **Catalogue ordering.** [Studio's priority rules](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/catalogue/design-priority.ts)
   support an optional theme rating ([#5566](https://github.com/siteorigin/studio/issues/5566)).
   The [publisher](../scripts/catalogue-run.ts) and [index builder](../shared/catalogue.ts) apply

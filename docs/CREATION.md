@@ -248,6 +248,17 @@ no section needs a slot or a set number of controls. Two examples show the diffe
   replaces a drawing or rewrites a caption; each drawing keeps its proportions, with its caption and any
   download below it, so walls stay visible and facts stay with the right floor.
 
+Pictures that depend on each other need the same decision for the sequence as a whole. Millbrook
+Interiors' Home answers “can I see a room before paying to build it?” with a card model, the same corner
+before and after a cut, and the finished kitchen. Owners with three unrelated photos keep a working page and
+lose the story: on a desktop a portrait loses its subject in the panorama, and the words still promise a cut corner.
+Their way out uses what Foundation already has: **Inset portrait** for one photo, the paired layer deleted
+as a whole, words about the room actually shown, and the steps told in a text pattern. Record the visitor
+question, the dependent pictures, what stays in the crop and the words that change, then render the
+sample art, ordinary photos with a portrait, and no pictures with a longer heading, through the next
+action at both widths. See [the worked example](IMAGES.md#when-the-pictures-tell-one-story), with Northline
+Advisory's opening as the contrasting case.
+
 For each family, and once for the IDs that share a decision, check and record in the brief's Progress:
 
 1. **The edit.** Make the owner edit through the support named and follow it to the rendering and reset
@@ -288,8 +299,11 @@ contact. It needn't retell the story of the business.
   entries, a missing optional field, a draft and a direct visit. See [Pavilion](research/places.md#pavilion).
 - **Wire the kits.** Give each a unique `sampleSiteName`, actual `siteTypes`, specific tags, description,
   Home, routes, header, footer and a deliberate starting look. Check every label against the destination
-  and every number against the same offer elsewhere. Repeat once without pictures. Put useful edit
-  instructions in the fields people will see. Keep notes to implementers out of visitor copy.
+  and every number against the same offer elsewhere. Repeat once without pictures, and once with ordinary
+  photos in place of any [pictures that depend on each other](IMAGES.md#when-the-pictures-tell-one-story).
+  Put useful edit instructions in the fields people will see; an image field's own description is not one
+  of them yet ([Studio gaps](studio-gaps.md#boundaries-that-still-matter)). Keep notes to implementers out
+  of visitor copy.
 - **Extract reusable arrangements.** Insert each pattern away from the kit. Create a page with each layout,
   including `intro`, `services`, `about`, `contact`, `pricing` and `faq`. Inspect missing links, heading levels,
   slot content, sample text and the joins between sections. Test the entry and archive layouts with real
@@ -388,7 +402,9 @@ Leave the full suite to PR CI and the post-merge check. Choose additional eviden
    blocked or incomplete result. A surface review score cannot stand in for these marks.
    Show one owner edit to a distinctive section surviving save, reopen and export at 390 and 1280 px
    ([the editor driver](STUDIO.md#agents-driving-the-editor)), and that section placed on another
-   theme's site. Reuse a run whose revision and inputs still match. Keep three lists apart: checks
+   theme's site. Reuse a run whose revision and inputs still match. Where a kit's pictures tell one story,
+   name the layers and choices an owner with unrelated photos should use
+   ([IMAGES](IMAGES.md#give-the-owner-a-way-to-choose)). Keep three lists apart: checks
    performed, intentional exclusions with their reasons, and unresolved Studio limitations with their issues.
 3. Keep unfinished work in `IN_PROGRESS_THEMES`. For a completed theme approved for inclusion, move
    its line to `PUBLISHED_THEMES`, add the [README](../README.md) row and record the agreed
