@@ -238,6 +238,14 @@ describe('reading the copy a section declares', () => {
       )
     );
     expect(lines(two).filter((l) => l.startsWith('conflict:'))).toEqual([]);
+    // Given the words through something the checker cannot follow, a sink there is reviewed, never taken for them.
+    const helped = section(
+      two.source!.replace('so_id = undefined } = $props();', 'so_id = undefined } = $props();\n\tconst label = (row) => row.title;').replace(
+        "{@render part(row.title, '/about')}",
+        "{@render part(label(row), '/about')}"
+      )
+    );
+    expect(lines(helped).filter((l) => l.startsWith('conflict:'))).toEqual([]);
     const swapped = section(two.source!.replace("{@render part(row.title, '/about')}", "{@render part('About', row.title)}"));
     expect(lines(swapped).filter((l) => l.startsWith('conflict:'))).toEqual([
       'conflict: example / example.section / items.title: “items.title” at line 14 is used in a ExpressionTag inside a Attribute in part() at line 9.'
@@ -256,6 +264,17 @@ describe('reading the copy a section declares', () => {
     expect(lines(changed('<h2>{heading}</h2>', '<svelte:element this="h2" id={heading}>Hi</svelte:element>'))).toEqual([
       'conflict: example / example.section / heading: “heading” at line 10 is the id attribute of SvelteElement.'
     ]);
+  });
+
+  it('reads a sink or raw markup the field decides where the analysis names nothing, as a presence test may', () => {
+    expect(lines(changed('<h2>{heading}</h2>', "<h2>{heading}</h2>\n<a href={has(heading) ? '/guide' : '/help'}>Help</a>"))).toContainEqual(
+      'review: example / example.section / heading: “heading” at line 11 decides the value of href there.'
+    );
+    expect(lines(changed('<h2>{heading}</h2>', "<h2>{heading}</h2>\n<p aria-labelledby={has(heading) ? 'title' : undefined}>Lead</p>"))).toEqual([
+      'review: example / example.section / heading: “heading” at line 11 decides the value of aria-labelledby there.'
+    ]);
+    // Its own use there is the analysis's, not read twice.
+    expect(lines(changed('<h2>{heading}</h2>', '<h2 id={heading}>{heading}</h2>')).filter((l) => l.includes('decides'))).toEqual([]);
   });
 
   it('takes no other value for the field by its name: another object’s member, an item named like the field, an editor key', () => {

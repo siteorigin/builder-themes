@@ -401,14 +401,14 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
     if (inside && inside[1] === path) {
       // An attribute's own expression in a snippet: the snippet's parameter carries the field, by any name.
       const snippet = /\bExpressionTag inside a Attribute in ([\w$]+)\(\) at line \d+/.exec(use);
-      // The parameters whose argument reads the field where the snippet is rendered at the use's line; all of them where
-      // that cannot be told.
+      // The parameters whose argument reads the field where the snippet is rendered at the use's line. Where that cannot
+      // be told (`part(label(row))`), none: the use is reviewed, never taken for a sink it may not reach.
       const all = snippet ? (markup.snippets.get(snippet[1]) ?? []) : [];
       const line = Number(inside[2]);
       const passed = snippet
         ? markup.renders.filter((r) => r.snippet === snippet[1] && r.from <= line && line <= r.to).flatMap((r) => r.args.flatMap((arg, i) => (reads(arg) ? [i] : [])))
         : [];
-      const params = new Set((passed.length ? passed.map((i) => all[i] ?? new Set<string>()) : all).flatMap((names) => [...names]));
+      const params = new Set(passed.flatMap((i) => [...(all[i] ?? [])]));
       const carries = (p: Place) =>
         p.expressions.some(reads) || (params.size > 0 && p.expressions.some((e) => nodesIn(e, (n) => n.type === 'Identifier' && params.has(String(n.name))).length > 0));
       return at([...markup.sinks, ...markup.raw], use).some((p) => !helped(p) && carries(p)) ? 'conflict' : 'review';
@@ -416,6 +416,14 @@ export function fieldFindings(def: ComponentDefinition, path: string): Array<{ s
     return 'review';
   };
   const out = read.problems.map((use) => ({ severity: severity(use), use }));
+  // A sink or raw markup that reads the field where the analysis names nothing, as a presence test may
+  // (`href={heading ? '/guide' : '/help'}`): the words decide it, so it is read.
+  if (markup) {
+    const named = read.problems.flatMap((use) => [...use.matchAll(/\bat line (\d+)/g)].map((m) => Number(m[1])));
+    for (const place of [...markup.sinks, ...markup.raw])
+      if (place.expressions.some(reads) && !named.some((l) => place.from <= l && l <= place.to))
+        out.push({ severity: 'review', use: `“${path}” at line ${place.from} decides ${place.name === '@html' ? 'the raw markup' : `the value of ${place.name}`} there.` });
+  }
   // A rule that selects on words this field may set: a picture's alt text, the words an attribute such as a title
   // carries, or any attribute the markup sets from an expression that reads the field (`data-tab-label={tab.label}`).
   if (styleOf(def.source).unread) out.push({ severity: 'review', use: `“${path}”: its stylesheet cannot be read through, so what it selects on is unknown.` });
