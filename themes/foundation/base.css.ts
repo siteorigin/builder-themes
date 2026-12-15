@@ -175,7 +175,7 @@ ${SURFACES}
 .so-skip-link { position: absolute; inset-inline-start: var(--so-space-sm); top: var(--so-space-sm); transform: translateY(calc(-100% - 2 * var(--so-space-sm))); z-index: 100; max-width: calc(100% - 2 * var(--so-space-sm)); padding: var(--so-space-sm) var(--so-space-md); border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
 .so-skip-link:focus { transform: none; outline-color: var(--so-color-background); outline-offset: -5px; box-shadow: 0 0 0 2px var(--so-color-background), 0 0 0 4px var(--so-color-text); }
 
-/* An article's category and tags are links a word long: their room above and below takes a finger, and moves nothing. */
+/* An article's category, authors and tags are links a few words long: their room above and below takes a finger, and moves nothing. */
 :where(article .so-rich:not(.so-article-body)) a { padding-block: 0.9rem; }
 
 .so-rich > * + * { margin-top: 1em; }
