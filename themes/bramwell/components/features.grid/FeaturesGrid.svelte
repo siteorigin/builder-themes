@@ -165,15 +165,18 @@
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
 		/* Placed in a narrow column (one side of a split), the section keeps the phone's single column whatever the
-		   screen: each size below that sets things side by side also asks for the section's own width. */
+		   screen: each size below that sets things side by side also asks for the section's own width. Measuring itself,
+		   it takes the width it is given, so a host that sizes it by its content (a row) cannot shrink it to nothing. */
 		container: features / inline-size;
+		box-sizing: border-box;
+		inline-size: 100%;
 	}
 	.features:where(.features--tone-inverse) {
 		--features-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the rows (the index and
-	   the pinned layout), from desktop up when the section is at least 45rem wide. */
+	   the pinned layout), from desktop up when the section is at least 720px wide. */
 	.features__inner {
 		--features-split: 4;
 		display: flex;
@@ -275,7 +278,7 @@
 
 	/* ---- The index: a number, the title and tag, the summary, an arrow ---- */
 	:where(.features--layout-index) .features__grid {
-		container-type: inline-size;
+		container: features-rows / inline-size;
 	}
 	:where(.features--layout-index) .features__card {
 		display: grid;
@@ -485,7 +488,7 @@
 		max-width: 36em;
 	}
 	@media (min-width: 640px) {
-		@container features (min-width: 30rem) {
+		@container features (min-width: 480px) {
 			/* Two cells across: the second of each pair takes a hairline on its start side. */
 			.features__grid:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) {
 				grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -506,7 +509,7 @@
 	}
 	/* Three, six or nine cells go three across from a tablet, so none is left beside an empty half. */
 	@media (min-width: 768px) {
-		@container features (min-width: 40rem) {
+		@container features (min-width: 600px) {
 			.features__grid:where(.features__grid--threes) {
 				grid-template-columns: repeat(3, minmax(0, 1fr));
 			}
@@ -525,7 +528,7 @@
 	}
 	/* Across a row of cells the marks, titles, tags and texts each start on one line, whatever the others hold. */
 	@media (min-width: 640px) {
-		@container features (min-width: 30rem) {
+		@container features (min-width: 480px) {
 			:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card {
 				display: grid;
 				grid-template-rows: subgrid;
@@ -549,7 +552,7 @@
 	}
 	/* The service rail can be set as wide as half the page. Keep each summary under its title
 	   until the actual row has room for the number, both columns and an optional picture. */
-	@container (min-width: 26rem) and (width < 38rem) {
+	@container features-rows (min-width: 26rem) and (width < 38rem) {
 		:where(.features--layout-index .features__grid--pictures) .features__card {
 			grid-template-columns: max-content minmax(0, 1fr) 5.5rem 1.5rem;
 			grid-template-areas:
@@ -558,13 +561,13 @@
 				'num more thumb arrow';
 		}
 	}
-	@container (min-width: 26rem) {
+	@container features-rows (min-width: 26rem) {
 		:where(.features__card) :global(.features__thumb) {
 			width: 5.5rem;
 			margin-block-start: 0;
 		}
 	}
-	@container (min-width: 38rem) {
+	@container features-rows (min-width: 38rem) {
 		:where(.features--layout-index) .features__card {
 			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr) 1.5rem;
 			grid-template-rows: auto 1fr;
@@ -589,34 +592,36 @@
 		}
 	}
 	@media (min-width: 768px) {
-		:where(.features--layout-sticky-split) .features__card {
-			display: grid;
-			grid-template-columns: 3rem minmax(0, 1fr);
-			column-gap: var(--so-space-lg);
-			align-items: start;
-		}
-		:where(.features--layout-sticky-split) .features__mark {
-			grid-row: 1 / span 3;
-			grid-column: 1;
-			margin-block-end: 0;
-		}
-		:where(.features--layout-sticky-split) .features__mark--wide {
-			grid-row: auto;
-			grid-column: 1 / -1;
-			margin-block-end: var(--so-space-md);
-		}
-		:where(.features--layout-sticky-split) :is(.features__title, .features__tag, .features__more) {
-			grid-column: 2;
-		}
-		:where(.features--layout-sticky-split .features__card--wide) :is(.features__title, .features__tag, .features__more) {
-			grid-column: 1 / -1;
+		@container features (min-width: 480px) {
+			:where(.features--layout-sticky-split) .features__card {
+				display: grid;
+				grid-template-columns: 3rem minmax(0, 1fr);
+				column-gap: var(--so-space-lg);
+				align-items: start;
+			}
+			:where(.features--layout-sticky-split) .features__mark {
+				grid-row: 1 / span 3;
+				grid-column: 1;
+				margin-block-end: 0;
+			}
+			:where(.features--layout-sticky-split) .features__mark--wide {
+				grid-row: auto;
+				grid-column: 1 / -1;
+				margin-block-end: var(--so-space-md);
+			}
+			:where(.features--layout-sticky-split) :is(.features__title, .features__tag, .features__more) {
+				grid-column: 2;
+			}
+			:where(.features--layout-sticky-split .features__card--wide) :is(.features__title, .features__tag, .features__more) {
+				grid-column: 1 / -1;
+			}
 		}
 	}
 
 	/* From desktop the heading is a rail beside the rows, on the site's grid: the rail takes its share of twelve columns
 	   (four by default) rounded to whole columns, never all of them, and the rows start on the line after it. */
 	@media (min-width: 1024px) {
-		@container features (min-width: 45rem) {
+		@container features (min-width: 720px) {
 			:where(.features--layout-index, .features--layout-sticky-split) .features__inner {
 				--features-columns: max(2, var(--so-grid-columns));
 				--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);

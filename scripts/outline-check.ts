@@ -221,7 +221,8 @@ export function pageReads(html: string): PageText {
     };
   };
   const wrapped = new RegExp(`\\s${CASE_ATTR}[\\s=>]`).test(body);
-  /** The marked texts some of whose words are outside any link: a text all of whose words are linked reads as a link. */
+  /** The link each marked text's words are in, while they are all in the same one; the rest go in `unlinked`. */
+  const anchors = new Map<Read, Open>();
   const unlinked = new Set<Read>();
   for (const m of body.matchAll(/<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g)) {
     if (done) break;
@@ -229,12 +230,15 @@ export function pageReads(html: string): PageText {
       if (!m[4].trim() || (wrapped && !section)) continue;
       const words = decode(m[4]);
       const mark = stack.findLast((e) => e.mark)?.mark;
-      const here = context();
-      runs.push({ words, ...here, block: stack.at(-1)?.block ?? 0, ...(mark ? { key: mark.key } : {}) });
+      runs.push({ words, ...context(), block: stack.at(-1)?.block ?? 0, ...(mark ? { key: mark.key } : {}) });
+      const anchor = stack.findLast((e) => e.tag === 'a' && e.attrs.has('href'));
       for (const e of stack) {
         if (!e.mark) continue;
         e.mark.words += words;
-        if (!here.link) unlinked.add(e.mark);
+        if (!words.trim()) continue;
+        const seen = anchors.get(e.mark);
+        if (!anchor || (seen && seen !== anchor)) unlinked.add(e.mark);
+        else anchors.set(e.mark, anchor);
       }
       continue;
     }
@@ -257,8 +261,8 @@ export function pageReads(html: string): PageText {
   }
   const shown = marked.filter((r) => r.words.trim());
   // A heading or a term whose words are one link inside it (`<h3><a>…</a></h3>`) reads as linked, as it does with the
-  // link around it.
-  for (const r of shown) if (!unlinked.has(r)) r.link = true;
+  // link around it. Words in two links, or some outside any, do not.
+  for (const r of shown) if (anchors.has(r) && !unlinked.has(r)) r.link = true;
   return { marked: shown, runs, fields: new Set(shown.map((r) => fieldOf(r.key))) };
 }
 

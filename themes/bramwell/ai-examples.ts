@@ -76,7 +76,7 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
     id: 'features-service-index',
     componentId: 'features.grid',
     keywords: ['services', 'practice', 'areas', 'capabilities', 'offer', 'what', 'we', 'do', 'index', 'list', 'site', 'website'],
-    description: 'A numbered index of services, each title linking on to where the service is described',
+    description: 'A numbered index of services, each title linking to the page that describes them',
     variant: 'index',
     props: {
       eyebrow: 'Practice areas',

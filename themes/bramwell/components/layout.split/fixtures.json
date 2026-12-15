@@ -2644,7 +2644,7 @@
 								"title": "Operating review for owner-managed businesses with between ten and forty people and more than one site",
 								"tag": "A tag that is rather long for its column, project",
 								"description": "A much longer description that runs to several lines on a phone, to show how a row holds more words than its defaults give. It includes a figure such as 1,250, a second clause and a long unbroken word: internationalisation.",
-								"linkLabel": "Read the full scope of the operating review",
+								"linkLabel": "",
 								"link": {
 									"type": "url",
 									"target": "https://example.com/a"

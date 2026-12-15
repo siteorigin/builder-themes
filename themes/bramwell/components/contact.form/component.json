@@ -709,19 +709,26 @@
 							]
 						},
 						{
+							"id": "body",
 							"kind": "element",
-							"id": "form",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "rich",
-									"id": "md-privacy",
-									"text": {
-										"$prop": "privacyNotice"
-									},
-									"when": {
-										"$prop": "privacyNotice"
-									}
+									"kind": "element",
+									"id": "form",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "rich",
+											"id": "md-privacy",
+											"text": {
+												"$prop": "privacyNotice"
+											},
+											"when": {
+												"$prop": "privacyNotice"
+											}
+										}
+									]
 								}
 							]
 						}

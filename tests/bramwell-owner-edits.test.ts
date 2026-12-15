@@ -92,6 +92,7 @@ describe('Consultant Home: a service renamed and sent elsewhere, an adviser with
     ]);
     const home = s.site.homePageId;
     const list = section(await html(s, home), 'Where we can help');
+    expect(list).toContain('We find out which decisions wait for the owner, and agree who takes them instead.');
     expect(links(list)).toEqual([
       ['/services/who-decides-what/', 'Who decides what'],
       ['/services/growth-planning/', 'Growth planning'],
@@ -121,7 +122,9 @@ describe('Consultant Home: a service renamed and sent elsewhere, an adviser with
       { type: 'instance.setListSource', owner: list.owner, nodeId: list.nodeId, prop: 'items', source: null }
     ]);
     const kept = rows(s, home, list.nodeId, 'items');
+    const excerpt = (id: string) => String(s.collections.services.entries[id].excerpt);
     expect(kept.map((r) => r.title)).toEqual(['Operating model review', 'Growth planning', 'Process and systems improvement']);
+    expect(kept.map((r) => r.description)).toEqual(['en_model', 'en_growth', 'en_process'].map(excerpt));
     s = edit(s, [
       { type: 'instance.setProp', owner: list.owner, nodeId: list.nodeId, prop: 'items', itemId: kept[1].id, field: 'title', value: 'Not sure where to start?' },
       { type: 'instance.setProp', owner: list.owner, nodeId: list.nodeId, prop: 'items', itemId: kept[1].id, field: 'link', value: contact }
@@ -132,7 +135,7 @@ describe('Consultant Home: a service renamed and sent elsewhere, an adviser with
       ['/services/process-and-systems-improvement/', 'Process and systems improvement']
     ]);
     const md = markdown(s, home);
-    expect(md).toContain('- **[Operating model review](./services/operating-model-review/)**');
+    expect(md).toContain(`- **[Operating model review](./services/operating-model-review/)**\n  ${excerpt('en_model')}`);
     expect(md).toContain('- **[Not sure where to start?](./contact/)**');
     expect(md).toContain('- **[Process and systems improvement](./services/process-and-systems-improvement/)**');
   }, 120_000);
@@ -142,6 +145,7 @@ describe('Consultant Home: a service renamed and sent elsewhere, an adviser with
     const home = s.site.homePageId;
     const [team] = placed(s, home, 'team.grid');
     const [nadia, tom] = rows(s, home, team.nodeId, 'people');
+    expect(section(await html(s, home), 'The advisers you’ll meet').split('<li')[1]).toContain('<img');
     s = edit(s, [{ type: 'instance.setProp', owner: team.owner, nodeId: team.nodeId, prop: 'people', itemId: nadia.id, field: 'portrait', value: { assetId: null, alt: '' } }]);
     const page = await html(s, home);
     const people = section(page, 'The advisers you’ll meet');
@@ -229,9 +233,16 @@ describe('Law Firm: the practice areas and the assistant’s examples', () => {
     const page = pageAt(s, '/our-approach/');
     const [compare] = placed(s, page, 'hero.split');
     const md = markdown(s, page);
-    for (const fact of rows(s, page, compare.nodeId, 'facts')) {
-      expect(md).toContain(String(fact.value));
-      expect(md).toContain(String(fact.after));
+    const facts = rows(s, page, compare.nodeId, 'facts');
+    expect(facts.length).toBeGreaterThanOrEqual(3);
+    let at = 0;
+    for (const fact of facts) {
+      expect(fact.value && fact.after).toBeTruthy();
+      const phrase = md.indexOf(String(fact.value), at);
+      const plain = md.indexOf(String(fact.after), phrase);
+      expect(phrase, String(fact.value)).toBeGreaterThan(-1);
+      expect(plain, String(fact.after)).toBeGreaterThan(phrase);
+      at = plain;
     }
   }, 120_000);
 });
@@ -251,14 +262,13 @@ describe('the ways to enquire, in every kit’s Markdown copy', () => {
     const { route, email, phone } = CONTACT[id];
     const s = kit(id);
     const page = pageAt(s, route);
+    const tel = `tel:${phone.replace(/[^+\d]/g, '')}`;
     const shown = links(await html(s, page));
-    const mail = shown.find(([href]) => href === `mailto:${email}`);
-    const tel = shown.find(([, words]) => words === phone);
-    expect(mail, email).toBeDefined();
-    expect(tel, phone).toBeDefined();
+    expect(shown).toContainEqual([`mailto:${email}`, email]);
+    expect(shown).toContainEqual([tel, phone]);
     const md = markdown(s, page);
     expect(md).toContain(`[${email}](mailto:${email})`);
-    expect(md).toContain(`[${phone}](${tel![0]})`);
+    expect(md).toContain(`[${phone}](${tel})`);
   }, 120_000);
 
   it('writes the Consultant form’s title at the page’s level, with its steps', () => {
@@ -286,12 +296,12 @@ describe('an edit in each of the other kits', () => {
     const [index] = placed(s, page, 'hero.split');
     const [baker] = rows(s, page, index.nodeId, 'facts');
     s = edit(s, [{ type: 'instance.setProp', owner: index.owner, nodeId: index.nodeId, prop: 'facts', itemId: baker.id, field: 'label', value: 'A baker on her own, with a tin of receipts' }]);
-    expect(links(section(await html(s, page), 'A receipt, a rota and a notebook'))).toEqual(
-      expect.arrayContaining([
-        ['/case-studies/#receipt', 'A baker on her own, with a tin of receipts'],
-        ['/case-studies/#rota', 'A shop with staff']
-      ])
-    );
+    const shown = await html(s, page);
+    const examples = links(section(shown, 'A receipt, a rota and a notebook'));
+    expect(examples).toContainEqual(['/case-studies/#receipt', 'A baker on her own, with a tin of receipts']);
+    expect(examples).toContainEqual(['/case-studies/#rota', 'A shop with staff']);
+    expect(examples.map(([href]) => href)).toContain('/case-studies/#notebook');
+    for (const target of ['receipt', 'rota', 'notebook']) expect(shown).toContain(`id="${target}"`);
     const md = markdown(s, page);
     expect(md).toContain('[A baker on her own, with a tin of receipts](./case-studies/#receipt)');
     expect(md).toContain('[A shop with staff](./case-studies/#rota)');
@@ -312,9 +322,14 @@ describe('an edit in each of the other kits', () => {
       expect(md).not.toContain('Financial controller');
       expect(md).toContain('[Platform engineer](./opportunities/platform-engineer/)');
     }
+    // Home lists every role still open.
+    const stillOpen = open.filter((id) => s.collections.opportunities.entries[id].slug !== 'financial-controller');
+    const roles = (shown: ReadonlyArray<readonly [string, string]>) => shown.map(([href]) => href).filter((href) => /^\/opportunities\/[^/]+\/$/.test(href));
+    expect(new Set(roles(links(await html(s, home))))).toEqual(new Set(stillOpen.map((id) => `/opportunities/${s.collections.opportunities.entries[id].slug}/`)));
     s = edit(s, open.map((id) => ({ type: 'entry.update' as const, collectionId: 'opportunities', entryId: id, values: { status: 'closed' } })));
     expect(await html(s, home)).not.toContain('Roles we are recruiting for now');
     expect(markdown(s, home)).not.toContain('Roles we are recruiting for now');
+    for (const page of [home, candidates]) expect(roles(links(await html(s, page))), s.pages[page].route).toEqual([]);
   }, 120_000);
 
   it('Engineering: a capability rewritten by hand, the list disconnected, still opens its own page', async () => {
@@ -324,9 +339,12 @@ describe('an edit in each of the other kits', () => {
     s = edit(s, [{ type: 'instance.setListSource', owner: list.owner, nodeId: list.nodeId, prop: 'items', source: null }]);
     const [cnc] = rows(s, home, list.nodeId, 'items');
     s = edit(s, [{ type: 'instance.setProp', owner: list.owner, nodeId: list.nodeId, prop: 'items', itemId: cnc.id, field: 'description', value: 'Turned and milled parts from one-offs to a few thousand a year.' }]);
-    const shown = links(section(await html(s, home), 'What we do in the shop'));
+    const grid = section(await html(s, home), 'What we do in the shop');
+    const shown = links(grid);
+    expect(grid).toContain('Turned and milled parts from one-offs to a few thousand a year.');
     expect(shown[0]).toEqual(['/capabilities/cnc-machining/', 'CNC machining']);
-    expect(shown.map(([href]) => href)).not.toContain('/capabilities/');
+    expect(shown.length).toBeGreaterThan(1);
+    for (const [href] of shown) expect(href).toMatch(/^\/capabilities\/[a-z-]+\/$/);
     expect(markdown(s, home)).toContain('- **[CNC machining](./capabilities/cnc-machining/)**');
   }, 120_000);
 
@@ -339,9 +357,12 @@ describe('an edit in each of the other kits', () => {
     const [first] = rows(s, home, scope.nodeId, 'items');
     s = edit(s, [{ type: 'instance.setProp', owner: scope.owner, nodeId: scope.nodeId, prop: 'items', itemId: first.id, field: 'description', value: 'Pensions, savings and what to draw first.' }]);
     const page = section(await html(s, home), 'Three areas of planning');
+    const pages = ['retirement-planning', 'family-change-planning', 'business-owner-planning'].map((slug) => `/services/${slug}/`);
+    expect(before.map(([href]) => href).sort()).toEqual([...pages].sort());
     expect(links(page)).toEqual(before);
-    expect(before).toHaveLength(3);
-    expect(page).toContain('Pensions, savings and what to draw first.');
+    expect(page.split('<li')[1]).toContain('Pensions, savings and what to draw first.');
+    const md = markdown(s, home);
+    for (const [href, title] of before) expect(md).toContain(`- **[${title}](.${href})**`);
   }, 120_000);
 
   it('IT services: a service given a new address is followed by every link to it', async () => {
