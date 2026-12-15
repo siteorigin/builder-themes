@@ -25,6 +25,8 @@ import {
   entryToRecord,
   findingLine,
   parseCopyReview,
+  FIRST_REPORT_SHA256,
+  firstReportDigest,
   PENDING,
   pendingKey,
   readCopyReview,
@@ -32,6 +34,8 @@ import {
   type CopyReport,
   type CopyReview
 } from '../shared/copy-check';
+import FIRST_REPORT from '../shared/copy-first-report.json';
+import RETIRED from '../shared/copy-retired.json';
 
 const root = process.cwd();
 const dirs: string[] = [];
@@ -140,6 +144,11 @@ describe('reading the copy a section declares', () => {
     expect(lines(changed('h2 { color: red; }', '@scope ([ti\\74 le="Old"]) { h2 { display: none; } }'))).toContainEqual(
       'review: example / example.section / heading: “heading” may set the title its stylesheet selects on: @scope ([ti\\74 le="Old"]).'
     );
+    // An escape no character has reads as the replacement character, and the rules after it are read all the same.
+    const escaped = changed('h2 { color: red; }', '@scope ([data-\\ffffff="x"]) { h2 { color: red; } } :global(img[alt="Archived"]) { display: none; }');
+    expect(lines(escaped)).toEqual([
+      'review: example / example.section / image: “image” may set the alt its stylesheet selects on: :global(img[alt="Archived"]).'
+    ]);
     // An at-rule that selects on words, as `@scope` does.
     expect(lines(changed('h2 { color: red; }', '@scope ([title="Old"]) { h2 { display: none; } }'))).toEqual([
       'review: example / example.section / heading: “heading” may set the title its stylesheet selects on: @scope ([title="Old"]).',
@@ -212,6 +221,8 @@ describe('reading the copy a section declares', () => {
     expect(lines(snippet('<a href={words}>More</a>', '{@render part(row.title)}')).filter((l) => l.startsWith('conflict:'))).toEqual([
       'conflict: example / example.section / items.title: “items.title” at line 14 is used in a ExpressionTag inside a Attribute in part() at line 9.'
     ]);
+    // A snippet's sink that does not use its parameter is not the words', whatever is on its line.
+    expect(lines(snippet('<a href="/about" title={words}>About</a>', '{@render part(row.title)}')).filter((l) => l.startsWith('conflict:'))).toEqual([]);
     expect(lines(snippet('{@html words}', '{@render part(row.title)}')).filter((l) => l.startsWith('conflict:'))).toEqual([
       'conflict: example / example.section / items.title: “items.title” at line 14 is used in a HtmlTag inside a Fragment in part() at line 9.'
     ]);
@@ -229,6 +240,11 @@ describe('reading the copy a section declares', () => {
   });
 
   it('takes no other value for the field by its name: another object’s member, an item named like the field, an editor key', () => {
+    // An object of the script's own with a key named like a sink is not an attribute: its words are only shown.
+    const credit = section(
+      SECTION.replace('so_id = undefined } = $props();', 'so_id = undefined } = $props();\n\tconst credit = $derived({ src: heading });').replace('<h2>{heading}</h2>', '<h2>{credit.src}</h2>')
+    );
+    expect(lines(credit).filter((l) => l.startsWith('conflict:'))).toEqual([]);
     // `route.heading` is the route's, not the heading.
     expect(lines(changed('<h2>{heading}</h2>', "<h2>{String(heading)}<a href={({ heading: '/about' }).heading}>More</a></h2>"))).toEqual([
       'review: example / example.section / heading: “heading” at line 10 is used in a CallExpression inside a ExpressionTag.'
@@ -351,6 +367,9 @@ describe('reading the copy a section declares', () => {
     expect(copySourceDigest(two(hide, show))).not.toBe(copySourceDigest(two(show, hide)));
     const media = (query: string) => changed('h2 { color: red; }', `h2 { color: red; } @media ${query} { ${hide} }`);
     expect(copySourceDigest(media('(min-width: 1px)'))).not.toBe(copySourceDigest(media('(min-width: 2px)')));
+    // …and in the rules around it, which decide where.
+    const nested = (parent: string) => changed('h2 { color: red; }', `h2 { color: red; } ${parent} { li[data-label="x"] { display: none; } }`);
+    expect(copySourceDigest(nested('.preview'))).not.toBe(copySourceDigest(nested('.live')));
     const scope = (body: string) => changed('h2 { color: red; }', `@scope ([title="Old"]) { h2 { ${body} } }`);
     expect(copySourceDigest(scope('display: none;'))).not.toBe(copySourceDigest(scope('color: red;')));
     // So is any rule on an attribute's value, which a field may set through an expression; a comment is not one.
@@ -442,9 +461,18 @@ describe('qualifying a theme for release on its copy', () => {
     expect(new Set([key, ...others]).size).toBe(5);
   });
 
-  it('holds the first report frozen: every key a field’s, and never more than it found', () => {
-    expect(PENDING.size).toBeLessThanOrEqual(2564);
-    for (const key of PENDING) expect(key).toMatch(/^[0-9a-f]{16}$/);
+  it('holds the first report frozen, pinned by its digest, and retires keys only from it', () => {
+    expect(firstReportDigest(FIRST_REPORT), 'shared/copy-first-report.json is frozen: it is never added to, or written again.').toBe(FIRST_REPORT_SHA256);
+    expect(FIRST_REPORT).toHaveLength(2564);
+    for (const key of FIRST_REPORT) expect(key).toMatch(/^[0-9a-f]{16}$/);
+    // Any other list, a key added or one replaced, is not the report: its digest is another, so none of it holds.
+    expect(firstReportDigest([...FIRST_REPORT, '0123456789abcdef'])).not.toBe(FIRST_REPORT_SHA256);
+    expect(firstReportDigest(['0123456789abcdef', ...FIRST_REPORT.slice(1)])).not.toBe(FIRST_REPORT_SHA256);
+    expect(firstReportDigest([...FIRST_REPORT].reverse())).toBe(FIRST_REPORT_SHA256);
+    // A retired key is one of the report's, retired once; the rest are pending.
+    expect(RETIRED.filter((key) => !FIRST_REPORT.includes(key)), 'shared/copy-retired.json holds only keys of the first report.').toEqual([]);
+    expect(new Set(RETIRED).size).toBe(RETIRED.length);
+    expect(PENDING.size).toBe(FIRST_REPORT.length - RETIRED.length);
   });
 
   it('refuses a conflict however it is recorded', () => {
@@ -553,7 +581,7 @@ describe('qualifying a theme for release on its copy', () => {
     expect(() => parseCopyReview({ a: { source, reviewed: { f: null } } }, where)).toThrow(/a records f as reviewed without saying why/);
     expect(() => parseCopyReview({ a: { source, reviewed: {} } }, where)).toThrow(/a records no field as reviewed/);
     expect(() => parseCopyReview({ a: { source } }, where)).toThrow(/a records no field as reviewed/);
-    // The first report's fields are frozen in shared/copy-pending.json, never added here.
+    // The first report's fields are frozen in shared/copy-first-report.json, never added here.
     expect(() => parseCopyReview({ a: { source, reviewed: { f: 'Read.' }, pending: ['g'] } }, where)).toThrow(/a has “pending”/);
     expect(() => parseCopyReview({ a: { source, reviewed: { f: 'Read.' }, note: 'x' } }, where)).toThrow(/a has “note”/);
     expect(parseCopyReview({ a: { source, reviewed: { f: 'Read.' } } }, where)).toEqual({ a: { source, reviewed: { f: 'Read.' } } });
@@ -598,8 +626,8 @@ describe('every published theme', () => {
     expect(copyReviewProblems(reportOf(theme))).toEqual([]);
   });
 
-  it('keeps in shared/copy-pending.json only the fields still pending', () => {
+  it('retires each key of the first report no field is pending under any more', () => {
     const retired = retiredPending(PUBLISHED_THEMES.map(reportOf));
-    expect(retired, 'Take these keys out of shared/copy-pending.json (npm run copy-check prints them as RETIRED).').toEqual([]);
+    expect(retired, 'Add these keys to shared/copy-retired.json (npm run copy-check prints them as RETIRED).').toEqual([]);
   });
 });

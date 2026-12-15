@@ -8,7 +8,7 @@
  *   PENDING   theme / component / field: use      the first report's, not yet read (with --all)
  *   REVIEWED  theme / component / field: use      read and found to be copy all the same, and why (with --all)
  *   STALE     a review in copy-review.json that covers nothing left to review
- *   RETIRED   a key of shared/copy-pending.json no field is pending under any more (a run of every published theme)
+ *   RETIRED   a key of the first report no field is pending under any more (a run of every published theme)
  *
  * then, for each component with a REVIEW or CHANGED use, the entry to record in themes/<id>/copy-review.json once its
  * uses are read: its source, each review still holding in it, and each field to give the reason it is copy all the
@@ -33,7 +33,7 @@ import {
   copyReviewProblems,
   entryToRecord,
   findingLine,
-  PENDING_FILE,
+  RETIRED_FILE,
   readCopyReview,
   retiredPending,
   type CopyReport
@@ -114,7 +114,7 @@ if (flags.has('--json')) {
   }
   if (retired.length) {
     console.log(retired.map((key) => `RETIRED   ${key}`).join('\n'));
-    console.log(`\nTake each RETIRED key out of ${PENDING_FILE}: no field is pending under it any more, and nothing joins the list.`);
+    console.log(`\nAdd each RETIRED key to ${RETIRED_FILE}: no field is pending under it any more, and it never covers its field again.`);
   }
 }
 process.exitCode = failed ? 1 : 0;
