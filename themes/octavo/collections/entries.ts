@@ -92,7 +92,7 @@ export const EPISODE_LAYOUT = collectionLayout(
   {
     id: 'episode',
     name: 'Episode',
-    description: 'The title (which opens with the episode’s number) and summary with a drawn waveform running from the page’s edge into the artwork, which fills the other side; then the guest, length, date and topic in the margin, and the show notes and transcript beside them with each speaker’s name at the side; previous and next, and more episodes by number.',
+    description: 'The title (which opens with the episode’s number when it has one, such as “Episode 7 The tide table”, which the lists of episodes set apart) and summary with a drawn waveform running from the page’s edge into the artwork, which fills the other side; then the guest, length, date and topic in the margin, and the show notes and transcript beside them with each speaker’s name at the side; previous and next, and more episodes by number.',
     tags: ['podcast', 'episode', 'show notes', 'transcript', 'audio'],
     target: 'entry',
     kind: 'editorial'

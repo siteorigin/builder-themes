@@ -40,7 +40,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         categories: { label: 'Topics', terms: { habits: { label: 'Habits' }, tools: { label: 'Tools' }, archives: { label: 'Archives' } } },
         tags: { label: 'Guests', terms: { 'ada-renner': { label: 'Ada Renner' }, 'joaquim-bell': { label: 'Joaquim Bell' }, 'suri-hale': { label: 'Suri Hale' } } }
       },
-      fields: { length: { type: 'string', label: 'Length' }, number: { type: 'string', label: 'Episode' }, square: { type: 'image', label: 'Square artwork for its own page, when the picture is wide' } }
+      fields: { length: { type: 'string', label: 'Length' }, square: { type: 'image', label: 'Square artwork for its own page, when the picture is wide' } }
     },
     entryLayout: 'episode',
     inMenu: true,
@@ -53,7 +53,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Ada Renner' }],
         excerpt: 'Ada Renner on keeping one paper notebook while everything around it changed. With part of the transcript.',
         featuredImage: sampleRef('two-microphones'),
-        values: { length: '42 minutes', number: 'Episode 6', square: sampleImage('episode-art-table', 'Two microphones leaning in over an open notebook and two mugs on a round table') },
+        values: { length: '42 minutes', square: sampleImage('episode-art-table', 'Two microphones leaning in over an open notebook and two mugs on a round table') },
         body: md(
           '## In this episode',
           'Ada talks about the paper notebook she has kept through three different note apps, and what she has learned about what belongs on paper.',
@@ -78,7 +78,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Joaquim Bell' }],
         excerpt: 'Joaquim Bell on why the least interesting filing system tends to survive.',
         featuredImage: sampleRef('episode-art-labels'),
-        values: { length: '38 minutes', number: 'Episode 5' },
+        values: { length: '38 minutes' },
         body: md(
           '## In this episode',
           'Joaquim argues that a boring system beats a clever one, and shows what that looks like in a spare room.',
@@ -97,7 +97,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Suri Hale' }],
         excerpt: 'Suri Hale goes through a drawer of ten-year-old notes and reads them aloud. With part of the transcript.',
         featuredImage: sampleRef('episode-art-drawer'),
-        values: { length: '47 minutes', number: 'Episode 4' },
+        values: { length: '47 minutes' },
         body: md(
           '## In this episode',
           'Suri opens a drawer of old notes for the first time in a decade and talks through what is in it.',
@@ -116,7 +116,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Ada Renner' }],
         excerpt: 'Why the notes from dull days are the ones worth keeping.',
         featuredImage: sampleRef('episode-art-diary'),
-        values: { length: '35 minutes', number: 'Episode 3' },
+        values: { length: '35 minutes' },
         body: md('## In this episode', 'Ada talks about the pages nobody plans to keep: the weather, the bus, what was for lunch. Read years later, they are the ones that bring a day back.', '## Notes', '- One line a day is enough.', '- Why she never goes back to fill in a gap.', '- The week she wrote only about the rain.')
       }),
       entry(EPISODES.cards, {
@@ -127,7 +127,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Joaquim Bell' }],
         excerpt: 'Joaquim Bell tips a box of index cards onto the floor and starts looking for pairs.',
         featuredImage: sampleRef('episode-art-cards'),
-        values: { length: '31 minutes', number: 'Episode 2' },
+        values: { length: '31 minutes' },
         body: md(
           '## In this episode',
           'Joaquim shuffles a deck of index cards and explains why. A card holds one thought, can be moved, and shows at a glance when there is too much of it.',
@@ -148,7 +148,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Suri Hale' }],
         excerpt: 'Ellis puts the first question to Suri Hale. With part of the transcript.',
         featuredImage: sampleRef('episode-art-first'),
-        values: { length: '28 minutes', number: 'Episode 1' },
+        values: { length: '28 minutes' },
         body: md('## In this episode', 'Ellis explains the premise of the show: one guest, one notebook, opened on the table. Then Suri is asked the question every guest will get.', '## Transcript (excerpt)', '**Ellis**\\\nWhat is the first thing you write in a new notebook?', '**Suri**\\\nNothing, for about a week. Then something I am sure I will not need.', '**Ellis**\\\nAnd do you?', '**Suri**\\\nAlways.')
       })
     ]
