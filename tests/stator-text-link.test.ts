@@ -2,6 +2,8 @@
  * A short text link beside free space stays on one line (siteorigin/studio-themes#301). Stator's `content.media` wraps
  * its link in a flex slot, and a start margin on the link itself narrowed that slot by a pixel: the button's
  * `max-width: 100%` followed it, and the label wrapped. Drawn in Chromium through Studio's generator.
+ *
+ * Without Chromium the tests are skipped, unless `TEXT_LINK_REQUIRE_BROWSER=1` (pull request CI) makes that a failure.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser } from 'playwright';
@@ -21,8 +23,9 @@ beforeAll(async () => {
   try {
     browser = await chromium.launch();
   } catch (err) {
-    // A machine without `npx playwright install chromium` skips these, as tests/audit.test.ts does.
-    if (!String(err).includes("Executable doesn't exist")) throw err;
+    // `npm test` in PR CI runs without `npx playwright install chromium`: these skip there, and a later step installs it
+    // and runs this file with TEXT_LINK_REQUIRE_BROWSER.
+    if (!String(err).includes("Executable doesn't exist") || process.env.TEXT_LINK_REQUIRE_BROWSER) throw err;
   }
 });
 
