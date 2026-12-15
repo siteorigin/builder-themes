@@ -20,6 +20,7 @@ import { documentMarkdown } from '@generator/llms';
 import { applyOperations } from '@pipeline/apply';
 import { BRAMWELL_PACK } from '@themes/bramwell';
 import { BRAMWELL_EXAMPLES } from '@themes/bramwell/ai-examples';
+import { keptRows, known } from '@themes/bramwell/kits/entries';
 import { renderCases } from '../scripts/capture-project';
 import { loadedRelease } from './helpers/release';
 
@@ -300,7 +301,7 @@ describe('an edit in each of the other kits', () => {
     const examples = links(section(shown, 'A receipt, a rota and a notebook'));
     expect(examples).toContainEqual(['/case-studies/#receipt', 'A baker on her own, with a tin of receipts']);
     expect(examples).toContainEqual(['/case-studies/#rota', 'A shop with staff']);
-    expect(examples.map(([href]) => href)).toContain('/case-studies/#notebook');
+    expect(examples).toContainEqual(['/case-studies/#notebook', 'A new repair business']);
     for (const target of ['receipt', 'rota', 'notebook']) expect(shown).toContain(`id="${target}"`);
     const md = markdown(s, page);
     expect(md).toContain('[A baker on her own, with a tin of receipts](./case-studies/#receipt)');
@@ -343,8 +344,10 @@ describe('an edit in each of the other kits', () => {
     const shown = links(grid);
     expect(grid).toContain('Turned and milled parts from one-offs to a few thousand a year.');
     expect(shown[0]).toEqual(['/capabilities/cnc-machining/', 'CNC machining']);
-    expect(shown.length).toBeGreaterThan(1);
-    for (const [href] of shown) expect(href).toMatch(/^\/capabilities\/[a-z-]+\/$/);
+    // Every capability leads to its own page, found by its title.
+    const page = new Map(Object.values(s.collections.capabilities.entries).map((e) => [e.title, `/capabilities/${e.slug}/`]));
+    expect(shown.length).toBe(page.size);
+    for (const [href, title] of shown) expect(href, title).toBe(page.get(title));
     expect(markdown(s, home)).toContain('- **[CNC machining](./capabilities/cnc-machining/)**');
   }, 120_000);
 
@@ -378,4 +381,21 @@ describe('an edit in each of the other kits', () => {
     }
     expect(followed).toBeGreaterThan(1);
   }, 120_000);
+});
+
+describe('the rows a service list keeps for when it is disconnected', () => {
+  const service = (entryId: string, title: string, publishedAt?: string) => known(entryId, { title, slug: entryId, excerpt: `About ${title}.`, ...(publishedAt ? { publishedAt } : {}) });
+  const icons = { en_a: 'compass', en_b: 'house', en_c: 'users' };
+
+  it('keeps the order the connection shows: by date either way, then by title on one date', () => {
+    const entries = [service('en_b', 'Beta', '2026-02-01'), service('en_c', 'Alpha', '2026-02-01'), service('en_a', 'Gamma', '2026-01-01')];
+    expect(keptRows(entries, 'asc', icons).map((r) => r.title)).toEqual(['Gamma', 'Alpha', 'Beta']);
+    expect(keptRows(entries, 'desc', icons).map((r) => r.title)).toEqual(['Alpha', 'Beta', 'Gamma']);
+    expect(keptRows(entries, 'asc', icons)[0]).toEqual({ icon: 'compass', title: 'Gamma', description: 'About Gamma.', linkLabel: '', link: { type: 'entry', target: 'en_a' } });
+  });
+
+  it('asks for each entry’s date and icon rather than guessing', () => {
+    expect(() => keptRows([service('en_a', 'Gamma')], 'asc', icons)).toThrow(/en_a needs its entry's date/);
+    expect(() => keptRows([service('en_d', 'Delta', '2026-01-01')], 'asc', icons)).toThrow(/en_d needs an icon/);
+  });
 });

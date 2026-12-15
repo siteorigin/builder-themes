@@ -166,10 +166,10 @@
 		align-content: center;
 		/* Placed in a narrow column (one side of a split), the section keeps the phone's single column whatever the
 		   screen: each size below that sets things side by side also asks for the section's own width. Measuring itself,
-		   it takes the width it is given, so a host that sizes it by its content (a row) cannot shrink it to nothing. */
+		   it has no width of its own content, so in a host that sizes it by its content (a row) it keeps a phone's width,
+		   or the host's where that is narrower. */
 		container: features / inline-size;
-		box-sizing: border-box;
-		inline-size: 100%;
+		min-inline-size: min(100%, 320px);
 	}
 	.features:where(.features--tone-inverse) {
 		--features-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
