@@ -18,13 +18,13 @@ rather than offering three kits of one theme.
 ## Why this order
 
 Studio's first run shows as many featured designs as its grid has room for, in this order, before choosing the rest
-for range (`acrossThemes`): three on a short window, four on a narrow one, six on most screens, eight on a wide one
-and twelve on a large monitor, where the last four come from themes not featured. Each card is labelled with the
-first kind of site it adds.
+for range (`acrossThemes`): one row of two to four on a short window, two rows of two, three or four on most screens
+(four, six or eight cards), and three rows of four on a large monitor, where the last four come from themes not
+featured. Each card is labelled with the first of its kinds of site no card before it has said, else its first.
 
 - **The first three** (one row on a short window) are three themes and three kinds of site (business, portfolio,
-  hospitality), and three looks: a bold red trade site, a pale studio with one strong colour, a warm editorial menu.
-- **The fourth** adds a shop and fills a row of four, or a two-by-two grid.
+  hospitality, as Welcome labels them), and three looks: a bold red trade site, a pale studio with one strong colour, a warm editorial menu.
+- **The fourth** adds a shop, so no row of up to four labels two cards alike, and fills a two-by-two grid.
 - **Millbrook Interiors stays in the first six**, so every common first run still shows Foundation's own site, but no
   longer as three Foundation kits in a row.
 - **Six to eight** add a publication, teaching and a professional practice, each of a different colour from its
@@ -37,9 +37,11 @@ read at a glance on both, where Foundation's Studio and Journal kits are quieter
 
 - **Browsing** (Hot, the gallery's default): these eight first, then every other design by its theme's rating, lifted
   for a few weeks after launch. A theme's other kits come with its place, not with its featured kit's.
-- **Top picks** orders by rating alone, and **a search** by how well a design matches: neither leads with this list.
-- A publish leaves out, and names, any design no listed release offers. Ratings, launch dates (`editorial.json`) and
-  each theme's default kit are separate, and this file changes none of them.
+- **Top picks** orders by rating alone and doesn't lead with this list. **A search** in Hot or Top picks orders by how
+  well a design matches, then by that order without this list; Newest and Name keep their own order and use this list
+  only to settle ties, searching or not.
+- A publish stops on a design no listed release offers; a renewal leaves it out and says so. Ratings, launch dates
+  (`editorial.json`) and each theme's default kit are separate, and this file changes none of them.
 
 `tests/catalogue.test.ts` builds an index from this file with test releases of every published theme, and checks the
 gallery's Hot order and each first-run grid against it with Studio's own code.

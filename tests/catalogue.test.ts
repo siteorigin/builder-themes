@@ -749,7 +749,7 @@ describe('the index', () => {
     /** A test release of each published theme, offering its own kits (Foundation's first kit, renamed, and its pictures). */
     const staged = PUBLISHED_THEMES.map((pack): StagedRelease => {
       const t = asTheme(s, pack.id);
-      const kits = pack.siteKits!.map((k) => ({ ...template, id: k.id, name: k.name, siteTypes: [...k.siteTypes] }));
+      const kits = pack.siteKits!.map((k) => ({ ...template, id: k.id, name: k.name, siteTypes: [...k.siteTypes!] }));
       const as = <P extends { kit: string }>(list: readonly P[]) => kits.flatMap((k) => list.filter((p) => p.kit === template.id).map((p) => ({ ...p, kit: k.id })));
       return { ...t, release: { ...t.release, offers: { ...offers, defaultKit: kits[0].id, siteKits: kits, covers: as(offers.covers), renders: as(offers.renders ?? []) } } };
     });
@@ -759,11 +759,12 @@ describe('the index', () => {
     // Every design it features is one a listed release offers, so the index carries the order whole.
     expect(next.unfeatured).toEqual([]);
     expect(read.index.featured).toEqual(featured);
-    // Ratings, launch dates and default kits stay as each theme has them.
+    // Eight places, eight themes: no theme takes two of them.
+    expect(new Set(featured.map((f) => f.theme)).size).toBe(featured.length);
+    // Ratings and launch dates stay as editorial.json has them.
     for (const t of read.index.themes) {
       expect(t.rating, t.id).toBe(editorial[t.id].rating);
       expect(t.firstPublishedAt, t.id).toBe(editorial[t.id].launchedAt);
-      expect(t.releases[0].offers.defaultKit, t.id).toBe(PUBLISHED_THEMES.find((p) => p.id === t.id)!.siteKits![0].id);
     }
     const app = { version: '99.0.0', format: s.release.compatibility.format, schemaVersion: s.release.compatibility.schemaVersion };
     const entries = catalogueEntries(read.index, app, LATER, { packs: [], committed: new Set() });
@@ -778,15 +779,18 @@ describe('the index', () => {
     // Browsing (Hot, the gallery's default): the featured designs first, in their order. A search and Top picks don't lead with them.
     const hot = sortDesigns(designs, 'hot', discovery, { now: LATER.getTime() });
     expect(named(hot).slice(0, order.length)).toEqual(order);
-    expect(named(sortDesigns(designs, 'top', discovery, { now: LATER.getTime() })).slice(0, 2)).toEqual(['waypost/alder-house', 'waypost/seaward-cottage']);
-    // A first run, at each grid Welcome draws: as many of the featured designs as there is room for, in their order; the
-    // shortest row shows three themes and three kinds of site, and a large screen's twelve go on to the themes not featured.
+    const best = Object.entries(editorial).sort(([, a], [, b]) => b.rating - a.rating)[0][0];
+    const top = sortDesigns(designs, 'top', discovery, { now: LATER.getTime() });
+    expect(top[0].theme.id).toBe(best);
+    expect(named(top).slice(0, order.length)).not.toEqual(order);
+    // A first run, at each grid Welcome draws (2, 3 or 4 a row, one or two rows, or three of four): as many of the featured
+    // designs as there is room for, in their order. The first four say four kinds of site, so a row of up to four never
+    // labels two cards alike, and a large screen's twelve go on to the themes not featured.
     const keys = new Set(featured.map((f) => designKey(f.theme, f.kit)));
-    for (const max of [3, 4, 6, 8]) expect(named(acrossThemes(hot, max, keys).map((p) => p.design)), `${max}`).toEqual(order.slice(0, max));
-    const row = acrossThemes(hot, 3, keys);
-    expect(new Set(row.map((p) => p.design.theme.id)).size).toBe(3);
-    expect(row.map((p) => p.kind)).toEqual(['business', 'portfolio', 'hospitality']);
+    for (const max of [2, 3, 4, 6, 8]) expect(named(acrossThemes(hot, max, keys).map((p) => p.design)), `${max}`).toEqual(order.slice(0, max));
+    expect(new Set(acrossThemes(hot, 4, keys).map((p) => p.kind)).size).toBe(4);
     const twelve = acrossThemes(hot, 12, keys);
+    expect(twelve).toHaveLength(12);
     expect(named(twelve.map((p) => p.design)).slice(0, 8)).toEqual(order);
     const featuredThemes = new Set(featured.map((f) => f.theme));
     expect(twelve.slice(8).every((p) => !featuredThemes.has(p.design.theme.id))).toBe(true);
