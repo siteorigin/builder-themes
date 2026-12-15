@@ -146,7 +146,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           notes: [
             { x: 17, y: 56, title: 'A rough plan', description: 'Show us where you come in and the long way round to the sink. A napkin and a pencil will do.' },
             { x: 48, y: 46, title: 'A view from each corner', description: 'Four photographs on your phone are enough. They help us remember what’s just out of sight.' },
-            { x: 81, y: 56, title: 'Something that stays', description: 'A favorite lamp gives us a place to start. We need an outlet, a table and a chair close enough to read by it.' }
+            { x: 78, y: 40, title: 'Something that stays', description: 'A favorite lamp gives us a place to start. We need an outlet, a table and a chair close enough to read by it.' }
           ]
         }, { overrides: {
           // D1 Rhythm: an opening on the header's own ground starts by an opening's room, as Home's words do.

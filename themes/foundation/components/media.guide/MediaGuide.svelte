@@ -214,6 +214,7 @@
 	}
 	.guide__spread {
 		--guide-split: 7;
+		container: guide-spread / inline-size;
 		display: flex;
 		flex-wrap: wrap;
 		/* A longer note must not move its own line, or the photograph and its controls, under the pointer. */
@@ -239,7 +240,6 @@
 	.guide__stage {
 		position: relative;
 		isolation: isolate;
-		container: guide-stage / inline-size;
 	}
 	.guide__frame {
 		position: relative;
@@ -277,15 +277,27 @@
 		cursor: pointer;
 		pointer-events: auto;
 	}
-	/* One number, drawn the same on the picture and beside its title. */
+	/* One number, the same size and outline on the picture and beside its title: the match is how a reader pairs them. */
+	.guide__picture,
+	.guide__notebook {
+		--guide-disc: 32px;
+		--guide-digit: var(--so-text-small-size);
+	}
+	@container guide-spread (min-width: 30rem) {
+		.guide__picture,
+		.guide__notebook {
+			--guide-disc: 36px;
+			--guide-digit: var(--so-text-body-size);
+		}
+	}
 	.guide__number {
 		display: grid;
 		place-content: center;
 		flex: none;
-		width: 32px;
-		height: 32px;
+		width: var(--guide-disc);
+		height: var(--guide-disc);
 		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-small-size);
+		font-size: var(--guide-digit);
 		font-weight: var(--so-text-h3-weight);
 		font-variant-numeric: tabular-nums;
 		letter-spacing: 0;
@@ -296,17 +308,6 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
-	}
-	/* On the picture a ring of the ground keeps it clear of light and dark alike. */
-	:where(.guide__pin) .guide__number {
-		box-shadow: 0 0 0 2px var(--so-color-background);
-	}
-	@container guide-stage (min-width: 30rem) {
-		:where(.guide__pin) .guide__number {
-			width: 40px;
-			height: 40px;
-			font-size: var(--so-text-body-size);
-		}
 	}
 	/* The marker belongs to the image. Only the row of buttons follows the
 	   reading direction. Keep each ring inside the photograph. */
@@ -375,7 +376,7 @@
 	}
 	/* The words line up under the title, past the number. */
 	.guide__note {
-		--guide-inset: calc(32px + var(--so-space-sm));
+		--guide-inset: calc(var(--guide-disc) + var(--so-space-sm));
 		display: flex;
 		flex-direction: column;
 		padding-block: var(--so-space-sm);
