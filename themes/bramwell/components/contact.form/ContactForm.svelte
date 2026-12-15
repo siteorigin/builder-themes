@@ -818,8 +818,9 @@
 			<div class={['so-form__aside', 'so-form__steps', so_o?.nextSteps, variant_layout === 'through' && so_o?.routeSteps]}>{@render after()}</div>
 		{/if}
 		{#if later.length}
-			<!-- In one column, the address and hours follow what happens next; beside the form they stay in the rail. -->
-			<div class="so-form__aside so-form__direct so-form__direct--after">
+			<!-- In one column, the address and hours follow what happens next; beside the form they stay in the rail. They are
+			     the same ways to reach you, so hiding that part hides them here too. -->
+			<div class={['so-form__aside', 'so-form__direct', 'so-form__direct--after', so_o?.contactPanel]}>
 				{#if allLater && has(contactsHeading)}<svelte:element this={subLevel} class="so-form__aside-heading">{contactsHeading}</svelte:element>{/if}
 				<dl class="so-form__direct-list">
 					{#each later as item, i (item.id ?? i)}
