@@ -251,11 +251,6 @@ const APP: Record<string, string> = {
   '$app/environment': 'export const browser = false; export const dev = false; export const building = false; export const version = "capture";'
 };
 
-/**
- * Renders the cases' pages with Svelte's server renderer. With `shell`, each page is rendered inside the site's
- * generated layout, so it carries the shared header and footer (each page's own choice of them kept) and the site's
- * global styles; without it, the page's sections alone, inside `<main>`.
- */
 /** Where a case's page is, and the generated file that draws it: an entry's own, or the page's. */
 function casePlace(state: ProjectState, c: Case): { route: string; file: string } {
   if (!c.entry) return { route: state.pages[c.pageId].route, file: pageFile(state.pages[c.pageId]) };
@@ -265,12 +260,22 @@ function casePlace(state: ProjectState, c: Case): { route: string; file: string 
   return { route, file: entryFile(route) };
 }
 
-export async function renderCases(project: CaptureProject, opts: { shell?: boolean } = {}): Promise<Rendered> {
+/**
+ * Renders the cases' pages with Svelte's server renderer. With `shell`, each page is rendered inside the site's
+ * generated layout, so it carries the shared header and footer (each page's own choice of them kept) and the site's
+ * global styles; without it, the page's sections alone, inside `<main>`. `files` may change the generated files
+ * before they are bundled (a check that gives a placement more than the website does), by path.
+ */
+export async function renderCases(
+  project: CaptureProject,
+  opts: { shell?: boolean; files?: (files: Map<string, string>) => void } = {}
+): Promise<Rendered> {
   const { state, cases } = project;
   const generated = generateProject(state);
   const files = new Map(generated);
+  opts.files?.(files);
   const sheets = ['tokens.css', 'theme.css', 'components.css', 'site.css', ...(opts.shell ? ['global.css'] : [])];
-  const css = sheets.map((f) => generated.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
+  const css = sheets.map((f) => files.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
   const entries = cases.map((c, i) => {
     const { file } = casePlace(state, c);
     if (!opts.shell) return file;
@@ -359,7 +364,7 @@ export async function renderCases(project: CaptureProject, opts: { shell?: boole
         const lang = c.lang ?? 'en';
         const dirAttr = RTL.has(lang.split('-')[0]) ? ' dir="rtl"' : '';
         // The published site can split placement overrides out of site.css. Inline only this page's own rules.
-        const pageCss = generated.get(routeCssFile(c.entry ? { kind: 'template', id: c.entry.collectionId } : { kind: 'page', id: c.pageId })) ?? '';
+        const pageCss = files.get(routeCssFile(c.entry ? { kind: 'template', id: c.entry.collectionId } : { kind: 'page', id: c.pageId })) ?? '';
         const main = opts.shell ? body : `<main id="main">${body}</main>`;
         return `<!doctype html><html lang="${lang}"${dirAttr} class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${pageCss}</style>${head}</head><body>${main}</body></html>`;
       } finally {

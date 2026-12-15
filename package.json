@@ -24,6 +24,7 @@
     "measure": "node scripts/measure.mjs",
     "showcase": "tsx --tsconfig tsconfig.json scripts/showcase.ts",
     "foundations": "tsx --tsconfig tsconfig.json scripts/foundations.ts",
+    "outlines": "tsx --tsconfig tsconfig.json scripts/outlines.ts",
     "new-theme": "tsx --tsconfig tsconfig.json scripts/new-theme.ts",
     "new-component": "tsx --tsconfig tsconfig.json scripts/new-component.ts"
   },

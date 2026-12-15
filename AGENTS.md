@@ -166,6 +166,7 @@ npm run showcase                       # a whole site from a theme (Foundation b
 npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes' sections between the site theme's own
 node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
+npm run outlines -- --theme <id> --component <componentId>   # each case read as its outline says (docs/SVELTE.md)
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run kit-pictures -- --only <id>    # its kit covers and full-length captures drawn as a release draws them, nothing signed
