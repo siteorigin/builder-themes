@@ -599,6 +599,27 @@
 	:where(.compare--layout-stack) .compare__print {
 		flex: none;
 	}
+	/*
+	 * A phone stacks the plates closer, so the first offer is still in mind when the last comes up: a thinner body
+	 * round the same lines, and the facts after the first in the small size, which still read as a line each.
+	 */
+	@container (width < 32rem) {
+		:where(.compare--layout-stack) .compare__row {
+			gap: var(--so-space-xs);
+			padding: calc(var(--plate-lip) + var(--so-space-sm)) var(--so-space-sm) var(--so-space-md);
+		}
+		:where(.compare--layout-stack) .compare__row:where(:last-child) {
+			padding-block-end: var(--so-space-lg);
+		}
+		:where(.compare--layout-stack) .compare__facts {
+			gap: 0;
+		}
+		:where(.compare--layout-stack .compare__fact:not(:first-child)) .compare__value,
+		:where(.compare--layout-stack .compare__fact:not(:first-child)) .compare__label {
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+	}
 	@container (min-width: 52rem) {
 		:where(.compare--layout-stack) .compare__row {
 			grid-template-columns: minmax(0, calc((100% - var(--so-space-lg)) / 3 + var(--name-adjust))) minmax(0, 1fr);
