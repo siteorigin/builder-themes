@@ -263,12 +263,12 @@
 
 	.footer__tagline {
 		max-width: 24em;
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 

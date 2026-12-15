@@ -27,7 +27,7 @@ Measures in characters are estimated at 0.5 em a character.
 | D6 | **Composition.** Each kit opens on its own idea (Business the card model under a one-line headline; Studio one corner at two hours under one line of title; Journal the open notebook), then runs on the section's own ground with dark bands for invitations; openings keep the start edge except the centred hero | Seeded from the brief | The brief | The kits (`kits/*.ts`) | Review only |
 | D7 | **The header.** The bar is 76 px, the middle of one-row headers on comparable service and studio sites; the site name sits centered in it; its button is as tall as a menu link's box, and the menu marks a page one way, the short rule under the current page and under a link the pointer is on | Round 1, 1.1 to 1.3 | Synthesized from 5 one-row headers on interior, kitchen and studio sites at 1280: 70 to 100 px (median 76); header buttons 42 to 44 px | `components/shell.header/ShellHeader.svelte` | Review only |
 | D8 | **An invitation's action.** The button follows the words it answers, under the lead on the same start edge, at every width, so the eye goes heading, lead, button | Round 1, 1.8 | 6 of 8 calls to action on service sites put the button under the copy; none set it at the band's far edge | `components/cta.banner/CtaBanner.svelte` (start layout); `components/hero.split/HeroSplit.svelte` (panorama) | `measure.mjs` gaps: lead to button `space.xl` |
-| D9 | **The footer.** Reference matter under the page, stepped down from the page's rhythm by one factor, two thirds, each step a token. Space: a section's 105 px at 1280, the footer's top `space.3xl` (72), the links to the hairline `space.2xl` (48), one link to the next `space.xl` (32), then `space.lg` (24) above and below the copyright line. Below 1024 px the first two start one step lower (48 and 32), and a link's row is a 44 px touch target. Type: the name at the header's size (30 px), the tagline `text.lead` (20.6), links, headings and copyright `text.small` (14). No link is marked as the current page; the header does that. The Business fold takes its own height above all of it | Rounds 2 and 3 | The author's notes on two drawn versions; the theme's own scale. Live footers only as a check: link pitch 23 to 48 px on 13 interiors and design sites | `components/shell.footer/ShellFooter.svelte`; only Business's fold sets the footer's top padding in a kit | Computed sizes and gaps on every kit and the showcase at 1920, 1280, 768 and 360 |
+| D9 | **The footer.** Reference matter under the page, stepped down from the page's rhythm by one factor, two thirds, each step a token. Space: a section's 105 px at 1280, the footer's top `space.3xl` (72), the links to the hairline `space.2xl` (48), one link to the next `space.xl` (32), then `space.lg` (24) above and below the copyright line. Below 1024 px the first two start one step lower (48 and 32), and a link's row is a 44 px touch target. Type: the name at the header's size (30 px), the tagline `text.body` (17), as the price list sets its text under its names, links, headings and copyright `text.small` (14). No link is marked as the current page; the header does that. The Business fold takes its own height above all of it | Rounds 2 and 3 | The author's notes on two drawn versions; the theme's own scale. Live footers only as a check: link pitch 23 to 48 px on 13 interiors and design sites | `components/shell.footer/ShellFooter.svelte`; only Business's fold sets the footer's top padding in a kit | Computed sizes and gaps on every kit and the showcase at 1920, 1280, 768 and 360 |
 
 ## Round 1: Gate B, 2026-12-15, `61945dd2`
 
@@ -105,3 +105,17 @@ The author looked at round 2's footer.
 | 3.2 | Spacing overdone | Home, 1280: top 105 under the fold; links 44 apart, a touch target and not a step of the scale; footer 585 px tall | Round 2's copy of Broadsheet's D3 | Rhythm | A2 | D9 | Two-thirds steps: 72, 48, 32, then 24 | 585 → 447 px tall |
 | 3.3 | Name and tagline too small | Home, 1280: 23 and 14 px | Round 2: `text.h3`, `text.small` | Type | A2 | D9 | The header's name size; `text.lead` | 23 → 30 px; 14 → 20.6 px |
 | 3.4 | Not an exact copy | Broadsheet: tagline and headings 16 px, four even columns; round 2: both 14 px, the brand in a wide first column | Foundation has no 16 px step | Type | None | D9 | Superseded by 3.2 and 3.3 | None |
+
+## Round 4: Gate B, 2026-12-15, `631428dd`
+
+### Notes
+
+- The footer's tagline is now too big.
+- The green strip over the footer: does a square edge belong where so much else is rounded? Keep it, and explain what it is.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 4.1 | Tagline too big | Home, 1280: 20.6 px, the size of a section's lead, under a 30 px name | Round 3: `text.lead` | Type | A2 | D9 | `text.body` | 20.6 → 17 px |
+| 4.2 | The strip over the footer | Home: 28 px tall, edge to edge, a 28 px corner cut at its far end; the page's pictures and sections are square, only its buttons are rounded | `kits/business.ts`, `FOLD` | Purpose | B | D6 | Kept by the author's decision | Unchanged |
