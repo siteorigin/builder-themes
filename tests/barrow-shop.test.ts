@@ -1,6 +1,7 @@
 /**
  * What Barrow's search and product grid draw, rendered on the server with the site's runtime stood in for: the result
- * cards' place in the heading outline, and a shelf with nothing to read.
+ * cards' place in the heading outline, a shop window with nothing to read, and a shelf's campaign picture staying with
+ * its own product when the owner changes the order.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -32,8 +33,10 @@ export const collectionHref = (handle) => '/collections/' + handle + '/';
 `
 };
 const LINK = `<script>let { children } = $props();</script><a href="/shop/">{@render children?.()}</a>`;
-/** A card keeps the runtime's own default level, so a component that passes none is caught. */
-const CARD = `<script>let { product, heading = 'h3' } = $props();</script><svelte:element this={heading}>{product.title}</svelte:element>`;
+/** A card keeps the runtime's own default level, so a component that passes none is caught. Its link and price are the product's own. */
+const CARD = `<script>let { product, heading = 'h3' } = $props();</script><a href={'/products/' + product.handle + '/'}><svelte:element this={heading}>{product.title}</svelte:element></a>{#if product.price}<span class="price">{product.price}</span>{/if}`;
+/** A picture says which it is by its description. */
+const IMAGE = `<script>let { image } = $props();</script><img alt={image.alt} />`;
 
 let dir: string;
 const server = (source: string) => compile(source, { generate: 'server', runes: true }).js.code;
@@ -44,7 +47,8 @@ beforeAll(() => {
   for (const [name, code] of Object.entries(MODULES)) writeFileSync(join(dir, name), code);
   writeFileSync(join(dir, 'ShopCard.js'), server(CARD));
   writeFileSync(join(dir, 'Link.js'), server(LINK));
-  for (const name of ['ShopNote', 'Image']) writeFileSync(join(dir, `${name}.js`), server(''));
+  writeFileSync(join(dir, 'Image.js'), server(IMAGE));
+  writeFileSync(join(dir, 'ShopNote.js'), server(''));
 });
 afterAll(() => {
   if (dir) rmSync(dir, { recursive: true, force: true });
@@ -90,6 +94,69 @@ describe("Barrow's product shelf", () => {
     // A link still leads somewhere.
     const linked = await draw('shop.product-grid', { ...shelf, linkLabel: 'Shop all', link: { type: 'page', target: 'shop' } });
     expect(linked).toMatch(/<a href="\/shop\/">(<!--[^>]*-->)*Shop all/);
+  });
+
+  it('draws no empty band in an opening’s Products area: tall bays with nothing to read and no words of their own', async () => {
+    site.__grid = grid('idle', []);
+    const bays = { ...shelf, heading: '', variant_layout: 'bays' };
+    expect((await draw('shop.product-grid', bays)).replace(/<!--[^>]*-->/g, '').trim()).toBe('');
+    // Words the owner wrote still stand, on tall bays and on products shown on a picture alike.
+    expect(await draw('shop.product-grid', { ...bays, lead: 'Chosen for the window' })).toContain('Chosen for the window');
+    expect(await draw('shop.product-grid', { ...bays, heading: 'In the window' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*In the window/);
+    expect(await draw('shop.product-grid', { ...shelf, heading: 'In the window', variant_layout: 'tag' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*In the window/);
+  });
+
+  it('heads each card one level under the grid’s heading, and never as a second page title when the heading is cleared', async () => {
+    site.__grid = grid('ready', PRODUCTS);
+    const grid1 = { ...shelf, variant_layout: 'default', headingLevel: 'h1' };
+    expect(await draw('shop.product-grid', grid1)).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+    expect(await draw('shop.product-grid', { ...grid1, heading: '' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+    expect(await draw('shop.product-grid', { ...grid1, heading: '', headingLevel: 'h3' })).toMatch(/<h3[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+    expect(await draw('shop.product-grid', { ...grid1, headingLevel: 'h2' })).toMatch(/<h3[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+    // No level past six.
+    expect(await draw('shop.product-grid', { ...grid1, headingLevel: 'h6' })).toMatch(/<h6[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+  });
+
+  describe('when the owner reorders the products', () => {
+    const SHIRT = { id: 'shirt', handle: 'linen-shirt', title: 'Linen shirt', price: '98.00' };
+    const SCARF = { id: 'scarf', handle: 'lambswool-scarf', title: 'Lambswool scarf', price: '68.00' };
+    const TEE = { id: 'tee', handle: 'heavyweight-tee', title: 'Heavyweight tee', price: '42.00' };
+    const campaign = { ...shelf, heading: '', picture: { assetId: 'worn', alt: 'The linen shirt worn' }, pictureProduct: 'linen-shirt' };
+    /** Each product's item on the shelf: its card's link, title and price, and the campaign picture when it has it. */
+    const items = (html: string) => (html.match(/<li\b[\s\S]*?<\/li>/g) ?? []).map((li) => ({
+      link: /href="([^"]+)"/.exec(li)?.[1],
+      title: /<h\d[^>]*>(?:<!--[^>]*-->)*([^<]+)/.exec(li)?.[1],
+      price: /class="price"[^>]*>([^<]+)/.exec(li)?.[1],
+      pictured: li.includes('alt="The linen shirt worn"'),
+      wide: li.includes('product-grid__item--staged')
+    }));
+
+    const pictures = (html: string) => html.split('alt="The linen shirt worn"').length - 1;
+
+    it('keeps the campaign picture, the link and the price with the product they belong to, in any order', async () => {
+      for (const order of [[SCARF, SHIRT, TEE], [SHIRT, TEE, SCARF], [TEE, SCARF, SHIRT]]) {
+        site.__grid = grid('ready', order);
+        const html = await draw('shop.product-grid', campaign);
+        // One picture, and the shelf makes the room for it.
+        expect(pictures(html)).toBe(1);
+        expect(html).toContain('product-grid__grid--wide');
+        const shown = items(html);
+        expect(shown.map((i) => i.title)).toEqual(order.map((p) => p.title));
+        for (const [i, product] of order.entries()) {
+          expect(shown[i]).toEqual({ link: `/products/${product.handle}/`, title: product.title, price: product.price, pictured: product === SHIRT, wide: product === SHIRT });
+        }
+      }
+    });
+
+    it('puts the picture on no other product once its own is taken off the shelf', async () => {
+      site.__grid = grid('ready', [SCARF, TEE]);
+      const html = await draw('shop.product-grid', campaign);
+      expect(pictures(html)).toBe(0);
+      expect(html).not.toContain('product-grid__grid--wide');
+      const shown = items(html);
+      expect(shown.map((i) => i.title)).toEqual([SCARF.title, TEE.title]);
+      expect(shown.some((i) => i.pictured || i.wide)).toBe(false);
+    });
   });
 
   it('stays where jump links lead: an anchored shelf, and a grid in any other layout', async () => {
