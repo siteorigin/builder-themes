@@ -133,7 +133,7 @@
 					"type": "string",
 					"label": "Detail",
 					"default": "",
-					"description": "Optional, such as Opening keynote at 9:30.",
+					"description": "Optional, such as Doors at 8:30. A session’s own time is best left to the programme, which follows the session when it moves.",
 					"maxLength": 110
 				},
 				"crew": {
@@ -165,14 +165,14 @@
 					"id": "item-1",
 					"date": "18",
 					"day": "Thursday",
-					"note": "Opening keynote at 9:30",
+					"note": "Doors and check-in at 8:30",
 					"crew": "paint"
 				},
 				{
 					"id": "item-2",
 					"date": "19",
 					"day": "Friday",
-					"note": "First session at 9:45",
+					"note": "Doors at 8:30",
 					"crew": "push"
 				}
 			]

@@ -76,7 +76,7 @@ const PROGRAMMES: KitCollection = {
     },
     fields: {
       purpose: { type: 'string', label: 'Purpose', default: '', description: 'One sentence: what the programme is for.' },
-      audience: { type: 'string', label: 'Who it is for', default: '' },
+      audience: { type: 'string', label: 'Who it is for', default: '', description: 'Shown on the programmes page, and first among the visit details on its own page.' },
       location: { type: 'string', label: 'Location', default: '' },
       participation: {
         type: 'enum',
@@ -158,7 +158,6 @@ const PROGRAMMES: KitCollection = {
         practical: rows(
           ['When', 'Saturdays, 10:00 to 13:00'],
           ['Where', 'The community garden behind Millbrook Community Hall'],
-          ['Who it is for', 'Neighbours of every age and experience'],
           ['How to take part', 'Drop in. No booking is needed.'],
           ['Provided', 'Tools and gloves'],
           ['Cost', NOT_SET],
@@ -202,7 +201,6 @@ const PROGRAMMES: KitCollection = {
         practical: rows(
           ['When', 'Wednesdays, 12:00 to 14:00. Cooking starts at 10:00.'],
           ['Where', 'Millbrook Community Hall, 12 Cedar Lane'],
-          ['Who it is for', 'Anyone who would like a meal and company'],
           ['How to take part', 'Tell us you are coming so we can plan the cooking.'],
           ['Cost', NOT_SET],
           ['Food information', NOT_SET],
@@ -241,7 +239,6 @@ const PROGRAMMES: KitCollection = {
         practical: rows(
           ['When', 'Thursdays, 18:00 to 20:30'],
           ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
-          ['Who it is for', 'Anyone with something to mend, and anyone who likes fixing things'],
           ['How to take part', 'Drop in with the item. Some things cannot be mended safely, and we will say so.'],
           ['Cost', NOT_SET],
           ['Access', NOT_SET]
