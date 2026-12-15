@@ -205,8 +205,8 @@ const reachable = (page: Page, label: string) =>
 
 /** Opens Services' submenu from its button, with one press of the finger or the mouse, which focuses the button. */
 async function open(page: Page, touch: boolean) {
-  if (touch) await chevron(page).tap();
-  else await chevron(page).click();
+  if (touch) await chevron(page).tap({ timeout: TIMEOUT });
+  else await chevron(page).click({ timeout: TIMEOUT });
   await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(true);
   await expect.poll(() => reachable(page, 'Fees'), { timeout: TIMEOUT }).toBe(true);
   expect(await page.evaluate(() => document.activeElement?.classList.contains('so-header__sub-toggle'))).toBe(true);
@@ -259,13 +259,13 @@ describe('Foundation’s header on a page served as plain HTML', () => {
 
   for (const name of ENGINES) {
     it(
-      `opens a submenu under the mouse, bridging the gap to it, in ${name}`,
+      `opens a submenu under the mouse, and keeps it open over its links, in ${name}`,
       onAbout(name, 1024, false, async (page) => {
         expect(await panel(page).isVisible()).toBe(false);
-        await page.locator('.so-header__group > .so-header__link').hover();
+        await page.locator('.so-header__group > .so-header__link').hover({ timeout: TIMEOUT });
         await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(true);
         await expect.poll(() => reachable(page, 'Fees'), { timeout: TIMEOUT }).toBe(true);
-        await subLink(page, 'Fees').hover();
+        await subLink(page, 'Fees').hover({ timeout: TIMEOUT });
         expect(await panel(page).isVisible()).toBe(true);
         await page.mouse.move(5, 600);
         await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(false);
@@ -275,7 +275,7 @@ describe('Foundation’s header on a page served as plain HTML', () => {
     it(
       `opens a submenu from the keyboard, and keeps it open through its links, in ${name}`,
       onAbout(name, 1024, false, async (page) => {
-        await chevron(page).focus();
+        await chevron(page).focus({ timeout: TIMEOUT });
         await expect.poll(() => panel(page).isVisible(), { timeout: TIMEOUT }).toBe(true);
         await page.keyboard.press('Tab');
         expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Fees');
