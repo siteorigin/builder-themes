@@ -261,3 +261,15 @@ Already right, and left alone: the opening heading (58 px), section headings (48
 | # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
 |---|---|---|---|---|---|---|---|---|
 | 12.1 | The closing heading asks for the visitor's address | Whole house | Kit copy, and the line under it starts with the neighborhood | Copy | B | None | Both ask about the house | "Tell us where you live" → "Tell us about the house" |
+
+## Round 13: Gate B, 2026-12-15, `ec3343c6`
+
+### Notes
+
+- Compare the checklist card on First visit with the open step on Whole house. Are those two styles for something that should match?
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 13.1 | The open step is a card, but not drawn like the others | Whole house, 1280: a green line and a shadow; 16 px at the sides and 12 over the title. Every other card has the tan line, no shadow and at least 24 px | `content.steps-media`'s own outline, shadow and padding | Lines and edges | B | D5 | `border.default`, no shadow, `space.lg` inside; closed rows keep the same inset, so the titles stay in line | 16 and 12 → 24 px; 360: 12 → 24 px |
