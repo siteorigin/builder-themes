@@ -39,13 +39,23 @@ describe("Foundation's article byline", () => {
     const start = apply(createStarterState('studio', 'Harbor Studio', false, 'foundation'), [
       { type: 'collection.create', collectionId: 'posts' },
       { type: 'author.create', authorId: 'au_nandi0001', name: 'Nandi Jacobs', slug: 'nandi' },
-      { type: 'entry.create', collectionId: 'posts', entryId: 'en_first0001', title: 'First', draft: false, authors: [{ authorId: 'au_nandi0001' }, { credit: 'Guest Writer' }] }
+      { type: 'author.create', authorId: 'au_sofia0001', name: 'Sofia Alvarez', slug: 'sofia' },
+      { type: 'entry.create', collectionId: 'posts', entryId: 'en_first0001', title: 'First', draft: false, authors: [{ authorId: 'au_nandi0001' }, { credit: 'Guest Writer' }, { authorId: 'au_sofia0001' }] }
     ]);
     const before = byline(await article(start));
-    expect(links(before ?? '')).toEqual([['/blog/author/nandi/', 'Nandi Jacobs']]);
+    expect(links(before ?? '')).toEqual([['/blog/author/nandi/', 'Nandi Jacobs'], ['/blog/author/sofia/', 'Sofia Alvarez']]);
     expect(before).toContain('Guest Writer');
 
     const renamed = apply(start, [{ type: 'author.update', authorId: 'au_nandi0001', name: 'Nandi Petersen', slug: 'nandi-petersen' }]);
-    expect(links(byline(await article(renamed)) ?? '')).toEqual([['/blog/author/nandi-petersen/', 'Nandi Petersen']]);
+    expect(links(byline(await article(renamed)) ?? '')[0]).toEqual(['/blog/author/nandi-petersen/', 'Nandi Petersen']);
+  });
+
+  it('stays off a record’s page, which Studio makes from the article layout without its byline', () => {
+    const s = apply(createStarterState('studio', 'Harbor Studio', false, 'foundation'), [
+      { type: 'collection.create', collectionId: 'studies', name: 'Studies', route: '/studies/', kind: 'structured' }
+    ]);
+    const template = JSON.stringify(s.collections.studies.settings.template);
+    expect(template).toContain('"$entry":"title"');
+    expect(template).not.toMatch(/"\$entry":"author/);
   });
 });

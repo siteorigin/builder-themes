@@ -48,10 +48,12 @@ export const ARTICLE_LAYOUT = collectionLayout(
               b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
               b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
               // A div, since the byline is rich text, which brings its own paragraph.
-              b.el('meta', 'div', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+              b.el('meta', 'div', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
                 b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } }),
-                // Each of the site's authors leads to their archive; a name written out stays text.
-                b.rich('author', { $entry: 'authors.links' }, { name: 'Author', when: { $entry: 'authors.links' } }),
+                // Each of the site's authors leads to their archive; a name written out stays text. Lines of names that
+                // wrap stand a fingertip apart, and the negative margins keep a single line where the date is. The
+                // condition reads `author`, by which Studio leaves the byline off a record's page.
+                b.rich('author', { $entry: 'authors.links' }, { name: 'Author', when: { $entry: 'author' }, styles: { customCss: 'line-height: 44px; margin-block: calc((var(--so-text-small-line-height) * 1em - 44px) / 2)' } }),
                 b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })
               ])
             ]),
