@@ -14,7 +14,6 @@ const DESCRIPTION = '{siteName} is an independent interior design studio creatin
 
 /** The title sits just below the model, as wide as the model itself. */
 const MODEL_FIRST = {
-  container: { base: { rowGap: tok('space.sm') }, phone: { rowGap: tok('space.lg') } },
   // The card edge shows above and below the room, so it can't be taken for a real one. A phone holds the whole model, wall to wall, and the fingers in it.
   media: { base: { objectPosition: '50% 64%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '24% 50%' } },
   // One line as wide as the model above it; a longer one wraps at the same size.
@@ -89,7 +88,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           image: sampleImage('model')
         }, { variant: { layout: 'media-start', tone: 'inverse' }, overrides: MODEL_FIRST }),
         // One change, made in card: the corner in the way, and the same corner after the scissors, larger and clear of it.
-        b.el('cut', 'section', { name: 'The corner', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+        b.el('cut', 'section', { name: 'The corner', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
           b.el('cut-pair', 'div', { name: 'Before and after', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.2xl'), rowGap: tok('space.lg'), align: 'end', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { columnGap: tok('space.lg') }, phone: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.sm'), rowGap: tok('space.md') } } }, [
             b.image('corner-before', sampleImage('corner-square'), { name: 'Before', styles: { base: PLAIN_PICTURE, phone: { aspectRatio: '1/1', objectPosition: '85% 50%' } } }),
             b.image('corner-after', sampleImage('corner-round'), { name: 'After', styles: { base: PLAIN_PICTURE, phone: { aspectRatio: '1/1', objectPosition: '80% 50%' } } }),
@@ -106,6 +105,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           image: sampleImage('green-kitchen'),
           caption: ''
         }, { variant: { frame: 'edge' }, anchor: 'work', overrides: {
+          // D1 Rhythm: on the same ground as the corner above, the two share one section space, the corner's.
           root: { base: { paddingBlockStart: '0px' } },
           heading: { base: { textStyle: tok('text.h1') } },
           media: { base: { objectPosition: '50% 60%' }, phone: { aspectRatio: '1/1', objectPosition: '70% 50%' } }
@@ -367,7 +367,9 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         tagline: 'The first thing we make you is easy to change.',
         copyright: '© {year} {siteName}. Interior design for homes and small workplaces in Millbrook.'
       }, { variant: { tone: 'light' }, overrides: {
-        root: { base: { background: 'color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface-alt))', paddingBlock: tok('space.3xl'), customCss: FOLD }, phone: { paddingBlock: tok('space.2xl') } },
+        // Round 1, 1.6: the fold takes its own height above the footer's room, so the space under it matches the
+        // space under the copyright line: space.2xl both, at every width.
+        root: { base: { background: 'color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface-alt))', paddingBlock: tok('space.2xl'), customCss: `${FOLD}; padding-block-start: calc(1.75rem + var(--so-space-2xl));` } },
         tagline: { base: { textStyle: tok('text.h3'), color: tok('color.text'), maxWidth: '16em', customCss: 'text-wrap: balance' } }
       } })
     ]

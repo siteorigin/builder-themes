@@ -494,9 +494,10 @@
 	.hero:where(.hero--frame-edge:has(.hero__figure:only-child)) {
 		padding-block: 0;
 	}
+	/* The intro keeps the component's own gap to the picture (space.2xl from desktop): round 1, 1.7, a heading set
+	   closer to a picture the window's width reads as its caption rather than the section's title. */
 	:where(.hero--frame-edge) .hero__inner:where(:has(.hero__figure)) {
 		max-width: 100%;
-		row-gap: var(--so-space-xl);
 	}
 	:where(.hero--frame-edge) .hero__intro:where(:has(+ .hero__figure)),
 	:where(.hero--frame-edge) .hero__caption {

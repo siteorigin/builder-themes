@@ -25,3 +25,40 @@ Measures in characters are estimated at 0.5 em a character.
 | D4 | **Type by role.** Body 17 px; lead 18 to 20.6 px; small 14 px; eyebrow 12 px; H3 23 px; H2, H1 and display on fluid steps (H1 38 to 62 px, display 42 to 78 px). Studio sets Fraunces lighter (460) and larger; Journal sets headings in Lora | Seeded, inferred | None yet: §3.1 | `tokens.ts` text tokens; each look's variation | `measure.mjs` type at 360 and 1280. Now: off-token sizes carry roles on every kit (Business's opening heading 84.5 px, prices 38.4 px, item names 34.6 px; the header name 30 px on all three; Journal's dates and notes at 19 to 24 px in Lora) |
 | D5 | **Lines and edges.** Facts sit in ruled lists on the section's own ground (the brief's ledgers); an opening picture runs to the window's edge, unframed; header, sections and footer share `container.content`'s edges | Seeded from the brief | The brief | The ledger, hero and shell components | Review only |
 | D6 | **Composition.** Each kit opens on its own idea (Business the card model under a one-line headline; Studio one corner at two hours under one line of title; Journal the open notebook), then runs on the section's own ground with dark bands for invitations; openings keep the start edge except the centred hero | Seeded from the brief | The brief | The kits (`kits/*.ts`) | Review only |
+| D7 | **The header.** The bar is 76 px, the middle of one-row headers on comparable service and studio sites; the site name sits centered in it; its button is as tall as a menu link's box, and the menu marks a page one way, the short rule under the current page and under a link the pointer is on | Round 1, 1.1 to 1.3 | Synthesized from 5 one-row headers on interior, kitchen and studio sites at 1280: 70 to 100 px (median 76); header buttons 42 to 44 px | `components/shell.header/ShellHeader.svelte` | Review only |
+| D8 | **An invitation's action.** The button follows the words it answers, under the lead on the same start edge, at every width, so the eye goes heading, lead, button | Round 1, 1.8 | 6 of 8 calls to action on service sites put the button under the copy; none set it at the band's far edge | `components/cta.banner/CtaBanner.svelte` (start layout); `components/hero.split/HeroSplit.svelte` (panorama) | `measure.mjs` gaps: lead to button `space.xl` |
+
+## Round 1: Gate B, 2026-12-15, `61945dd2`
+
+The author looked at the Business kit's home at the pane's width (about 800 px) and at 1280 and 1920 px.
+
+### Notes
+
+- The site name is not evenly spaced within the header bar.
+- The menu marks things two ways: a pill fill on hover and an underline on the current page. Broadsheet had the same. Pick one for this theme.
+- The "Get in touch" button is too big for the header.
+- The button beside the opening's "Try the room before we build it" sits oddly on the right; benchmark how calls to action place their button at large widths. The bottom call to action has the same problem: the button's size, place and distance from its text are wrong.
+- The vertical rhythm is off: the opening's copy is tight against its picture above but has full padding below, and the row under it is the same.
+- The space under "Then, at full size" is wrong: is it there to tie the heading to the picture?
+- The price list draws too many lines: a rule above each item, then a dotted line to the price. Its type sizes are questionable; benchmark the pattern.
+- The price list section's top and bottom padding look different.
+- The footer has little room at the top and too much at the bottom, under the copyright line.
+- Process: each fix should record its gate, and whether it changes the review process itself.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 1.1 | Site name in the header | Home, 1280: ink 26 above, 27 below, 40 to its left | `ShellHeader.svelte` bar `min-height: 76px`, `container.gutter` | Rhythm | B | D7 | None to the name; the author found it even once the button was smaller. Header height benchmarked | Unchanged |
+| 1.2 | Two menu markers | Home, 1280: pill fill on hover, 2 px rule on the current page | `ShellHeader.svelte` hover fill | Lines and edges | B | D7 | Hover shows the current page's rule; the fill stays only on the menu buttons | Pill → rule |
+| 1.3 | Header button too big | Home, 1280: 46 px in a 76 px bar; links 36.5 px | `.so-header__cta` `min-height: 46px`, 0.7em padding | Type | B | D7 | Padding `space.xs`, the links' size and line | 46 → 38.5 px |
+| 1.4 | Opening copy tight to its picture | Home, 1280: picture to heading 12, lead to end 66 | Panorama media-start: copy padding `0 hero-room`; kit row-gap `space.sm` | Rhythm | A2 | D1 | Copy padding `hero-room` both sides; no gap added | 12 / 66 → 66 / 66 (32 / 32 at 360) |
+| 1.5 | The row below as tight | Home, 1280: corner section 72 above and below; next section's top padding removed | Kit: `paddingBlock: space.3xl` | Rhythm | A2 | D1 | Corner section `space.section`; the two share one section space | 72 → 105 |
+| 1.6 | Footer room | Home, 1920: fold strip 28 px inside 72 px top padding, about 38 px clear; 74 under the copyright | Kit footer `paddingBlock: space.3xl` with the fold in its background | Rhythm | A2 | D1 | Fold takes its own height; `space.2xl` under it and under the copyright | 38 / 74 → 48 / 48 |
+| 1.7 | Gap under "Then, at full size" | Home, 1280: heading to picture 32 | `HeroScreenshot.svelte` edge frame `row-gap: space.xl`, no reason recorded | Rhythm | B | D1 | Removed: the component's own `space.2xl` | 32 → 48 |
+| 1.8 | Call-to-action button stranded | Home, 1920: bottom button 461 px from its text, centered on the block; opening's 212 px | `CtaBanner.svelte` start layout `row` + `space-between`; `HeroSplit.svelte` panorama lead/actions grid | Structure | A2 | D8 | Button under the lead on its edge, every width | 461 px beside → 32 px under |
+| 1.9 | Price list padding uneven | Home, 1920: 112 above the heading, 136 under the last item | The ledger arrangement gives every item `space.lg` below, the last too | Rhythm | B | D1 | Last item's padding-end 0 | 136 → 112 |
+| 1.10 | Two lines per item | Home: a rule above each item and a dotted leader | `PricingMenu.svelte` ledger plus default leader | Lines and edges | B | D5 | The ledger draws its rules only | Two lines → one |
+| 1.11 | Item type sizes | Home, 1280: names 34.6 px, prices 38.4 px, both off-token, under a 48 px heading | Display style: `text.h2 × 0.72` and `× 0.8` from 30rem | Type | A2 | D4 | Names and prices `text.h3` at every width | 34.6 / 38.4 → 23 / 23 |
+| 1.12 | Process | None | None | Process | None | None | Each finding now names its gate; a change to the review process itself becomes an issue in this repository | None |
+

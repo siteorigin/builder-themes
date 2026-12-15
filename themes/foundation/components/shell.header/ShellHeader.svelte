@@ -1240,13 +1240,17 @@
 		}
 	}
 
+	/* Round 1, 1.3: the bar's button is as tall as a menu link's box (its label's line and space.xs above and below),
+	   so the row reads as one line of choices with the action last, rather than a page button set in the bar. */
 	.so-header__cta {
 		align-self: center;
-		min-height: 46px;
+		min-height: 0;
 		/* A secondary button's heavier edge comes out of the padding (--so-btn-edge-give, base stylesheet). */
-		padding-block: max(0px, calc(0.7em - var(--so-btn-edge-give, 0px)));
-		padding-inline: max(0px, calc(1.5em - var(--so-btn-edge-give, 0px)));
-		font-size: var(--so-text-button-size);
+		padding-block: max(0px, calc(var(--so-space-xs) - var(--so-btn-edge-give, 0px)));
+		padding-inline: max(0px, calc(1.25em - var(--so-btn-edge-give, 0px)));
+		/* design-lint-allow literal-font-size: the menu links' size, from the header's own scale above */
+		font-size: 0.95rem;
+		line-height: 1.35;
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
 	@media (pointer: coarse) {
@@ -1630,11 +1634,25 @@
 		}
 	}
 
-	/* Under the pointer: a link, the menu and submenu buttons take a faint fill and the ink; the brand's name softens
-	   a step (its logo as it is); the notice's link takes its underline. Pressed, a step deeper and quicker, over the
-	   hover and the open state alike. Last, so they hold over every arrangement above. */
+	/* Under the pointer: a link takes the ink and the current page's short rule, so the menu has one marker and a
+	   reader sees where a click goes in the form they'll find it (round 1, 1.2: the menu marks a page one way, in the
+	   ruled form of the brief's ledgers). The menu and submenu buttons, which go nowhere, take a faint fill; the brand's
+	   name softens a step (its logo as it is); the notice's link takes its underline. Pressed, a button goes a step
+	   deeper and quicker, over the hover and the open state alike. Last, so they hold over every arrangement above. */
 	@media (hover: hover) {
-		.so-header__link:where([href]:hover),
+		.so-header__link:where([href]:hover) {
+			color: inherit;
+		}
+		:where(.so-header__link[href]:hover) > .so-header__label::after {
+			content: '';
+			position: absolute;
+			inset-block-start: calc(100% + var(--so-space-2xs));
+			inset-inline-start: 0;
+			width: min(100%, 1.25em);
+			height: 2px;
+			border-radius: var(--so-radius-pill);
+			background: var(--so-surface-ink, var(--so-color-brand));
+		}
 		.so-header__sub-toggle:where(:hover),
 		.so-header__toggle:where(:hover) {
 			background: color-mix(in srgb, currentColor 6%, transparent);
@@ -1700,7 +1718,6 @@
 			}
 		}
 	}
-	.so-header__link:where([href]:active),
 	.so-header__sub-toggle:where(:active),
 	.so-header__toggle:where(:active) {
 		background: color-mix(in srgb, currentColor 11%, transparent);

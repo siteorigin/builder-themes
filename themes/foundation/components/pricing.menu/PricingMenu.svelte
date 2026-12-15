@@ -337,19 +337,8 @@
 	:where(.menu--style-display.menu--tone-inverse) .menu__price {
 		color: var(--so-color-accent);
 	}
-	@container rate (min-width: 30rem) {
-		:where(.menu--style-display) .menu__name,
-		:where(.menu--style-display) .menu__price {
-			font-family: var(--so-text-h2-family);
-			font-size: calc(var(--so-text-h2-size) * 0.72);
-			font-weight: var(--so-text-h2-weight);
-			line-height: var(--so-text-h2-line-height);
-			letter-spacing: var(--so-text-h2-tracking);
-		}
-		:where(.menu--style-display) .menu__price {
-			font-size: calc(var(--so-text-h2-size) * 0.8);
-		}
-	}
+	/* Round 1, 1.11: a display list's names and prices keep the H3 step at every width, one size for both, so the
+	   section's heading leads and each line reads as one entry of a list rather than a run of headings. */
 	/* Keep a price and its currency together on narrow cards and when the reader enlarges the type. */
 	@container rate (width < 18rem) {
 		.menu__row {
@@ -426,6 +415,16 @@
 		:where(.menu--layout-default .menu__side + .menu__groups--single) .menu__item:where(.menu__items:only-child > *) {
 			padding-block: var(--menu-gap, var(--so-space-md)) var(--menu-gap, var(--so-space-lg));
 			border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		}
+		/* Round 1, 1.9: the section's own padding ends the ledger, as it starts it, so the room under the last price
+		   matches the room over the heading. */
+		:where(.menu--layout-default .menu__side + .menu__groups--single) .menu__item:where(.menu__items:only-child > :last-child) {
+			padding-block-end: 0;
+		}
+		/* Round 1, 1.10: a ledger draws one line per item, the rule above it; the dots to the price would be a second,
+		   so here the name and price meet across empty space on one baseline. */
+		:where(.menu--layout-default .menu__side + .menu__groups--single .menu__items:only-child > .menu__item) .menu__leader {
+			border-block-end: none;
 		}
 		:where(.menu--layout-default .menu__side + .menu__groups--single + *) {
 			grid-column: 2;

@@ -250,24 +250,27 @@
 		}
 	}
 
-	/* From desktop the start-aligned panel sets its actions beside the copy, level with its middle. */
+	/* From desktop the compact bar sets its actions beside the copy, level with its middle. The start-aligned panel
+	   keeps them under its words at every width (round 1, 1.8): an invitation's button follows the sentence it
+	   answers, on the same edge, so the eye goes heading, lead, button; set at the band's far edge it stood hundreds of
+	   pixels from its words on a wide window. Six of eight reference calls to action put the button under the copy. */
 	@media (min-width: 1024px) {
 		.cta__panel {
 			padding-inline: min(var(--so-space-3xl), 7vw);
 		}
-		:where(.cta--layout-start, .cta--layout-compact) .cta__panel {
+		:where(.cta--layout-compact) .cta__panel {
 			flex-direction: row;
 			flex-wrap: wrap;
 			align-content: center;
 			align-items: center;
 			justify-content: space-between;
 		}
-		:where(.cta--layout-start, .cta--layout-compact) .cta__copy {
+		:where(.cta--layout-compact) .cta__copy {
 			flex-grow: 1;
 			width: 28rem;
 			max-width: 44rem;
 		}
-		:where(.cta--layout-start, .cta--layout-compact) .cta__actions {
+		:where(.cta--layout-compact) .cta__actions {
 			flex-shrink: 0;
 		}
 	}

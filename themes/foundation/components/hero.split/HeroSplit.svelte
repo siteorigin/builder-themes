@@ -415,8 +415,13 @@
 	:where(.hero--format-panorama.hero--layout-media-start) .hero__figure {
 		order: -1;
 	}
+	/* D1 Rhythm: copy under its picture has the same room above as below it, so the words read as their own band
+	   rather than a caption caught on the picture's edge. The room replaces the gap between them; it doesn't add to it. */
+	:where(.hero--format-panorama.hero--layout-media-start) .hero__inner {
+		row-gap: 0;
+	}
 	:where(.hero--format-panorama.hero--layout-media-start) .hero__content {
-		padding-block: 0 var(--hero-room);
+		padding-block: var(--hero-room);
 	}
 	:where(.hero--format-panorama) .hero__lead {
 		max-width: var(--so-container-reading);
@@ -437,21 +442,8 @@
 		:where(.hero--format-panorama.hero--layout-wide-start) .hero__content {
 			padding-block: 0 var(--hero-room);
 		}
-		:where(.hero--format-panorama:not(.hero--grounded)) .hero__content:where(:has(> .hero__lead):has(> .hero__actions)) {
-			display: grid;
-			grid-template-columns: minmax(42%, 1fr) auto;
-			align-items: center;
-			column-gap: var(--so-space-2xl);
-		}
-		:where(.hero--format-panorama) .hero__heading,
-		:where(.hero--format-panorama) .hero__eyebrow {
-			grid-column: 1 / -1;
-		}
-		:where(.hero--format-panorama) .hero__actions {
-			justify-self: end;
-			min-width: 0;
-			margin-block-start: var(--so-space-sm);
-		}
+		/* The lead and the actions stay stacked under the heading, as at every width (round 1, 1.8): the button follows
+		   the sentence it answers, on the same edge, rather than standing at the band's far edge. */
 	}
 
 	/* Printed stacked, the copy and the picture are a column, not a one-column grid. Chromium never breaks between a
