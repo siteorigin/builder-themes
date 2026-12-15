@@ -1,35 +1,46 @@
 /**
  * Octavo's front pages when an owner changes what leads them (#288). Field Notes Quarterly's Home is a lead group (a
- * lead story, two supporting stories and a rail) over the newest articles, then a Streets and a Rooms section of the
- * stories the lead group leaves out. An owner promotes another lead by moving it to the top of Articles in Content
- * (the collection's own order), and may take its picture away. Every story still shows on Home once, never twice.
- * Each site is made as the app makes it, edited through the operations the editor sends and published.
+ * lead story, two supporting stories and a rail) over the first seven of Articles, then a Streets and a Rooms section
+ * of the stories the lead group leaves out. An owner promotes another lead by asking the assistant to put it first in
+ * Articles (the collection's own order, `entry.reorder`; Content has no control for it) or, while Articles keeps date
+ * order, by giving it the newest date, and may take its picture away. Home is a bounded front page (BRIEF.md). After
+ * any one promotion the page's story lists show each of the kit's stories once. After two, they show none twice, and
+ * the story pushed below the lead group, of a topic with no section on Home (Objects), is listed on its topic's archive
+ * and the second page of All stories. Home's Markdown copy lists the lead group's stories once and none under Streets
+ * or Rooms. Each site is made as the app makes it, edited through the operations the editor sends and published.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Collection, ProjectState } from '@shared/types';
-import { listThemes, registerPacks } from '@catalogue/index';
+import type { ThemePack } from '@catalogue/pack';
+import { keptReleases, listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { entryRoute } from '@shared/collections';
+import { archivePages } from '@shared/archives';
 import { applyOperations } from '@pipeline/apply';
+import { publishedState } from '@engine/published-state';
 import { generateProject } from '@generator/index';
+import { documentMarkdown } from '@generator/llms';
 import { renderSitePages } from '@builder-scripts/packs/previews';
 import { OCTAVO_PACK } from '@themes/octavo';
 import { PUBLICATION_COLLECTIONS } from '@themes/octavo/kits/publication-data';
+import { asPublished } from '../scripts/outline-check';
 import { loadedRelease } from './helpers/release';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
-const previous = listThemes();
+const previous = { packs: listThemes(), kept: keptReleases() };
 const root = mkdtempSync(join(tmpdir(), 'so-octavo-owner-edits-'));
+let octavo: ThemePack;
 beforeAll(async () => {
-  registerPacks([await loadedRelease(OCTAVO_PACK, root)]);
+  octavo = await loadedRelease(OCTAVO_PACK, root);
+  registerPacks([octavo]);
 });
 afterAll(() => {
-  registerPacks(previous);
+  registerPacks(previous.packs, previous.kept);
   rmSync(root, { recursive: true, force: true });
 });
 
@@ -81,6 +92,22 @@ const articles = (s: ProjectState): Collection => Object.values(s.collections).f
 /** The published articles, newest first, as the kit dates them (no two on one day). */
 const byDate = (c: Collection) =>
   Object.values(c.entries).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+
+/** Articles in its own order: as the assistant left it, else newest first. */
+const inOrder = (s: ProjectState) => {
+  const c = articles(s);
+  return c.settings.entryOrder ?? byDate(c).map((e) => e.id);
+};
+
+/** `ids` with `first` before the rest, each once: Articles' order once those are promoted, the last promoted first. */
+const promoted = (ids: readonly string[], ...first: string[]) => [...first, ...ids.filter((id) => !first.includes(id))];
+
+/** `s` with the article titled `title` put first in Articles, as the assistant's reorder_collection_entries does. */
+function promote(s: ProjectState, title: string): ProjectState {
+  const c = articles(s);
+  const id = Object.values(c.entries).find((e) => e.title === title)!.id;
+  return applyOperations(s, [{ type: 'entry.reorder', collectionId: c.settings.id, entryIds: [id, ...inOrder(s).filter((x) => x !== id)] }]).state;
+}
 
 /** The kit's articles, by title, newest first. */
 const TITLES = [...(PUBLICATION_COLLECTIONS.find((c) => c.key === 'articles')?.entries ?? [])]
@@ -142,23 +169,61 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
   });
 
   it('shows no story twice after two promotions, and a story pushed below the front page stays a topic away', async () => {
-    const promote = (s: ProjectState, title: string) => {
-      const ids = s.collections[collection.settings.id].settings.entryOrder ?? ordered.map((e) => e.id);
-      const id = ordered.find((e) => e.title === title)!.id;
-      return applyOperations(s, [{ type: 'entry.reorder', collectionId: collection.settings.id, entryIds: [id, ...ids.filter((x) => x !== id)] }]).state;
-    };
+    const drawer = ordered.find((e) => e.title === 'Why every kitchen has a drawer nobody planned')!.id;
+    const market = ordered.find((e) => e.title === 'Notes on a market before it opens')!.id;
     const s = promote(promote(start, 'Why every kitchen has a drawer nobody planned'), 'Notes on a market before it opens');
-    const html = await home(s);
+    const order = promoted(ordered.map((e) => e.id), market, drawer);
+    expect(inOrder(s)).toEqual(order);
+    // The pencil, filed under Objects, which has no section on Home, is now eighth: off the front page.
+    const pencilId = ordered.find((e) => e.title === 'The pencil on the desk')!.id;
+    expect(order[7]).toBe(pencilId);
+    const pencil = route(collection, collection.entries[pencilId]);
+
+    // Home, and the archives that list the pencil now: Objects' and the second page of All stories (seven to a page, in
+    // Articles' order), which the first page links on to. Each archive is drawn as the website draws its address.
+    const prefix = collection.settings.route!;
+    const objects = `${prefix}category/objects/`;
+    const all = [prefix, `${prefix}page/2/`];
+    const pages = archivePages(s).filter((p) => p.collectionId === collection.settings.id);
+    const index = pages.filter((p) => !p.term && !p.authorId);
+    expect(index.map((p) => p.route)).toEqual(all);
+    expect(index.map((p) => p.entryIds)).toEqual([order.slice(0, 7), order.slice(7)]);
+    expect([index[0].next, index[1].prev]).toEqual([all[1], all[0]]);
+    expect(pages.find((p) => p.route === objects)?.entryIds).toContain(pencilId);
+    const homePage = s.pages[homeId(s)];
+    const archives = [...all, objects].map((at, i) => ({ ...homePage, id: `pg_archive${i}`, route: at }));
+    const drawn = { ...s, pages: { ...s.pages, ...Object.fromEntries(archives.map((p) => [p.id, p])) } };
+    const [html, first, second, inObjects] = await renderSitePages(generateProject(s), drawn, [homePage.id, ...archives.map((p) => p.id)]);
+    const main = (page: string) => /<main\b[^>]*>([\s\S]*)<\/main>/.exec(page)?.[1] ?? '';
+
     const shown = lists(html).flatMap((l) => entryLinks(l, routes));
     expect(shown.filter((r, i) => shown.indexOf(r) !== i)).toEqual([]);
-    // The pencil, filed under Objects, which has no section on Home, is now eighth: off the front page, and on the
-    // topics bar's Objects link and All stories.
-    const pencil = route(collection, ordered.find((e) => e.title === 'The pencil on the desk')!);
     expect(new Set(shown)).toEqual(new Set([...routes].filter((r) => r !== pencil)));
     const bar = /<nav\b[^>]*\bclass="topics__inner[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
-    const objects = collection.settings.route + 'category/objects/';
     expect(bar).toContain(`href="${objects}"`);
-    expect(bar).toContain(`href="${collection.settings.route}"`);
+    expect(bar).toContain(`href="${all[0]}"`);
+    expect(entryLinks(main(first), routes)).not.toContain(pencil);
+    // The first page's own Next link, in its list of pages, leads to the second.
+    const pager = /<nav\b[^>]*\bclass="so-archive__pages\b[^"]*"[\s\S]*?<\/nav>/.exec(main(first))?.[0] ?? '';
+    expect(/<a\b[^>]*\brel="next"[^>]*\bhref="([^"]*)"/.exec(pager)?.[1]).toBe(all[1]);
+    for (const page of [second, inObjects]) expect(entryLinks(main(page), routes)).toContain(pencil);
+  });
+
+  it('promotes a story given the newest date, while Articles keeps date order', async () => {
+    // The older Rooms story, which the old placements showed twice when it led.
+    const drawer = ordered.find((e) => e.title === 'Why every kitchen has a drawer nobody planned')!;
+    expect(ordered[0].id).not.toBe(drawer.id);
+    const s = applyOperations(start, [
+      { type: 'entry.update', collectionId: collection.settings.id, entryId: drawer.id, publishedAt: '2026-12-01' }
+    ]).state;
+    expect(articles(s).settings.entryOrder).toBeUndefined();
+    expect(articles(s).entries[drawer.id].publishedAt).toBe('2026-12-01');
+    const [leadGroup, ...topics] = lists(await home(s));
+    leadCard(leadGroup, route(collection, drawer));
+    expect(entryLinks(leadGroup, routes)[0]).toBe(route(collection, drawer));
+    const shown = [leadGroup, ...topics].flatMap((l) => entryLinks(l, routes));
+    expect(shown.filter((r, i) => shown.indexOf(r) !== i)).toEqual([]);
+    expect(new Set(shown)).toEqual(routes);
   });
 
   it('shows a story filed under two topics once, in the section of the first', async () => {
@@ -268,5 +333,95 @@ describe('the Home: publication page layout', () => {
     const html = await render(s, 'pg_frontlayout');
     expect(lists(html)).toHaveLength(1);
     expect(html).not.toContain('More to read');
+  });
+});
+
+describe('the Markdown copy of a front page', () => {
+  // As a published Octavo is installed from the catalogue: signed and first-party, so its sections are read through
+  // their outlines. A topic section's stories, and a list's past a skip, are chosen in its code, which the outline
+  // can't follow: the copy leaves those lists out (keeping their headings and links) rather than repeat the feed.
+  beforeAll(() => registerPacks([asPublished(octavo)]));
+  afterAll(() => registerPacks([octavo]));
+
+  /** A page's Markdown copy, as the site writes it beside the page (at its route), with the address it is at. */
+  const markdown = (s: ProjectState, pageId: string) => {
+    const at = s.pages[pageId].route;
+    return { at, md: documentMarkdown(publishedState(s), { kind: 'page', pageId }, at) };
+  };
+  /** The routes a Markdown copy at `at` links to that are in `routes`, each once per link, however the link is written. */
+  const linked = (md: string, at: string, routes: ReadonlySet<string>) => {
+    const from = new URL(at, 'https://site.test');
+    // A link, not a picture: its label is read whole, so a "!" in it or before it is told apart.
+    return [...md.matchAll(/(!?)\[(?:[^\]\\]|\\.)*\]\((?:<([^>\n]+)>|([^\s)]+))\)/g)].flatMap(([, picture, angled, bare]) => {
+      if (picture) return [];
+      const to = URL.parse(angled ?? bare, from);
+      return to && to.origin === from.origin && routes.has(to.pathname) ? [to.pathname] : [];
+    });
+  };
+  /** What a copy says under its one section heading `heading` (a Heading 2 placement, written `###`), to the next of its rank. */
+  const under = (md: string, heading: string) => {
+    const headings = [...md.matchAll(/^(#{1,6})[ \t]+(.+)$/gm)];
+    const found = headings.filter((m) => m[1] === '###' && m[2] === heading);
+    expect(found, heading).toHaveLength(1);
+    const end = headings.find((m) => m.index > found[0].index && m[1].length <= 3);
+    return md.slice(found[0].index + found[0][0].length, end?.index);
+  };
+  const routesOf = (c: Collection) => new Set(Object.values(c.entries).map((e) => route(c, e)));
+
+  it('reads the release as one installed from the catalogue', () => {
+    expect(listThemes().find((p) => p.id === 'octavo')).toMatchObject({ source: 'user', signed: true, firstParty: true });
+  });
+
+  it('lists the lead group’s stories once, and no story again under Streets or Rooms, whichever story leads', () => {
+    const start = site('niche-publication', true);
+    const collection = articles(start);
+    const routes = routesOf(collection);
+    const initial = byDate(collection).map((e) => e.id);
+    const idOf = (title: string) => initial.find((id) => collection.entries[id].title === title)!;
+    const cases: Array<[ProjectState, string[]]> = [
+      [start, initial],
+      ...TITLES.map((t): [ProjectState, string[]] => [promote(start, t), promoted(initial, idOf(t))]),
+      [
+        promote(promote(start, 'Why every kitchen has a drawer nobody planned'), 'Notes on a market before it opens'),
+        promoted(initial, idOf('Notes on a market before it opens'), idOf('Why every kitchen has a drawer nobody planned'))
+      ]
+    ];
+    for (const [s, order] of cases) {
+      const { md, at } = markdown(s, homeId(s));
+      expect(linked(md, at, routes)).toEqual(order.slice(0, 7).map((id) => route(collection, collection.entries[id])));
+      for (const topic of ['Streets', 'Rooms']) {
+        const section = under(md, topic);
+        expect(linked(section, at, routes)).toEqual([]);
+        // Its link on to the topic's archive stays.
+        const archive = `${collection.settings.route}category/${topic.toLowerCase()}/`;
+        expect(section).toContain(`[More in ${topic}](`);
+        expect(linked(section, at, new Set([archive]))).toEqual([archive]);
+      }
+    }
+  });
+
+  it('lists none of a topic section’s stories even when it skips none', () => {
+    // A topic alone, with no skip: the outline would otherwise list the whole feed under Streets.
+    const start = site('niche-publication');
+    const pageId = homeId(start);
+    const streets = Object.values(start.pages[pageId].nodes).find((n) => n.kind === 'instance' && n.props.topic === 'Streets')!;
+    const s = applyOperations(start, [
+      { type: 'instance.setProp', owner: { kind: 'page', id: pageId }, nodeId: streets.id, prop: 'skip', value: 0 }
+    ]).state;
+    const collection = articles(s);
+    const { md, at } = markdown(s, pageId);
+    expect(linked(under(md, 'Streets'), at, routesOf(collection))).toEqual([]);
+    expect(linked(md, at, routesOf(collection))).toEqual(byDate(collection).slice(0, 7).map((e) => route(collection, e)));
+  });
+
+  it('lists no story twice on the Home: publication layout', () => {
+    const s = applyOperations(site('niche-publication'), [
+      { type: 'page.create', pageId: 'pg_frontlayout', title: 'Front', route: '/front/', layoutId: 'home-publication' }
+    ]).state;
+    const collection = articles(s);
+    const { md, at } = markdown(s, 'pg_frontlayout');
+    expect(at).toBe('/front/');
+    expect(linked(md, at, routesOf(collection))).toEqual(byDate(collection).slice(0, 6).map((e) => route(collection, e)));
+    expect(linked(under(md, 'More to read'), at, routesOf(collection))).toEqual([]);
   });
 });

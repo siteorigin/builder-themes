@@ -608,11 +608,17 @@
 					"kind": "element",
 					"id": "list",
 					"tag": "ul",
+					"unless": {
+						"$prop": "topic"
+					},
 					"children": [
 						{
 							"kind": "repeat",
 							"id": "md-items",
 							"list": "items",
+							"unless": {
+								"$prop": "skip"
+							},
 							"children": [
 								{
 									"kind": "element",
