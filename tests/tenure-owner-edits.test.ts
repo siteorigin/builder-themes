@@ -176,7 +176,7 @@ describe('a service’s fee, and the page that explains it', () => {
     const entries = Object.values(services.entries);
     expect(entries.length).toBeGreaterThan(0);
     for (const entry of entries) {
-      const fee = (entry.values.facts as { label: string; value: string; link?: { type: string; target: string } }[]).find((f) => f.label === 'Fee');
+      const fee = (entry.values.facts as unknown as { label: string; value: string; link?: { type: string; target: string } }[]).find((f) => f.label === 'Fee');
       expect(fee?.link, `${id} ${entry.slug}`).toEqual({ type: 'page', target: fees });
       const md = documentMarkdown(s, { kind: 'entry', collectionId: 'services', entryId: entry.id }, '/');
       expect(md, `${id} ${entry.slug}`).toContain(`**Fee**\n\n[${fee!.value}](./fees/)`);
@@ -184,7 +184,7 @@ describe('a service’s fee, and the page that explains it', () => {
     const rendered = await renderCases({ state: s, cases: entries.map((e) => ({ name: e.slug, pageId: '', entry: { collectionId: 'services', entryId: e.id } })) });
     try {
       entries.forEach((e, i) => {
-        const fee = (e.values.facts as { label: string; value: string }[]).find((f) => f.label === 'Fee')!;
+        const fee = (e.values.facts as unknown as { label: string; value: string }[]).find((f) => f.label === 'Fee')!;
         const value = fee.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         expect(rendered.html(i), `${id} ${e.slug}`).toMatch(new RegExp(`<a [^>]*href="[^"]*/fees/"[^>]*>(?:(?!</a>)[\\s\\S])*${value}`));
       });
