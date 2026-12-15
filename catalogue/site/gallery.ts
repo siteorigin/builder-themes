@@ -184,6 +184,8 @@ for (const entry of cards) {
 one('#close').onclick = () => dialog.close();
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 dialog.onclose = () => {
+  // A close still queued when the preview was opened again leaves the new one alone.
+  if (dialog.open) return;
   setNotice('');
   picture.removeAttribute('src');
   picture.removeAttribute('srcset');

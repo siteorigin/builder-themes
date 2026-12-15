@@ -256,8 +256,8 @@ a phone.
 Studio records the cut in the picture's alt text, which the signed index publishes: "the top part
 of the … page" for a cut capture, "the whole … page" for a complete one. The gallery reads that
 sentence ([`renderExtent`](../catalogue/site/page.ts)), never the picture's height, and says
-"Preview ends here. The page continues." under a cut one. A kit page with only a cover is said to show
-only the first screen. A structured flag waits for the catalogue's preview records (#232).
+"Preview ends here. The page continues." under a cut one. A kit's Home with only a cover is said to
+show only the first screen. A structured flag waits for the catalogue's preview records (#232).
 
 Keep the page's design independent of the limit. Don't shorten a page, or move its footer up, to fit
 the preview. To see the whole page, render it from the source with its shell (each width photographed
@@ -265,7 +265,7 @@ whole), or check it as Studio exports it:
 
 ```sh
 npm run capture -- --theme <id> --starter <kit> --shell --widths 390,1280
-npm run studio:check -- <id>   # every kit page exported and photographed whole at 1280 and 390 px
+npm run studio:check -- <id>   # kit pages exported and photographed whole at 1280 and 390 px (40 a case by default)
 ```
 
 ## Inspect the delivered result

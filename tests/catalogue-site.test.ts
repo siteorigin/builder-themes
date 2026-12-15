@@ -56,26 +56,31 @@ const index = (themes: CatalogueTheme[], revoked: CatalogueIndex['revoked'] = []
   ({ format: 1, sequence: 3, issuedAt: '2026-12-09T06:56:59Z', expiresAt: '2027-01-08T06:56:59Z', revoked, themes }) as CatalogueIndex;
 
 /**
- * A release whose Business kit's Home ("Start") has, in its own style, a render of the top of the page on a phone and a
- * render of the whole page at desktop width, and in the Night style a phone cover alone (and a desktop render with
- * nothing the gallery can read); its Journal kit's Home has nothing but covers. Each alt is Studio's (captureAlt).
+ * A release whose Business kit's Home ("Start", listed second) has a render of the top of the page on a phone and of
+ * the whole page at desktop width, each with a height that says the opposite (the cut one under the phone's limit, the
+ * whole one at the desktop's), and in its Night style a phone cover alone and a desktop render of the whole page. Its
+ * Journal kit's Home has covers, and on a phone a render whose alt is not Studio's wording. Every other alt is
+ * Studio's (captureAlt, coverAlt).
  */
 const extents = (): CatalogueRelease => {
   const r = release('2.0.0', 'x');
   const at = (name: string) => `https://themes.siteorigin.com/renders/${name}.webp`;
+  const cover = (name: string) => `https://themes.siteorigin.com/covers/${name}.webp`;
   r.offers.siteKits = [
-    { id: 'business', name: 'Business', home: 'start', pages: [{ key: 'start', title: 'Start' }], siteTypes: ['business'] },
+    { id: 'business', name: 'Business', home: 'start', pages: [{ key: 'about', title: 'About' }, { key: 'start', title: 'Start' }], siteTypes: ['business'] },
     { id: 'journal', name: 'Journal', home: 'home', pages: [{ key: 'home', title: 'The whole story' }], siteTypes: ['publication'] }
   ] as CatalogueRelease['offers']['siteKits'];
   r.offers.renders = [
-    { kit: 'business', page: 'start', viewport: 'phone', url: at('cut'), width: 780, height: 16382, alt: 'Foundation: the top part of the Start page of its Business site kit, on a phone.' },
-    { kit: 'business', page: 'start', viewport: 'desktop', url: at('whole'), width: 2560, height: 9000, alt: 'Foundation: the whole Start page of its Business site kit, at desktop width.' },
-    { kit: 'business', page: 'start', viewport: 'desktop', variation: 'night', url: at('unknown'), width: 2560, height: 9000, alt: 'Business at night' }
+    { kit: 'business', page: 'start', viewport: 'phone', url: at('cut'), width: 780, height: 9000, alt: 'Foundation: the top part of the Start page of its Business site kit, on a phone.' },
+    { kit: 'business', page: 'start', viewport: 'desktop', url: at('whole'), width: 2560, height: 16000, alt: 'Foundation: the whole Start page of its Business site kit, at desktop width.' },
+    { kit: 'business', page: 'start', viewport: 'desktop', variation: 'night', url: at('night'), width: 2560, height: 9000, alt: 'Foundation: the whole Start page of its Business site kit in its Night style, at desktop width.' },
+    { kit: 'journal', page: 'home', viewport: 'phone', url: at('journal-phone'), width: 780, height: 9000, alt: 'Journal on a phone' }
   ] as CatalogueRelease['offers']['renders'];
   r.offers.covers = [
-    { kit: 'business', page: 'start', viewport: 'phone', variation: 'night', url: 'https://themes.siteorigin.com/covers/night-phone.webp', width: 780, height: 1688, alt: 'Foundation: the Start page of its Business site kit in its Night style, on a phone.' },
-    { kit: 'journal', page: 'home', viewport: 'desktop', url: 'https://themes.siteorigin.com/covers/journal.webp', width: 2560, height: 1600, alt: 'Foundation: the The whole story page of its Journal site kit, at desktop width.' },
-    { kit: 'business', page: 'start', viewport: 'desktop', url: 'https://themes.siteorigin.com/covers/start.webp', width: 2560, height: 1600, alt: 'Foundation: the Start page of its Business site kit, at desktop width.' }
+    { kit: 'business', page: 'start', viewport: 'phone', variation: 'night', url: cover('night-phone'), width: 780, height: 1688, alt: 'Foundation: the Start page of its Business site kit in its Night style, on a phone.' },
+    { kit: 'journal', page: 'home', viewport: 'desktop', url: cover('journal'), width: 2560, height: 1600, alt: 'Foundation: the The whole story page of its Journal site kit, at desktop width.' },
+    { kit: 'journal', page: 'home', viewport: 'desktop', variation: 'night', url: cover('journal-night'), width: 2560, height: 1600, alt: 'Foundation: the The whole story page of its Journal site kit in its Night style, at desktop width.' },
+    { kit: 'business', page: 'start', viewport: 'desktop', url: cover('start'), width: 2560, height: 1600, alt: 'Foundation: the Start page of its Business site kit, at desktop width.' }
   ] as CatalogueRelease['offers']['covers'];
   return r;
 };
@@ -146,21 +151,28 @@ describe('the catalogue home page', () => {
     const kits = JSON.parse(data) as { name: string; styles: { name: string; desktop?: { src: string; alt: string; extent?: string }; phone?: { src: string; alt: string; extent?: string } }[] }[];
     const [business, journal] = kits;
     const [own, night] = business.styles;
-    // The top of a longer page, and a whole page: each keeps the alt text that says which.
+    // The top of a longer page, and a whole page, whatever their heights: each keeps the alt text that says which.
     expect(own.phone).toMatchObject({ extent: 'cut', alt: 'Foundation: the top part of the Start page of its Business site kit, on a phone.' });
     expect(own.desktop).toMatchObject({ extent: 'whole', src: 'https://themes.siteorigin.com/renders/whole.webp' });
-    // A cover stands in where there is no render; a render that says neither is claimed to be neither.
+    // In another style, its Home read by key, not as the kit's first page; a cover stands in where there is no render.
+    expect(night.desktop).toMatchObject({ extent: 'whole', src: 'https://themes.siteorigin.com/renders/night.webp' });
     expect(night.phone).toMatchObject({ extent: 'cover', src: 'https://themes.siteorigin.com/covers/night-phone.webp' });
-    expect(night.desktop!.alt).toBe('Business at night');
-    expect(night.desktop!.extent).toBeUndefined();
+    // A render that says neither is claimed to be neither, and keeps its alt.
+    expect(journal.styles[0].phone!.alt).toBe('Journal on a phone');
+    expect(journal.styles[0].phone!.extent).toBeUndefined();
     expect(journal.styles[0].desktop).toMatchObject({ extent: 'cover' });
+    expect(journal.styles[1].desktop).toMatchObject({ extent: 'cover', src: 'https://themes.siteorigin.com/covers/journal-night.webp' });
     // The whole stem is read, so a page, kit or theme named with either phrase changes nothing.
     const names = { theme: 'Foundation', page: 'The whole story', kit: 'Journal' };
     expect(renderExtent('Foundation: the top part of the The whole story page of its Journal site kit, on a phone.', names)).toBe('cut');
     expect(renderExtent('Foundation: the whole The whole story page of its Journal site kit, on a phone.', names)).toBe('whole');
     const tricky = { theme: 'Notes', page: 'Notes: the top part of the story', kit: 'Journal' };
     expect(renderExtent('Notes: the whole Notes: the top part of the story page of its Journal site kit, at desktop width.', tricky)).toBe('whole');
-    expect(renderExtent('Renamed: the whole Start page of its Business site kit, on a phone.', { theme: 'Foundation', page: 'Start', kit: 'Business' })).toBeUndefined();
+    const start = { theme: 'Foundation', page: 'Start', kit: 'Business' };
+    expect(renderExtent('Foundation: the top part of the Start page of its Business site kit in its Night style, on a phone.', start)).toBe('cut');
+    expect(renderExtent('Renamed: the whole Start page of its Business site kit, on a phone.', start)).toBeUndefined();
+    expect(renderExtent('Foundation: the top part of the About page of its Business site kit, on a phone.', start)).toBeUndefined();
+    expect(renderExtent('Foundation: the top part of the Start page of its Journal site kit, on a phone.', start)).toBeUndefined();
     expect(renderExtent('', names)).toBeUndefined();
   });
 
@@ -367,64 +379,103 @@ describe('the catalogue home page', () => {
       const notice = page.locator('#ends');
       const status = page.getByRole('status');
       const cut = 'Preview ends here. The page continues.';
+      const first = 'This preview shows only the first screen.';
+      /** Nothing is said under the picture, and nothing is left in its description. */
+      const silent = async () => {
+        expect(await notice.isHidden()).toBe(true);
+        expect(await notice.textContent()).toBe('');
+      };
+      const loading = async () => {
+        await expect.poll(() => status.textContent()).toBe('Loading preview…');
+        expect(await picture.isHidden()).toBe(true);
+        await silent();
+      };
       const shows = async (src: string, words: string | null) => {
         await expect.poll(() => picture.isVisible()).toBe(true);
         expect(await picture.getAttribute('src')).toBe(origin + src);
+        expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
         expect(await status.textContent()).toBe('');
-        if (words === null) expect(await notice.isVisible()).toBe(false);
-        else expect(await notice.textContent()).toBe(words);
-        if (words !== null) expect(await notice.isVisible()).toBe(true);
+        if (words === null) await silent();
+        else {
+          expect(await notice.isVisible()).toBe(true);
+          expect(await notice.textContent()).toBe(words);
+        }
       };
+      const screen = (name: 'Desktop' | 'Mobile') => page.getByRole('dialog').getByLabel(name).check();
 
       // A phone preview of a page longer than its render: the notice under it, as its description, and its own alt.
       await page.getByRole('radio', { name: 'Mobile' }).first().check({ force: true });
       held.add('/renders/cut.webp');
       await page.getByRole('link', { name: 'Preview Foundation' }).click();
-      await page.locator('#kit').selectOption({ label: 'Business' });
-      // Loading: nothing is said of a picture not yet shown.
-      await expect.poll(() => status.textContent()).toBe('Loading preview…');
-      expect(await notice.isVisible()).toBe(false);
+      expect(await page.locator('#kit').inputValue()).toBe('Business');
+      await loading();
       await release('/renders/cut.webp');
       await shows('/renders/cut.webp', cut);
       expect(await picture.getAttribute('alt')).toBe('Foundation: the top part of the Start page of its Business site kit, on a phone.');
       expect(await picture.getAttribute('class')).toContain('cut');
       expect(await page.getByRole('img', { description: cut }).count()).toBe(1);
 
-      // The whole page at desktop width: the notice goes as soon as the choice changes, and stays gone.
-      const retired = await picture.elementHandle();
+      // The whole page at desktop width, in an image of its own: the notice goes as soon as the choice changes.
+      const retired = (await picture.elementHandle())!;
       held.add('/renders/whole.webp');
-      await page.getByRole('dialog').getByLabel('Desktop').check();
-      expect(await notice.isVisible()).toBe(false);
-      await expect.poll(() => status.textContent()).toBe('Loading preview…');
+      await screen('Desktop');
+      await loading();
+      expect(await retired.evaluate((img) => img.isConnected)).toBe(false);
+      // A late load or error of the picture it replaced, while this one still loads, says nothing of this one.
+      await retired.evaluate((img) => img.dispatchEvent(new Event('load')));
+      await loading();
+      await retired.evaluate((img) => img.dispatchEvent(new Event('error')));
+      await loading();
       await release('/renders/whole.webp');
       await shows('/renders/whole.webp', null);
       expect(await picture.getAttribute('class')).not.toContain('cut');
       expect(await picture.getAttribute('alt')).toBe('Foundation: the whole Start page of its Business site kit, at desktop width.');
-      // A late load or error of the picture it replaced says nothing of this one.
-      await retired!.evaluate((img) => { img.dispatchEvent(new Event('error')); img.dispatchEvent(new Event('load')); });
-      await shows('/renders/whole.webp', null);
 
-      // Another style, with only a cover on a phone: said to be the first screen alone.
-      await page.locator('#style').selectOption({ label: 'Night' });
-      await shows('/renders/unknown.webp', null);
-      await page.getByRole('dialog').getByLabel('Mobile').check();
-      await shows('/covers/night-phone.webp', 'This preview shows only the first screen.');
-
-      // A picture that fails (the Journal kit's, never loaded before): no notice, and the status says so.
-      broken.add('/covers/journal.webp');
-      await page.locator('#kit').selectOption({ label: 'Journal' });
-      await expect.poll(() => status.textContent()).toBe('This preview is unavailable.');
-      expect(await notice.isVisible()).toBe(false);
-      expect(await picture.isVisible()).toBe(false);
-      await page.locator('#kit').selectOption({ label: 'Business' });
+      // On a phone from style to style: cut, a cover alone, cut again; then the other style's whole page at desktop width.
+      await screen('Mobile');
       await shows('/renders/cut.webp', cut);
+      await page.locator('#style').selectOption({ label: 'Night' });
+      await shows('/covers/night-phone.webp', first);
+      expect(await picture.getAttribute('class')).not.toContain('cut');
+      await page.locator('#style').selectOption({ label: 'Default' });
+      await shows('/renders/cut.webp', cut);
+      await page.locator('#style').selectOption({ label: 'Night' });
+      await screen('Desktop');
+      await shows('/renders/night.webp', null);
 
-      // Closed and opened again on the phone: the cut page's notice comes back with its picture, and only then.
-      await page.keyboard.press('Escape');
-      expect(await notice.isVisible()).toBe(false);
-      await page.getByRole('radio', { name: 'Mobile' }).first().check({ force: true });
-      await page.getByRole('link', { name: 'Preview Foundation' }).click();
+      // Another kit: its Home's cover alone, then on a phone a render that says neither, of which nothing is claimed.
+      await page.locator('#kit').selectOption({ label: 'Journal' });
+      await shows('/covers/journal.webp', first);
+      await screen('Mobile');
+      await shows('/renders/journal-phone.webp', null);
+      expect(await picture.getAttribute('alt')).toBe('Journal on a phone');
+
+      // A picture shown, then failing (another width of it, say): its notice goes with it.
+      await screen('Desktop');
+      await shows('/covers/journal.webp', first);
+      await picture.evaluate((img) => img.dispatchEvent(new Event('error')));
+      expect(await status.textContent()).toBe('This preview is unavailable.');
+      expect(await picture.isHidden()).toBe(true);
+      await silent();
+      // A picture that never arrives.
+      broken.add('/covers/journal-night.webp');
+      await page.locator('#style').selectOption({ label: 'Night' });
+      await expect.poll(() => status.textContent()).toBe('This preview is unavailable.');
+      expect(await picture.isHidden()).toBe(true);
+      await silent();
+
+      // Closed: nothing said, even by a load that arrives afterwards. Opened again on the phone, the cut page's notice
+      // comes back with its picture.
       await page.locator('#kit').selectOption({ label: 'Business' });
+      await screen('Mobile');
+      await shows('/renders/cut.webp', cut);
+      const closed = (await picture.elementHandle())!;
+      await page.keyboard.press('Escape');
+      await expect.poll(() => page.getByRole('dialog').isHidden()).toBe(true);
+      await silent();
+      await closed.evaluate((img) => img.dispatchEvent(new Event('load')));
+      await silent();
+      await page.getByRole('link', { name: 'Preview Foundation' }).click();
       await shows('/renders/cut.webp', cut);
       expect(errors).toEqual([]);
     } finally {
