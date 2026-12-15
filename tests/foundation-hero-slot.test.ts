@@ -222,11 +222,14 @@ describe('the Supporting block in the browser', () => {
     'supporting-project-picture-first',
     'supporting-long-copy-wide-start',
     'supporting-facts-no-image',
+    'supporting-heading-no-image',
     'supporting-project-panorama',
     'supporting-portrait-inverse',
     'supporting-block-alone',
     'photo'
   ];
+  /** The cases whose buttons the block must follow; the others have none. */
+  const WITH_ACTIONS = new Set(CASES.filter((c) => !['supporting-heading-no-image', 'supporting-block-alone', 'photo'].includes(c)));
   let browser: Browser | undefined;
   let rendered: Rendered | undefined;
   const names: string[] = [];
@@ -273,6 +276,8 @@ describe('the Supporting block in the browser', () => {
           inContent: block?.parentElement?.classList.contains('hero__content') ?? null,
           actions: box(document.querySelector('.hero__actions')),
           lead: box(document.querySelector('.hero__lead')),
+          heading: box(document.querySelector('.hero__heading')),
+          figure: box(document.querySelector('.hero__figure')),
           content: box(document.querySelector('.hero__content')),
           // Everything focusable in the hero, in document order, and what of it is the block's.
           focusable: [...document.querySelectorAll('section.hero a[href], section.hero button')].map(text),
@@ -293,7 +298,7 @@ describe('the Supporting block in the browser', () => {
 
   it.each([360, 768, 1280])('places the block in the copy column, after the buttons, at %ipx', async (width) => {
     if (!browser) return;
-    expect(names.sort()).toEqual([...CASES].sort());
+    expect([...names].sort()).toEqual([...CASES].sort());
     for (const name of CASES) {
       const m = await measure(name, width);
       const where = `${name} at ${width}`;
@@ -308,9 +313,20 @@ describe('the Supporting block in the browser', () => {
       // Inside the copy column's width, and below the buttons.
       expect(m.block!.left, where).toBeGreaterThanOrEqual(m.content!.left - 1);
       expect(m.block!.right, where).toBeLessThanOrEqual(m.content!.right + 1);
+      // A case that has buttons still renders them, so the block is held below them rather than the check skipped.
+      expect(!!m.actions, where).toBe(WITH_ACTIONS.has(name));
       if (m.actions) expect(m.block!.top, where).toBeGreaterThanOrEqual(m.actions.bottom);
       // On a pictureless desktop hero the block follows the supporting words on their columns.
       if (name === 'supporting-facts-no-image' && width >= 1024) expect(Math.abs(m.block!.left - m.lead!.left), where).toBeLessThan(2);
+      // With only a title beside it, the block still takes those columns, past the title's end and below it.
+      if (name === 'supporting-heading-no-image') {
+        // A title and a block, nothing else: a lead or a button would turn the grid on without the block's help.
+        expect([!!m.heading, !!m.lead, !!m.actions, !!m.figure], where).toEqual([true, false, false, false]);
+      }
+      if (name === 'supporting-heading-no-image' && width >= 1024) {
+        expect(m.block!.left, where).toBeGreaterThanOrEqual(m.heading!.right - 1);
+        expect(m.block!.top, where).toBeGreaterThanOrEqual(m.heading!.bottom - 1);
+      }
       // Focus reaches the buttons, then what the block links to, as the page reads.
       expect(m.tabbed, where).toEqual(m.focusable);
       if (m.inBlock.length) expect(m.focusable.slice(-m.inBlock.length), where).toEqual(m.inBlock);

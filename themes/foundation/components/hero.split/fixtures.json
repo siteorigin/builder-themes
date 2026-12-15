@@ -1439,6 +1439,38 @@
       ]
     }
   },
+  "supporting-heading-no-image": {
+    "props": {
+      "eyebrow": "Garden design",
+      "heading": "Planting plans for small, shady gardens",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": null,
+        "alt": ""
+      }
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.feature",
+          "props": {
+            "icon": "",
+            "title": "A courtyard behind a terraced house",
+            "headingLevel": "h2",
+            "badge": "Recent project",
+            "description": "Ferns, a climbing hydrangea and a bench in the one corner that gets the afternoon sun.",
+            "linkLabel": "See the courtyard",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/projects/courtyard"
+            }
+          }
+        }
+      ]
+    }
+  },
   "supporting-portrait-inverse": {
     "props": {
       "eyebrow": "Interior design studio",

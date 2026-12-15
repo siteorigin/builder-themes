@@ -520,7 +520,7 @@
 			grid-column: 1 / -1;
 			padding: 0;
 		}
-		.hero__content:where(.hero--grounded *):where(:has(> .hero__heading):has(> .hero__lead, > .hero__actions)) {
+		.hero__content:where(.hero--grounded *):where(:has(> .hero__heading):has(> .hero__lead, > .hero__actions, > .hero__supplement)) {
 			display: grid;
 			grid-template-columns: subgrid;
 			grid-template-rows: auto 1fr auto;
