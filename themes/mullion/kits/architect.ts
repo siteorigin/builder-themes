@@ -7,7 +7,12 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue, entry, entryLink } from './common';
+
+/** The projects whose pictures open pages, which their captions lead to. */
+const MOOR_HOUSE = 'en_mullionmoorhouse';
+const ORCHARD_PAVILION = 'en_mullionorchardpavilion';
+const MEADOW_HOUSE = 'en_mullionmeadowhouse';
 
 const DESCRIPTION = '{siteName} is a two-person architecture practice designing houses, extensions and village buildings. The projects shown are concept studies.';
 
@@ -40,7 +45,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           image: sampleImage('ar-moor-1', 'A long house of near-black brick under a tall square chimney on a snowy moor, one person walking past'),
           frameTitle: '',
           captionTitle: 'Moor House',
-          captionLink: NO_LINK,
+          captionLink: entryLink(MOOR_HOUSE),
           caption: 'Unbuilt study in black brick, 2026'
         }, {
           variant: { width: 'full' },
@@ -149,7 +154,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           image: sampleImage('ar-section', 'An ink cross-section of the Orchard Pavilion in hard rain, the rain stopping at its eaves and two people dry at the table under it'),
           frameTitle: '',
           captionTitle: 'Orchard Pavilion',
-          captionLink: NO_LINK,
+          captionLink: entryLink(ORCHARD_PAVILION),
           caption: 'Section through the table, unbuilt study, 2025'
         }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { phone: { aspectRatio: '6/5' } } } }),
         b.place('hero.centered', {
@@ -211,7 +216,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           secondaryLink: NO_LINK,
           image: sampleImage('ar-moor-5', 'A card model of a long near-black house with its roof lifted off, the rooms inside made in pale wood'),
           captionTitle: 'Moor House',
-          captionLink: NO_LINK,
+          captionLink: entryLink(MOOR_HOUSE),
           caption: 'The resolved model, roof off'
         }, { variant: { width: 'full' } }),
         b.place('features.grid', {
@@ -240,7 +245,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           image: sampleImage('ar-seatbelt', 'A black card model of a house on its contoured base, belted into the passenger seat of a car on a wet day'),
           frameTitle: '',
           captionTitle: 'Moor House',
-          captionLink: NO_LINK,
+          captionLink: entryLink(MOOR_HOUSE),
           caption: 'The study model, belted in for the trip'
         }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } }, frame: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 46%' } } } })
       ]),
@@ -259,6 +264,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             lead: 'On an open site we take a piece of string and four pegs. In an existing house we start at the door you use most.',
             image: sampleImage('ar-site'),
             captionTitle: 'Meadow House',
+            captionLink: entryLink(MEADOW_HOUSE),
             caption: 'Setting out the first rectangle, concept study'
           }, { variant: { width: 'full' }, overrides: { frame: { base: { aspectRatio: '3/1' }, phone: { aspectRatio: '2/1' } } } }),
           b.place('content.checklist', {
@@ -369,7 +375,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         archiveLayout: 'project-index',
         inMenu: true,
         entries: [
-          {
+          entry(MOOR_HOUSE, {
             title: 'Moor House',
             terms: { categories: ['residential'] },
             publishedAt: '2026-02-12',
@@ -389,8 +395,8 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               pictures: shots([['ar-moor-2', 'The door, cut into the wall at the foot of the chimney.']])
             },
             body: 'We pulled the door back into the thickness of the brickwork. There is room to stand out of the wind while you look for a key. Inside, a single line of rooms faces the moor through a long slot in the wall.'
-          },
-          {
+          }),
+          entry(MEADOW_HOUSE, {
             title: 'Meadow House',
             terms: { categories: ['residential'] },
             publishedAt: '2026-10-02',
@@ -410,7 +416,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               pictures: shots([['ar-cat', 'Four o’clock. The cat has already moved.']])
             },
             body: 'We kept the house one room deep so the family can follow the light across it. The roof runs well past the glass, shading the long room when the sun is high.'
-          },
+          }),
           {
             title: 'Courtyard Extension',
             terms: { categories: ['residential'] },
@@ -495,7 +501,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             },
             body: 'The yard has to stay clear for the joiners. We lifted the drawing room above it and put the table directly under the rooflight so that people on either side can work without casting a shadow over the drawings.'
           },
-          {
+          entry(ORCHARD_PAVILION, {
             title: 'Orchard Pavilion',
             terms: { categories: ['community'] },
             publishedAt: '2025-12-04',
@@ -515,7 +521,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               pictures: shots([['ar-orchard-2', 'A pegged joint at the top of a column.']])
             },
             body: 'We drew the table first, then the benches pulled out as far as they would go. That gave us the dry ground we needed for a harvest supper and told us how far to carry the roof past the last oak posts.'
-          }
+          })
         ]
       },
       {

@@ -23,7 +23,9 @@ import { generateProject } from '@generator/index';
 import { entryFile } from '@generator/routes';
 import { entryRoute } from '@shared/collections';
 import { validateState } from '@pipeline/validate';
+import { checkExample, retrieveExamples } from '@agent/examples';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
+import { MULLION_PACK } from '@themes/mullion/index';
 import { loadedRelease } from './helpers/release';
 import { kitStartErrors } from '../shared/kit-health';
 import { instances, kitProblems, layoutProblems, leftovers, pageAt, patternProblems, siteWithPages, strandedIn, variationProblems } from './helpers/theme-checks';
@@ -1115,6 +1117,77 @@ describe("Broadsheet's footer", () => {
     expect(rule('.footer__heading')).toContain('font-size: var(--so-text-label-size');
     expect(rule(':where(.footer__list) :global(.footer__link)')).toContain('color: var(--footer-quiet)');
     expect(rule('.footer__heading')).not.toMatch(/text-transform|eyebrow-(size|tracking)/);
+  });
+});
+
+/**
+ * Mullion's openings name the work they show and lead to its page (#295). A picture, its title and its link stay one
+ * entry as the owner reorders the projects, so nothing on Home can name one work under another's picture.
+ */
+describe("Mullion's opening works", () => {
+  const entriesOf = (s: ProjectState) => Object.values(s.collections).flatMap((c) => Object.values(c.entries).map((entry) => ({ entry, collection: c })));
+  /** Every placement on every page that names a work in its caption, with the link it gives it. */
+  const captions = (s: ProjectState) =>
+    Object.values(s.pages).flatMap((page) =>
+      Object.values(page.nodes).flatMap((n) => {
+        const props = n.kind === 'instance' ? (n as InstanceNode).props : undefined;
+        return typeof props?.captionTitle === 'string' && props.captionTitle ? [{ page, title: props.captionTitle, link: props.captionLink as LinkValue }] : [];
+      })
+    );
+  /** The entries Home's Recent work lists, as the generated page hands them to it. */
+  const recentWork = (files: Map<string, unknown>) => {
+    const json = /\titems=\{(\[.*?\])\}\n/s.exec(String(files.get('src/routes/+page.svelte')))![1];
+    return (JSON.parse(json) as Array<{ id: string; title: string; pageLink: { href: string }; image: { src: string | null } }>).map((i) => ({ id: i.id, title: i.title, href: i.pageLink.href, src: i.image.src }));
+  };
+
+  it.each([
+    ['mullion-photographer', ['Cold Water']],
+    ['mullion-architect', ['Meadow House', 'Moor House', 'Moor House', 'Moor House', 'Orchard Pavilion']],
+    ['mullion-interiors', ['Blue Landing']],
+    ['mullion-artist', ['Long Shore', 'Night Garden I', 'The Greenhouse at Night']]
+  ] as const)('links each work an opening names to that work’s page in %s', (kit, titles) => {
+    const s = createStarterState(kit, 'Harbor Studio', false, 'mullion');
+    const files = generateProject(s);
+    const named = captions(s).filter((c) => entriesOf(s).some(({ entry }) => entry.title === c.title));
+    expect(named.map((c) => c.title).sort(), kit).toEqual([...titles]);
+    for (const { page, title, link } of named) {
+      const found = entriesOf(s).find(({ entry }) => entry.title === title)!;
+      expect(link, `${kit} ${page.route} ${title}`).toEqual({ type: 'entry', target: found.entry.id });
+      const route = entryRoute(found.collection, found.entry)!;
+      const source = String(files.get(`src/routes${page.route}+page.svelte`));
+      expect(source, `${kit} ${page.route}`).toContain(`captionLink={{"href":"${route}"}}`);
+    }
+  });
+
+  it('answers a request for a whole portrait in the opening with an example that fits the Split hero', () => {
+    const s = createStarterState('mullion-photographer', 'Mira Field', false, 'mullion');
+    const asked = retrieveExamples(s, 'Put an upright portrait in the home opening, whole and uncropped, with a long caption and a photo credit');
+    for (const ex of MULLION_PACK.aiProfile.examples ?? []) expect(checkExample(s, ex), ex.id).toEqual([]);
+    expect(asked.map((ex) => ex.id)).toContain('hero-split-whole-portrait');
+  });
+
+  it('keeps each project’s picture, title and link together as Photographer Home’s work is reordered', () => {
+    const s = createStarterState('mullion-photographer', 'Mira Field', true, 'mullion');
+    const before = recentWork(generateProject(s));
+    const ids = Object.values(s.collections.work.entries).map((e) => e.id);
+    const reversed = [...ids].reverse();
+    const r = applyOperations(s, [{ type: 'entry.reorder', collectionId: 'work', entryIds: reversed }]);
+    expect(validateState(r.state).filter((d) => d.severity === 'error')).toEqual([]);
+    const files = generateProject(r.state);
+    const after = recentWork(files);
+    expect(after.map((i) => i.id)).toEqual(reversed.slice(0, 5));
+    // The work the Home opening names is now listed too, and it still leads to the page its caption does.
+    const cold = after.find((i) => i.title === 'Cold Water')!;
+    expect(cold.href).toBe('/work/cold-water/');
+    for (const item of [...before, ...after]) {
+      const entry = r.state.collections.work.entries[item.id];
+      expect(item.title).toBe(entry.title);
+      expect(item.href).toBe(entryRoute(r.state.collections.work, entry));
+      // Each picture is its own entry's, wherever the entry stands.
+      expect(item.src, item.title).toMatch(new RegExp(`^/assets/${entry.featuredImage}\\.`));
+    }
+    // The opening still names Cold Water and leads to it.
+    expect(String(files.get('src/routes/+page.svelte'))).toContain('captionLink={{"href":"/work/cold-water/"}}');
   });
 });
 

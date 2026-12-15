@@ -6,7 +6,10 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue, entry, entryLink } from './common';
+
+/** The project the opening picture comes from, which its caption leads to. */
+const COLD_WATER = 'en_mullioncoldwater';
 
 const DESCRIPTION = '{siteName} photographs people and the places where they work, in natural light on the north coast.';
 
@@ -61,7 +64,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           secondaryLink: NO_LINK,
           image: sampleImage('ph-swim', 'Three older swimmers in red, white and yellow caps floating with their heads together in dark water, all laughing'),
           captionTitle: 'Cold Water',
-          captionLink: NO_LINK,
+          captionLink: entryLink(COLD_WATER),
           caption: 'The harbour swimmers, from the wall, 2025'
         }, {
           variant: { layout: 'cover' },
@@ -516,7 +519,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             body: 'I walk out as far as the mud allows and take a picture looking back. There are days when the whole distance between one season and the next is a few steps.\n\nPrints are made to order on matte cotton paper.'
           },
-          {
+          entry(COLD_WATER, {
             title: 'Cold Water',
             terms: { categories: ['portrait'] },
             publishedAt: '2025-11-22',
@@ -539,7 +542,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               ])
             },
             body: 'From the top of the wall I could hear them laughing all the way up the steps. By the time I got down there, nobody could remember the joke.'
-          },
+          }),
           {
             title: 'Rooftops, October',
             terms: { categories: ['landscape'] },
