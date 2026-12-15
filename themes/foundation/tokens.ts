@@ -76,9 +76,11 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'font.display', label: 'Display font', group: 'font', value: "'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif" },
 
   // Text styles
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.625rem, 1.745rem + 3.91vw, 5.25rem)', lineHeight: '1.04', weight: 530, tracking: '-0.03em' } },
-  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.375rem, 1.79rem + 2.6vw, 4rem)', lineHeight: '1.06', weight: 530, tracking: '-0.026em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2rem, 1.61rem + 1.74vw, 3.125rem)', lineHeight: '1.1', weight: 530, tracking: '-0.02em' } },
+  // REVIEW.md D4: one factor, two thirds, from a page's opening (text.display, 72 px from 1280) to its section headings
+  // (text.h2, 48); text.h1 is the step between, for an opening that shares its row or carries a long line.
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.718rem + 3.478vw, 4.5rem)', lineHeight: '1.04', weight: 530, tracking: '-0.03em' } },
+  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.712rem + 2.391vw, 3.625rem)', lineHeight: '1.06', weight: 530, tracking: '-0.026em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.875rem, 1.435rem + 1.957vw, 3rem)', lineHeight: '1.1', weight: 530, tracking: '-0.02em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: '1.4375rem', lineHeight: '1.25', weight: 560, tracking: '-0.015em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
   // font, leading, spacing and case are the surrounding text's until a site sets its own.

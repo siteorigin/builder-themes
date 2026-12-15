@@ -466,7 +466,7 @@
 	}
 	@container showcase-intro (max-width: 26rem) {
 		.hero__heading {
-			font-size: var(--so-text-h2-size);
+			font-size: var(--so-text-h1-size);
 			line-height: var(--so-text-h2-line-height);
 		}
 	}

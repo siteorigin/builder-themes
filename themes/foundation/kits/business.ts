@@ -18,7 +18,7 @@ const MODEL_FIRST = {
   // The card edge shows above and below the room, so it can't be taken for a real one. A phone holds the whole model, wall to wall, and the fingers in it.
   media: { base: { objectPosition: '50% 64%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '24% 50%' } },
   // One line as wide as the model above it; a longer one wraps at the same size.
-  heading: { base: { textStyle: tok('text.display'), maxWidth: '100%', fontSize: 'clamp(2.5rem, 6.6vw, 5.5rem)', lineHeight: '1.02' }, phone: { fontSize: 'clamp(2.125rem, 10vw, 2.75rem)', lineHeight: '1.06' } },
+  heading: { base: { textStyle: tok('text.display'), maxWidth: '100%' } },
   lead: { base: { maxWidth: '40em' } }
 };
 
@@ -34,7 +34,7 @@ const closing = (b: ContentBuilder, heading: string, lead: string, label: string
     variant: { layout: 'start', tone: 'muted' },
     overrides: {
       panel: { base: { background: tok('color.mat-soft') } },
-      heading: { base: { textStyle: tok('text.display') } },
+      heading: { base: { textStyle: tok('text.h2') } },
       lead: { base: { color: tok('color.text') } }
     }
   });
@@ -93,7 +93,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
             b.image('corner-before', sampleImage('corner-square'), { name: 'Before', styles: { base: PLAIN_PICTURE, phone: { aspectRatio: '1/1', objectPosition: '85% 50%' } } }),
             b.image('corner-after', sampleImage('corner-round'), { name: 'After', styles: { base: PLAIN_PICTURE, phone: { aspectRatio: '1/1', objectPosition: '80% 50%' } } }),
             b.text('before-words', 'p', 'This corner would have caught your hip every time you went to the sink.', { name: 'What was wrong', styles: { base: { textStyle: tok('text.lead'), maxWidth: '20em', alignSelf: 'start' }, phone: { fontSize: '1rem', lineHeight: '1.5' } } }),
-            b.text('after-words', 'h2', 'So we cut it off', { name: 'What we did', styles: { base: { textStyle: tok('text.display'), alignSelf: 'start' }, phone: { textStyle: tok('text.h2') } } })
+            b.text('after-words', 'h2', 'So we cut it off', { name: 'What we did', styles: { base: { textStyle: tok('text.h2'), alignSelf: 'start' } } })
           ])
         ]),
         // And the curve, built: the finished kitchen across the window.
@@ -107,7 +107,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         }, { variant: { frame: 'edge' }, anchor: 'work', overrides: {
           // D1 Rhythm: on the same ground as the corner above, the two share one section space, the corner's.
           root: { base: { paddingBlockStart: '0px' } },
-          heading: { base: { textStyle: tok('text.h1') } },
+          heading: { base: { textStyle: tok('text.h2') } },
           media: { base: { objectPosition: '50% 60%' }, phone: { aspectRatio: '1/1', objectPosition: '70% 50%' } }
         } }),
         // What can be bought, in the order a project takes it, each with its price.
@@ -246,7 +246,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'inverse' }, overrides: { heading: { base: { maxWidth: '14em' } }, grid: { base: { 'var:featuredShare': 6 } }, frame: { base: { background: 'transparent', border: '0px solid transparent', shadow: 'none', paddingBlock: '0px', paddingInline: '0px' } }, image: { base: { aspectRatio: '4/3' } }, caption: { base: { textStyle: tok('text.lead') } } } }),
         b.el('first-table', 'section', { name: 'How it began', styles: { base: { paddingBlock: tok('space.section') }, phone: { paddingBlock: tok('space.2xl') } } }, [
           b.el('first-table-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg') } } }, [
-            b.text('first-table-title', 'h2', 'Our first table was four feet wide', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '12em' } } }),
+            b.text('first-table-title', 'h2', 'Our first table was four feet wide', { name: 'Heading', styles: { base: { textStyle: tok('text.h2'), maxWidth: '12em' } } }),
             b.rich('first-table-text', [
               'Everyone had to fit round it. There are three of us now, in a workroom on Harbor Lane, and we still sit down together.',
               'The builder joins us early. A wall is easy to move while it is made of card.',
@@ -257,7 +257,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         // The same strip of card, whole this time, from one side of the page to the other.
         b.el('whole-strip', 'section', { name: 'Invitation', styles: { base: { background: tok('color.mat-soft'), color: tok('color.text'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
           b.el('whole-strip-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md'), align: 'start' } } }, [
-            b.text('try-title', 'h2', 'What would you try in card?', { name: 'Heading', styles: { base: { textStyle: tok('text.display') } } }),
+            b.text('try-title', 'h2', 'What would you try in card?', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
             b.text('try-text', 'p', 'The first call takes fifteen minutes and is free. A two-hour visit costs a fixed $350.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', paddingBlockEnd: tok('space.sm') } } }),
             b.link('try-button', pageLink('contact'), 'Arrange a call', 'primary', { name: 'Button' })
           ])
@@ -315,7 +315,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
                 phone: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl') }
               },
               container: { base: { rowGap: tok('space.xl') } },
-              heading: { base: { textStyle: tok('text.display'), maxWidth: '7em' } },
+              heading: { base: { textStyle: tok('text.h2'), maxWidth: '10em' } },
               lead: { base: { color: tok('color.text'), maxWidth: '28em' } }
             }
           }),
@@ -344,6 +344,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           image: sampleImage('bring'),
           caption: ''
         }, { variant: { frame: 'edge' }, overrides: {
+          heading: { base: { textStyle: tok('text.h2') } },
           root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.2xl') } },
           media: { base: { objectPosition: '50% 30%' } }
         } }),
