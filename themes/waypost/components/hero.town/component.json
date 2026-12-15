@@ -115,6 +115,18 @@
 					"label": "Price or status",
 					"default": ""
 				},
+				"status": {
+					"type": "string",
+					"label": "Status",
+					"default": "",
+					"description": "Such as Under offer. Shown in place of the price when Show the status is on."
+				},
+				"showStatus": {
+					"type": "boolean",
+					"label": "Show the status",
+					"default": false,
+					"description": "Show the status in place of the price, so a list connected to a collection can keep each home's price and status in one place."
+				},
 				"link": {
 					"type": "link",
 					"label": "Link",
@@ -195,6 +207,7 @@
 		"secondaryLabel",
 		"homes.name",
 		"homes.price",
+		"homes.status",
 		"awayLabel",
 		"note",
 		"image"
@@ -260,6 +273,20 @@
 									"tag": "span",
 									"text": {
 										"$item": "price"
+									},
+									"unless": {
+										"$item": "showStatus"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "status",
+									"tag": "span",
+									"text": {
+										"$item": "status"
+									},
+									"when": {
+										"$item": "showStatus"
 									}
 								}
 							]

@@ -4,6 +4,11 @@
  * drawing keeps its own name, area, enlarged details, full-size view and download, on Waypost's site and on another
  * theme's.
  *
+ * Harbour & Hill after the owner edit #338 names: a property's asking price is its entry's Price line, and every page
+ * that quotes it reads it from there: the homes standing on the town on Home, the Properties list and the property's
+ * own page. The map keeps each home's place on the picture and its link, and a home can show its status (Under offer)
+ * in place of its price.
+ *
  * Every edit goes through Studio's operations and the project is reloaded from its saved JSON before it is drawn. Each
  * check reads one drawing's own markup (its paper, panel or row), so a name, file or detail that moved to another
  * drawing fails it.
@@ -12,10 +17,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { renderSitePages } from '@builder-scripts/packs/previews';
 import { generateProject } from '@generator/index';
+import { entryFile } from '@generator/routes';
 import { applyOperations } from '@pipeline/apply';
 import { validateState } from '@pipeline/validate';
 import type { EditOperation } from '@shared/ops';
-import type { ProjectState } from '@shared/types';
+import type { InstanceNode, ProjectState } from '@shared/types';
+import { entryRoute } from '@shared/collections';
 import { THEMES } from '@themes/index';
 import { packOf } from '../shared/release';
 import { componentProject, renderCases, starterProject, type Case } from '../scripts/capture-project';
@@ -378,5 +385,74 @@ describe('a new download row', () => {
     };
     expect(await formats(added)).toMatchObject({ 'Site plan': null });
     expect(await formats(named)).toMatchObject({ 'Site plan': 'ZIP' });
+  });
+});
+
+describe('Harbour & Hill’s asking prices', () => {
+  const site = () => starterProject('waypost', 'harbour-hill').state;
+  const propertiesOf = (s: ProjectState) => Object.values(s.collections).find((c) => c.settings.name === 'Properties')!;
+  const titled = (s: ProjectState, title: string) => Object.values(propertiesOf(s).entries).find((e) => e.title === title)!;
+  const update = (s: ProjectState, entryId: string, values: Record<string, unknown>): EditOperation => ({ type: 'entry.update', collectionId: propertiesOf(s).settings.id, entryId, values });
+  const homePage = (s: ProjectState) => String(generateProject(s).get('src/routes/+page.svelte'));
+  /** One entry's row in a page's list data, the one that shows its title: from its ID to the next row's. */
+  function rowOf(page: string, entryId: string, title: string): string {
+    const rows = page.split('{"id":"').filter((row) => row.startsWith(`${entryId}",`) && row.includes(JSON.stringify(title)));
+    expect(rows, title).toHaveLength(1);
+    return rows[0];
+  }
+
+  it('stand the homes on the town from the Properties collection, each in its place, with its link', () => {
+    const s = site();
+    expect(errors(s)).toEqual([]);
+    const town = Object.values(s.pages[s.site.homePageId].nodes).find((n) => (n as InstanceNode).definitionId?.endsWith('hero.town')) as InstanceNode;
+    expect(Object.keys(town.listSources ?? {})).toEqual(['homes']);
+    const home = homePage(s);
+    const placed = [
+      ['Quay Cottage', '£395,000', 40.4, 61, false, '/properties/quay-cottage/'],
+      ['Harbour Apartment', 'Under offer', 64, 57, false, '/properties/harbour-apartment/'],
+      ['Hillside Villa', '£925,000', 74, 37, false, '/properties/hillside-villa/'],
+      ['Orchard House', '£780,000', 87, 24.5, false, '/properties/orchard-house/'],
+      ['Mill House', '£1,150,000', 0, 0, true, '/properties/mill-house/']
+    ] as const;
+    // In this order: the homes on the picture from left to right, then the one named under it.
+    const order = placed.map(([title]) => home.indexOf(`{"id":"${titled(s, title).id}",`));
+    expect(order.every((at, i) => at >= 0 && (i === 0 || at > order[i - 1]))).toBe(true);
+    for (const [title, label, across, down, away, href] of placed) {
+      const row = rowOf(home, titled(s, title).id, title);
+      expect(row, title).toContain(JSON.stringify(label));
+      if (!away) expect(row, title).toContain(`"across":${across},"down":${down}`);
+      expect(row, title).toContain(`"away":${away}`);
+      expect(row, title).toContain(`"link":{"href":"${href}"}`);
+    }
+    // The sold home stays on the Properties page and is not stood on the town.
+    expect(home).not.toContain(JSON.stringify(titled(s, 'Chapel Row').id));
+  });
+
+  it('quote a changed asking price on Home, the Properties list and the property’s page, and the old one nowhere', () => {
+    const s = site();
+    const quay = titled(s, 'Quay Cottage');
+    const before = String(quay.values!.price);
+    expect(before).toBe('£395,000');
+    const changed = edit(s, [update(s, quay.id, { price: 'Guide price £410,000' })]);
+    expect(errors(changed)).toEqual([]);
+    const after = generateProject(changed);
+    const home = String(after.get('src/routes/+page.svelte'));
+    const list = String(after.get('src/routes/properties/+page.svelte'));
+    const page = String(after.get(entryFile(entryRoute(propertiesOf(changed), propertiesOf(changed).entries[quay.id])!)));
+    for (const [where, text] of [['Home', rowOf(home, quay.id, quay.title)], ['Properties', rowOf(list, quay.id, quay.title)], ['its page', page]]) {
+      expect(text, where).toContain('£410,000');
+      expect(text, where).not.toContain(before);
+    }
+  });
+
+  it('show a home’s status in place of its price while its entry asks for it, and its price once it no longer does', () => {
+    const s = site();
+    const flat = titled(s, 'Harbour Apartment');
+    expect(rowOf(homePage(s), flat.id, flat.title)).toContain('"status":"Under offer","showStatus":true');
+    const available = edit(s, [update(s, flat.id, { status: 'Available', showStatusOnMap: false })]);
+    expect(errors(available)).toEqual([]);
+    const row = rowOf(homePage(available), flat.id, flat.title);
+    expect(row).toContain(`"price":${JSON.stringify(flat.values!.price)}`);
+    expect(row).toContain('"showStatus":false');
   });
 });
