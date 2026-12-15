@@ -210,9 +210,11 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           image: { assetId: null, alt: '' },
           caption: ''
         }),
+        // The plans above compare the homes by size and shape; this list compares what each has and leads to each home's
+        // page. On a phone each picture stands beside its name, so two homes can be read at once.
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'Apartments over the water, a townhouse with a garden terrace and a penthouse with a roof terrace. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside' }, { variant: { tone: 'muted', layout: 'rows' } }),
+          b.place('listing.cards', { eyebrow: 'Homes', heading: 'Compare the homes', headingLevel: 'h2', lead: 'Bedrooms, floor area and outside space, side by side. Open any home for its plan. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', phonePicture: 'beside' }, { variant: { tone: 'muted', layout: 'rows' } }),
           'homes'
         ),
         // The scheme is told by its drawing, at the drawing's own ratio: the plan's thin lines are this kit's place cue.

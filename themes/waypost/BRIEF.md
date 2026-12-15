@@ -88,7 +88,7 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   a serif price with its basis and a visible cue; one link per entry. `column` stands each entry's facts, price
   and cue on the key colour, unbroken down the end of the page. Cards on the home bands; on the index pages a
   ruled row per entry led by a large picture, with the facts in one band along the picture's foot, so each still reads
-  down its column. On a phone the picture runs the full width. Without links it shows rooms or areas. A Home list that shows some of a collection ends on a link to the rest.
+  down its column. On a phone the picture runs the full width by default; a list compared on the way to an enquiry (Alder House's and Stonewater's Home lists) sets it beside the name instead (`phonePicture: beside`), with the facts and price under both, and a plan still runs the full width. Without links it shows rooms or areas. A Home list that shows some of a collection ends on a link to the rest.
 - `features`, `content`: groups of ruled amenity lists; a rail beside a reading column; a place story with a 4:3 picture;
   numbered steps on one rule; alternating, bento and tabs stay in the same ruled language.
 - `trip`, `place`, `area`: an itinerary on a time rail; arrival text on a solid panel, beside its picture or stepped over it; nearby places with distances at the

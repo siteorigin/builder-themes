@@ -17,6 +17,10 @@
 	 * (`imageLabel`) sits on its end corner in a card and under the picture, as a caption, in a row.
 	 *
 	 * A list with no entries, introduction or action keeps a dashed place to click in Edit.
+	 *
+	 * A list compared on the way to something else (a Home page's rooms or homes) can be set closer on a phone
+	 * (`phonePicture`: `beside`): each entry's picture stands smaller beside its name, with the facts and the price under
+	 * both. A plan is still drawn across the entry, and on a phone a picture's label stands under the picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -43,6 +47,7 @@
 		factLabel4 = '',
 		leadWith = 'picture',
 		firstEntry = 'same',
+		phonePicture = 'full',
 		items,
 		variant_layout = 'grid',
 		variant_tone = 'default',
@@ -57,6 +62,8 @@
 	} = $props();
 
 	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	/** Entries set closer on a phone, their picture beside the name; the colour column keeps its own arrangement. */
+	const beside = $derived(phonePicture === 'beside' && variant_layout !== 'column');
 	const caption = $derived(variant_layout === 'rows' || labelBelow || (imageLabel ?? '').length > 28);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** An entry needs a title; the rest of its ledger is left out when empty. */
@@ -234,6 +241,7 @@
 									kind === 'closed' && 'listing__item--closed',
 									plan && 'listing__item--plan',
 									noted && 'listing__item--noted',
+									beside && !plan && 'listing__item--beside',
 									count === 1 && 'listing__item--alone',
 									count % 3 === 2 && card < 2 && 'listing__item--pair',
 									count > 1 && count % 2 === 1 && card === count - 1 && 'listing__item--last',
@@ -1492,6 +1500,95 @@
 		}
 		.listing__fact:where(:not(:first-child)) {
 			border-block-start: 1px solid var(--listing-rule);
+		}
+	}
+	/*
+	 * Beside the name, on a phone: the picture takes two fifths of the entry, at a squarer crop, beside its status, kind,
+	 * name and summary; the facts and the price with its cue run under both. The picture's label stands under it, and the
+	 * status above the name.
+	 */
+	@media (max-width: 767.98px) {
+		.listing__item:where(.listing__item--beside) {
+			display: block;
+			grid-row: auto;
+		}
+		:where(.listing__item--beside) :global(.listing__card) {
+			display: grid;
+			grid-row: auto;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-md)) * 2 / 5 * var(--listing-picture-scale) / 100)) minmax(0, 1fr);
+			grid-template-rows: auto;
+			grid-template-areas: 'media body' 'facts facts' 'foot foot';
+			column-gap: var(--so-space-md);
+			align-items: start;
+		}
+		/* Whichever is taller, the picture with its label or the words, holds the facts off by the same space. */
+		.listing__media:where(.listing__item--beside *) {
+			grid-area: media;
+			aspect-ratio: 1;
+			margin-block-end: var(--so-space-md);
+		}
+		/*
+		 * A label stands under the small picture rather than over it. A label that sits on the picture's corner from a
+		 * tablet up gets there by laying the picture itself out at the frame's ratio (the square, or the one the Picture
+		 * frame is given), so the entry's markup is the same at every width; the frame keeps that ratio and grows to hold
+		 * the label. A <picture> lays out no box of its own, so the ratio is passed through it.
+		 */
+		.listing__media:where(.listing__item--beside *):where(:has(> .listing__image-label)) {
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-xs);
+			background: none;
+		}
+		.listing__media:where(.listing__item--beside .listing__media--labelled) {
+			aspect-ratio: auto;
+		}
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(picture),
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(.listing__image),
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(picture > .listing__image) {
+			aspect-ratio: inherit;
+		}
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(.listing__image),
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(picture > .listing__image) {
+			position: static;
+			flex: none;
+			height: auto;
+			background: color-mix(in srgb, currentColor 7%, transparent);
+		}
+		.listing__image-label:where(.listing__item--beside *) {
+			position: static;
+			max-width: 100%;
+			padding: 0;
+			background: none;
+			color: var(--listing-muted);
+			font-size: var(--so-text-eyebrow-size);
+			text-wrap: balance;
+		}
+		.listing__crop:where(.listing__item--beside *) {
+			aspect-ratio: 1;
+		}
+		.listing__body:where(.listing__item--beside *) {
+			grid-area: body;
+			padding-block: 0 var(--so-space-md);
+		}
+		.listing__status:where(.listing__item--beside *) {
+			position: static;
+			align-self: flex-start;
+			max-width: 100%;
+			padding: 0;
+			background: none;
+			color: currentColor;
+		}
+		.listing__facts:where(.listing__item--beside *) {
+			grid-area: facts;
+		}
+		.listing__foot:where(.listing__item--beside *) {
+			grid-area: foot;
+			flex-flow: row wrap;
+			align-items: center;
+		}
+		.listing__cue:where(.listing__item--beside *) {
+			align-self: center;
+			margin-inline-start: 0;
 		}
 	}
 </style>

@@ -152,7 +152,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'inside' }, overrides: { image: { base: { objectPosition: '80% 50%' } } } }),
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'From a small double in the old gatehouse to a two-room suite under the beams. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { tone: 'muted' } }),
+          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'From a small double in the old gatehouse to a two-room suite under the beams. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size', phonePicture: 'beside' }, { variant: { tone: 'muted' } }),
           'rooms'
         ),
         // The whole front, from its chimneys to the door and the lawn, with nothing stepped over it.
