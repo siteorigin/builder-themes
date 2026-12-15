@@ -198,7 +198,6 @@
 							{@const showCue = linked && has(cardCue)}
 							{@const labelled = !plan && has(item.image) && has(imageLabel)}
 							{@const below = labelled && caption}
-							{@const framed = below || (labelled && beside)}
 							{@const noted = statusByTitle || labelled || (item.status ?? '').length > 24}
 							{@const description = [kind && `${ref}-status`, has(item.price) && `${ref}-price`, has(item.price) && has(item.priceNote) && `${ref}-price-note`].filter(Boolean).join(' ')}
 							{#if opening && i === 0}
@@ -253,14 +252,13 @@
 										'listing__media',
 										plan && 'listing__media--plan',
 										below && 'listing__media--labelled',
-										framed && !below && 'listing__media--framed',
-										!framed && so_o?.media,
-										!framed && so_oi?.[item.id]?.media
+										!below && so_o?.media,
+										!below && so_oi?.[item.id]?.media
 									]}>
 										{#if plan}
 											<SoImage image={item.plan} sizes="(min-width: 768px) 40vw, 100vw" class={['listing__plan', so_o?.plan, so_oi?.[item.id]?.plan]} />
 										{:else if has(item.image)}
-											{#if framed}
+											{#if below}
 												<div class={['listing__crop', so_o?.media, so_oi?.[item.id]?.media]}>
 													<SoImage image={item.image} sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
 												</div>
@@ -536,14 +534,6 @@
 	.listing__crop {
 		position: relative;
 		aspect-ratio: 3 / 2;
-	}
-	/*
-	 * A labelled picture set beside the name on a phone has its own frame inside the entry's, so its label can stand on the
-	 * picture's corner from a tablet up and under it on a phone.
-	 */
-	.listing__media:where(.listing__media--framed) {
-		aspect-ratio: auto;
-		background: none;
 	}
 	:where(.listing__crop) :global(.listing__image) {
 		background: color-mix(in srgb, currentColor 7%, transparent);
@@ -1537,11 +1527,24 @@
 			aspect-ratio: 1;
 			margin-block-end: var(--so-space-md);
 		}
-		.listing__media:where(.listing__item--beside :is(.listing__media--labelled, .listing__media--framed)) {
+		/*
+		 * A label stands under the small picture rather than over it. A label that sits on the picture's corner from a
+		 * tablet up is moved there by laying the picture itself out at the square crop, so the entry's markup is the same
+		 * at every width.
+		 */
+		.listing__media:where(.listing__item--beside *):where(:has(> .listing__image-label)) {
 			display: flex;
 			flex-direction: column;
 			gap: var(--so-space-xs);
 			aspect-ratio: auto;
+			background: none;
+		}
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(.listing__image),
+		:where(.listing__item--beside .listing__media:has(> .listing__image-label)) > :global(picture > .listing__image) {
+			position: static;
+			height: auto;
+			aspect-ratio: 1;
+			background: color-mix(in srgb, currentColor 7%, transparent);
 		}
 		.listing__image-label:where(.listing__item--beside *) {
 			position: static;

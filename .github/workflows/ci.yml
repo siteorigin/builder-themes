@@ -69,6 +69,10 @@ jobs:
       - name: Solway opening on a phone in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: BETWEEN_PHONE_REQUIRE_BROWSER=1 npx vitest run tests/solway-between-phone.test.ts
+      # Waypost's listing set closer on a phone (tests/waypost-listing-phone.test.ts), in the same headless shell.
+      - name: Waypost phone listing in Chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: WAYPOST_LISTING_REQUIRE_BROWSER=1 npx vitest run tests/waypost-listing-phone.test.ts
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast

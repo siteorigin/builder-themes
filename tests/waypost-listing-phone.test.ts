@@ -3,12 +3,14 @@
  * beside its name, and its facts and price run under both, so a Home page's rooms or homes can be compared without
  * losing the ones above. A plan is still drawn across the entry, and a picture's label stands under its picture on a
  * phone and on its corner from a tablet up, as without the setting. The fixtures are server-rendered and laid out in
- * Chromium, where the browser tests are skipped if it is not installed (PR CI).
+ * Chromium. Without Chromium the layout tests are skipped, unless `WAYPOST_LISTING_REQUIRE_BROWSER=1` (pull request
+ * CI, which installs it in a later step) makes that a failure.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser, Page } from 'playwright';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { THEMES } from '@themes/index';
+import { WAYPOST_PACK } from '@themes/waypost/index';
 import { packOf } from '../shared/release';
 import { componentProject, renderCases, type Rendered } from '../scripts/capture-project';
 
@@ -16,7 +18,7 @@ const root = process.cwd();
 const ORIGIN = 'http://waypost-listing.local';
 const previous = listThemes();
 const waypost = packOf(THEMES.find((t) => t.id === 'waypost')!, root).pack;
-const FIXTURES = ['phone-beside', 'phone-beside-rows', 'phone-beside-labelled', 'phone-beside-plans', 'rooms-three'];
+const FIXTURES = ['phone-beside', 'phone-beside-rows', 'phone-beside-labelled', 'phone-beside-plans', 'phone-beside-edge', 'rooms-three'];
 
 let browser: Browser | undefined;
 let rendered: Rendered | undefined;
@@ -29,7 +31,7 @@ beforeAll(async () => {
     browser = await chromium.launch();
   } catch (err) {
     // PR CI runs without `npx playwright install chromium`: the browser tests are skipped there.
-    if (!String(err).includes("Executable doesn't exist")) throw err;
+    if (!String(err).includes("Executable doesn't exist") || process.env.WAYPOST_LISTING_REQUIRE_BROWSER) throw err;
     return;
   }
   const project = componentProject(root, waypost, 'waypost', 'listing.cards', { only: FIXTURES });
@@ -44,7 +46,7 @@ afterAll(async () => {
 });
 
 type Box = { top: number; bottom: number; left: number; right: number; width: number };
-type Entry = { beside: boolean; card: Box; media: Box; body: Box; facts: Box; foot: Box; crop: Box | null; label: Box | null };
+type Entry = { beside: boolean; plan: boolean; picture: Box | null; card: Box; media: Box; body: Box; facts: Box; foot: Box; label: Box | null };
 
 /** Each entry's boxes, laid out at this width. */
 async function entries(name: string, width: number): Promise<Entry[]> {
@@ -67,12 +69,13 @@ async function entries(name: string, width: number): Promise<Entry[]> {
         };
         return {
           beside: item.classList.contains('listing__item--beside'),
+          plan: !!item.querySelector('.listing__plan'),
+          picture: box('.listing__image'),
           card: box('.listing__card')!,
           media: box('.listing__media')!,
           body: box('.listing__body')!,
           facts: box('.listing__facts')!,
           foot: box('.listing__foot')!,
-          crop: box('.listing__crop'),
           label: box('.listing__image-label')
         };
       })
@@ -83,10 +86,17 @@ async function entries(name: string, width: number): Promise<Entry[]> {
 }
 
 describe('a Waypost listing set closer on a phone', () => {
-  it.each(['phone-beside', 'phone-beside-rows', 'phone-beside-labelled'])('%s: at 360 px each picture stands beside its words, with the facts and price under both', async (name, ctx) => {
+  it.each([
+    ['phone-beside', false],
+    ['phone-beside-rows', true],
+    ['phone-beside-labelled', true],
+    ['phone-beside-edge', false]
+  ])('%s: at 360 px each picture stands beside its words, with the facts and price under both', async (name, labelled, ctx) => {
     if (!rendered) return ctx.skip();
     const list = await entries(name, 360);
     expect(list.length).toBeGreaterThan(1);
+    // The edge cases: a long name, and an entry with no picture, drawn in the same small frame.
+    if (name === 'phone-beside-edge') expect(list.some((e) => !e.picture)).toBe(true);
     for (const e of list) {
       expect(e.beside).toBe(true);
       expect(e.media.right).toBeLessThanOrEqual(e.body.left);
@@ -95,18 +105,31 @@ describe('a Waypost listing set closer on a phone', () => {
       expect(e.facts.top).toBeGreaterThanOrEqual(Math.max(e.media.bottom, e.body.bottom) - 1);
       expect(e.facts.width).toBeCloseTo(e.card.width, 0);
       expect(e.foot.top).toBeGreaterThanOrEqual(e.facts.bottom - 1);
-      // A label stands under its picture, never over the small frame.
-      if (e.label && e.crop) expect(e.label.top).toBeGreaterThanOrEqual(e.crop.bottom - 1);
+      // The picture is the square frame, and a label stands under it, never over it.
+      if (e.picture) {
+        expect(e.picture.width).toBeCloseTo(e.media.width, 0);
+        expect(e.picture.bottom - e.picture.top).toBeCloseTo(e.picture.width, 0);
+      }
+      if (labelled) {
+        expect(e.label).not.toBeNull();
+        expect(e.label!.top).toBeGreaterThanOrEqual(e.picture!.bottom - 1);
+        expect(e.label!.bottom).toBeLessThanOrEqual(e.media.bottom + 1);
+      } else expect(e.label).toBeNull();
     }
   });
 
   it('a plan is still drawn across the entry, and a picture beside it in the same list is set closer', async (ctx) => {
     if (!rendered) return ctx.skip();
     const list = await entries('phone-beside-plans', 360);
-    const plans = list.filter((e) => !e.beside);
+    const plans = list.filter((e) => e.plan);
     expect(plans.length).toBeGreaterThan(0);
-    expect(list.some((e) => e.beside)).toBe(true);
+    expect(plans.length).toBeLessThan(list.length);
+    for (const e of list.filter((e) => !e.plan)) {
+      expect(e.beside).toBe(true);
+      expect(e.media.right).toBeLessThanOrEqual(e.body.left);
+    }
     for (const e of plans) {
+      expect(e.beside).toBe(false);
       expect(e.media.width).toBeCloseTo(e.card.width, 0);
       expect(e.body.top).toBeGreaterThanOrEqual(e.media.bottom - 1);
     }
@@ -122,9 +145,27 @@ describe('a Waypost listing set closer on a phone', () => {
         expect(e.media.bottom - e.media.top).toBeCloseTo(plain[i].media.bottom - plain[i].media.top, 0);
         expect(e.body.top - e.card.top).toBeCloseTo(plain[i].body.top - plain[i].card.top, 0);
         expect(e.body.left - e.card.left).toBeCloseTo(plain[i].body.left - plain[i].card.left, 0);
-        expect(e.label!.bottom).toBeCloseTo(e.crop!.bottom, 0);
-        expect(e.label!.top).toBeGreaterThan(e.crop!.top);
+        expect(e.label!.bottom).toBeCloseTo(e.picture!.bottom, 0);
+        expect(e.label!.top).toBeGreaterThan(e.picture!.top);
+        expect(e.label!.right).toBeCloseTo(plain[i].picture!.right, 0);
       });
     }
+  });
+});
+
+describe('the Home pages set closer on a phone', () => {
+  /** A kit's Home listing: its placement's props. */
+  const homeListing = (kit: string) =>
+    Object.values((WAYPOST_PACK.siteKits?.find((k) => k.id === kit)?.pages.find((p) => p.key === 'home')?.tree as { nodes?: Record<string, { componentId?: string; props?: Record<string, unknown> }> })?.nodes ?? {}).find(
+      (n) => n.componentId === 'listing.cards'
+    )?.props;
+
+  it.each([
+    ['alder-house', { factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }],
+    ['stonewater', { factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', imageLabel: 'Illustrative rendering' }]
+  ])('%s: the Home list puts each picture beside its name and keeps its facts and disclosures', (kit, kept) => {
+    const props = homeListing(kit);
+    expect(props).toMatchObject({ phonePicture: 'beside', ...kept });
+    expect(props?.showSummary ?? true).toBe(true);
   });
 });
