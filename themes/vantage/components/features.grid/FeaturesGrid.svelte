@@ -12,6 +12,7 @@
 		items = [],
 		routeView = 'all',
 		referenceLabel = '',
+		showRates = false,
 		relatedSlug = '',
 		visual = 'default',
 		imageShape = 'default',
@@ -55,7 +56,8 @@
 	const references = (item) => has(referenceLabel) && !profile
 		? item.related?.flatMap((block) => block.spans ?? []).filter((span) => span.link?.href && has(span.text)) ?? [] : [];
 	const described = (item) => references(item).length > 0 || has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing));
-	const promoted = (item) => (variant_layout === 'default' || variant_layout === 'ledger') && !described(item) && has(item.note);
+	const programme = (item) => directory && (has(item.duration) || has(item.fee) || has(referenceLabel) || !!profile);
+	const promoted = (item) => directory && !programme(item) && !has(item.fact) && !described(item) && has(item.note);
 	// Title-only shortcuts share a line. Adding any detail brings back the full cards.
 	const shortcuts = $derived(variant_layout === 'three-columns' && visual === 'none' && !hasIntro &&
 		items?.every((item) => has(item.title) && !has(item.kicker) && !has(item.note) && !has(item.fact) && !has(item.fee) && !has(item.duration) && !described(item)));
@@ -68,7 +70,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
+	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	hidden={!so_editing && !hasRows && (!hasIntro || !!profile)}
 >
@@ -112,19 +114,26 @@
 				{/if}
 				{#each items as item, i (item.id)}
 					{#if inList(item) && (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || has(item.fee) || has(item.duration) || references(item).length || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
-						<li class={['features__card', has(item.kicker) && 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
+						<li class={['features__card', programme(item) ? 'features__card--session' : item.title?.length > 32 && 'features__card--long', has(item.kicker) && 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
 							<div class="features__name">
 								{#if has(item.kicker)}<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>{/if}
 								{#if has(item.title)}
 									<svelte:element this={itemHeading} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if titleLinked(item)}<SoLink link={item.link} appearance="plain" class="features__title-link" data-so-text={so_text?.('items.title', item.id)}>{item.title}</SoLink>{:else}<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>{/if}</svelte:element>
 								{/if}
-								{#if has(item.fact)}<p data-so-text={so_text?.('items.fact', item.id)} class="features__note features__note--fact">{item.fact}</p>{/if}
-								{#if has(item.note) && !promoted(item)}<p data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</p>{/if}
-								{#if has(item.duration) || has(item.fee)}
-									<p class="features__terms">
-										{#if has(item.duration)}<span data-so-text={so_text?.('items.duration', item.id)}>{item.duration}</span>{/if}
-										{#if has(item.fee)}<strong data-so-text={so_text?.('items.fee', item.id)}>{item.fee}</strong>{/if}
-									</p>
+								{#if programme(item) && has(item.fact)}
+									<p data-so-text={so_text?.('items.fact', item.id)} class="features__date">{item.fact}</p>
+								{/if}
+								{#if (!programme(item) && has(item.fact)) || (has(item.note) && !promoted(item)) || has(item.duration) || has(item.fee)}
+									<div class="features__meta">
+										{#if !programme(item) && has(item.fact)}<span data-so-text={so_text?.('items.fact', item.id)} class="features__fact">{item.fact}</span>{/if}
+										{#if has(item.note) && !promoted(item)}<span data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</span>{/if}
+										{#if has(item.duration) || has(item.fee)}
+											<p class="features__terms">
+												{#if has(item.duration)}<span data-so-text={so_text?.('items.duration', item.id)}>{item.duration}</span>{/if}
+												{#if has(item.fee)}<strong data-so-text={so_text?.('items.fee', item.id)}>{item.fee}</strong>{/if}
+											</p>
+										{/if}
+									</div>
 								{/if}
 								{#if pictures && has(item.image)}
 									<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
@@ -172,6 +181,7 @@
 
 <style>
 	.features {
+		container-type: inline-size;
 		--features-ground: var(--so-color-background);
 		--features-rule: var(--so-color-border);
 		background-color: var(--features-ground);
@@ -185,7 +195,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.features__inner {
-		--features-split: 4;
+		--features-split: 5;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
@@ -209,9 +219,12 @@
 	.features__card { position: relative; min-width: 0; }
 	.features__name { min-width: 0; }
 	.features__title { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
-	.features__note { margin: var(--so-space-2xs) 0 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); line-height: 1.35; }
-	:where(.features--tone-inverse) .features__note { color: color-mix(in srgb, currentColor 78%, transparent); }
-	.features__note:where(.features__note--fact) { color: inherit; }
+	.features__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--so-space-2xs) var(--so-space-xs); margin-block-start: var(--so-space-xs); font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); line-height: 1.35; }
+	.features__note { color: color-mix(in srgb, currentColor 80%, transparent); }
+	:where(.features:not(.features--rates)) .features__fact { order: 1; }
+	:where(.features:not(.features--rates)) .features__fact:where(:has(+ .features__note))::before { content: '·' / ''; margin-inline-end: var(--so-space-xs); }
+	:where(.features--rates) .features__fact { font: var(--so-text-h3-weight) clamp(1.42em, 2.6cqw, 2.2em)/1.18 var(--so-font-display); font-variant-numeric: tabular-nums; }
+	:where(.features--rates) .features__note { font-size: var(--so-text-body-size); }
 	.features__text { margin: 0; max-width: 36em; text-wrap: pretty; }
 	:global(.features__link) { flex: none; font-weight: var(--so-text-button-weight); }
 	:global(.features__title-link) { display: inline-block; min-height: 44px; min-width: 44px; max-width: 100%; color: inherit; text-decoration: none; text-underline-offset: 0.15em; }
@@ -253,19 +266,24 @@
 	:where(.features--directory) .features__card:where(:first-child) { border: 0; padding-block-start: 0; }
 	:where(.features--directory) .features__card:where(:last-child) { padding-block-end: 0; }
 	:where(.features--directory) .features__name { grid-column: 1 / span var(--features-split); display: flex; align-items: flex-start; flex-direction: column; }
-	:where(.features--directory) .features__body { grid-column: calc(var(--features-split) + 1) / -1; min-width: 0; padding-inline: 5% 12%; }
-	:where(.features--directory) .features__name:where(:only-child), :where(.features--directory .features__name:not(:has(*))) + .features__body { grid-column: 1 / -1; padding-inline: 0 12%; }
+	:where(.features--directory) .features__body { grid-column: calc(var(--features-split) + 1) / -1; min-width: 0; padding-inline: 9% 3.5rem; }
+	:where(.features--directory) .features__name:where(:only-child), :where(.features--directory .features__name:not(:has(*))) + .features__body { grid-column: 1 / -1; padding-inline: 0 3.5rem; }
 	.features__name:where(:not(:has(*))) { display: none; }
 	:where(.features--directory) .features__title {
-		font-size: calc(var(--so-text-trade-size, var(--so-text-h2-size)) * 1.07);
+		font-size: clamp(1.9em, 4.6cqw, 4.2em);
 		font-weight: var(--so-text-h2-weight);
 		line-height: 1.01;
 		letter-spacing: var(--so-text-trade-tracking, var(--so-text-display-tracking));
 		text-wrap: pretty;
 	}
 	:where(.features--labelled) .features__title { font-size: var(--so-text-trade-size, var(--so-text-h2-size)); }
+	:where(.features--labelled.features--directory) .features__body { padding-inline-start: 2%; }
+	:where(.features--directory .features__card--long) .features__name,
+	:where(.features--directory .features__card--long) .features__body { grid-column: 1 / -1; padding-inline: 0 3.5rem; }
+	:where(.features--directory .features__card--long) .features__title { font-size: clamp(1.75em, 3.45cqw, 3.15em); text-wrap: balance; }
 	:where(.features--directory) .features__text { color: color-mix(in srgb,currentColor 80%,transparent); }
-	:where(.features--directory, .features--shortcuts) :global(.features__title-link)::after {
+	:where(.features--directory) :global(.features__title-link)::before,
+	:where(.features--shortcuts) :global(.features__title-link)::after {
 		content: '↗' / '';
 		position: absolute;
 		inset-inline-end: 0;
@@ -275,26 +293,6 @@
 		text-align: end;
 	}
 	:where(.features--directory) .features__title { max-width: 100%; }
-	:where(.features--directory) .features__note { margin-block-start: 6px; font-weight: var(--so-text-button-weight); letter-spacing: calc(var(--so-text-body-tracking) * 2); }
-	:where(.features--directory) .features__note:where(.features__note--fact) { order: 1; }
-	:where(.features--directory .features__name:has(.features__terms)) .features__note:where(.features__note--fact) {
-		order: -1;
-		font-size: var(--so-text-lead-size);
-		font-variant-numeric: tabular-nums;
-		margin: 0 0 var(--so-space-sm);
-		font-weight: var(--so-text-eyebrow-weight);
-	}
-	:where(.features--directory) .features__frame { order: 2; }
-	/* Give dated rows a picture column of their own and keep the date above the course name. */
-	@media (min-width: 1024px) {
-		:where(.features--directory) .features__card:where(:has(.features__terms):has(.features__frame)) {
-			grid-template-columns: 41% minmax(0, 1fr) 14% 44px;
-		}
-		:where(.features--directory .features__card:has(.features__terms):has(.features__frame)) .features__name { display: contents; }
-		:where(.features--directory .features__name:has(.features__terms):has(.features__frame)) > :is(.features__title,.features__note,.features__terms) { grid-column: 1; margin: 0; }
-		:where(.features--directory .features__name:has(.features__terms)) .features__frame { grid-column: 3; grid-row: 1 / span 4; width: 100%; margin: 0; }
-		:where(.features--directory .features__name:has(.features__terms):has(.features__frame)) + .features__body { grid-column: 2; grid-row: 1 / span 4; padding: 0; }
-	}
 	@media (min-width: 1024px) {
 		:where(.features--labelled) .features__inner { display: grid; grid-template-columns: 21% minmax(0, 1fr); gap: 2%; }
 		:where(.features--labelled) .features__heading { padding-block-start: 0.3em; }
@@ -304,7 +302,6 @@
 		:where(.features--directory) .features__name { padding-inline-end: 44px; }
 		:where(.features--directory) .features__body { padding: 0; }
 		:where(.features--directory) .features__title { font-size: clamp(1.7em, 8.7cqw, 2.35em); }
-		:where(.features--directory) .features__note { margin-block-start: 2px; }
 		:where(.features--directory) .features__frame { width: 7rem; aspect-ratio: 1; }
 		:where(.features--directory) .features__name:where(:has(.features__frame)) { padding-inline-end: 0; }
 		:where(.features--directory .features__name:has(.features__frame)) .features__title { padding-inline-end: 44px; }
@@ -349,6 +346,48 @@
 		font-size: var(--so-text-small-size);
 		font-variant-numeric: tabular-nums;
 	}
+	/* Keep one session together. Its title and date share the full measure on phones.
+	   The picture moves beside the short facts, then out to the end of the row on tablets. */
+	.features__date {
+		order: -1;
+		margin: 0;
+		font-size: clamp(1em, 1.58cqw, 1.3em);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.features--directory) .features__card:where(.features__card--session) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs) var(--so-grid-gutter);
+	}
+	:where(.features__card--session) .features__name { display: contents; }
+	:where(.features__card--session) :is(.features__date, .features__title, .features__meta, .features__body) { grid-column: 1; padding: 0; }
+	:where(.features__card--session) .features__meta { display: block; margin: 0; }
+	:where(.features__card--session) .features__terms { font-size: var(--so-text-body-size); margin-block-start: var(--so-space-2xs); }
+	:where(.features__card--session) .features__title { font-size: clamp(1.7em, 3.4cqw, 3em); }
+	:where(.features__card--session) .features__frame { margin: 0; width: 100%; aspect-ratio: auto; }
+	:where(.features__card--session) :global(.features__image) { height: auto; object-fit: contain; }
+	@media (max-width: 767.98px) {
+		:where(.features--directory) .features__card:where(.features__card--session:has(.features__frame)) { grid-template-columns: minmax(0, 1fr) 4.875rem; }
+		:where(.features__card--session) :is(.features__date, .features__title, .features__body) { grid-column: 1 / -1; }
+		:where(.features__card--session) .features__title { padding-inline-end: 44px; font-size: clamp(1.6em, 8cqw, 2.1em); }
+		:where(.features__card--session) .features__frame { grid-column: 2; grid-row: 3; }
+		:where(.features__card--session:not(:has(.features__date))) .features__frame { grid-row: 2; }
+		:where(.features__card--session) .features__body { margin-block-start: var(--so-space-xs); }
+	}
+	@media (min-width: 768px) {
+		:where(.features--directory) .features__card:where(.features__card--session) { padding-inline-end: 3.5rem; }
+		:where(.features--directory) .features__card:where(.features__card--session:has(.features__frame)) { grid-template-columns: minmax(0, 1fr) clamp(6rem, 14vw, 8.5rem); }
+		:where(.features__card--session) .features__frame { grid-column: -2; grid-row: 1 / span 4; }
+		:where(.features__card--session) .features__terms { margin: 0; }
+		:where(.features__card--session) .features__meta { display: flex; column-gap: var(--so-space-md); }
+	}
+	@media (min-width: 1100px) {
+		:where(.features--directory) .features__card:where(.features__card--session:has(.features__body)) { grid-template-columns: 46% minmax(0, 1fr); }
+		:where(.features--directory) .features__card:where(.features__card--session:has(.features__body):has(.features__frame)) { grid-template-columns: 46% minmax(0, 1fr) 15%; }
+		:where(.features__card--session) .features__body { grid-column: 2; grid-row: 1 / span 4; }
+	}
+
 	.features__references {
 		display: flex;
 		align-items: baseline;

@@ -39,7 +39,7 @@ const SESSIONS = [
   {
     id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolour landscapes',
     level: 'No experience needed', when: '2027-01-23T14:00', place: 'Art room', duration: '2 hours', fee: '$45', tutor: 'en_nora',
-    picture: 'saturday-painting',
+    picture: 'saturday-painting', pictureFit: 'contain',
     excerpt: 'Paint a view across the fields in three washes. Paper, paints and brushes are included.',
     body: 'Choose a view from the photographs on the table or bring one of your own. Paint the same scene twice, changing the light the second time.',
     sheet: 'Try the same view in different weather\n\n1. Draw a low horizon on two rectangles of paper.\n2. Wet the first sky. Add a line of blue at the top and let it spread. Leave the second sky dry and paint around the clouds.\n3. Let both skies dry. Add distant hills in a pale wash and the nearest field in a stronger one.\n\nWhich sky feels further away?'
@@ -69,7 +69,7 @@ const COURSES = offerCollection({
     entryId: s.id, title: s.title, slug: s.slug, draft: false, excerpt: s.excerpt, body: [s.body],
     ...(s.picture ? { featuredImage: sampleRef(s.picture) } : {}),
     values: {
-      level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
+      pictureFit: s.pictureFit ?? 'auto', level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
       carry: true, next: pageLink('contact'), nextLabel: ASK
     }
   }))
@@ -97,7 +97,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           primaryLabel: 'Find a course', primaryLink: pageLink('courses'), secondaryLabel: '', secondaryLink: NONE,
           image: sampleImage('saturday-pinch'), titleSize: 'compact'
         }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Courses', headingLevel: 'h2', lead: '', items: rows, visual: 'pictures' }), 'courses', TIMETABLE_ROW, { sortBy: 'field.when', empty: EMPTY }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Courses', headingLevel: 'h2', lead: '', items: rows, visual: 'pictures', referenceLabel: 'Tutor' }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: EMPTY }),
         b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Meet the people who teach here and see how they run a session.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [

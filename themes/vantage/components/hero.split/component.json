@@ -206,9 +206,13 @@
 				{
 					"value": "shallow",
 					"label": "Shallow"
+				},
+				{
+					"value": "right",
+					"label": "Keep the right side"
 				}
 			],
-			"description": "Use a shallower edge when the subject is near the left edge."
+			"description": "Shallow leaves more space for a subject near the steps. Keep the right side moves the focus right on wide screens and uses a shallow edge on phones."
 		}
 	},
 	"copyFields": [

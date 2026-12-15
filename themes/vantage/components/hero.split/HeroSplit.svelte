@@ -44,7 +44,7 @@
 </script>
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--size-${titleSize}`, pictured && 'hero--pictured', whole && 'hero--whole', long && 'hero--long', framing === 'shallow' && 'hero--shallow', so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--size-${titleSize}`, pictured && 'hero--pictured', whole && 'hero--whole', long && 'hero--long', framing === 'shallow' && 'hero--shallow', framing === 'right' && 'hero--right', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -217,8 +217,9 @@
 	:where(.hero--size-compact:not(.hero--long)) .hero__heading { font-variation-settings: 'wdth' 87; font-size: min(6.1cqw, 5.948em); line-height: 0.94; }
 	:where(.hero:not(.hero--pictured, .hero--long).hero--size-regular) .hero__heading { font-size: min(7.1cqw, 7.059em); }
 	:where(.hero:not(.hero--pictured)) .hero__actions { flex-direction: column; align-items: flex-start; }
-	:where(.hero--shallow) :global(.hero__media) { object-position: 18% center; }
+	:where(.hero--shallow) :global(.hero__media) { object-position: 9% center; }
 	@container (min-width: 768px) {
+		:where(.hero--right:not(.hero--whole)) :global(.hero__media) { object-position: right center; }
 		:where(.hero--shallow.hero--pictured:not(.hero--whole, .hero--long)) .hero__figure {
 			width: 55%;
 			clip-path: polygon(33% 0,100% 0,100% 100%,0 100%,0 80%,14% 80%,14% 56%,20% 56%,20% 28%,33% 28%);
@@ -226,7 +227,7 @@
 	}
 	@container (max-width: 767.98px) {
 		:where(.hero--size-compact:not(.hero--long), .hero:not(.hero--pictured, .hero--long).hero--size-regular) .hero__heading { font-size: min(11.4cqw, 4.706em); }
-		:where(.hero--shallow:not(.hero--whole)) .hero__figure {
+		:where(.hero--shallow:not(.hero--whole), .hero--right:not(.hero--whole)) .hero__figure {
 			margin-block-start: 12px;
 			clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 15%,26% 15%,26% 10%,52% 10%,52% 5%,78% 5%);
 		}

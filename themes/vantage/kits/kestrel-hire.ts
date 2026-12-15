@@ -18,25 +18,29 @@ const EMPTY = 'Nothing is listed for hire just now. Tell us the date on the Chec
  */
 const ITEMS = [
   {
-    id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: 'Priced by the deck, a day', image: 'kestrel-staging', alt: 'Two crew carrying aluminium truss across a field',
+    id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: 'Per deck, per day', pictureFit: 'contain', image: 'kestrel-staging', alt: 'Two crew carrying aluminium truss across a field',
     excerpt: 'Level, skirted stage decks with steps and handrails, built on any floor or field.',
-    body: ['Decks are set at 40 or 60 cm with a black skirt, and built level on a sloping field as well as a hall floor.', 'For a complete setup, compare the options on Packages.']
+    bodyTitle: 'Stage height',
+    body: ['Decks are set at 40 or 60 cm with a black skirt, and built level on a sloping field as well as a hall floor.']
   },
   {
-    id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Seated or standing', fact: '', price: 'Priced by the day', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
+    id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Seated or standing', fact: '', price: 'Per day', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
     excerpt: 'Two speakers for up to 100 guests, or four and a sub for up to 200 seated. Tell us the guest count and seating plan for a quote.',
     // The room it suits, said here and nowhere else, so a visitor with 200 guests knows before they ask (app review A1-08).
+    bodyTitle: 'With either rig',
     body: ['Both setups include a desk, two radio microphones and an engineer who stays until the last song. For a band, tell us which instruments need microphones and how much room there is beside the stage.']
   },
   {
-    id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: 'Priced by the day', image: '', alt: '',
+    id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: 'Per day', image: 'kestrel-hall', alt: 'A hall lit with festoon lights above long tables',
     excerpt: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.',
-    body: [] as string[]
+    bodyTitle: 'Hall or stage?',
+    body: ['For dinner, strings of warm bulbs trace the length of the tables.', 'For a band, a colour wash lights the stage while the audience stays in the dark. Tell us the stage width and how many people will be performing.']
   },
   {
-    id: 'en_power', slug: 'power', title: 'Power', note: 'Quiet generators', fact: '6 kW', price: 'Priced by the day', image: '', alt: '',
+    id: 'en_power', slug: 'power', title: 'Power', note: 'Quiet generators', fact: '6 kW', price: 'Per day', image: '', alt: '',
     excerpt: 'For a field or a barn with no supply, with every cable run safely and taped down.',
-    body: ['A quiet 6 kW generator, with the fuel for the event.']
+    bodyTitle: 'What needs power?',
+    body: ['Fuel and cable runs are included. Send the power requirements for the stage, lights and catering so the crew can plan the supply together.']
   }
 ];
 
@@ -60,7 +64,7 @@ const HIRE_ITEMS = offerCollection({
     draft: false,
     excerpt: t.excerpt,
     ...(t.image ? { featuredImage: sampleRef(t.image) } : {}),
-    values: { note: t.note, fact: t.fact, price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
+    values: { bodyTitle: t.bodyTitle, otherLabel: 'Compare packages', otherLink: pageLink('packages'), pictureFit: t.pictureFit ?? 'auto', note: t.note, fact: t.fact, price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
     body: t.body
   }))
 });

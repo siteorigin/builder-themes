@@ -241,12 +241,20 @@
 				}
 			],
 			"description": "Automatic keeps portraits and panoramas whole. Use Show whole picture for artwork or lettering at the edges."
+		},
+		"terms": {
+			"type": "string",
+			"label": "Price or terms",
+			"default": "",
+			"group": "Text",
+			"description": "A separate line below the heading, alongside any practical fact."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"turn",
+		"terms",
 		"lead",
 		"detail",
 		"detailFact",

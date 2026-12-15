@@ -158,13 +158,13 @@
 		:where(.menu__ledger--beside:not(.menu--layout-reading *)) > :is(.menu__note, .menu__more) { grid-column: calc(var(--menu-split) + 1) / -1; }
 	}
 	/* How many of twelve columns each category's name takes beside its items. */
-	.menu__groups { --menu-category-split: 4; display: grid; gap: var(--so-space-xl); }
+	.menu__groups { --menu-category-split: 3; display: grid; gap: var(--so-space-xl); }
 	:where(.menu--layout-reading) .menu__ledger { max-width: var(--so-container-reading); margin-inline: auto; }
 
 	/* The opening: the heading at the start, a sentence beside it at the end of the row. */
 	.menu__intro { display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; margin-block-end: var(--so-space-2xl); }
 	.menu__eyebrow { margin: 0 0 var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
-	.menu__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.menu__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-trade-size, var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.menu__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 	:where(.menu--layout-reading) .menu__intro { justify-items: center; text-align: center; }
 	@media (min-width: 768px) {
@@ -187,7 +187,7 @@
 	@media (min-width: 768px) {
 		:where(.menu--layout-default) .menu__groups { gap: 0; }
 		:where(.menu--layout-default) .menu__group:where(.menu__group--named) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-		:where(.menu--layout-default) .menu__category { grid-column: 1 / span var(--menu-category-split); padding-block: var(--so-space-md); font: var(--so-text-h3-weight) calc(var(--so-text-h3-size) * 1.25)/1.04 var(--so-font-display); letter-spacing: var(--so-text-h3-tracking); }
+		:where(.menu--layout-default) .menu__category { grid-column: 1 / span var(--menu-category-split); padding-block: var(--so-space-md); font: var(--so-text-h3-weight) var(--so-text-h3-size)/1.04 var(--so-font-display); letter-spacing: var(--so-text-h3-tracking); }
 		:where(.menu--layout-default .menu__group--named) .menu__items { grid-column: calc(var(--menu-category-split) + 1) / -1; padding-inline-start: var(--so-space-xl); }
 		:where(.menu--layout-default .menu__group--named + .menu__group--named) .menu__category { border-block-start: 1px solid var(--menu-ground); }
 		:where(.menu--layout-columns) .menu__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-2xl) var(--so-space-3xl); align-items: start; }
@@ -213,8 +213,13 @@
 	}
 	:where(.menu--style-compact) .menu__item { padding-block: var(--so-space-xs); }
 	:where(.menu--style-compact) .menu__item:where(:has(.menu__name-link)) { padding-block-start: max(var(--so-space-xs), calc(44px - 1lh)); }
-	:where(.menu--style-display) .menu__item { padding-block: var(--so-space-lg); }
-	.menu__item:where(:last-child) { border-block-end-color: transparent; }
+	:where(.menu--style-display) .menu__item { padding-block: var(--so-space-md); }
+	:where(.menu--style-display, .menu--style-compact) .menu__items { max-width: 34rem; }
+	:where(.menu--style-display) .menu__ledger:where(:has(.menu__category)) { max-width: 52rem; margin-inline: auto; }
+	:where(.menu--style-display .menu__group--named) .menu__items { padding-inline-start: 0; }
+	:where(.menu--style-display .menu__group--named) .menu__category { padding-inline-end: var(--so-space-md); }
+	:where(.menu--style-display, .menu--style-compact) .menu__item { border-block-end-color: var(--menu-rule); }
+	.menu__item:where(:last-child:not(.menu--style-display *, .menu--style-compact *)) { border-block-end-color: transparent; }
 	:where(.menu__item > :not(.menu__name, .menu__price)) { grid-column: 1; }
 	/* An item that leads somewhere but names no link of its own (a menu read from a collection) links its name. */
 	/* A target at least 44 px each way, reaching up into the room above the line, never over the words under it. */
@@ -229,17 +234,15 @@
 		text-underline-offset: 0.2em;
 	}
 	@media (hover: hover) {
-	@media (hover: hover) {
-			:global(.menu__name-link:where(:hover)) { text-decoration-thickness: 2px; }
-	}
+		:global(.menu__name-link:where(:hover)) { text-decoration-thickness: 2px; }
 	}
 	.menu__name { display: flex; align-items: baseline; gap: var(--so-space-sm); grid-column: 1; margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
-	:where(.menu--style-display) .menu__name { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); }
+	:where(.menu--style-display, .menu--style-compact) .menu__name { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: 1.16; letter-spacing: var(--so-text-h3-tracking); }
 	/* A line to the price only when asked for: dotted or solid, filling the name's column. */
 	.menu__name:where(.menu--leader-default *, .menu--leader-solid *)::after { content: ''; flex: 1 1 var(--so-space-lg); min-width: var(--so-space-lg); border-block-end: 1px solid var(--menu-rule); translate: 0 -0.3em; }
 	.menu__name:where(.menu--leader-solid *)::after { border-block-end-style: solid; border-block-end-color: var(--menu-rule); }
 	.menu__price { grid-column: 2; grid-row: 1; margin: 0; font-family: var(--so-font-figures, var(--so-font-body)); font-variant-numeric: tabular-nums lining-nums; font-weight: var(--so-text-button-weight); text-align: end; white-space: nowrap; }
-	:where(.menu--style-display) .menu__price { font-size: var(--so-text-h3-size); font-weight: var(--so-text-turn-weight, 750); }
+	:where(.menu--style-display, .menu--style-compact) .menu__price { font-size: var(--so-text-h3-size); line-height: 1.16; font-weight: var(--so-text-turn-weight, 750); }
 	.menu__description { margin: var(--so-space-2xs) 0 0; max-width: 36em; color: var(--menu-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); text-wrap: pretty; }
 	:where(.menu--style-compact) .menu__description { margin-block-start: 0; }
 	.menu__badges { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs); margin: var(--so-space-xs) 0 0; padding: 0; list-style: none; }

@@ -52,7 +52,7 @@ export const VANTAGE_TOKENS: TokenDef[] = [
   },
 
   { id: 'text.wordmark', label: 'Company name', group: 'text', value: { family: display, size: 'clamp(1.5rem, 2.35vw, 2.5rem)', weight: 830, lineHeight: '1.1', tracking: '-0.038em' } },
-  { id: 'text.trade', label: 'Directory name', group: 'text', value: { family: display, size: 'clamp(2rem, 3.5vw, 4rem)', weight: 770, lineHeight: '1.01', tracking: '-0.037em' } },
+  { id: 'text.trade', label: 'Directory name', group: 'text', value: { family: display, size: 'clamp(1.9rem, 3.35vw, 3.75rem)', weight: 770, lineHeight: '1.01', tracking: '-0.037em' } },
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(3rem, 7vw, 7.5rem)', lineHeight: '0.96', weight: 795, tracking: '-0.034em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.6rem, 6.15vw, 6.375rem)', lineHeight: '0.98', weight: 795, tracking: '-0.034em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2.4rem, 5.1vw, 5.5rem)', lineHeight: '0.99', weight: 770, tracking: '-0.047em' } },

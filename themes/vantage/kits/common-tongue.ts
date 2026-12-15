@@ -14,7 +14,7 @@ const EMPTY = `No services are listed at the moment. For a meeting, choose “${
 // A pair says which work it covers. No second list in the copy, rate policy or form.
 const OFFERS = [
   {
-    id: 'en_interpreting', slug: 'interpreting', title: 'Interpreting', route: 'Meetings', note: 'In person or by video',
+    id: 'en_interpreting', bodyTitle: 'Planning a meeting', slug: 'interpreting', title: 'Interpreting', route: 'Meetings', note: 'In person or by video',
     excerpt: 'The interpreter listens to each speaker in turn and gives their questions and answers in the other language.',
     turn: 'Can we be there?',
     body: [
@@ -23,7 +23,7 @@ const OFFERS = [
     ]
   },
   {
-    id: 'en_translation', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Written documents',
+    id: 'en_translation', bodyTitle: 'Before we start', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Written documents',
     excerpt: 'Receive an editable translation of your letter, report or instructions, ready to check in your layout.',
     turn: 'From draft to proof.',
     body: [
@@ -33,19 +33,19 @@ const OFFERS = [
     written: true
   },
   {
-    id: 'en_french', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
+    id: 'en_french', bodyTitle: 'Meeting minutes', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
     excerpt: 'Interpreting for meetings and translation of documents, including minutes.',
     turn: 'In the room or on paper.',
     body: ['If the minutes will circulate afterwards, include their approximate length in your request. We’ll quote for the conversation and the written record separately.']
   },
   {
-    id: 'en_spanish', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
+    id: 'en_spanish', bodyTitle: 'Who’s joining?', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
     excerpt: 'Interpreting for conversations, from a one-to-one appointment to a group discussion.',
     turn: 'For conversation.',
     body: ['Tell us where the participants are joining from and which varieties of Spanish they speak. For a group, include the number of people taking part.']
   },
   {
-    id: 'en_italian', slug: 'italian-to-english', title: 'Italian to English', note: 'One direction',
+    id: 'en_italian', bodyTitle: 'Captions and reports', slug: 'italian-to-english', title: 'Italian to English', note: 'One direction',
     excerpt: 'Written translation of captions, letters and reports.',
     turn: 'For readers.',
     body: ['For captions, include any limits on space. For a report, tell us whether the tables, figure labels and footnotes also need translating.'],
@@ -59,7 +59,7 @@ const SERVICES = offerCollection({
   entries: OFFERS.map((o) => ({
     entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
     values: {
-      route: o.route ?? '', note: o.note, price: o.turn, carry: !o.written && !o.route,
+      bodyTitle: o.bodyTitle, route: o.route ?? '', note: o.note, price: o.turn, carry: !o.written && !o.route,
       ...(o.both ? { otherLabel: WRITTEN, otherLink: pageLink('rates') } : {}),
       next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? WRITTEN : REQUEST
     }
@@ -73,7 +73,7 @@ SERVICES.settings.fields = {
   next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter and pass the pair. For written work choose Rates and turn off title transfer. For both, add Rates as the second route.' },
   carry: { ...SERVICE_FIELDS.carry, description: 'Pass a spoken pair to the languages field. Turn off for a general service or written work.' },
   note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available. Leave Service heading blank to list a pair after the two services.' },
-  price: { ...SERVICE_FIELDS.price, label: 'Headline ending', description: 'A short line under the name on the entry page. Keep rates on Rates.' }
+  price: { ...SERVICE_FIELDS.price, label: 'Service line', description: 'A short line under the name on the entry page. Keep rates on Rates.' }
 } as typeof SERVICES.settings.fields;
 
 const rows = OFFERS.map((o) => ({
@@ -116,7 +116,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
       kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [
         intro(b, { heading: 'Rates.', turn: 'By time or by word.', lead: 'For a written quote, email the two languages, the word count and the deadline. Leave any private documents out of your first message.', actionLabel: 'Email for a translation quote', actionLink: { type: 'email', target: EMAIL } }),
         b.place('features.grid', {
-          eyebrow: '', heading: '', lead: '', visual: 'none',
+          eyebrow: '', heading: '', lead: '', visual: 'none', showRates: true,
           items: [
             { id: 'meeting', icon: 'clock', image: NO_IMAGE, title: 'Meetings', note: 'Per hour', fact: '$85', description: 'We quote for the time reserved. For an in-person meeting, we list any travel costs separately.', linkLabel: REQUEST, link: pageLink('contact') },
             { id: 'document', icon: 'book', image: NO_IMAGE, title: 'Documents', note: 'Per original word', fact: '$0.18', description: 'We count the words in your original. We agree any extra work on diagrams or page layout before we begin.', linkLabel: '', link: NONE }

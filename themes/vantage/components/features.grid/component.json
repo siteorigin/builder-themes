@@ -359,6 +359,13 @@
 					"label": "Short choices, then the other entries"
 				}
 			]
+		},
+		"showRates": {
+			"type": "boolean",
+			"label": "Show rates",
+			"default": false,
+			"description": "Set the practical fact as a price and the short note as its unit.",
+			"group": "Display"
 		}
 	},
 	"copyFields": [
@@ -514,7 +521,7 @@
 					"min": 3,
 					"max": 7,
 					"step": 1,
-					"default": 4,
+					"default": 5,
 					"presets": [
 						{
 							"value": 4,

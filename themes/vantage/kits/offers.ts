@@ -21,6 +21,16 @@ const next = {
   nextLabel: text('Next step’s words', 'The button’s words, such as “Ask about a binding”.')
 };
 
+const pictureFit = {
+  type: 'enum', label: 'Picture crop', default: 'auto',
+  description: 'Use the whole picture for people near the edges. Check the crop on phone and desktop.',
+  options: [
+    { value: 'auto', label: 'Automatic' },
+    { value: 'contain', label: 'Show whole picture' },
+    { value: 'cover', label: 'Fill the frame' }
+  ]
+};
+
 const BASIC_FIELDS = {
   note: text('Short note', 'A few words under its name in the directory and over it on its page, such as “Up to 200 guests”. The row’s explanation beside the name is the entry’s Excerpt (Cards and lists → Excerpt); while it has none, this note takes that place.'),
   fact: text('Practical fact', 'A useful size, format or turnaround shown alongside the offer.'),
@@ -30,6 +40,8 @@ const BASIC_FIELDS = {
 
 export const SERVICE_FIELDS = {
   ...BASIC_FIELDS,
+  pictureFit,
+  bodyTitle: text('Section heading', 'Introduce the details under the offer. Leave blank for a single paragraph.'),
   otherLabel: text('Second route’s words', 'Optional. For a service with a second destination, name that action.'),
   otherLink: { type: 'link', label: 'Second route', default: NO_LINK, description: 'For example, a page describing the rates.' }
 };
@@ -44,6 +56,7 @@ const WORK_FIELDS = {
 };
 
 export const COURSE_FIELDS = {
+  pictureFit,
   level: text('Prerequisites', 'Skills needed, or “No experience needed”. In Cards and lists → Excerpt, describe what you make and the materials included.'),
   when: { type: 'date', time: true, label: 'When', description: 'Check the tutor and room are free for the whole session. Home, Courses and tutor pages list the earliest start first. Check the new order after a move.' },
   place: text('Where', 'The room or meeting point.'),

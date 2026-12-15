@@ -61,8 +61,19 @@ export const SERVICE_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { otherLabel: { $entry: 'field.otherLabel' }, otherLink: { $entry: 'field.otherLink' }, eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, turn: { $entry: 'field.price' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
-    const content = column(b, [b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })]);
+    const intro = b.place('intro.page', { otherLabel: { $entry: 'field.otherLabel' }, otherLink: { $entry: 'field.otherLink' }, eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, terms: { $entry: 'field.price' }, pictureFit: { $entry: 'field.pictureFit' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    // Let a short practical question and its answer share the same baseline as the directory.
+    const content = b.el('details', 'div', { name: 'Service details', when: { $entry: 'body' }, styles: {
+      base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
+    } }, [
+      b.el('measure', 'div', { name: 'Details width', styles: {
+        base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.lg'), maxWidth: tok('container.content'), marginInline: 'auto', align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') },
+        phone: { layout: 'stack', gap: tok('space.md') }
+      } }, [
+        b.text('subject', 'h2', { $entry: 'field.bodyTitle' }, { name: 'Subject', when: { $entry: 'field.bodyTitle' }, styles: { textStyle: tok('text.trade'), customCss: 'margin: 0' } }),
+        b.rich('body', { $entry: 'body' }, { name: 'Description', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } } })
+      ])
+    ]);
     return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b)])];
   }
 );
@@ -126,7 +137,7 @@ export const COURSE_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, pictureFit: { $entry: 'field.pictureFit' }, eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
     const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
       fact(b, 'date', 'When', 'field.when'),
       fact(b, 'fee', 'Fee', 'field.fee'),

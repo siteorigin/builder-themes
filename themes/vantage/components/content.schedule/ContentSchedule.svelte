@@ -121,7 +121,7 @@
 	/* The opening: the heading at the start, a sentence beside it at the end of the row. */
 	.schedule__intro { display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; margin-block-end: var(--so-space-2xl); }
 	.schedule__eyebrow { margin: 0 0 var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
-	.schedule__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+	.schedule__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-trade-size, var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.schedule__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 	@media (min-width: 768px) {
 		.schedule__intro { grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -137,11 +137,11 @@
 
 	.schedule__items { --schedule-split: 3; margin: 0; padding: 0; list-style: none; }
 	.schedule__item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); min-width: 0; }
-	.schedule__when { grid-column: 1 / span var(--schedule-split); padding: var(--so-space-md) var(--so-space-lg); }
+	.schedule__when { grid-column: 1 / span var(--schedule-split); padding-block: var(--so-space-md); }
 	.schedule__time { margin: 0; font-family: var(--so-font-figures, var(--so-font-body)); font-variant-numeric: tabular-nums lining-nums; font-weight: var(--so-text-button-weight); white-space: nowrap; }
-	.schedule__what { grid-column: calc(var(--schedule-split) + 1) / -1; display: flex; flex-direction: column; gap: var(--so-space-2xs); min-width: 0; padding-block: var(--so-space-md); padding-inline: var(--so-space-xl) 0; border-block-end: 1px solid var(--schedule-rule); }
+	.schedule__what { grid-column: calc(var(--schedule-split) + 1) / -1; display: flex; flex-direction: column; gap: var(--so-space-2xs); min-width: 0; padding-block: var(--so-space-md); padding-inline-start: var(--so-space-md); border-block-end: 1px solid var(--schedule-rule); }
 	:where(.schedule__item:last-child) > .schedule__what { border-block-end-color: transparent; }
-	.schedule__title { margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
+	.schedule__title { margin: 0; font: var(--so-text-h3-weight) var(--so-text-wordmark-size, var(--so-text-h3-size))/1.1 var(--so-font-display); letter-spacing: var(--so-text-h3-tracking); overflow-wrap: anywhere; }
 	.schedule__details { margin: 0; max-width: 40em; color: var(--schedule-quiet); text-wrap: pretty; }
 	.schedule__place { margin: 0; color: var(--schedule-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:global(.schedule__action) { margin-block-start: calc(var(--so-space-lg) - var(--so-space-xl)); }

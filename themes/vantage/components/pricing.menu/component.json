@@ -355,7 +355,7 @@
 					"min": 3,
 					"max": 6,
 					"step": 1,
-					"default": 4,
+					"default": 3,
 					"presets": [
 						{
 							"value": 3,

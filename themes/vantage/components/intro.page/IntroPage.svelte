@@ -15,6 +15,7 @@
 		otherLink = null,
 		heading = 'Page title',
 		turn = '',
+		terms = '',
 		headingLevel = 'h1',
 		lead = '',
 		detail = { src: null, alt: '' },
@@ -48,11 +49,11 @@
 	// The page's next step sits with its description, so the arrival answers and offers the way on in one screen.
 	const alternative = $derived(has(otherLabel) && (has(otherLink) || so_editing));
 	const acting = $derived(has(actionLabel) && (has(actionLink) || so_editing));
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || alternative || has(detailFact));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || alternative || has(terms) || has(detailFact));
 	const pictured = $derived(!!detail?.src);
 	const whole = $derived(pictured && (pictureFit === 'contain' || (pictureFit === 'auto' && detail.width && detail.height && (detail.height > detail.width || detail.width > 2 * detail.height))));
 	const long = $derived((heading?.length ?? 0) + (turn?.length ?? 0) > 48);
-	const factLine = $derived(has(detailFact));
+	const factLine = $derived(has(terms) || has(detailFact));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -95,6 +96,7 @@
 									{#each steps as step, i (i)}
 										<li class="intro__crumb">
 											{#if i < steps.length - 1}
+												{#if i > 0}<span aria-hidden="true" class="intro__separator">/</span>{/if}
 												<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
 											{:else}
 												<!-- The page's own name follows as its title: said to a screen reader here, not shown twice. -->
@@ -111,7 +113,12 @@
 								{#if has(heading)}<span data-so-text={so_text?.('heading')} class="intro__statement">{heading}</span>{/if}{' '}{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['intro__turn', so_o?.turn]}>{turn}</strong>{/if}
 							</svelte:element>
 						{/if}
-						{#if factLine}<p data-so-text={so_text?.('detailFact')} class="intro__fact">{detailFact}</p>{/if}
+						{#if factLine}
+							<p class="intro__fact">
+								{#if has(terms)}<strong data-so-text={so_text?.('terms')} class="intro__terms">{terms}</strong>{/if}
+								{#if has(detailFact)}<span data-so-text={so_text?.('detailFact')}>{detailFact}</span>{/if}
+							</p>
+						{/if}
 					</div>
 				{/if}
 				{#if has(lead) || acting || alternative}
@@ -184,7 +191,9 @@
 	:where(.intro:not(.intro--pictured)) .intro__turn { display: block; }
 	.intro__eyebrow, .intro__fact { margin: 0; font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); letter-spacing: calc(var(--so-text-body-tracking) * 3); }
 	.intro__eyebrow { margin-block-end: min(2.2cqw, 2rem); }
-	.intro__fact { margin-block-start: var(--so-space-md); }
+	.intro__fact { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--so-space-xs) var(--so-space-md); margin-block-start: var(--so-space-md); }
+	.intro__terms { font: var(--so-text-h3-weight) var(--so-text-wordmark-size, var(--so-text-h3-size))/1.12 var(--so-font-display); letter-spacing: var(--so-text-h3-tracking); font-variant-numeric: tabular-nums; }
+	:where(.intro__terms) + span { font-size: var(--so-text-body-size); }
 	.intro__description { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-md); }
 	.intro__lead { margin: 0; max-width: 42ch; font-size: clamp(var(--so-text-body-size), 1.45cqw, 1.3em); line-height: 1.45; font-weight: var(--so-text-body-weight); letter-spacing: calc(var(--so-text-body-tracking) * 4); text-wrap: pretty; }
 	:where(.intro) :global(.intro__action) {
@@ -218,7 +227,7 @@
 	.intro__figure { min-width: 0; margin: 0; }
 	:global(.intro__media) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 	:where(.intro--whole) :global(.intro__media) { height: auto; max-height: min(46rem, 65svh); object-fit: contain; object-position: center; }
-	:where(.intro--whole) .intro__container { gap: var(--so-grid-gutter); padding-block: min(4cqw, 4rem) min(7cqw, 7rem); }
+	:where(.intro--whole) .intro__container { gap: var(--so-grid-gutter); padding-block: clamp(1.5rem, 4cqw, 4rem) clamp(2.75rem, 7cqw, 7rem); }
 	:where(.intro--size-compact) .intro__heading { font-size: min(5cqw, 4.941em); }
 	:where(.intro--size-large) .intro__heading { font-size: min(9.75cqw, 9.355em); line-height: 0.9; }
 	:where(.intro--long) .intro__heading { font-size: min(4.6cqw, 4.706em); line-height: 1; }
@@ -265,7 +274,7 @@
 		.intro__lead { font-size: var(--so-text-button-size); max-width: 38ch; }
 		:where(.intro) :global(.intro__action) { min-height: 48px; font-size: var(--so-text-small-size); }
 		:where(.intro:not(.intro--whole)) .intro__figure { height: 48cqw; margin-inline: calc(-1 * var(--so-container-gutter)); }
-		:where(.intro--whole) .intro__figure { width: 76%; margin-inline: auto; }
+		:where(.intro--whole) .intro__figure { width: 100%; margin-inline: auto; }
 	}
 	@container (max-width: 767.98px) {
 		:where(.intro:not(.intro--whole)) .intro__figure { clip-path: polygon(78% 0,100% 0,100% 100%,0 100%,0 33%,26% 33%,26% 22%,52% 22%,52% 11%,78% 11%); }
@@ -273,7 +282,8 @@
 
 	.intro__crumbs { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 var(--so-space-sm); padding: 0; }
 	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; font-size: var(--so-text-small-size); text-underline-offset: 4px; }
-	.intro__crumb-link::after { content: '/'; margin-inline: var(--so-space-sm); }
+	.intro__crumb { display: flex; align-items: center; }
+	.intro__separator { margin-inline: var(--so-space-sm); }
 	.intro__rule { margin: 0; border: 0; border-block-start: 2px solid; }
 	:where(.intro--layout-centered:not(.intro--pictured)) .intro__content { text-align: center; justify-items: center; }
 	:where(.intro--layout-centered:not(.intro--pictured)) .intro__description { align-items: center; }

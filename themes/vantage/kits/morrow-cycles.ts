@@ -41,13 +41,13 @@ const EVENTS = [
  * name and explains it. Only the jobs that are ready the same day say so.
  */
 const WORK = [
-  ['Services', 'Safety check', '$25', 'While you wait', 'Brakes, gears, tyres and bolts checked and adjusted.', 'About half an hour, so you can wait for it. If something needs replacing we tell you the price first.'],
-  ['Services', 'Standard service', '$45', 'Same day Tue–Fri', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.', 'For same-day work, drop off by 10 am and collect after 5 pm before closing. Need it on Saturday? Ask for a collection time when you request the repair. We check with you before replacing worn parts.'],
-  ['Services', 'Full service', '$110', 'Two days', 'The bike stripped, cleaned and rebuilt, with bearings serviced.', 'We ring you once the bike is stripped, with a price for any parts it needs.'],
-  ['Repairs', 'Puncture', '$12', 'While you wait', 'Inner tube fitted, plus the tube.', 'No need to arrange a day: bring the bike in while the shop is open.'],
-  ['Repairs', 'Brake pads', '$15', 'Same day Tue–Fri', 'A pair fitted and bedded in, plus the pads.', 'Bring the bike, or just the wheel and the make of brake if you know it, so we fit the right pads.'],
-  ['Wheels', 'Wheel build', '$60', 'About a week', 'A wheel laced and trued by hand, plus the parts.', 'Bring your hub, or choose rim, spokes and hub with us. The parts are priced before we order them, and the week starts when they arrive. Tell us what the wheel is for when you ask for a day.']
-].map(([category, name, price, time, description, more]) => ({ id: `en_${name.toLowerCase().replace(/[^a-z]/g, '')}`, slug: name.toLowerCase().replace(/ /g, '-'), category, name, price, time, description, more }));
+  ['Services', 'Safety check', '$25', 'While you wait', 'Brakes, gears, tyres and bolts checked and adjusted.', 'At the stand', 'About half an hour, so you can wait for it. If something needs replacing we tell you the price first.'],
+  ['Services', 'Standard service', '$45', 'Same day Tue–Fri', 'Gears and brakes adjusted, wheels trued, everything cleaned and lubricated.', 'Drop-off and collection', 'For same-day work, drop off by 10 am and collect after 5 pm before closing. Need it on Saturday? Ask for a collection time when you request the repair. We check with you before replacing worn parts.'],
+  ['Services', 'Full service', '$110', 'Two days', 'The bike stripped, cleaned and rebuilt, with bearings serviced.', 'Parts and approval', 'Once the bike is stripped we can see which parts are worn. We ring you with the cost before replacing them. Leave a number we can reach you on during the day.'],
+  ['Repairs', 'Puncture', '$12', 'While you wait', 'Inner tube fitted, plus the tube.', 'Walk in', 'Bring the bike in during shop hours. You can also bring just the wheel. We check the tyre for what caused the puncture before fitting the new tube.'],
+  ['Repairs', 'Brake pads', '$15', 'Same day Tue–Fri', 'A pair fitted and bedded in, plus the pads.', 'Matching the pads', 'Bring the bike, or just the wheel and the make of brake if you know it, so we fit the right pads.'],
+  ['Wheels', 'Wheel build', '$60', 'About a week', 'A wheel laced and trued by hand, plus the parts.', 'Choose your parts', 'Bring your hub, or choose rim, spokes and hub with us. The parts are priced before we order them, and the week starts when they arrive. Tell us what the wheel is for when you ask for a day.']
+].map(([category, name, price, time, description, bodyTitle, more]) => ({ id: `en_${name.toLowerCase().replace(/[^a-z]/g, '')}`, slug: name.toLowerCase().replace(/ /g, '-'), category, name, price, time, description, bodyTitle, more }));
 
 /** The rows a disconnected menu shows: each service, its time beside its price, its name leading to its page. */
 const PRICES = WORK.map((w, i) => ({ id: `price-${i + 1}`, category: w.category, name: w.name, price: w.price, description: w.description, tags: w.time, actionLabel: '', actionLink: { type: 'entry', target: w.id } }));
@@ -72,7 +72,7 @@ const SERVICES = offerCollection({
     slug: w.slug,
     draft: false,
     excerpt: w.description,
-    values: { note: w.category, fact: w.time, price: w.price, carry: true, next: BOOK, nextLabel: 'Arrange a service' },
+    values: { bodyTitle: w.bodyTitle, note: w.category, fact: w.time, price: w.price, carry: true, next: BOOK, nextLabel: 'Arrange a service' },
     body: [w.more]
   }))
 });
@@ -103,7 +103,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           primaryLink: BOOK,
           secondaryLabel: '',
           secondaryLink: NONE,
-          image: sampleImage('morrow-horizon'), titleSize: 'compact'
+          image: sampleImage('morrow-horizon'), framing: 'right', titleSize: 'compact'
         }),
         b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'none' }, { variant: { layout: 'three-columns' } }),
         // The workshop's first four jobs, each with its price and time, read from the jobs themselves. The ride calendar is
@@ -140,7 +140,7 @@ export const MORROW_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'workshop', title: 'Workshop', route: '/workshop/', description: 'Ask the workshop about a repair, the labour charge and when to collect your bike.' }, (b) => [
         intro(b, { eyebrow: 'Workshop', detail: sampleImage('morrow-truing'), heading: 'The workshop.', turn: 'When do you need it back?', lead: 'Tell us what needs attention. We’ll agree a drop-off day and the cost of any parts before we start.', actionLabel: 'Arrange a service', actionLink: BOOK }),
-        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop jobs', lead: '', items: PRICES, note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW, { empty: EMPTY }),
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop jobs', lead: '', items: PRICES, priceStyle: 'display', note: 'Prices are for labour. Parts are extra.' }), 'services', MENU_ROW, { empty: EMPTY }),
         // A request, never a booking (BRIEF): the day is the shop's to confirm, by email.
         b.place('contact.form', {
           enquiryField: 'work',
