@@ -91,7 +91,7 @@ describe('a Waypost listing set closer on a phone', () => {
     ['phone-beside-rows', true],
     ['phone-beside-labelled', true],
     ['phone-beside-edge', false]
-  ] as const)('%s: at 360 px each picture stands beside its words, with the facts and price under both', async ([name], ctx) => {
+  ] as const)('%s: at 360 px each picture stands beside its words, with the facts and price under both', async ([name, labelled], ctx) => {
     if (!rendered) return ctx.skip();
     const list = await entries(name, 360);
     expect(list.length).toBeGreaterThan(1);
