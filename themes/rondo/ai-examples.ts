@@ -58,8 +58,8 @@ export const RONDO_EXAMPLES: AiExample[] = [
       lead: 'Each service stands alone or sits inside a longer project.',
       items: [
         { icon: 'compass', title: 'Brand strategy', description: 'A written position, a voice and a short list of things we will not do, agreed before any drawing starts.' },
-        { icon: 'pen', title: 'Identity design', description: 'A mark, type, colour and the rules for using them, drawn for the places the brand actually appears.' },
-        { icon: 'layout', title: 'Websites', description: 'A site designed and built to say the same thing the identity does, with pages you can edit yourself.' }
+        { icon: 'pen-tool', title: 'Identity design', description: 'A mark, type, colour and the rules for using them, drawn for the places the brand actually appears.' },
+        { icon: 'layout-grid', title: 'Websites', description: 'A site designed and built to say the same thing the identity does, with pages you can edit yourself.' }
       ]
     }
   },
@@ -75,7 +75,7 @@ export const RONDO_EXAMPLES: AiExample[] = [
       steps: [
         { icon: 'search', title: 'Listen', description: 'A working session and a written brief that says what the project is for.' },
         { icon: 'compass', title: 'Decide', description: 'Two or three routes, with the reasoning, so the choice is yours.' },
-        { icon: 'pen', title: 'Make', description: 'The chosen route drawn out and tried in the places it will live.' },
+        { icon: 'pen-tool', title: 'Make', description: 'The chosen route drawn out and tried in the places it will live.' },
         { icon: 'check', title: 'Hand over', description: 'Files, guidelines and a short call so your team can carry it on.' }
       ]
     }
