@@ -50,7 +50,7 @@
 	<div class={['between__words', so_o?.words]}>
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['between__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 		{#if pictured}
-			<figure class={['between__portrait', so_o?.portrait]}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 15rem, 8rem" frame={so_px?.media} class={['between__media', so_o?.media]} /></figure>
+			<figure class={['between__portrait', so_o?.portrait]}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 15rem, (min-width: 768px) 8rem, 6rem" frame={so_px?.media} class={['between__media', so_o?.media]} /></figure>
 		{/if}
 		{#if has(title)}<p data-so-text={so_text?.('title')} class={['between__title', so_o?.title]}>{title}</p>{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['between__lead', so_o?.lead]}>{lead}</p>{/if}

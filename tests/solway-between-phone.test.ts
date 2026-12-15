@@ -3,6 +3,8 @@
  * Willow Counselling's sentence, the counsellor, her fees and the way to ask for a first call all fit a short phone's
  * first screen, in that order, below both profiles. Longer copy and a cleared portrait still keep the words clear of the
  * faces and inside the page. From 768 px the faces stay at the page's edges, as before.
+ *
+ * Without Chromium the tests are skipped, unless `BETWEEN_PHONE_REQUIRE_BROWSER=1` (pull request CI) makes that a failure.
  */
 import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
@@ -35,7 +37,8 @@ beforeAll(async () => {
     browser = await chromium.launch();
   } catch (err) {
     // PR CI runs without `npx playwright install chromium`: the browser tests are skipped there.
-    if (!String(err).includes("Executable doesn't exist")) throw err;
+    // PR CI installs the headless shell after `npm test` and runs this file with BETWEEN_PHONE_REQUIRE_BROWSER.
+    if (!String(err).includes("Executable doesn't exist") || process.env.BETWEEN_PHONE_REQUIRE_BROWSER) throw err;
     return;
   }
   page = await browser.newPage({ deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce' });
@@ -72,7 +75,12 @@ interface Opening {
   lead: Box | null;
   button: Box | null;
   href: string | null;
-  text: string;
+  texts: { heading: string; title: string; lead: string; button: string };
+  /** Whether the portrait's picture loaded and is drawn. */
+  pictureDrawn: boolean;
+  dir: string;
+  /** How many lines the heading takes. */
+  headingLines: number;
   overflow: number;
 }
 
@@ -92,7 +100,10 @@ const readOpening = () =>
       lead: q('.between__lead'),
       button: q('.between__actions a'),
       href: s.querySelector('.between__actions a')?.getAttribute('href') ?? null,
-      text: s.querySelector('.between__words').textContent.replace(/\\s+/g, ' '),
+      texts: Object.fromEntries(['heading', 'title', 'lead', 'button'].map((k) => [k, (s.querySelector(k === 'button' ? '.between__actions a' : '.between__' + k)?.textContent ?? '').replace(/\\s+/g, ' ').trim()])),
+      pictureDrawn: (() => { const img = s.querySelector('.between__portrait img'); return !!img && img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().width > 0; })(),
+      dir: getComputedStyle(s).direction,
+      headingLines: (() => { const h = s.querySelector('.between__heading'); return h ? Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)) : 0; })(),
       overflow: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)
     };
   })()`) as Promise<Opening>;
@@ -110,6 +121,7 @@ async function openings(project: CaptureProject, viewports: [number, number][], 
         current = rendered.html(i);
         await page!.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
         await page!.evaluate('document.fonts.ready.then(() => undefined)');
+        await page!.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.decode().catch(() => null); }))`);
         out.push({ name: c.name, width, height, opening: await readOpening() });
       }
     }
@@ -130,6 +142,11 @@ function expectFacesClear(where: string, o: Opening, width: number) {
     expect(face.right, `${where}: a face ends past the page's edge`).toBeLessThanOrEqual(width);
   }
   expect(right.left - left.right, `${where}: room between the faces`).toBeGreaterThan(width / 5);
+  // Drawn small and centred: the same room outside each face, and a drawing well under the page's width in height.
+  const outside = [left.left - o.section.left, o.section.right - right.right];
+  expect(Math.min(...outside), `${where}: the faces are pushed to the page's edges`).toBeGreaterThan(width / 20);
+  expect(Math.abs(outside[0] - outside[1]), `${where}: the faces are off centre`).toBeLessThanOrEqual(1);
+  for (const face of o.faces) expect(face.bottom - face.top, `${where}: the faces are drawn at their full height`).toBeLessThan(width / 2);
   expect(o.overflow, `${where}: the page scrolls sideways`).toBe(0);
 }
 
@@ -142,26 +159,44 @@ describe('Solway’s opening between two faces on a phone', () => {
       expectFacesClear(where, o, width);
       const [heading, portrait, title, lead, button] = [o.heading, o.portrait, o.title, o.lead, o.button];
       expect([heading, portrait, title, lead, button].every(Boolean), `${where}: every part is drawn`).toBe(true);
+      expect(o.pictureDrawn, `${where}: her portrait is drawn`).toBe(true);
       // In reading order: the sentence, who she is with her fees, then the way to ask.
-      expect(heading!.bottom, where).toBeLessThanOrEqual(Math.min(portrait!.top, title!.top));
-      expect(Math.max(portrait!.bottom, lead!.bottom), where).toBeLessThanOrEqual(button!.top);
+      expect(heading!.bottom, where).toBeLessThanOrEqual(Math.min(portrait!.top, title!.top, lead!.top));
+      expect(title!.bottom, `${where}: her name before the fees`).toBeLessThanOrEqual(lead!.top);
+      expect(Math.max(portrait!.bottom, title!.bottom, lead!.bottom), where).toBeLessThanOrEqual(button!.top);
       expect(button!.bottom, `${where}: the first call is below the first screen`).toBeLessThanOrEqual(height);
       expect(o.href, `${where}: the call request goes to Contact`).toBe('/contact/');
-      for (const fact of ['Eleanor Marsh', '50 minutes', '£60', '£65', 'Request a free first call']) expect(o.text, where).toContain(fact);
+      expect(o.texts.heading, where).toBe('Say as much or as little as you like.');
+      expect(o.texts.title, where).toContain('Eleanor Marsh');
+      for (const fact of ['50 minutes', '£60', '£65']) expect(o.texts.lead, where).toContain(fact);
+      expect(o.texts.button, where).toBe('Request a free first call');
     }
   });
 
   it('keeps longer copy and a cleared portrait clear of the faces', async (ctx) => {
     if (!page) return ctx.skip();
     const project = componentProject(root, solway.pack, 'solway', 'hero.between');
-    const names = ['therapist-opening', 'therapist-opening-no-portrait', 'therapist-opening-long-heading', 'therapist-opening-edited', 'long-portrait', 'long', 'rtl'];
-    for (const { name, width, opening: o } of await openings(project, [[360, 640], [390, 844], [767, 900]], names, false)) {
+    // Each case and what it is there to show: whether it has a portrait, and how many lines its heading takes at 360.
+    const cases: Record<string, { portrait: boolean; dir?: string; headingLines?: number }> = {
+      'therapist-opening': { portrait: true, headingLines: 3 },
+      'therapist-opening-no-portrait': { portrait: false },
+      'therapist-opening-long-heading': { portrait: true, headingLines: 5 },
+      'therapist-opening-edited': { portrait: true },
+      'long-portrait': { portrait: true },
+      long: { portrait: false },
+      rtl: { portrait: true, dir: 'rtl' }
+    };
+    for (const { name, width, opening: o } of await openings(project, [[360, 640], [390, 844], [767, 900]], Object.keys(cases), false)) {
       const where = `fixture ${name} at ${width}`;
+      const want = cases[name];
       expectFacesClear(where, o, width);
-      if (o.button) {
-        expect(o.button.left, where).toBeGreaterThanOrEqual(0);
-        expect(o.button.right, where).toBeLessThanOrEqual(width);
-      }
+      expect(!!o.portrait, `${where}: a portrait`).toBe(want.portrait);
+      expect(o.dir, where).toBe(want.dir ?? 'ltr');
+      if (want.headingLines && width === 360) expect(o.headingLines, `${where}: heading lines`).toBe(want.headingLines);
+      expect(o.button, `${where}: the way to ask`).not.toBeNull();
+      expect(o.button!.left, where).toBeGreaterThanOrEqual(0);
+      expect(o.button!.right, where).toBeLessThanOrEqual(width);
+      expect(o.button!.top, `${where}: the way to ask comes after the words`).toBeGreaterThanOrEqual(Math.max(o.heading?.bottom ?? 0, o.lead?.bottom ?? 0, o.portrait?.bottom ?? 0));
     }
   });
 
@@ -169,9 +204,10 @@ describe('Solway’s opening between two faces on a phone', () => {
     if (!page) return ctx.skip();
     const project = componentProject(root, solway.pack, 'solway', 'hero.between');
     for (const { width, opening: o } of await openings(project, [[768, 900], [1280, 800]], ['therapist-opening'], false)) {
+      expect(o.faces, `at ${width}: both profiles`).toHaveLength(2);
       const [left, right] = o.faces;
-      expect(left.left, `at ${width}`).toBeLessThanOrEqual(o.section.left + 1);
-      expect(right.right, `at ${width}`).toBeGreaterThanOrEqual(o.section.right - 1);
+      expect(Math.abs(left.left - o.section.left), `at ${width}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(right.right - o.section.right), `at ${width}`).toBeLessThanOrEqual(1);
     }
   });
 });

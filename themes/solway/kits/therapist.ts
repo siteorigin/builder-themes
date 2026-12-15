@@ -71,7 +71,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             heading: 'Who you will meet',
             body: [`I take the first call myself. It is ${CALL_TIME}, there is no charge, and you can ask whatever would help you decide whether to meet.`],
             points: [
-              { text: 'The same person every week, in the same quiet room or on the same video link' },
+              { text: 'The same person each time, in Redland or by video' },
               { text: 'We decide together how often to meet, and look back at it as we go' },
               { text: 'No jargon, and no pressure to say more than you want to' }
             ],
