@@ -195,7 +195,25 @@ function catalogue(index: CatalogueIndex) {
   }).sort((a, b) => score(b.theme) - score(a.theme));
 }
 
+/**
+ * A site kit's card, which the script fills from its theme card's `data-kits` once a visitor browses by kit: the kit's
+ * own Home cover, its name and its theme's. Its download is the theme's, cloned from the theme card. The kits are
+ * listed only with the script, so the page without it keeps the theme cards alone.
+ */
+function kitTemplate(pair: boolean): string {
+  return `<template id="kit-card"><li class="kit">
+    <a class="cover"><img alt="" loading="lazy" data-desktop-sizes="${cardSizes(pair, false)}" data-phone-sizes="${cardSizes(pair, true)}"><span>Preview site kit ${arrow}</span></a>
+    <div class="caption">
+      <div>
+        <h2></h2>
+        <p></p>
+      </div>
+    </div>
+  </li></template>`;
+}
+
 function gallery(themes: ReturnType<typeof catalogue>): string {
+  const kitCount = themes.reduce((n, { release }) => n + release.offers.siteKits.length, 0);
   const available = new Set(themes.flatMap(({ release }) => release.offers.siteKits.flatMap((k) => k.siteTypes)));
   const choices = Object.entries(siteTypes).filter(([id]) => available.has(id as SiteType)).map(([id, label]) =>
     `<label><input type="checkbox" value="${id}">${escape(label)}</label>`
@@ -203,6 +221,10 @@ function gallery(themes: ReturnType<typeof catalogue>): string {
   return `<section class="catalogue" aria-label="Browse themes">
     <div class="tools">
       <h2 aria-live="polite"><span id="heading">All themes</span> <span id="count">(${themes.length})</span></h2>
+      ${kitCount ? `<div class="views" role="group" aria-label="Browse by">
+        <label><input type="radio" name="view" value="themes" checked>Themes</label>
+        <label><input type="radio" name="view" value="kits">Site kits</label>
+      </div>` : ''}
       ${choices ? `<button id="toggle" aria-expanded="false" aria-controls="types">${filters}<span>Filters</span></button>` : ''}
       ${devices('gallery')}
     </div>
@@ -211,6 +233,7 @@ function gallery(themes: ReturnType<typeof catalogue>): string {
       <button type="button" class="reset" hidden>Clear filters</button>
     </aside>
     <ul class="themes${themes.length <= 2 ? ' pair' : ''}">${themes.map(({ theme, release }, i) => themeCard(theme, release, i, themes.length <= 2)).join('\n')}</ul>
+    ${kitCount ? `<ul class="kits${kitCount <= 2 ? ' pair' : ''}" hidden></ul>${kitTemplate(kitCount <= 2)}` : ''}
     <div id="empty" hidden>
       <h2>No matching themes</h2>
       <p>Try another search or clear your filters.</p>
@@ -228,6 +251,7 @@ function gallery(themes: ReturnType<typeof catalogue>): string {
       <div class="options">
         <label>Site kit<select id="kit"></select></label>
         <label>Style<select id="style"></select></label>
+        <p id="installs"></p>
         <details id="details"><summary>Theme details</summary></details>
       </div>
       <div class="stage" tabindex="0" role="region" aria-label="Website preview">
