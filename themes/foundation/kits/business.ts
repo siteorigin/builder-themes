@@ -204,6 +204,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: 'Scope and fees',
           heading: 'From survey to keys',
+          marker: 'chevron',
           lead: 'Allow six to ten weeks for the design. We agree the building schedule with you and the trades once we have drawings to price.',
           startOpen: 'first',
           items: [
@@ -367,6 +368,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Asked at the first visit',
+          marker: 'chevron',
           lead: 'If we’ve missed your question, send it with your message. We’ll cover it on the call.',
           startOpen: 'first',
           oneAtATime: true

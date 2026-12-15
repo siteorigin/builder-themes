@@ -200,10 +200,10 @@
 		"dividerColor": {
 			"type": "token",
 			"tokenGroup": "color",
-			"label": "Divider accent",
+			"label": "Divider color",
 			"group": "Display",
 			"default": {
-				"token": "color.accent"
+				"token": "color.background"
 			},
 			"rules": [
 				{

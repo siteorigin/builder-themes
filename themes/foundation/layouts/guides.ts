@@ -69,6 +69,7 @@ export const roomTimetable = (b: ContentBuilder) => b.place('data.table', {
 export const roomQuestions = (b: ContentBuilder) => b.place('faq.list', {
   eyebrow: '',
   heading: 'What the fee covers',
+  marker: 'chevron',
   startOpen: 'first',
   lead: '',
   items: [

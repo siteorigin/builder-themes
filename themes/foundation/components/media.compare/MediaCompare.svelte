@@ -21,7 +21,7 @@
 		secondCaption = 'Turn the table and the chairs slide clear of the doorway.',
 		shape = 'landscape',
 		startPosition = 50,
-		dividerColor = 'var(--so-color-accent)',
+		dividerColor = 'var(--so-color-background)',
 		sliderLabel = 'Show more of the first picture',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -313,6 +313,7 @@
 		cursor: ew-resize;
 		touch-action: pan-y pinch-zoom;
 	}
+	/* The line and its handle are one control: the same fill and the same thin outline. */
 	.compare__seam {
 		position: absolute;
 		inset-block: 0;
@@ -321,7 +322,6 @@
 		margin-inline-start: -2px;
 		background: var(--compare-color);
 		border-inline: 1px solid var(--so-color-text);
-		box-shadow: 0 0 0 1px var(--so-color-background);
 	}
 	.compare__handle {
 		position: absolute;
@@ -335,8 +335,8 @@
 		border-radius: var(--so-radius-pill);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
-		border: 2px solid currentColor;
-		box-shadow: 0 0 0 1px var(--so-color-background), var(--so-shadow-sm);
+		border: 1px solid currentColor;
+		box-shadow: var(--so-shadow-sm);
 	}
 	.compare__handle:where(:dir(rtl)) {
 		translate: 50% -50%;

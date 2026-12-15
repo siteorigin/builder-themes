@@ -310,7 +310,8 @@
 			flex-direction: row;
 			align-items: start;
 			flex-wrap: wrap;
-			column-gap: var(--so-space-3xl);
+			/* The table's gap, so a split table and the questions under it start on one edge. */
+			column-gap: var(--so-space-2xl);
 		}
 		:where(.faq--layout-default) .faq__intro:where(:not(:only-child)) {
 			flex: var(--faq-split) 1 0;

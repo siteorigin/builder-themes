@@ -208,6 +208,9 @@
 	.so-table__body :global(:is(th, td)) {
 		overflow-wrap: anywhere;
 	}
+	.so-table__body :global(:is(thead th)) {
+		font-size: var(--so-text-small-size);
+	}
 	:where(.so-table--style-grid) .so-table__body :global(:where(th + th, td + td, th + td)) {
 		border-inline-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
@@ -233,6 +236,10 @@
 				width: min(4.25em, 40cqi);
 				min-width: min(4.25em, 40cqi);
 				padding-inline-end: min(0.4em, 2cqi);
+			}
+			/* Three columns or fewer fit a phone, so nothing scrolls under the row headings and they need no edge. */
+			:scope :global(:where(tr:has(> :last-child:nth-child(-n+3)) > th:first-child)) {
+				border-inline-end: 0;
 			}
 			:scope :global(:where(tr:has(> :last-child:nth-child(-n+3)) > :not(:first-child))) {
 				min-width: min(5.5em, 60cqi);
