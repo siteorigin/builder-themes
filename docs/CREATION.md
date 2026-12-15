@@ -263,9 +263,11 @@ For each family, and once for the IDs that share a decision, check and record in
 
 1. **The edit.** Make the owner edit through the support named and follow it to the rendering and reset
    ([theme-component](../.agents/skills/theme-component/SKILL.md#design-the-edit-before-the-styling)).
-2. **What Studio reads.** Compare `copyFields` with every use in the Svelte source, script included,
-   both ways: each declared field shows only as words, a picture or rich text, never a destination or an
-   ID, and no such copy is left out ([#284](https://github.com/siteorigin/studio-themes/issues/284)).
+2. **What Studio reads.** Run `npm run copy-check -- --theme <id> --component <componentId>`: each field
+   `copyFields` declares shows only as words, a picture or rich text, never a destination or an ID
+   ([#284](https://github.com/siteorigin/studio-themes/issues/284)). Read every use it reports, then change the
+   markup, narrow the declaration, or record in `copy-review.json` why the use is copy all the same
+   ([SVELTE](SVELTE.md)). Copy the section does not mean to offer stays undeclared.
    Where the section has an outline (a section with slots has none), it matches the rendering in fixtures
    that hide a part, repeat a list or change a heading level
    ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why a section with words and no

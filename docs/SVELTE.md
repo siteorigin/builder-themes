@@ -43,8 +43,19 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   image properties, and `"list.field"` for a field of a stored list's items, that the markup shows only as words, a
   `SoImage` picture or `SoRichText` text, and otherwise only tests with `has()`. Never a heading level, a link, a
   setting, an attribute, a list's rows, or words that name something else (an element with an ID, a button that
-  acts). Studio's `tests/unit/shipped-copy.test.ts` reads the source of every release committed to it and fails
-  on a field the markup uses another way, and on copy the list leaves out, so declare all of it.
+  acts). Declare the copy the section means to offer; nothing asks for a field it does not. Every published theme is
+  held to it before release (`shared/copy-check.ts`, #284): `npm run copy-check -- --theme <theme> [--component <id>]`
+  reads each declared field with the pinned Studio's own analysis (`copyUses`, the one Studio's
+  `tests/unit/shipped-copy.test.ts` holds the releases committed to it to, where copy left out fails too). A field
+  that is the whole value of an element's `id`, `href`, `for`, `aria-*` reference or form `action`, `SoLink`'s
+  `link`, or `{@html}` is a conflict: take it out of `copyFields` or change the markup. Any other use the analysis
+  cannot show to be copy (a helper that reads it, words in a control or an element with an ID, a list it filters or
+  groups) needs someone to read it and record in `themes/<theme>/copy-review.json`, under the component's `source`
+  digest, why it is copy all the same (`reviewed`), or to change the markup or narrow the declaration. The digest
+  covers the script, the markup and what the analysis reads of the manifest, not the styles, so changing a component
+  asks for its uses to be read again. `pending` holds the fields the first report found unread; nothing joins it,
+  and a field leaves it when its component's source changes. `tests/copy-fields.test.ts` and `npm run sopack` refuse
+  a theme with anything left over.
 - `outline`: what the section shows, as the site's Markdown copies read it (`studio/docs/themes.md`, "What a
   section's Markdown copy reads"): a tree of `element`, `text`, `rich`, `link` and `repeat` nodes holding the words
   the markup shows, in its order, inside the elements that make them headings, lists, quotes and links, each with the
