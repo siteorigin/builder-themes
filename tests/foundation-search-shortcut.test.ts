@@ -7,6 +7,9 @@
  * (or on an `autofocus` element) when nothing holds it, then `afterNavigate`; the start of the app is heard once, after
  * it has mounted. A link inside `data-sveltekit-reload` loads a whole new page, as on a site with password protected
  * pages.
+ *
+ * The same site covers Down Arrow on a submenu's button (siteorigin/studio-themes#344): one press opens the submenu at
+ * its first link.
  */
 import { posix } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -133,7 +136,12 @@ beforeAll(async () => {
   registerPacks([foundation]);
   try {
     const state = showcaseState({ site: 'foundation', packs: [foundation], fixture: (p, id) => firstFixture(root, p, id) });
-    for (const node of Object.values(state.site.shell.header.nodes)) if (node.kind === 'instance' && node.definitionId.endsWith('shell.header')) node.props.showSearch = true;
+    for (const node of Object.values(state.site.shell.header.nodes)) {
+      if (node.kind !== 'instance' || !node.definitionId.endsWith('shell.header')) continue;
+      node.props.showSearch = true;
+      // The first link holds the next two in a submenu.
+      node.props.links = (node.props.links as object[]).map((link, i) => (i === 1 || i === 2 ? { ...link, sub: true } : link));
+    }
     files = new Map(generateProject(state));
     home = Object.values(state.pages).find((p) => p.route === '/')!;
     search = Object.values(state.pages).find((p) => p.route === '/more/')!;
@@ -327,4 +335,36 @@ describe('Foundation’s search shortcut', () => {
       expect(await note()).toBeNull();
     }
   });
+});
+
+describe('Foundation’s submenu button', () => {
+  /** Which of the open submenu's links holds the focus, or -1. */
+  const focused = () => page!.evaluate(() => [...document.querySelectorAll('.so-header__sub a')].indexOf(document.activeElement!));
+
+  // The key has to be a real one: only then does the browser run the focus move between the button's listener and the window's.
+  for (const [layout, width] of [['row', 1280], ['folded', 375]] as const) {
+    it(`opens on Down Arrow with the focus on the first link, and moves on at the next press (${layout} header)`, async (ctx) => {
+      if (!page) return ctx.skip();
+      await page.setViewportSize({ width, height: 900 });
+      await open('/');
+      if (layout === 'folded') await page.click('.so-header__toggle');
+      await page.focus('.so-header__sub-toggle');
+      expect(await page.getAttribute('.so-header__sub-toggle', 'aria-expanded')).toBe('false');
+      await page.keyboard.press('ArrowDown');
+      await page.waitForFunction(() => !!document.activeElement?.closest('.so-header__sub'));
+      expect(await focused()).toBe(0);
+      expect(await page.getAttribute('.so-header__sub-toggle', 'aria-expanded')).toBe('true');
+      await page.keyboard.press('ArrowDown');
+      expect(await focused()).toBe(1);
+      await page.keyboard.press('Escape');
+      expect(await page.getAttribute('.so-header__sub-toggle', 'aria-expanded')).toBe('false');
+      expect(await page.evaluate(() => document.activeElement?.className)).toContain('so-header__sub-toggle');
+      // Opened again, Enter follows the first link.
+      const first = await page.getAttribute('.so-header__sub a', 'href');
+      await page.keyboard.press('ArrowDown');
+      await page.waitForFunction(() => !!document.activeElement?.closest('.so-header__sub'));
+      await page.keyboard.press('Enter');
+      await page.waitForFunction((path) => location.pathname === path, first);
+    });
+  }
 });
