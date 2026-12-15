@@ -227,12 +227,12 @@
 		gap: var(--so-space-md) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
 	}
+	/* A text link's own transparent edge would indent it a pixel from the start edge. The slot takes the offset, not the
+	   link: on the link it narrows the slot a pixel, the link's max-width follows, and the label wraps beside free space. */
 	.media__link-slot {
 		display: flex;
-	}
-	/* A text link's own transparent edge would indent it a pixel from the start edge. */
-	:where(.media__link-slot) :global(.media__link) {
-		margin-inline-start: -1px;
+		position: relative;
+		inset-inline-start: -1px;
 	}
 	@media (any-pointer: coarse) {
 		:where(.media__actions) :global(.media__link) {
