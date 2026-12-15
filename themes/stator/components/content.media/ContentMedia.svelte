@@ -231,7 +231,8 @@
 	   link: on the link it narrows the slot a pixel, the link's max-width follows, and the label wraps beside free space. */
 	.media__link-slot {
 		display: flex;
-		margin-inline-start: -1px;
+		position: relative;
+		inset-inline-start: -1px;
 	}
 	@media (any-pointer: coarse) {
 		:where(.media__actions) :global(.media__link) {
