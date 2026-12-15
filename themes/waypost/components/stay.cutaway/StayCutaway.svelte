@@ -52,7 +52,11 @@
 	let across = $state(0);
 	let house = $state(0);
 	let along = $state(0);
+	// Until the drawing is measured (and in a page drawn without scripting) the phone layout alone makes it wider than
+	// its frame, so the way on to the second room is offered from the start and the stylesheet keeps it to phones.
+	const measured = $derived(house > 0);
 	const walked = $derived(aligned && house > across + 1);
+	const offered = $derived(aligned && (walked || !measured));
 	const end = $derived(Math.max(0, house - across));
 	// In every language the walls are measured from the drawing's left, as the owner entered them.
 	const walls = $derived.by(() => {
@@ -63,8 +67,8 @@
 			return start;
 		});
 	});
-	const back = $derived(along >= end - 8);
-	const next = $derived(back ? 0 : walls.findIndex((wall) => wall > along + 8));
+	const back = $derived(measured && along >= end - 8);
+	const next = $derived(back ? 0 : measured ? walls.findIndex((wall) => wall > along + 8) : 1);
 	const onward = () => {
 		// Keep the same button in the tab order when the final room is reached.
 		const target = next < 0 || next === walls.length - 1 ? end : Math.min(walls[next], end);
@@ -85,7 +89,7 @@
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 					<div
 						id={uid}
-						class={['cutaway__walk', aligned && 'cutaway__walk--drawn']}
+						class={['cutaway__walk', aligned && 'cutaway__walk--drawn', along > 8 && 'cutaway__walk--moved', back && 'cutaway__walk--end']}
 						bind:this={walk}
 						bind:clientWidth={across}
 						onscroll={() => (along = Math.max(0, walk?.scrollLeft ?? 0))}
@@ -111,8 +115,8 @@
 							{/if}
 						</div>
 					</div>
-					{#if walked}
-						<SoLink appearance="plain" so_control class={['cutaway__next', back && 'cutaway__next--back']} aria-controls={uid} onclick={onward}>
+					{#if offered}
+						<SoLink appearance="plain" so_control class={['cutaway__next', !measured && 'cutaway__next--early', back && 'cutaway__next--back']} aria-controls={uid} onclick={onward}>
 							<span class="cutaway__target" dir="auto">{named[next < 0 ? named.length - 1 : next].name}</span>
 							<SoIcon name={back ? 'arrow-left' : 'arrow-right'} />
 						</SoLink>
@@ -348,8 +352,18 @@
 			font-size: var(--so-text-small-size);
 			line-height: var(--so-text-small-line-height);
 		}
-		.cutaway__text:where(.cutaway__walk--drawn .cutaway__room:not(:first-child) *) {
-			max-inline-size: 6.5em;
+		/* The drawing and the rooms' words fade at an edge with more house beyond it, so it reads as going on, not cut off.
+		   The start edge fades only within a room's own padding: the room the way on brings to that edge stays clear. */
+		.cutaway__walk:where(.cutaway__walk--drawn:not(:focus-visible)) {
+			--cutaway-start: black;
+			--cutaway-end: transparent;
+			mask-image: linear-gradient(to right, var(--cutaway-start), black var(--so-space-xs), black calc(100% - var(--so-space-2xl)), var(--cutaway-end));
+		}
+		.cutaway__walk:where(.cutaway__walk--moved) {
+			--cutaway-start: transparent;
+		}
+		.cutaway__walk:where(.cutaway__walk--end) {
+			--cutaway-end: black;
 		}
 		:where(.cutaway__actions) > :global(*) {
 			flex: 1 1 auto;
@@ -370,6 +384,12 @@
 			grid-row: 1;
 		}
 	}
+	@media (min-width: 768px) {
+		/* Wider screens usually take the whole house: the way on waits until the drawing is measured and found wider. */
+		:where(.cutaway__frame) :global(.cutaway__next--early) {
+			display: none;
+		}
+	}
 	/* The printed page and a visit without scripting both need the far wall in view. */
 	:where(:global(html:not(.so-js))) .cutaway__house {
 		min-inline-size: 0;
@@ -380,8 +400,11 @@
 		gap: var(--so-space-sm);
 		direction: inherit;
 	}
-	:where(:global(html:not(.so-js))) .cutaway__text {
-		max-inline-size: none;
+	:where(:global(html:not(.so-js))) .cutaway__walk {
+		mask-image: none;
+	}
+	:where(:global(html:not(.so-js)) .cutaway__frame) :global(.cutaway__next) {
+		display: none;
 	}
 	@media print {
 		.cutaway__house {
@@ -392,8 +415,8 @@
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 			gap: var(--so-space-sm);
 		}
-		.cutaway__text {
-			max-inline-size: none;
+		.cutaway__walk {
+			mask-image: none;
 		}
 		:where(.cutaway__frame) :global(.cutaway__next) {
 			display: none;
