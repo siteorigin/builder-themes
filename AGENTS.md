@@ -167,6 +167,7 @@ npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes
 node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run outlines -- --theme <id> --component <componentId>   # each case read as its outline says (docs/SVELTE.md)
+npm run copy-check -- --theme <id> [--component <componentId>]   # its declared copy read against its Svelte (docs/SVELTE.md)
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run kit-pictures -- --only <id>    # its kit covers and full-length captures drawn as a release draws them, nothing signed
@@ -231,6 +232,14 @@ and page layouts it asks a site's theme for by name (`layout.section` with a `co
 `shell.header`, `shell.footer`, `content.text`, `intro.page`, `media.gallery`, and the `intro`, `services`, `about`,
 `contact`, `pricing` and `faq` layouts), each in the shape Studio writes into it. `tests/ship-readiness.test.ts`
 holds every published theme, and both releases committed to Studio, to them and names what a theme lacks.
+
+Studio lets a live session's Copy Editor change what a signed release's `copyFields` declare, so each published
+theme's declared copy is read against its components' Svelte by the pinned Studio's own analysis
+(`shared/copy-check.ts`, `npm run copy-check`). A field that names an element or a destination is never copy. Any
+other use the analysis cannot show to be copy is recorded as read in `themes/<id>/copy-review.json`, bound to the
+component's source, or the markup or declaration changes ([SVELTE](docs/SVELTE.md)). The first report's unread
+fields still qualify, frozen in `shared/copy-first-report.json` and pinned by its digest, each only in the source it
+was found in; nothing joins them. `tests/copy-fields.test.ts` and `npm run sopack` refuse what is left over.
 
 ## Publishing a theme
 
