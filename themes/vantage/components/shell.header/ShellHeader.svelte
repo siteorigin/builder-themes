@@ -562,7 +562,7 @@
 		text-decoration-thickness: 2px;
 	}
 	@media (hover: hover) {
-		:global(.so-header__link):where(:hover), :global(.so-header__cta):where(:hover) { text-decoration: underline; text-decoration-thickness: 2px; }
+		:global(.so-header__link:where(:hover)), :global(.so-header__cta:where(:hover)) { text-decoration: underline; text-decoration-thickness: 2px; }
 	}
 	:where(.so-header) :global(:focus-visible) { outline: 3px solid currentColor; outline-offset: 2px; }
 	.so-header__sub-toggle {
@@ -601,7 +601,7 @@
 	:where(.so-header__sub) :global(.so-header__link) { padding-block: var(--so-space-2xs); white-space: normal; }
 	:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { color: var(--so-color-brand); box-shadow: inset 3px 0 0 var(--so-color-brand); }
 	@media (hover: hover) {
-		:where(.so-header__sub) :global(.so-header__link):where(:hover) { background: var(--so-color-surface-alt); }
+		:where(.so-header__sub) :global(.so-header__link:where(:hover)) { background: var(--so-color-surface-alt); }
 	}
 
 	/* Search: at the band's far end, in the band's light blue. */

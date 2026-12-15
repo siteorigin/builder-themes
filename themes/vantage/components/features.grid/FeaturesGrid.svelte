@@ -216,7 +216,7 @@
 	:global(.features__link) { flex: none; font-weight: var(--so-text-button-weight); }
 	:global(.features__title-link) { display: inline-block; min-height: 44px; min-width: 44px; max-width: 100%; color: inherit; text-decoration: none; text-underline-offset: 0.15em; }
 	@media (hover: hover) {
-		:global(.features__title-link):where(:hover), :global(.features__choice):where(:hover) { text-decoration: underline; text-decoration-thickness: 1px; }
+		:global(.features__title-link:where(:hover)), :global(.features__choice:where(:hover)) { text-decoration: underline; text-decoration-thickness: 1px; }
 	}
 	.features__frame { width: 6rem; aspect-ratio: 1; margin-block-start: var(--so-space-sm); }
 	:global(.features__image) { display: block; width: 100%; height: 100%; object-fit: cover; }

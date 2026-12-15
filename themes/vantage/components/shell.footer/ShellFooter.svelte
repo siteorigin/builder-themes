@@ -188,15 +188,15 @@
 	.footer__social { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs); margin: var(--so-space-xs) 0 0; margin-inline-start: -10px; padding: 0; list-style: none; }
 	:global(.footer__social-link) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--so-radius-button); color: inherit; }
 	@media (hover: hover) {
-		@media (hover: hover) { :global(.footer__social-link):where(:hover) { background: color-mix(in srgb, currentColor 12%, transparent); } }
+		@media (hover: hover) { :global(.footer__social-link:where(:hover)) { background: color-mix(in srgb, currentColor 12%, transparent); } }
 	}
 	.footer__heading { margin: 0 0 var(--so-space-2xs); font-family: var(--so-font-body); font-size: var(--so-text-small-size); font-weight: var(--so-text-eyebrow-weight); line-height: 1.35; }
 	.footer__list, .footer__contact, .footer__legal { margin: 0; padding: 0; list-style: none; }
 	:global(.footer__link) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--footer-quiet); text-decoration: none; overflow-wrap: anywhere; }
 	:where(.footer__contact) :global(.footer__link) { color: var(--so-surface-ink, var(--so-color-brand)); }
-	:global(.footer__link):where([aria-current='page']) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+	:global(.footer__link:where([aria-current='page'])) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
 	@media (hover: hover) {
-		@media (hover: hover) { :global(.footer__link):where(:hover) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; } }
+		@media (hover: hover) { :global(.footer__link:where(:hover)) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; } }
 	}
 	/* The small print: one strip under one hairline, the copyright at the start and the policies at the end. */
 	.footer__copyright { display: flex; align-items: center; min-height: 44px; margin: var(--so-space-2xl) 0 0; padding-block-start: var(--so-space-sm); border-block-start: 1px solid var(--footer-rule); color: var(--footer-quiet); }

@@ -230,7 +230,7 @@
 	}
 	@media (hover: hover) {
 	@media (hover: hover) {
-			:global(.menu__name-link):where(:hover) { text-decoration-thickness: 2px; }
+			:global(.menu__name-link:where(:hover)) { text-decoration-thickness: 2px; }
 	}
 	}
 	.menu__name { display: flex; align-items: baseline; gap: var(--so-space-sm); grid-column: 1; margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }

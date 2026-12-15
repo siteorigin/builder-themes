@@ -144,9 +144,9 @@
 		background: var(--so-btn-bg);
 	}
 	@media (hover: hover) {
-		:where(.hero) :global(.hero__action):where(:hover) { text-decoration: underline; text-underline-offset: 0.22em; }
+		:where(.hero) :global(.hero__action:where(:hover)) { text-decoration: underline; text-underline-offset: 0.22em; }
 	}
-	:where(.hero) :global(.hero__action):where(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+	:where(.hero) :global(.hero__action:where(:focus-visible)) { outline: 3px solid var(--ink); outline-offset: 3px; }
 	:where(.hero) :global(.hero__action--text) {
 		--so-btn-arrow-room: 0px;
 		--so-btn-fg: var(--ink);

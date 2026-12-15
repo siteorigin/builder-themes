@@ -310,7 +310,7 @@
 	:where(.posts--layout-featured) :global(.posts__image) { aspect-ratio: 2.25; object-position: center 64%; }
 	:global(.posts__title)::before { content: '↗' / ''; float: inline-end; margin-inline-start: 0.5em; font: 450 0.8em var(--so-font-body); }
 	@media (hover: hover) {
-		:global(.posts__title):where(:hover) { text-decoration: underline; text-decoration-thickness: 1px; }
+		:global(.posts__title:where(:hover)) { text-decoration: underline; text-decoration-thickness: 1px; }
 	}
 	.posts__notice { margin: 0; max-width: 36em; color: var(--so-color-muted); }
 	:where(.posts--tone-inverse) .posts__notice { color: color-mix(in srgb, currentColor 78%, transparent); }

@@ -187,7 +187,7 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
 		color: var(--so-surface-ink);
 	}
-	:where(.cta--tone-muted) :global(.cta__action):where(:focus-visible),
-	:where(.cta--tone-muted) :global(.cta__link):where(:focus-visible) { outline: 3px solid var(--so-surface-ink); outline-offset: 3px; }
+	:where(.cta--tone-muted) :global(.cta__action:where(:focus-visible)),
+	:where(.cta--tone-muted) :global(.cta__link:where(:focus-visible)) { outline: 3px solid var(--so-surface-ink); outline-offset: 3px; }
 	:global(.cta__action) { min-height: 52px; gap: 1.8em; }
 </style>

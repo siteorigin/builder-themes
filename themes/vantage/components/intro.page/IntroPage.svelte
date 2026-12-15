@@ -201,9 +201,9 @@
 		background: var(--so-btn-bg);
 	}
 	@media (hover: hover) {
-		:where(.intro) :global(.intro__action):where(:hover) { text-decoration: underline; text-underline-offset: 0.22em; }
+		:where(.intro) :global(.intro__action:where(:hover)) { text-decoration: underline; text-underline-offset: 0.22em; }
 	}
-	:where(.intro) :global(.intro__action):where(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+	:where(.intro) :global(.intro__action:where(:focus-visible)) { outline: 3px solid var(--ink); outline-offset: 3px; }
 	:where(.intro) :global(.intro__action--text) {
 		--so-btn-arrow-room: 0px;
 		--so-btn-fg: var(--ink);
