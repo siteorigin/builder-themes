@@ -19,7 +19,7 @@ Measures in characters are estimated at 0.5 em a character.
 
 | ID | Decision: role, value, what the reader gains | From | Synthesis | Where it lives | Check |
 |---|---|---|---|---|---|
-| D1 | **Rhythm.** Items within a section `space.lg` to `space.2xl` apart; section to section `space.section` (64 px at 360 to 112 px at 1280); a ground change trims nothing, so a band has `space.section` on each side; the opening's picture meets the next section across `space.hero` plus a step | Seeded, inferred | None yet: DESIGN.md §3.3 | `tokens.ts` space tokens; the section components; `base.css.ts` | `measure.mjs` gaps on every kit page at 360, 768 and 1280. Now: three gaps are made of stacked paddings, not one rule (Journal home's form to footer 192 px at 1280, 144 px at 360; Business's lead to cta to footer 177 px; Studio's cta to footer 184 px) |
+| D1 | **Rhythm.** Items within a section `space.lg` to `space.2xl` apart; section to section `space.section` (64 px at 360 to 112 px at 1280); a ground change trims nothing, so a band has `space.section` on each side; the opening's picture meets the next section across `space.hero` plus a step; an opening on the header's own ground starts `space.hero` below it, and its lead sits `space.lg` under its heading | Seeded, inferred | None yet: DESIGN.md §3.3 | `tokens.ts` space tokens; the section components; `base.css.ts` | `measure.mjs` gaps on every kit page at 360, 768 and 1280. Now: three gaps are made of stacked paddings, not one rule (Journal home's form to footer 192 px at 1280, 144 px at 360; Business's lead to cta to footer 177 px; Studio's cta to footer 184 px) |
 | D2 | **Measure.** Prose on `container.reading` (720 px); a lead 45 to 75 characters; section copy 40 to 65; the page on `container.content` (1200 px) inside `container.gutter` | Seeded, inferred | None yet: §3.1 defaults | `tokens.ts` container tokens; each component's max-width | `measure.mjs` widths at 360, 768 and 1280. Now: Business's opening lead is held to 826 px at 1280 (about 80 characters, over a lead's 75); Studio's 576 px (about 56) and Journal's 702 px (about 68) are inside |
 | D3 | **Pairing.** A standfirst at least half its heading's measure, in an opening and a section's start | Seeded, inferred | None yet: foundations.md default | The hero and section-opening components | `measure.mjs` widths on every kit home at 1280 and 768 |
 | D4 | **Type by role.** A page has one opening at `text.display` (72 px from 1280, 40 at 360) and every section heading under it at `text.h2` (48, 30): two thirds of the opening, the factor the footer steps by (D9), so no section competes with the opening and the order holds at every width. `text.h1` (58, 36) is the step between. Names in a list `text.h3` (23); lead 18 to 21; body 17; small 14; eyebrow 12. A heading takes its size from its role, never a size of its own | Round 5 | 17 comparable home pages at 1440: openings 24 to 100 px (median 48), section headings mostly 30 to 56; the author's rule that a size is a ratio of what the theme already uses | `tokens.ts` text tokens; `kits/business.ts`. Studio and Journal set their own scales, not yet reviewed. Contact's shop sign (128 px at 1280) is lettering across the window, not a heading size | `measure.mjs` type on every Business page at 360 and 1280: one size at `text.display`, the rest at `text.h2` |
@@ -134,3 +134,22 @@ The author looked at round 2's footer.
 | 5.2 | Section headings in three sizes | Home, 1280: 78, 61.9, 48 and 78 | Kit overrides at `text.display` and `text.h1` | Type | A2 | D4 | `text.h2` for every section heading, on every Business page | 78, 61.9, 48, 78 → 48 |
 | 5.3 | The order flips on smaller windows | Home: opening 50.7 against the last heading's 57.9 at 768; 36 against 42 at 360 | The kit's own size and its phone step | Type | A2 | D4 | Both headings on the token steps | 50.7 / 57.9 → 54 / 38; 36 / 42 → 40 / 30 |
 | 5.4 | About's opening at section size on a phone | About, 360: 32, the section headings' size | `HeroScreenshot.svelte`, narrow step at `text.h2` | Type | B | D4 | The narrow step at `text.h1` | 32 → 36 px |
+
+## Round 6: Gate B, 2026-12-15, `e66a0e4a`
+
+### Notes
+
+- First visit: check the vertical rhythm, and the font sizes of its headings and the text under them.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 6.1 | A note's title is the size of a section heading | First visit, 1280: "A rough plan" 48 px, beside "Questions about the visit" at 48 | `MediaGuide.svelte`, `.guide__title` at `text.h2` | Type | B | D4 | `text.h3`, as a name in a list; Studio's lamp page follows | 48 → 23 px; 30 → 23 at 360 |
+| 6.2 | More room over the opening than Home gives its words | First visit, 1280: 105 px under a header on the same ground; Home's words have 66 | `space.section` on the guide | Rhythm | B | D1 | `space.hero` in the kit | 105 → 66 px; 64 → 32 at 360 |
+| 6.3 | The line under the opening heading sits closer than Home's | First visit and One room, 1280: 16 px; Home 24 | The components' `space.xs` gap and margin | Rhythm | B | D1 | One `OPENING_LEAD` in the kit, on both pages | 16 → 24 px |
+| 6.4 | The note floats beside the photograph and moves when another is chosen | First visit, 1280: its line 120 px under the photograph's top, 94 for the second note | `.guide__spread`, centered | Alignment | B | D5 | The note starts level with the photograph | 120 / 94 → 0 px |
+| 6.5 | The two columns line up at neither end | First visit, 1280: tops 14 px apart, headings 11, bottoms 15 | `visitList`, centered | Alignment | B | D5 | Columns the same height, headings on one line | 14 / 11 / 15 → 0 px |
+| 6.6 | Extra room under the note on a phone | First visit, 360: 88 px before the ground changes, other sections 64 | The note's own end padding on top of the section's | Rhythm | B | D1 | No end padding on a note with none after it | 88 → 64 px |
+
+Already right, and left alone: the opening heading (72 px), the line under it (20.6), section headings (48), body (17) and the checklist's notes (14); 105 px on each side of every section, and 48 from a heading to what it introduces.

@@ -28,6 +28,9 @@ const PLAIN_PICTURE = { width: 'fill', minHeight: '0px', aspectRatio: '5/4', obj
 /** A strip of the card turned over along the top, its other side the brand's, cut off at a slant at its far end. */
 const FOLD = 'background-image: linear-gradient(to bottom right, var(--so-color-inverse) 50%, transparent 50%), linear-gradient(var(--so-color-inverse), var(--so-color-inverse)); background-repeat: no-repeat; background-size: 1.75rem 1.75rem, calc(100% - 1.75rem) 1.75rem; background-position: 100% 0, 0 0';
 
+/** The line under a page's opening heading, as far below it as on Home. */
+const OPENING_LEAD = { base: { paddingBlockStart: tok('space.xs') } } as const;
+
 /** The way out of a page: the surround's color from edge to edge, with nothing boxed in. */
 const closing = (b: ContentBuilder, heading: string, lead: string, label: string) =>
   b.place('cta.banner', { eyebrow: '', heading, lead, frame: 'band', primaryLabel: label, primaryLink: pageLink('contact'), secondaryLabel: '' }, {
@@ -143,6 +146,9 @@ export const BUSINESS_KIT: SiteKit = siteKit(
             { x: 81, y: 56, title: 'Something that stays', description: 'A favorite lamp gives us a place to start. We need an outlet, a table and a chair close enough to read by it.' }
           ]
         }, { overrides: {
+          // D1 Rhythm: an opening on the header's own ground starts by an opening's room, as Home's words do.
+          root: { base: { paddingBlockStart: tok('space.hero') } },
+          lead: OPENING_LEAD,
           heading: { base: { textStyle: tok('text.display') } },
           frame: { base: { radius: '0px' } }
         } }),
@@ -168,6 +174,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           startPosition: 46,
           shape: 'landscape'
         }, { variant: { layout: 'split', tone: 'inverse' }, overrides: {
+          lead: OPENING_LEAD,
           heading: { base: { textStyle: tok('text.display') } },
           frame: { base: { radius: '0px' } }
         } }),

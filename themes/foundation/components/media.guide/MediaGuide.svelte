@@ -200,7 +200,8 @@
 		--guide-split: 7;
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		/* A longer note must not move its own line, or the photograph and its controls, under the pointer. */
+		align-items: start;
 		row-gap: var(--so-space-lg);
 		column-gap: var(--so-space-2xl);
 	}
@@ -212,8 +213,6 @@
 		align-items: start;
 	}
 	.guide__picture {
-		/* A long note must not move the photograph and its controls under the pointer. */
-		align-self: start;
 		display: flex;
 		flex-direction: column;
 		flex: var(--guide-split) 1 0;
@@ -343,6 +342,10 @@
 		border-block-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 		break-inside: avoid;
 	}
+	/* Notes shown one at a time have none after them: the section's own room ends the list. */
+	.guide__note:where([role='tabpanel'], :last-child) {
+		padding-block-end: 0;
+	}
 	.guide__number {
 		font-variant-numeric: tabular-nums;
 		font-weight: var(--so-text-eyebrow-weight);
@@ -352,14 +355,6 @@
 		color: var(--so-color-accent);
 	}
 	.guide__title {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
-	}
-	:where(.guide__notebook:only-child) .guide__title {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
