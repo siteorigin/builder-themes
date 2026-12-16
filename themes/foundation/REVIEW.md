@@ -369,3 +369,15 @@ About, read against the decisions the first four pages settled.
 |---|---|---|---|---|---|---|---|---|
 | 19.1 | Contact opens on a line that does not say what the page is, and the form starts below the first screen | 1280: heading 128 px, form heading at 1061 px. 14 interior studios' contact pages: most are one or two screens, with a plain heading and the details or the form near the top | Kit | Composition | B | Picked by the author from three versions | "Get in touch", the details and the form side by side; the door to look for is in the line under the heading | Heading 128 → 58 px; form at 1061 → 142 px |
 | 19.2 | The form's question and the worktop drawn beside it need working out, and First visit's photograph and list are repeated | Contact, every width | Kit | Composition | B | 19.1 | Left out | 6 sections → 3 |
+
+## Round 20: Gate B, 2026-12-16, `8e830352`
+
+### Notes
+
+- What is the drawing on the missing page?
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 20.1 | The missing page opens on a plan of a door in a wall, which does not read as one, and the heading starts below it | `/sdfsd/` in all three kits, 1280: heading at 396 px; 360: 278 px | `base.css.ts`, `.so-not-found` | Composition | B | D1 | No drawing; the heading opens where Contact's does | 396 → 142 px; 278 → 108 px |
