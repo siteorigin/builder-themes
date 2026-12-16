@@ -53,7 +53,7 @@ Three sites that no one should take for the same one.
 | Kit | Look | Dominant colour | First screen | Type and edges | For |
 |---|---|---|---|---|---|
 | Business (default) | Foundation's own | Ivory, sand and deep green | A hand setting a stool into the card model, as wide as the window, with the headline on one line under it | Fraunces 530, pill buttons, square openings | A homeowner choosing a studio |
-| Studio | `dusk` | Dusk blue and lamplight | One corner of a room at breakfast and after dark, side by side, over the title and who they are | Larger, lighter Fraunces, fine lamplight edge, tight corners | A client judging the work |
+| Studio | `dusk` | Dusk blue and lamplight | A front door standing open at night, filling the window, with the title on it | Larger, lighter Fraunces, fine lamplight edge, tight corners | A client judging the work |
 | Journal | `harbour` | Pale blue and navy | Navy bar, an open notebook with a drawing and a crossed-out thought facing the title, earlier notes along the foot | Lora, italic dates, squared buttons | A reader |
 
 Each kit carries its opening through its own pages:
@@ -63,9 +63,11 @@ Each kit carries its opening through its own pages:
   large ruled list. About says who they are beside the three of them at work round the model, then
   gives each a portrait and what to ask them for, and how they work as a ruled list. Contact
   sets how to reach them beside the form, then the shopfront with its green door open, and the first questions.
-- **Studio, a dark stage and the hour:** Home opens on one corner twice, at breakfast and after dark, edge to edge, with
-  the title, who they are and a button in one row beneath, then asks three questions about the visitor's own day, each under a room
-  that answers it. Work is one house through a day, and the page goes dark as it
+- **Studio, a dark stage and the hour:** Home is dark from top to bottom and led by its pictures: a front door standing
+  open at night, one corner at eight in the morning and eight in the evening, the stair of the house it leads to, and the
+  last lamp beside the invitation. One line runs down the page, five twelfths in, and words and pictures start or stop on
+  it. Blocks stand one section apart, from the title to the hero's edge and from the last block to the footer included.
+  Work is one house through a day, and the page goes dark as it
   does: pale at seven, black under the last lamp, each picture narrower than the one before. Process is one
   room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
   the last evening as one passage of things to try in the dark.

@@ -287,12 +287,19 @@ describe('the Studio kit', () => {
     const s = createStarterState('studio', 'Harbor Studio', false, 'foundation');
     const contact = { type: 'page', target: pageAt(s, '/contact/').id };
     const work = { type: 'page', target: pageAt(s, '/work/').id };
-    const on = (state: ProjectState, pageId: string, id: string) => instances(state, pageId).find((n) => n.definitionId.endsWith(id))!;
+    const process = { type: 'page', target: pageAt(s, '/process/').id };
     const home = pageAt(s, '/').id;
-    // Home opens on one corner twice, by day and after dark, with its one button to the Work page.
-    const opening = Object.values(s.pages[home].nodes);
-    expect(opening.flatMap((n) => (n.kind === 'link' ? [n.link] : []))).toContainEqual(work);
-    expect(on(s, home, 'cta.banner').props).toMatchObject({ primaryLabel: 'Start a project', primaryLink: contact, secondaryLabel: '' });
+    // Home's links, down the page: the house from the title and from its stair, how the studio works, and the invitation.
+    const down = Object.values(s.pages[home].nodes).flatMap((n) => (n.kind === 'link' ? [{ label: n.label, link: n.link }] : []));
+    expect(down).toHaveLength(4);
+    expect(down).toEqual(
+      expect.arrayContaining([
+        { label: 'Tour a house', link: work },
+        { label: 'How we work', link: process },
+        { label: 'Tour the house', link: work },
+        { label: 'Start a project', link: contact }
+      ])
+    );
 
     // The theme's own studio Home, added to this site.
     const r = applyOperations(s, [{ type: 'page.create', title: 'Home again', route: '/home-again/', layoutId: 'home-studio' }]);
