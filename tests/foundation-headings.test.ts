@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 /** Foundation's headings under the pointer, and the icon beside a title that opens (themes/foundation/REVIEW.md D12). */
@@ -49,4 +49,15 @@ it('shows the corners an owner sets on the picture beside words, with none of th
   const crop = rules('content.media/ContentMedia').filter(([, selector]) => selector!.trim().endsWith('.media__crop')).map(([, , body]) => body!).join('\n');
   expect(crop).toContain('overflow: hidden');
   expect(crop).not.toContain('border-radius');
+});
+
+/** One shade for every line that divides rows or sections (themes/foundation/REVIEW.md D15). Card edges, controls, dotted leaders, totals and the drawn browser window are other things, and keep their own. */
+it('draws every dividing line in one shade', () => {
+  const components = 'themes/foundation/components';
+  const files = readdirSync(components, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.svelte') && !f.includes('hero.screenshot'));
+  const shades = files.flatMap((file) =>
+    [...readFileSync(`${components}/${file}`, 'utf8').matchAll(/border-block(?:-start|-end)?(?:-color)?:[^;]*?\bsolid\b[^;]*color-mix\(in srgb, currentColor (\d+)%[^;]*;/g)].map(([, share]) => `${file} ${share}%`)
+  );
+  expect(shades.length).toBeGreaterThan(30);
+  expect(shades.filter((s) => !s.endsWith(' 14%'))).toEqual([]);
 });

@@ -318,7 +318,7 @@
 	}
 	:where(.menu--layout-reading) .menu__category {
 		padding-block-end: var(--so-space-sm);
-		border-block-end: 1px solid currentColor;
+		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where(.menu--style-compact) .menu__groups {
 		--menu-gap: var(--so-space-sm);
@@ -414,7 +414,7 @@
 		}
 		:where(.menu--layout-default .menu__side + .menu__groups--single) .menu__item:where(.menu__items:only-child > *) {
 			padding-block: var(--menu-gap, var(--so-space-md)) var(--menu-gap, var(--so-space-lg));
-			border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
 		/* Round 1, 1.9: the section's own padding ends the ledger, as it starts it, so the room under the last price
 		   matches the room over the heading. */

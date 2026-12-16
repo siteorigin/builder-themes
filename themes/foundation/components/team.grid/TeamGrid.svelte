@@ -273,7 +273,7 @@
 	:where(.team--layout-directory) .team__member,
 	:where(.team--layout-default .team__grid:has(.team__member:not([data-portrait])):has(:global(.team__portrait))) .team__member {
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	@container staff (width >= 33rem) {
 		:where(.team--layout-directory) .team__member,

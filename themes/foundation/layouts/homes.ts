@@ -60,7 +60,7 @@ export function studioHome(b: ContentBuilder): string[] {
           b.link('about', pageLink('about'), 'Meet the studio', 'text', { name: 'About', styles: MORE })
         ])
       ]),
-      b.el('call', 'div', { name: 'First call', styles: { base: { layout: 'row', align: 'center', wrap: true, gap: tok('space.lg'), paddingBlockStart: tok('space.xl'), marginBlockStart: tok('space.2xl'), borderBlockStart: tok('border.strong'), justify: 'space-between' } } }, [
+      b.el('call', 'div', { name: 'First call', styles: { base: { layout: 'row', align: 'center', wrap: true, gap: tok('space.lg'), paddingBlockStart: tok('space.xl'), marginBlockStart: tok('space.2xl'), borderBlockStart: '1px solid color-mix(in srgb, currentColor 14%, transparent)', justify: 'space-between' } } }, [
         b.text('offer', 'p', 'The first call is free', { name: 'Offer', styles: heading }),
         b.link('contact', pageLink('contact'), 'Book a consultation', 'primary', { name: 'Contact' })
       ])

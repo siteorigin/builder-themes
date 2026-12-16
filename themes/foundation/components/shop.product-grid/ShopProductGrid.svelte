@@ -341,7 +341,7 @@
 		}
 
 		:scope:where(.product-grid--layout-list) :global(:where(.shop-card)) {
-			border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 			padding-block-start: var(--so-space-lg);
 		}
 		:scope:where(.product-grid--layout-list) :global(:where(.shop-card__image)) {

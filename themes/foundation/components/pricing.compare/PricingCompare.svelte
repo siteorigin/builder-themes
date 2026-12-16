@@ -221,7 +221,7 @@
 		flex-direction: column;
 		padding-block: var(--so-space-md);
 		padding-inline: 0;
-		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		font-weight: inherit;
 		text-align: start;
 	}
@@ -275,7 +275,7 @@
 		display: flex;
 		flex-direction: column;
 		padding-block: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	.compare__feature {
 		display: flex;
@@ -359,7 +359,7 @@
 		display: flex;
 		flex-direction: column;
 		padding-block-start: var(--so-space-sm);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	.compare__action-cell {
 		display: flex;

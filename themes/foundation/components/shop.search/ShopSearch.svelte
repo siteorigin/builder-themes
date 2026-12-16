@@ -273,7 +273,7 @@
 		min-height: 44px;
 		overflow-wrap: anywhere;
 		text-underline-offset: 0.2em;
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		padding-block: var(--so-space-sm);
 		color: inherit;
 	}

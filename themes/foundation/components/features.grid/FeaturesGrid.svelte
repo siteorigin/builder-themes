@@ -212,7 +212,7 @@
 		align-items: start;
 		row-gap: 0;
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	/* In one column there is no neighbour to line up with, so each card is as tall as its words. */
 	@media (max-width: 767.98px) {
@@ -444,7 +444,7 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: baseline;
 			padding-block-start: var(--so-space-lg);
-			border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
 		:where(.features--layout-ledger .features__card, .features:not(.features--layout-sticky-split) .features__card:only-child) .features__mark {
 			grid-column: 1 / var(--service-line);

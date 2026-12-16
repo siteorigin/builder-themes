@@ -292,7 +292,7 @@
 	.gallery__note {
 		max-width: 44rem;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);

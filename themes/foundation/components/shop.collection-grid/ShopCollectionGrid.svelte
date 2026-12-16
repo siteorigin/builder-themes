@@ -201,7 +201,7 @@
 	:where(.collection-grid--layout-list) .collection-grid__card {
 		padding: var(--so-space-lg) 0 0;
 		border-radius: 0;
-		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		background: none;
 		gap: var(--so-space-lg);
 	}

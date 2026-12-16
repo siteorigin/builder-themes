@@ -283,7 +283,7 @@
 	}
 	:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating, .posts--layout-text) .posts__item:where(:not(:first-child)) {
 		padding-block-start: var(--so-space-xl);
-		border-block-start: var(--so-border-default);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 
 	/* Its split is how many of ten columns its picture takes beside its text, in the layouts that set them side by side. */
@@ -347,7 +347,7 @@
 	/* An entry in columns with no picture hangs from a hairline, so it is plainly its own; a picture is edge enough. */
 	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead, .posts__card--index, :has(.posts__media))) {
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	/* Featured first: the newest entry large across every column, its picture beside its text where there is room. */
 	.posts__item--lead {
@@ -360,7 +360,7 @@
 		align-items: start;
 		column-gap: var(--so-space-lg);
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	.posts__card--index:where(:has(.posts__media)) {
 		grid-template-columns: minmax(0, 1fr) clamp(6rem, 20%, 7.5rem);
@@ -852,7 +852,7 @@
 	/* Beside a notebook page they are its contents: each on a rule, the date and the writer in the same hand. */
 	:where(.posts--notebook.posts--spread) .posts__card--index {
 		padding-block-end: var(--so-space-md);
-		border-block-end: 1px solid var(--so-color-sheet-rule, color-mix(in srgb, currentColor 26%, transparent));
+		border-block-end: 1px solid var(--so-color-sheet-rule, color-mix(in srgb, currentColor 14%, transparent));
 	}
 	:where(.posts--notebook.posts--spread .posts__card--index) .posts__meta {
 		font-family: var(--so-text-h3-family);
@@ -862,7 +862,7 @@
 	}
 
 	:where(.posts--tone-inverse.posts--spread) .posts__card--index {
-		border-block-end-color: color-mix(in srgb, currentColor 26%, transparent);
+		border-block-end-color: color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where(.posts--tone-inverse.posts--spread .posts__card--index) .posts__meta {
 		color: var(--so-color-accent);
@@ -902,6 +902,6 @@
 	.posts__notice {
 		max-width: var(--so-container-reading);
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 </style>

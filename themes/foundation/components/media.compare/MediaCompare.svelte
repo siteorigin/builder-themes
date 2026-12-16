@@ -248,7 +248,7 @@
 	}
 	.compare__note:where(:only-child) {
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	.compare__label {
 		font-family: var(--so-text-h3-family);

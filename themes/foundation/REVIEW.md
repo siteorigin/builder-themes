@@ -33,6 +33,7 @@ Measures in characters are estimated at 0.5 em a character.
 | D12 | **A heading that answers the pointer.** A title that opens something or leads somewhere takes the link color, the accent on a dark section, and no underline, so it stays a heading. Underlines are for links in text. The arrow or plus beside a title is the title's own color, at rest and under the pointer, never the small print's gray | Round 14 | The author: "we don't usually underline headings on hover". Broadsheet's review had settled both the same way (its D9 and D34); there 7 of 8 magazines, publishers and museums with a list that opens set the icon in the title's color | `content.steps-media`, `faq.list`, `team.grid`, `blog.posts`, `blog.featured`, the shop cards and collections; `kits/journal.ts`. Two large lines in the kits that are links or buttons, not headings, keep theirs (`layouts/homes.ts`, `patterns/drawn.ts`) | `tests/foundation-headings.test.ts`; every heading link on the four previews hovered |
 | D13 | **Steps beside a picture.** With a picture for every step, the opening stands over the steps in one column and the picture is beside both, level with the opening. In one column, on a phone or with a picture missing, the opening stays above the steps | Round 15 | Picked by the author from the old and new layouts drawn on the real page. Broadsheet's D34 has it too; there 3 of 11 product pages with a list beside a picture put the heading in the list's own column | `content.steps-media` | The opening's top level with the picture's at 800, 1280 and 1920; no overflow in any case at 360 and 1280 |
 | D14 | **Tables.** Ruled as the price list is: one hairline for each row and the same one under the column names, which are small labels in the link color. A short row name (a week, a day, a size) is set as a list's names are, `text.h3`, smaller in a phone's column so a long day fits on one line. Where the last column is the answer, the values before it are muted. A total keeps its heavier line | Round 15 | Picked by the author from three versions. 23 process and table sections on other sites: 9 columns side by side, 5 ruled rows led by a large number, time or title, 3 tables on a white card, 3 steps down a line, 3 plain tables, all on software sites | `data.table`, `block.table`; `layouts/guides.ts` | `tests/foundation-headings.test.ts`; every case of both at 360 and 1280 |
+| D15 | **One line shade.** Every line that divides rows or sections is 1 px of the ground's own text color at 14%, so it is as light on cream as on sand, and shows on the dark grounds. Card edges, controls, dotted price leaders, a table's total, a summary's strong rules and the page header's accent rule are other things and keep their own | Round 18 | Picked by the author from five live versions: 10, 14, 18, 22 and 30% | Every component with a ruled list; `collections/article.ts` | `tests/foundation-headings.test.ts`, "draws every dividing line in one shade" |
 
 ## Round 1: Gate B, 2026-12-15, `61945dd2`
 
@@ -341,4 +342,17 @@ About, read against the decisions the first four pages settled.
 |---|---|---|---|---|---|---|---|---|
 | 17.1 | About never says who the studio is, sets its three people in one large sentence and leaves out their portraits | 14 studios' About pages, mostly interior designers: all say who they are in the first words or under the first picture, 11 show portraits with names, none names its team in a sentence | Kit | Composition | B | Picked by the author from two versions | Words beside the team's photo, three portraits, how they work as a ruled list, the shared invitation | 5 sections → 4 |
 | 17.2 | In words beside a picture, square corners set on the picture do not show | `content.media`, every width: 0 px set, 10 px drawn | The wrapper round the picture had corners of its own | Shape | B | None | The wrapper has none | 10 → 0 px |
-| 17.3 | Lines of the same kind come in different shades | 1280, contrast with the ground: questions and facts 1.32, "How we work" and tables 1.56, price list 1.55, the numbered photo's list 1.88 | Each section's own mix | Lines | B | Open | None yet | Waiting for the author |
+| 17.3 | Lines of the same kind come in different shades | 1280, contrast with the ground: questions and facts 1.32, "How we work" and tables 1.56, price list 1.55, the numbered photo's list 1.88 | Each section's own mix | Lines | B | D15 | Round 18 | See 18.1 |
+
+## Round 18: Gate B, 2026-12-16, `73ef0f92`
+
+### Notes
+
+- Pick one line shade for the whole theme. Version 2 of five.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 18.1 | Dividing lines come in different shades | 12 to 30% of the text color between sections; `How we work` 22%, questions 14%, the numbered photo's list 30% | Each section's own mix | Lines | B | D15 (new) | One shade | 12 to 30 → 14% |
+| 18.2 | Two dividing lines are in the full text color | The line under a price list's category in the reading layout, and the one over the first call in the studio home layout | `pricing.menu`, `layouts/homes.ts` | Lines | B | D15 | The same shade | 100 → 14% |

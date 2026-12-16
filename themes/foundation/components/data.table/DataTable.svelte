@@ -221,7 +221,7 @@
 	}
 	/* One line across the row, whatever color each cell's words are. */
 	.so-table__body :global(:is(thead th, tbody td, tbody th:where([scope='row']))) {
-		border-block-end-color: color-mix(in srgb, var(--so-table-pin-text) 22%, transparent);
+		border-block-end-color: color-mix(in srgb, var(--so-table-pin-text) 14%, transparent);
 	}
 	:where(.so-table--tone-inverse) .so-table__body :global(:is(thead th)) {
 		color: var(--so-color-accent);
@@ -248,7 +248,7 @@
 		color: color-mix(in srgb, currentColor 78%, transparent);
 	}
 	:where(.so-table--style-grid) .so-table__body :global(:where(th + th, td + td, th + td)) {
-		border-inline-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-inline-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	/* Tint the entire row, leaving the pinned cell's opaque backing in place.
 	   Restart the rhythm at each group, skipping its heading. */

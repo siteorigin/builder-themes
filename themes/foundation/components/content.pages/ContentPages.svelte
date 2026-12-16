@@ -279,7 +279,7 @@
 		min-width: 0;
 	}
 	.page-list__copy:where(:only-child) {
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		padding-block-start: var(--so-space-xs);
 	}
 	:where(.page-list__card) :global(.page-list__title) {
@@ -345,11 +345,11 @@
 	}
 	:where(.page-list--layout-rows, .page-list--layout-directory) .page-list__grid {
 		gap: 0;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where(.page-list--layout-rows, .page-list--layout-directory) .page-list__card {
 		padding-block: var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where(.page-list--layout-rows, .page-list--layout-directory) .page-list__copy {
 		border: 0;

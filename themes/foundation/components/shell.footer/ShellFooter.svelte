@@ -386,7 +386,7 @@
 		gap: var(--so-space-xs) var(--so-space-xl);
 		margin-block-start: var(--footer-close);
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where(.footer--layout-minimal) .footer__bottom {
 		margin-block-start: var(--so-space-xl);

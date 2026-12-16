@@ -129,7 +129,7 @@
 		}
 	}
 	.checklist__item {
-		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		break-inside: avoid;
 	}
 	.checklist__row {
@@ -212,7 +212,7 @@
 			flex-wrap: wrap;
 			gap: var(--so-space-xs) var(--so-space-lg);
 			padding-block-start: var(--so-space-md);
-			border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
 	}
 	.checklist__status {

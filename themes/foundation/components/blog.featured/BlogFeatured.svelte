@@ -390,6 +390,6 @@
 	.featured-post__notice {
 		max-width: var(--so-container-reading);
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 </style>

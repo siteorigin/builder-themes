@@ -380,7 +380,7 @@
 		display: flex;
 		flex-direction: column;
 		padding-block: var(--so-space-sm);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		break-inside: avoid;
 	}
 	.guide__title {
