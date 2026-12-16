@@ -480,3 +480,15 @@ About, read against the decisions the first four pages settled.
 | 26.4 | The last block stands further from the footer than from the block before it | Home, 1280: 112 px above it, 184 to the footer's first line | Kit and `shell.footer` | Rhythm | B | None | The section less the space the footer already holds | 184 → 112 px |
 | 26.5 | The two corner pictures end at different heights on a tablet | Home, 768: one caption takes three lines, the other two | Kit | Alignment | B | None | Both captions hold three lines | 27 px apart → level |
 | 26.6 | On a phone the statement stands as close to the hero as to its own picture | Home, 360: 48 px on both sides | Kit | Rhythm | B | None | One section after the hero | 48 → 68 px |
+
+## Round 27: Gate B, 2026-12-16, `d59c783f`
+
+### Notes
+
+- Reconcile the space under "One house, from the stair at seven in the morning" with the space above the footer.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 27.1 | The house's heading ends well above the words beside it, so the space over the lamp looks far larger than the space under it | Home, 1280: 198 px from the heading to the lamp, 112 from the lamp to the footer's first line | Kit, 26.4 | Rhythm | B | None | The link stands under its heading, so both columns end together, and the empty part of its tap area is not counted | Letters to lamp and lamp to the footer's letters: level at six widths, 1920 to 360 |

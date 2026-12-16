@@ -63,6 +63,8 @@ const DIRECT_LINK = { base: { textStyle: tok('text.h2') } };
 const LINE = 'minmax(0, 5fr) minmax(0, 7fr)';
 const PHOTO = { width: 'fill', objectFit: 'cover', radius: '0px' } as const;
 const CAPTION = { textStyle: tok('text.body'), maxWidth: '26em', customCss: 'text-wrap: pretty' } as const;
+/** A link's tap area is taller than its words. Where it ends a block, the empty part under them is not counted. */
+const UNDER_LINK = 'justify-self: start; align-self: start; margin-block-end: -0.8125rem';
 /** On a tablet the narrower caption takes three lines, so both hold three and the pictures above them end level. */
 const CAPTION_TABLET = { customCss: 'text-wrap: pretty; min-height: 3lh' } as const;
 /** What the footer's own space leaves of a section's, so the last block stands as far from it as from the one before. */
@@ -184,12 +186,10 @@ export const STUDIO_KIT: SiteKit = siteKit(
         ]),
         b.el('house', 'section', { name: 'The house', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlockStart: tok('space.section') } } }, [
           b.image('house-stair', sampleImage('staircase'), { name: 'The stair at Ashford', styles: { base: { ...PHOTO, aspectRatio: '2/1', objectPosition: '50% 60%' }, phone: { aspectRatio: '1/1' } } }),
-          b.el('house-inner', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: LINE, columnGap: tok('space.2xl'), align: 'baseline', paddingBlockStart: tok('space.2xl') }, phone: { layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.xl') } } }, [
+          b.el('house-inner', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: LINE, columnGap: tok('space.2xl'), rowGap: tok('space.sm'), align: 'baseline', paddingBlockStart: tok('space.2xl') }, phone: { layout: 'stack', gap: tok('space.md'), rowGap: tok('space.md'), paddingBlockStart: tok('space.xl') } } }, [
             b.text('house-title', 'h2', 'A day at Ashford', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-            b.el('house-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm') } } }, [
-              b.text('house-text', 'p', 'One house, from the stair at seven in the morning to the last lamp at night.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em' } } }),
-              b.link('house-link', pageLink('work'), 'Tour the house', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the work', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px' } } })
-            ])
+            b.text('house-text', 'p', 'One house, from the stair at seven in the morning to the last lamp at night.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', rowSpan: '2' } } }),
+            b.link('house-link', pageLink('work'), 'Tour the house', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the work', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', customCss: UNDER_LINK } } })
           ])
         ]),
         b.el('start', 'section', { name: 'Start', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlockStart: tok('space.section'), paddingBlockEnd: BEFORE_FOOTER }, tablet: { paddingBlockEnd: BEFORE_FOOTER_SMALL }, phone: { paddingBlockEnd: BEFORE_FOOTER_SMALL } } }, [
