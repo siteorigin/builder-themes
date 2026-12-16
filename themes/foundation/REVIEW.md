@@ -327,3 +327,18 @@ About, read against the decisions the first four pages settled.
 | 16.5 | The invitation is drawn by hand, not with the one the other pages end on | 1280: 72 px above and below, where they have 105; lead 16 px under its heading, where they have 24 | Kit | Rhythm | B | D1, D8 | The shared invitation | 72 → 105 px; 16 → 24 |
 | 16.6 | Two sections sit closer together on a phone than the rest | 360: 48 px, where every other section has 64 | Kit styles | Rhythm | B | D1 | `space.section` | 48 → 64 px |
 | 16.7 | Below the widest screens the three people run together as one paragraph | 768 and 360: the second name starts mid-line | Kit | Composition | B | None | Each person starts a line, `space.sm` apart | Names that start a line at 360: 1 → 3 of 3 |
+
+## Round 17: Gate B, 2026-12-16, `9d05a54c`
+
+### Notes
+
+- About's layout does not work. Go with version A.
+- Report the color of the horizontal lines, such as those in "How we work".
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 17.1 | About never says who the studio is, sets its three people in one large sentence and leaves out their portraits | 14 studios' About pages, mostly interior designers: all say who they are in the first words or under the first picture, 11 show portraits with names, none names its team in a sentence | Kit | Composition | B | Picked by the author from two versions | Words beside the team's photo, three portraits, how they work as a ruled list, the shared invitation | 5 sections → 4 |
+| 17.2 | In words beside a picture, square corners set on the picture do not show | `content.media`, every width: 0 px set, 10 px drawn | The wrapper round the picture had corners of its own | Shape | B | None | The wrapper has none | 10 → 0 px |
+| 17.3 | Lines of the same kind come in different shades | 1280, contrast with the ground: questions and facts 1.32, "How we work" and tables 1.56, price list 1.55, the numbered photo's list 1.88 | Each section's own mix | Lines | B | Open | None yet | Waiting for the author |

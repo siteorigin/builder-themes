@@ -17,6 +17,7 @@ import { createStarterState } from '@catalogue/starters';
 import { showsItemsWithSoImage } from '@generator/checks';
 import { generateProject, pageFile } from '@generator/index';
 import { publishedState } from '@engine/published-state';
+import { installComponent, makeInstance } from '@engine/install';
 import { THEMES } from '@themes/index';
 import { loadedRelease } from './helpers/release';
 
@@ -84,13 +85,14 @@ async function render(state: ProjectState, file: string): Promise<string> {
 
 type Picture = { alt: string; caption: string; decorative?: boolean; action: 'link' | 'image' | 'none'; missing?: boolean };
 
-/** Foundation's Business gallery with these pictures, each linking to an address of its own: its grid's markup. */
+/** A Foundation gallery with these pictures, each linking to an address of its own: its grid's markup. It stands on Business's About page in place of the team's portraits, since no kit page has a gallery. */
 async function grid(pictures: Picture[]): Promise<string> {
   const state = createStarterState('business', 'Studio', true, 'foundation');
-  const page = Object.values(state.pages).find((p) => Object.values(p.nodes).some((n) => n.kind === 'instance' && n.definitionId.endsWith('media.gallery')))!;
-  const gallery = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.definitionId.endsWith('media.gallery'));
-  if (gallery?.kind !== 'instance') throw new Error('Business has no gallery');
-  const sample = (gallery.props.images as { image: object }[])[0].image;
+  const page = Object.values(state.pages).find((p) => p.route === '/about/')!;
+  const gallery = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.definitionId.endsWith('team.grid'));
+  if (gallery?.kind !== 'instance') throw new Error('About has no team to stand the gallery in for');
+  const sample = (gallery.props.people as { portrait: object }[])[0].portrait;
+  Object.assign(gallery, { definitionId: installComponent(state, 'media.gallery'), props: { eyebrow: '', heading: 'Rooms', lead: '' }, variants: {}, partOverrides: {} });
   gallery.props.images = pictures.map(({ alt, caption, decorative, action, missing }, i) => ({
     id: `picture-${i}`,
     image: { ...sample, alt, decorative: decorative ?? false },

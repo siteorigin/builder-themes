@@ -54,12 +54,12 @@ const SHOPFRONT = {
   media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '1/1' } }
 };
 
-/** The three in the picture, and what each is doing in it. */
-const WHO = [
-  { name: 'Hannah Wells', role: 'Founder & lead designer', does: 'looks in at the kitchen window.' },
-  { name: 'Marcus Lee', role: 'Project manager', does: 'has the next strip of wall.' },
-  { name: 'Sofia Alvarez', role: 'Interior designer', does: 'has just cut this one too short.' }
-];
+/** The three in the picture, and who to ask for what. */
+const TEAM = [
+  { name: 'Hannah Wells', role: 'Founder & lead designer', image: 'person-1', bio: 'Comes to your first visit, asks how you use the room and draws the plan.' },
+  { name: 'Marcus Lee', role: 'Project manager', image: 'person-2', bio: 'Picks up when you call. Books the builders and keeps the dates.' },
+  { name: 'Sofia Alvarez', role: 'Interior designer', image: 'person-3', bio: 'Builds the card model, then finds the timber, cloth and paint.' }
+] as const;
 
 /** A line drawn on the worktop. */
 const LINE = '3px solid var(--so-color-mat-soft)';
@@ -219,60 +219,41 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         closing(b, 'Tell us about the house', 'The rooms you have in mind and when you hope to move back in are enough for a first call.', 'Talk to the team')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Meet the team behind {siteName}.' }, (b) => [
-        // The three of them at work, as wide as the window, under the day it was: the page opens on people, not on a room.
-        b.place('hero.screenshot', {
+        // Who they are, in words, beside the three of them at work round the model.
+        b.place('hero.split', {
           eyebrow: '',
-          heading: 'A wet Tuesday at the table',
-          lead: '',
-          image: sampleImage('team'),
-          caption: ''
-        }, { variant: { frame: 'edge' }, overrides: {
-          root: { base: { paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.lg') } },
+          heading: 'Three of us, round one table',
+          lead: 'We are a small interior design studio in Millbrook. We make your room in card first, so you can move a wall before anyone builds it.',
+          primaryLabel: '',
+          secondaryLabel: '',
+          pictureFormat: 'inset',
+          image: sampleImage('team')
+        }, { overrides: {
           heading: OPENING_HEADING,
-          container: { base: { rowGap: tok('space.lg') } }
+          container: { base: { 'var:copyShare': 5 } },
+          // Wide enough for all three of them.
+          figure: { base: { aspectRatio: '16/9' } },
+          media: { base: { radius: '0px' } }
         } }),
-        // Who is who, said as the picture shows them, and what came of it: a strip of wall cut short and pieced out with tape.
-        b.el('too-short', 'section', { name: 'The wall cut too short', styles: { base: { paddingBlockEnd: tok('space.section') } } }, [
-          b.el('too-short-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.xl') }, phone: { gap: tok('space.lg') } } }, [
-            // Each of them starts a line, at every width, so nobody's role runs into the next name.
-            b.el('who', 'p', { name: 'Who is who', styles: { base: { textStyle: tok('text.h2'), maxWidth: '33em', layout: 'stack', gap: tok('space.sm'), fontWeight: '400', lineHeight: '1.25' }, phone: { fontSize: 'var(--so-text-h3-size)', lineHeight: '1.3' } } }, WHO.map((w, n) =>
-              b.el(`who-line-${n + 1}`, 'span', { name: w.name }, [
-                b.text(`who-${n + 1}`, 'span', w.name, { name: 'Name', styles: { base: { color: tok('color.brand'), fontWeight: '600', maxWidth: '100%', customCss: 'display: inline-block' } } }),
-                b.text(`who-role-${n + 1}`, 'span', ` (${w.role})`, { name: 'Role', styles: { base: { textStyle: tok('text.body'), color: tok('color.muted') } } }),
-                b.text(`who-does-${n + 1}`, 'span', ` ${w.does} `, { name: 'What they are doing' })
-              ])
-            )),
-            b.el('strip', 'div', { name: 'Strip of card, pieced out', styles: { base: { layout: 'row', gap: '0px', align: 'stretch', minHeight: '8rem' }, phone: { minHeight: '7.25rem' } } }, [
-              b.el('strip-long', 'div', { name: 'The piece cut short', styles: { base: { layout: 'stack', justify: 'center', background: tok('color.mat-soft'), color: tok('color.text'), paddingInline: tok('space.lg'), paddingBlock: tok('space.md'), minWidth: '0px', flexGrow: 1 }, phone: { paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.xl') } } }, [
-                b.text('strip-words', 'p', 'So we cut another one.', { name: 'Words', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } } })
-              ]),
-              b.el('tape', 'div', { name: 'Masking tape', styles: { base: { width: '5.5rem', height: '3rem', background: 'color-mix(in srgb, var(--so-color-accent) 32%, var(--so-color-surface))', flexShrink: 0, alignSelf: 'center', marginInlineStart: '-2.75rem', marginInlineEnd: '-2.75rem', rotate: -5 }, phone: { width: '3.25rem', height: '2.25rem', marginInlineStart: '-1.625rem', marginInlineEnd: '-1.625rem' } } }, []),
-              b.el('strip-patch', 'div', { name: 'The piece added', styles: { base: { width: '23%', background: 'color-mix(in srgb, var(--so-color-mat-soft) 90%, var(--so-color-text))', marginInlineStart: tok('space.2xs'), marginBlockStart: tok('space.xs'), flexShrink: 0 } } }, [])
-            ])
-          ])
-        ]),
-        // What a model is for, shown: one kitchen, one table, and the quarter turn that lets people past it.
-        b.place('media.gallery', {
+        b.place('team.grid', {
           eyebrow: '',
-          heading: 'Which way would you put the table?',
-          lead: 'On a plan both looked fine. In card, only one of them let anybody in.',
-          images: [
-            { image: sampleImage('table-long'), caption: 'Along the wall. Six seats, and nobody gets past to the kitchen.', action: 'image' },
-            { image: sampleImage('table-turned'), caption: 'A quarter turn. The same six seats, and a clear way through from the door.', action: 'image' }
+          heading: 'Who you will meet',
+          lead: '',
+          portraitShape: 'portrait',
+          people: TEAM.map((t) => ({ portrait: sampleImage(t.image), name: t.name, role: t.role, bio: t.bio }))
+        }, { variant: { tone: 'muted' }, overrides: { portrait: { base: { radius: '0px' } } } }),
+        b.place('features.grid', {
+          eyebrow: '',
+          heading: 'How we work',
+          lead: '',
+          visual: 'none',
+          items: [
+            { title: 'We build it in card first', description: 'A wall is easy to move while it is made of card. You see the room on your own table before you pay a builder.', linkLabel: '' },
+            { title: 'The builder joins us early', description: 'They sit down with us while the plan can still change, and say what will cost more.', linkLabel: '' },
+            { title: 'One old thing always stays', description: 'It might be a chair, a lamp or a door. It goes in first, and we draw the room round it.', linkLabel: '' }
           ]
-        }, { variant: { tone: 'inverse' }, overrides: { heading: { base: { maxWidth: '14em' } }, grid: { base: { 'var:featuredShare': 6 } }, frame: { base: { background: 'transparent', border: '0px solid transparent', shadow: 'none', radius: '0px', paddingBlock: '0px', paddingInline: '0px' } }, image: { base: { aspectRatio: '4/3', radius: '0px' } }, caption: { base: { textStyle: tok('text.lead') } } } }),
-        b.el('first-table', 'section', { name: 'How it began', styles: { base: { paddingBlock: tok('space.section') } } }, [
-          b.el('first-table-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg') } } }, [
-            b.text('first-table-title', 'h2', 'Our first table was four feet wide', { name: 'Heading', styles: { base: { textStyle: tok('text.h2'), maxWidth: '12em' } } }),
-            b.rich('first-table-text', [
-              'Everyone had to fit round it. There are three of us now, in a workroom on Harbor Lane, and we still sit down together.',
-              'The builder joins us early. A wall is easy to move while it is made of card.',
-              'One old thing always stays. It might be a chair, a lamp or a door. It goes in first, and we draw the room round it.'
-            ], { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em' } } })
-          ])
-        ]),
-        // The same strip of card, whole this time, from one side of the page to the other.
-        closing(b, 'What would you try in card?', 'The first call takes fifteen minutes and is free. A two-hour visit costs a fixed $350.', 'Arrange a call')
+        }, { variant: { layout: 'ledger' } }),
+        closing(b, 'Come and sit with us', 'The first call takes fifteen minutes and is free. A two-hour visit costs a fixed $350.', 'Arrange a call')
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // The shop itself: its sign board across the page, lettered with the one thing to look for, and the door under it.

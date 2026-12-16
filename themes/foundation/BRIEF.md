@@ -60,8 +60,8 @@ Each kit carries its opening through its own pages:
 
 - **Business, try it small first:** the Home opens on the card model as wide as the window, standing in the kitchen it
   became, then follows one corner of it: in the way, cut round with scissors, and built at full size. Its prices are a
-  large ruled list. About is the table: the three at work round the model, a strip of card cut too short and pieced out,
-  one room tried two ways, and where it began. Contact is the shopfront with its door open between the title and the phone
+  large ruled list. About says who they are beside the three of them at work round the model, then
+  gives each a portrait and what to ask them for, and how they work as a ruled list. Contact is the shopfront with its door open between the title and the phone
   number, then a worktop drawn from above with its corner cut off, what to bring, and the first questions.
 - **Studio, a dark stage and the hour:** Home opens on one corner twice, at breakfast and after dark, edge to edge, then
   asks three large questions about the visitor's own day. Work is one house through a day, and the page goes dark as it

@@ -44,3 +44,9 @@ describe("Foundation's tables", () => {
     expect(names).toContain('font-family: var(--so-text-h3-family)');
   });
 });
+
+it('shows the corners an owner sets on the picture beside words, with none of the wrapper\'s own (content.media)', () => {
+  const crop = rules('content.media/ContentMedia').filter(([, selector]) => selector!.trim().endsWith('.media__crop')).map(([, , body]) => body!).join('\n');
+  expect(crop).toContain('overflow: hidden');
+  expect(crop).not.toContain('border-radius');
+});

@@ -217,7 +217,7 @@ describe('the Business kit', () => {
     const sections = (pageId: string) => instances(s, pageId).filter((n) => s.pages[pageId].rootIds.includes(n.id));
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
     expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'pricing.menu', 'cta.banner']);
-    expect(ids(about.id)).toEqual(['hero.screenshot', 'media.gallery', 'cta.banner']);
+    expect(ids(about.id)).toEqual(['hero.split', 'team.grid', 'features.grid', 'cta.banner']);
     expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'faq.list']);
 
     const [hero, finished, prices, cta] = sections(home.id);
@@ -245,15 +245,18 @@ describe('the Business kit', () => {
     expect(cta.variants).toEqual({ layout: 'start', tone: 'muted' });
     expect(cta.props).toMatchObject({ heading: 'Bring a sketch. A napkin will do.', primaryLabel: 'Tell us about it', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
 
-    const [table, turned, invitation] = sections(about.id);
-    expect(table.props).toMatchObject({ heading: 'A wet Tuesday at the table' });
-    // The three of them are pictured together at work, and named by what each is doing in the picture.
-    expect((table.props.image as ImageValue).assetId).toBe(picture('team'));
-    const words = Object.values(about.nodes).flatMap((n) => (n.kind === 'text' ? [n.text] : []));
-    expect(words).toEqual(expect.arrayContaining(['Hannah Wells', ' (Founder & lead designer)', 'Marcus Lee', ' (Project manager)', 'Sofia Alvarez', ' (Interior designer)', 'Our first table was four feet wide']));
-    // One room in card twice, its table turned between them.
-    expect((turned.props.images as Array<{ image: ImageValue }>).map((i) => i.image.assetId)).toEqual([picture('table-long'), picture('table-turned')]);
-    expect(invitation.props).toMatchObject({ heading: 'What would you try in card?', primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
+    const [studio, people, method, invitation] = sections(about.id);
+    // Who they are beside the three of them at work, then each of them in a portrait, then how they work.
+    expect(studio.props).toMatchObject({ heading: 'Three of us, round one table' });
+    expect((studio.props.image as ImageValue).assetId).toBe(picture('team'));
+    expect((people.props.people as Array<{ name: string; role: string; portrait: ImageValue }>).map((p) => [p.name, p.role, p.portrait.assetId])).toEqual([
+      ['Hannah Wells', 'Founder & lead designer', picture('person-1')],
+      ['Marcus Lee', 'Project manager', picture('person-2')],
+      ['Sofia Alvarez', 'Interior designer', picture('person-3')]
+    ]);
+    expect(method.variants).toMatchObject({ layout: 'ledger' });
+    expect((method.props.items as Array<{ title: string }>).map((i) => i.title)).toEqual(['We build it in card first', 'The builder joins us early', 'One old thing always stays']);
+    expect(invitation.props).toMatchObject({ heading: 'Come and sit with us', primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
     // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint,
     // in fields that follow Site details (tests/kit-contact-details.test.ts).
     const [visit, lettering] = sections(contact.id);
