@@ -75,15 +75,15 @@ const WALK = [
 const QUESTIONS: { id: string; name: string; asks: string; answer: string; room: string }[] = [
   {
     id: 'waking', name: 'Waking', asks: 'What wakes you up?', room: 'bedroom',
-    answer: 'If it is the sun, we turn the bed to the wall it reaches at seven. If it is the garbage truck, we move the room.'
+    answer: 'If it is the sun, the bed goes where the light lands at seven. If it is the street, the bedroom moves to the back.'
   },
   {
-    id: 'cooking', name: 'Cooking', asks: 'Do you ever chop in your own shadow?', room: 'kitchen',
-    answer: 'Then the worktop goes where the daylight lands, and for the evening the lamp hangs in front of you, never behind.'
+    id: 'cooking', name: 'Cooking', asks: 'When do you cook?', room: 'kitchen',
+    answer: 'If it is early, the worktop goes beside the window. If it is late, the lamp hangs in front of you and never behind you.'
   },
   {
-    id: 'ending', name: 'Last light', asks: 'Which light do you leave on?', room: 'lamp-on',
-    answer: 'We choose that lamp first, and let the corners go.'
+    id: 'reading', name: 'Reading', asks: 'Where do you read?', room: 'lamp-on',
+    answer: 'We put the chair there first. Then a lamp at your shoulder, and a table close enough for the book and a mug.'
   }
 ];
 /**
@@ -175,7 +175,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
             b.el('opening-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 3fr)', columnGap: tok('space.2xl'), align: 'start' }, tablet: { gridTemplate: 'repeat(2, minmax(0, 1fr))' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.md') } } }, [
               b.text('title', 'h1', 'Every room has its hour', { name: 'Heading', styles: { base: { textStyle: tok('text.h1') } } }),
               b.el('opening-way-on', 'div', { name: 'Way on', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.lg') } } }, [
-                b.text('opening-lead', 'p', 'We are interior designers. We plan each room around the time of day you use it, like this corner at breakfast and after supper.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em' } } }),
+                b.text('opening-lead', 'p', 'We design interiors around the hours you keep, from breakfast in the sun to supper by lamplight.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: balance' } } }),
                 b.link('tour', pageLink('work'), 'Tour the house', 'primary', { name: 'Button' })
               ])
             ])
@@ -184,16 +184,26 @@ export const STUDIO_KIT: SiteKit = siteKit(
         // What the studio asks first, each question under a room that answers it.
         b.el('asked-first', 'section', { name: 'Asked first', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.section') } } }, [
           b.el('asked-first-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.2xl') } } }, [
-            b.text('asked-title', 'h2', 'What we ask first', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+            b.el('asked-top', 'div', { name: 'Heading and link', styles: { base: { layout: 'row', align: 'end', justify: 'space-between', width: 'fill', gap: tok('space.lg') }, phone: { layout: 'stack', align: 'start', gap: tok('space.sm') } } }, [
+              b.text('asked-title', 'h2', 'What we ask first', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+              b.link('how-we-ask', pageLink('process'), 'How we read a room', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the process', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', customCss: 'flex: none' } } })
+            ]),
             b.el('asked-grid', 'div', { name: 'Questions', styles: { base: { layout: 'grid', gridTemplate: 'repeat(3, minmax(0, 1fr))', gap: tok('space.xl'), align: 'start' }, tablet: { gap: tok('space.lg') }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.2xl') } } }, QUESTIONS.map((q) => b.el(q.id, 'div', { name: q.name, styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px' } } }, [
               b.image(`${q.id}-room`, sampleImage(q.room), { name: 'The room that answers it', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', radius: '0px' }, phone: { aspectRatio: '4/3' } } }),
               b.text(`${q.id}-question`, 'h3', q.asks, { name: 'Question', styles: { base: { textStyle: tok('text.h3') } } }),
-              b.text(`${q.id}-answer`, 'p', q.answer, { name: 'Answer', styles: { base: { textStyle: tok('text.body'), color: 'color-mix(in srgb, var(--so-color-on-inverse) 75%, transparent)', maxWidth: '28em' } } })
-            ]))),
-            b.link('how-we-ask', pageLink('process'), 'How we read a room', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the process', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', customCss: 'align-self: flex-start' } } })
+              b.text(`${q.id}-answer`, 'p', q.answer, { name: 'Answer', styles: { base: { textStyle: tok('text.body'), color: 'color-mix(in srgb, var(--so-color-on-inverse) 75%, transparent)', maxWidth: '28em', customCss: 'text-wrap: balance' } } })
+            ])))
           ])
         ]),
-        b.place('cta.banner', { eyebrow: '', heading: 'Which hour is yours?', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start' }, overrides: { panel: { base: { radius: '0px', border: '0px solid transparent' } }, heading: { base: { textStyle: tok('text.h2') } } } })
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Which room shall we start with?',
+          frame: 'band',
+          lead: 'Tell us when you use it. We reply within two working days.',
+          primaryLabel: 'Start a project',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: ''
+        }, { variant: { layout: 'start' }, overrides: { heading: { base: { textStyle: tok('text.h2') } } } })
       ]),
       kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'One house by {siteName}, from first light to after dark.' }, (b) => [
         // One house through a day, and the page goes dark as it does: each ground sinks into the next behind a picture, and

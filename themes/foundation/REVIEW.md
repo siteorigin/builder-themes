@@ -397,5 +397,24 @@ About, read against the decisions the first four pages settled.
 | 21.2 | Home does not say it is an interior design studio until the copyright line | Home, every width | Kit | Copy | B | None | "We are interior designers" opens the line beside the heading | Footer → first screen |
 | 21.3 | Four headings in a row are the same size as the page's | 1280: 86 px | Kit styles | Type | B | D4 | `text.h1` for the page's, `text.h2` for the sections', `text.h3` for the questions | 86 → 67, 52 and 23 px |
 | 21.4 | The questions have no heading, and their photos come in three shapes | Home, 1280 | Kit | Composition | B | Picked by the author from two versions | "What we ask first" over three photos of one shape, on a dark ground | 3 shapes → 1 |
-| 21.5 | The yellow invitation has rounded corners; every photo in the kit is square | Home, every width | The banner's default | Shape | B | None | Square | Rounded → 0 px |
+| 21.5 | The yellow invitation has rounded corners; every photo in the kit is square | Home, every width | The banner's default | Shape | B | None | Square, then a band in round 22 | Rounded → 0 px |
 | 21.6 | The footer's line, "Tell us when you are usually home. We will come then.", reads wrongly, and is as large as a page heading | Every Studio page | Kit | Copy, type | B | D4 | "Rooms planned around the time of day you use them.", `text.lead` | 67 → 21 px |
+
+## Round 22: Gate B, 2026-12-16, `cb8f8e3e`
+
+### Notes
+
+- Studio's home: the line beside the heading is poor English.
+- The three columns under "What we ask first" should be the same length.
+- The link at the bottom left is lost. Try it at the top right.
+- Not keen on "Which hour is yours?", with everything at the left of a wide panel. Does anyone else do it?
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 22.1 | The line beside the heading is two flat sentences | Home | Kit | Copy | B | None | "We design interiors around the hours you keep, from breakfast in the sun to supper by lamplight." | 2 sentences → 1 |
+| 22.2 | The three questions and their answers run to different lengths | Home, 1280: questions 1, 2 and 1 lines, answers 3, 3 and 2 | Kit | Copy | B | None | Each question on one line, each answer the same number of lines | 1280: 1 and 3 lines in every column |
+| 22.3 | The link to Process sits alone under the first column | Home, 1280 | Kit | Composition | B | The author's note | Level with the heading, at the right edge; under the heading on a phone | Bottom left → top right |
+| 22.4 | The invitation's words sit at the left of a wide box | Home, 1280. 17 sites' calls to action: 12 centre their words, 3 start at the left with something at the right, 2 (Stripe and Robot.com) start at the left with the rest empty | `cta.banner` in a panel | Composition | B | D8 | The edge to edge band that Business ends on, so the words share the page's left edge | Words 72 px in from the edge → on it |
+| 22.5 | "Which hour is yours?" needs working out | Home | Kit | Copy | B | None | "Which room shall we start with?" | |
