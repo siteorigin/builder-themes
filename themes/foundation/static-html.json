@@ -71,8 +71,8 @@
 	},
 	"cta.banner": {
 		"check": "static",
-		"shipped": "68dbfb09e2b81495f5f5561f9d4259b7508c5adbd7d5e2cb832d07e6dd2d6aea",
-		"unmarked": "fb4d38100c2d76fd06715b9fb659c9c4fe3ca8569e84768d7b2e8c2c8daf88d5"
+		"shipped": "b8794c75d8a078d64c64f23cf5e1a517e2f269141ed27464406245d8e391949f",
+		"unmarked": "2da3ba95ee27bf20dc413c398c4a0bd530702a77f221749ee02a96c16b9dc01c"
 	},
 	"contact.details": {
 		"check": "static",

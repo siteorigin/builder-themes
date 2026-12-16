@@ -248,16 +248,11 @@
 		:where(.cta--layout-start, .cta--layout-compact, .cta--layout-stacked) .cta__actions {
 			justify-content: start;
 		}
-	}
 
-	/* From desktop the compact bar sets its actions beside the copy, level with its middle. The start-aligned panel
-	   keeps them under its words at every width (round 1, 1.8): an invitation's button follows the sentence it
-	   answers, on the same edge, so the eye goes heading, lead, button; set at the band's far edge it stood hundreds of
-	   pixels from its words on a wide window. Six of eight reference calls to action put the button under the copy. */
-	@media (min-width: 1024px) {
-		.cta__panel {
-			padding-inline: min(var(--so-space-3xl), 7vw);
-		}
+		/* The compact bar sets its actions beside the copy, level with its middle, from tablet up. The start-aligned panel
+		   keeps them under its words at every width (round 1, 1.8): an invitation's button follows the sentence it
+		   answers, on the same edge, so the eye goes heading, lead, button; set at the band's far edge it stood hundreds of
+		   pixels from its words on a wide window. Six of eight reference calls to action put the button under the copy. */
 		:where(.cta--layout-compact) .cta__panel {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -272,6 +267,12 @@
 		}
 		:where(.cta--layout-compact) .cta__actions {
 			flex-shrink: 0;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.cta__panel {
+			padding-inline: min(var(--so-space-3xl), 7vw);
 		}
 	}
 	/* A full band keeps the panel’s background and the site’s reading edges.

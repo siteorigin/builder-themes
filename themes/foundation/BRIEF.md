@@ -64,7 +64,7 @@ Each kit carries its opening through its own pages:
   gives each a portrait and what to ask them for, and how they work as a ruled list. Contact
   sets how to reach them beside the form, then the shopfront with its green door open, and the first questions.
 - **Studio, a dark stage and the hour:** Home opens on one corner twice, at breakfast and after dark, edge to edge, with
-  the title and who they are centered beneath, then asks three questions about the visitor's own day, each under a room
+  the title, who they are and a button in one row beneath, then asks three questions about the visitor's own day, each under a room
   that answers it. Work is one house through a day, and the page goes dark as it
   does: pale at seven, black under the last lamp, each picture narrower than the one before. Process is one
   room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
