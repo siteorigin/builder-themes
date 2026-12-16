@@ -217,7 +217,7 @@ describe('the Business kit', () => {
     const sections = (pageId: string) => instances(s, pageId).filter((n) => s.pages[pageId].rootIds.includes(n.id));
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
     expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'pricing.menu', 'cta.banner']);
-    expect(ids(about.id)).toEqual(['hero.screenshot', 'media.gallery']);
+    expect(ids(about.id)).toEqual(['hero.screenshot', 'media.gallery', 'cta.banner']);
     expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'faq.list']);
 
     const [hero, finished, prices, cta] = sections(home.id);

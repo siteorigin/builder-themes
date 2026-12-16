@@ -307,3 +307,23 @@ Already right, and left alone: the opening heading (58 px), section headings (48
 | 15.1 | The steps' opening sits over the photo, not over the steps (14.1) | Whole house, 1280: the opening from 40 px, the steps from 664 | `content.steps-media` | Composition | B | D13 (new) | One column for the opening and steps; the photo square, 4:3 on a phone | Opening 40 → 664 px; section 826 → 786 px tall |
 | 15.2 | The table uses none of the theme's serif or green, and has the page's only heavy black line | One room, 1280: 2 px under the column names; row names 17 px in the text font | The shared table's own look | Type | B | D14 (new) | Ruled like the price list; weeks in `text.h3`; labels in the link color; "We bring" muted | Line 2 → 1 px; weeks 17 → 23 px, 19 at 360 |
 | 15.3 | The table has a second title under the section's own | One room: "Your part in the design" beside "Three weeks, three decisions" | Kit copy | Composition | B | None | The section's heading names the table, for screen readers too | 2 → 1 |
+
+## Round 16: Gate B, 2026-12-16, `9249f4a2`
+
+About, read against the decisions the first four pages settled.
+
+### Notes
+
+- Yes, start About.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 16.1 | The opening starts higher than the other pages' | About, 1280 and 360: 48 px above it at both, where First visit and Whole house have 66 and 32 | Kit styles | Rhythm | B | D1 | `space.hero` | 48 → 66 px; 48 → 32 at 360 |
+| 16.2 | "So we cut another one." is as large as the page's heading | 1280: 58 px both. 360: 28 px, a size nothing else has | Kit styles | Type | B | D4 | `text.h2` | 58 → 48 px; 28 → 30 at 360 |
+| 16.3 | "Our first table" is set in a size of its own | 1280: 24 px | Kit styles | Type | B | D4 | `text.lead` | 24 → 20.6 px |
+| 16.4 | The two photos of the model have rounded corners; every other photo in the kit is square | 10 px at every width | The gallery's default | Shape | B | None | Square | 10 → 0 px |
+| 16.5 | The invitation is drawn by hand, not with the one the other pages end on | 1280: 72 px above and below, where they have 105; lead 16 px under its heading, where they have 24 | Kit | Rhythm | B | D1, D8 | The shared invitation | 72 → 105 px; 16 → 24 |
+| 16.6 | Two sections sit closer together on a phone than the rest | 360: 48 px, where every other section has 64 | Kit styles | Rhythm | B | D1 | `space.section` | 48 → 64 px |
+| 16.7 | Below the widest screens the three people run together as one paragraph | 768 and 360: the second name starts mid-line | Kit | Composition | B | None | Each person starts a line, `space.sm` apart | Names that start a line at 360: 1 → 3 of 3 |
