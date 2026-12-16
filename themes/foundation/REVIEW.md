@@ -381,3 +381,21 @@ About, read against the decisions the first four pages settled.
 | # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
 |---|---|---|---|---|---|---|---|---|
 | 20.1 | The missing page opens on a plan of a door in a wall, which does not read as one, and the heading starts below it | `/sdfsd/` in all three kits, 1280: heading at 396 px; 360: 278 px | `base.css.ts`, `.so-not-found` | Composition | B | D1 | No drawing; the heading opens where Contact's does | 396 → 142 px; 278 → 108 px |
+
+## Round 21: Gate B, 2026-12-16, `7f3da02a`
+
+### Notes
+
+- Studio's home: go with version A of two for the questions.
+- The opening is not a pattern I know: a heading under the header on the same color, then the two photos, then a button beneath with less space above it than below.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 21.1 | Home opens on a heading, with the photos under it and the button under those | 15 interior studios' home pages: 14 open on a photo straight under the menu, none on a heading | Kit | Composition | B | The author's note | Photos first, then one row with the heading, who the studio is and the button, with the same space above and below | The whole opening fits a 1280 × 800 screen |
+| 21.2 | Home does not say it is an interior design studio until the copyright line | Home, every width | Kit | Copy | B | None | "We are interior designers" opens the line beside the heading | Footer → first screen |
+| 21.3 | Four headings in a row are the same size as the page's | 1280: 86 px | Kit styles | Type | B | D4 | `text.h1` for the page's, `text.h2` for the sections', `text.h3` for the questions | 86 → 67, 52 and 23 px |
+| 21.4 | The questions have no heading, and their photos come in three shapes | Home, 1280 | Kit | Composition | B | Picked by the author from two versions | "What we ask first" over three photos of one shape, on a dark ground | 3 shapes → 1 |
+| 21.5 | The yellow invitation has rounded corners; every photo in the kit is square | Home, every width | The banner's default | Shape | B | None | Square | Rounded → 0 px |
+| 21.6 | The footer's line, "Tell us when you are usually home. We will come then.", reads wrongly, and is as large as a page heading | Every Studio page | Kit | Copy, type | B | D4 | "Rooms planned around the time of day you use them.", `text.lead` | 67 → 21 px |
