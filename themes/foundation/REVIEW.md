@@ -356,3 +356,16 @@ About, read against the decisions the first four pages settled.
 |---|---|---|---|---|---|---|---|---|
 | 18.1 | Dividing lines come in different shades | 12 to 30% of the text color between sections; `How we work` 22%, questions 14%, the numbered photo's list 30% | Each section's own mix | Lines | B | D15 (new) | One shade | 12 to 30 → 14% |
 | 18.2 | Two dividing lines are in the full text color | The line under a price list's category in the reading layout, and the one over the first call in the studio home layout | `pricing.menu`, `layouts/homes.ts` | Lines | B | D15 | The same shade | 100 → 14% |
+
+## Round 19: Gate B, 2026-12-16, `c0865a1e`
+
+### Notes
+
+- Contact: go with version A of three.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 19.1 | Contact opens on a line that does not say what the page is, and the form starts below the first screen | 1280: heading 128 px, form heading at 1061 px. 14 interior studios' contact pages: most are one or two screens, with a plain heading and the details or the form near the top | Kit | Composition | B | Picked by the author from three versions | "Get in touch", the details and the form side by side; the door to look for is in the line under the heading | Heading 128 → 58 px; form at 1061 → 142 px |
+| 19.2 | The form's question and the worktop drawn beside it need working out, and First visit's photograph and list are repeated | Contact, every width | Kit | Composition | B | 19.1 | Left out | 6 sections → 3 |

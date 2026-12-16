@@ -218,7 +218,8 @@ describe('the Business kit', () => {
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
     expect(ids(home.id)).toEqual(['hero.split', 'hero.screenshot', 'pricing.menu', 'cta.banner']);
     expect(ids(about.id)).toEqual(['hero.split', 'team.grid', 'features.grid', 'cta.banner']);
-    expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'faq.list']);
+    // The details and the form sit in a section of the page's own.
+    expect(ids(contact.id)).toEqual(['hero.screenshot', 'faq.list']);
 
     const [hero, finished, prices, cta] = sections(home.id);
     // The card model leads, then one corner of it before and after the scissors, then the kitchen it became.
@@ -257,18 +258,20 @@ describe('the Business kit', () => {
     expect(method.variants).toMatchObject({ layout: 'ledger' });
     expect((method.props.items as Array<{ title: string }>).map((i) => i.title)).toEqual(['We build it in card first', 'The builder joins us early', 'One old thing always stays']);
     expect(invitation.props).toMatchObject({ heading: 'Come and sit with us', primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
-    // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint,
-    // in fields that follow Site details (tests/kit-contact-details.test.ts).
-    const [visit, lettering] = sections(contact.id);
-    expect(visit.props).toMatchObject({ heading: 'Look for the green door' });
-    expect((visit.props.image as ImageValue).assetId).toBe(picture('green-door'));
-    expect(lettering.variants).toEqual({ layout: 'lettering', tone: 'inverse' });
-    expect((lettering.props.items as Array<{ value: string; link: LinkValue }>).map((i) => [i.value, i.link])).toEqual([
+    // Contact opens on how to reach them beside the place to write, in fields that follow Site details
+    // (tests/kit-contact-details.test.ts), then shows the door to look for.
+    const reach = instances(s, contact.id);
+    const [details, form, shop] = reach;
+    expect(details.props).toMatchObject({ heading: 'Get in touch', headingLevel: 'h1' });
+    expect((details.props.items as Array<{ value: string; link: LinkValue }>).map((i) => [i.value, i.link])).toEqual([
       ['+1 555 0134', { type: 'tel', target: '+15550134' }],
       ['hello@example.com', { type: 'email', target: 'hello@example.com' }],
       ['12 Harbor Lane, Millbrook', { type: 'none', target: '' }],
       ['Monday to Friday, 9am – 5pm', { type: 'none', target: '' }]
     ]);
+    expect(form.props).toMatchObject({ heading: 'Tell us about your room', submitLabel: 'Arrange a first call' });
+    expect((shop.props.image as ImageValue).assetId).toBe(picture('green-door'));
+    expect(reach.map((n) => n.definitionId.replace(/^foundation\./, ''))).toEqual(['contact.details', 'contact.form', 'hero.screenshot', 'faq.list']);
     expect(Object.values(contact.nodes).filter((n) => n.kind === 'link')).toEqual([]);
 
     const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;

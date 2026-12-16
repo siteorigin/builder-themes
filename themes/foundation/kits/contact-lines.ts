@@ -5,7 +5,7 @@
  * footer's do. Plain links and texts would keep the samples: Studio leaves what an author typed into them alone.
  */
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import type { InstanceNode, ItemStyles, LinkValue, ResponsiveStyles } from '@shared/types';
+import type { LinkValue, ResponsiveStyles } from '@shared/types';
 import { SAMPLE_CONTACT } from '@shared/sample-contact';
 
 export type ContactLine = 'phone' | 'email' | 'address' | 'hours';
@@ -21,21 +21,17 @@ const SAMPLES: Record<ContactLine, { value: string; link: LinkValue }> = {
 const ICONS: Record<ContactLine, string> = { phone: 'phone', email: 'mail', address: 'map-pin', hours: 'clock' };
 
 export interface ContactLinesOpts {
-  /** Contact details' `lettering` (the details alone, large) or `inline` (among other words). */
-  layout: 'lettering' | 'inline';
+  /** Contact details' `inline`: the details among other words. */
+  layout: 'inline';
   tone?: 'default' | 'muted' | 'inverse';
   name?: string;
   /** Styles of the placement's parts, by part ID. */
   overrides?: Record<string, ResponsiveStyles>;
-  /** Styles of one detail's value alone, by the detail. */
-  values?: Partial<Record<ContactLine, ResponsiveStyles>>;
-  /** Styles of one detail's row alone, by the detail. */
-  rows?: Partial<Record<ContactLine, ResponsiveStyles>>;
 }
 
-/** Places the details in the order given; each row's ID is its detail, so a style for one follows it if it moves. */
-export function contactLines(b: ContentBuilder, lines: ContactLine[], { layout, tone, name, overrides, values, rows }: ContactLinesOpts): string {
-  const id = b.place(
+/** Places the details in the order given. */
+export function contactLines(b: ContentBuilder, lines: ContactLine[], { layout, tone, name, overrides }: ContactLinesOpts): string {
+  return b.place(
     'contact.details',
     {
       eyebrow: '',
@@ -50,12 +46,4 @@ export function contactLines(b: ContentBuilder, lines: ContactLine[], { layout, 
     },
     { variant: { layout, ...(tone ? { tone } : {}) }, name, overrides }
   );
-  const itemOverrides: Record<string, ItemStyles> = {};
-  for (const [part, styles] of [['value', values], ['method', rows]] as const) {
-    const items: Record<string, ResponsiveStyles> = {};
-    for (const line of lines) if (styles?.[line]) items[line] = styles[line];
-    if (Object.keys(items).length) itemOverrides[part] = { list: 'items', items };
-  }
-  if (Object.keys(itemOverrides).length) (b.nodes[id] as InstanceNode).itemOverrides = itemOverrides;
-  return id;
 }
