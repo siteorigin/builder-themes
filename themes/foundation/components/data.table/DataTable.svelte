@@ -25,6 +25,7 @@
 		density = 'default',
 		tableStyle = 'default',
 		highlightLast = false,
+		highlightLastColumn = false,
 		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
@@ -48,6 +49,7 @@
 		`so-table--density-${density}`,
 		shortLabels && rowHeaders && table?.columns?.length > 1 && 'so-table--short',
 		highlightLast && 'so-table--total',
+		highlightLastColumn && table?.columns?.length > 1 && 'so-table--answers',
 		so_o?.root,
 		className
 	]}
@@ -208,8 +210,42 @@
 	.so-table__body :global(:is(th, td)) {
 		overflow-wrap: anywhere;
 	}
+	/* A column's name is a small label in the link color over the same hairline as the rows, as the price list is ruled
+	   (REVIEW.md D14). Its first line starts with the table, so it stands level with the opening beside it. */
 	.so-table__body :global(:is(thead th)) {
+		padding-block-start: 0;
+		border-block-end-width: 1px;
 		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		color: var(--so-color-brand);
+	}
+	/* One line across the row, whatever color each cell's words are. */
+	.so-table__body :global(:is(thead th, tbody td, tbody th:where([scope='row']))) {
+		border-block-end-color: color-mix(in srgb, var(--so-table-pin-text) 22%, transparent);
+	}
+	:where(.so-table--tone-inverse) .so-table__body :global(:is(thead th)) {
+		color: var(--so-color-accent);
+	}
+	/* A short name heads its row in the type of a list's names; the values sit on its baseline. */
+	:where(.so-table--short) .so-table__body :global(:is(tbody th:where([scope='row']))) {
+		font-family: var(--so-text-h3-family);
+		/* Smaller in a phone's column, down to the values' size, so a long day still fits on one line. */
+		font-size: min(var(--so-text-h3-size), max(1em, 6cqi));
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		/* The column widens for a whole word, such as a day, before it breaks one. */
+		overflow-wrap: break-word;
+	}
+	:where(.so-table--short) .so-table__body :global(:is(tbody th, tbody td)) {
+		vertical-align: baseline;
+	}
+	:where(.so-table--answers) .so-table__body :global(:where(tbody td:not(:last-child))) {
+		color: var(--so-color-muted);
+	}
+	:where(.so-table--answers.so-table--tone-inverse) .so-table__body :global(:where(tbody td:not(:last-child))) {
+		color: color-mix(in srgb, currentColor 78%, transparent);
 	}
 	:where(.so-table--style-grid) .so-table__body :global(:where(th + th, td + td, th + td)) {
 		border-inline-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);

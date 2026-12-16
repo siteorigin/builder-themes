@@ -66,8 +66,8 @@
 	},
 	"team.grid": {
 		"check": "static",
-		"shipped": "813cdfeb0b6393db28e987e7a98531f99910e8a8d6d5cb8ac6ff4bcc8dc09bf4",
-		"unmarked": "784d5a19d210d1ee74c00a6010119d34c2c3af8e590c699b2f1fc14e386243e8"
+		"shipped": "96469b6c3944cd6d959fe68449344ed15cb9b657d17cf9b049000be1d75defc0",
+		"unmarked": "9465550e197bd7edd1cf6ef717c45fe18c23f9fda87fd8bd37666de1ffc4ddc4"
 	},
 	"cta.banner": {
 		"check": "static",
@@ -96,23 +96,23 @@
 	},
 	"data.table": {
 		"check": "static",
-		"shipped": "01b4e30adca150f6a71f95445d93ce6e34db336f142c89263bf443a171b81860",
-		"unmarked": "4ed2ad506a9339fcc7a75dfc25c17e41fc9df66b4d17802619fd41a14ba4d637"
+		"shipped": "1c035b1e524e8e3699f0ac201608fec7c811e6f5c295801a1c2c33297616030b",
+		"unmarked": "582794b95e9b787f7f815978cf8dd285b4afbfa61c158a987e584173e87a1a5c"
 	},
 	"faq.list": {
 		"check": "static",
-		"shipped": "8536a429c3e6632fa3a3c676d9d48ee6eae3b017f5c0ff3600ac5e7ecfc1978b",
-		"unmarked": "dc346baafd77db4ddef9d71997517ad4b180eb9ba3e8e45c5820fe735f69ee9f"
+		"shipped": "58c3d598937728cb0705ac2f57edd3cbeaa200208416f356ce5c9e9953a9ef3f",
+		"unmarked": "51e242d36b1c75711909b9d89128f72000695856db045ae580b62947ed728eec"
 	},
 	"blog.featured": {
 		"check": "static",
-		"shipped": "0d25553d96efb5ae2af4a04dd4870d46e7ae6c430fd6c90ff3bbf605d2e0d431",
-		"unmarked": "1183e41294f819b327ffeabebacc3a62aafb9d151b4d960974fa5027708d5343"
+		"shipped": "d1488e7011926ef06d7a912af95ba64a9ef3619385acf8a331d5ca46b6cabebe",
+		"unmarked": "9a03f229988225dc9540084c967888fb5bccb110b4ac610be802e59108d86547"
 	},
 	"blog.posts": {
 		"check": "static",
-		"shipped": "19e8bbdd2e084ed576d027ee18946ba9b1c670b5232d061f93c8b3299caed67f",
-		"unmarked": "f60a59c129c2ebb676a056bec2f6f59d9b7319406a84c6bbaa94e554c7e41882"
+		"shipped": "b1d55e4259fc4b61021dcc74f082aa6f09b16447c0e1f0a14abc74ed0f915def",
+		"unmarked": "ed4806019700ab08a6e170ae03b044021a5665e8fd64f9edd790325362d46759"
 	},
 	"layout.section": {
 		"check": "static",
@@ -156,8 +156,8 @@
 	},
 	"block.table": {
 		"check": "static",
-		"shipped": "3e5f857d114b5874170519d3e6b3a15a2f032c759dda0ec02c66e291ab181205",
-		"unmarked": "3e5f857d114b5874170519d3e6b3a15a2f032c759dda0ec02c66e291ab181205"
+		"shipped": "3dcc720c76f440ab75300c8fe6d693d98d1c49759094b4da6774161dd727c585",
+		"unmarked": "3dcc720c76f440ab75300c8fe6d693d98d1c49759094b4da6774161dd727c585"
 	},
 	"media.audio": {
 		"check": "static",

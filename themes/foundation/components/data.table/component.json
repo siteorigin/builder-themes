@@ -233,6 +233,13 @@
 			"group": "Display",
 			"description": "Use this for the total or the final step. Group headings keep their own style."
 		},
+		"highlightLastColumn": {
+			"type": "boolean",
+			"label": "Emphasise the final column",
+			"default": false,
+			"group": "Display",
+			"description": "Use this when the final column is the answer or the result. The values before it turn quieter."
+		},
 		"shortLabels": {
 			"type": "boolean",
 			"label": "Narrow first column",

@@ -31,3 +31,16 @@ describe("Foundation's headings", () => {
     for (const [, , body] of rest) expect(body).not.toMatch(/(^|\s)color:/);
   });
 });
+
+describe("Foundation's tables", () => {
+  it.each(['data.table/DataTable', 'block.table/BlockTable'])('rule the column names as lightly as the rows, in the link color (REVIEW.md D14, %s)', (file) => {
+    const heads = rules(file).filter(([, selector]) => selector!.includes('thead th')).map(([, , body]) => body!).join('\n');
+    expect(heads).toMatch(/border-block-end(-width)?: 1px/);
+    expect(heads).toContain('--so-color-brand');
+  });
+
+  it.each(['data.table/DataTable', 'block.table/BlockTable'])('set a short row name as a list sets its names (REVIEW.md D14, %s)', (file) => {
+    const names = rules(file).filter(([, selector]) => /--short\b/.test(selector!) && selector!.includes("th:where([scope='row'])")).map(([, , body]) => body!).join('\n');
+    expect(names).toContain('font-family: var(--so-text-h3-family)');
+  });
+});

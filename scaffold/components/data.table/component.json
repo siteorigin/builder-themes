@@ -232,6 +232,12 @@
 			"default": false,
 			"group": "Display"
 		},
+		"highlightLastColumn": {
+			"type": "boolean",
+			"label": "Emphasise the final column",
+			"default": false,
+			"group": "Display"
+		},
 		"shortLabels": {
 			"type": "boolean",
 			"label": "Narrow first column",

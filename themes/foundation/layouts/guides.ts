@@ -52,10 +52,11 @@ export const roomTimetable = (b: ContentBuilder) => b.place('data.table', {
   eyebrow: 'From the first visit',
   heading: 'Three weeks, three decisions',
   lead: 'We book the meetings at the start so you have time to try each idea before we draw the next one.',
-  caption: 'Your part in the design',
+  caption: '',
   rowHeaders: true,
   shortLabels: true,
   density: 'relaxed',
+  highlightLastColumn: true,
   table: {
     columns: ['Week', 'We bring', 'You choose'],
     rows: [

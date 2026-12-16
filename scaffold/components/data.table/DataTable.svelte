@@ -22,6 +22,7 @@
 		density = 'default',
 		tableStyle = 'default',
 		highlightLast = false,
+		highlightLastColumn = false,
 		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
@@ -44,6 +45,7 @@
 		`data-table--density-${density}`,
 		shortLabels && rowHeaders && table?.columns?.length > 1 && 'data-table--short',
 		highlightLast && 'data-table--total',
+		highlightLastColumn && table?.columns?.length > 1 && 'data-table--answers',
 		so_o?.root,
 		className
 	]}
