@@ -245,7 +245,7 @@ describe('the Business kit', () => {
     expect(cta.variants).toEqual({ layout: 'start', tone: 'muted' });
     expect(cta.props).toMatchObject({ heading: 'Bring a sketch. A napkin will do.', primaryLabel: 'Tell us about it', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
 
-    const [table, turned] = sections(about.id);
+    const [table, turned, invitation] = sections(about.id);
     expect(table.props).toMatchObject({ heading: 'A wet Tuesday at the table' });
     // The three of them are pictured together at work, and named by what each is doing in the picture.
     expect((table.props.image as ImageValue).assetId).toBe(picture('team'));
@@ -253,7 +253,7 @@ describe('the Business kit', () => {
     expect(words).toEqual(expect.arrayContaining(['Hannah Wells', ' (Founder & lead designer)', 'Marcus Lee', ' (Project manager)', 'Sofia Alvarez', ' (Interior designer)', 'Our first table was four feet wide']));
     // One room in card twice, its table turned between them.
     expect((turned.props.images as Array<{ image: ImageValue }>).map((i) => i.image.assetId)).toEqual([picture('table-long'), picture('table-turned')]);
-    expect(Object.values(about.nodes).flatMap((n) => (n.kind === 'link' ? [[n.label, n.link]] : []))).toEqual([['Arrange a call', { type: 'page', target: contact.id }]]);
+    expect(invitation.props).toMatchObject({ heading: 'What would you try in card?', primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
     // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint,
     // in fields that follow Site details (tests/kit-contact-details.test.ts).
     const [visit, lettering] = sections(contact.id);
