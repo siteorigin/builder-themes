@@ -430,3 +430,16 @@ About, read against the decisions the first four pages settled.
 | # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
 |---|---|---|---|---|---|---|---|---|
 | 23.1 | The footer's links split into two columns under one heading, with nothing above the second | Studio, 1280: seven links, split four and three; Business and Journal have six and do not split. 31 sites' footers: 28 keep one column under each heading, 2 (Giga and Heron AI) split one as ours did | `shell.footer`, which split a list of seven or more from desktop up | Composition | B | D9 | The rule removed: one column under each heading from tablet up, however many links. A phone still sets them two to a row | Studio's footer at 1280: 355 → 451 px tall |
+
+## Round 24: Gate B, 2026-12-16, `648f02df`
+
+### Notes
+
+- The line and the button at the right of Studio's opening are jammed in, with dead space at the left. See what other interior studios do.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 24.1 | Under the photos, the heading is one line and the line and button beside it are four, so the left of the row is empty | Home, 1280: heading 71 px tall, the words beside it 170. 7 interior studios set words alone under their opening photo: 5 center them (Studio McGee, deVOL, Plain English, Studio Raymond, Nicole Hollis), 1 starts at the left (Landed), 1 sets two columns (Studio Peake, whose heading is four lines, as tall as its text) | Kit | Composition | B | D8 | Heading, line and button centered, in that order, at every width | 99 px empty under the heading → none |
+| 24.2 | Stacked, the words push the button off a small laptop's first screen | Home, 1280 × 800: button's foot at 845 px | Kit | Rhythm | B | None | Photos at most 54% of the window's height, where they had 62% | 845 → 781 px |

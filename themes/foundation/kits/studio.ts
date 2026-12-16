@@ -60,7 +60,7 @@ const widen = (margin: string) => ({ marginInlineStart: margin, marginInlineEnd:
 const DIRECT_LINK = { base: { textStyle: tok('text.h2') } };
 
 /** Both pictures of the corner cut alike, so the table, the chair and the lamp stand in the same place in each. */
-const SAME_SPOT: ResponsiveStyles['base'] = { width: 'fill', aspectRatio: '6/5', objectFit: 'cover', objectPosition: '50% 50%', radius: '0px', maxHeight: '62svh' };
+const SAME_SPOT: ResponsiveStyles['base'] = { width: 'fill', aspectRatio: '6/5', objectFit: 'cover', objectPosition: '50% 50%', radius: '0px', maxHeight: '54svh' };
 const SAME_SPOT_NARROW: ResponsiveStyles['base'] = { aspectRatio: '4/7', objectPosition: '34% 50%' };
 
 /** The last walk through the finished rooms: a thing to do, and the question it answers. */
@@ -165,19 +165,17 @@ export const STUDIO_KIT: SiteKit = siteKit(
       // The hour opens the site: one corner at two hours, then three questions about the visitor's own day.
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         // One corner of one room twice, from the same spot: breakfast and after dark, meeting in the middle of the window.
-        // The pictures come first, and the row beneath them says who we are on the same screen.
+        // The pictures come first, and the words centered beneath them say who we are on the same screen.
         b.el('opening', 'section', { name: 'Opening', styles: { base: { layout: 'stack', gap: '0px' } } }, [
           b.el('two-hours', 'div', { name: 'One corner, two hours', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', gap: '0px' }, phone: { gridTemplate: 'repeat(2, minmax(0, 1fr))' } } }, [
             b.image('at-breakfast', sampleImage('corner-morning'), { name: 'At breakfast', styles: { base: SAME_SPOT, phone: SAME_SPOT_NARROW } }),
             b.image('after-dark', sampleImage('corner-night'), { name: 'After dark', styles: { base: SAME_SPOT, phone: SAME_SPOT_NARROW } })
           ]),
           b.el('opening-words', 'div', { name: 'Words', styles: { base: { paddingBlock: tok('space.2xl') } } }, [
-            b.el('opening-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 3fr)', columnGap: tok('space.2xl'), align: 'start' }, tablet: { gridTemplate: 'repeat(2, minmax(0, 1fr))' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.md') } } }, [
+            b.el('opening-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'center', gap: tok('space.md'), textAlign: 'center' } } }, [
               b.text('title', 'h1', 'Every room has its hour', { name: 'Heading', styles: { base: { textStyle: tok('text.h1') } } }),
-              b.el('opening-way-on', 'div', { name: 'Way on', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.lg') } } }, [
-                b.text('opening-lead', 'p', 'We design interiors around the hours you keep, from breakfast in the sun to supper by lamplight.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: balance' } } }),
-                b.link('tour', pageLink('work'), 'Tour the house', 'primary', { name: 'Button' })
-              ])
+              b.text('opening-lead', 'p', 'We design interiors around the hours you keep, from breakfast in the sun to supper by lamplight.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: balance' } } }),
+              b.link('tour', pageLink('work'), 'Tour the house', 'primary', { name: 'Button', styles: { base: { marginBlockStart: tok('space.xs') } } })
             ])
           ])
         ]),
