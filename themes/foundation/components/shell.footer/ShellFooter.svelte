@@ -552,15 +552,6 @@
 		:where(.footer--layout-default) .footer__group {
 			padding-block-start: var(--so-space-2xs);
 		}
-		/* A long menu runs in two columns, so it does not set the footer's height alone. */
-		:where(.footer--layout-default:not(.footer--columns) .footer__explore) .footer__list:where(:has(> :nth-child(7))) {
-			display: block;
-			column-count: 2;
-			column-gap: var(--so-space-md);
-		}
-		:where(.footer--layout-default:not(.footer--columns) .footer__explore .footer__list:has(> :nth-child(7))) > li {
-			break-inside: avoid;
-		}
 		:where(.footer--layout-minimal) .footer__explore {
 			flex: 1 1 0;
 			min-width: min(16rem, 100%);

@@ -418,3 +418,15 @@ About, read against the decisions the first four pages settled.
 | 22.3 | The link to Process sits alone under the first column | Home, 1280 | Kit | Composition | B | The author's note | Level with the heading, at the right edge; under the heading on a phone | Bottom left → top right |
 | 22.4 | The invitation's words sit at the left of a wide box | Home, 1280. 17 sites' calls to action: 12 centre their words, 3 start at the left with something at the right, 2 (Stripe and Robot.com) start at the left with the rest empty | `cta.banner` in a panel | Composition | B | D8 | The edge to edge band that Business ends on, so the words share the page's left edge | Words 72 px in from the edge → on it |
 | 22.5 | "Which hour is yours?" needs working out | Home | Kit | Copy | B | None | "Which room shall we start with?" | |
+
+## Round 23: Gate B, 2026-12-16, `4184b02b`
+
+### Notes
+
+- Studio's footer has two columns under one heading. Do others do that? Then: one column.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 23.1 | The footer's links split into two columns under one heading, with nothing above the second | Studio, 1280: seven links, split four and three; Business and Journal have six and do not split. 31 sites' footers: 28 keep one column under each heading, 2 (Giga and Heron AI) split one as ours did | `shell.footer`, which split a list of seven or more from desktop up | Composition | B | D9 | The rule removed: one column under each heading from tablet up, however many links. A phone still sets them two to a row | Studio's footer at 1280: 355 → 451 px tall |
